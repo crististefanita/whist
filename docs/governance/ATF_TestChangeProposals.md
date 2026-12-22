@@ -2446,7 +2446,7 @@ testChanges:
 
 ## Shared card interface
 
-[Shared interface feedback](../feedback/platform/ATF_CardUi_Extraction.md)
+[Shared interface feedback](../feedback/platform/README.md#shared-card-interface)
 
 <details>
 <summary><strong>Test-change declarations bound to reviewed baselines</strong></summary>

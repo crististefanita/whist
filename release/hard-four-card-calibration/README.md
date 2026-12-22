@@ -27,7 +27,7 @@ flowchart LR
 
 ## Results
 
-- Each hand size uses 40 recorded traces over the same eight previously exposed seed schedules, with 16 distinct deals per size.
+- Each run uses 40 recorded traces over the same eight previously exposed seed schedules. The runs use 16 distinct deals per size through seven cards and 32 at eight cards.
 - The rules oracle checked 60,416 legal actions in 128 matches. The JVM reproduced the Normal decisions and full scores.
 - Negative controls rejected altered trick labels, public bid prefixes and effective support.
 
@@ -43,12 +43,15 @@ The table covers positions with earlier bids. Normal uses four production Normal
 | Six cards | Mixed | 192 | 0.21194 | 0.21150 | +0.00044 | [−0.00510, +0.00721] |
 | <a id="seven-card-calibration"></a>[Seven cards, hands 10 and 15](evidence/seven-card-qualification.json) | Normal | 48 | 0.22425 | 0.22795 | −0.00371 | [−0.00904, +0.00140] |
 | Seven cards | Mixed | 192 | 0.23637 | 0.23936 | −0.00299 | [−0.00763, +0.00121] |
+| <a id="eight-card-calibration"></a>[Eight cards, hands 11–14](evidence/eight-card-qualification.json) | Normal | 96 | 0.20370 | 0.21023 | −0.00653 | [−0.0124443, +0.0000016] |
+| Eight cards | Mixed | 384 | 0.26424 | 0.26557 | −0.00133 | [−0.00407, +0.00140] |
 
-- All 80 forecast pairs per hand size before the first bid matched the neutral control.
+- Before the first bid, all forecast pairs matched the neutral control. The comparison used 80 pairs per size through seven cards and 160 at eight cards.
 - Four cards. Both hand-7 intervals and the mixed table’s Normal bidder interval include zero. Median sample counts were 64 for Hard and 32 for the neutral control, with production early stopping.
 - Five cards. Both intervals include zero. Median sample counts were 64 for Hard and 48 for the neutral control on both tables, with production early stopping.
 - Six cards. Hard scored worse than the neutral control at the all-Normal table. The mixed table interval includes zero. Both results describe the reused development sample.
 - Seven cards. Hard had lower observed Brier scores on both tables. Both descriptive intervals include zero.
+- Eight cards. The 640 pairs cover all four eight-card hands. Hard had lower observed Brier scores on both tables, and both descriptive intervals include zero.
 
 ### Remaining evidence
 

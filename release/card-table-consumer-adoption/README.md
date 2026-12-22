@@ -135,6 +135,23 @@ The original PNGs supplied 38 raster samples covering faces, fan edges and empty
 - [Four-seat geometry receipt](evidence/native-table-geometry.json)
 - [Shared native table checks](../../whist-lab-app/atf-card-table-ui/README.md#native-table-verification)
 
+<a id="rentz-five-six-native-layouts"></a>
+
+### Rentz at five and six seats
+
+The signed Rentz 0.36.6 APK with AAR 0.3 ran the opening Tricks hand on standard Android API 28, in English at 100% text size.
+
+| Seats | Opening hand | Card played | Cards before play → next turn |
+|---:|---|---|---|
+| 5 | 1/40 | 6♠ | 8 → 7 |
+| 6 | 1/48 | 3♠ | 8 → 7 |
+
+- Seat anchors held through the legal move and the next human turn. The native center and trick cells matched the plan from the pinned library and Rentz adapter.
+- The plan gives 138 × 193 px faces and horizontal gaps of 183–187 px between trick cells. The 15 raster samples cover nine trick faces and six hand faces. The populated six-seat rows had an 11 px paper gap.
+- In the sampled trick faces, the paper inset was 17 px on each side near the top and 3 px at midline. Card ranks and suits were legible in all six gameplay frames.
+
+[Five- and six-seat native Rentz receipt](evidence/rentz-aar03-native-five-six-seat-geometry.json)
+
 <a id="holdem-five-six-seat-preflight"></a>
 
 ## Hold’em at five and six seats

@@ -13,7 +13,7 @@ Whist delivers an Android APK and a browser app. Native iOS engineering has a se
 | Android APK | [Android delivery](ATF_AndroidDelivery.md) · [Anonymous access verification](ATF_AndroidDelivery.md#anonymous-access-and-public-route) | Build, publication, installation, saved data and HTTP 404 diagnosis. |
 | Web app | [Browser presentation](ATF_BrowserPresentation.md) · [Browser module](../../atf-ui-browser/README.md) | Responsive geometry, typography, lifecycle, transport, installation and package identity. |
 | Native iOS | [Local iOS scope](ATF_iOSDelivery.md) · [Native guide](../../ios/README.md) | Simulator staging, installation and tests. Signing and distribution remain parked. |
-| Shared libraries | [Library contracts and ownership](../../lib/README.md) · [Integration contract](ATF_Integration.md) | Producer and consumer responsibilities, adapters, binary identity and synchronization. |
+| Shared libraries | [Library contracts and ownership](../../lib/README.md) · [Integration workflow](#library-integration) | Producer and consumer responsibilities, adapters, binary identity and synchronization. |
 | Release history | [Release retention](ATF_ReleaseRetention.md) | Local candidate, publication and retirement of older versions. |
 
 ## Responsibilities
@@ -26,10 +26,11 @@ flowchart LR
     LIB -->|exposes| API["Public contract"]
     ADAPTER["Whist consumer"] -->|consumes| API
     CHECK["Local acceptance"] -->|checks| LIB
+    CHECK -->|exercises| ADAPTER
 ```
 
 <details>
-<summary><strong>Legend: separate implementation and acceptance</strong></summary>
+<summary><strong>Legend — producer and consumer responsibilities</strong></summary>
 
 - The producer qualifies implementation and native tests.
 - Whist verifies delivered bytes and the contracts it consumes. On-device interaction has its own acceptance checks.
@@ -46,6 +47,20 @@ flowchart LR
 | Governance Kit | Reusable documentation and source checks | Whist owns its scope, policy and JUnit acceptance. [Governance Kit guide](../../lib/README.Governance.md) |
 
 Console and Mock do not depend on Reporting, Validation or application modules. The published POM fixes the dependence of the library, independent of the local reactor version.
+
+<a id="library-integration"></a>
+<a id="integration-limit"></a>
+<a id="principles"></a>
+
+## Integration workflow
+
+1. Identify the public API consumed and the dependency declared in the POM.
+2. Use the published API types in the adapter and keep the game semantics with its owner.
+3. Check an accepted case and an expected rejection using an independent consumer oracle.
+4. Reconcile API changes with the configuration, loaded binary and affected adapters.
+5. Route shared changes through [feedback](../feedback/README.md) and the [library source note](../../lib/README.md#shared-library-source). Qualify the contract Whist consumes against the delivered artifact.
+
+The [publication audit](../testing/reporting/ATF_Audit.md) and the domain checks supply their own oracles.
 
 ## Identity and integrity
 
@@ -68,6 +83,19 @@ Console and Mock do not depend on Reporting, Validation or application modules. 
 
 Negative evidence builds identifiable synthetic artifacts. Physical acceptance uses real JARs and does not replace them with locally compiled production classes.
 
+<a id="library-guide-verification"></a>
+<a id="verification-of-examples-in-guides"></a>
+
+### Run the library examples
+
+`LibraryReadmeExamplesIntegrationTest` compiles the Java snippets from the five library guides with the physical JARs from `lib` first on the classpath. Each invocation uses its own temporary directory. The controls check compiler rejection and observable results.
+
+Run the check from a complete isolated copy with JDK 21 and the [configured Maven repository](../../scripts/README.md#preconditions-after-entry).
+
+```powershell
+mvn -B -pl atf-tests -am '-Dtest=LibraryReadmeExamplesIntegrationTest' '-Dsurefire.failIfNoSpecifiedTests=false' test
+```
+
 ## Construction and update
 
 | Activity | Contract |
@@ -76,4 +104,11 @@ Negative evidence builds identifiable synthetic artifacts. Physical acceptance u
 | Development environment | The root POM and the Maven settings define the same dependencies; Kit is explicitly declared for the JUnit adapter that requires it. |
 | Update | Identify the candidate, verify the API and establish local acceptance independently; Android scenarios also require a reserved device and declared initial state. |
 
-[Integration of APIs](ATF_Integration.md) · [Test architecture](../testing/execution/ATF_Architecture.md) · [Feedback owners](../feedback/README.md)
+<a id="isolated-snapshot-identity"></a>
+<a id="concurrent-changes"></a>
+
+### Isolated snapshot identity
+
+Record the isolated source copy, configuration and loaded library bytes together. Later checkout changes qualify against their own snapshot. Compare JAR and POM bytes even when the version label matches.
+
+[Integration module](../../atf-tests/README.md) · [Test architecture](../testing/execution/ATF_Architecture.md) · [Publication of results](../testing/reporting/README.md)

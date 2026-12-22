@@ -37,7 +37,7 @@ flowchart LR
 
 - [Native table evidence](evidence/qualification.json)
 - [Shared UI verification requirements](../../whist-lab-app/atf-card-table-ui/README.md#native-table-verification)
-- [Remaining consumer acceptance](../../docs/feedback/platform/ATF_CardUi_Extraction.md#priorities-and-closing-conditions)
+- [Remaining consumer acceptance](../../docs/feedback/platform/README.md#shared-card-interface)
 
 <a id="rentz-native-header-autogame"></a>
 

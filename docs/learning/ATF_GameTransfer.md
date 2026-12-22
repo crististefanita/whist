@@ -123,7 +123,7 @@ For pure range mechanism, from the project root, with Node.js available:
 node --test whist-lab-app/ai-lab/tools/qualification/half-open-interval.test.mjs
 ```
 
-[Kite contracts](../../lib/README.TestKit.md#purpose-and-integration) and [acceptance of library guides](../platform/ATF_Integration.md#verification-of-examples-in-guides) check other reusable parts. The register, arena and corpus have their own Whist tests; their passage does not qualify for a new field.
+[Kit contracts](../../lib/README.TestKit.md#purpose-and-integration) and [library guide verification](../platform/README.md#library-guide-verification) check the reusable parts. For another game, qualify the registry, arena and corpus with tests for that domain.
 
 Starting components for another game requires contract, observation projection and defined oracle. Starting training requires additional validated offline loop and separate data; connecting to the interface requires identified product and resource control, according to the [test strategy](../testing/README.md).
 

@@ -142,7 +142,7 @@ ATF root. The export uses the libraries/card-table-ui directory from the externa
 
 Compare the source build and the pinned consumer package on identical inputs. Retain the exact AAR or JAR, its input manifest and the consumer’s verdict with the package identity.
 
-The [display matrix](../../docs/testing/components/ATF_DisplayComponents.md) covers component observations. [Shared interface feedback](../../docs/feedback/platform/ATF_CardUi_Extraction.md#priorities-and-closing-conditions) lists the remaining native acceptance.
+The [display matrix](../../docs/testing/components/ATF_DisplayComponents.md) covers component observations. [Shared interface feedback](../../docs/feedback/platform/README.md#shared-card-interface) lists the remaining native acceptance.
 
 ## Achievements
 
@@ -185,7 +185,7 @@ The game transmits the legal cards and activates the clue when the player can mo
 - The POM keeps the Kotlin runtime automatically added by the toolchain, already present in the application reference [Kotlin integrated into AGP](https://developer.android.com/build/migrate-to-built-in-kotlin) and [standard dependence](https://kotlinlang.org/docs/gradle-configure-project.html) explains this contribution.
 - Admission Face SHA-256, the content of the AAR, manifest and dependencies before the consumer's building. Local publication does not close the consumer's acceptance of the IU.
 
-[Whist app](../app/src/main/java/ro/whistlab/app/README.md) · [Component strategy](../../docs/testing/components/ATF_DisplayComponents.md) · [Withdrawal remaining](../../docs/feedback/platform/ATF_CardUi_Extraction.md)
+[Whist app](../app/src/main/java/ro/whistlab/app/README.md) · [Component strategy](../../docs/testing/components/ATF_DisplayComponents.md) · [Remaining consumer checks](../../docs/feedback/platform/README.md#shared-card-interface)
 
 ## Shared menu and history adapters
 
