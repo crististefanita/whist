@@ -13,7 +13,7 @@ Whist livrează un APK Android și o aplicație de browser. Verificarea aplicaț
 | APK Android | [Livrarea Android](ATF_AndroidDelivery.md) · [Verificarea accesului anonim](ATF_AndroidDelivery.md#accesul-anonim-și-ruta-publică) | Build, publicare, instalare, salvări și diagnosticul HTTP 404. |
 | Aplicație Web | [Prezentarea browserului](ATF_BrowserPresentation.md) · [Modulul de browser](../../atf-ui-browser/README.md) | Geometrie adaptivă, tipografie, ciclu de viață, transport, instalare și identitatea pachetului. |
 | iOS nativ | [Perimetrul iOS local](ATF_iOSDelivery.md) · [Ghidul nativ](../../ios/README.md) | Pregătire, instalare și teste în simulator. Semnarea și distribuția rămân suspendate. |
-| Biblioteci comune | [Contractele bibliotecilor](../../lib/README.md) · [Integrarea API-urilor](ATF_Integration.md) | Responsabilitățile producătorului și ale consumatorului, adaptoare, identitate binară și sincronizare. |
+| Biblioteci comune | [Contractele bibliotecilor](../../lib/README.md) · [Fluxul de integrare](#library-integration) | Responsabilitățile producătorului și ale consumatorului, adaptoare, identitate binară și sincronizare. |
 | Istoricul livrărilor | [Retenția release-urilor](ATF_ReleaseRetention.md) | Candidatul local, publicarea și retragerea versiunilor mai vechi. |
 
 ## Responsabilități
@@ -26,10 +26,11 @@ flowchart LR
     LIB -->|expune| API["Contract public"]
     ADAPTER["Consumatorul Whist"] -->|consumă| API
     CHECK["Acceptanță locală"] -->|verifică| LIB
+    CHECK -->|exersează| ADAPTER
 ```
 
 <details>
-<summary><strong>Legendă: implementare și acceptanță separate</strong></summary>
+<summary><strong>Legendă — responsabilitățile producătorului și consumatorului</strong></summary>
 
 - Producătorul califică implementarea și testele native.
 - Whist verifică octeții livrați și contractele pe care le consumă. Interacțiunea pe dispozitiv are verificări de acceptare proprii.
@@ -46,6 +47,20 @@ flowchart LR
 | Governance Kit | Verificări reutilizabile de documentație și surse | Whist deține perimetrul, politica și acceptanța JUnit. [Ghidul Governance Kit](../../lib/README.Governance.md) |
 
 Console și Mock nu depind de Reporting, Validation sau modulele aplicației. POM-ul publicat fixează dependențele bibliotecii, independent de versiunea reactorului local.
+
+<a id="library-integration"></a>
+<a id="limita-de-integrare"></a>
+<a id="principii"></a>
+
+## Fluxul de integrare
+
+1. Identifică API-ul public folosit și dependența declarată în POM.
+2. Folosește tipurile API-ului publicat în adaptor și păstrează semantica jocului la componenta responsabilă.
+3. Verifică un caz acceptat și un refuz așteptat cu un oracol independent al consumatorului.
+4. Verifică împreună schimbarea API-ului, configurația, binarul încărcat și adaptoarele afectate.
+5. Direcționează modificările comune prin [feedback](../feedback/README.md) și [nota despre sursa bibliotecilor](../../lib/README.md#shared-library-source). Califică API-ul folosit de Whist pe artefactul livrat.
+
+[Auditul publicării](../testing/reporting/ATF_Audit.md) și verificările de domeniu au oracole proprii.
 
 ## Identitate și integritate
 
@@ -68,6 +83,19 @@ Console și Mock nu depind de Reporting, Validation sau modulele aplicației. PO
 
 Probele negative construiesc artefacte sintetice identificabile. Acceptanța fizică folosește JAR-urile reale și nu le înlocuiește cu clasele de producție compilate local.
 
+<a id="library-guide-verification"></a>
+<a id="verificarea-exemplelor-din-ghiduri"></a>
+
+### Rularea exemplelor din ghiduri
+
+`LibraryReadmeExamplesIntegrationTest` compilează fragmentele Java din cele cinci ghiduri cu JAR-urile fizice din `lib` primele în classpath. Fiecare invocare folosește un director temporar propriu. Controalele verifică refuzul compilării și rezultatele observabile.
+
+Rulează verificarea dintr-o copie izolată completă, cu JDK 21 și [depozitul Maven configurat](../../scripts/README.md#precondiții-după-intrare).
+
+```powershell
+mvn -B -pl atf-tests -am '-Dtest=LibraryReadmeExamplesIntegrationTest' '-Dsurefire.failIfNoSpecifiedTests=false' test
+```
+
 ## Construire și actualizare
 
 | Activitate | Contract |
@@ -76,4 +104,11 @@ Probele negative construiesc artefacte sintetice identificabile. Acceptanța fiz
 | Mediu de dezvoltare | POM-ul rădăcină și setările Maven definesc aceleași dependențe; Kit se declară explicit pentru adaptorul JUnit care îl necesită. |
 | Actualizare | Candidat identificat, verificarea API-ului și acceptanță locală independentă; scenariile Android cer separat dispozitiv și stare inițială declarate. |
 
-[Integrarea API-urilor](ATF_Integration.md) · [Arhitectura testării](../testing/execution/ATF_Architecture.md) · [Rutarea responsabilităților](../feedback/README.md)
+<a id="isolated-snapshot-identity"></a>
+<a id="modificări-concurente"></a>
+
+### Identitatea instantaneului izolat
+
+Înregistrează împreună copia izolată a sursei, configurația și octeții bibliotecilor încărcate. Schimbările ulterioare se verifică pe un instantaneu propriu. Compară octeții JAR și POM chiar când eticheta versiunii coincide.
+
+[Modulul de integrare](../../atf-tests/README.md) · [Arhitectura testării](../testing/execution/ATF_Architecture.md) · [Publicarea rezultatelor](../testing/reporting/README.md)

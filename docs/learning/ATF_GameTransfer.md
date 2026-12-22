@@ -123,7 +123,7 @@ Pentru mecanismul pur de intervale, din rădăcina proiectului, cu Node.js dispo
 node --test whist-lab-app/ai-lab/tools/qualification/half-open-interval.test.mjs
 ```
 
-[Contractele Kitului](../../lib/README.TestKit.md#scope-și-integrare) și [acceptanța ghidurilor de bibliotecă](../platform/ATF_Integration.md#verificarea-exemplelor-din-ghiduri) verifică alte părți reutilizabile. Registrul, arena și corpusul au propriile teste Whist; trecerea lor nu califică un domeniu nou.
+[Contractele Kitului](../../lib/README.TestKit.md#scope-și-integrare) și [verificarea ghidurilor de bibliotecă](../platform/README.md#library-guide-verification) verifică părțile reutilizabile. Pentru alt joc, califică registrul, arena și corpusul cu teste pentru acel domeniu.
 
 Începerea componentelor pentru alt joc cere contractul, proiecția observației și oracolul definite. Începerea antrenării cere suplimentar bucla offline validată și date separate; conectarea la interfață cere produs identificat și controlul resursei, conform [strategiei de testare](../testing/README.md).
 

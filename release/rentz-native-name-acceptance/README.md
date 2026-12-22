@@ -44,4 +44,4 @@ Traseul Rentz prin tastatura standard acoperă tastarea obișnuită cu litere la
 - [Recipisa calificării native](evidence/cold-restart-and-keyboard.json)
 - [Recipisa editării și redeschiderii inițiale](evidence/qualification.json)
 - [Contractul UI Android comun](../../whist-lab-app/atf-card-table-ui/README.md)
-- [Verificările active ale consumatorilor](../../docs/feedback/platform/ATF_CardUi_Extraction.md#priorități-și-condiții-de-închidere)
+- [Verificările active ale consumatorilor](../../docs/feedback/platform/README.md#shared-card-interface)

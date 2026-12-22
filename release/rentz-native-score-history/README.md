@@ -37,7 +37,7 @@ flowchart LR
 
 - [Recipisa istoricului nativ](evidence/qualification.json)
 - [Contractul widgeturilor de scor și istoric](../../whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/score/README.md#rentz-native-history)
-- [Acceptanța rămasă la consumatori](../../docs/feedback/platform/ATF_CardUi_Extraction.md#priorități-și-condiții-de-închidere)
+- [Acceptanța rămasă la consumatori](../../docs/feedback/platform/README.md#shared-card-interface)
 
 <a id="rentz-native-history-scroll-focus"></a>
 

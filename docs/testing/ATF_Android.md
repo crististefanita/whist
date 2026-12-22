@@ -104,7 +104,7 @@ flowchart LR
 
 O probă acoperă profilul, limba și numărul de locuri înregistrate. Păstrează încercarea eșuată și reia doar observația rămasă.
 
-[Feedback Android](../feedback/platform/ATF_Android.md) · [Feedback UI comun](../feedback/platform/ATF_CardUi_Extraction.md) · [Dovezi de release](../../artifacts/README.md)
+[Feedback Android](../feedback/platform/ATF_Android.md) · [Feedback UI comun](../feedback/platform/README.md#shared-card-interface) · [Dovezi de release](../../artifacts/README.md)
 
 ## Profil, istoric, clasamente și serii
 

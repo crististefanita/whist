@@ -27,7 +27,7 @@ flowchart LR
 
 ## Rezultate
 
-- Fiecare mărime de mână folosește 40 de trasee înregistrate cu aceleași opt seeduri deja expuse și 16 distribuții distincte.
+- Fiecare rulare folosește 40 de trasee înregistrate cu aceleași opt seeduri deja expuse. Probele folosesc 16 distribuții distincte pentru fiecare mărime până la șapte cărți și 32 la opt cărți.
 - Oracolul a verificat 60.416 acțiuni legale în 128 de partide. JVM a reprodus deciziile Normal și scorurile complete.
 - Controalele au respins rezultate de levată, prefixe publice și valori ale suportului efectiv alterate.
 
@@ -43,12 +43,15 @@ Tabelul cuprinde pozițiile cu licitații anterioare. Masa Normal folosește pat
 | Șase cărți | Mixtă | 192 | 0,21194 | 0,21150 | +0,00044 | [−0,00510, +0,00721] |
 | <a id="seven-card-calibration"></a>[Șapte cărți, mâinile 10 și 15](evidence/seven-card-qualification.json) | Normal | 48 | 0,22425 | 0,22795 | −0,00371 | [−0,00904, +0,00140] |
 | Șapte cărți | Mixtă | 192 | 0,23637 | 0,23936 | −0,00299 | [−0,00763, +0,00121] |
+| <a id="eight-card-calibration"></a>[Opt cărți, mâinile 11–14](evidence/eight-card-qualification.json) | Normal | 96 | 0,20370 | 0,21023 | −0,00653 | [−0,0124443, +0,0000016] |
+| Opt cărți | Mixtă | 384 | 0,26424 | 0,26557 | −0,00133 | [−0,00407, +0,00140] |
 
-- Toate cele 80 de perechi de estimări dinaintea primei licitații au coincis cu controlul neutru la fiecare mărime de mână.
+- Înainte de prima licitație, toate perechile de estimări au coincis cu controlul neutru. Comparația a folosit 80 de perechi pentru fiecare mărime până la șapte cărți și 160 la opt cărți.
 - Patru cărți. Intervalele pentru mâna 7 și pentru licitatorul Normal la masa mixtă includ zero. Medianele au fost de 64 de eșantioane pentru Hard și 32 pentru controlul neutru, cu oprirea anticipată din producție.
 - Cinci cărți. Ambele intervale includ zero. Medianele au fost de 64 de eșantioane pentru Hard și 48 pentru controlul neutru la ambele mese, cu oprirea anticipată din producție.
 - Șase cărți. Hard a avut un scor mai slab decât controlul neutru la masa cu patru politici Normal. Intervalul pentru masa mixtă include zero. Ambele rezultate descriu eșantionul de dezvoltare refolosit.
 - Șapte cărți. Hard a avut un scor Brier observat mai mic la ambele mese. Ambele intervale descriptive includ zero.
+- Opt cărți. Cele 640 de perechi acoperă toate cele patru mâini de opt cărți. Hard a avut un scor Brier observat mai mic la ambele mese, iar ambele intervale descriptive includ zero.
 
 ### Dovezi rămase
 

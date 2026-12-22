@@ -135,6 +135,23 @@ Capturile PNG originale au furnizat 38 de măsurători ale fețelor, marginilor 
 - [Dovada geometriei la patru locuri](evidence/native-table-geometry.json)
 - [Verificările comune ale mesei native](../../whist-lab-app/atf-card-table-ui/README.md#native-table-verification)
 
+<a id="rentz-five-six-native-layouts"></a>
+
+### Rentz la cinci și șase locuri
+
+APK-ul Rentz 0.36.6 semnat, cu AAR 0.3, a rulat prima mână de Levate pe profilul standard Android API 28, în engleză, cu text la 100%.
+
+| Locuri | Mâna de deschidere | Cartea depusă | Cărți înainte de mutare → tura următoare |
+|---:|---|---|---|
+| 5 | 1/40 | 6♠ | 8 → 7 |
+| 6 | 1/48 | 3♠ | 8 → 7 |
+
+- Ancorele locurilor au rămas fixe în timpul mutării legale și până la următoarea tură a jucătorului. Centrul mesei și celulele levatei au coincis cu planul calculat cu biblioteca fixată și adaptorul Rentz.
+- Planul prevede fețe de 138 × 193 px și spații orizontale de 183–187 px între celulele levatei. Cele 15 mostre din capturi acoperă nouă fețe depuse și șase fețe din mână. La șase locuri, spațiul dintre fețele de pe rândurile ocupate a fost de 11 px.
+- În celulele măsurate, fața cărții se retrage cu 17 px spre colțurile de sus și cu 3 px pe linia mediană. Rangurile și simbolurile culorilor au fost lizibile în toate cele șase cadre de joc.
+
+[Dovada nativă Rentz la cinci și șase locuri](evidence/rentz-aar03-native-five-six-seat-geometry.json)
+
 <a id="holdem-five-six-seat-preflight"></a>
 
 ## Hold’em la cinci și șase locuri

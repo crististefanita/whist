@@ -9,7 +9,7 @@ Responsabilul politicilor Whist deține aceste criterii de cercetare și calific
 | Prioritate | Subiect | Stare și criteriu de închidere |
 |---|---|---|
 | P1 | Inferența cărților la 2–8 cărți | Califică inferența comună mai bogată despre comportamentul adversarilor folosind tipare identificate, suport legal, regularizare și loturi independente. Configurația regulilor descrie ponderile limitate ale licitațiilor publice deja folosite. [Inferența comportamentului](../ai/ATF_RulesConfiguration.md#inferența-comportamentului) |
-| P1 | Interpretarea probabilităților | Calibrează pe jocuri înregistrate independent și extinde probele de dezvoltare la opt cărți și la politicile adverse rămase. [Calibrările din dezvoltare](../ai/ATF_DecisionModel.md#hard-probability-calibration) · [Admiterea eșantioanelor](../ai/ATF_DecisionModel.md#reproductibilitate-și-limite) |
+| P1 | Interpretarea probabilităților | Calibrează pe jocuri înregistrate independent și califică politicile adverse rămase. [Calibrările din dezvoltare](../ai/ATF_DecisionModel.md#hard-probability-calibration) · [Admiterea eșantioanelor](../ai/ATF_DecisionModel.md#reproductibilitate-și-limite) |
 | P1 | Cost pe dispozitivul țintă | Măsoară latența și consumul pe un profil Android identificat. [Măsurători și bugete JVM](../ai/ATF_CostQualification.md) |
 | P1 | Forță strategică | Confirmă forța strategică pe distribuții rezervate admise și politici adverse reprezentative, cu rezultate pe loc și rol. [Evaluare offline](../learning/README.md#interpretare) |
 

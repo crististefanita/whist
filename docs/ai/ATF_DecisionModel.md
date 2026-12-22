@@ -177,6 +177,6 @@ Calificarea pe poziții generate la patru jucători consemnează legalitatea dis
 |---|---|
 | [O carte](../../release/hard-one-card-calibration/README.md) | 256 de distribuții fixate, cu Normal, cu o regulă independentă după rang și atu și cu Hard la toate locurile. |
 | [Două cărți](../../release/hard-two-card-calibration/README.md) și [trei cărți](../../release/hard-three-card-calibration/README.md) | Câte 256 de distribuții de dezvoltare cu Normal din producție. |
-| [Patru cărți](../../release/hard-four-card-calibration/README.md#four-card-calibration) · [Cinci cărți](../../release/hard-four-card-calibration/README.md#five-card-calibration) · [Șase cărți](../../release/hard-four-card-calibration/README.md#six-card-calibration) · [Șapte cărți](../../release/hard-four-card-calibration/README.md#seven-card-calibration) | Simulări înregistrate la mese Normal și mixte, cu aceleași opt seeduri deja expuse. |
+| [Patru cărți](../../release/hard-four-card-calibration/README.md#four-card-calibration) · [Cinci cărți](../../release/hard-four-card-calibration/README.md#five-card-calibration) · [Șase cărți](../../release/hard-four-card-calibration/README.md#six-card-calibration) · [Șapte cărți](../../release/hard-four-card-calibration/README.md#seven-card-calibration) · [Opt cărți](../../release/hard-four-card-calibration/README.md#eight-card-calibration) | Simulări înregistrate la mese Normal și mixte, cu aceleași opt seeduri deja expuse. |
 
 [Criteriile de calificare rămase](../feedback/ATF_Ai.md#lacune-și-limite-de-calificare)

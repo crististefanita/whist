@@ -142,7 +142,7 @@ Din rădăcina ATF. Exportul folosește directorul libraries/card-table-ui din d
 
 Comparați buildul din sursă cu pachetul fixat de consumator pe aceleași intrări. Păstrați AAR-ul sau JAR-ul exact, manifestul intrărilor și verdictul consumatorului împreună cu identitatea pachetului.
 
-[Matricea afișajului](../../docs/testing/components/ATF_DisplayComponents.md) acoperă observațiile de componentă. [Feedbackul pentru interfața comună](../../docs/feedback/platform/ATF_CardUi_Extraction.md#priorități-și-condiții-de-închidere) enumeră verificările native rămase.
+[Matricea afișajului](../../docs/testing/components/ATF_DisplayComponents.md) acoperă observațiile de componentă. [Feedbackul pentru interfața comună](../../docs/feedback/platform/README.md#shared-card-interface) enumeră verificările native rămase.
 
 ## Realizări
 
@@ -185,7 +185,7 @@ Jocul transmite cărțile legale și activează indiciul când jucătorul poate 
 - POM-ul păstrează runtime-ul Kotlin adăugat automat de toolchain, deja prezent în aplicația reper. [Kotlin integrat în AGP](https://developer.android.com/build/migrate-to-built-in-kotlin) și [dependența standard](https://kotlinlang.org/docs/gradle-configure-project.html) explică această contribuție.
 - Admiterea confruntă SHA-256, conținutul AAR, manifestul și dependențele înaintea build-ului consumatorului. Publicarea locală nu închide acceptanța UI a consumatorului.
 
-[Aplicația Whist](../app/src/main/java/ro/whistlab/app/README.md) · [Strategia componentelor](../../docs/testing/components/ATF_DisplayComponents.md) · [Extragerea rămasă](../../docs/feedback/platform/ATF_CardUi_Extraction.md)
+[Aplicația Whist](../app/src/main/java/ro/whistlab/app/README.md) · [Strategia componentelor](../../docs/testing/components/ATF_DisplayComponents.md) · [Verificări rămase la consumatori](../../docs/feedback/platform/README.md#shared-card-interface)
 
 ## Adaptoare comune pentru meniu și istoric
 

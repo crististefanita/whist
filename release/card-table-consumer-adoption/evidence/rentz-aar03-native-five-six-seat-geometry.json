@@ -1,0 +1,1224 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SCOPED",
+  "feedbackRefs": {
+    "main": "032ff565148c027afea0eb8083164604b1d5d40e",
+    "main_RO": "bf73ab48316b6ec2ac406dae3bd6c77114018026"
+  },
+  "criterion": "UI-01 / UIX01–UIX02 native Rentz five- and six-seat anchors and card rendering during ordinary play",
+  "scope": "Five and six seats on published Rentz 0.36.6+AAR 0.3. Started a normal eight-card Tricks hand on each profile, played one legal card manually and observed the following local turn.",
+  "apk": {
+    "status": "PASS",
+    "provenance": "published-signed-apk",
+    "version": "v0.36.6",
+    "applicationId": "ro.rentzlab.app",
+    "versionCode": 46,
+    "sha256": "1f02770e65e8a18032f5e0e00c790bab391c2e5e16c4051c78ff4163f3a3e6ac",
+    "bytes": 970198,
+    "certificateSha256": "81957593fdc2af3c4d9809c8dd46eb8ac26fc7de78402a364e3c98a568e74829",
+    "verifiedV2": true,
+    "sourceCommit": "4dc520892198d150f86f3d3b5a8fb3c7e5ac5db3",
+    "manifestCommit": "8d6f8b0b981747c9de4843669fc5f671b0025224",
+    "manifestBlob": "9dfd25b7b92a10520b9b3593a02dfea75878a90e"
+  },
+  "aar": {
+    "coordinate": "ro.cardtable:card-table-ui:0.3",
+    "sha256": "0e338de4f0625439ab10d742b8ef3349d081e3106bcd5132d1f6d8e4a5120fb4",
+    "gitBlob": "a2c669804c167254c70258712189e86077daec83"
+  },
+  "profile": {
+    "androidApi": 28,
+    "display": "1080x1920@440",
+    "density": 2.75,
+    "fontScale": 1,
+    "appLanguage": "EN",
+    "opponentDifficulty": "Hard (default)"
+  },
+  "coverage": {
+    "seats": [
+      5,
+      6
+    ],
+    "pngXmlBrackets": 8,
+    "gameFrameBrackets": 6,
+    "stockSetupFrameBrackets": 2,
+    "originalRasterRegions": 15,
+    "trickFaces": 9,
+    "handFanEdges": 6,
+    "independentBoardAndInnerFaceChecks": "PASS",
+    "ownerInventoryRestoredForBoth": true,
+    "emulatorLeaseReleasedForBoth": true
+  },
+  "drawing": {
+    "trickFaceSizePx": [
+      138,
+      193
+    ],
+    "trickCellHeightPx": 198,
+    "trickCenterBoundsPx": [
+      56,
+      626,
+      1024,
+      1022
+    ],
+    "humanTrickCellBoundsPx": [
+      471,
+      824,
+      609,
+      1022
+    ],
+    "roundedTopPaperInsetPx": [
+      17,
+      17
+    ],
+    "midlinePaperInsetPx": [
+      3,
+      3
+    ],
+    "horizontalCellGapsPxRange": [
+      183,
+      187
+    ],
+    "sixSeatRasterVerticalPaperGapPx": 11,
+    "method": "Read original PNG pixels inside matched Android accessibility rectangles, then read the visible labels, ranks and suits in those same unmodified captures."
+  },
+  "sourceAuthority": {
+    "status": "PASS",
+    "consumerCommit": "4dc520892198d150f86f3d3b5a8fb3c7e5ac5db3",
+    "producerCommit": "5d41b45b40c11dad541ac2fd46df8c38c4b21cb7",
+    "aar": {
+      "path": "rentz-lab-app/ui-library/ro/cardtable/card-table-ui/0.3/card-table-ui-0.3.aar",
+      "blob": "a2c669804c167254c70258712189e86077daec83",
+      "sha256": "0e338de4f0625439ab10d742b8ef3349d081e3106bcd5132d1f6d8e4a5120fb4"
+    },
+    "core": {
+      "path": "rentz-lab-app/ui-library/ro/cardtable/card-table-core/0.3/card-table-core-0.3.jar",
+      "blob": "ab8e526d9d081d3cde3a4bd10ac1891761514380",
+      "sha256": "54e39de0015d0af63b72bfbb7a99139930e59591abf6b9ac099c9c4f956b34fc"
+    },
+    "consumerSources": [
+      {
+        "path": "rentz-lab-app/app/src/main/java/ro/rentzlab/app/ui/table/RentzCardSpace.java",
+        "blob": "867fb7028513077a845834998be234dd9295fa39",
+        "sha256": "0e973f4b60faba2d3d11ce979f612c2eb4e19506b53612586eb4db6a2c276b3e"
+      },
+      {
+        "path": "rentz-lab-app/app/src/main/java/ro/rentzlab/app/ui/table/RentzCardBoard.java",
+        "blob": "760912f39761197ff1ae327d13ce5064aa19251d",
+        "sha256": "e775ab1ddebf885554afa49dfb62916c8b91605399b0d82cf571b8460012bd5e"
+      },
+      {
+        "path": "rentz-lab-app/app/src/main/java/ro/rentzlab/app/ui/table/RentzTablePanel.java",
+        "blob": "c50c97795b2aef3ed642d594fff53c1f37f92d18",
+        "sha256": "fa275aa0f94aa305739fdd5690aece010646b581ac5138f3528406311d6ac422"
+      },
+      {
+        "path": "rentz-lab-app/app/src/main/java/ro/rentzlab/app/ui/window/WindowContent.java",
+        "blob": "8ab092673fc13382fc0a07204604ecddf5812bcb",
+        "sha256": "a768916b17fa616107c631ff30e42b6da8bfe15315881a574b9effd76cdbe6e4"
+      }
+    ],
+    "packagedDrawing": [
+      {
+        "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/cards/CardFaceDrawable.java",
+        "blob": "eeeca27607612beb8670c69116a42af552d856d9"
+      },
+      {
+        "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/table/android/PlayedCardsView.java",
+        "blob": "b4200dbdcff24ba87a9d9f83e89218d5ad3e78ec"
+      }
+    ],
+    "directArtifactReads": true,
+    "adapterInputs": "Observed board rectangle and common seat height; packaged core and exact pinned Rentz adapter compute all seat anchors and card cells at 2.75 density."
+  },
+  "cases": [
+    {
+      "seats": 5,
+      "profile": {
+        "language": "EN",
+        "androidApi": 28,
+        "display": "1080x1920@440",
+        "fontScale": 1
+      },
+      "sourceRun": "native-rentz-large-table",
+      "ownerRestored": true,
+      "leaseReleased": true,
+      "beforeAfterAppPid": 20297,
+      "leaseTestUser": 14,
+      "board": [
+        56,
+        204,
+        1024,
+        1463
+      ],
+      "center": [
+        56,
+        626,
+        1024,
+        1022
+      ],
+      "seatBounds": [
+        {
+          "anchor": "SOUTH",
+          "name": "You",
+          "region": [
+            419,
+            1181,
+            661,
+            1386
+          ],
+          "frame": [
+            419,
+            1222,
+            661,
+            1386
+          ],
+          "trickCell": [
+            471,
+            824,
+            609,
+            1022
+          ]
+        },
+        {
+          "anchor": "SOUTH_WEST",
+          "name": "Luca",
+          "region": [
+            56,
+            1181,
+            298,
+            1386
+          ],
+          "frame": [
+            56,
+            1222,
+            298,
+            1386
+          ],
+          "trickCell": [
+            150,
+            824,
+            288,
+            1022
+          ]
+        },
+        {
+          "anchor": "NORTH_WEST",
+          "name": "Iris",
+          "region": [
+            56,
+            263,
+            298,
+            468
+          ],
+          "frame": [
+            56,
+            304,
+            298,
+            468
+          ],
+          "trickCell": [
+            309,
+            626,
+            447,
+            824
+          ]
+        },
+        {
+          "anchor": "NORTH_EAST",
+          "name": "Alex",
+          "region": [
+            782,
+            263,
+            1024,
+            468
+          ],
+          "frame": [
+            782,
+            304,
+            1024,
+            468
+          ],
+          "trickCell": [
+            634,
+            626,
+            772,
+            824
+          ]
+        },
+        {
+          "anchor": "SOUTH_EAST",
+          "name": "Teo",
+          "region": [
+            782,
+            1181,
+            1024,
+            1386
+          ],
+          "frame": [
+            782,
+            1222,
+            1024,
+            1386
+          ],
+          "trickCell": [
+            793,
+            824,
+            931,
+            1022
+          ]
+        }
+      ],
+      "seatAnchorsUnchangedAcrossLegalPlay": true,
+      "openingHand": 8,
+      "remainingHand": 7,
+      "playerCard": "6♠",
+      "playerCell": [
+        471,
+        824,
+        609,
+        1022
+      ],
+      "playerFollowingTurnHasLegalInput": true,
+      "plan": {
+        "columns": 3,
+        "rows": 2,
+        "regionGapPx": 3,
+        "seatTurnBadgeReservePx": 41,
+        "faceSizePx": [
+          138,
+          193
+        ],
+        "horizontalCellGapsPx": [
+          187,
+          183,
+          184
+        ],
+        "cellHeightPx": 198
+      },
+      "frames": {
+        "setup": {
+          "path": "uix01-rentz-native-large-table/native-rentz-large-table/five-setup.png",
+          "window": 65,
+          "captureNanoseconds": [
+            11491683353062,
+            11491685181082,
+            11492281467592,
+            11492412689492
+          ],
+          "sha256": {
+            ".xml": "bc9e08a2b92822c2b3581697f4a27c9750b17026bdb2b11e88fa52cab128e1f7",
+            "-after.xml": "673ef030fc95ad5c7b312ef41af4344fea54a6433aacbd6a80015fceb3d2f402",
+            ".png": "1f4596933bf9f40e61f8d2cbb1c2400067d8594361cb430f2e1810980ebb2314"
+          }
+        },
+        "table-before": {
+          "path": "uix01-rentz-native-large-table/native-rentz-large-table/five-table-before.png",
+          "window": 65,
+          "captureNanoseconds": [
+            11495683430602,
+            11495684104372,
+            11495755395222,
+            11495760641522
+          ],
+          "sha256": {
+            ".xml": "d0741a3344f9d8c3bc398f02a0bbfb2e01b5cd1ae4eec2e4c3a0de8d0fa1d569",
+            "-after.xml": "74f11f7272043cc3d8c173fd1b5f1a91cadaebcf8f286297048e65b90c4cae20",
+            ".png": "ec2cd64a9e450ff2dba05a7ec9f889f35b4a911b53a41e228738adee607b54dd"
+          },
+          "stablePlayedCards": [],
+          "hand": [
+            {
+              "card": "6♠",
+              "rectangle": [
+                58,
+                1463,
+                171,
+                1782
+              ],
+              "legal": true
+            },
+            {
+              "card": "7♠",
+              "rectangle": [
+                171,
+                1463,
+                284,
+                1782
+              ],
+              "legal": true
+            },
+            {
+              "card": "9♠",
+              "rectangle": [
+                284,
+                1463,
+                397,
+                1782
+              ],
+              "legal": true
+            },
+            {
+              "card": "10♠",
+              "rectangle": [
+                397,
+                1463,
+                510,
+                1782
+              ],
+              "legal": true
+            },
+            {
+              "card": "A♥",
+              "rectangle": [
+                510,
+                1463,
+                623,
+                1782
+              ],
+              "legal": true
+            },
+            {
+              "card": "9♣",
+              "rectangle": [
+                623,
+                1463,
+                736,
+                1782
+              ],
+              "legal": true
+            },
+            {
+              "card": "A♣",
+              "rectangle": [
+                736,
+                1463,
+                849,
+                1782
+              ],
+              "legal": true
+            },
+            {
+              "card": "7♦",
+              "rectangle": [
+                849,
+                1463,
+                1022,
+                1782
+              ],
+              "legal": true
+            }
+          ]
+        },
+        "table-played": {
+          "path": "uix01-rentz-native-large-table/native-rentz-large-table/five-table-played.png",
+          "window": 65,
+          "captureNanoseconds": [
+            11497386584412,
+            11497389053812,
+            11497468963002,
+            11497474315142
+          ],
+          "sha256": {
+            ".xml": "7cbc749d1b945d12fd47f263ab9e1a97d76ee8142d93777e59d53925cbc722bf",
+            "-after.xml": "53e6555832511a28227b8c79428850db304da5fb1f5aff92312ccfb78c7f020d",
+            ".png": "9d638c0df4b95938f74502d8b04c0af59a90b589d5dba5c7bc236d94b94fa645"
+          },
+          "stablePlayedCards": [
+            {
+              "name": "Luca",
+              "card": "J♠",
+              "rectangle": [
+                150,
+                824,
+                288,
+                1022
+              ],
+              "face": [
+                150,
+                827,
+                288,
+                1020
+              ]
+            },
+            {
+              "name": "You",
+              "card": "6♠",
+              "rectangle": [
+                471,
+                824,
+                609,
+                1022
+              ],
+              "face": [
+                471,
+                827,
+                609,
+                1020
+              ]
+            }
+          ],
+          "hand": [
+            {
+              "card": "7♠",
+              "rectangle": [
+                81,
+                1463,
+                205,
+                1782
+              ],
+              "legal": false
+            },
+            {
+              "card": "9♠",
+              "rectangle": [
+                205,
+                1463,
+                329,
+                1782
+              ],
+              "legal": false
+            },
+            {
+              "card": "10♠",
+              "rectangle": [
+                329,
+                1463,
+                453,
+                1782
+              ],
+              "legal": false
+            },
+            {
+              "card": "A♥",
+              "rectangle": [
+                453,
+                1463,
+                577,
+                1782
+              ],
+              "legal": false
+            },
+            {
+              "card": "9♣",
+              "rectangle": [
+                577,
+                1463,
+                701,
+                1782
+              ],
+              "legal": false
+            },
+            {
+              "card": "A♣",
+              "rectangle": [
+                701,
+                1463,
+                825,
+                1782
+              ],
+              "legal": false
+            },
+            {
+              "card": "7♦",
+              "rectangle": [
+                825,
+                1463,
+                998,
+                1782
+              ],
+              "legal": false
+            }
+          ]
+        },
+        "table-next-turn": {
+          "path": "uix01-rentz-native-large-table/native-rentz-large-table/five-table-next-turn.png",
+          "window": 65,
+          "captureNanoseconds": [
+            11503404810332,
+            11503405657322,
+            11503504257762,
+            11503514062832
+          ],
+          "sha256": {
+            ".xml": "5682055d42440c69ece08dbf391b834d432f73abbf4d4ae48d5fabf4665d29a1",
+            "-after.xml": "e2c1d086f8fcd42f47b00a18c1a013b7bf0ff939c379512e5334315d20179048",
+            ".png": "652ec464d74f3c6a213c1f0f7fbd2e89906555ac34ae518a0b8e52b6e0bfcf07"
+          },
+          "stablePlayedCards": [
+            {
+              "name": "Alex",
+              "card": "9♦",
+              "rectangle": [
+                634,
+                626,
+                772,
+                824
+              ],
+              "face": [
+                634,
+                629,
+                772,
+                822
+              ]
+            },
+            {
+              "name": "Teo",
+              "card": "8♦",
+              "rectangle": [
+                793,
+                824,
+                931,
+                1022
+              ],
+              "face": [
+                793,
+                827,
+                931,
+                1020
+              ]
+            }
+          ],
+          "hand": [
+            {
+              "card": "7♠",
+              "rectangle": [
+                81,
+                1463,
+                205,
+                1782
+              ],
+              "legal": false
+            },
+            {
+              "card": "9♠",
+              "rectangle": [
+                205,
+                1463,
+                329,
+                1782
+              ],
+              "legal": false
+            },
+            {
+              "card": "10♠",
+              "rectangle": [
+                329,
+                1463,
+                453,
+                1782
+              ],
+              "legal": false
+            },
+            {
+              "card": "A♥",
+              "rectangle": [
+                453,
+                1463,
+                577,
+                1782
+              ],
+              "legal": false
+            },
+            {
+              "card": "9♣",
+              "rectangle": [
+                577,
+                1463,
+                701,
+                1782
+              ],
+              "legal": false
+            },
+            {
+              "card": "A♣",
+              "rectangle": [
+                701,
+                1463,
+                825,
+                1782
+              ],
+              "legal": false
+            },
+            {
+              "card": "7♦",
+              "rectangle": [
+                825,
+                1463,
+                998,
+                1782
+              ],
+              "legal": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seats": 6,
+      "profile": {
+        "language": "EN",
+        "androidApi": 28,
+        "display": "1080x1920@440",
+        "fontScale": 1
+      },
+      "sourceRun": "native-rentz-six-fresh",
+      "ownerRestored": true,
+      "leaseReleased": true,
+      "beforeAfterAppPid": 22114,
+      "leaseTestUser": 15,
+      "board": [
+        56,
+        204,
+        1024,
+        1463
+      ],
+      "center": [
+        56,
+        626,
+        1024,
+        1022
+      ],
+      "seatBounds": [
+        {
+          "anchor": "SOUTH",
+          "name": "You",
+          "region": [
+            419,
+            1181,
+            661,
+            1386
+          ],
+          "frame": [
+            419,
+            1222,
+            661,
+            1386
+          ],
+          "trickCell": [
+            471,
+            824,
+            609,
+            1022
+          ]
+        },
+        {
+          "anchor": "SOUTH_WEST",
+          "name": "Eva",
+          "region": [
+            56,
+            1181,
+            298,
+            1386
+          ],
+          "frame": [
+            56,
+            1222,
+            298,
+            1386
+          ],
+          "trickCell": [
+            150,
+            824,
+            288,
+            1022
+          ]
+        },
+        {
+          "anchor": "NORTH_WEST",
+          "name": "Teo",
+          "region": [
+            56,
+            263,
+            298,
+            468
+          ],
+          "frame": [
+            56,
+            304,
+            298,
+            468
+          ],
+          "trickCell": [
+            150,
+            626,
+            288,
+            824
+          ]
+        },
+        {
+          "anchor": "NORTH",
+          "name": "Alex",
+          "region": [
+            419,
+            263,
+            661,
+            468
+          ],
+          "frame": [
+            419,
+            304,
+            661,
+            468
+          ],
+          "trickCell": [
+            471,
+            626,
+            609,
+            824
+          ]
+        },
+        {
+          "anchor": "NORTH_EAST",
+          "name": "Ana",
+          "region": [
+            782,
+            263,
+            1024,
+            468
+          ],
+          "frame": [
+            782,
+            304,
+            1024,
+            468
+          ],
+          "trickCell": [
+            793,
+            626,
+            931,
+            824
+          ]
+        },
+        {
+          "anchor": "SOUTH_EAST",
+          "name": "Dora",
+          "region": [
+            782,
+            1181,
+            1024,
+            1386
+          ],
+          "frame": [
+            782,
+            1222,
+            1024,
+            1386
+          ],
+          "trickCell": [
+            793,
+            824,
+            931,
+            1022
+          ]
+        }
+      ],
+      "seatAnchorsUnchangedAcrossLegalPlay": true,
+      "openingHand": 8,
+      "remainingHand": 7,
+      "playerCard": "3♠",
+      "playerCell": [
+        471,
+        824,
+        609,
+        1022
+      ],
+      "playerFollowingTurnHasLegalInput": true,
+      "plan": {
+        "columns": 3,
+        "rows": 2,
+        "regionGapPx": 3,
+        "seatTurnBadgeReservePx": 41,
+        "faceSizePx": [
+          138,
+          193
+        ],
+        "horizontalCellGapsPx": [
+          183,
+          184,
+          183,
+          184
+        ],
+        "cellHeightPx": 198
+      },
+      "frames": {
+        "setup": {
+          "path": "uix01-rentz-native-large-table/native-rentz-six-fresh/six-setup.png",
+          "window": 85,
+          "captureNanoseconds": [
+            11676053073972,
+            11676054999222,
+            11676407145722,
+            11676567900122
+          ],
+          "sha256": {
+            ".xml": "0d5508d2e8fbc5b72fde2f2073a73eeefa71382adfcf6b28c95ae5da6274f65c",
+            "-after.xml": "4470aa90e48f2251c9e085e090fc1fcdfe7dca95bc664be8e8135e375cae2011",
+            ".png": "b05c9d9485878a98756e2e195e3d6c58faf6646d5dca6b9c808eb6b693f1684a"
+          }
+        },
+        "table-before": {
+          "path": "uix01-rentz-native-large-table/native-rentz-six-fresh/six-table-before.png",
+          "window": 85,
+          "captureNanoseconds": [
+            11679247477712,
+            11679248583932,
+            11679331992362,
+            11679339928762
+          ],
+          "sha256": {
+            ".xml": "ca1811ff1d8b5757a729851e00cbfb44a4cb925d5a9ae83e7565399471b4f111",
+            "-after.xml": "d62ff1390215bb4445a635ef8ad31bc5a7a9bffdc4aac539e3855ff66aadad7c",
+            ".png": "0c82fe16acdf53d859b34be9dd5e4011c334d25a391b6fdafe05c3acfc2f5bfa"
+          },
+          "stablePlayedCards": [],
+          "hand": [
+            {
+              "card": "3♠",
+              "rectangle": [
+                58,
+                1463,
+                171,
+                1782
+              ],
+              "legal": true
+            },
+            {
+              "card": "6♥",
+              "rectangle": [
+                171,
+                1463,
+                284,
+                1782
+              ],
+              "legal": true
+            },
+            {
+              "card": "K♥",
+              "rectangle": [
+                284,
+                1463,
+                397,
+                1782
+              ],
+              "legal": true
+            },
+            {
+              "card": "A♥",
+              "rectangle": [
+                397,
+                1463,
+                510,
+                1782
+              ],
+              "legal": true
+            },
+            {
+              "card": "4♣",
+              "rectangle": [
+                510,
+                1463,
+                623,
+                1782
+              ],
+              "legal": true
+            },
+            {
+              "card": "A♣",
+              "rectangle": [
+                623,
+                1463,
+                736,
+                1782
+              ],
+              "legal": true
+            },
+            {
+              "card": "6♦",
+              "rectangle": [
+                736,
+                1463,
+                849,
+                1782
+              ],
+              "legal": true
+            },
+            {
+              "card": "Q♦",
+              "rectangle": [
+                849,
+                1463,
+                1022,
+                1782
+              ],
+              "legal": true
+            }
+          ]
+        },
+        "table-played": {
+          "path": "uix01-rentz-native-large-table/native-rentz-six-fresh/six-table-played.png",
+          "window": 85,
+          "captureNanoseconds": [
+            11680366131622,
+            11680366771112,
+            11680454181622,
+            11680876226662
+          ],
+          "sha256": {
+            ".xml": "0337a8096aa83efa6b0c661689d3e3048c701cde0006f9fd0317c0e6b4f5d5d6",
+            "-after.xml": "a07959adeba1e8efc6e252faba521f27f71fe102fdcecf5147d83f672de82e12",
+            ".png": "17fc7d49b9e7fc6ad1ccd4831224e3bc4a4db5eda4de7fbf1938b149dd8e0224"
+          },
+          "stablePlayedCards": [
+            {
+              "name": "You",
+              "card": "3♠",
+              "rectangle": [
+                471,
+                824,
+                609,
+                1022
+              ],
+              "face": [
+                471,
+                827,
+                609,
+                1020
+              ]
+            }
+          ],
+          "hand": [
+            {
+              "card": "6♥",
+              "rectangle": [
+                81,
+                1463,
+                205,
+                1782
+              ],
+              "legal": false
+            },
+            {
+              "card": "K♥",
+              "rectangle": [
+                205,
+                1463,
+                329,
+                1782
+              ],
+              "legal": false
+            },
+            {
+              "card": "A♥",
+              "rectangle": [
+                329,
+                1463,
+                453,
+                1782
+              ],
+              "legal": false
+            },
+            {
+              "card": "4♣",
+              "rectangle": [
+                453,
+                1463,
+                577,
+                1782
+              ],
+              "legal": false
+            },
+            {
+              "card": "A♣",
+              "rectangle": [
+                577,
+                1463,
+                701,
+                1782
+              ],
+              "legal": false
+            },
+            {
+              "card": "6♦",
+              "rectangle": [
+                701,
+                1463,
+                825,
+                1782
+              ],
+              "legal": false
+            },
+            {
+              "card": "Q♦",
+              "rectangle": [
+                825,
+                1463,
+                998,
+                1782
+              ],
+              "legal": false
+            }
+          ]
+        },
+        "table-next-turn": {
+          "path": "uix01-rentz-native-large-table/native-rentz-six-fresh/six-table-next-turn.png",
+          "window": 85,
+          "captureNanoseconds": [
+            11688231232152,
+            11688231986902,
+            11688302463582,
+            11688308636982
+          ],
+          "sha256": {
+            ".xml": "239f1aae8ef127b95f889bd030644903b956853ec14d3a15bc05ad9326efc597",
+            "-after.xml": "f266d88fd1c2285e1e34ab9dc31b4f6aaaeed3d25786670008103975aa4a2a37",
+            ".png": "dcfa27038c28a31ea0d4e4408787360638e62e4310e7acf319330cdf25012dfd"
+          },
+          "stablePlayedCards": [
+            {
+              "name": "Alex",
+              "card": "9♥",
+              "rectangle": [
+                471,
+                626,
+                609,
+                824
+              ],
+              "face": [
+                471,
+                629,
+                609,
+                822
+              ]
+            },
+            {
+              "name": "Ana",
+              "card": "8♥",
+              "rectangle": [
+                793,
+                626,
+                931,
+                824
+              ],
+              "face": [
+                793,
+                629,
+                931,
+                822
+              ]
+            },
+            {
+              "name": "Dora",
+              "card": "7♥",
+              "rectangle": [
+                793,
+                824,
+                931,
+                1022
+              ],
+              "face": [
+                793,
+                827,
+                931,
+                1020
+              ]
+            },
+            {
+              "name": "Teo",
+              "card": "10♥",
+              "rectangle": [
+                150,
+                626,
+                288,
+                824
+              ],
+              "face": [
+                150,
+                629,
+                288,
+                822
+              ]
+            }
+          ],
+          "hand": [
+            {
+              "card": "6♥",
+              "rectangle": [
+                81,
+                1463,
+                205,
+                1782
+              ],
+              "legal": true
+            },
+            {
+              "card": "K♥",
+              "rectangle": [
+                205,
+                1463,
+                329,
+                1782
+              ],
+              "legal": true
+            },
+            {
+              "card": "A♥",
+              "rectangle": [
+                329,
+                1463,
+                453,
+                1782
+              ],
+              "legal": true
+            },
+            {
+              "card": "4♣",
+              "rectangle": [
+                453,
+                1463,
+                577,
+                1782
+              ],
+              "legal": false
+            },
+            {
+              "card": "A♣",
+              "rectangle": [
+                577,
+                1463,
+                701,
+                1782
+              ],
+              "legal": false
+            },
+            {
+              "card": "6♦",
+              "rectangle": [
+                701,
+                1463,
+                825,
+                1782
+              ],
+              "legal": false
+            },
+            {
+              "card": "Q♦",
+              "rectangle": [
+                825,
+                1463,
+                998,
+                1782
+              ],
+              "legal": false
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "limits": [
+    "This receipt covers only the normal EN signed Rentz opening Tricks path at five and six seats. The existing four-seat receipt remains independent.",
+    "Three-seat Rentz and other unqualified consumer/layout paths remain in feedback.",
+    "The first isolated run produced a separate six-seat replacement-dialog diagnostic. Only its completed five-seat path is counted. Six seats passed in a fresh owned profile."
+  ]
+}
