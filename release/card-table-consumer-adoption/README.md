@@ -6,22 +6,25 @@ The published Hold'em source tree pins `ro.cardtable:card-table-ui:0.3` in its A
 
 ```mermaid
 flowchart LR
-    P["Declared Whist source"] -->|identifies inputs for comparison| R["Version 0.3 manifest"]
-    R -->|verifies published bytes| H["Hold'em Android consumer"]
-    R -->|matches pinned package| T["Rentz Android consumer"]
+    P["Pinned Whist commit"] -->|supplies source text| M["Exact reconstruction"]
+    J["Published source JARs"] -->|witness line endings| M
+    M -->|reproduces 81 input hashes| R["Version 0.3 manifest"]
+    R -->|matches published receipt| H["Holdem Android consumer"]
+    R -->|matches published receipt| T["Rentz Android consumer"]
 ```
 
 <details>
-<summary><strong>Legend — producer and consumers</strong></summary>
+<summary><strong>Legend — source materialization and consumers</strong></summary>
 
-- The declared Whist commit matches 78 of 81 production inputs under the checked line-ending conversions. The three remaining files match the export hashes in the published source JARs, and their LF-normalized text matches the commit. Exact reconstruction from the declared revision stays open.
-- Hold'em resolves the coordinate from its checked-in Maven repository. The audit checks the Gradle declaration and the files at a fixed public commit.
-- The previous Rentz receipt identifies the same AAR. Native controls and build-cost comparisons have separate acceptance criteria.
+- The exact export fingerprint covers 81 production inputs from Whist 5d41b45b. The published source JARs witness a single LF amid CRLF endings in each of the three previously divergent files.
+- The verifier applies those line endings to the immutable Git blobs, then matches the raw bytes to both consumer receipts. It rejects all 16 negative controls.
+- The package, native controls and build-cost comparison each have their own evidence.
 
 </details>
 
 All 13 pinned files across the three coordinates match Rentz. The 95,564-byte AAR matches the expected SHA-256, and the verifier rejected a one-byte mutation.
 
+- [Exact source reconstruction](evidence/card-table-0.3-source-materialization.json)
 - [Package receipt](evidence/holdem-card-table-0.3.json)
 - [Shared library contract](../../whist-lab-app/atf-card-table-ui/README.md#packaging-and-consumption)
 - [Remaining UIX06 criteria](../../docs/feedback/platform/ATF_CardUi_Extraction.md#priorities-and-closing-conditions)

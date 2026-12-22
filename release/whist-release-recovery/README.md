@@ -259,3 +259,42 @@ Each adjacent change subtracts the preceding run from the later run in the same 
 Android profile cleanup and an anonymous browser check overlapped the first reverse pair. The timings reflect the observed activity on this host.
 
 - [Full elapsed time, shared check timings and verification receipt](evidence/blocked-repeated-source-evaluation.json)
+
+<a id="blocked-input-binding-exclusive"></a>
+
+## Input binding in a reserved window
+
+One Windows host ran the sealed BLOCKED dossier. A complete warm-up in each mode preceded the two reverse pairs and the forward control.
+
+```mermaid
+flowchart LR
+    D["Deterministic"] -->|binds| B["Input inventories"]
+    L["LangGraph"] -->|binds| B
+    B -->|reads independently| P["Dossier"]
+    B -->|reads independently| S["Source"]
+    P -->|supplies file identity| G["Three real stages"]
+    S -->|supplies source identity| G
+    G -->|completes full timing| W["Pairwise 5% cutoff"]
+```
+
+<details>
+<summary><strong>Legend — binding and measurement</strong></summary>
+
+- D is deterministic and L is LangGraph. Each inventory has eight readers. Each reader reuses a 256 KiB buffer across files and hashes only the bytes read.
+- A single monotonic clock orders the two warm-ups and six measured invocations. Scheduled project activity ended before the sequence. Boundary inventories retain observed background processes.
+- Each pair uses the complete time from process launch to exit. Input binding has a separate duration for diagnosis. Every run reached BLOCKED with DIFF_SCOPE.
+
+</details>
+
+| Order | Full D | Full L | Overhead | Input binding D / L |
+| --- | ---: | ---: | ---: | ---: |
+| L → D | 66.74 s | 73.46 s | +10.07% | 4.35 s / 8.29 s |
+| D → L | 53.88 s | 74.28 s | +37.86% | 6.61 s / 4.56 s |
+| L → D again | 38.16 s | 39.83 s | +4.38% | 2.69 s / 6.07 s |
+
+- The forward pair had −2.05 s in input binding and +23.47 s in the evaluator.
+- Between adjacent LangGraph runs, the evaluator changed by −33.06 s and its source-snapshot phase by −36.32 s.
+
+1 of 3 pairs met the 5% cutoff. Representative hosts and median recovery gain remain open.
+
+- [Timing receipt and monotonic intervals](evidence/blocked-input-binding-exclusive.json)

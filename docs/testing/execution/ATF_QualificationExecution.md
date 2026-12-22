@@ -384,6 +384,7 @@ A resumed LangGraph node can re-enter from its beginning. These thresholds apply
 - [Uninterrupted Windows cost observation](../../../release/whist-release-recovery/README.md#uninterrupted-cost)
 - [Follow-up cost after overlapping SDK startup](../../../release/whist-release-recovery/README.md#verified-sdk-startup-cost)
 - [Repeated source evaluation on BLOCKED](../../../release/whist-release-recovery/README.md#blocked-repeated-source-evaluation)
+- [Input binding in a reserved window](../../../release/whist-release-recovery/README.md#blocked-input-binding-exclusive)
 - [Open decision and controlled proofs](../../feedback/ATF_Governance.md#langgraph-shadow-pilot)
 
 ## Maven preparation boundaries
