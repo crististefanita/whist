@@ -12,3 +12,31 @@ The installed, signed Whist APK was checked on Android API 28 in portrait at the
 
 - [Qualification receipt](evidence/qualification.json)
 - [Score history contract](../../docs/game/ATF_ScoreHistory.md)
+
+<a id="whist-native-history-scroll-and-focus"></a>
+
+## Native Whist history scrolling and accessibility
+
+The signed Whist 0.34.0 Test APK settled ten four-seat Romanian Whist hands in English on Android API 28 at the standard profile.
+
+```mermaid
+flowchart LR
+    SCORE["Hand 10 score"] -->|opens| HISTORY["History at first row"]
+    HISTORY -->|scrolls to| ROWS["Revealed schedule rows"]
+    ROWS -->|moves focus to| FOCUS["Hand 4 score cell"]
+    ROWS -->|closes at| SCORE
+    SCORE -->|opens| RULES["Scoring details"]
+    RULES -->|returns to| SCORE
+```
+
+<details>
+<summary><strong>Legend — vertical movement, focus and screen ownership</strong></summary>
+
+- A physical vertical drag moved 32 visible score groups by the same 164 px while the Cards, B and P headings and legend stayed fixed. All 40 settled cells were reconciled, and the final scheduled row still showed Hand 24 as pending.
+- The Android accessibility event and a separate focus query agreed on the Hand 4 cell for You. Closing preserved all four Hand 10 scores. Reopening created a fresh history at the first row.
+- Whist opens Scoring details from the score page. The earlier signed capture covers the settled series awards, with the same score and projection sources in the reviewed APK. [Signed series evidence](../web-paired-play-history/README.md)
+- Eight native PNGs match their XML brackets. Hold’em 0.20.0 uses its native betting ledger for action history, as identified by its published APK and pinned source.
+
+</details>
+
+[Native UIX05 qualification receipt](evidence/uix05-native-history.json)
