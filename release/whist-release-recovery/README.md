@@ -298,3 +298,39 @@ flowchart LR
 1 of 3 pairs met the 5% cutoff. Representative hosts and median recovery gain remain open.
 
 - [Timing receipt and monotonic intervals](evidence/blocked-input-binding-exclusive.json)
+
+<a id="blocked-source-snapshot-exclusive"></a>
+
+## Source snapshot in a reserved window
+
+The same sealed BLOCKED dossier exercises 208 payload files and 1,759 source inputs. One complete warm-up in each mode preceded the two reverse pairs and the forward control on a Windows host.
+
+```mermaid
+flowchart LR
+    D["Deterministic"] -->|runs the evaluator| M["Source manifest"]
+    L["LangGraph"] -->|runs the evaluator| M
+    M -->|lists paths and hashes| V["File validation"]
+    V -->|precedes separate traversal| I["Independent inventory"]
+    I -->|completes source check| S["Source verdict"]
+```
+
+<details>
+<summary><strong>Legend — source snapshot</strong></summary>
+
+- D is deterministic and L is LangGraph. Native path checks validate every segment, file type and resolved boundary. Four asynchronous readers hash the complete file contents.
+- The inventory independently checks coverage. All measured executions run the three real stages and retain BLOCKED with DIFF_SCOPE.
+- The full process duration sets the 5% cutoff. A shared monotonic clock records serial execution. Other scheduled project work finished before warm-up.
+
+</details>
+
+| Order | Full D / L | Overhead | File validation D / L | Inventory D / L | Within 5% |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| L → D | 35.40 s / 79.86 s | +125.62% | 1.56 s / 3.50 s | 0.30 s / 0.43 s | No |
+| D → L | 34.90 s / 35.52 s | +1.77% | 1.58 s / 1.57 s | 0.36 s / 0.31 s | Yes |
+| L → D again | 34.11 s / 37.39 s | +9.63% | 1.31 s / 1.49 s | 0.28 s / 0.28 s | No |
+
+In the first reverse pair, input binding differed by +12.56 s and the evaluator by +17.50 s. Source file validation contributed +1.93 s within the evaluator.
+
+1 of 3 pairs met the cutoff. Representative hosts and median recovery gain remain open.
+
+- [Timing receipt and monotonic intervals](evidence/blocked-source-snapshot-exclusive.json)

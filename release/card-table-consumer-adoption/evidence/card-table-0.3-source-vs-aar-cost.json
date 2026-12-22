@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SCOPED",
+  "criterion": "UIX06 build cost from Card Table 0.3 source versus packaged dependencies",
+  "feedbackRefs": {
+    "main": "1353ce1bdfc2fc297a225b93326128547e469602",
+    "main_RO": "badbd5662cab778bca153b739f02c07741de5151"
+  },
+  "consumer": {
+    "repository": "https://github.com/crististefanita/atf_j6",
+    "commit": "f5cace3d9e9bb43a800d984a6e84243507a0f52d",
+    "applicationId": "ro.atf.holdem.android",
+    "variant": "debug",
+    "gradleTask": ":app:assembleDebug",
+    "commonStagedFiles": 181,
+    "appSourceRestored": true
+  },
+  "producer": {
+    "repository": "https://github.com/crististefanita/whist",
+    "commit": "5d41b45b40c11dad541ac2fd46df8c38c4b21cb7",
+    "releaseInputs": 81,
+    "inputSha256": "3d15fa2661ec45073c5dfc22971e5f61727f04ece0af872582b6a62f27577ea6",
+    "sourceVariant": {
+      "ui": "release",
+      "core": "Java 17 api/runtime"
+    },
+    "packaged": {
+      "ui": {
+        "coordinate": "ro.cardtable:card-table-ui:0.3",
+        "sha256": "0e338de4f0625439ab10d742b8ef3349d081e3106bcd5132d1f6d8e4a5120fb4"
+      },
+      "core": {
+        "coordinate": "ro.cardtable:card-table-core:0.3",
+        "sha256": "54e39de0015d0af63b72bfbb7a99139930e59591abf6b9ac099c9c4f956b34fc"
+      }
+    },
+    "namesInBoth": {
+      "coordinate": "ro.cardtable:card-table-names:0.1.0",
+      "sha256": "1706c80fcc5c8cfdd95e03e78eb4902044e6aaa66ac4f572d34120582091d137"
+    }
+  },
+  "build": {
+    "gradle": "9.6.1",
+    "agp": "9.5.0",
+    "java": "21.0.12.1+1",
+    "sdk": 36,
+    "minSdk": 26,
+    "debugKotlin": "NO-SOURCE",
+    "offline": true,
+    "buildCache": false,
+    "configurationCache": false,
+    "maxWorkers": 2,
+    "sharedDependencyCache": true,
+    "thirdPartyJarsCopied": 0,
+    "gradleDaemonProcessesObserved": 1,
+    "freshDaemonMessages": 0,
+    "timingBoundary": "Wall clock from wrapper process invocation through process exit. Artifact inspection and process checks are outside the timing boundary."
+  },
+  "experiment": {
+    "order": [
+      "packaged",
+      "source",
+      "source",
+      "packaged"
+    ],
+    "measurements": 12,
+    "balancedPairs": 2,
+    "phases": [
+      {
+        "phase": "clean",
+        "pairs": [
+          {
+            "pair": 1,
+            "packagedMs": 31195.0172,
+            "sourceMs": 21200.5784,
+            "sourceOverPackagedPercent": -32.03857441694245
+          },
+          {
+            "pair": 2,
+            "packagedMs": 12453.1532,
+            "sourceMs": 18337.7914,
+            "sourceOverPackagedPercent": 47.25420225296833
+          }
+        ],
+        "packagedMedianMs": 21824.0852,
+        "sourceMedianMs": 19769.1849,
+        "medianPairedSourceOverPackagedPercent": 7.607813918012937
+      },
+      {
+        "phase": "no-change",
+        "pairs": [
+          {
+            "pair": 1,
+            "packagedMs": 4924.609,
+            "sourceMs": 4664.7548,
+            "sourceOverPackagedPercent": -5.2766463286730065
+          },
+          {
+            "pair": 2,
+            "packagedMs": 3579.8475,
+            "sourceMs": 4261.8302,
+            "sourceOverPackagedPercent": 19.050607602698165
+          }
+        ],
+        "packagedMedianMs": 4252.22825,
+        "sourceMedianMs": 4463.2925,
+        "medianPairedSourceOverPackagedPercent": 6.886980637012579
+      },
+      {
+        "phase": "app-only",
+        "pairs": [
+          {
+            "pair": 1,
+            "packagedMs": 4335.4663,
+            "sourceMs": 5133.2492,
+            "sourceOverPackagedPercent": 18.401317062480693
+          },
+          {
+            "pair": 2,
+            "packagedMs": 3920.0947,
+            "sourceMs": 4117.3032,
+            "sourceOverPackagedPercent": 5.0307075489783415
+          }
+        ],
+        "packagedMedianMs": 4127.7805,
+        "sourceMedianMs": 4625.2762,
+        "medianPairedSourceOverPackagedPercent": 11.716012305729517
+      }
+    ],
+    "quietWindow": {
+      "startedUtc": "2026-12-22T09:21:37.8874820+00:00",
+      "endedUtc": "2026-12-22T09:23:59.681Z",
+      "cpuPercentSamples": [
+        24.3,
+        7.35,
+        0
+      ],
+      "competingClientsAtWrapperBoundaries": 0
+    },
+    "interpretation": "Clean pair direction reversed. The unchanged and app-only medians describe this local sample and do not establish a general build speed advantage."
+  },
+  "verifiedApk": {
+    "packaged": {
+      "sha256": "3ab749416bf412317ba417370a62223f3dcfbded1dce3307780447dc6857fca5",
+      "bytes": 1269914,
+      "dexEntries": 7
+    },
+    "source": {
+      "sha256": "64c09668e5c361a740695dcd4e5c0d7b0f35298ae4476326d3ed804f0efaf53c",
+      "bytes": 1298905,
+      "dexEntries": 14
+    },
+    "stableShaWithinEachArm": true,
+    "sharedDebugCertificateSha256": "b80c45a9b52ef0c83dcb929ba4aeb8775c836e5e6d587324d7ec725c079fb4c3",
+    "exactManifest": true,
+    "exactResourceTable": true,
+    "matchedClassDescriptorsExcludingKnownCardTableGeneratedHelpers": 2529,
+    "helperDifferences": 31,
+    "limitations": "DEX partitioning and compiler-generated Card Table helper inventory differ. This is debug build-cost and output-structure evidence."
+  },
+  "remaining": {
+    "nativeHeadersCheckboxesAndNotifications": "OPEN",
+    "rentzRomanianManualAutoGameOff": "OPEN"
+  }
+}

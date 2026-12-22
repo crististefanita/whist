@@ -126,6 +126,24 @@ testChanges:
 
 ```yaml
 testChanges:
+  - id: RAG-21-ISOLATED-SNAPSHOT-EN
+    status: ACTIVE
+    base: 1353ce1bdfc2fc297a225b93326128547e469602
+    expires: 2027-01-19
+    reason: Preserve source path containment, exact file hashes, ordinal diagnostics and the independent source inventory.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am "-Dtest=ComponentEvidenceScopeComponentTest#sharedDependenciesAndUnknownInputsCannotReuseTheirConsumers,ReleaseRagProvenanceComponentTest#changedSourceAndArtifactBytesBlockWithSeparateDiagnostics+anApkDigestInThePinnedMainReadmeBlocksRagWithoutMaskingTheSourceCheck+refusesAPlanThatSubstitutesItsOwnBaselineOrOmitsSnapshotFiles,LangGraphReleaseRecoveryComponentTest#reusesSealedStagesAcrossProcesses+rejectsTamperedOrForeignRecoveryBeforeCommands" -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/evaluate-release-rag.mjs
+      - atf-tests/tools/source-snapshot-validation.test.mjs
+  - id: RAG-21-ISOLATED-SNAPSHOT-RO
+    status: ACTIVE
+    base: badbd5662cab778bca153b739f02c07741de5151
+    expires: 2027-01-19
+    reason: Preserve source path containment, exact file hashes, ordinal diagnostics and the independent source inventory.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am "-Dtest=ComponentEvidenceScopeComponentTest#sharedDependenciesAndUnknownInputsCannotReuseTheirConsumers,ReleaseRagProvenanceComponentTest#changedSourceAndArtifactBytesBlockWithSeparateDiagnostics+anApkDigestInThePinnedMainReadmeBlocksRagWithoutMaskingTheSourceCheck+refusesAPlanThatSubstitutesItsOwnBaselineOrOmitsSnapshotFiles,LangGraphReleaseRecoveryComponentTest#reusesSealedStagesAcrossProcesses+rejectsTamperedOrForeignRecoveryBeforeCommands" -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/evaluate-release-rag.mjs
+      - atf-tests/tools/source-snapshot-validation.test.mjs
   - id: RAG-21-BOUNDED-READS-EN
     status: ACTIVE
     base: 3a8160a8c891806f41eb7d42193b0fe4fcf2d50a

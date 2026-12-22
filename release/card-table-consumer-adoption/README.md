@@ -28,3 +28,41 @@ All 13 pinned files across the three coordinates match Rentz. The 95,564-byte AA
 - [Package receipt](evidence/holdem-card-table-0.3.json)
 - [Shared library contract](../../whist-lab-app/atf-card-table-ui/README.md#packaging-and-consumption)
 - [Remaining UIX06 criteria](../../docs/feedback/platform/ATF_CardUi_Extraction.md#priorities-and-closing-conditions)
+
+<a id="source-versus-aar-build-cost"></a>
+
+## Source and AAR build cost
+
+The same Hold’em Android consumer and 81 verified producer inputs bound both build paths. Each measured run assembled the same application variant with the cached toolchain.
+
+```mermaid
+flowchart LR
+    C["Same consumer and inputs"] -->|includes release projects| S["Build from source"]
+    C -->|resolves pinned release artifacts| A["Build with AAR"]
+    S -->|assembles| O["Same APK variant"]
+    A -->|assembles| O
+```
+
+<details>
+<summary><strong>Legend — comparable build paths</strong></summary>
+
+- Source builds the library from the reconstructed producer inputs. AAR uses the pinned Card Table Android package and core dependency. The name-policy dependency stays fixed.
+- Intervals cover the complete offline Gradle command. Each arm uses warmed dependencies and a warmed daemon. Build and configuration caches are disabled in both arms.
+- Each pair includes clean outputs, an unchanged repeat and the same app-only edit. The receipt retains both classpaths and the APK comparison.
+
+</details>
+
+| Clean pair and order | Source | AAR | Source − AAR |
+| --- | ---: | ---: | ---: |
+| 1 · AAR → Source | 21.20 s | 31.20 s | −9.99 s |
+| 2 · Source → AAR | 18.34 s | 12.45 s | +5.88 s |
+
+| Phase | Median source | Median AAR | Source − AAR |
+| --- | ---: | ---: | ---: |
+| Clean outputs | 19.77 s | 21.82 s | −2.05 s |
+| Unchanged repeat | 4.46 s | 4.25 s | +0.21 s |
+| App-only edit | 4.63 s | 4.13 s | +0.50 s |
+
+The clean build with the shorter time changed between the two pairs. The admitted APKs agree on manifest bytes, resources and signer. DEX partitioning and generated helpers differ.
+
+- [Build cost and resolution receipt](evidence/card-table-0.3-source-vs-aar-cost.json)

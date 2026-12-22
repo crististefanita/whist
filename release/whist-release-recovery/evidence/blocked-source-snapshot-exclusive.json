@@ -1,0 +1,1287 @@
+{
+  "schemaVersion": 1,
+  "status": "REPEATED_REVERSE_VERIFIED",
+  "scope": "One reserved Windows host and a sealed BLOCKED fixture. One full warm-up per mode precedes reverse, forward control and reverse repetition. Raw wall time includes input admission, real stages and coordinator startup.",
+  "candidate": {
+    "historicalCommit": "e5500954bdfe9ec5356c5214e8a2da022cf1f3af",
+    "candidateCommit": "9e58607158c00bd0b27671f3c76c053ba3638c78",
+    "bridgeCommit": "332286e42ae38aec4d70baaa80fa80dbee85bd22",
+    "changed": [
+      "atf-tests/tools/component-evidence-scope.mjs",
+      "atf-tests/tools/evaluate-release-rag.mjs",
+      "atf-tests/tools/release-test-scope.mjs",
+      "release-tools/src/test/resources/langgraph-shadow/release-recovery-inputs.mjs"
+    ],
+    "pilotFiles": {
+      "release-recovery.mjs": "c02e4e1be242dacdba14af03293dc047bdcc6270feaba0592de7221d4df2534e",
+      "release-recovery-inputs.mjs": "6477e72079b35bde64d3b141823795e6a9a45684cdaa84d321c0174ba5f66187",
+      "release-recovery-supervision.mjs": "0eb88e8a9fdc277ee05c06a3ab99d4591ce77159f5c270a1a45f610c33cc346f",
+      "release-recovery-supervisor.ps1": "c3a4480f223e527fb0b026c0425c38209226486590d7d5df8e6b9f75c13d83a3",
+      "release-recovery-job.cs": "5d4e09a9675c1022afc0239899f3f6bd31b01f122bdda503059f095789cc6144",
+      "checkpoint.mjs": "8cfa1354a85e60a79eb78e6548b20b04de1224e6fb67e1e5812d5fbaaed19e93",
+      "package.json": "b4d7439097c81e6dfaacc95418090689a4afe0434ce69df7a8cf13f053290ac5",
+      "package-lock.json": "5aa1e4c800f116afddf377febbdcdbca321010a84d7af68fef229fb51c0adea0"
+    },
+    "runtimeFiles": {
+      "atf-tests/tools/evaluate-release-rag.mjs": "19935a84fee374a308c29072d8ac3d2b53363381ceea3578ebb762866a424e32",
+      "atf-tests/tools/component-evidence-scope.mjs": "72a044bfe090eac16897e6e6da53e17d7bb5f101db6233569a285d8e7b465ec8",
+      "atf-tests/tools/release-test-scope.mjs": "fe60baef8fe4ca30425e9563ff9ee6f2b36f8c7e04bd56d44fcac994ea626c2b",
+      "release-tools/src/main/java/atf/release/tools/ReleaseEvidenceGate.java": "773c5067b8d6e29a2fb51e9e1e359e9c75e4f086ba851820238d3b8c99e045f3",
+      "atf-tests/tools/documentation-editions.mjs": "497b34ec75be28a70be73c6aee610d4f1cc01655862fbd4d223dc7cbc68077e6",
+      "release-tools/src/main/java/atf/release/tools/RagAdvisoryGate.java": "57dd9e5c4fb36a91bf7bfce9b4ed1a9ff76275e9eb6bb6484ac92eaa5d83cd52",
+      "release-tools/src/test/resources/langgraph-shadow/release-recovery-inputs.mjs": "6477e72079b35bde64d3b141823795e6a9a45684cdaa84d321c0174ba5f66187"
+    },
+    "nodeVersion": "v24.24.0",
+    "langGraphVersion": "1.7.7"
+  },
+  "sealedInputs": {
+    "originalFiles": 208,
+    "originalInventorySha256": "a6763392756fee7ad60692fce156697d87c1b9bad543c28ae8062fd858f89c8b",
+    "dossier": "d23a2f7c399eba1e2c9dad7564d62152af7156c6723c101fb77cf52c2e8ffb28",
+    "ready": "175b6a3052d49ca91262127dca99772bc3c9695f8049f8a82e2a393794491b62",
+    "blocked": "981b306a605731cd33bdef7cda3969cf0fbd1fc33a59b2ecb4816b048fde0532"
+  },
+  "warmups": [
+    {
+      "mode": "deterministic",
+      "run": {
+        "runId": "c9e8c669-be1c-4731-b8aa-cdaf461b333b",
+        "verdict": "BLOCKED",
+        "exitCode": 2,
+        "wrapperWallMs": 49159.6601,
+        "coordinatorElapsedMs": 44909.806300000004,
+        "inputAdmissionMs": 3287.8957,
+        "stagesMs": 41478.9951,
+        "coordinatorAndReceiptRemainderMs": 142.9155000000028,
+        "wrapperOutsideWorkerMs": 4249.853799999997,
+        "graphStartup": null,
+        "sharedEvaluatorChecks": {
+          "rag.payload_integrity": 1253,
+          "rag.source_snapshot": 3642,
+          "rag.component_source_binding": 2740,
+          "rag.component_binding.governance_catalog": 2080,
+          "rag.e2e_scope": 3961,
+          "rag.diff_scope": 4025,
+          "rag.documentation_editions": 1347,
+          "rag.source_snapshot.manifest": 31,
+          "rag.source_snapshot.file_validation": 3135,
+          "rag.source_snapshot.inventory": 447
+        },
+        "receipts": [
+          {
+            "stage": "admit-evidence",
+            "exitCode": 0,
+            "elapsedMs": 10444.6754,
+            "receipt": {
+              "path": "runs/warmup-blocked-deterministic/01-admit-evidence.json",
+              "bytes": 669,
+              "sha256": "d33ba9cf598a94407872a1c274688511cb5c1c6e9803feeb7ac7eb5e6965b029"
+            },
+            "log": {
+              "path": "runs/warmup-blocked-deterministic/admit-evidence-c52133c7-da0b-4191-ba4c-15194d88ec9f.log",
+              "bytes": 124,
+              "sha256": "25bcc558cbbf5ce2c6de501f9eec5f1bf67c5491f7d87712eef6014c806ee4af"
+            }
+          },
+          {
+            "stage": "evaluate",
+            "exitCode": 2,
+            "elapsedMs": 19785.576,
+            "receipt": {
+              "path": "runs/warmup-blocked-deterministic/02-evaluate.json",
+              "bytes": 657,
+              "sha256": "6ca6a14897f2873cd12658f13135379a5b727199ddf05ce54a59c533055e481b"
+            },
+            "log": {
+              "path": "runs/warmup-blocked-deterministic/evaluate-e7ad24fe-f7b4-4fa9-b024-7966db914ef3.log",
+              "bytes": 185,
+              "sha256": "9103278dbf95c867064be78a2051177fcb9f833b1ff867ef8a3e710bfa71838a"
+            }
+          },
+          {
+            "stage": "verify-verdict",
+            "exitCode": 2,
+            "elapsedMs": 11248.743699999999,
+            "receipt": {
+              "path": "runs/warmup-blocked-deterministic/03-verify-verdict.json",
+              "bytes": 678,
+              "sha256": "bd8acc43408a8c76ea41989a4954c928afb5bb8b3aa15bdbc4fe9e6df25f4774"
+            },
+            "log": {
+              "path": "runs/warmup-blocked-deterministic/verify-verdict-b3f87e9b-6ebd-42c5-910d-0b9fd2abacea.log",
+              "bytes": 335,
+              "sha256": "1bf02bfdcbf2a7e5833b2b2513ff452531da13368c7c48c58bb854a88737c64c"
+            }
+          }
+        ],
+        "raw": {
+          "invocation": {
+            "path": "invocations/warmup-blocked-deterministic/invocation.json",
+            "bytes": 1422,
+            "sha256": "499e0eb1b260b01e4be6db6bda7090a7a5160f6a04c1e0c7f3ae497ca8b375d4"
+          },
+          "stdout": {
+            "path": "invocations/warmup-blocked-deterministic/stdout.json",
+            "bytes": 1449,
+            "sha256": "cd0d5d38df7d2649edf4dc3fef43951501c28b3dedbde798aaaf13c486984a07"
+          },
+          "stderr": {
+            "path": "invocations/warmup-blocked-deterministic/stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "binding": {
+            "path": "runs/warmup-blocked-deterministic/run.json",
+            "bytes": 2334,
+            "sha256": "07b38f75ad9817bca72044ac9aef87ed8b9b255818bc07e685b5918842039001"
+          },
+          "verdict": {
+            "path": "runs/warmup-blocked-deterministic/verdict.json",
+            "bytes": 266886,
+            "sha256": "fe30cbb5e88fc541aba186a3615f366d255fd16a3f7759452fa9258016912ff0"
+          }
+        }
+      },
+      "chronology": {
+        "id": "warmup-blocked-deterministic",
+        "startedUtc": "2026-12-22T09:26:57.3726400+00:00",
+        "exitedUtc": "2026-12-22T09:27:36.8125235+00:00",
+        "startTicks": 86118031,
+        "exitTicks": 577714632,
+        "elapsedMs": 49159.6601,
+        "utcElapsedMs": 39440,
+        "utcLessMonotonicMs": -9719.660100000001
+      }
+    },
+    {
+      "mode": "langgraph",
+      "run": {
+        "runId": "1dceae16-2a05-4856-8fe2-c78f606fa16f",
+        "verdict": "BLOCKED",
+        "exitCode": 2,
+        "wrapperWallMs": 55731.7934,
+        "coordinatorElapsedMs": 52067.7587,
+        "inputAdmissionMs": 8937.595,
+        "stagesMs": 42891.82920000001,
+        "coordinatorAndReceiptRemainderMs": 238.33449999998993,
+        "wrapperOutsideWorkerMs": 3664.034700000004,
+        "graphStartup": {
+          "elapsedMs": 4813.2969,
+          "waitMs": 0.019500000000334694
+        },
+        "sharedEvaluatorChecks": {
+          "rag.payload_integrity": 876,
+          "rag.source_snapshot": 2873,
+          "rag.component_source_binding": 4002,
+          "rag.component_binding.governance_catalog": 2832,
+          "rag.e2e_scope": 4142,
+          "rag.diff_scope": 4334,
+          "rag.documentation_editions": 1423,
+          "rag.source_snapshot.manifest": 28,
+          "rag.source_snapshot.file_validation": 2351,
+          "rag.source_snapshot.inventory": 482
+        },
+        "receipts": [
+          {
+            "stage": "admit-evidence",
+            "exitCode": 0,
+            "elapsedMs": 12565.655,
+            "receipt": {
+              "path": "runs/warmup-blocked-langgraph/01-admit-evidence.json",
+              "bytes": 668,
+              "sha256": "50c5ef01b90a9055a08fde3b0d0e613ce2ae446729100f985b977334a12fe127"
+            },
+            "log": {
+              "path": "runs/warmup-blocked-langgraph/admit-evidence-6d19ebe1-9e52-41fc-8389-fa457b08f4fd.log",
+              "bytes": 124,
+              "sha256": "25bcc558cbbf5ce2c6de501f9eec5f1bf67c5491f7d87712eef6014c806ee4af"
+            }
+          },
+          {
+            "stage": "evaluate",
+            "exitCode": 2,
+            "elapsedMs": 20286.676000000003,
+            "receipt": {
+              "path": "runs/warmup-blocked-langgraph/02-evaluate.json",
+              "bytes": 666,
+              "sha256": "535cdb26e559c5aef8e0e18e81d1d9d310659f066664e8f0ffaaa5c2fb752f3a"
+            },
+            "log": {
+              "path": "runs/warmup-blocked-langgraph/evaluate-e3bfbfec-729c-466d-8d99-63366959ae4a.log",
+              "bytes": 181,
+              "sha256": "099cf4afa5978577b6417a674b1f50140d960bc41daf6c4a04fafaa2bbc0c0f2"
+            }
+          },
+          {
+            "stage": "verify-verdict",
+            "exitCode": 2,
+            "elapsedMs": 10039.498200000002,
+            "receipt": {
+              "path": "runs/warmup-blocked-langgraph/03-verify-verdict.json",
+              "bytes": 678,
+              "sha256": "57744e1c419a6ad40e2816f7fd9ba16c292ed74d332f14407dede46c1a4efbb5"
+            },
+            "log": {
+              "path": "runs/warmup-blocked-langgraph/verify-verdict-17cdb3bd-2582-4feb-bf04-3f8d5626c788.log",
+              "bytes": 335,
+              "sha256": "72aecf204461d2c8d24e2e4193f99f2fc81e63f9016ac5fa782386986ee0ef6c"
+            }
+          }
+        ],
+        "raw": {
+          "invocation": {
+            "path": "invocations/warmup-blocked-langgraph/invocation.json",
+            "bytes": 1414,
+            "sha256": "cb56e23ec380dcbab202b1a68cca905cade47e97310bbc607b62bc5620a08c85"
+          },
+          "stdout": {
+            "path": "invocations/warmup-blocked-langgraph/stdout.json",
+            "bytes": 1513,
+            "sha256": "05927745c6f0de6b62cb2ec5a176da878a99fa9591c7670f8b7e92301dc43015"
+          },
+          "stderr": {
+            "path": "invocations/warmup-blocked-langgraph/stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "binding": {
+            "path": "runs/warmup-blocked-langgraph/run.json",
+            "bytes": 2296,
+            "sha256": "4819a5888b6fbe9e839ec92b2a2d85baa68755a817276d63cca5bf34f7a0a922"
+          },
+          "verdict": {
+            "path": "runs/warmup-blocked-langgraph/verdict.json",
+            "bytes": 266883,
+            "sha256": "e05af7fc170b158e5c1966132f683083fca3367bcd4d06801efc7078431297a0"
+          }
+        }
+      },
+      "chronology": {
+        "id": "warmup-blocked-langgraph",
+        "startedUtc": "2026-12-22T09:27:36.9903245+00:00",
+        "exitedUtc": "2026-12-22T09:28:27.0457842+00:00",
+        "startTicks": 580279280,
+        "exitTicks": 1137597214,
+        "elapsedMs": 55731.7934,
+        "utcElapsedMs": 50055,
+        "utcLessMonotonicMs": -5676.793400000002
+      }
+    }
+  ],
+  "census": {
+    "hostCount": 1,
+    "pairCountPerScenario": 3,
+    "chronology": [
+      {
+        "id": "reverse-blocked-langgraph",
+        "startedUtc": "2026-12-22T09:28:28.8049506+00:00",
+        "exitedUtc": "2026-12-22T09:30:06.0681517+00:00",
+        "startTicks": 1152976465,
+        "exitTicks": 1951603448,
+        "elapsedMs": 79862.6983,
+        "utcElapsedMs": 97264,
+        "utcLessMonotonicMs": 17401.301699999996
+      },
+      {
+        "id": "reverse-blocked-deterministic",
+        "startedUtc": "2026-12-22T09:30:06.1814363+00:00",
+        "exitedUtc": "2026-12-22T09:30:31.7086833+00:00",
+        "startTicks": 1952883024,
+        "exitTicks": 2306859395,
+        "elapsedMs": 35397.6371,
+        "utcElapsedMs": 25527,
+        "utcLessMonotonicMs": -9870.6371
+      },
+      {
+        "id": "initial-blocked-deterministic",
+        "startedUtc": "2026-12-22T09:30:31.9049623+00:00",
+        "exitedUtc": "2026-12-22T09:30:55.5286602+00:00",
+        "startTicks": 2310237234,
+        "exitTicks": 2659233732,
+        "elapsedMs": 34899.6498,
+        "utcElapsedMs": 23624,
+        "utcLessMonotonicMs": -11275.6498
+      },
+      {
+        "id": "initial-blocked-langgraph",
+        "startedUtc": "2026-12-22T09:30:55.6033310+00:00",
+        "exitedUtc": "2026-12-22T09:31:29.3200043+00:00",
+        "startTicks": 2660199654,
+        "exitTicks": 3015379935,
+        "elapsedMs": 35518.0281,
+        "utcElapsedMs": 33717,
+        "utcLessMonotonicMs": -1801.0281000000032
+      },
+      {
+        "id": "repeat-blocked-langgraph",
+        "startedUtc": "2026-12-22T09:31:29.7155213+00:00",
+        "exitedUtc": "2026-12-22T09:32:19.0899975+00:00",
+        "startTicks": 3018872880,
+        "exitTicks": 3392783982,
+        "elapsedMs": 37391.1102,
+        "utcElapsedMs": 49374,
+        "utcLessMonotonicMs": 11982.889799999997
+      },
+      {
+        "id": "repeat-blocked-deterministic",
+        "startedUtc": "2026-12-22T09:32:19.2206940+00:00",
+        "exitedUtc": "2026-12-22T09:32:54.2300447+00:00",
+        "startTicks": 3394091482,
+        "exitTicks": 3735170762,
+        "elapsedMs": 34107.928,
+        "utcElapsedMs": 35010,
+        "utcLessMonotonicMs": 902.0720000000001
+      }
+    ],
+    "thresholdPercent": 5,
+    "formula": "100 × (LangGraph wall − deterministic wall) ÷ deterministic wall in the same dossier and block",
+    "timingSource": "Common Stopwatch origin. UTC records provide wall-clock context.",
+    "stageReuse": false,
+    "exclusiveWindow": {
+      "id": "1cd4e407-3509-469b-83a1-aaf2b5d3c1ac",
+      "monotonicOverlap": false,
+      "stopwatchFrequency": 10000000,
+      "startTicks": 1140097860,
+      "exitTicks": 3735821476,
+      "scheduledParallelWork": false,
+      "processInventory": {
+        "path": "quiet-window.json",
+        "bytes": 1922,
+        "sha256": "4fe2ae5d2e562821030035febecf8aaf2d0c99f957bfc14f90cd320e644b92ac"
+      }
+    },
+    "sharedDependencies": "An external writable resolver overlay reads the shared C3 Maven cache. The build was compiled once before measuring.",
+    "limitations": [
+      "File caches and host load can vary between serial runs.",
+      "Recovery improvement and representative-host production adoption are outside the measurement."
+    ]
+  },
+  "scenarios": {
+    "blocked": {
+      "verdict": "BLOCKED",
+      "expectedBlockers": [
+        "DIFF_SCOPE"
+      ],
+      "semanticSha256": "67037359554313fa347aa3ea209342e22ac35662c05e69d41296ec813e9a4268",
+      "cases": [
+        {
+          "block": "reverse",
+          "order": [
+            "langgraph",
+            "deterministic"
+          ],
+          "wrapperWall": {
+            "langGraphMs": 79862.6983,
+            "deterministicMs": 35397.6371,
+            "overheadPercent": 125.61590219817244,
+            "thresholdPercent": 5,
+            "observedWithinThreshold": false
+          },
+          "stageDeltaMs": {
+            "inputAdmission": 12555.1976,
+            "admit-evidence": 5345.3312,
+            "evaluate": 17495.411899999992,
+            "verify-verdict": 2675.3761000000086,
+            "coordinatorAndReceiptRemainder": 212.19320000000153,
+            "wrapperOutsideWorker": 6181.551200000002
+          },
+          "coordinator": {
+            "langGraphMs": 71584.4311,
+            "deterministicMs": 33300.9211,
+            "overheadPercent": 114.96231556189598,
+            "thresholdPercent": 5,
+            "observedWithinThreshold": false
+          },
+          "deterministic": {
+            "runId": "43d32b86-869e-42a5-8db7-78365a105492",
+            "verdict": "BLOCKED",
+            "exitCode": 2,
+            "wrapperWallMs": 35397.6371,
+            "coordinatorElapsedMs": 33300.9211,
+            "inputAdmissionMs": 2333.3427,
+            "stagesMs": 30837.0944,
+            "coordinatorAndReceiptRemainderMs": 130.48399999999674,
+            "wrapperOutsideWorkerMs": 2096.7160000000003,
+            "graphStartup": null,
+            "sharedEvaluatorChecks": {
+              "rag.payload_integrity": 552,
+              "rag.source_snapshot": 1882,
+              "rag.component_source_binding": 2626,
+              "rag.component_binding.governance_catalog": 1942,
+              "rag.e2e_scope": 3645,
+              "rag.diff_scope": 3041,
+              "rag.documentation_editions": 1158,
+              "rag.source_snapshot.manifest": 8,
+              "rag.source_snapshot.file_validation": 1562,
+              "rag.source_snapshot.inventory": 303
+            },
+            "receipts": [
+              {
+                "stage": "admit-evidence",
+                "exitCode": 0,
+                "elapsedMs": 8180.4027,
+                "receipt": {
+                  "path": "runs/reverse-blocked-deterministic/01-admit-evidence.json",
+                  "bytes": 668,
+                  "sha256": "8270a996769854448cd4a987dc4134954ee337d541f5bbb7d5194531d12faac0"
+                },
+                "log": {
+                  "path": "runs/reverse-blocked-deterministic/admit-evidence-21a1b40b-70cc-414b-ad98-dfaa18d7bab3.log",
+                  "bytes": 124,
+                  "sha256": "db5a253baac344f07192072013170ecd283a652bf8a6152097470e511e59c3e7"
+                }
+              },
+              {
+                "stage": "evaluate",
+                "exitCode": 2,
+                "elapsedMs": 14989.443100000002,
+                "receipt": {
+                  "path": "runs/reverse-blocked-deterministic/02-evaluate.json",
+                  "bytes": 666,
+                  "sha256": "6c1120e7727b54beac4b3e40d16092455951357eb9a34a9c29aba395bdd3010e"
+                },
+                "log": {
+                  "path": "runs/reverse-blocked-deterministic/evaluate-c9e957d3-c85f-42ac-ae1b-dcda2ee7297f.log",
+                  "bytes": 186,
+                  "sha256": "3c45ffa579bbfd0a9ebd07f635aac5d4fe763ad01f61ca3a515092dfc058f5c1"
+                }
+              },
+              {
+                "stage": "verify-verdict",
+                "exitCode": 2,
+                "elapsedMs": 7667.248599999999,
+                "receipt": {
+                  "path": "runs/reverse-blocked-deterministic/03-verify-verdict.json",
+                  "bytes": 677,
+                  "sha256": "2879a90e7b84512576892bca0d16f85e57dc433696847fb1102b140c11d248f1"
+                },
+                "log": {
+                  "path": "runs/reverse-blocked-deterministic/verify-verdict-58885315-8546-45a7-9699-93b04c6f280f.log",
+                  "bytes": 335,
+                  "sha256": "51e141d7bb11f95ce4207549413b014fe3d4639d18ba7ec0486610a2386ff36a"
+                }
+              }
+            ],
+            "raw": {
+              "invocation": {
+                "path": "invocations/reverse-blocked-deterministic/invocation.json",
+                "bytes": 1451,
+                "sha256": "26b2639a1c5f8b5f659ed83b1c77dd992f1fcab8a5102e21babd5786ac2c9bea"
+              },
+              "stdout": {
+                "path": "invocations/reverse-blocked-deterministic/stdout.json",
+                "bytes": 1448,
+                "sha256": "82a43828bdf58cb7707349001562df8f032f66523b5a444be2bc17af8d1b8c79"
+              },
+              "stderr": {
+                "path": "invocations/reverse-blocked-deterministic/stderr.log",
+                "bytes": 0,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              "binding": {
+                "path": "runs/reverse-blocked-deterministic/run.json",
+                "bytes": 2335,
+                "sha256": "de63e5f01d248d2de628accf57c86d727484c25fe737e191461876a900e23d8f"
+              },
+              "verdict": {
+                "path": "runs/reverse-blocked-deterministic/verdict.json",
+                "bytes": 266885,
+                "sha256": "66341abe671c683d9e726f59645fe6b60e65f5c6ffeb259c873afe3a6f548620"
+              }
+            }
+          },
+          "langGraph": {
+            "runId": "32b82881-88d6-4b63-b8cc-39758cdf0a82",
+            "verdict": "BLOCKED",
+            "exitCode": 2,
+            "wrapperWallMs": 79862.6983,
+            "coordinatorElapsedMs": 71584.4311,
+            "inputAdmissionMs": 14888.5403,
+            "stagesMs": 56353.2136,
+            "coordinatorAndReceiptRemainderMs": 342.67719999999827,
+            "wrapperOutsideWorkerMs": 8278.267200000002,
+            "graphStartup": {
+              "elapsedMs": 5118.5822,
+              "waitMs": 0.020899999999528518
+            },
+            "sharedEvaluatorChecks": {
+              "rag.payload_integrity": 1317,
+              "rag.source_snapshot": 3957,
+              "rag.component_source_binding": 5400,
+              "rag.component_binding.governance_catalog": 3715,
+              "rag.e2e_scope": 9557,
+              "rag.diff_scope": 5217,
+              "rag.documentation_editions": 2066,
+              "rag.source_snapshot.manifest": 15,
+              "rag.source_snapshot.file_validation": 3496,
+              "rag.source_snapshot.inventory": 429
+            },
+            "receipts": [
+              {
+                "stage": "admit-evidence",
+                "exitCode": 0,
+                "elapsedMs": 13525.7339,
+                "receipt": {
+                  "path": "runs/reverse-blocked-langgraph/01-admit-evidence.json",
+                  "bytes": 669,
+                  "sha256": "f161ffd48d21e360635c25498c6c17184be4756cbbf034b90968909649da1ea5"
+                },
+                "log": {
+                  "path": "runs/reverse-blocked-langgraph/admit-evidence-376fd4ad-2885-4aa7-8167-b9adb5920c73.log",
+                  "bytes": 124,
+                  "sha256": "db5a253baac344f07192072013170ecd283a652bf8a6152097470e511e59c3e7"
+                }
+              },
+              {
+                "stage": "evaluate",
+                "exitCode": 2,
+                "elapsedMs": 32484.854999999996,
+                "receipt": {
+                  "path": "runs/reverse-blocked-langgraph/02-evaluate.json",
+                  "bytes": 666,
+                  "sha256": "123e46819d60968ced941aeae5d533133a2d68bf7ea4ce2e2b2f31a45b843af4"
+                },
+                "log": {
+                  "path": "runs/reverse-blocked-langgraph/evaluate-018ac06f-b10b-41c5-9579-9c128954ae8e.log",
+                  "bytes": 182,
+                  "sha256": "3c8d514321a80465232c404be30f398511cd73892c59468224525d6fdb0ab584"
+                }
+              },
+              {
+                "stage": "verify-verdict",
+                "exitCode": 2,
+                "elapsedMs": 10342.624700000008,
+                "receipt": {
+                  "path": "runs/reverse-blocked-langgraph/03-verify-verdict.json",
+                  "bytes": 678,
+                  "sha256": "4b47b562641dbb0efaa14a803c9745f3039a8aad0eb8c65e8564465a8103faba"
+                },
+                "log": {
+                  "path": "runs/reverse-blocked-langgraph/verify-verdict-d9c51f40-0c09-4993-a204-8d9f44ac8b66.log",
+                  "bytes": 335,
+                  "sha256": "bcfcb91efef149b4caf138a094ae6e6bf8febf5546bb8d00fa5f982e15ab9d5c"
+                }
+              }
+            ],
+            "raw": {
+              "invocation": {
+                "path": "invocations/reverse-blocked-langgraph/invocation.json",
+                "bytes": 1392,
+                "sha256": "ec27789fc0c95a10f91d0183b7096d411b7e93c421acce91f278cea49bbb3d31"
+              },
+              "stdout": {
+                "path": "invocations/reverse-blocked-langgraph/stdout.json",
+                "bytes": 1516,
+                "sha256": "c52f1373eee74f6c1ec43942a4448089ea42bd607c3b31929733f59daa829b7e"
+              },
+              "stderr": {
+                "path": "invocations/reverse-blocked-langgraph/stderr.log",
+                "bytes": 0,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              "binding": {
+                "path": "runs/reverse-blocked-langgraph/run.json",
+                "bytes": 2297,
+                "sha256": "f4983e557d62e7fee0943a414b564d8e883fde165b15ac53425cdb3acbac1a43"
+              },
+              "verdict": {
+                "path": "runs/reverse-blocked-langgraph/verdict.json",
+                "bytes": 266886,
+                "sha256": "d4914c58e76231371dce62cdba4d93a7ec29a564a66889ccee685992e0ac2c2a"
+              }
+            }
+          }
+        },
+        {
+          "block": "initial",
+          "order": [
+            "deterministic",
+            "langgraph"
+          ],
+          "wrapperWall": {
+            "langGraphMs": 35518.0281,
+            "deterministicMs": 34899.6498,
+            "overheadPercent": 1.7718753728010301,
+            "thresholdPercent": 5,
+            "observedWithinThreshold": true
+          },
+          "stageDeltaMs": {
+            "inputAdmission": 1922.0893,
+            "admit-evidence": -100.03629999999976,
+            "evaluate": -1093.2487999999994,
+            "verify-verdict": -176.18790000000445,
+            "coordinatorAndReceiptRemainder": 53.05180000000837,
+            "wrapperOutsideWorker": 12.71020000000135
+          },
+          "coordinator": {
+            "langGraphMs": 33876.007000000005,
+            "deterministicMs": 33270.3389,
+            "overheadPercent": 1.8204446363484519,
+            "thresholdPercent": 5,
+            "observedWithinThreshold": true
+          },
+          "deterministic": {
+            "runId": "ec72af79-e0f4-4de6-befd-eb337eea0950",
+            "verdict": "BLOCKED",
+            "exitCode": 2,
+            "wrapperWallMs": 34899.6498,
+            "coordinatorElapsedMs": 33270.3389,
+            "inputAdmissionMs": 2070.3766,
+            "stagesMs": 31105.8783,
+            "coordinatorAndReceiptRemainderMs": 94.08400000000256,
+            "wrapperOutsideWorkerMs": 1629.3108999999968,
+            "graphStartup": null,
+            "sharedEvaluatorChecks": {
+              "rag.payload_integrity": 557,
+              "rag.source_snapshot": 1966,
+              "rag.component_source_binding": 2334,
+              "rag.component_binding.governance_catalog": 1477,
+              "rag.e2e_scope": 3193,
+              "rag.diff_scope": 3371,
+              "rag.documentation_editions": 1244,
+              "rag.source_snapshot.manifest": 18,
+              "rag.source_snapshot.file_validation": 1576,
+              "rag.source_snapshot.inventory": 364
+            },
+            "receipts": [
+              {
+                "stage": "admit-evidence",
+                "exitCode": 0,
+                "elapsedMs": 8711.2182,
+                "receipt": {
+                  "path": "runs/initial-blocked-deterministic/01-admit-evidence.json",
+                  "bytes": 668,
+                  "sha256": "4932b2886b695c28244590cf31eaa8e16f947e992bb27bfc2010cf702b9a00ed"
+                },
+                "log": {
+                  "path": "runs/initial-blocked-deterministic/admit-evidence-dc941ede-d6db-42dd-83f4-e7050e81c901.log",
+                  "bytes": 124,
+                  "sha256": "f1f5d4459b5f6a836e6594109285a3559ebafe162b1d2ed80d5eed2107e42e71"
+                }
+              },
+              {
+                "stage": "evaluate",
+                "exitCode": 2,
+                "elapsedMs": 14733.562399999999,
+                "receipt": {
+                  "path": "runs/initial-blocked-deterministic/02-evaluate.json",
+                  "bytes": 666,
+                  "sha256": "89f04a0aed3d6cbffe9a1d3655157b05b81fc01fef65a45837cdb0650b9ca78f"
+                },
+                "log": {
+                  "path": "runs/initial-blocked-deterministic/evaluate-d2c65307-b13d-4376-96a4-0ca975229052.log",
+                  "bytes": 186,
+                  "sha256": "c063886faa5e2ca70ef23680011f553b524587f05e1e4740d53630d15e9a7a76"
+                }
+              },
+              {
+                "stage": "verify-verdict",
+                "exitCode": 2,
+                "elapsedMs": 7661.097700000002,
+                "receipt": {
+                  "path": "runs/initial-blocked-deterministic/03-verify-verdict.json",
+                  "bytes": 677,
+                  "sha256": "3712f01c7d50e012926c9c9dca5b94d57954f21cd541e66f75a39e348e030f92"
+                },
+                "log": {
+                  "path": "runs/initial-blocked-deterministic/verify-verdict-c05c1ddc-4133-4ec2-94bd-5ec467543453.log",
+                  "bytes": 335,
+                  "sha256": "641084d98f94ecf388d5b23ce608d3a9eb1d0db2c83adb82c35932c9f1b5cce2"
+                }
+              }
+            ],
+            "raw": {
+              "invocation": {
+                "path": "invocations/initial-blocked-deterministic/invocation.json",
+                "bytes": 1428,
+                "sha256": "5ecaba86491ec2a17d1e920ade71c2c781077fd71c9b81acee3d0577e1410605"
+              },
+              "stdout": {
+                "path": "invocations/initial-blocked-deterministic/stdout.json",
+                "bytes": 1448,
+                "sha256": "537b6c3799155bbf4efd7ae8b55715253e13387c193ab5a9bd5d3c822832126c"
+              },
+              "stderr": {
+                "path": "invocations/initial-blocked-deterministic/stderr.log",
+                "bytes": 0,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              "binding": {
+                "path": "runs/initial-blocked-deterministic/run.json",
+                "bytes": 2335,
+                "sha256": "2e1ad3058c6f97737913680137800a542b30dfcb8cf3bcd96083029a368308f8"
+              },
+              "verdict": {
+                "path": "runs/initial-blocked-deterministic/verdict.json",
+                "bytes": 266888,
+                "sha256": "d1280356cc989509cc3c46ef0997a0f7e5df9835bff740e37a108abf814f0ef0"
+              }
+            }
+          },
+          "langGraph": {
+            "runId": "96356687-d349-4091-903f-1c228155c84a",
+            "verdict": "BLOCKED",
+            "exitCode": 2,
+            "wrapperWallMs": 35518.0281,
+            "coordinatorElapsedMs": 33876.007000000005,
+            "inputAdmissionMs": 3992.4659,
+            "stagesMs": 29736.405299999995,
+            "coordinatorAndReceiptRemainderMs": 147.13580000001093,
+            "wrapperOutsideWorkerMs": 1642.0210999999981,
+            "graphStartup": {
+              "elapsedMs": 1479.8287,
+              "waitMs": 0.014499999999770807
+            },
+            "sharedEvaluatorChecks": {
+              "rag.payload_integrity": 456,
+              "rag.source_snapshot": 1898,
+              "rag.component_source_binding": 2056,
+              "rag.component_binding.governance_catalog": 1334,
+              "rag.e2e_scope": 3046,
+              "rag.diff_scope": 3096,
+              "rag.documentation_editions": 1127,
+              "rag.source_snapshot.manifest": 13,
+              "rag.source_snapshot.file_validation": 1570,
+              "rag.source_snapshot.inventory": 306
+            },
+            "receipts": [
+              {
+                "stage": "admit-evidence",
+                "exitCode": 0,
+                "elapsedMs": 8611.1819,
+                "receipt": {
+                  "path": "runs/initial-blocked-langgraph/01-admit-evidence.json",
+                  "bytes": 668,
+                  "sha256": "47eb3d61823a33c889c6040c553f6d266449a7409869229418468b592001ebc6"
+                },
+                "log": {
+                  "path": "runs/initial-blocked-langgraph/admit-evidence-1c89a617-cb9c-4c67-9cbe-099eb159447c.log",
+                  "bytes": 124,
+                  "sha256": "db5a253baac344f07192072013170ecd283a652bf8a6152097470e511e59c3e7"
+                }
+              },
+              {
+                "stage": "evaluate",
+                "exitCode": 2,
+                "elapsedMs": 13640.3136,
+                "receipt": {
+                  "path": "runs/initial-blocked-langgraph/02-evaluate.json",
+                  "bytes": 658,
+                  "sha256": "f6a6407065c18fcab39de70c4cc97fa4ca7491e2439278b1ea9faa7525d2a034"
+                },
+                "log": {
+                  "path": "runs/initial-blocked-langgraph/evaluate-beb11781-42fc-4c07-860b-f6b5b3a621bd.log",
+                  "bytes": 182,
+                  "sha256": "b07a2c75b64dd88ee25b71b7773ef2946980ac383694c9ac78759feb0aa3b989"
+                }
+              },
+              {
+                "stage": "verify-verdict",
+                "exitCode": 2,
+                "elapsedMs": 7484.909799999998,
+                "receipt": {
+                  "path": "runs/initial-blocked-langgraph/03-verify-verdict.json",
+                  "bytes": 677,
+                  "sha256": "40755bc19870f625055923f7dca9ca934811bbe5c418e0460a5002b3cbff7df2"
+                },
+                "log": {
+                  "path": "runs/initial-blocked-langgraph/verify-verdict-1f8e21aa-0b18-4341-8cfa-e481bd94f9c8.log",
+                  "bytes": 335,
+                  "sha256": "e56e399465bed453cc324344e560c69dc4f26bf2c446c650b0ab263b366df4f0"
+                }
+              }
+            ],
+            "raw": {
+              "invocation": {
+                "path": "invocations/initial-blocked-langgraph/invocation.json",
+                "bytes": 1419,
+                "sha256": "1fdebb49e5161bffea6fa191b5fc8820f30ef63ac6abf8e0b152529a501f7a83"
+              },
+              "stdout": {
+                "path": "invocations/initial-blocked-langgraph/stdout.json",
+                "bytes": 1513,
+                "sha256": "95d56ef9401b84903d07f7d657226e890306856b813190b8d71335ecd305a488"
+              },
+              "stderr": {
+                "path": "invocations/initial-blocked-langgraph/stderr.log",
+                "bytes": 0,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              "binding": {
+                "path": "runs/initial-blocked-langgraph/run.json",
+                "bytes": 2297,
+                "sha256": "3d6609031a1467dbf534e5677d7737b13828a31830c46399e1a1e1e01b13dad4"
+              },
+              "verdict": {
+                "path": "runs/initial-blocked-langgraph/verdict.json",
+                "bytes": 266884,
+                "sha256": "42999d9f02ab3b03dbb4fc018cb6499604fa1c753a6697767e628f77fcd030ce"
+              }
+            }
+          }
+        },
+        {
+          "block": "repeat",
+          "order": [
+            "langgraph",
+            "deterministic"
+          ],
+          "wrapperWall": {
+            "langGraphMs": 37391.1102,
+            "deterministicMs": 34107.928,
+            "overheadPercent": 9.625862350829411,
+            "thresholdPercent": 5,
+            "observedWithinThreshold": false
+          },
+          "stageDeltaMs": {
+            "inputAdmission": 1432.9841000000001,
+            "admit-evidence": 421.02940000000126,
+            "evaluate": 1566.068299999999,
+            "verify-verdict": 41.50420000000304,
+            "coordinatorAndReceiptRemainder": 42.8492999999944,
+            "wrapperOutsideWorker": -221.25309999999808
+          },
+          "coordinator": {
+            "langGraphMs": 35585.4463,
+            "deterministicMs": 32081.011000000002,
+            "overheadPercent": 10.923705926848754,
+            "thresholdPercent": 5,
+            "observedWithinThreshold": false
+          },
+          "deterministic": {
+            "runId": "566f9668-a065-45dd-942b-af7819c4a01e",
+            "verdict": "BLOCKED",
+            "exitCode": 2,
+            "wrapperWallMs": 34107.928,
+            "coordinatorElapsedMs": 32081.011000000002,
+            "inputAdmissionMs": 2506.9463,
+            "stagesMs": 29464.271299999997,
+            "coordinatorAndReceiptRemainderMs": 109.79340000000593,
+            "wrapperOutsideWorkerMs": 2026.9169999999976,
+            "graphStartup": null,
+            "sharedEvaluatorChecks": {
+              "rag.payload_integrity": 474,
+              "rag.source_snapshot": 1599,
+              "rag.component_source_binding": 2162,
+              "rag.component_binding.governance_catalog": 1336,
+              "rag.e2e_scope": 3200,
+              "rag.diff_scope": 3039,
+              "rag.documentation_editions": 1199,
+              "rag.source_snapshot.manifest": 7,
+              "rag.source_snapshot.file_validation": 1309,
+              "rag.source_snapshot.inventory": 276
+            },
+            "receipts": [
+              {
+                "stage": "admit-evidence",
+                "exitCode": 0,
+                "elapsedMs": 8363.330999999998,
+                "receipt": {
+                  "path": "runs/repeat-blocked-deterministic/01-admit-evidence.json",
+                  "bytes": 676,
+                  "sha256": "83cc60810b4e37171f39d559167a950b059d3e38058d63973d8881e3e0b66784"
+                },
+                "log": {
+                  "path": "runs/repeat-blocked-deterministic/admit-evidence-3e14671d-0df3-4864-89bd-6507c6bd2374.log",
+                  "bytes": 124,
+                  "sha256": "25bcc558cbbf5ce2c6de501f9eec5f1bf67c5491f7d87712eef6014c806ee4af"
+                }
+              },
+              {
+                "stage": "evaluate",
+                "exitCode": 2,
+                "elapsedMs": 13610.0678,
+                "receipt": {
+                  "path": "runs/repeat-blocked-deterministic/02-evaluate.json",
+                  "bytes": 658,
+                  "sha256": "4772f9d0b5a662e440fd471d0723c3622e3720c8a4446227984a0e7c4bde5555"
+                },
+                "log": {
+                  "path": "runs/repeat-blocked-deterministic/evaluate-e3f2be88-65a7-490b-922f-40ffd83e9430.log",
+                  "bytes": 185,
+                  "sha256": "b0f30846dad03d26d15838c528aa94f9f49fb8bfa9a56f062869f72858e17ba1"
+                }
+              },
+              {
+                "stage": "verify-verdict",
+                "exitCode": 2,
+                "elapsedMs": 7490.872499999998,
+                "receipt": {
+                  "path": "runs/repeat-blocked-deterministic/03-verify-verdict.json",
+                  "bytes": 677,
+                  "sha256": "5354c2020357bb76ca3dc1eba76fca94dd18f2b0b426e6840c5126cb487a239f"
+                },
+                "log": {
+                  "path": "runs/repeat-blocked-deterministic/verify-verdict-e19e04ba-35a6-4c23-8ff0-2aa0d34588ce.log",
+                  "bytes": 335,
+                  "sha256": "6c37ea0887efbd31d66c54bab763c868983732fdf2f9ab68f5e5054e4950fa49"
+                }
+              }
+            ],
+            "raw": {
+              "invocation": {
+                "path": "invocations/repeat-blocked-deterministic/invocation.json",
+                "bytes": 1446,
+                "sha256": "efc7258d4d47b0e112b9fc6a96ba21fcc8aeea3388600466aaf20ef4b5fd8041"
+              },
+              "stdout": {
+                "path": "invocations/repeat-blocked-deterministic/stdout.json",
+                "bytes": 1456,
+                "sha256": "890bcbaab339359989e1ecb56dffc2e22659fcbc1df2cd4489627f1b26c34fda"
+              },
+              "stderr": {
+                "path": "invocations/repeat-blocked-deterministic/stderr.log",
+                "bytes": 0,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              "binding": {
+                "path": "runs/repeat-blocked-deterministic/run.json",
+                "bytes": 2334,
+                "sha256": "9f5dc72fe652d120044493be88db5454b6cc7f42de6841815e6ab9cf1cd09482"
+              },
+              "verdict": {
+                "path": "runs/repeat-blocked-deterministic/verdict.json",
+                "bytes": 266884,
+                "sha256": "02c90ec1438bbd2d2fb0ac7c964af9e5a216c5cbf34a980f2581307c9ee433bc"
+              }
+            }
+          },
+          "langGraph": {
+            "runId": "bd040b37-c606-40d9-977b-4e84efe2b001",
+            "verdict": "BLOCKED",
+            "exitCode": 2,
+            "wrapperWallMs": 37391.1102,
+            "coordinatorElapsedMs": 35585.4463,
+            "inputAdmissionMs": 3939.9304,
+            "stagesMs": 31492.8732,
+            "coordinatorAndReceiptRemainderMs": 152.64270000000033,
+            "wrapperOutsideWorkerMs": 1805.6638999999996,
+            "graphStartup": {
+              "elapsedMs": 1373.0617000000002,
+              "waitMs": 0.014499999999770807
+            },
+            "sharedEvaluatorChecks": {
+              "rag.payload_integrity": 663,
+              "rag.source_snapshot": 1788,
+              "rag.component_source_binding": 2600,
+              "rag.component_binding.governance_catalog": 1724,
+              "rag.e2e_scope": 3251,
+              "rag.diff_scope": 3302,
+              "rag.documentation_editions": 1261,
+              "rag.source_snapshot.manifest": 13,
+              "rag.source_snapshot.file_validation": 1486,
+              "rag.source_snapshot.inventory": 277
+            },
+            "receipts": [
+              {
+                "stage": "admit-evidence",
+                "exitCode": 0,
+                "elapsedMs": 8784.3604,
+                "receipt": {
+                  "path": "runs/repeat-blocked-langgraph/01-admit-evidence.json",
+                  "bytes": 668,
+                  "sha256": "518f555a527abdbf9b78dd825c39cdf5177d90a3566612e9a3375f6b9c62439f"
+                },
+                "log": {
+                  "path": "runs/repeat-blocked-langgraph/admit-evidence-a2ba6204-2a89-457a-a417-dd4a35564c0e.log",
+                  "bytes": 124,
+                  "sha256": "c6a230dd15aff7a010b87809cce89f033d4841235f79b6f1ac361bc0718a353a"
+                }
+              },
+              {
+                "stage": "evaluate",
+                "exitCode": 2,
+                "elapsedMs": 15176.1361,
+                "receipt": {
+                  "path": "runs/repeat-blocked-langgraph/02-evaluate.json",
+                  "bytes": 658,
+                  "sha256": "32dead145a76d6277e86214c6230d89424c14466aec3f4504e77f96c4d194e3a"
+                },
+                "log": {
+                  "path": "runs/repeat-blocked-langgraph/evaluate-136c6cf6-6f5b-4f0f-a0be-74ccd5872c44.log",
+                  "bytes": 181,
+                  "sha256": "ceedd84b5f1c4adfcee5cbc8bbf7d29b2116429acaff09ad5814d9df00f87e17"
+                }
+              },
+              {
+                "stage": "verify-verdict",
+                "exitCode": 2,
+                "elapsedMs": 7532.376700000001,
+                "receipt": {
+                  "path": "runs/repeat-blocked-langgraph/03-verify-verdict.json",
+                  "bytes": 677,
+                  "sha256": "f48b82cc73f03279e8c9aecfdd64d0333c22f1fdf44fbfcd6f6c8dcfc582fa4f"
+                },
+                "log": {
+                  "path": "runs/repeat-blocked-langgraph/verify-verdict-5c403ab8-ff47-4426-be0d-260d631be083.log",
+                  "bytes": 335,
+                  "sha256": "0a41ada053b4fd237d51836fe383a7646ba3331957392f5b55992e387501d554"
+                }
+              }
+            ],
+            "raw": {
+              "invocation": {
+                "path": "invocations/repeat-blocked-langgraph/invocation.json",
+                "bytes": 1389,
+                "sha256": "67f535994fdbc40b255aa0f637f8f2c67af9004f47fa10f659d45fd3e4e24532"
+              },
+              "stdout": {
+                "path": "invocations/repeat-blocked-langgraph/stdout.json",
+                "bytes": 1514,
+                "sha256": "9fe22ed6ef1c64a6a3d944da7f599613e58638f8cbb6fbb6f892867e86ea80e8"
+              },
+              "stderr": {
+                "path": "invocations/repeat-blocked-langgraph/stderr.log",
+                "bytes": 0,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              "binding": {
+                "path": "runs/repeat-blocked-langgraph/run.json",
+                "bytes": 2296,
+                "sha256": "5d40fe9f9fac00f7d57a76364b6a1c7a58afe9fe2c86c328a83285504e8f5357"
+              },
+              "verdict": {
+                "path": "runs/repeat-blocked-langgraph/verdict.json",
+                "bytes": 266882,
+                "sha256": "8b39e65fdf430c696391f7b1e45ecb0feb2b7d531864bb3e719bdc4c747b05d9"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "diagnosticOnly": {
+    "sameMode": [
+      {
+        "mode": "deterministic",
+        "first": "reverse-blocked-deterministic",
+        "second": "initial-blocked-deterministic",
+        "wallDeltaMs": -497.9873000000007,
+        "evaluatorDeltaMs": -255.88070000000334,
+        "catalogDeltaMs": -465,
+        "sourceSnapshotDeltaMs": 84,
+        "diffScopeDeltaMs": 330,
+        "inputAdmissionDeltaMs": -262.9661000000001
+      },
+      {
+        "mode": "langgraph",
+        "first": "initial-blocked-langgraph",
+        "second": "repeat-blocked-langgraph",
+        "wallDeltaMs": 1873.0820999999996,
+        "evaluatorDeltaMs": 1535.8225000000002,
+        "catalogDeltaMs": 390,
+        "sourceSnapshotDeltaMs": -110,
+        "diffScopeDeltaMs": 206,
+        "inputAdmissionDeltaMs": -52.535499999999956
+      }
+    ],
+    "clockObservations": []
+  },
+  "adoptionGate": {
+    "status": "OPEN",
+    "recoveryImprovementThresholdMeasured": false,
+    "boundedWithinFivePercent": false
+  },
+  "evidence": [
+    {
+      "path": "Invoke-Benchmark.ps1",
+      "bytes": 14878,
+      "sha256": "555db85b7027c6928a331b57750e10fc79c15928dc53d5b3cdf125503c3f4c70"
+    },
+    {
+      "path": "seal-benchmark.mjs",
+      "bytes": 19952,
+      "sha256": "ac60927bbb8940af93c4a217c583192f7194caeb373eceabe19e6bee07c28bf1"
+    },
+    {
+      "path": "preparation.json",
+      "bytes": 2873,
+      "sha256": "5a2804b5d0fafa1aa80456ff7f2a8f64179e5b55cd5154a1e97360d086836b57"
+    },
+    {
+      "path": "warmup.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "measurement-plan.json",
+      "bytes": 1894,
+      "sha256": "fd41c303f294ec1cab6032fb28b014789d9790bfdf6a27b6e6b975e315f7dfb4"
+    },
+    {
+      "path": "run-sequence.ps1",
+      "bytes": 6628,
+      "sha256": "d8e8206f04e4573d1b79755e0049cfcc299d22ca00c9bd97590dfa8e001af967"
+    },
+    {
+      "path": "preflight.json",
+      "bytes": 528,
+      "sha256": "5d0f1075b460b9eccba872237abaf462fcc37b19dc19e6d7075241e9608d99ab"
+    },
+    {
+      "path": "handoff.json",
+      "bytes": 642,
+      "sha256": "2390658d09df711800cd4fd8bb4cb51b08a00794932f06e7d001f40c15e4b660"
+    },
+    {
+      "path": "quiet-window.json",
+      "bytes": 1922,
+      "sha256": "4fe2ae5d2e562821030035febecf8aaf2d0c99f957bfc14f90cd320e644b92ac"
+    },
+    {
+      "path": "bridge-anchor.json",
+      "bytes": 793,
+      "sha256": "1c0576c972b84648bae3608acde8c47d5175b843be18ea4c332e080e211afad8"
+    },
+    {
+      "path": "blocked-plan.json",
+      "bytes": 1482,
+      "sha256": "981b306a605731cd33bdef7cda3969cf0fbd1fc33a59b2ecb4816b048fde0532"
+    }
+  ],
+  "verification": {
+    "semanticallyEqualVerdict": true,
+    "unchangedDossierSourceAndPlanIdentity": true,
+    "manifestAuthority": {
+      "path": "reports/apk-inputs.json",
+      "bytes": 326789,
+      "sha256": "0e8b98b0bf8a49fccc2a05f47bfc56305e63782e5fd3c8ba3a635d74866f371a",
+      "files": 1759
+    },
+    "priorSnapshot": [
+      {
+        "order": [
+          "langgraph",
+          "deterministic"
+        ],
+        "deterministic": {
+          "rag.source_snapshot": 6006,
+          "rag.source_snapshot.manifest": 23,
+          "rag.source_snapshot.file_validation": 5548,
+          "rag.source_snapshot.inventory": 420
+        },
+        "langGraph": {
+          "rag.source_snapshot": 6189,
+          "rag.source_snapshot.manifest": 17,
+          "rag.source_snapshot.file_validation": 5580,
+          "rag.source_snapshot.inventory": 575
+        }
+      },
+      {
+        "order": [
+          "deterministic",
+          "langgraph"
+        ],
+        "deterministic": {
+          "rag.source_snapshot": 3253,
+          "rag.source_snapshot.manifest": 8,
+          "rag.source_snapshot.file_validation": 2890,
+          "rag.source_snapshot.inventory": 349
+        },
+        "langGraph": {
+          "rag.source_snapshot": 38739,
+          "rag.source_snapshot.manifest": 6,
+          "rag.source_snapshot.file_validation": 38406,
+          "rag.source_snapshot.inventory": 320
+        }
+      },
+      {
+        "order": [
+          "langgraph",
+          "deterministic"
+        ],
+        "deterministic": {
+          "rag.source_snapshot": 3838,
+          "rag.source_snapshot.manifest": 11,
+          "rag.source_snapshot.file_validation": 3473,
+          "rag.source_snapshot.inventory": 342
+        },
+        "langGraph": {
+          "rag.source_snapshot": 2424,
+          "rag.source_snapshot.manifest": 11,
+          "rag.source_snapshot.file_validation": 2166,
+          "rag.source_snapshot.inventory": 239
+        }
+      }
+    ],
+    "scopedMaven": {
+      "en": 6,
+      "ro": 6
+    },
+    "previousVerdictSha256": "d43d289c875a3723f61b1c118db9e67dd033123e5d71a8752e04a6f493ff2f50",
+    "currentVerdictSha256": "66341abe671c683d9e726f59645fe6b60e65f5c6ffeb259c873afe3a6f548620",
+    "evaluatorProvenanceChanges": [
+      {
+        "path": "/e2e/decisions/0/provenance/validator/fingerprint",
+        "previous": "05af6e220608a3c71bc700e4476ee3c26683f52579cdedbc4b6996b32785cbcf",
+        "current": "60eafa5ec4e809dec283b6b35ba2f87a84a188d90912e4fed4fb6032a8781784"
+      },
+      {
+        "path": "/e2e/decisions/0/provenance/validator/files/45/sha256",
+        "previous": "12bbe8ec8dab045484f7976a39734f43c8398aa7571af4e92ff417af1170da64",
+        "current": "19935a84fee374a308c29072d8ac3d2b53363381ceea3578ebb762866a424e32"
+      },
+      {
+        "path": "/e2e/decisions/1/provenance/validator/fingerprint",
+        "previous": "05af6e220608a3c71bc700e4476ee3c26683f52579cdedbc4b6996b32785cbcf",
+        "current": "60eafa5ec4e809dec283b6b35ba2f87a84a188d90912e4fed4fb6032a8781784"
+      },
+      {
+        "path": "/e2e/decisions/1/provenance/validator/files/45/sha256",
+        "previous": "12bbe8ec8dab045484f7976a39734f43c8398aa7571af4e92ff417af1170da64",
+        "current": "19935a84fee374a308c29072d8ac3d2b53363381ceea3578ebb762866a424e32"
+      },
+      {
+        "path": "/e2e/decisions/2/provenance/validator/fingerprint",
+        "previous": "05af6e220608a3c71bc700e4476ee3c26683f52579cdedbc4b6996b32785cbcf",
+        "current": "60eafa5ec4e809dec283b6b35ba2f87a84a188d90912e4fed4fb6032a8781784"
+      },
+      {
+        "path": "/e2e/decisions/2/provenance/validator/files/45/sha256",
+        "previous": "12bbe8ec8dab045484f7976a39734f43c8398aa7571af4e92ff417af1170da64",
+        "current": "19935a84fee374a308c29072d8ac3d2b53363381ceea3578ebb762866a424e32"
+      },
+      {
+        "path": "/e2e/decisions/3/provenance/validator/fingerprint",
+        "previous": "05af6e220608a3c71bc700e4476ee3c26683f52579cdedbc4b6996b32785cbcf",
+        "current": "60eafa5ec4e809dec283b6b35ba2f87a84a188d90912e4fed4fb6032a8781784"
+      },
+      {
+        "path": "/e2e/decisions/3/provenance/validator/files/45/sha256",
+        "previous": "12bbe8ec8dab045484f7976a39734f43c8398aa7571af4e92ff417af1170da64",
+        "current": "19935a84fee374a308c29072d8ac3d2b53363381ceea3578ebb762866a424e32"
+      },
+      {
+        "path": "/e2e/decisions/4/provenance/validator/fingerprint",
+        "previous": "05af6e220608a3c71bc700e4476ee3c26683f52579cdedbc4b6996b32785cbcf",
+        "current": "60eafa5ec4e809dec283b6b35ba2f87a84a188d90912e4fed4fb6032a8781784"
+      },
+      {
+        "path": "/e2e/decisions/4/provenance/validator/files/45/sha256",
+        "previous": "12bbe8ec8dab045484f7976a39734f43c8398aa7571af4e92ff417af1170da64",
+        "current": "19935a84fee374a308c29072d8ac3d2b53363381ceea3578ebb762866a424e32"
+      },
+      {
+        "path": "/e2e/decisions/5/provenance/validator/fingerprint",
+        "previous": "05af6e220608a3c71bc700e4476ee3c26683f52579cdedbc4b6996b32785cbcf",
+        "current": "60eafa5ec4e809dec283b6b35ba2f87a84a188d90912e4fed4fb6032a8781784"
+      },
+      {
+        "path": "/e2e/decisions/5/provenance/validator/files/45/sha256",
+        "previous": "12bbe8ec8dab045484f7976a39734f43c8398aa7571af4e92ff417af1170da64",
+        "current": "19935a84fee374a308c29072d8ac3d2b53363381ceea3578ebb762866a424e32"
+      },
+      {
+        "path": "/e2e/decisions/6/provenance/validator/fingerprint",
+        "previous": "05af6e220608a3c71bc700e4476ee3c26683f52579cdedbc4b6996b32785cbcf",
+        "current": "60eafa5ec4e809dec283b6b35ba2f87a84a188d90912e4fed4fb6032a8781784"
+      },
+      {
+        "path": "/e2e/decisions/6/provenance/validator/files/45/sha256",
+        "previous": "12bbe8ec8dab045484f7976a39734f43c8398aa7571af4e92ff417af1170da64",
+        "current": "19935a84fee374a308c29072d8ac3d2b53363381ceea3578ebb762866a424e32"
+      }
+    ]
+  }
+}
