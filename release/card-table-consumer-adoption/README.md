@@ -160,3 +160,35 @@ flowchart LR
 
 - The installed APK still needs standard-profile geometry and touch verification at five and six seats. [Four-seat Android geometry](#native-table-geometry)
 - [Seat order and legal move receipt](evidence/holdem-five-six-seat-preflight.json) · [Web package and adoption](../web-browser-07-shared-package/README.md#holdem-five-six-seat-web)
+
+<a id="native-unicode-name-editor"></a>
+
+## Native Unicode name editor
+
+The signed Hold’em 0.20.0 APK was exercised in English and the signed Whist 0.35.0 APK in Romanian, both on standard Android API 28. The probe used the stock keyboard for ordinary characters and the native editor’s Paste action for the Unicode name.
+
+```mermaid
+flowchart LR
+    OPEN["Name editor"] -->|focus| INPUT["Selected text"]
+    INPUT -->|replace| NAME["Unicode name"]
+    NAME -->|save| SAVED["Saved caption"]
+    SAVED -->|reopen| RESTORED["Restored editor"]
+```
+
+<details>
+<summary><strong>Legend — focus, input and persistence</strong></summary>
+
+- The focused field exposed the exact selection before replacement. Paired PNG and XML show the edit, the saved caption and the immediate reopen.
+- Pressing a further key at the ten-character limit did not change the stored text. The caption and reopened editor agreed after save and after a cold process restart.
+
+</details>
+
+| Consumer | Standard profile | Qualified evidence |
+|---|---|---|
+| Hold’em 0.20.0 signed | Android API 28, EN at 100%, four seats | Selected `Ana`, pasted `Ștefan`, typed `abcd` and rejected the eleventh key. Immediate and cold reopen both preserved `Ștefanabcd`. |
+| Whist 0.35.0 signed | Android API 28, RO at 100%, four seats | Selected `Ana`, pasted `Ștefan`, typed `abcd` and rejected the eleventh key. The saved name survived immediate and cold reopen. |
+
+For both APKs, the cold-home PNG records the saved caption and the cold-editor XML records the reopened text. The cold-editor PNG retained the preceding home frame.
+
+- [Native Unicode and focus receipt](evidence/native-unicode-name-editor.json)
+- [Rentz keyboard and cold restart](../rentz-native-name-acceptance/README.md)

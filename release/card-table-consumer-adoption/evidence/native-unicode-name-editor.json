@@ -1,0 +1,557 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SCOPED",
+  "scopedStatus": "PASS_SCOPED",
+  "feedbackRefs": {
+    "main": "c097390ea941c55cd3dac26a680835f64b88579d",
+    "main_RO": "2af6f87b09cdf9580a0bc8acf5e8ec1d762c4324"
+  },
+  "criterion": "UI-01 / UIX03 native Android name entry, selection, length and cold readback",
+  "settledName": "Ștefanabcd",
+  "ordinaryTextProfile": "Android API 28, 1080×1920 at 440 dpi, font scale 1.0; app language recorded for each run.",
+  "current": [
+    {
+      "run": "native-holdem-complete",
+      "apkSha256": "c8c8d0423fd08d80ec3bf75c986b0075172a6229592340defbada0fd8c948b7f",
+      "normalProfile": {
+        "androidApi": 28,
+        "display": "1080x1920@440",
+        "fontScale": 1
+      },
+      "coldProcess": {
+        "oldPid": 29798,
+        "oldDisappeared": true,
+        "newPid": 29983
+      },
+      "nativeEditorRoute": "real LatinIME taps A/n/a/e; native EditText range 0..3; ClipboardManager + EditText ACTION_PASTE for Unicode",
+      "ownerBaselineConfirmed": true,
+      "leaseReleased": true,
+      "captures": [
+        {
+          "stage": "edit-home",
+          "windowId": 174,
+          "pngSha256": "c595b28bcc943378e0761784d20d983b4674b3ad78af9d6e6b0dedad2e9d3b55",
+          "beforeXmlSha256": "3b6d924bf7b0868f18fd9b2b9cae221b976c77f6ad7b85eb961882c9b08ad757",
+          "afterXmlSha256": "69fa8cd260e67ba381dc4bc23d8398db5c3499d294aa9d57f399a37594fc0411"
+        },
+        {
+          "stage": "edit-keyboard",
+          "windowId": 180,
+          "pngSha256": "88a1a6291ac3815618df7c52d0f97dd667e110af545c86faf79a1d8b86757380",
+          "beforeXmlSha256": "7f7332870e17bf1af8c8ec707587a34c1f6d75f088dc00bfcf204f381c85c4ed",
+          "afterXmlSha256": "31adf9295891eed0e65cc61a4819b41a0851a10a53b9c6519d701fb254511ee7",
+          "node": {
+            "class": "android.widget.EditText",
+            "text": "Name at the table",
+            "description": "Player name",
+            "bounds": "72 846 1008 967",
+            "focused": true,
+            "selectionStart": -1,
+            "selectionEnd": -1
+          }
+        },
+        {
+          "stage": "edit-latin-typing",
+          "windowId": 180,
+          "pngSha256": "c390bd19920c613982ecc43b02519800cc462b96daf2db857888f68d6809cc7d",
+          "beforeXmlSha256": "a80e85b5d013831e8d79cfd39ef43042c83e1d41b5fb86f7f7e0cfbf664390ce",
+          "afterXmlSha256": "fe0c37d155dd5fb1cf6f66a4ac1c7a64549890d81f726919d2ce4d89852d7816",
+          "node": {
+            "class": "android.widget.EditText",
+            "text": "Ana",
+            "description": "Player name",
+            "bounds": "72 501 1008 622",
+            "focused": true,
+            "selectionStart": 3,
+            "selectionEnd": 3
+          }
+        },
+        {
+          "stage": "edit-selected",
+          "windowId": 180,
+          "pngSha256": "f7d0e64b0e4df5808fde6ca7e817715c31e2386b9065d2b6fd9a337f62afec8d",
+          "beforeXmlSha256": "83990a6e8b315701b9a9dffa823f3a413d6a9746dba0210889f9549390224c1b",
+          "afterXmlSha256": "19ca681ba46a16ba4edb3cd67005607455a60e907e41456ed3481b816405c696",
+          "node": {
+            "class": "android.widget.EditText",
+            "text": "Ana",
+            "description": "Player name",
+            "bounds": "72 501 1008 622",
+            "focused": true,
+            "selectionStart": 0,
+            "selectionEnd": 3
+          }
+        },
+        {
+          "stage": "edit-unicode-pasted",
+          "windowId": 180,
+          "pngSha256": "3581d536566620f102745f3c4639fb714440eebd744a251adee83482d4c60b66",
+          "beforeXmlSha256": "05cd610b0c841ab40baf27c4b0c4d45bf1ad4904b2c11669840094f66a95ce15",
+          "afterXmlSha256": "eb9c4ae58edc9028742f584b49cbbca071f1dd9190579cd7654559351d832dad",
+          "node": {
+            "class": "android.widget.EditText",
+            "text": "Ștefan",
+            "description": "Player name",
+            "bounds": "72 501 1008 622",
+            "focused": true,
+            "selectionStart": 6,
+            "selectionEnd": 6
+          }
+        },
+        {
+          "stage": "edit-at-limit",
+          "windowId": 180,
+          "pngSha256": "d215f34d637ef75baa93aac2df1c298244d468d8f076ce66eca28f0a9b444402",
+          "beforeXmlSha256": "d9604584d60f1ce5d5b435a7d930f04ea33b43b1eb3f01db252c6bcd73238505",
+          "afterXmlSha256": "ab7003bbdab00162fc4906e2704d68e28fcc207fe5ea85a9370fd2c690aed13c",
+          "node": {
+            "class": "android.widget.EditText",
+            "text": "Ștefanabcd",
+            "description": "Player name",
+            "bounds": "72 501 1008 622",
+            "focused": true,
+            "selectionStart": 10,
+            "selectionEnd": 10
+          }
+        },
+        {
+          "stage": "edit-extra-key-rejected",
+          "windowId": 180,
+          "pngSha256": "1e75a6f5ede28147d010357477274feff15b61f1b38de57e70d6698c0bdaddf8",
+          "beforeXmlSha256": "9bbe1d216fbb8ea8fd9d9989ae0e11c88086c8a0e33d0428c19c5b0366ec74aa",
+          "afterXmlSha256": "421bea42f72a9c5eb2e5c3e7c7078dd810c4d93c2e4066442b34e4bcb292c808",
+          "node": {
+            "class": "android.widget.EditText",
+            "text": "Ștefanabcd",
+            "description": "Player name",
+            "bounds": "72 501 1008 622",
+            "focused": true,
+            "selectionStart": 10,
+            "selectionEnd": 10
+          }
+        },
+        {
+          "stage": "edit-saved-home",
+          "windowId": 174,
+          "pngSha256": "c74a18067a7d8e80f01b4770332bbcc7d2a33f04bb583223e5e34d2b48e5b0c6",
+          "beforeXmlSha256": "77d36f00f9c56a51f1cc080ed11827aa3f8ab490ef8bd127f77252078bbcd852",
+          "afterXmlSha256": "30ef2a86ca2332bf99eb0f8fe4a59ca33fd0f5feae975c94737c8cb8d501de05",
+          "node": {
+            "class": "android.widget.Button",
+            "text": "Profile · Ștefanabcd",
+            "description": "Profile · Ștefanabcd",
+            "bounds": "61 373 1019 505",
+            "focused": false,
+            "selectionStart": -1,
+            "selectionEnd": -1
+          }
+        },
+        {
+          "stage": "edit-immediate-reopen",
+          "windowId": 185,
+          "pngSha256": "272f39ad3e53460ca03239423f1447bb950ded267faa2a69bed0891887b1aefa",
+          "beforeXmlSha256": "1c29b8e3f6cbee95a40a98f3b72649f4f5fa5f5aba47b8da92e4e9b9458d4b73",
+          "afterXmlSha256": "56cb5e8b4826d13d94f85864b07842e439899e70362edb0338805424ddbe1453",
+          "node": {
+            "class": "android.widget.EditText",
+            "text": "Ștefanabcd",
+            "description": "Player name",
+            "bounds": "72 846 1008 967",
+            "focused": false,
+            "selectionStart": 0,
+            "selectionEnd": 0
+          }
+        },
+        {
+          "stage": "restart-cold-home",
+          "windowId": 188,
+          "pngSha256": "e157041a5de37a1773c884b3add05b79d202df64ef09de6e8f3744a033bba60f",
+          "beforeXmlSha256": "bcac0df32eceee5882c87ab4c2188beaeaee4c8ced7fdac436a387c6da19b34b",
+          "afterXmlSha256": "0cfc2aa9a2f54d24ce3b8fea0df958acb0e512c35bb47566623b23516e597e0e",
+          "node": {
+            "class": "android.widget.Button",
+            "text": "Profile · Ștefanabcd",
+            "description": "Profile · Ștefanabcd",
+            "bounds": "61 373 1019 505",
+            "focused": false,
+            "selectionStart": -1,
+            "selectionEnd": -1
+          }
+        },
+        {
+          "stage": "restart-cold-reopen",
+          "windowId": 194,
+          "pngSha256": "e157041a5de37a1773c884b3add05b79d202df64ef09de6e8f3744a033bba60f",
+          "beforeXmlSha256": "a4c49e37a55284341174adaa1213b29ee63125f4e1d3c91e825a7c63e5b5c25f",
+          "afterXmlSha256": "8715d446d64454d4cec585999379606adb44f8dc546459577394ddf741e9550c",
+          "node": {
+            "class": "android.widget.EditText",
+            "text": "Ștefanabcd",
+            "description": "Player name",
+            "bounds": "72 846 1008 967",
+            "focused": false,
+            "selectionStart": 0,
+            "selectionEnd": 0
+          }
+        }
+      ],
+      "language": "EN",
+      "artifact": {
+        "provenance": "published-signed-apk",
+        "version": "v0.20.0",
+        "applicationId": "ro.atf.holdem.android",
+        "sourceCommit": "71b741a1926e2afa71d7a830e2d82ec99356220d",
+        "sha256": "c8c8d0423fd08d80ec3bf75c986b0075172a6229592340defbada0fd8c948b7f",
+        "bytes": 883814,
+        "certificateSha256": "30213bddf2a1be800d19c588d5ebdfe22ab6b83d9128faee83bf58e260eab1ce"
+      },
+      "witnessRoot": "uix03-native-names/native-holdem-complete",
+      "visualReview": {
+        "run": "native-holdem-complete",
+        "observed": {
+          "edit-home": "Native profile home.",
+          "edit-keyboard": "Focused dialog and native caret are visible. The same-moment input method is in the system trace. The screenshot precedes the keyboard surface.",
+          "edit-latin-typing": "Stock keyboard and Ana in the active native editor.",
+          "edit-selected": "Ana visibly selected in the same native editor; the XML confirms selection 0..3.",
+          "edit-unicode-pasted": "Ștefan and the visible input method.",
+          "edit-at-limit": "Ștefanabcd in the visible editor before the extra key.",
+          "edit-extra-key-rejected": "Ștefanabcd in the visible editor after the extra key.",
+          "edit-saved-home": "Exact saved caption is visible on the native home; the keyboard surface was still exiting below the caption.",
+          "edit-immediate-reopen": "Exact saved text visible in reopened native editor.",
+          "restart-cold-home": "Exact saved caption visible in the new process. A system banner appears above the caption.",
+          "restart-cold-reopen": "Both XML snapshots show the same reopened native dialog and exact name in the new process. The screenshot still shows the preceding home screen and does not qualify as a synchronized dialog capture."
+        },
+        "synchronizedForClaim": [
+          "edit-home",
+          "edit-latin-typing",
+          "edit-selected",
+          "edit-unicode-pasted",
+          "edit-at-limit",
+          "edit-extra-key-rejected",
+          "edit-saved-home",
+          "edit-immediate-reopen",
+          "restart-cold-home"
+        ]
+      }
+    },
+    {
+      "run": "native-whist-ro",
+      "apkSha256": "304739739933033d0d58f21f4242f5263f9fe676d68c3757fae6323d8ca448d6",
+      "normalProfile": {
+        "androidApi": 28,
+        "display": "1080x1920@440",
+        "fontScale": 1
+      },
+      "coldProcess": {
+        "oldPid": 31825,
+        "oldDisappeared": true,
+        "newPid": 32018
+      },
+      "nativeEditorRoute": "real LatinIME taps A/n/a/e; native EditText range 0..3; ClipboardManager + EditText ACTION_PASTE for Unicode",
+      "ownerBaselineConfirmed": true,
+      "leaseReleased": true,
+      "captures": [
+        {
+          "stage": "edit-home",
+          "windowId": 195,
+          "pngSha256": "59e65ce72f206db6849dcb279b0b38d99dfab32d12378bc190e7e743d479e3b3",
+          "beforeXmlSha256": "3aacc1570576f88b12c46494675fa010394477b15ab86b1c4b729dc8d23e3936",
+          "afterXmlSha256": "7e37c37c202190acb8a3fd5742f56de7242953f9855d0a0f83089e6fa9d23ba7"
+        },
+        {
+          "stage": "edit-keyboard",
+          "windowId": 203,
+          "pngSha256": "8490bae8186b560a42c9d08eab45878b04a7d71fba5b31c2ac7ac4cc99289f04",
+          "beforeXmlSha256": "eaf404e9e39fa921f0486d8537d904465c70fedd63131bbb5b470557f697bf2c",
+          "afterXmlSha256": "564ac11c4f4052aaabb1dbace72af7d85de962366fdb9405f05b62e7eea09d16",
+          "node": {
+            "class": "android.widget.EditText",
+            "text": "1–10 litere sau cifre",
+            "description": "Numele tău",
+            "bounds": "72 714 1008 835",
+            "focused": true,
+            "selectionStart": -1,
+            "selectionEnd": -1
+          }
+        },
+        {
+          "stage": "edit-latin-typing",
+          "windowId": 203,
+          "pngSha256": "a7a733d7b2c1077ffc219a733d8a59b96c8b77fd34c5c0632d8f056443bec70f",
+          "beforeXmlSha256": "79443bcb58fe9cf691ccda80746d55d090eb79d15fb107f8e5df9accb1cd1fde",
+          "afterXmlSha256": "9de6edc25b612ea17a2e33e9263490517b26620fc8fbebe66b5b68d0734c22d8",
+          "node": {
+            "class": "android.widget.EditText",
+            "text": "Ana",
+            "description": "Numele tău",
+            "bounds": "72 369 1008 490",
+            "focused": true,
+            "selectionStart": 3,
+            "selectionEnd": 3
+          }
+        },
+        {
+          "stage": "edit-selected",
+          "windowId": 203,
+          "pngSha256": "a4a6e5f913f5bd3e9e9956a75d1ad038cea469eea67e812cd2e4b0354e884a4f",
+          "beforeXmlSha256": "32ac39b7bfad8d1843eade33632ad2821f7880228efc47b6a9cd49161a3bad81",
+          "afterXmlSha256": "788cb435c3edeb67b1ee87b8b714514387d81877f9c6cca5c38b2a6b0b6f8ea6",
+          "node": {
+            "class": "android.widget.EditText",
+            "text": "Ana",
+            "description": "Numele tău",
+            "bounds": "72 369 1008 490",
+            "focused": true,
+            "selectionStart": 0,
+            "selectionEnd": 3
+          }
+        },
+        {
+          "stage": "edit-unicode-pasted",
+          "windowId": 203,
+          "pngSha256": "74ec7298c434af9e44927e45065fd3702ae5cb5c6254e280b87dbdef56d569f6",
+          "beforeXmlSha256": "efb4b66d66df603f1e521e1a4aed537857173bacdc405beac6e522032262d14d",
+          "afterXmlSha256": "c7a8e3412a795b5391fe222b4860a80cda22799e8ec51fd6b0851760d93decd5",
+          "node": {
+            "class": "android.widget.EditText",
+            "text": "Ștefan",
+            "description": "Numele tău",
+            "bounds": "72 369 1008 490",
+            "focused": true,
+            "selectionStart": 6,
+            "selectionEnd": 6
+          }
+        },
+        {
+          "stage": "edit-at-limit",
+          "windowId": 203,
+          "pngSha256": "eb46821e7171ba6539b25b97548102c1b089f1eb411123f7f78df23652ed59d4",
+          "beforeXmlSha256": "0fd59de22ad4d8df9f45e97ee599c11f4cec1d41bace8fe1c17447d447164aff",
+          "afterXmlSha256": "c89cc9c3070c88191d13da446ecdea2e50cf05aada5a63a8dd145d1b3bdaf3a3",
+          "node": {
+            "class": "android.widget.EditText",
+            "text": "Ștefanabcd",
+            "description": "Numele tău",
+            "bounds": "72 369 1008 490",
+            "focused": true,
+            "selectionStart": 10,
+            "selectionEnd": 10
+          }
+        },
+        {
+          "stage": "edit-extra-key-rejected",
+          "windowId": 203,
+          "pngSha256": "4283af62e3d10bb5229374e6ab6da41f48675a7fdf0f8d4a5670117b2e0f0960",
+          "beforeXmlSha256": "e8267cf2bb730702e87d7d48dfc911aceb55732168a2bf8af90551ef0d6fcd22",
+          "afterXmlSha256": "c674b2be7099ad38d2168a436b2d44a837aba97c735da5450156b676f4c060fc",
+          "node": {
+            "class": "android.widget.EditText",
+            "text": "Ștefanabcd",
+            "description": "Numele tău",
+            "bounds": "72 369 1008 490",
+            "focused": true,
+            "selectionStart": 10,
+            "selectionEnd": 10
+          }
+        },
+        {
+          "stage": "edit-saved-home",
+          "windowId": 195,
+          "pngSha256": "b52626540921bfe969a82654f4805fced16800437112a03783f3db8b45f86e10",
+          "beforeXmlSha256": "602793d8e5184475bbe5f44022a858e75fe67690861d5819b83bdac6fedf39d0",
+          "afterXmlSha256": "1b811eb698880db49fbd915c8ff41057b3702f64f0ec84f688542fe3144a066f",
+          "node": {
+            "class": "android.widget.Button",
+            "text": "Numele tău: Ștefanabcd",
+            "description": "Numele tău: Ștefanabcd",
+            "bounds": "61 373 1019 505",
+            "focused": false,
+            "selectionStart": -1,
+            "selectionEnd": -1
+          }
+        },
+        {
+          "stage": "edit-immediate-reopen",
+          "windowId": 208,
+          "pngSha256": "195dfca10754c6c074e9e270586c8d404479802958f179d441f4853423704b94",
+          "beforeXmlSha256": "1b3857b03c99ee5ffc60dbfa5d50dd0348c62602a324d424adbb7e10b2f2a41d",
+          "afterXmlSha256": "4f028dbfa755611b92eeedd650a6f50375ac83103f3e2d9b0ef21976b3c1e4ab",
+          "node": {
+            "class": "android.widget.EditText",
+            "text": "Ștefanabcd",
+            "description": "Numele tău",
+            "bounds": "72 714 1008 835",
+            "focused": false,
+            "selectionStart": 0,
+            "selectionEnd": 0
+          }
+        },
+        {
+          "stage": "restart-cold-home",
+          "windowId": 210,
+          "pngSha256": "4897d2435276f233a5855c82ab141f016104480469ca277223077fb21f5ce2d8",
+          "beforeXmlSha256": "a0b03d38e388ebb1ae6bb218490b24e4c657f5e703cbc6a6359b21bddf01c972",
+          "afterXmlSha256": "c7eb061acae18ad94154ae0131a3e85487d47a6153659a7b8a840bbeafa4a1fc",
+          "node": {
+            "class": "android.widget.Button",
+            "text": "Numele tău: Ștefanabcd",
+            "description": "Numele tău: Ștefanabcd",
+            "bounds": "61 373 1019 505",
+            "focused": false,
+            "selectionStart": -1,
+            "selectionEnd": -1
+          }
+        },
+        {
+          "stage": "restart-cold-reopen",
+          "windowId": 217,
+          "pngSha256": "4897d2435276f233a5855c82ab141f016104480469ca277223077fb21f5ce2d8",
+          "beforeXmlSha256": "921afd975599cfe868420696430707fc9649f1704e0e57d49607c48c7e4e6681",
+          "afterXmlSha256": "464f54f52e0415ffc264695ca20e9e6595c421e9a8a3dd2b5d882d7efc3acdb9",
+          "node": {
+            "class": "android.widget.EditText",
+            "text": "Ștefanabcd",
+            "description": "Numele tău",
+            "bounds": "72 714 1008 835",
+            "focused": false,
+            "selectionStart": 0,
+            "selectionEnd": 0
+          }
+        }
+      ],
+      "language": "RO",
+      "artifact": {
+        "provenance": "release-candidate-signed-apk",
+        "applicationId": "ro.whistlab.app",
+        "version": "0.35.0",
+        "versionCode": 89,
+        "sha256": "304739739933033d0d58f21f4242f5263f9fe676d68c3757fae6323d8ca448d6",
+        "certificateSha256": "b80c45a9b52ef0c83dcb929ba4aeb8775c836e5e6d587324d7ec725c079fb4c3",
+        "bytes": 2269349,
+        "sourceCommit": "da731a034f6c3b7369bb1e22aca28cd665e96597",
+        "sourceManifestSha256": "8e21fe72eb4b317d5a17916dff4937ede9f1c78b70bf20fd298dce961c3cea87",
+        "sourceBlobs": {
+          "whist-lab-app/app/src/main/java/ro/whistlab/app/profile/PlayerSettingsDialog.java": "e99b5f9040461f837ab84df6734852e432d9d20b",
+          "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/profile/PlayerNameDialog.java": "6064f53ccd30a193745cbcc245d8e43d5c82a213",
+          "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/profile/PlayerNameLengthFilter.java": "264dc38fb56ed7b1b052f73cade3391f611666c0",
+          "whist-lab-app/card-table-names/src/main/java/ro/cardtable/names/PlayerNames.java": "a5a3a235e2c52dd82789e6a9895c886734a4162f"
+        },
+        "identicalFinalArtifact": {
+          "sourceCommit": "3960efc6ef13b1e8d2ae61d785e5a0d15a1685f9",
+          "sha256": "304739739933033d0d58f21f4242f5263f9fe676d68c3757fae6323d8ca448d6",
+          "bytes": 2269349,
+          "certificateSha256": "b80c45a9b52ef0c83dcb929ba4aeb8775c836e5e6d587324d7ec725c079fb4c3",
+          "sourceManifestSha256": "e67ecc18769a425c37f9ebae9840e8d8089e9122daebf0ea4c907e2383a2a45d",
+          "signedReceiptSha256": "86f7703cc66f347032a0b72e99304b6c6c4c3910c45029777db00ccdc1a19b91"
+        }
+      },
+      "witnessRoot": "uix03-native-names/native-whist-ro",
+      "visualReview": {
+        "run": "native-whist-ro",
+        "observed": {
+          "edit-home": "Romanian home, Română selected and native default caption Numele tău: Tu.",
+          "edit-keyboard": "Focused Romanian name dialog and caret are visible. The same-moment input method is in the system trace. The screenshot precedes the keyboard surface.",
+          "edit-latin-typing": "Stock keyboard and Ana in the active native editor.",
+          "edit-selected": "Ana visibly selected in the same native editor; the XML confirms selection 0..3.",
+          "edit-unicode-pasted": "Ștefan and the visible input method.",
+          "edit-at-limit": "Ștefanabcd in the visible editor before the extra key.",
+          "edit-extra-key-rejected": "Ștefanabcd in the visible editor after the extra key; the stock e key popup is in the frame.",
+          "edit-saved-home": "Exact saved caption is visible on the native Romanian home.",
+          "edit-immediate-reopen": "Exact saved text visible in reopened native Romanian editor.",
+          "restart-cold-home": "Exact saved caption visible in the new process. A system banner appears above the caption.",
+          "restart-cold-reopen": "Both XML snapshots show the same reopened native dialog and exact name in the new process. The screenshot still shows the preceding home screen and does not qualify as a synchronized dialog capture."
+        },
+        "synchronizedForClaim": [
+          "edit-home",
+          "edit-latin-typing",
+          "edit-selected",
+          "edit-unicode-pasted",
+          "edit-at-limit",
+          "edit-extra-key-rejected",
+          "edit-saved-home",
+          "edit-immediate-reopen",
+          "restart-cold-home"
+        ]
+      }
+    }
+  ],
+  "earlierRentz": {
+    "status": "PASS",
+    "release": "Rentz 0.36.6 signed EN",
+    "coverage": "Stock Latin Ana and cold reopen, separate accented Unicode Ștefan accessibility edit and immediate reopen.",
+    "coldEvidence": "release/rentz-native-name-acceptance/evidence/cold-restart-and-keyboard.json",
+    "accentedEvidence": "release/rentz-native-name-acceptance/evidence/qualification.json",
+    "archivedPortable": {
+      "path": "rentz-restart-and-adoption/rentz/qualification-portable.json",
+      "bytes": 4485,
+      "sha256": "c6e7211e98dbec5503c973d5e7abe865817386517820ea2d138ba59814edbc5f"
+    },
+    "archivedAudit": {
+      "path": "rentz-restart-and-adoption/rentz/qualification-audit.json",
+      "bytes": 16204,
+      "sha256": "c48c3f7e31fdf99927dfb45bba3bfe8cbc565d1ca89e6aa92c5e35996fc17b8a"
+    }
+  },
+  "authorities": {
+    "status": "PASS",
+    "whist": {
+      "commit": "c097390ea941c55cd3dac26a680835f64b88579d",
+      "dialog": {
+        "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/profile/PlayerNameDialog.java",
+        "blob": "6064f53ccd30a193745cbcc245d8e43d5c82a213"
+      },
+      "length": {
+        "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/profile/PlayerNameLengthFilter.java",
+        "blob": "264dc38fb56ed7b1b052f73cade3391f611666c0"
+      },
+      "adapter": {
+        "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/profile/PlayerSettingsDialog.java",
+        "blob": "e99b5f9040461f837ab84df6734852e432d9d20b"
+      },
+      "normalization": {
+        "path": "whist-lab-app/card-table-names/src/main/java/ro/cardtable/names/PlayerNames.java",
+        "blob": "a5a3a235e2c52dd82789e6a9895c886734a4162f"
+      }
+    },
+    "holdem": [
+      {
+        "id": "official",
+        "commit": "71b741a1926e2afa71d7a830e2d82ec99356220d",
+        "adapter": {
+          "path": "holdem-android/app/src/main/java/ro/atf/holdem/android/HoldemActivity.java",
+          "blob": "74945187655d70875159df48490092eb4b4176f9"
+        },
+        "aar": {
+          "coordinate": "ro.cardtable:card-table-ui:0.1.10",
+          "path": "holdem-android/ui-library/ro/cardtable/card-table-ui/0.1.10/card-table-ui-0.1.10.aar",
+          "sha256": "c335574e5b1b45f9630eca31b3f6a3553990a1021c95336632cffab30eaa3df8",
+          "blob": "eaf8a91781f89b82f54129a12b0b1c6a7eeed4ff",
+          "contains": "ro/cardtable/ui/profile/PlayerNameDialog.class",
+          "lengthFilter": "android.text.InputFilter.LengthFilter"
+        }
+      },
+      {
+        "id": "aar03",
+        "commit": "f5cace3d9e9bb43a800d984a6e84243507a0f52d",
+        "adapter": {
+          "path": "holdem-android/app/src/main/java/ro/atf/holdem/android/HoldemActivity.java",
+          "blob": "74945187655d70875159df48490092eb4b4176f9"
+        },
+        "aar": {
+          "coordinate": "ro.cardtable:card-table-ui:0.3",
+          "path": "holdem-android/ui-library/ro/cardtable/card-table-ui/0.3/card-table-ui-0.3.aar",
+          "sha256": "0e338de4f0625439ab10d742b8ef3349d081e3106bcd5132d1f6d8e4a5120fb4",
+          "blob": "a2c669804c167254c70258712189e86077daec83",
+          "contains": "ro/cardtable/ui/profile/PlayerNameDialog.class",
+          "lengthFilter": "android.text.InputFilter.LengthFilter"
+        }
+      }
+    ]
+  },
+  "boundaries": [
+    "The stock Android keyboard enters Ana; native EditText selection 0..3 precedes Unicode paste using the public system clipboard.",
+    "Ten visible characters remain after an eleventh stock key press; the saved caption and reopened native editor preserve that exact name.",
+    "A different observed PID after force-stop demonstrates cold readback. Each disposable Android user is removed after its run.",
+    "The route establishes Unicode paste and exact readback at the observed profile. It does not characterize an IME accent gesture or different regional input methods."
+  ]
+}

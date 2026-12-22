@@ -9,7 +9,7 @@ This register tracks the remaining native and consumer acceptance of the shared 
 | ID | What remains | Closure criterion |
 |---|---|---|
 | UIX01 · UIX02 | Remaining supported native layouts at normal scale | Compare anchors, rounding and card readability on each consumer’s pinned AAR. Use the [qualified four-seat Hold’em and Rentz profile](../../../release/card-table-consumer-adoption/README.md#native-table-geometry) as the reference for evidence and APK identity. |
-| UIX03 | Keyboard, selection and focus in the remaining consumer scenarios | Qualify the remaining consumer dialogs, language profiles and name-length checks. [Whist length-limit proof](https://github.com/crististefanita/whist/blob/2543abe89e7cdbc39923e7f771ff6b708c66dd7b/artifacts/0.32.3/reports/diagnostics/native-android/receipt.json) · [Rentz keyboard and cold restart](../../../release/rentz-native-name-acceptance/README.md) |
+| UIX03 | Name dialog and focus on remaining standard consumer builds | Repeat keyboard, selection and Unicode readback on the Hold’em build pinned to AAR 0.3. Use the [qualified signed Hold’em EN and Whist RO paths](../../../release/card-table-consumer-adoption/README.md#native-unicode-name-editor) and the [Rentz keyboard and cold restart](../../../release/rentz-native-name-acceptance/README.md). |
 | UIX04 | Installed APK seat order and one legal move on the remaining consumer configurations | Verify the standard native profile. The five- and six-seat Hold’em JVM projection and staged Web run have their own proof. [Hold’em preflight](../../../release/card-table-consumer-adoption/README.md#holdem-five-six-seat-preflight) · [Rentz native legal play](../../../release/rentz-native-table-acceptance/README.md) |
 
 ## Shared AutoGame control
