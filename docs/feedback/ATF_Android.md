@@ -23,7 +23,7 @@ Folosește [contractul istoricului de scor](../game/ATF_ScoreHistory.md#compatib
 | Integritatea marcajelor | Redeschide istoricul pe profilurile native rămase și verifică mâna și locul fiecărui marcaj afișat. |
 | Separatoare | Compară pixelii Android de la antet la rânduri cu [contractul de afișare](../testing/reporting/ATF_Display.md#antet-și-afișarea-scorului) pentru aliniere și o singură rotunjire la pixeli. |
 
-[Proba nativă la cinci locuri](../../release/android-full-history-resume/README.md#five-seat-native-history-marks) acoperă un zero ratat, un zero îndeplinit și cinci marcaje de serie după redeschidere, în engleză, cu text la scara standard.
+După redeschidere, istoricul nativ păstrează licitațiile de zero ratate și îndeplinite și marcajele de serie ale mâinii, în engleză, cu text la scara standard. [Cinci locuri](../../release/android-full-history-resume/README.md#five-seat-native-history-marks) · [Șase locuri](../../release/android-full-history-resume/README.md#six-seat-native-history-marks)
 
 ## Calificarea modificărilor vizuale
 

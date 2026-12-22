@@ -13,6 +13,29 @@ Uneltele aparțin infrastructurii Android. Modulul PowerShell verifică transpor
 | [whist_ui_handoff.py](whist_ui_handoff.py) | Republicarea offline, integritatea descriptorului și acceptarea pe scop. |
 | [test_whist_ui_handoff.py](test_whist_ui_handoff.py) | Refuzul coruperii și păstrarea acceptanței la eșecuri ori republicări vechi. |
 
+<a id="whist-native-distribution"></a>
+
+## Proba de distribuție nativă Whist
+
+[Proba DownloadManager](whist-download-manager/DownloadManagerProof.java) · [Manifestul probei](whist-download-manager/AndroidManifest.xml) · [Lansatorul](../../scripts/run-whist-native-distribution.ps1)
+
+- Pe Windows, folosiți PowerShell 7, un JDK, Android SDK Platform 36 și Build Tools 36.0.0. Compilarea folosește fișierele SDK direct din instalare.
+- Alegeți un director nou de rezultate în afara checkout-ului și calea rezervării comune pentru dispozitivul Android API 28.
+- `Prepare` leagă [versiunea publicată](../../artifacts/README.md) de sursele probei și construiește pachetul temporar. `Run` instalează proba într-un utilizator dedicat și verifică APK-ul și fișierul SHA-256 primite prin DownloadManager.
+
+```powershell
+$probe = @{
+    RunRoot    = $runRoot
+    JavaHome   = $javaHome
+    AndroidSdk = $androidSdk
+}
+./scripts/run-whist-native-distribution.ps1 -Phase Prepare @probe
+./scripts/run-whist-native-distribution.ps1 -Phase Run @probe `
+    -Serial $serial -AdbServerSocket $adbServerSocket -LeasePath $leasePath
+```
+
+Păstrați `prepare.json`, `device-transfer.json`, `device-cleanup.json` și `device-lease-release.json` din rularea externă. [Contractul și dovezile transferului](../../docs/platform/ATF_AndroidDelivery.md#whist-distribution-native-evidence)
+
 ## Verificare
 
 | Suprafață | Probă potrivită | Limită |

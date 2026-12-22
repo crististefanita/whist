@@ -197,9 +197,39 @@ APK-ul publicat Whist 0.34.0 din canalul Test a trecut un transfer pe server loc
 | Termenul cererii | Clientul a raportat expirarea cererii HTTP înainte să primească antetele întârziate ale fișierului. |
 | Semnătură și curățare | APK-ul primit a avut semnatarul așteptat. Controalele au respins semnatarul absent sau diferit, iar erorile de transfer au eliminat doar fișierele parțiale create de probă. |
 
-Pe dispozitiv rămân de calificat transferul prin DownloadManager, permisiunile adaptorului, verificarea semnatarului prin PackageManager, timpii de așteptare și curățarea.
-
 [Dovada transferului și a semnatarului verificate pe gazdă](../../release/android-distribution/evidence/host-qualification.json)
+
+<a id="whist-distribution-native-evidence"></a>
+
+### Transferul nativ al APK-ului Whist prin DownloadManager
+
+Proba la cerere a verificat pe Android API 28 fișierul SHA-256 al APK-ului publicat Whist 0.34.0 Test. A folosit permisiunea Android proprie și directorul de descărcări al probei.
+
+```mermaid
+flowchart LR
+    A["APK public și fișier SHA-256"] -->|cere prin Android| B["DownloadManager"]
+    B -->|deschide descărcările proprii| C["Dimensiune, SHA-256 și CRC ZIP"]
+    C -->|citește arhiva verificată| D["Identitate și semnatar prin PackageManager"]
+    D -->|înregistrează rezultatul| E["Dovadă și curățare"]
+```
+
+<details>
+<summary><strong>Legendă — acces și transfer</strong></summary>
+
+- Accesul public identifică ruta de distribuție. DownloadManager furnizează octeții pentru verificarea arhivei.
+- PackageManager citește semnătura din arhiva descărcată.
+
+</details>
+
+| Verificare | Observație |
+|---|---|
+| Acces | URL-urile canonice GitHub pentru APK și fișierul SHA-256 au fost accesibile anonim. |
+| Fișierul SHA-256 | DownloadManager a primit toți cei 86 de octeți. SHA-256 a coincis, iar fișierul a indicat APK-ul așteptat. |
+| APK | DownloadManager a primit 154.624 din 2.267.133 de octeți. La expirarea limitei, Android aștepta să reîncerce. Transferul complet, integritatea arhivei și semnatarul rămân de verificat pe Android. |
+| Reluare | Versiunea curentă a probei s-a compilat. Emulatorul a devenit indisponibil prin ADB înainte de pregătirea profilului de test. |
+| Curățare | Proba și-a eliminat intrările DownloadManager și fișierele descărcate. Lansatorul a șters utilizatorul temporar, a restaurat starea Owner și a eliberat rezervarea. |
+
+[Lansatorul versionat](../../atf-test-android/tools/README.md#whist-native-distribution) · [Dovada parțială](../../release/android-distribution/evidence/downloadmanager-qualification.json) · [Controalele rămase](../feedback/ATF_Governance.md#acceptanța-nativă-a-distribuției)
 
 ## Procesul unei versiuni
 

@@ -1,0 +1,1282 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SCOPED",
+  "feedbackRefs": {
+    "main": "cfe2a87cd3b478de62bb35da55a24de9dde49d01",
+    "main_RO": "76e07dec6521040bbaf3b6d03c37f8621645022c"
+  },
+  "criterion": "Android P1 two-column Whist history: missed versus fulfilled zero bids and retained series marker identity",
+  "scope": "Six-seat Romanian Whist on the published signed Whist 0.34.0 Test APK, standard English portrait API 28. Opened the history, reached Hands 10–12 with ordinary vertical scrolling, used horizontal scrolling to inspect the last seats, and repeated in a reopened dialog from the same saved checkpoint.",
+  "apk": {
+    "status": "PASS",
+    "provenance": "published-signed-apk",
+    "version": "v0.34.0",
+    "applicationId": "ro.whistlab.app",
+    "sha256": "aa31dae3b22e5887a70b22b1ea8edd919862b512a8bd119630246f2e1e223aae",
+    "bytes": 2267133,
+    "certificateSha256": "b80c45a9b52ef0c83dcb929ba4aeb8775c836e5e6d587324d7ec725c079fb4c3",
+    "signatureKind": "published Android Debug certificate",
+    "verifiedV2": true,
+    "sourceCommit": "113d672e52a5267e45078c3f5c16b4afe97b7094"
+  },
+  "profile": {
+    "androidApi": 28,
+    "display": "1080x1920@440",
+    "fontScale": 1,
+    "language": "EN",
+    "seats": 6
+  },
+  "fixture": {
+    "nativeMatchId": "whist-native-zero-series-6",
+    "hand": 11,
+    "nativeFormat": 8,
+    "engineInputSha256": "2f07da576105bfe6e4375cde4b5ed35bb93fd25794814a6792cd411cbf2be4e3",
+    "derivation": "Same six-seat fixture seed and legal moves, with human bid zero on settled Hand 11 only. Every intermediate saved state was round-tripped through the pinned production checkpoint codec.",
+    "sourceCommit": "113d672e52a5267e45078c3f5c16b4afe97b7094",
+    "sourceTrees": [
+      {
+        "path": "whist-lab-app/card-table-core/src/main/java",
+        "gitObject": "c279b8ec14f338172bc58448bfdb806f6ea25a55"
+      },
+      {
+        "path": "whist-lab-app/game-core/src/main/java",
+        "gitObject": "565366381748d33dcfc6c33fc471bf1be18434f8"
+      },
+      {
+        "path": "whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/persistence",
+        "gitObject": "b03982b60087c087d8a07cf5de8c36c8f8e2aa73"
+      },
+      {
+        "path": "atf-ui-browser/pages/WhistRecordsFixture.java",
+        "gitObject": "4e515a0b1a034b8b4e69e19269e4139942617c8a"
+      },
+      {
+        "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/score/series/ScoredHandFixture.java",
+        "gitObject": "956d99a73e363f4065eaaff06d705503b34a0356"
+      },
+      {
+        "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/score/layout/BidStrikeGeometry.java",
+        "gitObject": "1972dbd5d3adf478903bd45b20ad2d04c22108d5"
+      },
+      {
+        "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/score/ScoreHistoryView.java",
+        "gitObject": "d43fffb79395a827f9e3fbb67d08ee3323b53588"
+      },
+      {
+        "path": "whist-lab-app/card-table-names/src/main/java/ro/cardtable/names/PlayerNames.java",
+        "gitObject": "a5a3a235e2c52dd82789e6a9895c886734a4162f"
+      }
+    ],
+    "cells": [
+      {
+        "seat": 0,
+        "name": "WebProbe",
+        "bid": 0,
+        "tricks": 2,
+        "ordinary": -2,
+        "handPoints": -7,
+        "adjustment": -5,
+        "total": -17
+      },
+      {
+        "seat": 1,
+        "name": "Radu",
+        "bid": 1,
+        "tricks": 1,
+        "ordinary": 6,
+        "handPoints": 16,
+        "adjustment": 10,
+        "total": 71
+      },
+      {
+        "seat": 2,
+        "name": "Ion",
+        "bid": 0,
+        "tricks": 0,
+        "ordinary": 5,
+        "handPoints": 15,
+        "adjustment": 10,
+        "total": 67
+      },
+      {
+        "seat": 3,
+        "name": "Paul",
+        "bid": 2,
+        "tricks": 2,
+        "ordinary": 7,
+        "handPoints": 17,
+        "adjustment": 10,
+        "total": 70
+      },
+      {
+        "seat": 4,
+        "name": "Oana",
+        "bid": 0,
+        "tricks": 0,
+        "ordinary": 5,
+        "handPoints": 15,
+        "adjustment": 10,
+        "total": 69
+      },
+      {
+        "seat": 5,
+        "name": "Mara",
+        "bid": 1,
+        "tricks": 1,
+        "ordinary": 6,
+        "handPoints": 16,
+        "adjustment": 10,
+        "total": 67
+      }
+    ],
+    "admittedSha256": "919316fdb2e6ee11f6b5f67a62ba509003d5b72fc1a76a2650017b5b6f747fd8",
+    "checkpointByteIdenticalAfterReopen": true
+  },
+  "coverage": {
+    "pngXmlBrackets": 4,
+    "acceptedPOutlinesPerOpening": 6,
+    "adjacentClearPCellsPerOpening": 12,
+    "nativeRasterRegions": 42,
+    "horizontalOffsetPx": 320,
+    "missedZero": [
+      {
+        "region": "history-initial-hand-11-seat-0-B",
+        "role": "missed-zero",
+        "slashPixels": 180,
+        "glyphInkPixels": 122,
+        "slashBoundsSizePx": [
+          30,
+          36
+        ],
+        "slashRisePx": 27.47,
+        "outline": "not-applicable"
+      },
+      {
+        "region": "history-reopened-hand-11-seat-0-B",
+        "role": "missed-zero",
+        "slashPixels": 180,
+        "glyphInkPixels": 122,
+        "slashBoundsSizePx": [
+          30,
+          36
+        ],
+        "slashRisePx": 27.47,
+        "outline": "not-applicable"
+      }
+    ],
+    "fulfilledZero": [
+      {
+        "region": "history-initial-hand-11-seat-2-B",
+        "role": "fulfilled-zero",
+        "slashPixels": 0,
+        "glyphInkPixels": 153,
+        "slashBoundsSizePx": [
+          0,
+          0
+        ],
+        "slashRisePx": 0,
+        "outline": "not-applicable"
+      },
+      {
+        "region": "history-initial-right-hand-11-seat-4-B",
+        "role": "fulfilled-zero",
+        "slashPixels": 0,
+        "glyphInkPixels": 153,
+        "slashBoundsSizePx": [
+          0,
+          0
+        ],
+        "slashRisePx": 0,
+        "outline": "not-applicable"
+      },
+      {
+        "region": "history-reopened-hand-11-seat-2-B",
+        "role": "fulfilled-zero",
+        "slashPixels": 0,
+        "glyphInkPixels": 153,
+        "slashBoundsSizePx": [
+          0,
+          0
+        ],
+        "slashRisePx": 0,
+        "outline": "not-applicable"
+      },
+      {
+        "region": "history-reopened-right-hand-11-seat-4-B",
+        "role": "fulfilled-zero",
+        "slashPixels": 0,
+        "glyphInkPixels": 153,
+        "slashBoundsSizePx": [
+          0,
+          0
+        ],
+        "slashRisePx": 0,
+        "outline": "not-applicable"
+      }
+    ],
+    "distinctNativeDialogWindows": true,
+    "ownerInventoryRestored": true,
+    "testUserRemoved": true,
+    "emulatorLeaseReleased": true
+  },
+  "captures": {
+    "history-initial": {
+      "windowId": 133,
+      "uptimeNs": [
+        15051923689582,
+        15052175966262,
+        15052626901782,
+        15052630689462
+      ],
+      "rows": {
+        "10": [
+          {
+            "seat": 0,
+            "name": "WebProbe",
+            "hand": 10,
+            "bidText": "2",
+            "totalText": "-10",
+            "bidBounds": [
+              192,
+              992,
+              244,
+              1078
+            ],
+            "totalBounds": [
+              244,
+              992,
+              373,
+              1078
+            ],
+            "description": "WebProbe, Hand 10, Bid 2, Missed contract, Points -1, Total -10"
+          },
+          {
+            "seat": 1,
+            "name": "Radu",
+            "hand": 10,
+            "bidText": "1",
+            "totalText": "55",
+            "bidBounds": [
+              379,
+              992,
+              431,
+              1078
+            ],
+            "totalBounds": [
+              431,
+              992,
+              560,
+              1078
+            ],
+            "description": "Radu, Hand 10, Bid 1, Contract made, Points +6, Total 55"
+          },
+          {
+            "seat": 2,
+            "name": "Ion",
+            "hand": 10,
+            "bidText": "1",
+            "totalText": "52",
+            "bidBounds": [
+              566,
+              992,
+              618,
+              1078
+            ],
+            "totalBounds": [
+              618,
+              992,
+              747,
+              1078
+            ],
+            "description": "Ion, Hand 10, Bid 1, Contract made, Points +6, Total 52"
+          },
+          {
+            "seat": 3,
+            "name": "Paul",
+            "hand": 10,
+            "bidText": "2",
+            "totalText": "53",
+            "bidBounds": [
+              753,
+              992,
+              805,
+              1078
+            ],
+            "totalBounds": [
+              805,
+              992,
+              934,
+              1078
+            ],
+            "description": "Paul, Hand 10, Bid 2, Contract made, Points +7, Total 53"
+          }
+        ],
+        "11": [
+          {
+            "seat": 0,
+            "name": "WebProbe",
+            "hand": 11,
+            "bidText": "0",
+            "totalText": "-17",
+            "bidBounds": [
+              192,
+              1078,
+              244,
+              1164
+            ],
+            "totalBounds": [
+              244,
+              1078,
+              373,
+              1164
+            ],
+            "description": "WebProbe, Hand 11, Bid 0, Missed contract, Points -7, Total -17, Series penalty -5"
+          },
+          {
+            "seat": 1,
+            "name": "Radu",
+            "hand": 11,
+            "bidText": "1",
+            "totalText": "71",
+            "bidBounds": [
+              379,
+              1078,
+              431,
+              1164
+            ],
+            "totalBounds": [
+              431,
+              1078,
+              560,
+              1164
+            ],
+            "description": "Radu, Hand 11, Bid 1, Contract made, Points +16, Total 71, Series bonus +10"
+          },
+          {
+            "seat": 2,
+            "name": "Ion",
+            "hand": 11,
+            "bidText": "0",
+            "totalText": "67",
+            "bidBounds": [
+              566,
+              1078,
+              618,
+              1164
+            ],
+            "totalBounds": [
+              618,
+              1078,
+              747,
+              1164
+            ],
+            "description": "Ion, Hand 11, Bid 0, Contract made, Points +15, Total 67, Series bonus +10"
+          },
+          {
+            "seat": 3,
+            "name": "Paul",
+            "hand": 11,
+            "bidText": "2",
+            "totalText": "70",
+            "bidBounds": [
+              753,
+              1078,
+              805,
+              1164
+            ],
+            "totalBounds": [
+              805,
+              1078,
+              934,
+              1164
+            ],
+            "description": "Paul, Hand 11, Bid 2, Contract made, Points +17, Total 70, Series bonus +10"
+          }
+        ],
+        "12": [
+          {
+            "seat": 0,
+            "name": "WebProbe",
+            "hand": 12,
+            "bidText": "—",
+            "totalText": "—",
+            "bidBounds": [
+              192,
+              1164,
+              244,
+              1250
+            ],
+            "totalBounds": [
+              244,
+              1164,
+              373,
+              1250
+            ],
+            "description": "WebProbe, Hand 12, Bid unrecorded, Points unrecorded, Total —, not completed"
+          },
+          {
+            "seat": 1,
+            "name": "Radu",
+            "hand": 12,
+            "bidText": "—",
+            "totalText": "—",
+            "bidBounds": [
+              379,
+              1164,
+              431,
+              1250
+            ],
+            "totalBounds": [
+              431,
+              1164,
+              560,
+              1250
+            ],
+            "description": "Radu, Hand 12, Bid unrecorded, Points unrecorded, Total —, not completed"
+          },
+          {
+            "seat": 2,
+            "name": "Ion",
+            "hand": 12,
+            "bidText": "—",
+            "totalText": "—",
+            "bidBounds": [
+              566,
+              1164,
+              618,
+              1250
+            ],
+            "totalBounds": [
+              618,
+              1164,
+              747,
+              1250
+            ],
+            "description": "Ion, Hand 12, Bid unrecorded, Points unrecorded, Total —, not completed"
+          },
+          {
+            "seat": 3,
+            "name": "Paul",
+            "hand": 12,
+            "bidText": "—",
+            "totalText": "—",
+            "bidBounds": [
+              753,
+              1164,
+              805,
+              1250
+            ],
+            "totalBounds": [
+              805,
+              1164,
+              934,
+              1250
+            ],
+            "description": "Paul, Hand 12, Bid unrecorded, Points unrecorded, Total —, not completed"
+          }
+        ]
+      },
+      "beforeXmlSha256": "d1e01b80a67ee9adad875272a25e44eb68dbfc88d89d95303220b4d65373698f",
+      "afterXmlSha256": "f99e0762b5dbb8339660da438c45b45d66c28ad35b6077a21c086c5bf4246b09",
+      "pngSha256": "6639eb08583656efa5e2382f47915db96ff4ff7922d0f095c59a104a933f1817"
+    },
+    "history-initial-right": {
+      "windowId": 133,
+      "uptimeNs": [
+        15056397952382,
+        15056526062502,
+        15056617239322,
+        15056629191862
+      ],
+      "rows": {
+        "10": [
+          {
+            "seat": 2,
+            "name": "Ion",
+            "hand": 10,
+            "bidText": "1",
+            "totalText": "52",
+            "bidBounds": [
+              246,
+              992,
+              298,
+              1078
+            ],
+            "totalBounds": [
+              298,
+              992,
+              427,
+              1078
+            ],
+            "description": "Ion, Hand 10, Bid 1, Contract made, Points +6, Total 52"
+          },
+          {
+            "seat": 3,
+            "name": "Paul",
+            "hand": 10,
+            "bidText": "2",
+            "totalText": "53",
+            "bidBounds": [
+              433,
+              992,
+              485,
+              1078
+            ],
+            "totalBounds": [
+              485,
+              992,
+              614,
+              1078
+            ],
+            "description": "Paul, Hand 10, Bid 2, Contract made, Points +7, Total 53"
+          },
+          {
+            "seat": 4,
+            "name": "Oana",
+            "hand": 10,
+            "bidText": "0",
+            "totalText": "54",
+            "bidBounds": [
+              620,
+              992,
+              672,
+              1078
+            ],
+            "totalBounds": [
+              672,
+              992,
+              801,
+              1078
+            ],
+            "description": "Oana, Hand 10, Bid 0, Contract made, Points +5, Total 54"
+          },
+          {
+            "seat": 5,
+            "name": "Mara",
+            "hand": 10,
+            "bidText": "0",
+            "totalText": "51",
+            "bidBounds": [
+              807,
+              992,
+              859,
+              1078
+            ],
+            "totalBounds": [
+              859,
+              992,
+              988,
+              1078
+            ],
+            "description": "Mara, Hand 10, Bid 0, Contract made, Points +5, Total 51"
+          }
+        ],
+        "11": [
+          {
+            "seat": 2,
+            "name": "Ion",
+            "hand": 11,
+            "bidText": "0",
+            "totalText": "67",
+            "bidBounds": [
+              246,
+              1078,
+              298,
+              1164
+            ],
+            "totalBounds": [
+              298,
+              1078,
+              427,
+              1164
+            ],
+            "description": "Ion, Hand 11, Bid 0, Contract made, Points +15, Total 67, Series bonus +10"
+          },
+          {
+            "seat": 3,
+            "name": "Paul",
+            "hand": 11,
+            "bidText": "2",
+            "totalText": "70",
+            "bidBounds": [
+              433,
+              1078,
+              485,
+              1164
+            ],
+            "totalBounds": [
+              485,
+              1078,
+              614,
+              1164
+            ],
+            "description": "Paul, Hand 11, Bid 2, Contract made, Points +17, Total 70, Series bonus +10"
+          },
+          {
+            "seat": 4,
+            "name": "Oana",
+            "hand": 11,
+            "bidText": "0",
+            "totalText": "69",
+            "bidBounds": [
+              620,
+              1078,
+              672,
+              1164
+            ],
+            "totalBounds": [
+              672,
+              1078,
+              801,
+              1164
+            ],
+            "description": "Oana, Hand 11, Bid 0, Contract made, Points +15, Total 69, Series bonus +10"
+          },
+          {
+            "seat": 5,
+            "name": "Mara",
+            "hand": 11,
+            "bidText": "1",
+            "totalText": "67",
+            "bidBounds": [
+              807,
+              1078,
+              859,
+              1164
+            ],
+            "totalBounds": [
+              859,
+              1078,
+              988,
+              1164
+            ],
+            "description": "Mara, Hand 11, Bid 1, Contract made, Points +16, Total 67, Series bonus +10"
+          }
+        ],
+        "12": [
+          {
+            "seat": 2,
+            "name": "Ion",
+            "hand": 12,
+            "bidText": "—",
+            "totalText": "—",
+            "bidBounds": [
+              246,
+              1164,
+              298,
+              1250
+            ],
+            "totalBounds": [
+              298,
+              1164,
+              427,
+              1250
+            ],
+            "description": "Ion, Hand 12, Bid unrecorded, Points unrecorded, Total —, not completed"
+          },
+          {
+            "seat": 3,
+            "name": "Paul",
+            "hand": 12,
+            "bidText": "—",
+            "totalText": "—",
+            "bidBounds": [
+              433,
+              1164,
+              485,
+              1250
+            ],
+            "totalBounds": [
+              485,
+              1164,
+              614,
+              1250
+            ],
+            "description": "Paul, Hand 12, Bid unrecorded, Points unrecorded, Total —, not completed"
+          },
+          {
+            "seat": 4,
+            "name": "Oana",
+            "hand": 12,
+            "bidText": "—",
+            "totalText": "—",
+            "bidBounds": [
+              620,
+              1164,
+              672,
+              1250
+            ],
+            "totalBounds": [
+              672,
+              1164,
+              801,
+              1250
+            ],
+            "description": "Oana, Hand 12, Bid unrecorded, Points unrecorded, Total —, not completed"
+          },
+          {
+            "seat": 5,
+            "name": "Mara",
+            "hand": 12,
+            "bidText": "—",
+            "totalText": "—",
+            "bidBounds": [
+              807,
+              1164,
+              859,
+              1250
+            ],
+            "totalBounds": [
+              859,
+              1164,
+              988,
+              1250
+            ],
+            "description": "Mara, Hand 12, Bid unrecorded, Points unrecorded, Total —, not completed"
+          }
+        ]
+      },
+      "beforeXmlSha256": "37217b22c2996b22fedfbccca427dfa416cfbd113c51ea0488a8642e3720eabb",
+      "afterXmlSha256": "e4147cf23a8faa25f41f4fd9311e995e1f08bace51ab045c350586b8f6c3a7de",
+      "pngSha256": "edc8385ce0bf0c3c12f3a1d80549c97fec0bed6397a948eab6cba33c94a672ce"
+    },
+    "history-reopened": {
+      "windowId": 134,
+      "uptimeNs": [
+        15075613661062,
+        15075652534522,
+        15075726069192,
+        15075733622882
+      ],
+      "rows": {
+        "10": [
+          {
+            "seat": 0,
+            "name": "WebProbe",
+            "hand": 10,
+            "bidText": "2",
+            "totalText": "-10",
+            "bidBounds": [
+              192,
+              992,
+              244,
+              1078
+            ],
+            "totalBounds": [
+              244,
+              992,
+              373,
+              1078
+            ],
+            "description": "WebProbe, Hand 10, Bid 2, Missed contract, Points -1, Total -10"
+          },
+          {
+            "seat": 1,
+            "name": "Radu",
+            "hand": 10,
+            "bidText": "1",
+            "totalText": "55",
+            "bidBounds": [
+              379,
+              992,
+              431,
+              1078
+            ],
+            "totalBounds": [
+              431,
+              992,
+              560,
+              1078
+            ],
+            "description": "Radu, Hand 10, Bid 1, Contract made, Points +6, Total 55"
+          },
+          {
+            "seat": 2,
+            "name": "Ion",
+            "hand": 10,
+            "bidText": "1",
+            "totalText": "52",
+            "bidBounds": [
+              566,
+              992,
+              618,
+              1078
+            ],
+            "totalBounds": [
+              618,
+              992,
+              747,
+              1078
+            ],
+            "description": "Ion, Hand 10, Bid 1, Contract made, Points +6, Total 52"
+          },
+          {
+            "seat": 3,
+            "name": "Paul",
+            "hand": 10,
+            "bidText": "2",
+            "totalText": "53",
+            "bidBounds": [
+              753,
+              992,
+              805,
+              1078
+            ],
+            "totalBounds": [
+              805,
+              992,
+              934,
+              1078
+            ],
+            "description": "Paul, Hand 10, Bid 2, Contract made, Points +7, Total 53"
+          }
+        ],
+        "11": [
+          {
+            "seat": 0,
+            "name": "WebProbe",
+            "hand": 11,
+            "bidText": "0",
+            "totalText": "-17",
+            "bidBounds": [
+              192,
+              1078,
+              244,
+              1164
+            ],
+            "totalBounds": [
+              244,
+              1078,
+              373,
+              1164
+            ],
+            "description": "WebProbe, Hand 11, Bid 0, Missed contract, Points -7, Total -17, Series penalty -5"
+          },
+          {
+            "seat": 1,
+            "name": "Radu",
+            "hand": 11,
+            "bidText": "1",
+            "totalText": "71",
+            "bidBounds": [
+              379,
+              1078,
+              431,
+              1164
+            ],
+            "totalBounds": [
+              431,
+              1078,
+              560,
+              1164
+            ],
+            "description": "Radu, Hand 11, Bid 1, Contract made, Points +16, Total 71, Series bonus +10"
+          },
+          {
+            "seat": 2,
+            "name": "Ion",
+            "hand": 11,
+            "bidText": "0",
+            "totalText": "67",
+            "bidBounds": [
+              566,
+              1078,
+              618,
+              1164
+            ],
+            "totalBounds": [
+              618,
+              1078,
+              747,
+              1164
+            ],
+            "description": "Ion, Hand 11, Bid 0, Contract made, Points +15, Total 67, Series bonus +10"
+          },
+          {
+            "seat": 3,
+            "name": "Paul",
+            "hand": 11,
+            "bidText": "2",
+            "totalText": "70",
+            "bidBounds": [
+              753,
+              1078,
+              805,
+              1164
+            ],
+            "totalBounds": [
+              805,
+              1078,
+              934,
+              1164
+            ],
+            "description": "Paul, Hand 11, Bid 2, Contract made, Points +17, Total 70, Series bonus +10"
+          }
+        ],
+        "12": [
+          {
+            "seat": 0,
+            "name": "WebProbe",
+            "hand": 12,
+            "bidText": "—",
+            "totalText": "—",
+            "bidBounds": [
+              192,
+              1164,
+              244,
+              1250
+            ],
+            "totalBounds": [
+              244,
+              1164,
+              373,
+              1250
+            ],
+            "description": "WebProbe, Hand 12, Bid unrecorded, Points unrecorded, Total —, not completed"
+          },
+          {
+            "seat": 1,
+            "name": "Radu",
+            "hand": 12,
+            "bidText": "—",
+            "totalText": "—",
+            "bidBounds": [
+              379,
+              1164,
+              431,
+              1250
+            ],
+            "totalBounds": [
+              431,
+              1164,
+              560,
+              1250
+            ],
+            "description": "Radu, Hand 12, Bid unrecorded, Points unrecorded, Total —, not completed"
+          },
+          {
+            "seat": 2,
+            "name": "Ion",
+            "hand": 12,
+            "bidText": "—",
+            "totalText": "—",
+            "bidBounds": [
+              566,
+              1164,
+              618,
+              1250
+            ],
+            "totalBounds": [
+              618,
+              1164,
+              747,
+              1250
+            ],
+            "description": "Ion, Hand 12, Bid unrecorded, Points unrecorded, Total —, not completed"
+          },
+          {
+            "seat": 3,
+            "name": "Paul",
+            "hand": 12,
+            "bidText": "—",
+            "totalText": "—",
+            "bidBounds": [
+              753,
+              1164,
+              805,
+              1250
+            ],
+            "totalBounds": [
+              805,
+              1164,
+              934,
+              1250
+            ],
+            "description": "Paul, Hand 12, Bid unrecorded, Points unrecorded, Total —, not completed"
+          }
+        ]
+      },
+      "beforeXmlSha256": "948823ae9c357a029bf08897ea133b815ee29a54ff9cc15c345be0c28522b93a",
+      "afterXmlSha256": "531681f49dbbe276fb7d3c5610193b83d278e544ae25563b7d0bb2f6c7cdabc6",
+      "pngSha256": "6639eb08583656efa5e2382f47915db96ff4ff7922d0f095c59a104a933f1817"
+    },
+    "history-reopened-right": {
+      "windowId": 134,
+      "uptimeNs": [
+        15079179011512,
+        15079210337022,
+        15079283327042,
+        15079291747292
+      ],
+      "rows": {
+        "10": [
+          {
+            "seat": 2,
+            "name": "Ion",
+            "hand": 10,
+            "bidText": "1",
+            "totalText": "52",
+            "bidBounds": [
+              246,
+              992,
+              298,
+              1078
+            ],
+            "totalBounds": [
+              298,
+              992,
+              427,
+              1078
+            ],
+            "description": "Ion, Hand 10, Bid 1, Contract made, Points +6, Total 52"
+          },
+          {
+            "seat": 3,
+            "name": "Paul",
+            "hand": 10,
+            "bidText": "2",
+            "totalText": "53",
+            "bidBounds": [
+              433,
+              992,
+              485,
+              1078
+            ],
+            "totalBounds": [
+              485,
+              992,
+              614,
+              1078
+            ],
+            "description": "Paul, Hand 10, Bid 2, Contract made, Points +7, Total 53"
+          },
+          {
+            "seat": 4,
+            "name": "Oana",
+            "hand": 10,
+            "bidText": "0",
+            "totalText": "54",
+            "bidBounds": [
+              620,
+              992,
+              672,
+              1078
+            ],
+            "totalBounds": [
+              672,
+              992,
+              801,
+              1078
+            ],
+            "description": "Oana, Hand 10, Bid 0, Contract made, Points +5, Total 54"
+          },
+          {
+            "seat": 5,
+            "name": "Mara",
+            "hand": 10,
+            "bidText": "0",
+            "totalText": "51",
+            "bidBounds": [
+              807,
+              992,
+              859,
+              1078
+            ],
+            "totalBounds": [
+              859,
+              992,
+              988,
+              1078
+            ],
+            "description": "Mara, Hand 10, Bid 0, Contract made, Points +5, Total 51"
+          }
+        ],
+        "11": [
+          {
+            "seat": 2,
+            "name": "Ion",
+            "hand": 11,
+            "bidText": "0",
+            "totalText": "67",
+            "bidBounds": [
+              246,
+              1078,
+              298,
+              1164
+            ],
+            "totalBounds": [
+              298,
+              1078,
+              427,
+              1164
+            ],
+            "description": "Ion, Hand 11, Bid 0, Contract made, Points +15, Total 67, Series bonus +10"
+          },
+          {
+            "seat": 3,
+            "name": "Paul",
+            "hand": 11,
+            "bidText": "2",
+            "totalText": "70",
+            "bidBounds": [
+              433,
+              1078,
+              485,
+              1164
+            ],
+            "totalBounds": [
+              485,
+              1078,
+              614,
+              1164
+            ],
+            "description": "Paul, Hand 11, Bid 2, Contract made, Points +17, Total 70, Series bonus +10"
+          },
+          {
+            "seat": 4,
+            "name": "Oana",
+            "hand": 11,
+            "bidText": "0",
+            "totalText": "69",
+            "bidBounds": [
+              620,
+              1078,
+              672,
+              1164
+            ],
+            "totalBounds": [
+              672,
+              1078,
+              801,
+              1164
+            ],
+            "description": "Oana, Hand 11, Bid 0, Contract made, Points +15, Total 69, Series bonus +10"
+          },
+          {
+            "seat": 5,
+            "name": "Mara",
+            "hand": 11,
+            "bidText": "1",
+            "totalText": "67",
+            "bidBounds": [
+              807,
+              1078,
+              859,
+              1164
+            ],
+            "totalBounds": [
+              859,
+              1078,
+              988,
+              1164
+            ],
+            "description": "Mara, Hand 11, Bid 1, Contract made, Points +16, Total 67, Series bonus +10"
+          }
+        ],
+        "12": [
+          {
+            "seat": 2,
+            "name": "Ion",
+            "hand": 12,
+            "bidText": "—",
+            "totalText": "—",
+            "bidBounds": [
+              246,
+              1164,
+              298,
+              1250
+            ],
+            "totalBounds": [
+              298,
+              1164,
+              427,
+              1250
+            ],
+            "description": "Ion, Hand 12, Bid unrecorded, Points unrecorded, Total —, not completed"
+          },
+          {
+            "seat": 3,
+            "name": "Paul",
+            "hand": 12,
+            "bidText": "—",
+            "totalText": "—",
+            "bidBounds": [
+              433,
+              1164,
+              485,
+              1250
+            ],
+            "totalBounds": [
+              485,
+              1164,
+              614,
+              1250
+            ],
+            "description": "Paul, Hand 12, Bid unrecorded, Points unrecorded, Total —, not completed"
+          },
+          {
+            "seat": 4,
+            "name": "Oana",
+            "hand": 12,
+            "bidText": "—",
+            "totalText": "—",
+            "bidBounds": [
+              620,
+              1164,
+              672,
+              1250
+            ],
+            "totalBounds": [
+              672,
+              1164,
+              801,
+              1250
+            ],
+            "description": "Oana, Hand 12, Bid unrecorded, Points unrecorded, Total —, not completed"
+          },
+          {
+            "seat": 5,
+            "name": "Mara",
+            "hand": 12,
+            "bidText": "—",
+            "totalText": "—",
+            "bidBounds": [
+              807,
+              1164,
+              859,
+              1250
+            ],
+            "totalBounds": [
+              859,
+              1164,
+              988,
+              1250
+            ],
+            "description": "Mara, Hand 12, Bid unrecorded, Points unrecorded, Total —, not completed"
+          }
+        ]
+      },
+      "beforeXmlSha256": "6cc59ee3d18bca4f7ac7034fd12ec5f98c64e5c8ac061c3a46c7916c455c58e2",
+      "afterXmlSha256": "c0a642ca0379d92845b620a223ad4281de1a842fdc1062176877de8d7f5dece7",
+      "pngSha256": "edc8385ce0bf0c3c12f3a1d80549c97fec0bed6397a948eab6cba33c94a672ce"
+    }
+  },
+  "scoringVisualReview": {
+    "status": "PASS",
+    "method": "Read all four unmodified screen PNGs and compare the admitted cells and their labels against the native XML captured immediately before and after each PNG.",
+    "frames": [
+      "history-initial",
+      "history-initial-right",
+      "history-reopened",
+      "history-reopened-right"
+    ],
+    "leftViewport": "Visible names and B/P values for WebProbe, Radu, Ion and Paul are legible. The missed zero is diagonally struck, the fulfilled zero for Ion has no strike, and the negative sign and all four series outlines are readable.",
+    "rightViewport": "After ordinary horizontal scrolling, Oana and Mara have complete headings and B/P columns. The fulfilled zero for Oana has no strike. Both right-side series outlines remain on the same recorded row as the shared Ion and Paul columns.",
+    "controls": "Hand 10 remains recorded and Hand 12 pending. Both have unmarked P cells at all six seats. No system overlay obscures the admitted regions."
+  },
+  "limits": [
+    "Six seats, EN and normal font scale. Other native profiles, enlarged text, positive-total penalty controls and later Android API acceptance remain separate.",
+    "The established same-certificate Android instrumentation admitted the controlled fixture in the owned test profile. The published application then resumed it and rendered the normal dialog. The window was closed and reopened within that native application session.",
+    "The two viewports expose different seat groups. The first four P cells and the fulfilled zero for Ion are admitted from the left captures, and the final two P cells and the fulfilled zero for Oana from the right captures. Shared middle columns confirm the same row and horizontal movement."
+  ]
+}
