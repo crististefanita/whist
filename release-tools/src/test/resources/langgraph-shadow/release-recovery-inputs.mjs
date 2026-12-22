@@ -1,7 +1,7 @@
 import { execFile } from 'node:child_process';
 import { createHash, randomUUID } from 'node:crypto';
 import { createReadStream } from 'node:fs';
-import { lstat, readFile, readdir, realpath, writeFile } from 'node:fs/promises';
+import { lstat, open, readFile, readdir, realpath, writeFile } from 'node:fs/promises';
 import { dirname, isAbsolute, join, relative, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { sha256Of } from './checkpoint.mjs';
@@ -21,10 +21,25 @@ function command(executable, args, cwd) {
   });
 }
 
-async function hashFile(file, options) {
+async function hashFile(file) {
   const hash = createHash('sha256');
-  for await (const chunk of createReadStream(file, options)) hash.update(chunk);
+  for await (const chunk of createReadStream(file)) hash.update(chunk);
   return hash.digest('hex');
+}
+
+async function hashInventoryFile(file, buffer) {
+  const handle = await open(file, 'r');
+  try {
+    const hash = createHash('sha256');
+    let bytesRead;
+    do {
+      ({ bytesRead } = await handle.read(buffer, 0, buffer.length, null));
+      if (bytesRead) hash.update(buffer.subarray(0, bytesRead));
+    } while (bytesRead);
+    return hash.digest('hex');
+  } finally {
+    await handle.close();
+  }
 }
 
 async function assertAbsentGit(directory) {
@@ -67,13 +82,13 @@ async function inventory(root) {
   await collect(root);
   files.sort();
   const rows = new Array(files.length);
-  const readOptions = { highWaterMark: 256 * 1024 };
   let next = 0;
   const hashEntries = async () => {
+    const buffer = Buffer.allocUnsafe(256 * 1024);
     while (next < files.length) {
       const index = next++;
       const file = files[index];
-      rows[index] = [relative(root, file).split(sep).join('/'), await hashFile(file, readOptions)];
+      rows[index] = [relative(root, file).split(sep).join('/'), await hashInventoryFile(file, buffer)];
     }
   };
   await Promise.all(Array.from({ length: Math.min(files.length, 8) }, hashEntries));

@@ -46,8 +46,11 @@ test('release identity binds the manifest and enclosed plan to the same candidat
   const largeBytes = Buffer.alloc(512 * 1024 + 17, 0x31);
   largeBytes.fill(0x5b, 256 * 1024);
   largeBytes[largeBytes.length - 1] = 0xfe;
-  await writeFile(join(candidate, 'reports', 'large.bin'), largeBytes);
-  await writeFile(join(source, 'large.bin'), largeBytes);
+  const candidateBinary = join(candidate, 'reports', 'large.bin');
+  const sourceBinary = join(source, 'large.bin');
+  await writeFile(candidateBinary, largeBytes);
+  await writeFile(sourceBinary, largeBytes);
+  await writeFile(join(source, 'zero-bytes.txt'), '');
   const sha256 = value => createHash('sha256').update(value).digest('hex');
   const binding = async file => (await releaseRecoveryInputs({ root, project, candidate, source, plan: file })).binding;
   const manifestSha256 = sha256(await readFile(manifest));
@@ -63,13 +66,30 @@ test('release identity binds the manifest and enclosed plan to the same candidat
   ])));
   assert.equal(first.sourceSha256, sha256(JSON.stringify([
     ['fixture.txt', sha256('controlled source')],
-    ['large.bin', sha256(largeBytes)]
+    ['large.bin', sha256(largeBytes)],
+    ['zero-bytes.txt', sha256('')]
   ])));
   const outside = await binding(external);
   assert.equal(outside.candidateSha256, first.candidateSha256);
   assert.equal(outside.planSha256, sha256(await readFile(external)));
   const flow = { root, binding: first, deterministic: true, stopAfter: 'admit-evidence', execute: async () => ({ exitCode: 0 }) };
   await executeReleaseFlow(flow);
+  const changedBytes = Buffer.from(largeBytes);
+  changedBytes[changedBytes.length - 1] ^= 1;
+  await writeFile(sourceBinary, changedBytes);
+  const sourceChanged = await binding(plan);
+  assert.notEqual(sourceChanged.sourceSha256, first.sourceSha256);
+  assert.equal(sourceChanged.candidateSha256, first.candidateSha256);
+  await assert.rejects(executeReleaseFlow({ ...flow, resume: true, binding: sourceChanged, stopAfter: undefined,
+    execute: async () => assert.fail('Changed source bytes must not dispatch any stage') }), /belongs to different inputs/);
+  await writeFile(sourceBinary, largeBytes);
+  await writeFile(candidateBinary, changedBytes);
+  const payloadChanged = await binding(plan);
+  assert.notEqual(payloadChanged.candidateSha256, first.candidateSha256);
+  assert.equal(payloadChanged.sourceSha256, first.sourceSha256);
+  await assert.rejects(executeReleaseFlow({ ...flow, resume: true, binding: payloadChanged, stopAfter: undefined,
+    execute: async () => assert.fail('Changed payload bytes must not dispatch any stage') }), /belongs to different inputs/);
+  await writeFile(candidateBinary, largeBytes);
   git('remote', 'set-url', 'origin', 'https://example.invalid/published-editions');
   const rerouted = await binding(plan);
   assert.equal(rerouted.projectCommit, first.projectCommit);
