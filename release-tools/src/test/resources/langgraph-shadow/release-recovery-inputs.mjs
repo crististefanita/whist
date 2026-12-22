@@ -64,6 +64,7 @@ function inside(parent, child) {
 }
 
 async function inventory(root) {
+  const directories = [root];
   const files = [];
   const collect = async (directory) => {
     for (const entry of await readdir(directory, { withFileTypes: true })) {
@@ -74,12 +75,17 @@ async function inventory(root) {
           || /\.(?:jks|keystore|p12|pfx)$/i.test(entry.name)) {
         throw new Error('RELEASE_RECOVERY_INPUT_NOT_A_PUBLIC_SNAPSHOT');
       }
-      if (entry.isDirectory()) await collect(file);
+      if (entry.isDirectory()) directories.push(file);
       else if (entry.isFile()) files.push(file);
       else throw new Error('RELEASE_RECOVERY_INDIRECT_INPUT');
     }
   };
-  await collect(root);
+  let nextDirectory = 0;
+  while (nextDirectory < directories.length) {
+    const batch = directories.slice(nextDirectory, nextDirectory + 4);
+    nextDirectory += batch.length;
+    await Promise.all(batch.map(collect));
+  }
   files.sort();
   const rows = new Array(files.length);
   let next = 0;
