@@ -2,46 +2,58 @@
 
 ## Overview
 
-The corpus is an external entry for the replay, selection and offline analysis. The project has the schematics and validators; game files, concrete manifests and lot registers remain in the external warehouse configured.
+The corpus supplies recorded games for replay, selection and offline analysis. The repository owns the schemas and validators, and the configured external store holds the games and manifests. The [evaluation registry](ATF_EvaluationRegistry.md) separately records reserved and exposed seed ranges.
 
 ## Data model
 
-| entity | Contract |
-|---|---|
-| Match | Identity, partition, rule profile, policies and order of hands. |
-| Hand | Dealer, distribution, trump card, orderly bids, tricks and closing score. |
-| Observation | The actor's hand and the public prefix available at the decision. |
-| Manifest | Selected files, hashes, parent identity and purpose of selection. |
-| Lot Register | Separate evaluation development and record of already consumed ranges. |
+Replay takes a game file and an explicit expected SHA-256. For archived entries, use the digest from the source manifest.
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":32,"padding":8,"diagramPadding":16}}}%%
 flowchart LR
-    FILE[External game] -->|feeds| ORACLE[Independent validator]
-    ORACLE -->|admits to a partition| MANIFEST[Verified manifest]
-    MANIFEST -->|explicitly select| REPLAY[Replay and analysis]
-    REPLAY -->|design| OBS[Diagnostic observations]
+    SOURCE["Game file"] -->|check| GATE{"Digest and rules"}
+    GATE -->|accept| GAME["Validated game"]
+    GATE -->|reject| STOP["Replay refused"]
+    GAME -->|project| OBS["Actor observation"]
 ```
 
 <details>
-<summary><strong>Legend: access to data</strong></summary>
+<summary><strong>Legend — replay and visibility</strong></summary>
 
-- The validator can check the property of all cards after the game is finished.
-- The policy receives the projection allowed to the decision, and the analysis does not turn actual adverse hands into inputs of that policy.
+- The replay tool compares the expected digest with the file bytes. The independent validator then checks the complete game, including card ownership, legal moves and scoring.
+- An actor observation contains that seat’s hand and the public prefix at the decision. Exporting observations for training separately requires the `development` partition.
+- A digest binds the bytes. The manifest and registry document provenance and eligibility.
 
 </details>
 
+| Entity | Contract |
+|---|---|
+| Game | Identity, partition, rule profile, policies and hand order. |
+| Hand | Dealer, deal, trump and turn-up card, ordered bids, tricks and closing score. |
+| Observation | Actor’s hand and public actions available at the decision. |
+| Manifest | Selected files and their digests, parent identity and purpose. |
+| Evaluation registry | Partition assignments and a record of exposed seed ranges. |
+
 ## Partitions and integrity
 
-- Development allows analysis and adjustment; active selection reads only the declared manifest.
-- Heldout is reserved for the assessment of the frozen candidate and is registered as exposed to the opening.
-- Reference keeps compatibility inputs; they do not justify a statement about the current power of a policy.
-- Repeats of the same distribution or trace shall not be counted as independent observations.
-- In the match scheme, the seed is exactly decimal; the parser does not convert it by a JavaScript number that would lose the accuracy of the type Java long.
-- The identity, partition, paths and SHA-256 shall be checked prior to use.
+| Partition | Permitted use |
+|---|---|
+| `development` | Analysis and adjustment. Ordinary learning uses the configured active manifest. |
+| `heldout` | Assessment of a frozen candidate. Record exposure in the registry before using the lot. |
+| `reference` | Compatibility checks. Claims about playing strength require a dedicated evaluation lot. |
+
+- Verify identities, partitions, paths and declared digests before use.
+- Count repeated deals or traces once when assessing independence.
+- Store the seed as an exact decimal string to preserve Java `long` precision.
 
 ## Usage
 
-[Corpus configuration](../../config/learning-corpus.json) indicates the archive and active pointer.[Validator](../../whist-lab-app/ai-lab/tools/corpus/whist-corpus.mjs) checks the rules and the score, and [selector active](../../whist-lab-app/ai-lab/tools/corpus/whist-active-corpus.mjs) controls the selection.
+| Task | Entry point |
+|---|---|
+| Locate the archive and active pointer | [Corpus configuration](../../config/learning-corpus.json) |
+| Verify a file and replay its rules and score | [Archive replay](../../whist-lab-app/ai-lab/tools/corpus/whist-archive-replay.mjs) and [game validator](../../whist-lab-app/ai-lab/tools/corpus/whist-corpus.mjs) |
+| Check the current development manifest | [Active curator](../../whist-lab-app/ai-lab/tools/corpus/whist-active-corpus.mjs) |
+| Decide which games to select and how to assess policies | [Selection criteria](ATF_Selection.md) and [evaluation protocol](README.md) |
 
 ```powershell
 $gamePath = Read-Host 'External replay JSON file'
@@ -50,61 +62,61 @@ node whist-lab-app/ai-lab/tools/corpus/whist-corpus-cli.mjs replay $gamePath $ex
 node whist-lab-app/ai-lab/tools/corpus/whist-active-corpus.mjs verify-current
 ```
 
-[Replay](../../whist-lab-app/ai-lab/tools/corpus/whist-archive-replay.mjs) requires the hash expected prior to reading, compares bytes and then checks the rules; a missing, changed or illegal entry is denied. The hash identifies the file without demonstrating the provenance or correctness of the game. The Gradle `:ai-lab:replayArchive` task accepts the same entries by `-Pwhist.archive.file` and `-Pwhist.archive.sha256` and is not part of `check`.
-
-Default components use [legal data built](../../whist-lab-app/ai-lab/tools/testing/legal-game-fixture.mjs), with rules of training independent of validator. External archive is required only for selected operations on kept data.
-
-[Selection criteria](ATF_Selection.md) and [evaluation protocol](README.md) explain the use of the body to improve policies.
+- Gradle exposes the same replay as `:ai-lab:replayArchive` with `-Pwhist.archive.file` and `-Pwhist.archive.sha256`. Invoke it explicitly for retained data. It runs outside `check`.
+- The default components build [local legal fixtures](../../whist-lab-app/ai-lab/tools/testing/legal-game-fixture.mjs) independently of the validator. Operations on retained data use the external archive.
 
 ## Atomic tool publication
 
-The [active curator](../../whist-lab-app/ai-lab/tools/corpus/whist-active-corpus.mjs) and [paired-batch composer](../../whist-lab-app/ai-lab/tools/learning/whist-learning-batches.mjs) use one [directory publisher](../../whist-lab-app/ai-lab/tools/qualification/atomic-directory.mjs). The caller supplies an existing parent and a fresh destination outside immutable inputs; canonical path checks also reject aliases into those inputs.
+The [active curator](../../whist-lab-app/ai-lab/tools/corpus/whist-active-corpus.mjs) and [paired-batch composer](../../whist-lab-app/ai-lab/tools/learning/whist-learning-batches.mjs) share the [directory publisher](../../whist-lab-app/ai-lab/tools/qualification/atomic-directory.mjs). Both supply an existing parent and a fresh destination outside immutable inputs.
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":32,"padding":8,"diagramPadding":16}}}%%
 flowchart LR
-    INPUT["Immutable inputs"] -->|validate| CLAIM["Exclusive claim"]
-    CLAIM -->|build privately| STAGE["Sibling staging"]
-    STAGE -->|sync files and manifest| READY["Complete result"]
-    READY -->|rename once| OUTPUT["Published directory"]
-    STAGE -->|on failure| CLEAN["Owned cleanup"]
+    CLAIM["Exclusive claim"] -->|build| STAGE["Private stage"]
+    STAGE -->|verify and rename| OUTPUT["Published result"]
+    STAGE -->|on error| CLEAN["Owned cleanup"]
 ```
 
 <details>
-<summary><strong>Legend: visibility and ownership</strong></summary>
+<summary><strong>Legend — ownership and visibility</strong></summary>
 
-- Cooperating writers claim the same destination exclusively.
-- Consumers see either no final directory or a complete result; private files and the claim are never accepted as published data.
+- The exclusive claim coordinates cooperating writers. The private stage is a sibling of the final directory on the same filesystem.
+- The builders sync their files and write the manifest last. The publisher checks the claim, stage ownership and destination absence again before rename.
+- Readers accept only the complete final directory. The cleanup path preserves the primary error and records cleanup errors.
 
 </details>
 
-| Boundary | Contract |
+| Situation | Required behavior |
 |---|---|
-| Existing destination | Refuse files, links and directories, including empty directories; never merge or erase an earlier result. |
-| Input identity | Preserve original game and invocation bytes, hashes, pair population and recorded failures; private staging names never become result identities. |
-| Completion | Sync each file, write the manifest last and recheck the claim, private staging ownership and destination absence before promotion. |
-| Handled failure | Remove only owned private staging and the original claim; retain the primary error and any cleanup failures. A cleanup failure after promotion does not erase the published result. |
-| Interrupted process | A hard stop may leave a claim and private staging; no automatic expiry or claim takeover is permitted. Confirm the writer has stopped, the final destination is absent, the claim and stage still have their recorded ownership, and immutable input bytes still match before removing only that exact private stage and claim. Then restart publication from the original inputs. |
+| Pre-existing path | Refuse an occupied destination, including empty directories and links. Canonical path checks also refuse aliases into immutable inputs. |
+| Input identity | Preserve original game and invocation bytes, digests, pair population and recorded failures. Result identities come from the inputs. |
+| Handled error | Remove only the owned stage and the original claim. Preserve a result that was already published if later cleanup fails. |
+| Hard stop | Verify the writer has exited, the destination is absent, the claim and stage still have their recorded ownership, and the original input bytes match. Remove only that exact stage and claim, then restart from the original inputs. Claims have no automatic expiry. |
 
-Publication uses a sibling on the same filesystem. This is a cooperative-writer contract, not protection against a hostile process replacing paths between checks, or a power-loss durability guarantee.
+The visibility guarantee covers cooperating writers and directory promotion on one filesystem. Power-loss durability and concurrent hostile path replacement are outside that contract.
 
-Pure unit tests cover the publisher's filesystem boundaries and error retention. Auditable [publication components](../../atf-tests/src/test/java/atf/tests/learning/publication/CorpusPublicationComponentTest.java) generate legal games locally, compare source and published hashes independently, and control concurrent writers and write/promotion faults; they require neither an external archive nor screenshots.
+The [publication components](../../atf-tests/src/test/java/atf/tests/learning/publication/CorpusPublicationComponentTest.java) generate games locally, compare source and published hashes independently, inject write and rename faults, and verify hard-stop recovery for both tools. Recovery rechecks the exact claim and source hashes. The composer also checks invocation bytes and the complete pair population.
 
-- **Hard-stop recovery:** child tests leave the production claim and private stage in place for both the curator and paired-batch composer. They refuse a live competitor, observe child termination, recheck the exact claim inode/content and immutable source hashes, then remove only that owned stage and claim before re-running the original operation. Composer recovery verifies the original invocation and game bytes and the complete pair population.
-- **Limit:** the archive and pair data are generated locally in temporary storage. These components qualify production traversal and interruption behavior; they do not claim provenance or performance qualification for a retained historical external archive.
+<details>
+<summary><strong>Deterministic set-cover probe</strong></summary>
 
-A focused component measures deterministic set-cover selection on synthetic input:
+- Run 100, 1,000 and 5,000 unique synthetic traces after a 128-entry warm-up. Require 64/64 lesson coverage within a cap of 100 games.
+- Record serialized input bytes, selected count, forward/reverse selection hashes, elapsed time and retained JavaScript heap after explicit garbage collection.
+- The child declares a 128 MiB heap and a 60-second timeout. Retained heap measures live allocations after collection. Archive I/O, publication and hard-stop recovery are covered by separate components.
 
-- **Population:** 100, 1,000 and 5,000 unique traces after a 128-entry warm-up; every row requires 64/64 lesson coverage and respects the 100-game cap.
-- **Observations:** serialized input bytes, selected count, forward/reverse selection hashes, selector elapsed time, and retained JavaScript heap after explicit garbage collection.
-- **Limits:** the child process declares a 128 MiB heap and 60-second timeout. Retained heap is not peak memory; this probe does not exercise archive parsing, full validation/copy/publication, or hard-stop recovery.
+</details>
 
 ## Declared-workload qualification
 
-The [versioned workload profile](../../whist-lab-app/ai-lab/tools/qualification/corpus-workload-profile.json) declares archive population, distinct seeds, seat counts, series rules, active cap and byte/heap/RSS/time budgets before execution. [Workload components](../../atf-tests/src/test/java/atf/tests/learning/publication/CorpusPublicationComponentTest.java) use independent legal fixture construction and the production validator and curator.
+The [versioned workload profile](../../whist-lab-app/ai-lab/tools/qualification/corpus-workload-profile.json) declares archive population, distinct seeds, seat counts, series rules, active cap and byte, heap, RSS and time budgets. The [workload components](../../atf-tests/src/test/java/atf/tests/learning/publication/CorpusPublicationComponentTest.java) build legal fixtures independently and run the production validator and curator.
 
-- Require a distinct semantic trace for every declared record; renaming repeated games cannot establish workload diversity.
-- Exercise traversal, full rule/score validation, selection, copying and atomic publication, then interrupt the same operation on the same immutable archive and recover only the exact stopped writer's claim.
-- Reconcile the complete inventory, source and copied hashes, heldout sentinel, original publication and recovered selection.
-- Measure total curation and recovery separately. File write/sync and promotion are observed through the filesystem port; the remaining curation time includes reads, validation, selection and other overhead and is not reported as a separately isolated parser measurement.
-- Enforce the child heap at launch and compare the conservative process-lifetime peak RSS, including fixture preparation, with the declared process budget. A lifetime RSS peak is not a sampled heap peak or combined simultaneous parent/child memory.
-- Keep observations, profile SHA-256, actual bytes and elapsed times in the auditable component report. Qualifying this profile does not qualify every archive size, historical provenance, learned policy or playing strength.
+1. Require one distinct semantic trace per record.
+2. Traverse, validate, select, copy and publish. Interrupt and recover the same operation on the same immutable archive.
+3. Reconcile inventory, source and copied digests, the heldout sentinel, the published directory and recovered selection.
+4. Record the profile digest, actual bytes, initial curation time and the retry time after the owned cleanup.
+
+The report distinguishes three measurements.
+
+- The filesystem port observes file write, sync and promotion during the initial run. Remaining curation time includes reads, validation and selection.
+- The report keeps the larger of the two per-process RSS peaks, including fixture preparation. The child heap has a separate launch budget.
+- Qualification applies to the declared synthetic workload and its budgets. Provenance and playing strength have their own evidence.

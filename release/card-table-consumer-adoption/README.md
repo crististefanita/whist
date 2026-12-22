@@ -1,4 +1,4 @@
-# Card Table 0.3 in Hold'em
+# Card Table UI 0.3 in Hold’em and Rentz
 
 ## Overview
 
@@ -28,6 +28,7 @@ All 13 pinned files across the three coordinates match Rentz. The 95,564-byte AA
 - [Package receipt](evidence/holdem-card-table-0.3.json)
 - [Shared library contract](../../whist-lab-app/atf-card-table-ui/README.md#packaging-and-consumption)
 - [Hold’em native Android controls](#holdem-native-standard-profile)
+- [Native table geometry](#native-table-geometry)
 
 <a id="source-versus-aar-build-cost"></a>
 
@@ -102,3 +103,34 @@ flowchart LR
 [Card Table UI 0.3 native evidence](evidence/holdem-aar03-standard-profile.json)
 
 [Rentz in-app achievement notice](../rentz-native-table-acceptance/README.md#rentz-native-achievement-notice)
+
+<a id="native-table-geometry"></a>
+
+## Native table geometry
+
+The qualification covers four seats on Android API 28 at 1080 × 1920, 440 dpi, with English at 100% text size. It uses Hold’em’s signed 0.1.10-based APK as the baseline, the retained Hold’em AAR 0.3 build and the signed Rentz 0.36.6 APK with AAR 0.3.
+
+```mermaid
+flowchart LR
+    APK["Exact APK"] -->|runs on| DEVICE["Common profile"]
+    DEVICE -->|captures| FRAME["PNG and XML"]
+    FRAME -->|checks| TABLE["Table geometry"]
+```
+
+<details>
+<summary><strong>Legend — frame and contract</strong></summary>
+
+- The manifest binds each APK and its AAR. The screen profile and four-seat setup are shared across the captures.
+- Matching XML around each PNG identifies the visible table and the active window. The geometry is checked against each game’s own layout rules.
+
+</details>
+
+| Consumer | Qualified scenes | Observed geometry |
+|---|---|---|
+| Hold’em with AAR 0.1.10 and 0.3 | Preflop and showdown on both APKs, live flop on the signed APK | Seat bounds match across APKs for each corresponding scene. Private cards are 110 × 154 px and board cards are 94 × 132 px, both with 12 px gaps. Winning board cards lift by 11 px at showdown. |
+| Rentz with AAR 0.3 | Opening lead and next manual turn in the first Tricks hand | All four seat rectangles stay fixed. The leading 10♠ moves from the eight-card fan to the center, leaving seven cards in the next manual turn. |
+
+The original PNGs supplied 38 raster samples covering faces, fan edges and empty board outlines. Ordinary Hold’em private cards inset 8 px at the top and 0 px at midline. Rentz’s central 10♠ shows a 17 px shoulder inset, a 3 px midline inset and visible black rank ink.
+
+- [Four-seat geometry receipt](evidence/native-table-geometry.json)
+- [Shared native table checks](../../whist-lab-app/atf-card-table-ui/README.md#native-table-verification)
