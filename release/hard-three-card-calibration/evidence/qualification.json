@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SCOPED",
+  "criterion": "AI-01 paired calibration of the production Hard bid forecast on the first three-card hand",
+  "evidenceType": "Development calibration on inherited, previously exposed engine seed schedules",
+  "feedbackRefs": {
+    "main": "47ef795aa68cd4ab88ee8d80f138ed1307dfe852",
+    "main_RO": "b7b6c2b4d16937c185a5dcbf857f11b11567e4ce"
+  },
+  "sourceTrees": {
+    "whist-lab-app/game-core/src/main": "6709df20b90e2b3303bc213d3d7eea26195f0b69",
+    "whist-lab-app/game-core/build.gradle": "ea4d6262979f866fb9fed787abc61c73f563687c",
+    "whist-lab-app/card-table-names/src/main": "4d5555cc8d2f3db329607b6fe33da9a8a6176390",
+    "whist-lab-app/card-table-names/build.gradle": "9b869479bdb7d3b02a0c09effab2dbfe20191bff",
+    "whist-lab-app/algorithm-build/settings.gradle": "7bc2fa730a282b8258e542e6770d40eb1cb14c13",
+    "whist-lab-app/algorithm-build/build.gradle": "913d0061e2d0ee2127782f333f6b17d5d87b0b61",
+    "whist-lab-app/algorithm-build/gradle.properties": "a1342f85ea7aacd0bdfe7ac8e92d1653cb43d12e",
+    "pom.xml": "ca47fc5dcdf047b2e5dbc3d55fca4232bed23e32"
+  },
+  "game": "Four-seat Romanian Whist 1–8–1, first three-card hand following four one-card hands and the first two-card hand, Normal bidding and play in every seat",
+  "endpoint": "The exact-contract option emitted by Hard for the bid actually submitted by production Normal. The target is 1 iff the actor won exactly that bid in a separately replayed legal three-trick hand.",
+  "baseline": "Only MonteCarloAi.chooseBid hypothetical world weights are replaced with 1.0 in the comparison class. Keep the public bids, legal actions, seat, score, sampled-world RNG and stopping rule. Effective sample size and actual stopping can therefore differ.",
+  "primaryRule": "Paired Brier error difference, conditioned minus neutral, on every position with at least one preceding eligible bid. Before-first-bid pairs must agree exactly.",
+  "calibration": {
+    "bootstrapResamples": 10000,
+    "seed": 42182026,
+    "samplingUnit": "one deal",
+    "confidencePercent": 95
+  },
+  "formerScope": {
+    "path": "release/hard-two-card-calibration/evidence/qualification.json",
+    "sha256": "d4a26805cf042dddbb8954442ba0ac3f09a02653c247dac24ac5457653f1445d",
+    "anchors": [
+      {
+        "path": "claim-plan.json",
+        "bytes": 8090,
+        "sha256": "fffcfc2c01ff4cfec3e99193eb4964bcb8ddc45beeb6084e79102aa3be74f502"
+      },
+      {
+        "path": "runtime.json",
+        "bytes": 14575,
+        "sha256": "b2c595d60aedb6f390208fe2eb167e71819b134d6e3927b0dd5329fb3291dff5"
+      }
+    ]
+  },
+  "result": {
+    "deals": 256,
+    "independentlyReplayedTricks": 768,
+    "independentlyReplayedMoves": 3072,
+    "zeroClueControl": {
+      "positions": 256,
+      "realizedExactRate": 0.40234375,
+      "conditionedMeanForecast": 0.5267995198567709,
+      "neutralMeanForecast": 0.5267995198567709,
+      "conditionedBrier": 0.18472319841384888,
+      "neutralBrier": 0.18472319841384888,
+      "brierDelta": 0
+    },
+    "primary": {
+      "positions": 768,
+      "realizedExactRate": 0.4986979166666667,
+      "conditionedMeanForecast": 0.47692502095613465,
+      "neutralMeanForecast": 0.47821044921875017,
+      "conditionedBrier": 0.18100964919125925,
+      "neutralBrier": 0.18160803229720504,
+      "brierDelta": -0.0005983831059457878,
+      "bootstrap95Delta": [
+        -0.002912944809314677,
+        0.001748092098247002
+      ],
+      "interpretation": "INCONCLUSIVE"
+    },
+    "byAuctionPosition": [
+      {
+        "precedingBids": 1,
+        "positions": 256,
+        "realizedExactRate": 0.5234375,
+        "conditionedMeanForecast": 0.49173394832495726,
+        "neutralMeanForecast": 0.4922892252604167,
+        "conditionedBrier": 0.18058749531990234,
+        "neutralBrier": 0.18219586213429767,
+        "brierDelta": -0.001608366814395329
+      },
+      {
+        "precedingBids": 2,
+        "positions": 256,
+        "realizedExactRate": 0.515625,
+        "conditionedMeanForecast": 0.4917897488068148,
+        "neutralMeanForecast": 0.4895731608072917,
+        "conditionedBrier": 0.19736788711562475,
+        "neutralBrier": 0.1968881156709459,
+        "brierDelta": 0.00047977144467883925
+      },
+      {
+        "precedingBids": 3,
+        "positions": 256,
+        "realizedExactRate": 0.45703125,
+        "conditionedMeanForecast": 0.4472513657366312,
+        "neutralMeanForecast": 0.4527689615885417,
+        "conditionedBrier": 0.1650735651382503,
+        "neutralBrier": 0.16574011908637154,
+        "brierDelta": -0.0006665539481212346
+      }
+    ],
+    "changedForecasts": 747,
+    "changedRawSampleCounts": 533,
+    "negativeControlsRejected": [
+      "out of turn play",
+      "corrupted trick counter",
+      "forbidden final bid"
+    ]
+  },
+  "interpretation": "A lower observed error in this cohort does not establish a held-out, human-play, independent observed-play, or playing-strength claim. No source or profile parameter changes.",
+  "remaining": [
+    "Independent recorded play, including one-card positions",
+    "Other hand sizes and opponent policies",
+    "Playing strength on reserved independent deals",
+    "Transport to representative target-device profiles"
+  ],
+  "jvm": {
+    "version": "openjdk version \"21.0.12.1\" 2026-08-18 LTS\r\nOpenJDK Runtime Environment Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS)\r\nOpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode, sharing)",
+    "jarSha256": [
+      "721a189241dab0525d9e858e5cb604d3ecc0ede081e2de77d6f34fa5779a5b46",
+      "873a606e23507969f9bbbea939d5e19274a88775ea5a169ba7e2d795aa5156e1",
+      "c04993f33c0f845342653784f14f38373d005280e6359db5f808701cfae73c0c"
+    ],
+    "measuredClasses": {
+      "harness": "e25f59535daa8ae5ff75b73116ab59e6e2bd6a3e9991d2ac3286a51ff942d31d",
+      "conditioned": "bc7487d5ff5a6083f4af1d7f1474006d7194b7fbce861b94392153f41382f646",
+      "neutral": "605a77a77ed4aba98c24a53971c6b5e95c1fa85c4be777be9319c42ac7782902"
+    }
+  },
+  "evidence": [
+    {
+      "path": "claim-plan.json",
+      "bytes": 8108,
+      "sha256": "163fb96143b6eba6582d8a2c2f6a6558f865c9ee129321eb0f34dd1ea4c6ff1e"
+    },
+    {
+      "path": "ThreeCardHardCalibration.java",
+      "bytes": 5407,
+      "sha256": "b6f885a85355a7c24b1bd771d060a6be60584f64aed2fda60a8c80db8349757c"
+    },
+    {
+      "path": "run-three-card.mjs",
+      "bytes": 9919,
+      "sha256": "a02701cc2fec8def015256985294a0829ee693345f56ab5418fef09378bfa1ff"
+    },
+    {
+      "path": "audit-three-card.mjs",
+      "bytes": 13154,
+      "sha256": "b514076e0c08343f22c67d59dd4b4e815398d8611fd942f94d10f596bb7d44e2"
+    },
+    {
+      "path": "production-source-inventory.json",
+      "bytes": 12118,
+      "sha256": "4d34cf5a634ea04183aecd0cf55ad36a46362b22bf1e3f009fadefbc00adc109"
+    },
+    {
+      "path": "runtime.json",
+      "bytes": 14871,
+      "sha256": "568abf395e880de753a7169702d3252dc844f25976b81b6c2732fd7371ee7768"
+    },
+    {
+      "path": "compile-receipt.json",
+      "bytes": 188,
+      "sha256": "d2e2a6a838199b00de6986b3e7c945f94c277035fd310e50e4c395f8b4232695"
+    },
+    {
+      "path": "compile-control-receipt.json",
+      "bytes": 195,
+      "sha256": "176567d0dc48e2b1acd02b7fd6aab1fbaf0f39aaf211a2eabab5704dea612c8a"
+    },
+    {
+      "path": "conditioned-execution.json",
+      "bytes": 196,
+      "sha256": "c50d54c9f03236a85add71d5091ad516cddf62e4d91d69a13a8cdba79e7d9c79"
+    },
+    {
+      "path": "neutral-execution.json",
+      "bytes": 195,
+      "sha256": "a6f8024ec2bd1114278076934be4f853aa9d31008e35822d4bd20759d3e581c9"
+    },
+    {
+      "path": "conditioned-observations.json",
+      "bytes": 222178,
+      "sha256": "f33fe7aee1e3e6386af4bac91417ab068406d113c13f8e0f441003333c6eeb43"
+    },
+    {
+      "path": "neutral-observations.json",
+      "bytes": 214300,
+      "sha256": "f930342aada095d9212d2af3e7b5d3ffb93c0bef1c0a97af04b07c7eb595b739"
+    },
+    {
+      "path": "control-source/MonteCarloAi.java",
+      "bytes": 23891,
+      "sha256": "ff54bc221eba167c0ea25a733906c5b633a6c6af88018cf61a878e565366eab5"
+    },
+    {
+      "path": "analysis.json",
+      "bytes": 2040,
+      "sha256": "6d2e9a34a8656e4be926205090d5cc0c6c56ecb65379cf90664baf2e222c4da2"
+    }
+  ]
+}
