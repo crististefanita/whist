@@ -160,3 +160,35 @@ flowchart LR
 
 - Geometria și atingerea pe APK-ul instalat rămân de verificat pe profilul standard, la cinci și la șase locuri. [Geometria Android la patru locuri](#native-table-geometry)
 - [Bonul pentru ordinea locurilor și mutarea legală](evidence/holdem-five-six-seat-preflight.json) · [Pachetul Web și adoptarea](../web-browser-07-shared-package/README.md#holdem-five-six-seat-web)
+
+<a id="native-unicode-name-editor"></a>
+
+## Editorul nativ pentru nume Unicode
+
+APK-ul Hold’em 0.20.0 semnat a fost verificat în engleză, iar APK-ul Whist 0.35.0 semnat în română, ambele pe profilul standard Android API 28. Proba a folosit tastatura sistemului pentru caracterele obișnuite și comanda nativă de lipire pentru numele Unicode.
+
+```mermaid
+flowchart LR
+    OPEN["Editor de nume"] -->|focalizează| INPUT["Text selectat"]
+    INPUT -->|înlocuiește| NAME["Nume Unicode"]
+    NAME -->|salvează| SAVED["Nume afișat"]
+    SAVED -->|redeschide| RESTORED["Editor restaurat"]
+```
+
+<details>
+<summary><strong>Legendă — focus, introducere și persistență</strong></summary>
+
+- Câmpul focalizat a expus exact selecția dinaintea înlocuirii. Perechile PNG și XML arată editarea, numele salvat și redeschiderea imediată.
+- Apăsarea unei taste în plus la limita de zece caractere a păstrat textul. Numele afișat și cel din editorul redeschis au coincis după salvare și după repornirea procesului.
+
+</details>
+
+| Consumator | Profil standard | Probă calificată |
+|---|---|---|
+| Hold’em 0.20.0 semnat | Android API 28, EN la 100%, patru locuri | A selectat `Ana`, a lipit `Ștefan`, a tastat `abcd` și a refuzat a unsprezecea tastă. Redeschiderea imediată și la rece au păstrat `Ștefanabcd`. |
+| Whist 0.35.0 semnat | Android API 28, RO la 100%, patru locuri | A selectat `Ana`, a lipit `Ștefan`, a tastat `abcd` și a refuzat a unsprezecea tastă. Numele salvat s-a păstrat la redeschiderea imediată și la rece. |
+
+La ambele APK-uri, captura PNG de pe ecranul principal după repornire arată numele salvat, iar XML-ul editorului redeschis confirmă textul. Captura PNG a editorului redeschis a păstrat cadrul anterior, de pe ecranul principal.
+
+- [Dovada nativă pentru Unicode și focus](evidence/native-unicode-name-editor.json)
+- [Tastatura și repornirea Rentz](../rentz-native-name-acceptance/README.md)
