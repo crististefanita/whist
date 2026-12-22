@@ -51,6 +51,10 @@ test('release identity binds the manifest and enclosed plan to the same candidat
   await writeFile(candidateBinary, largeBytes);
   await writeFile(sourceBinary, largeBytes);
   await writeFile(join(source, 'zero-bytes.txt'), '');
+  await mkdir(join(source, 'nested', 'left'), { recursive: true });
+  await mkdir(join(source, 'nested', 'right'), { recursive: true });
+  await writeFile(join(source, 'nested', 'right', 'second.txt'), 'second nested input');
+  await writeFile(join(source, 'nested', 'left', 'first.txt'), 'first nested input');
   const sha256 = value => createHash('sha256').update(value).digest('hex');
   const binding = async file => (await releaseRecoveryInputs({ root, project, candidate, source, plan: file })).binding;
   const manifestSha256 = sha256(await readFile(manifest));
@@ -67,11 +71,17 @@ test('release identity binds the manifest and enclosed plan to the same candidat
   assert.equal(first.sourceSha256, sha256(JSON.stringify([
     ['fixture.txt', sha256('controlled source')],
     ['large.bin', sha256(largeBytes)],
+    ['nested/left/first.txt', sha256('first nested input')],
+    ['nested/right/second.txt', sha256('second nested input')],
     ['zero-bytes.txt', sha256('')]
   ])));
   const outside = await binding(external);
   assert.equal(outside.candidateSha256, first.candidateSha256);
   assert.equal(outside.planSha256, sha256(await readFile(external)));
+  const denied = join(source, 'nested', 'right', 'private.keystore');
+  await writeFile(denied, 'synthetic input for the private-path guard');
+  await assert.rejects(binding(plan), /RELEASE_RECOVERY_INPUT_NOT_A_PUBLIC_SNAPSHOT/);
+  await rm(denied);
   const flow = { root, binding: first, deterministic: true, stopAfter: 'admit-evidence', execute: async () => ({ exitCode: 0 }) };
   await executeReleaseFlow(flow);
   const changedBytes = Buffer.from(largeBytes);
