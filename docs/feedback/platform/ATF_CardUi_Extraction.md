@@ -10,7 +10,7 @@ Registrul urmărește acceptanța nativă rămasă a interfeței Android comune 
 |---|---|---|
 | UIX01 · UIX02 | Configurațiile native suportate care mai rămân la scara normală | Compară ancorele, rotunjirile și lizibilitatea cărților pe AAR-ul fixat pentru fiecare joc. Folosește [profilul calificat la patru locuri pentru Hold’em și Rentz](../../../release/card-table-consumer-adoption/README.md#native-table-geometry) drept reper pentru dovezi și identitatea APK-ului. |
 | UIX03 | Tastatură, selecție și focus în scenariile rămase la consumatori | Califică dialogurile, profilurile de limbă și limitele de nume rămase la consumatori. [Proba Whist pentru limita numelui](https://github.com/crististefanita/whist/blob/2543abe89e7cdbc39923e7f771ff6b708c66dd7b/artifacts/0.32.3/reports/diagnostics/native-android/receipt.json) · [Tastatura și repornirea Rentz](../../../release/rentz-native-name-acceptance/README.md) |
-| UIX04 | Pozițiile și proiecțiile mesei | Consultă [dovezile Whist și verificările amânate](ATF_Android.md#acceptanța-nativă-a-proporțiilor-și-ordinii). Verifică ordinea locurilor și o mutare legală în configurațiile rămase la consumatori. [Ordinea locurilor și mutarea Rentz](../../../release/rentz-native-table-acceptance/README.md) |
+| UIX04 | Ordinea locurilor și o mutare legală pe APK-ul instalat, în configurațiile rămase la consumatori | Verifică profilul nativ standard. Proiecția JVM și rularea Web Hold’em în copia de calificare la cinci și șase locuri au dovezi proprii. [Verificarea Hold’em](../../../release/card-table-consumer-adoption/README.md#holdem-five-six-seat-preflight) · [Mutare legală în Rentz nativ](../../../release/rentz-native-table-acceptance/README.md) |
 
 ## Controlul comun „Automat”
 

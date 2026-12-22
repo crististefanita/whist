@@ -25,8 +25,10 @@ flowchart LR
 | Verificare | Rezultat |
 | --- | --- |
 | Contract comun | Au trecut 51 din 51 de cazuri prin lansatorul obișnuit de componente Hold’em. |
-| Adaptor real | Două mâini Normal la patru locuri s-au încheiat într-o sesiune locală. Rularea a verificat ordinea acțiunilor legale, o revizie pe acțiune acceptată, conservarea jetoanelor și redeschiderea stabilă. |
+| Adaptor real | Două mâini Normal la patru locuri s-au încheiat prin API-ul HTTP local. Rularea a verificat ordinea acțiunilor legale, o singură revizie pentru fiecare acțiune acceptată, conservarea jetoanelor și starea la redeschidere. |
 | Identitate Android | Cele 13 fișiere fixate ale pachetului și manifestele asociate au coincis înainte și după rularea Web. Identitatea APK-ului vine din metadatele publicate. Adresa anonimă a răspuns cu HTTP 404. |
+
+Rularea standard în Edge a constatat o problemă distinctă de livrare a modulului din versiunea 0.5. [Livrarea curentă și calificarea versiunii 0.7](../web-browser-07-shared-package/README.md#holdem-five-six-seat-web)
 
 - [Recipisa calificării Web Hold’em](evidence/qualification.json)
 - [Perechea publicată și versiunile fixate](../../atf-ui-browser/README.md#bibliotecă-pentru-adaptoare)

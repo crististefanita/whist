@@ -134,3 +134,29 @@ Capturile PNG originale au furnizat 38 de măsurători ale fețelor, marginilor 
 
 - [Dovada geometriei la patru locuri](evidence/native-table-geometry.json)
 - [Verificările comune ale mesei native](../../whist-lab-app/atf-card-table-ui/README.md#native-table-verification)
+
+<a id="holdem-five-six-seat-preflight"></a>
+
+## Hold’em la cinci și șase locuri
+
+Proiecția JVM și rularea cu Browser 0.7 în copia de calificare au verificat o mărire legală la cinci și la șase locuri, pe profilul standard.
+
+```mermaid
+flowchart LR
+    GAME["Turneu Normal"] -->|mapează| TABLE["Locuri fizice"]
+    TABLE -->|identifică| TURN["Jucător activ"]
+    TURN -->|trimite| RAISE["Mărire minimă"]
+    RAISE -->|predă tura| NEXT["Următorul loc activ"]
+```
+
+<details>
+<summary><strong>Legendă — ordinea locurilor, mutarea și reluarea</strong></summary>
+
+- Turneul JVM cu seed fix a așezat jucătorul la locul fizic 3. Ordinea de afișare a pornit de acolo și a parcurs fiecare alt loc fizic o singură dată.
+- O mărire de 40 a mutat tura de la locul fizic 3 la 4, a crescut potul de la 30 la 70 și a conservat jetoanele. Reîncărcarea checkpointului a reprodus întreaga proiecție.
+- Edge a rulat la 1280 × 720, DPR 1 și zoom 100%, cu versiunea 0.7 fixată în copia de calificare. Fiecare clic a avansat o singură revizie. Numele și dreptunghiurile locurilor au rămas fixe în cadrele dinainte și de după mutare.
+
+</details>
+
+- Geometria și atingerea pe APK-ul instalat rămân de verificat pe profilul standard, la cinci și la șase locuri. [Geometria Android la patru locuri](#native-table-geometry)
+- [Bonul pentru ordinea locurilor și mutarea legală](evidence/holdem-five-six-seat-preflight.json) · [Pachetul Web și adoptarea](../web-browser-07-shared-package/README.md#holdem-five-six-seat-web)
