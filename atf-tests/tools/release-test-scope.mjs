@@ -1,4 +1,4 @@
-import {componentEvidenceScope, changedInputs, gameCoreBuild, nonBuildDocumentation, isStandaloneGovernanceLauncher, isNativeHandLayout,
+import {componentEvidenceScopes, changedInputs, gameCoreBuild, nonBuildDocumentation, isStandaloneGovernanceLauncher, isNativeHandLayout,
   governanceKitPackage, reportingTestPackage, libraryProvenanceInventory} from './component-evidence-scope.mjs';
 
 import {androidFlows} from './android-e2e-contract.mjs';
@@ -70,11 +70,10 @@ export function deriveReleaseTestScope(previous, candidate, componentGroups, met
     };
   });
   const e2eGroups = [...new Set(changes.flatMap(row => row.e2eGroups))].sort();
-  const components = componentGroups.map(group => {
-    const {decision, reason, affected, affectedGroups} = componentEvidenceScope(group, candidate, previous,
-      {androidVersionMetadataOnly: metadataOnly, rulesBaselineSha256, selectDependencies});
-    return {group, decision, reason, affectedGroups, affectedInputs: affected};
-  });
+  const componentScopes = componentEvidenceScopes(componentGroups, candidate, previous,
+    {androidVersionMetadataOnly: metadataOnly, rulesBaselineSha256, selectDependencies});
+  const components = componentScopes.map(({decision, reason, affected, affectedGroups}, index) =>
+    ({group: componentGroups[index], decision, reason, affectedGroups, affectedInputs: affected}));
   return {
     kind: !changes.length ? 'UNCHANGED' : changes.some(row => row.rule === 'documentation') && changes.every(row =>
       ['documentation', 'android-version-metadata'].includes(row.rule))

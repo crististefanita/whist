@@ -65,3 +65,8 @@ flowchart LR
 </details>
 
 - [Signed Rentz header and AutoGame receipt](evidence/header-autogame.json)
+
+### Romanian AutoGame wiring
+
+- Seven checks on the signed Rentz 0.36.6 APK trace the unchecked callback. It restores the start description, stops AutoGame, cancels pending human delegation and redraws the table. [Binary wiring receipt](evidence/header-autogame-ro-wiring.json)
+- Native acceptance still requires the manual RO transition while the same hand is active. [Remaining UIX06 criteria](../../docs/feedback/platform/ATF_CardUi_Extraction.md#priorities-and-closing-conditions)

@@ -136,7 +136,7 @@ ATF root. The export uses the libraries/card-table-ui directory from the externa
 
 - `:card-table-android` is the Gradle project name. Its sources live in the `atf-card-table-ui` directory. The distribution coordinate is `ro.cardtable:card-table-ui`, with the declared version in the building. The export contains AAR, POM, Gradle metadata and source JAR.
 - [Export](../../scripts/export-card-table-ui.ps1) keeps the production input manifest and SHA-256 for each coordinate file. Repeated export with the same entries checks the artifacts and reuses them. The change of entries under an existing coordination requires a new version.
-- Whist is consuming the project from the source. Rentz and Hold'em shall each accept the fixed version after the content and provenance have been confronted. The source version and each co-ordinated allowed to the consumer have their own evidence.
+- Whist builds the library from source. Rentz and Hold'em pin the same version 0.3 AAR and retain its production manifest. [Consumer package identity](../../release/card-table-consumer-adoption/README.md)
 - The AAR includes Android classes, the manifest and resources such as CardTableTheme. The Maven coordinate pins the dependency and the export records provenance and hashes. [Web distribution](../../atf-ui-browser/README.md#adapter-library) compiles a portable subset and publishes a separate JAR.
 - [Name policy](../card-table-names/README.md) shall be published separately as JAR Java for JVM engines and samples. A geometry component can have its own JAR coordinated if it is independent android and has at least two real JVM consumers.
 

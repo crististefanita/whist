@@ -58,6 +58,35 @@ test('only the exact catalog repair policy is verification-only', () => {
   assert.deepEqual(unknown.requiredE2eGroups, [...allFlows].sort());
 });
 
+test('one catalog profile classification serves the known groups of one release scope', () => {
+  const profile = 'config/atf-catalog-repair-profile.json';
+  const documentation = 'atf-tests-documentation';
+  const android = 'atf-test-android';
+  const foreign = 'unknown-component';
+  const previous = new Map([['config/atf-component-collections.json', 'catalog'], [profile, 'old']]);
+  const candidate = new Map(previous).set(profile, 'new');
+  const reads = [];
+  const selectDependencies = (file, current, baseline) => {
+    assert.equal(current, candidate);
+    assert.equal(baseline, previous);
+    reads.push(file);
+    return {groups: [documentation], status: 'ADMITTED', reason: 'PUBLISHED_CATALOG_REVIEW_DATA'};
+  };
+  const derive = () => deriveReleaseTestScope(previous, candidate, [foreign, documentation, android],
+    false, new Map(), selectDependencies);
+  const scope = derive();
+  assert.deepEqual(reads, [profile]);
+  assert.deepEqual(scope.components.map(({group, decision, reason, affectedInputs}) =>
+    [group, decision, reason, affectedInputs]), [
+    [foreign, 'RUN', 'UNKNOWN_SUITE_FAIL_CLOSED', [profile]],
+    [documentation, 'RUN', 'OWNED_OR_SHARED_INPUT_CHANGED', [profile]],
+    [android, 'REUSE', 'OWNED_INPUTS_UNCHANGED', []]
+  ]);
+  assert.deepEqual(scope.requiredE2eGroups, []);
+  assert.deepEqual(derive(), scope);
+  assert.deepEqual(reads, [profile, profile]);
+});
+
 test('a change to the AI component selector requires offline proof without Android flows', () => {
   const launcher = 'scripts/AtfComponentSelection.ps1';
   const group = 'whist-lab-app-ai';

@@ -126,6 +126,32 @@ testChanges:
 
 ```yaml
 testChanges:
+  - id: RAG-21-REPEATED-SOURCE-EN
+    status: ACTIVE
+    base: ec11f9835838658ff9c67d37b780bc6c3bed349f
+    expires: 2027-01-19
+    reason: Keep the complete source snapshot checks, classify one immutable source pair once per diff and retain ordered stream digests and sealed recovery.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am "-Dtest=ComponentEvidenceScopeComponentTest#sharedDependenciesAndUnknownInputsCannotReuseTheirConsumers,ReleaseRagProvenanceComponentTest#changedSourceAndArtifactBytesBlockWithSeparateDiagnostics,LangGraphReleaseRecoveryComponentTest#reusesSealedStagesAcrossProcesses+rejectsTamperedOrForeignRecoveryBeforeCommands" -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/component-evidence-scope.mjs
+      - atf-tests/tools/evaluate-release-rag.mjs
+      - atf-tests/tools/release-test-scope.mjs
+      - atf-tests/tools/release-test-scope.test.mjs
+      - release-tools/src/test/resources/langgraph-shadow/release-recovery-inputs.mjs
+      - release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs
+  - id: RAG-21-REPEATED-SOURCE-RO
+    status: ACTIVE
+    base: 82c1e162175db824b8585ccad8c1b1161dc9405e
+    expires: 2027-01-19
+    reason: Keep the complete source snapshot checks, classify one immutable source pair once per diff and retain ordered stream digests and sealed recovery.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am "-Dtest=ComponentEvidenceScopeComponentTest#sharedDependenciesAndUnknownInputsCannotReuseTheirConsumers,ReleaseRagProvenanceComponentTest#changedSourceAndArtifactBytesBlockWithSeparateDiagnostics,LangGraphReleaseRecoveryComponentTest#reusesSealedStagesAcrossProcesses+rejectsTamperedOrForeignRecoveryBeforeCommands" -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/component-evidence-scope.mjs
+      - atf-tests/tools/evaluate-release-rag.mjs
+      - atf-tests/tools/release-test-scope.mjs
+      - atf-tests/tools/release-test-scope.test.mjs
+      - release-tools/src/test/resources/langgraph-shadow/release-recovery-inputs.mjs
+      - release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs
   - id: RAG-21-COMMON-CATALOG-EN
     status: ACTIVE
     base: 7411de78509dd202509a5ec41abef3fdd2fb64ab

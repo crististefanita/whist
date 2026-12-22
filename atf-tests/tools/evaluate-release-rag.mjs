@@ -707,7 +707,8 @@ export async function evaluateRelease({projectRoot, candidateDir, sourceRoot, pl
   let sourceOkay = false, inputDoc, inputRel = manifest.source?.inputManifest;
   const sourceProblems = [];
   try {
-    const inputFile = await regularFile(candidate, inputRel); inputDoc = await strictJson(inputFile);
+    inputDoc = await timing.measure('rag.source_snapshot.manifest', async () =>
+      strictJson(await regularFile(candidate, inputRel), {lineDepth: 1}));
     const rows = inputDoc.value.files;
     if (!Array.isArray(rows) || rows.length === 0) sourceProblems.push('The input manifest does not contain a nonempty files array.');
     const sortedRows = [...rows].sort((left, right) => left.path < right.path ? -1 : left.path > right.path ? 1 : 0);
@@ -729,15 +730,18 @@ export async function evaluateRelease({projectRoot, candidateDir, sourceRoot, pl
       if (!HASH.test(row.sha256 ?? '')) return {problem: `Invalid SHA-256 in source manifest: ${relative}`};
       return {relative, sha256: row.sha256};
     });
-    const fileProblems = await mapBounded(sourceChecks, async ({relative, sha256, problem}) => {
-      if (problem !== undefined) return problem;
-      try {
-        const file = await regularFile(source, relative), actualHash = digest(await fs.readFile(file));
-        if (actualHash !== sha256) return `Hash mismatch for ${relative}: manifest=${sha256}, source=${actualHash}`;
-      } catch (error) { return `Missing or inaccessible source ${relative}: ${error.message}`; }
-    });
+    const fileProblems = await timing.measure('rag.source_snapshot.file_validation', () =>
+      mapBounded(sourceChecks, async ({relative, sha256, problem}) => {
+        if (problem !== undefined) return problem;
+        try {
+          const file = await regularFile(source, relative), actualHash = digest(await fs.readFile(file));
+          if (actualHash !== sha256) return `Hash mismatch for ${relative}: manifest=${sha256}, source=${actualHash}`;
+        } catch (error) { return `Missing or inaccessible source ${relative}: ${error.message}`; }
+      }), problems => problems.some(problem => problem !== undefined) ? 'BLOCKED' : 'PASS');
     for (const problem of fileProblems) if (problem !== undefined) sourceProblems.push(problem);
-    sourceProblems.push(...await sourceInventoryProblems(source, componentInputMap(rows)));
+    const inventoryProblems = await timing.measure('rag.source_snapshot.inventory', () =>
+      sourceInventoryProblems(source, componentInputMap(rows)), problems => problems.length ? 'BLOCKED' : 'PASS');
+    sourceProblems.push(...inventoryProblems);
     sourceOkay = sourceProblems.length === 0;
   } catch (error) { sourceOkay = false; sourceProblems.push(`The source manifest cannot be read: ${error.message}`); }
   recordCheck('SOURCE_SNAPSHOT', sourceOkay,

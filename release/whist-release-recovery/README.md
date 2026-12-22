@@ -209,3 +209,53 @@ Same-mode differences compare the later run with the preceding run.
 1 of 3 pairs stayed within 5%. The verdict remained BLOCKED with DIFF_SCOPE. Representative hosts and median recovery time remain open.
 
 - [Common evaluator variation and full-flow receipt](evidence/blocked-common-evaluator-variation.json)
+
+<a id="blocked-repeated-source-evaluation"></a>
+
+## Repeated source evaluation on BLOCKED
+
+Reverse, forward and reverse-repeat pairs used the same sealed dossier after a complete warm-up in each mode on one Windows host.
+
+```mermaid
+flowchart LR
+    D["Deterministic"] -->|binds| I["Input binding"]
+    L["LangGraph"] -->|binds| I
+    I -->|supplies the dossier| E["Common evaluator"]
+    E -->|verifies source| S["Source snapshot"]
+    S -->|supplies the verified snapshot| C["Diff classification"]
+```
+
+<details>
+<summary><strong>Legend — source binding and evaluation</strong></summary>
+
+- D is the deterministic mode and L is LangGraph. Input binding hashes candidate and source separately with 256 KiB read blocks.
+- The snapshot records separate manifest, file validation and independent inventory intervals. Classification reuses one computation for the same source pair within a diff and preserves each group decision.
+- The 5% limit uses the complete elapsed time. The shared phases and same-mode comparisons explain variation within this series.
+
+</details>
+
+| Order | Full D | Full L | Difference | Evaluator D / L | Within 5% |
+| --- | ---: | ---: | ---: | ---: | --- |
+| L → D | 131.0 s | 264.6 s | +102.02% | 57.4 s / 103.8 s | No |
+| D → L | 105.6 s | 97.7 s | -7.50% | 45.7 s / 40.5 s | Yes |
+| L → D again | 79.1 s | 68.5 s | -13.40% | 38.9 s / 31.0 s | Yes |
+
+| First reverse pair | Deterministic | LangGraph |
+| --- | ---: | ---: |
+| Source manifest | 0.0 s | 0.0 s |
+| Source files | 19.2 s | 21.5 s |
+| Independent inventory | 0.5 s | 4.0 s |
+| Diff scope | 6.1 s | 12.6 s |
+
+Each adjacent change subtracts the preceding run from the later run in the same mode.
+
+| Consecutive mode | Full elapsed change | Evaluator change | Source snapshot change |
+| --- | ---: | ---: | ---: |
+| Deterministic | -25.3 s | -11.7 s | -8.1 s |
+| LangGraph | -29.2 s | -9.5 s | -2.7 s |
+
+2 of 3 pairs stayed within 5%. All runs returned BLOCKED with DIFF_SCOPE. Representative hosts and median recovery time remain open.
+
+Android profile cleanup and an anonymous browser check overlapped the first reverse pair. The timings reflect the observed activity on this host.
+
+- [Full elapsed time, shared check timings and verification receipt](evidence/blocked-repeated-source-evaluation.json)

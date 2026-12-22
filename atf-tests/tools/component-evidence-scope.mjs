@@ -194,14 +194,20 @@ function ownsIndependentScore(file) {
     || file === 'pom.xml';
 }
 
-export function componentEvidenceScope(group, releaseInputs, executionInputs,
-  {androidVersionMetadataOnly = false, rulesBaselineSha256, selectDependencies = atfDependencySelection} = {}) {
+export function componentEvidenceScope(group, releaseInputs, executionInputs, options) {
+  return componentEvidenceScopes([group], releaseInputs, executionInputs, options)[0];
+}
+
+export function componentEvidenceScopes(groups, releaseInputs, executionInputs,
+    {androidVersionMetadataOnly = false, rulesBaselineSha256, selectDependencies = atfDependencySelection} = {}) {
   const changed = changedInputs(releaseInputs, executionInputs);
   const modern = hasAtfCollections(releaseInputs);
   const knownGroups = modern ? modernGroups : allGroups;
-  if (changed.length && !knownGroups.includes(group)) {
-    return {decision: 'RUN', reason: 'UNKNOWN_SUITE_FAIL_CLOSED', changed, affected: changed, affectedGroups: allGroups};
-  }
+  const isUnknown = group => changed.length > 0 && !knownGroups.includes(group);
+  const unknown = () => ({decision: 'RUN', reason: 'UNKNOWN_SUITE_FAIL_CLOSED', changed: [...changed],
+    affected: [...changed], affectedGroups: [...allGroups]});
+  if (groups.every(isUnknown)) return groups.map(unknown);
+
   const compatible = atfOwnershipCompatible(releaseInputs, executionInputs);
   const reportingOnly = modern && compatible && changed.some(reportingTestPackage) && reportingPinOnly(releaseInputs, executionInputs);
   const classified = changed.map(file => {
@@ -246,15 +252,20 @@ export function componentEvidenceScope(group, releaseInputs, executionInputs,
     .filter(row => row.file === 'config/documentation-editions.json')
     .map(() => 'DOCUMENTATION_EDITIONS'))].sort();
   const owningChanges = androidVersionMetadataOnly ? classified.filter(row => row.file !== androidAppBuild) : classified;
-  const affected = owningChanges.filter(row => row.groups.includes(group)).map(row => row.file);
-  const unclassified = owningChanges.filter(row => knownGroups.every(group => row.groups.includes(group)));
-  const decision = affected.length ? 'RUN' : changed.length ? 'REUSE' : 'MATCH';
-  const reason = affected.length
-      ? unclassified.some(row => affected.includes(row.file)) ? 'UNKNOWN_INPUT_FAIL_CLOSED' : 'OWNED_OR_SHARED_INPUT_CHANGED'
-      : alwaysEvaluatedRagChecks.length ? 'RAG_GATE_ONLY'
-        : changed.length ? 'OWNED_INPUTS_UNCHANGED' : 'IDENTICAL_INPUTS';
-  const dependencyEvidence = classified.filter(row => row.dependency).map(row => ({path: row.file, ...row.dependency}));
-  return {decision, reason, changed, affected,
-    affectedGroups: [...new Set(owningChanges.flatMap(row => row.groups))].sort(),
-    alwaysEvaluatedRagChecks, ...(dependencyEvidence.length ? {dependencyEvidence} : {})};
+  const unclassified = new Set(owningChanges.filter(row => knownGroups.every(group => row.groups.includes(group)))
+    .map(row => row.file));
+  const allAffectedGroups = [...new Set(owningChanges.flatMap(row => row.groups))].sort();
+  const dependencies = classified.filter(row => row.dependency);
+  return groups.map(group => {
+    if (isUnknown(group)) return unknown();
+    const affected = owningChanges.filter(row => row.groups.includes(group)).map(row => row.file);
+    const decision = affected.length ? 'RUN' : changed.length ? 'REUSE' : 'MATCH';
+    const reason = affected.length
+        ? affected.some(file => unclassified.has(file)) ? 'UNKNOWN_INPUT_FAIL_CLOSED' : 'OWNED_OR_SHARED_INPUT_CHANGED'
+        : alwaysEvaluatedRagChecks.length ? 'RAG_GATE_ONLY'
+          : changed.length ? 'OWNED_INPUTS_UNCHANGED' : 'IDENTICAL_INPUTS';
+    return {decision, reason, changed: [...changed], affected, affectedGroups: [...allAffectedGroups],
+      alwaysEvaluatedRagChecks: [...alwaysEvaluatedRagChecks],
+      ...(dependencies.length ? {dependencyEvidence: dependencies.map(row => ({path: row.file, ...row.dependency}))} : {})};
+  });
 }
