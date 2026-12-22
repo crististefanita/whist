@@ -335,6 +335,20 @@ try {
 }
 ```
 
+<a id="browser-download-qualification"></a>
+
+#### Calificarea descărcării prin browser
+
+Verificările din 22 decembrie 2026 au acoperit APK-ul publicat și fișierul SHA-256. [Versiunea Whist 0.34.0](https://github.com/crististefanita/whist/releases/tag/v0.34.0)
+
+| Rută | Rezultat observat |
+|---|---|
+| Browser fără autentificare | A descărcat APK-ul și fișierul SHA-256. Suma APK-ului a coincis cu cea publicată, iar linkul din notele versiunii a deschis auditul de la commitul indicat. |
+| HTTP anonim | Pagina versiunii și auditul de la commitul indicat au răspuns cu `200`. Ambele linkuri directe de descărcare au răspuns cu `302`. |
+| API GitHub autentificat | A primit aceiași octeți pentru APK și fișierul SHA-256 ca browserul. Conținutul auditului a coincis cu cel de la commitul indicat. |
+
+[Dovada calificării](../../release/browser-download-audit/evidence/qualification.json) · [Auditul de la commitul indicat](https://github.com/crististefanita/whist/blob/2920b431e2f0dbde87c7f19860e469465488de28/artifacts/0.34.0/reports/README.md)
+
 ### Verificări automate ale distribuției
 
 | Control | Scop și limită |

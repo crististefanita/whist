@@ -223,6 +223,8 @@ Pentru un telefon conectat la rețeaua de test, `-ListenAddress $LocalLanAddress
 - Ștergerea datelor site-ului, schimbarea browserului sau schimbarea originii creează un profil nou. În modul privat, retenția urmează politica browserului.
 - Whist generează catalogul în `whist-presentation` fără configurare Android și folosește `org.json:json:20240205`. `-JsonLibrary` selectează un JAR din alt director; `-CatalogSource` refolosește ieșirea generată din același checkout.
 
+<a id="package-for-adapters"></a>
+
 ## Bibliotecă pentru adaptoare
 
 Whist construiește Web și APK din surse. Biblioteca pentru celelalte jocuri se exportă în două formate, cu verificări proprii la fiecare consumator.
@@ -274,40 +276,15 @@ Pachetul admis păstrează API-ul anterior al viewport-ului, cu un cadru logic d
 
 Planul de împachetare al sursei exportă componente pentru paginare, continuitatea tablei montate, ocuparea automatizării, măsurători întârziate și dialoguri responsive. Pentru un export corespunzător, extrageți extern resursele și testele și setați `ATF_BROWSER_WEB_ROOT` și `ATF_BROWSER_RUNTIME_JAR` înainte de rularea Node. `ATF_COMPONENT_CAPTURE_DIR` colectează comparațiile și fotografiile; verificările motorului și adaptorului consumatorului rămân separate.
 
-## Suprafața Whist adaptivă
+## Contractele de prezentare Whist
 
-Consultă documentul responsabil: [Prezentarea browserului și contractele adaptoarelor](../docs/platform/ATF_BrowserPresentation.md#suprafața-whist-adaptivă).
-
-### Împachetare și adaptoare portabile
-
-Vezi [Prezentarea browserului și contractele adaptoarelor](../docs/platform/ATF_BrowserPresentation.md#împachetare-și-adaptoare-portabile).
-
-### Contractele portabile ale adaptoarelor Web și APK
-
-Vezi [Prezentarea browserului și contractele adaptoarelor](../docs/platform/ATF_BrowserPresentation.md#contractele-portabile-ale-adaptoarelor-web-și-apk).
+| Zonă | Secțiuni responsabile |
+| --- | --- |
+| <a id="suprafața-whist-adaptivă"></a><a id="împachetare-și-adaptoare-portabile"></a><a id="contractele-portabile-ale-adaptoarelor-web-și-apk"></a>Geometrie și adaptoare | [Suprafață adaptivă](../docs/platform/ATF_BrowserPresentation.md#suprafața-whist-adaptivă) · [Împachetare](../docs/platform/ATF_BrowserPresentation.md#împachetare-și-adaptoare-portabile) · [Contracte portabile Web și APK](../docs/platform/ATF_BrowserPresentation.md#contractele-portabile-ale-adaptoarelor-web-și-apk) |
+| <a id="spațiul-etichetei-de-acțiune"></a><a id="textul-scorului-și-verificările-comune-de-redare"></a><a id="tipografia-acțiunilor-de-rezultat"></a>Etichete și comenzi | [Spațiul etichetei de acțiune](../docs/platform/ATF_BrowserPresentation.md#spațiul-etichetei-de-acțiune) · [Textul scorului și redarea](../docs/platform/ATF_BrowserPresentation.md#textul-scorului-și-verificările-comune-de-redare) · [Acțiuni de rezultat](../docs/platform/ATF_BrowserPresentation.md#tipografia-acțiunilor-de-rezultat) |
+| <a id="adaptoare-comune-pentru-meniu-și-istoric"></a><a id="contract-comun-adaptoare-separate-pe-platformă"></a>Meniuri și istoric | [Adaptoare comune](../docs/platform/ATF_BrowserPresentation.md#adaptoare-comune-pentru-meniu-și-istoric) · [Limitele pe platforme](../docs/platform/ATF_BrowserPresentation.md#contract-comun-adaptoare-separate-pe-platformă) |
 
 ## Verificare
 
-Consultă documentul responsabil: [Prezentarea browserului și contractele adaptoarelor](../docs/platform/ATF_BrowserPresentation.md#verificare).
-
-[Acceptanța Whist Web pe profilul standard](../release/whist-web-acceptance/README.md) consemnează rularea JVM și Pages și verificarea publicării în sesiune anonimă.
-
-### Spațiul etichetei de acțiune
-
-Vezi [Prezentarea browserului și contractele adaptoarelor](../docs/platform/ATF_BrowserPresentation.md#spațiul-etichetei-de-acțiune).
-
-### Textul scorului și verificările comune de redare
-
-Vezi [Prezentarea browserului și contractele adaptoarelor](../docs/platform/ATF_BrowserPresentation.md#textul-scorului-și-verificările-comune-de-redare).
-
-## Tipografia acțiunilor de rezultat
-
-Consultă documentul responsabil: [Prezentarea browserului și contractele adaptoarelor](../docs/platform/ATF_BrowserPresentation.md#tipografia-acțiunilor-de-rezultat).
-
-## Adaptoare comune pentru meniu și istoric
-
-Consultă documentul responsabil: [Prezentarea browserului și contractele adaptoarelor](../docs/platform/ATF_BrowserPresentation.md#adaptoare-comune-pentru-meniu-și-istoric).
-
-### Contract comun, adaptoare separate pe platformă
-
-Vezi [Prezentarea browserului și contractele adaptoarelor](../docs/platform/ATF_BrowserPresentation.md#contract-comun-adaptoare-separate-pe-platformă).
+- [Verificarea în browser](../docs/platform/ATF_BrowserPresentation.md#verificare) stabilește probele de rulat și dovezile de păstrat.
+- [Acceptanța Whist Web pe profilul standard](../release/whist-web-acceptance/README.md) consemnează rularea JVM și Pages și verificarea publicării în sesiune anonimă.

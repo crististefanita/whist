@@ -8,9 +8,9 @@ Urmărește acceptanța rămasă pentru distribuție. Controalele adoptate sunt 
 
 | Prioritate | Lacună delimitată | Criteriu de închidere |
 |---|---|---|
-| P2 | Proba din browserul autentificat depinde de operator și de sesiunea GitHub disponibilă. | După publicare, verificați URL-ul versiunii, fișierul primit și SHA-256, apoi deschideți auditul de pe commitul din note. Înregistrați separat răspunsurile anonime și eventualele refuzuri locale ale browserului. |
+| P2 | Verificarea în browser a versiunilor care cer autentificare. | Deschideți versiunea publicată într-un browser cu o sesiune autentificată. Descărcați APK-ul și fișierul SHA-256, comparați suma APK-ului primit cu cea publicată și deschideți auditul de la commitul indicat în notele versiunii. Înregistrați separat răspunsurile anonime și restricțiile locale ale browserului. |
 
-[Verificările distribuției](../platform/ATF_AndroidDelivery.md#verificări-automate-ale-distribuției) · [Acces anonim](../platform/ATF_AndroidDelivery.md#accesul-anonim-și-ruta-publică) · [Dosarul versiunii active](../../artifacts/README.md)
+[Verificările distribuției](../platform/ATF_AndroidDelivery.md#verificări-automate-ale-distribuției) · [Acces anonim](../platform/ATF_AndroidDelivery.md#accesul-anonim-și-ruta-publică) · [Calificarea prin browser](../platform/ATF_AndroidDelivery.md#browser-download-qualification) · [Dosarul versiunii active](../../artifacts/README.md)
 
 ## Acceptanța nativă a distribuției
 

@@ -2,25 +2,19 @@
 
 ## Pe scurt
 
-Registrul urmărește ce rămâne de calificat pentru APK și Chrome pe același dispozitiv. [Documentația adaptorului](../../../atf-ui-browser/README.md) · [Planul comun de afișaj](../../testing/ATF_TestingGuide.md#ui-three-module-plan)
+Registrul urmărește ce rămâne de calificat pentru APK și Chrome pe același dispozitiv. [Procedura de comparație APK și Chrome](../../platform/ATF_BrowserPresentation.md#paired-device-evidence) · [Documentația adaptorului](../../../atf-ui-browser/README.md) · [Planul comun de afișaj](../../testing/ATF_TestingGuide.md#ui-three-module-plan)
 
 ## Calificarea pe același dispozitiv
 
+<a id="dovezi-pereche-pentru-web-07-pe-api-28"></a>
+
 | ID | Probă rămasă | Criteriu de închidere |
 |---|---|---|
-| WEB-07 | Whist românesc 1–8–1 cu patru locuri pe același dispozitiv Android, cu text mărit în RO/EN. | Compară setările, Realizările, „Joacă din nou” și redeschiderea în APK și Chrome. |
-
-### Dovezi pereche pentru WEB-07 pe API 28
-
-Califică proba WEB-07 rămasă pe API 28, urmând [procedura de comparație APK și Chrome](../../platform/ATF_BrowserPresentation.md#paired-device-evidence). Păstrează capturile originale pentru verificările funcționale cu text mărit în RO/EN.
+| WEB-07 | Whist românesc 1–8–1 cu patru locuri pe același dispozitiv Android cu API 28 și text mărit în RO/EN. | Compară setările, Realizările, „Joacă din nou” și redeschiderea în APK și Chrome. Păstrează capturile originale. |
 
 ## WEB-16 Suprafața de joc responsivă și tipografia meniurilor
 
-**P1 · 90/100.** [Prezentarea Browser](../../platform/ATF_BrowserPresentation.md) deține încadrarea unică, tipografia, paginarea și dovezile de componentă. Folosește același checkpoint legal și compară randarea efectivă în APK și Chrome pe Android. [Observațiile Web păstrate](../../../artifacts/WEB/README.md)
-
-Pragul pe API 28 acoperă reluarea la patru locuri și două checkpointuri de scor. Pentru acceptanța rămasă, măsoară mâinile dense, opțiunile din configurare și paginarea pe profilurile din tabel. [Limita de layout și dovada Edge](../../platform/ATF_BrowserPresentation.md#transportul-de-layout-și-viewporturile-late)
-
-**Acceptanță rămasă**
+**P1 · 90/100.** Compară randarea în APK și Chrome pornind de la aceeași stare de joc validă. [Prezentarea browserului](../../platform/ATF_BrowserPresentation.md) · [Verificarea geometriei și a transportului](../../platform/ATF_BrowserPresentation.md#transportul-de-layout-și-viewporturile-late)
 
 | Suprafață | Observație cerută |
 |---|---|

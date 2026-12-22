@@ -1,0 +1,279 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SCOPED",
+  "feedbackRefs": {
+    "main": "fb64e2a0d56a63c6cbc80dfef13d0c31ab746697",
+    "main_RO": "8b83402897351da340f1946a5ce9bebd7b587e8f"
+  },
+  "criterion": "AI-01 five-card Whist Hard exact-contract forecast calibration",
+  "partition": "development",
+  "evidenceType": "Previously exposed, independently replayable simulation trajectories",
+  "limits": "Recorded automated policy play on eight previously exposed seed schedules. Independently recorded human play and held-out strategic or calibration claims remain open.",
+  "sample": {
+    "seedClusters": 8,
+    "uniqueFiveCardDeals": 16,
+    "pairedForecasts": 320,
+    "forecastsWithClues": 240,
+    "uniqueSelectedCompleteTraces": 40,
+    "distinctMixedRoutesPerSeed": 4,
+    "duplicateAllNormalMatchesExcluded": 24,
+    "recordedFullMatchesReadmitted": 128,
+    "independentlyReplayedActions": 60416
+  },
+  "policyScope": {
+    "primary": "Production Normal in all four seats",
+    "secondary": "One production Normal and three independent public-greedy policies, four rotations"
+  },
+  "handNumbers": [
+    8,
+    17
+  ],
+  "endpoint": "Probability of exactly fulfilling the already recorded submitted bid. The target is the separately revalidated trick count.",
+  "contrast": "Keep production candidates, public prefix, score state, sampler and early stopping. Neutral sets the hypothetical bid weight to 1.0 in chooseBid.",
+  "pairedFourCardReceipt": {
+    "path": "ai01-four-card/qualification-portable.json",
+    "bytes": 8622,
+    "sha256": "6afe3b0be349bac944c7a921fedb9c50f4260620e2a9173c2c7710c7ba7fdf03"
+  },
+  "seedReuseFromFourCard": {
+    "sharedSeedClusters": 8,
+    "newIndependentSeedClusters": 0,
+    "distinctTargetDeals": 16
+  },
+  "sourceTrees": {
+    "whist-lab-app/game-core/src/main": "6709df20b90e2b3303bc213d3d7eea26195f0b69",
+    "whist-lab-app/card-table-names/src/main": "4d5555cc8d2f3db329607b6fe33da9a8a6176390"
+  },
+  "planSha256": "68ff3b55511ff36d5d861fd8495147cacb38e6dc19c6c58f79a432657e7835b9",
+  "sourceReplayManifest": {
+    "path": "ai01-observed-standard/qualification-portable.json",
+    "bytes": 32491,
+    "sha256": "3332179a588b5ef6ab0cf856ef3ae754053bbe1607ea27f137f5cddb9274df25"
+  },
+  "checks": {
+    "beforeFirstBid": {
+      "positions": 80,
+      "distinctDeals": 16,
+      "observedExactRate": 0.375,
+      "conditionedMean": 0.5038411458333333,
+      "neutralMean": 0.5038411458333333,
+      "conditionedBrier": 0.20451948377821177,
+      "neutralBrier": 0.20451948377821177,
+      "delta": 0,
+      "changedProbability": 0,
+      "changedSampleCounts": 0
+    },
+    "errorControlsRejected": [
+      "recorded trick label",
+      "public bid prefix",
+      "effective support"
+    ],
+    "previousSeedControls": [
+      {
+        "size": "one",
+        "knownSchedules": 256,
+        "sharedSeeds": 0,
+        "retainedPlan": {
+          "path": "ai-one-card-calibration/claim-plan.json",
+          "bytes": 7143,
+          "sha256": "fde950528309a40e6bdac7f9fed378c8c90a715eda37e5ef1da139bf1b8039de"
+        },
+        "publishedProofSha256": "dc678631edf6a4bc3cf04118c1e2439777ad3730cdd33f0d692083f3ba36ac28"
+      },
+      {
+        "size": "two",
+        "knownSchedules": 256,
+        "sharedSeeds": 0,
+        "retainedPlan": {
+          "path": "rag21-resume-cost/extra-ai-two-card/claim-plan.json",
+          "bytes": 8090,
+          "sha256": "fffcfc2c01ff4cfec3e99193eb4964bcb8ddc45beeb6084e79102aa3be74f502"
+        },
+        "publishedProofSha256": "d4a26805cf042dddbb8954442ba0ac3f09a02653c247dac24ac5457653f1445d"
+      },
+      {
+        "size": "three",
+        "knownSchedules": 256,
+        "sharedSeeds": 0,
+        "retainedPlan": {
+          "path": "rag21-final-verifier/extra-ai-three-card/claim-plan.json",
+          "bytes": 8108,
+          "sha256": "163fb96143b6eba6582d8a2c2f6a6558f865c9ee129321eb0f34dd1ea4c6ff1e"
+        },
+        "publishedProofSha256": "a0923b8d2bebf635812b6d4d9d30136b5d25cdb36a4b367b23554edc3c2ee7fb"
+      }
+    ],
+    "standardOraclePassed": true,
+    "currentProductionNormalActionsReproduced": true
+  },
+  "results": {
+    "primary": {
+      "positions": 48,
+      "distinctDeals": 16,
+      "observedExactRate": 0.4375,
+      "conditionedMean": 0.4125281112124602,
+      "neutralMean": 0.41107855902777785,
+      "conditionedBrier": 0.20640863022036246,
+      "neutralBrier": 0.2124821698224103,
+      "delta": -0.006073539602047818,
+      "changedProbability": 44,
+      "changedSampleCounts": 24,
+      "clusters": 8,
+      "pairedSeedDeltas": [
+        0.008119130437794947,
+        0.003102260416135339,
+        -0.006995331105504855,
+        -0.025736433507207227,
+        -0.0027212134783429916,
+        0.0017373535256467194,
+        -0.021716854193933127,
+        -0.004377228910971341
+      ],
+      "delta95": [
+        -0.014313407309568999,
+        0.0010901818560249354
+      ],
+      "descriptiveDirection": "INTERVAL_INCLUDES_ZERO"
+    },
+    "secondaryMixed": {
+      "positions": 192,
+      "distinctDeals": 16,
+      "observedExactRate": 0.328125,
+      "conditionedMean": 0.43399753028442795,
+      "neutralMean": 0.4328206380208333,
+      "conditionedBrier": 0.22037037204392676,
+      "neutralBrier": 0.2252021718908239,
+      "delta": -0.004831799846897097,
+      "changedProbability": 174,
+      "changedSampleCounts": 103,
+      "clusters": 8,
+      "pairedSeedDeltas": [
+        -0.0045719934156235415,
+        -0.011725363363382401,
+        0.00436469485044818,
+        -0.00616368083790423,
+        -0.007581237676441958,
+        0.006111696533368314,
+        -0.017706866989833103,
+        -0.0013816478758080341
+      ],
+      "delta95": [
+        -0.009970855555144606,
+        0.0002320901896878816
+      ],
+      "descriptiveDirection": "INTERVAL_INCLUDES_ZERO"
+    },
+    "mixedByBidder": [
+      {
+        "bidder": "normal",
+        "positions": 48,
+        "distinctDeals": 16,
+        "observedExactRate": 0.3333333333333333,
+        "conditionedMean": 0.39846598453646626,
+        "neutralMean": 0.3962131076388889,
+        "conditionedBrier": 0.20064569130236018,
+        "neutralBrier": 0.2048858360007957,
+        "delta": -0.004240144698435572,
+        "changedProbability": 44,
+        "changedSampleCounts": 25,
+        "clusters": 8,
+        "pairedSeedDeltas": [
+          -0.007560496621086025,
+          -0.01516606303273394,
+          0.006017157730747509,
+          -0.00854664648474593,
+          0.0029962722469063434,
+          0.00497063284403804,
+          -0.02618506249147271,
+          0.009553048220862129
+        ],
+        "delta95": [
+          -0.012667360363530458,
+          0.003431601929558249
+        ],
+        "descriptiveDirection": "INTERVAL_INCLUDES_ZERO"
+      },
+      {
+        "bidder": "greedy",
+        "positions": 144,
+        "distinctDeals": 16,
+        "observedExactRate": 0.3263888888888889,
+        "conditionedMean": 0.4458413788670822,
+        "neutralMean": 0.44502314814814814,
+        "conditionedBrier": 0.22694526562444914,
+        "neutralBrier": 0.23197428385416666,
+        "delta": -0.005029018229717602,
+        "changedProbability": 130,
+        "changedSampleCounts": 78,
+        "clusters": 8,
+        "pairedSeedDeltas": [
+          -0.00357582568046938,
+          -0.010578463473598556,
+          0.0038138738903484046,
+          -0.005369358955623662,
+          -0.011107074317558058,
+          0.006492051096478404,
+          -0.014880801822619897,
+          -0.005026546574698088
+        ],
+        "delta95": [
+          -0.00963182242137476,
+          -0.00017579227815106202
+        ],
+        "descriptiveDirection": "LOWER_BRIER"
+      }
+    ],
+    "primarySupport": {
+      "conditionedSamples": {
+        "minimum": 64,
+        "median": 64,
+        "maximum": 128
+      },
+      "conditionedEffectiveSamples": {
+        "minimum": 60.2,
+        "median": 63.6,
+        "maximum": 127.6
+      },
+      "neutralSamples": {
+        "minimum": 32,
+        "median": 48,
+        "maximum": 128
+      },
+      "neutralEffectiveSamples": {
+        "minimum": 32,
+        "median": 48,
+        "maximum": 128
+      }
+    },
+    "mixedSupport": {
+      "conditionedSamples": {
+        "minimum": 64,
+        "median": 64,
+        "maximum": 128
+      },
+      "conditionedEffectiveSamples": {
+        "minimum": 60.5,
+        "median": 63.5,
+        "maximum": 127.6
+      },
+      "neutralSamples": {
+        "minimum": 32,
+        "median": 48,
+        "maximum": 128
+      },
+      "neutralEffectiveSamples": {
+        "minimum": 32,
+        "median": 48,
+        "maximum": 128
+      }
+    }
+  },
+  "interpretation": {
+    "primary": "INTERVAL_INCLUDES_ZERO",
+    "mixed": "INTERVAL_INCLUDES_ZERO",
+    "binsAreDescriptive": true,
+    "scope": "Exact-contract forecasts for submitted bids. Policy strength and expected points are separate."
+  },
+  "analysisFile": "ai01-five-card/analysis.json",
+  "pairedForecasts": "ai01-five-card/paired-forecasts.json"
+}

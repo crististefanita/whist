@@ -167,8 +167,16 @@ Calificarea pe poziții generate la patru jucători consemnează legalitatea dis
 
 [Configurarea regulilor și ponderilor](ATF_RulesConfiguration.md) · [Proiectarea testelor](../testing/components/ATF_AiComponents.md) · [Arhitectura învățării](README.md)
 
+<a id="hard-probability-calibration"></a>
 <a id="hard-one-card-calibration"></a>
+<a id="calibrare-la-o-carte"></a>
 
-### Calibrare la o carte
+### Calibrarea probabilităților Hard
 
-Calibrarea la o carte compară estimarea Hard și estimarea fără licitații pe aceleași distribuții. Intervalul diferenței de eroare Brier include zero pentru ambele politici testate. [Dovezile calibrării la o carte](../../release/hard-one-card-calibration/README.md)
+| Mărimea mâinii | Dovezi din dezvoltare |
+|---|---|
+| [O carte](../../release/hard-one-card-calibration/README.md) | 256 de distribuții fixate, cu Normal, cu o regulă independentă după rang și atu și cu Hard la toate locurile. |
+| [Două cărți](../../release/hard-two-card-calibration/README.md) și [trei cărți](../../release/hard-three-card-calibration/README.md) | Câte 256 de distribuții de dezvoltare cu Normal din producție. |
+| [Patru cărți](../../release/hard-four-card-calibration/README.md#rezultate) și [cinci cărți](../../release/hard-four-card-calibration/README.md#five-card-calibration) | Simulări înregistrate la mese Normal și mixte. Ambele mărimi refolosesc aceleași opt seeduri deja expuse. |
+
+[Criteriile de calificare rămase](../feedback/ATF_Ai.md#lacune-și-limite-de-calificare)
