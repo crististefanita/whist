@@ -1,0 +1,549 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SCOPED",
+  "feedbackRefs": {
+    "main": "2ce440967276d554cee6281f1d4721c2ede5df85",
+    "main_RO": "b8ea8b1f3bd6bb6c3cb9243627df82e308f9cfb9"
+  },
+  "criterion": "RAG-21 Windows advisory verdict recovery across accepted prefixes and a failed local completion link",
+  "source": {
+    "historicalFixtureBridge": "1e421bfeb3d0ad37c793502867fe617c5cc597c0",
+    "originalBridge": "0c87237e402c3639b3d069fc3f8cf9c7589e1702",
+    "matchedExecutionFiles": {
+      "release-tools/scripts/Invoke-ReleaseRag.ps1": "bc9c17b424518f89c517ecf96d7c955f1b858a83",
+      "release-tools/scripts/Invoke-ReleaseToolsJavaGate.ps1": "90a24bce76c68f915d090e38e13d835d75255865",
+      "release-tools/scripts/Resolve-ReleaseToolsProject.ps1": "1b8b0f41878bdadfd11081e28647316bc994d9e8",
+      "release-tools/src/main/java/atf/release/tools/ReleaseToolsCli.java": "4cb6350803a415c516540df56327c02da330f09c",
+      "release-tools/src/main/java/atf/release/tools/RagAdvisoryGate.java": "fa5bb0a427fd7386122838b95f9315c2e43d9998",
+      "release-tools/src/main/java/atf/release/tools/ReleaseEvidenceGate.java": "032d5bdaf44fdfcba833977cc43122c9dc40b25e",
+      "release-tools/src/main/java/atf/release/tools/ReleaseProjectRoot.java": "41744d91f6c50b3434dae44511b1908914ee08a7",
+      "release-tools/src/main/java/atf/release/tools/SigningIdentityGate.java": "897191f4902f615c425c9ef08a1a20b917d0f1d5",
+      "release-tools/pom.xml": "f168fb2d48e73d0036498f416683bb7321864899",
+      "scripts/AtfQualificationSnapshot.ps1": "872960c55e90f990b3a5e8eee27785b6423944cb",
+      "scripts/AtfFileDigest.ps1": "ee3544b34a840fdbcbea86f44762481e7cd6414c",
+      "atf-tests/tools/qualification-temp-root.mjs": "b59b642f6a89e9450b395b60d9055ea499405b71",
+      "atf-tests/tools/evaluate-release-rag.mjs": "c04f27a35e39cb1ca71fb989c3bd2392d7b33a5b",
+      "atf-tests/tools/component-evidence-scope.mjs": "72d7a0adc58e091b1553d1b7e62b6553ff01d9b9",
+      "atf-tests/tools/release-test-scope.mjs": "ddde555d6aca23f57792d657b40a818084990ba2",
+      "release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs": "809d3a40fa210bd023f873d41cf099f5e501839a",
+      "release-tools/src/test/resources/langgraph-shadow/release-recovery-inputs.mjs": "1a528f51095679cc36f5b0f3375c156b91c864a1",
+      "release-tools/src/test/resources/langgraph-shadow/release-recovery-supervision.mjs": "25a6a0d9ba8533198b60df26b5bfad0817b978c4",
+      "release-tools/src/test/resources/langgraph-shadow/release-recovery-supervisor.ps1": "5d62f6a511f3d4deb7167343608a356cf929b6c7",
+      "release-tools/src/test/resources/langgraph-shadow/release-recovery-job.cs": "a9445d4ccf031cf2b37e3dbb8bdcb40b6ac82c6f",
+      "release-tools/src/test/resources/langgraph-shadow/checkpoint.mjs": "1322c3ef21780c42191bbcb6f4f269438113bab6",
+      "release-tools/src/test/resources/langgraph-shadow/package.json": "78bbee417b9e48d1c50c14ccaa7e29a127e5a13b",
+      "release-tools/src/test/resources/langgraph-shadow/package-lock.json": "5fcc3680202abfb79c94e0c63b941362c4b197af"
+    },
+    "sourceCommitOfJavaPlanBinding": "c3158d570534a1419b74cfd71fee167ab97a5b94",
+    "qualificationBridgeBundle": "rag21-prefix/historical-bridge.bundle"
+  },
+  "execution": {
+    "coordinators": [
+      "deterministic",
+      "langgraph"
+    ],
+    "stoppedAt": [
+      "admit-evidence",
+      "evaluate"
+    ],
+    "crossProcessCases": 4,
+    "checkedStageCommands": 12,
+    "commandTransport": "Offline Maven from the shared C3 repository and existing lock-pinned LangGraph SDK",
+    "fault": "Stopped the owning process before the real local hard link of a fully staged completion receipt",
+    "publishedCompletionReceipts": 4,
+    "duplicateAcceptedDispatches": 0,
+    "duplicateAcceptedEffects": 0,
+    "versions": {
+      "node": "v24.24.0",
+      "langGraph": "1.7.7",
+      "java": [
+        "openjdk 21.0.12.1 2026-08-18 LTS",
+        "OpenJDK Runtime Environment Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS)",
+        "OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode, sharing)"
+      ]
+    },
+    "contributorAuthority": "Run advises human review through the existing Java verifier"
+  },
+  "fixtures": {
+    "release": "0.34.0",
+    "candidateManifestSha256": "d23a2f7c399eba1e2c9dad7564d62152af7156c6723c101fb77cf52c2e8ffb28",
+    "originalReports": [
+      {
+        "label": "Component Extent",
+        "bytes": 7221886,
+        "sha256": "bb41b0e77a3476fa41ad83e9ff70ec5b92b039fc9f0a92810aa53366f7a683f2"
+      },
+      {
+        "label": "Android Extent",
+        "bytes": 3189937,
+        "sha256": "216eb8eb6845c0d72b07a57414c3a68af93b74c77940738bef2d7c620336f28d"
+      },
+      {
+        "label": "Android JUnit",
+        "bytes": 17988,
+        "sha256": "06fa25d41768c87edead1f4b5ae58d11e94bd269deedd5c9f51a0dae6949c901"
+      }
+    ]
+  },
+  "targets": {
+    "ready": {
+      "expectedVerdict": "READY_FOR_HUMAN_REVIEW",
+      "candidateManifestSha256": "d23a2f7c399eba1e2c9dad7564d62152af7156c6723c101fb77cf52c2e8ffb28",
+      "planSha256": "175b6a3052d49ca91262127dca99772bc3c9695f8049f8a82e2a393794491b62",
+      "coordinatorCount": 2,
+      "fullSemanticVerdictParity": true,
+      "verifiedStageChecks": [
+        [
+          "RAG_POLICY",
+          "PASS"
+        ],
+        [
+          "PLAN_SCHEMA",
+          "PASS"
+        ],
+        [
+          "RELEASE_IDENTITY",
+          "PASS"
+        ],
+        [
+          "PLATFORM_SCOPE",
+          "PASS"
+        ],
+        [
+          "QUALIFICATION_STATE",
+          "PASS"
+        ],
+        [
+          "REPORT_SCHEMA_ADMISSION",
+          "PASS"
+        ],
+        [
+          "PAYLOAD_INTEGRITY",
+          "PASS"
+        ],
+        [
+          "SOURCE_SNAPSHOT",
+          "PASS"
+        ],
+        [
+          "DIFF_SCOPE",
+          "PASS"
+        ],
+        [
+          "VERSION_TRANSITION",
+          "PASS"
+        ],
+        [
+          "MAIN_README_SURFACE",
+          "PASS"
+        ],
+        [
+          "DOCUMENTATION_EDITIONS",
+          "PASS"
+        ],
+        [
+          "APK_IDENTITY",
+          "PASS"
+        ],
+        [
+          "SIGNING_CHANNEL",
+          "PASS"
+        ],
+        [
+          "PLATFORM_GATES",
+          "PASS"
+        ],
+        [
+          "COMPONENT_EXTENT",
+          "PASS"
+        ],
+        [
+          "COMPONENT_SOURCE_BINDING",
+          "PASS"
+        ],
+        [
+          "CANONICAL_EXTENT",
+          "PASS"
+        ],
+        [
+          "E2E_SCOPE",
+          "PASS"
+        ]
+      ],
+      "sourceSha256": "a286867e8d136368cde1b57d240a37a662053ec891f88a20fa2b0bf99f5c0eb7",
+      "candidateSha256": "0cd87b2de7050bbd8afcf883b395cb5cbbefafef93416613333da906bbb53996",
+      "completedRouteProofs": [
+        {
+          "route": "deterministic",
+          "finalVerdict": "READY_FOR_HUMAN_REVIEW",
+          "javaChecks": 19,
+          "filesVerified": 208,
+          "gatedAuthorities": "HUMAN_REVIEW_ONLY",
+          "stageDispatches": 3,
+          "duplicateAcceptedDispatches": 0,
+          "completion": {
+            "stagedSha256": "6884881983de22ec119ae8143127714f04fc94396cc20571f26b8208f830eb66",
+            "acceptedSha256": "6884881983de22ec119ae8143127714f04fc94396cc20571f26b8208f830eb66",
+            "attempts": 2,
+            "acceptedPublications": 1,
+            "duplicateAcceptedEffects": 0,
+            "repeatReadReused": [
+              "admit-evidence",
+              "evaluate",
+              "verify-verdict"
+            ],
+            "raw": "rag21-prefix/ready-deterministic/journal/completed-replay.json"
+          },
+          "stages": {
+            "01-stop": {
+              "reused": [],
+              "executed": [
+                "admit-evidence"
+              ]
+            },
+            "02-same-boundary": {
+              "reused": [
+                "admit-evidence"
+              ],
+              "executed": []
+            },
+            "03-evaluate": {
+              "reused": [
+                "admit-evidence"
+              ],
+              "executed": [
+                "evaluate"
+              ]
+            },
+            "04-verify": {
+              "reused": [
+                "admit-evidence",
+                "evaluate"
+              ],
+              "executed": [
+                "verify-verdict"
+              ]
+            },
+            "06-completion-retry": {
+              "reused": [
+                "admit-evidence",
+                "evaluate",
+                "verify-verdict"
+              ],
+              "executed": []
+            },
+            "07-completion-repeat": {
+              "reused": [
+                "admit-evidence",
+                "evaluate",
+                "verify-verdict"
+              ],
+              "executed": []
+            }
+          },
+          "raw": "rag21-prefix/ready-deterministic/case-qualification.json"
+        },
+        {
+          "route": "langgraph",
+          "finalVerdict": "READY_FOR_HUMAN_REVIEW",
+          "javaChecks": 19,
+          "filesVerified": 208,
+          "gatedAuthorities": "HUMAN_REVIEW_ONLY",
+          "stageDispatches": 3,
+          "duplicateAcceptedDispatches": 0,
+          "completion": {
+            "stagedSha256": "58cab852cfec4f91670361c387cc8a5a87c643daf8e5f99181e35ccb407465ec",
+            "acceptedSha256": "58cab852cfec4f91670361c387cc8a5a87c643daf8e5f99181e35ccb407465ec",
+            "attempts": 2,
+            "acceptedPublications": 1,
+            "duplicateAcceptedEffects": 0,
+            "repeatReadReused": [
+              "admit-evidence",
+              "evaluate",
+              "verify-verdict"
+            ],
+            "raw": "rag21-prefix/ready-langgraph/journal/completed-replay.json"
+          },
+          "stages": {
+            "01-stop": {
+              "reused": [],
+              "executed": [
+                "admit-evidence"
+              ]
+            },
+            "02-same-boundary": {
+              "reused": [
+                "admit-evidence"
+              ],
+              "executed": []
+            },
+            "03-evaluate": {
+              "reused": [
+                "admit-evidence"
+              ],
+              "executed": [
+                "evaluate"
+              ]
+            },
+            "04-verify": {
+              "reused": [
+                "admit-evidence",
+                "evaluate"
+              ],
+              "executed": [
+                "verify-verdict"
+              ]
+            },
+            "06-completion-retry": {
+              "reused": [
+                "admit-evidence",
+                "evaluate",
+                "verify-verdict"
+              ],
+              "executed": []
+            },
+            "07-completion-repeat": {
+              "reused": [
+                "admit-evidence",
+                "evaluate",
+                "verify-verdict"
+              ],
+              "executed": []
+            }
+          },
+          "raw": "rag21-prefix/ready-langgraph/case-qualification.json"
+        }
+      ]
+    },
+    "blocked": {
+      "expectedVerdict": "BLOCKED",
+      "candidateManifestSha256": "d23a2f7c399eba1e2c9dad7564d62152af7156c6723c101fb77cf52c2e8ffb28",
+      "planSha256": "981b306a605731cd33bdef7cda3969cf0fbd1fc33a59b2ecb4816b048fde0532",
+      "coordinatorCount": 2,
+      "fullSemanticVerdictParity": true,
+      "verifiedStageChecks": [
+        [
+          "RAG_POLICY",
+          "PASS"
+        ],
+        [
+          "PLAN_SCHEMA",
+          "PASS"
+        ],
+        [
+          "RELEASE_IDENTITY",
+          "PASS"
+        ],
+        [
+          "PLATFORM_SCOPE",
+          "PASS"
+        ],
+        [
+          "QUALIFICATION_STATE",
+          "PASS"
+        ],
+        [
+          "REPORT_SCHEMA_ADMISSION",
+          "PASS"
+        ],
+        [
+          "PAYLOAD_INTEGRITY",
+          "PASS"
+        ],
+        [
+          "SOURCE_SNAPSHOT",
+          "PASS"
+        ],
+        [
+          "DIFF_SCOPE",
+          "BLOCKED"
+        ],
+        [
+          "VERSION_TRANSITION",
+          "PASS"
+        ],
+        [
+          "MAIN_README_SURFACE",
+          "PASS"
+        ],
+        [
+          "DOCUMENTATION_EDITIONS",
+          "PASS"
+        ],
+        [
+          "APK_IDENTITY",
+          "PASS"
+        ],
+        [
+          "SIGNING_CHANNEL",
+          "PASS"
+        ],
+        [
+          "PLATFORM_GATES",
+          "PASS"
+        ],
+        [
+          "COMPONENT_EXTENT",
+          "PASS"
+        ],
+        [
+          "COMPONENT_SOURCE_BINDING",
+          "PASS"
+        ],
+        [
+          "CANONICAL_EXTENT",
+          "PASS"
+        ],
+        [
+          "E2E_SCOPE",
+          "PASS"
+        ]
+      ],
+      "sourceSha256": "a286867e8d136368cde1b57d240a37a662053ec891f88a20fa2b0bf99f5c0eb7",
+      "candidateSha256": "0cd87b2de7050bbd8afcf883b395cb5cbbefafef93416613333da906bbb53996",
+      "completedRouteProofs": [
+        {
+          "route": "deterministic",
+          "finalVerdict": "BLOCKED",
+          "javaChecks": 19,
+          "filesVerified": 208,
+          "gatedAuthorities": "HUMAN_REVIEW_ONLY",
+          "stageDispatches": 3,
+          "duplicateAcceptedDispatches": 0,
+          "completion": {
+            "stagedSha256": "9787fa29f81d521ee2c87c9e9e78b005cd49fde443eb33bea7774cd3125afea6",
+            "acceptedSha256": "9787fa29f81d521ee2c87c9e9e78b005cd49fde443eb33bea7774cd3125afea6",
+            "attempts": 2,
+            "acceptedPublications": 1,
+            "duplicateAcceptedEffects": 0,
+            "repeatReadReused": [
+              "admit-evidence",
+              "evaluate",
+              "verify-verdict"
+            ],
+            "raw": "rag21-prefix/blocked-deterministic/journal/completed-replay.json"
+          },
+          "stages": {
+            "01-stop": {
+              "reused": [],
+              "executed": [
+                "admit-evidence"
+              ]
+            },
+            "02-same-boundary": {
+              "reused": [
+                "admit-evidence"
+              ],
+              "executed": []
+            },
+            "03-evaluate": {
+              "reused": [
+                "admit-evidence"
+              ],
+              "executed": [
+                "evaluate"
+              ]
+            },
+            "04-verify": {
+              "reused": [
+                "admit-evidence",
+                "evaluate"
+              ],
+              "executed": [
+                "verify-verdict"
+              ]
+            },
+            "06-completion-retry": {
+              "reused": [
+                "admit-evidence",
+                "evaluate",
+                "verify-verdict"
+              ],
+              "executed": []
+            },
+            "07-completion-repeat": {
+              "reused": [
+                "admit-evidence",
+                "evaluate",
+                "verify-verdict"
+              ],
+              "executed": []
+            }
+          },
+          "raw": "rag21-prefix/blocked-deterministic/case-qualification.json"
+        },
+        {
+          "route": "langgraph",
+          "finalVerdict": "BLOCKED",
+          "javaChecks": 19,
+          "filesVerified": 208,
+          "gatedAuthorities": "HUMAN_REVIEW_ONLY",
+          "stageDispatches": 3,
+          "duplicateAcceptedDispatches": 0,
+          "completion": {
+            "stagedSha256": "a3b225efe8fd4b3d0ee1f77e2fb9b7a2e3e66b865647c35ebcb31155f5448045",
+            "acceptedSha256": "a3b225efe8fd4b3d0ee1f77e2fb9b7a2e3e66b865647c35ebcb31155f5448045",
+            "attempts": 2,
+            "acceptedPublications": 1,
+            "duplicateAcceptedEffects": 0,
+            "repeatReadReused": [
+              "admit-evidence",
+              "evaluate",
+              "verify-verdict"
+            ],
+            "raw": "rag21-prefix/blocked-langgraph/journal/completed-replay.json"
+          },
+          "stages": {
+            "01-stop": {
+              "reused": [],
+              "executed": [
+                "admit-evidence"
+              ]
+            },
+            "02-same-boundary": {
+              "reused": [
+                "admit-evidence"
+              ],
+              "executed": []
+            },
+            "03-evaluate": {
+              "reused": [
+                "admit-evidence"
+              ],
+              "executed": [
+                "evaluate"
+              ]
+            },
+            "04-verify": {
+              "reused": [
+                "admit-evidence",
+                "evaluate"
+              ],
+              "executed": [
+                "verify-verdict"
+              ]
+            },
+            "06-completion-retry": {
+              "reused": [
+                "admit-evidence",
+                "evaluate",
+                "verify-verdict"
+              ],
+              "executed": []
+            },
+            "07-completion-repeat": {
+              "reused": [
+                "admit-evidence",
+                "evaluate",
+                "verify-verdict"
+              ],
+              "executed": []
+            }
+          },
+          "raw": "rag21-prefix/blocked-langgraph/case-qualification.json"
+        }
+      ]
+    }
+  },
+  "scope": "Local Windows release-verdict journal. Retained published lifecycle evidence and historical timing studies have their own scope."
+}

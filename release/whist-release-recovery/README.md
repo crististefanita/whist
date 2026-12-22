@@ -436,7 +436,7 @@ Toate etapele admise au fost refolosite fără relansare. Cele patru reluări du
 Reluările LangGraph măsurate au așteptat între 1,41 și 1,96 s încărcarea SDK-ului înainte de verificarea finală. Reluările după finalizare au păstrat SDK-ul neîncărcat.
 
 - [Măsurarea în perechi și referința jurnalului sigilat](evidence/paired-process-resume-qualified.json)
-- [Criteriile rămase pentru adoptare](../../docs/feedback/ATF_Governance.md#pilot-langgraph-în-umbră)
+- [Dovada reluării în pereche și a finalizării](../rag-completion-handoff-recovery/README.md#rag-paired-prefix-and-completion)
 
 <a id="resume-sdk-overlap"></a>
 

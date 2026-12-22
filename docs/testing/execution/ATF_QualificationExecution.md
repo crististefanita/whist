@@ -380,7 +380,7 @@ Folosește duratele pentru a diagnostica regresiile. Păstrează contextul intr�
 - [Reluarea pauzelor sigilate în 0.34.0](../../../artifacts/0.34.0/reports/diagnostics/rag/pause-replay.json)
 - [Dovezile verificării Java finale](../../../release/whist-release-recovery/README.md#final-java-verification)
 - [Paritatea recuperării pe Windows și duratele istorice](../../../release/whist-release-recovery/README.md)
-- [Decizia deschisă și probele controlate](../../feedback/ATF_Governance.md#pilot-langgraph-în-umbră)
+- [Dovada reluării în pereche și a finalizării](../../../release/rag-completion-handoff-recovery/README.md#rag-paired-prefix-and-completion)
 
 ## Limitele pregătirii Maven
 
