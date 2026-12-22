@@ -14,6 +14,34 @@ Each coordinator resumes after the sealed evaluation and runs final Java verific
 - [Final Java verification](#final-java-verification)
 - [SDK-overlap study](#resume-sdk-overlap)
 
+<a id="final-java-verification"></a>
+
+## Final Java verification
+
+The release launcher sends the requested plan to the Java verifier. The verifier compares its bytes with the plan sealed in the advisory verdict and rechecks the candidate manifest and verdict boundary.
+
+```mermaid
+flowchart LR
+    P["Requested plan"] -->|matches sealed bytes| G["Java final verifier"]
+    D["Candidate manifest"] -->|binds the candidate| G
+    V["Advisory verdict and sealed plan"] -->|supplies the recorded result| G
+    G -->|emits verified READY or BLOCKED| H["Advisory receipt"]
+    G -->|refuses an altered input| X["Verification stops"]
+```
+
+<details>
+<summary><strong>Legend — final verification</strong></summary>
+
+- Both valid verdict statuses produce a read-only receipt. The release owner retains authority to promote, sign or publish.
+- An equivalent plan copy matches by bytes. A different plan or a changed lifecycle effect is refused.
+- The original verdicts and dossier are preserved alongside the fresh verifier outputs.
+
+</details>
+
+- [Final verifier receipt](evidence/final-plan-verification.json)
+
+The earlier studies below retain their original comparison thresholds and timings. Their measurements document the conditions of each experiment.
+
 <a id="uninterrupted-cost"></a>
 
 ## Uninterrupted cost on Windows
