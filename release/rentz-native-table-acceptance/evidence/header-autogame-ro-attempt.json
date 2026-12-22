@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "status": "BLOCKED",
+  "scopedStatus": "UNVERIFIED",
+  "criterion": "UIX06 native manual AutoGame off in Rentz Romanian active four-seat hand",
+  "feedbackRefs": {
+    "main": "4900c17c4e637daa7f17abdfac302a6b48138d36",
+    "main_RO": "b5f53d963d27a6616343d9a93507b0cd1c2b873d"
+  },
+  "signedRelease": {
+    "publicationUrl": "https://github.com/crististefanita/rentz/releases/download/v0.36.6/RentzLab-0.36.6.apk",
+    "tag": "v0.36.6",
+    "commit": "4dc520892198d150f86f3d3b5a8fb3c7e5ac5db3",
+    "applicationId": "ro.rentzlab.app",
+    "version": "0.36.6",
+    "bytes": 970198,
+    "sha256": "1f02770e65e8a18032f5e0e00c790bab391c2e5e16c4051c78ff4163f3a3e6ac",
+    "certificateSha256": "81957593fdc2af3c4d9809c8dd46eb8ac26fc7de78402a364e3c98a568e74829"
+  },
+  "target": {
+    "androidApi": 28,
+    "display": "1080x1920@440",
+    "fontScale": 1,
+    "language": "RO",
+    "seats": 4,
+    "hand": "Opening active Tricks hand"
+  },
+  "nativeObservation": {
+    "status": "UNVERIFIED",
+    "gameplayTouches": 0,
+    "localeSelected": false,
+    "transitionObserved": false,
+    "trials": [
+      {
+        "folder": "native-rentz-ro-manual-off",
+        "status": "UNVERIFIED",
+        "reason": "RENTZ_SPINNER_REPORTED_AS_POPUP_WINDOW",
+        "onlyJournaledTouch": "Open language selector",
+        "testUser": 12,
+        "observedCleanupUtc": "2026-12-22T09:46:14.5577272Z",
+        "ownerBaselineSha256": "82cbe6dc2dc5143f0f764c0cd489a255212a69d16e38c6eddcbc8e0a758c6333",
+        "removedOwnedUser": true,
+        "leaseReleased": true,
+        "admittedInstalledApkSha256": "1f02770e65e8a18032f5e0e00c790bab391c2e5e16c4051c78ff4163f3a3e6ac",
+        "screenshots": [
+          "screen-01.png",
+          "screen-02.png"
+        ]
+      },
+      {
+        "folder": "native-rentz-ro-manual-off-window",
+        "status": "UNVERIFIED",
+        "reason": "DEVICE_REVERTED_TO_OWNER_BEFORE_LOCALE_SELECTION",
+        "onlyJournaledTouch": "Open language selector",
+        "testUser": 13,
+        "observedCleanupUtc": "2026-12-22T09:54:15.6093283Z",
+        "ownerBaselineSha256": "82cbe6dc2dc5143f0f764c0cd489a255212a69d16e38c6eddcbc8e0a758c6333",
+        "removedOwnedUser": true,
+        "leaseReleased": true,
+        "admittedInstalledApkSha256": "1f02770e65e8a18032f5e0e00c790bab391c2e5e16c4051c78ff4163f3a3e6ac",
+        "screenshots": [
+          "screen-01.png",
+          "screen-02.png",
+          "screen-03.png"
+        ]
+      }
+    ],
+    "blocker": {
+      "observedUtc": "2026-12-22T09:53:54.5798032+00:00",
+      "expectedUser": 13,
+      "currentUser": 0,
+      "activity": "com.android.settings/.FallbackHome",
+      "rentzProcessObserved": false,
+      "observations": [
+        "black stock PNG",
+        "corrupted stock PNG",
+        "foreground user no longer the owned disposable profile"
+      ]
+    }
+  },
+  "alternateSurface": {
+    "status": "NONE_ELIGIBLE",
+    "knownEndpoints": 2,
+    "physicalDevicesBehindEndpoints": 1,
+    "equalityProof": [
+      "kernel boot identity",
+      "hardware serial",
+      "API and display profile",
+      "Owner inventory"
+    ],
+    "existingLocalEndpoint": false
+  },
+  "restoration": {
+    "status": "PASS",
+    "removedOwnedUsers": [
+      12,
+      13
+    ],
+    "ownerBaselineExactBothTimes": true,
+    "leaseInactive": true
+  },
+  "executableEvidence": {
+    "labeledNavigation": "PASS",
+    "popupRulesLocalSelfTest": "PASS_7_CASES",
+    "popupGuardExercisedInNativeRetry": false,
+    "sourceWiringPriorReceipt": "release/rentz-native-table-acceptance/evidence/header-autogame-ro-wiring.json"
+  },
+  "remaining": "Observe manual off before the same active Romanian hand settles, with stock PNG and XML on a stable approved Android surface."
+}

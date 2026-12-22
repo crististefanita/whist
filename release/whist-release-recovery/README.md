@@ -334,3 +334,40 @@ flowchart LR
 O pereche din trei s-a încadrat în prag. Rămân de calificat gazdele reprezentative și câștigul median la recuperare.
 
 - [Recipisa cronometrării și intervalele monotone](evidence/blocked-source-snapshot-exclusive.json)
+
+<a id="blocked-input-binding-recheck"></a>
+
+## Legarea intrărilor la repetarea ordinii inverse
+
+O singură gazdă Windows a rulat același dosar BLOCKED sigilat. Câte o încălzire integrală în fiecare mod a precedat cele două perechi inversate și controlul direct.
+
+```mermaid
+flowchart LR
+    D["Determinist"] -->|leagă| B["Proiectul local și codul pilot"]
+    L["LangGraph"] -->|leagă| B
+    B -->|admite separat| P["Inventarul dosarului"]
+    B -->|admite separat| S["Inventarul sursei"]
+    P -->|furnizează identitatea conținutului| G["Trei etape reale"]
+    S -->|furnizează identitatea conținutului| G
+```
+
+<details>
+<summary><strong>Legendă — legarea intrărilor și durata integrală</strong></summary>
+
+- D desemnează modul determinist, iar L desemnează LangGraph. Fiecare inventar enumeră până la patru directoare simultan și verifică dacă instantaneul conține numai intrări publice. Citește fișierele integral și păstrează ordinea de amprentare stabilită.
+- Pragul de 5% folosește durata integrală a procesului. Timpii legării și ai evaluatorului sunt de diagnostic. Intervalele paralele se pot suprapune în interiorul unui proces.
+- Același ceas monoton ordonează rulările. Celelalte lucrări programate se încheie înainte de încălzire. Cele trei etape executabile păstrează verdictul BLOCKED cu DIFF_SCOPE.
+
+</details>
+
+| Ordine | Total D / L | Supracost | Legarea D / L | Supracost ≤5% |
+| --- | ---: | ---: | ---: | ---: |
+| L → D | 41,80 s / 39,48 s | −5,55% | 2,62 s / 4,30 s | Da |
+| D → L | 41,42 s / 38,75 s | −6,44% | 2,58 s / 3,39 s | Da |
+| L → D repetată | 42,78 s / 36,40 s | −14,92% | 2,39 s / 3,99 s | Da |
+
+În prima pereche inversată, legarea intrărilor a variat cu +1,67 s, iar evaluarea cu −2,12 s. În perechea repetată, verificarea verdictului a variat cu −8,98 s.
+
+Toate cele trei perechi s-au încadrat în prag. Rămân de calificat gazdele reprezentative și câștigul median la recuperare.
+
+- [Recipisa cronometrării și intervalele monotone](evidence/blocked-input-binding-recheck.json)

@@ -60,7 +60,7 @@ flowchart LR
 
 - PNG și XML în EN confirmă bifarea și debifarea, cu Hand 1/32 și Tricks vizibile în antet.
 - RO reia aceeași mână cu Mâna 1/32, Levate și Joc automat. Bifarea se vede în PNG. Următoarea captură XML consemnează încheierea mâinii.
-- Revizuirea mâinii păstrează progresul și contractul, iar controlul dispare. Rămân de calificat debifarea manuală în RO, notificările și comparația costului între buildul din sursă și cel împachetat.
+- Revizuirea mâinii păstrează progresul și contractul, iar controlul dispare.
 
 </details>
 
@@ -70,3 +70,26 @@ flowchart LR
 
 - Șapte verificări ale APK-ului semnat Rentz 0.36.6 urmăresc apelul de debifare. Acesta readuce descrierea de pornire, oprește AutoGame, anulează delegarea umană în așteptare și redesenează masa. [Recipisa verificării binare](evidence/header-autogame-ro-wiring.json)
 - Pentru acceptanța nativă rămâne de observat debifarea manuală în RO în timp ce aceeași mână este activă. [Criteriile UIX06 rămase](../../docs/feedback/platform/ATF_CardUi_Extraction.md#priorități-și-condiții-de-închidere)
+
+<a id="rentz-ro-autogame-manual-off-attempt"></a>
+
+### Încercarea de debifare manuală în română
+
+```mermaid
+flowchart LR
+    A["Prima încercare"] -->|se oprește în| P["Selectorul de limbă"]
+    B["Reluarea corectată"] -->|revine la| H["Owner înainte de joc"]
+    P -->|eliberează profilul de test| R["Restaurare verificată"]
+    H -->|eliberează profilul de test| R
+```
+
+<details>
+<summary><strong>Legendă — încercările pe Android standard</strong></summary>
+
+- Selectorul de limbă a oprit prima încercare. La reluare, Android a părăsit profilul de test înainte de selectarea limbii.
+- Ambele profiluri temporare au fost eliminate, iar starea inițială a profilului Owner a fost verificată.
+- Debifarea manuală în timpul unei mâini active în RO rămâne deschisă.
+
+</details>
+
+- [Recipisa încercării native și a restaurării](evidence/header-autogame-ro-attempt.json)
