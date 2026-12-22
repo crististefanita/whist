@@ -176,3 +176,11 @@ flowchart LR
 </details>
 
 - [Recipisa calificării PNG și XML în aceeași mână](evidence/rentz-ro-autogame-cycle.json)
+
+<a id="rentz-native-achievement-notice"></a>
+
+## Dialogul de realizări la încheierea mâinii
+
+APK-ul Rentz 0.36.6 semnat a afișat panoul de progres la realizări după prima mână jucată manual, la patru locuri, în engleză și la scara Android standard. Prima mână completă a fost deblocată, iar progresul pentru trei contracte a devenit 1/3. Închiderea lui a păstrat vizibile aceleași patru scoruri.
+
+[Dovada dialogului nativ de realizări Rentz](evidence/rentz-native-achievement-notice.json)

@@ -27,7 +27,7 @@ Toate cele 13 fișiere din cele trei coordonate fixate coincid cu Rentz. AAR-ul 
 - [Reconstrucția exactă a sursei](evidence/card-table-0.3-source-materialization.json)
 - [Recipisa pachetului](evidence/holdem-card-table-0.3.json)
 - [Contractul bibliotecii comune](../../whist-lab-app/atf-card-table-ui/README.md#împachetare-și-consum)
-- [Criteriile UIX06 rămase](../../docs/feedback/platform/ATF_CardUi_Extraction.md#priorități-și-condiții-de-închidere)
+- [Controalele Android native Hold’em](#holdem-native-standard-profile)
 
 <a id="source-versus-aar-build-cost"></a>
 
@@ -66,3 +66,39 @@ flowchart LR
 Fluxul mai rapid la buildul curat s-a schimbat între perechi. APK-urile admise au aceiași octeți în manifest și resurse și același semnatar. Partiționarea DEX și clasele auxiliare generate diferă.
 
 - [Recipisa costurilor și a rezoluției](evidence/card-table-0.3-source-vs-aar-cost.json)
+
+<a id="holdem-native-standard-profile"></a>
+
+## Hold’em pe profilul Android standard
+
+Două builduri Hold’em 0.20.0 au rulat un turneu Normal la patru locuri pe Android API 28, la scara standard a ecranului. APK-ul publicat folosește Card Table UI 0.1.10. APK-ul debug păstrat folosește AAR-ul Card Table UI 0.3 fixat.
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":32,"padding":8,"diagramPadding":16}}}%%
+flowchart LR
+    SETUP["Setare masă"] -->|deschide| TABLE["Antetul mesei"]
+    TABLE -->|comută| AUTO["Joc automat"]
+    TABLE -->|încheie| SCORE["Scorul mâinii"]
+    SCORE -->|arată| NOTICE["Realizări"]
+    NOTICE -->|revine la| SCORE
+```
+
+<details>
+<summary><strong>Legendă — controalele native și progresul în aplicație</strong></summary>
+
+- Bifa din configurare a comutat afișarea șansei de câștig. În mâna 1, bifa comună de joc automat a fost activată și dezactivată prin atingere și și-a păstrat zona de 235 × 132 px.
+- Primul showdown a acordat realizarea în aplicație. Închiderea dialogului a păstrat același scor final al mâinii, iar mâna 2 a pornit cu jocul automat debifat și cu șansa de câștig afișată.
+- Capturile PNG native sunt încadrate de instantanee XML de accesibilitate. Două capturi de configurare ale APK-ului publicat includ un banner tranzitoriu al lansatorului deasupra bifei măsurate. Fiecare rulare a restaurat inventarul original al profilului Owner.
+
+</details>
+
+| Build | Verificări pe profilul standard |
+| --- | --- |
+| APK publicat · Card Table UI 0.1.10 | Sunt confirmate poziția antetului, bifa din configurare, comutarea în aceeași mână și dialogul realizării câștigate. |
+| APK debug păstrat · Card Table UI 0.3 | Același traseu a trecut pe APK-ul identificat separat din buildul cu pachetul AAR. |
+
+[Dovezi Android pe profilul standard](evidence/holdem-native-standard-profile.json)
+
+[Dovezi native pentru Card Table UI 0.3](evidence/holdem-aar03-standard-profile.json)
+
+[Dialogul de realizări Rentz](../rentz-native-table-acceptance/README.md#rentz-native-achievement-notice)

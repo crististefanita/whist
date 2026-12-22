@@ -11,11 +11,9 @@ Registrul urmărește acceptanța nativă rămasă a interfeței Android comune 
 | UIX01 · UIX02 | Geometria și desenul la consumatori | Pe AAR-ul fixat pentru fiecare joc, compară ancorele, rotunjirile și lizibilitatea la același profil de ecran. Consemnează configurația, regiunea capturată și APK-ul. |
 | UIX03 | Tastatură, selecție și focus în scenariile rămase la consumatori | Califică dialogurile, profilurile de limbă și limitele de nume rămase la consumatori. [Proba Whist pentru limita numelui](https://github.com/crististefanita/whist/blob/2543abe89e7cdbc39923e7f771ff6b708c66dd7b/artifacts/0.32.3/reports/diagnostics/native-android/receipt.json) · [Tastatura și repornirea Rentz](../../../release/rentz-native-name-acceptance/README.md) |
 | UIX04 | Pozițiile și proiecțiile mesei | Consultă [dovezile Whist și verificările amânate](ATF_Android.md#acceptanța-nativă-a-proporțiilor-și-ordinii). Verifică ordinea locurilor și o mutare legală în configurațiile rămase la consumatori. [Ordinea locurilor și mutarea Rentz](../../../release/rentz-native-table-acceptance/README.md) |
-| UIX06 | Acceptanța nativă la consumatorii AAR | Califică anteturile, bifele și notificările rămase. [Costul buildului din sursă și cu AAR](../../../release/card-table-consumer-adoption/README.md#source-versus-aar-build-cost) |
 
 ## Controlul comun „Automat”
 
 - Verificați atingerea și spațiul controlului pe APK compact și cu text mărit în ambele limbi. [Contractul antetului](../../../whist-lab-app/atf-card-table-ui/README.md#antetul-mesei)
-- Verificați poziționarea antetului în fiecare consumator al AAR-ului. [Acceptanța nativă](ATF_Android.md#acceptanța-nativă-a-proporțiilor-și-ordinii)
 
 [Matricea afișajului](../../testing/components/ATF_DisplayComponents.md) · [Calificarea pachetului Web](../../../atf-ui-browser/README.md#bibliotecă-pentru-adaptoare)

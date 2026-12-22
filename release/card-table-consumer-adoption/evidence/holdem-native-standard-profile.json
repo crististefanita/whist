@@ -1,0 +1,442 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SCOPED",
+  "scopedStatus": "PASS_SCOPED",
+  "feedbackRefs": {
+    "main": "2ce440967276d554cee6281f1d4721c2ede5df85",
+    "main_RO": "b8ea8b1f3bd6bb6c3cb9243627df82e308f9cfb9"
+  },
+  "criterion": "UIX06 Hold’em standard native table header, Auto play and tournament win-chance controls, in-app achievement dialog",
+  "artifact": {
+    "provenance": "published-signed-apk",
+    "version": "v0.20.0",
+    "applicationId": "ro.atf.holdem.android",
+    "sourceCommit": "71b741a1926e2afa71d7a830e2d82ec99356220d",
+    "sha256": "c8c8d0423fd08d80ec3bf75c986b0075172a6229592340defbada0fd8c948b7f",
+    "bytes": 883814,
+    "certificateSha256": "30213bddf2a1be800d19c588d5ebdfe22ab6b83d9128faee83bf58e260eab1ce"
+  },
+  "profile": {
+    "androidApi": 28,
+    "display": "1080x1920@440",
+    "fontScale": 1,
+    "language": "EN",
+    "seats": 4,
+    "mode": "normal tournament"
+  },
+  "sources": {
+    "status": "PASS",
+    "sourceCommit": "71b741a1926e2afa71d7a830e2d82ec99356220d",
+    "signedRelease": {
+      "tag": "v0.20.0",
+      "bytes": 883814,
+      "sha256": "c8c8d0423fd08d80ec3bf75c986b0075172a6229592340defbada0fd8c948b7f",
+      "certificateSha256": "30213bddf2a1be800d19c588d5ebdfe22ab6b83d9128faee83bf58e260eab1ce",
+      "schemeV2": true
+    },
+    "aar": {
+      "coordinate": "ro.cardtable:card-table-ui:0.1.10",
+      "path": "holdem-android/ui-library/ro/cardtable/card-table-ui/0.1.10/card-table-ui-0.1.10.aar",
+      "blob": "eaf8a91781f89b82f54129a12b0b1c6a7eeed4ff",
+      "sha256": "c335574e5b1b45f9630eca31b3f6a3553990a1021c95336632cffab30eaa3df8",
+      "bytes": 117749,
+      "provenanceBlob": "f5cb3bec932572e4d75736b9a650cd4584741540",
+      "presentInApkDex": {
+        "Lro/cardtable/ui/screens/GameTitleBar;": "classes.dex",
+        "Lro/cardtable/ui/screens/GameTitleBar$AutoPlay;": "classes.dex",
+        "Lro/cardtable/ui/achievements/AchievementNoticeView;": "classes.dex"
+      }
+    },
+    "sources": {
+      "dependency": {
+        "path": "holdem-android/app/build.gradle",
+        "blob": "d4de6cac549f740a63c392498e465bd6508d15f1"
+      },
+      "header": {
+        "path": "holdem-android/app/src/main/java/ro/atf/holdem/android/HoldemTableView.java",
+        "blob": "428b411cf52425456b018c0dff6452fae7f10c11"
+      },
+      "toggles": {
+        "path": "holdem-android/app/src/main/java/ro/atf/holdem/android/HoldemActivity.java",
+        "blob": "74945187655d70875159df48490092eb4b4176f9"
+      },
+      "notification": {
+        "path": "holdem-android/app/src/main/java/ro/atf/holdem/android/HoldemAchievementNotice.java",
+        "blob": "1c7cd01d83cec63d7b74c37c87b78a2690939667"
+      },
+      "earnedByPlay": {
+        "path": "holdem-android/app/src/main/java/ro/atf/holdem/android/HoldemProgressStore.java",
+        "blob": "5170083844c70db0210742fa729f05165a8a0242"
+      }
+    }
+  },
+  "observer": {
+    "package": "ro.atf.holdem.uiprobe",
+    "targetPackage": "ro.atf.holdem.uiprobe",
+    "apkSha256": "01aa3883f352071d8c2a2023581f546ced2c9063651f6ebb75113c6c2da83e15",
+    "targetAppInstrumented": false,
+    "ownedDisposableProfile": true
+  },
+  "measurements": {
+    "status": "PASS",
+    "phases": {
+      "setup-unchecked": {
+        "windowId": 115,
+        "pngSha256": "ed922655f461aa79570917e917eae8981af53da3093fc646c0aa2383a96073ae",
+        "beforeXmlSha256": "4d99b65be44262fff932cdb639d0d74e09602af192f93bad90f43986ebacecd2",
+        "afterXmlSha256": "11b51a6123baf8b8634e59b7b41ae7329dcc90579a40735796a3d8c13552857f"
+      },
+      "setup-checked": {
+        "windowId": 115,
+        "pngSha256": "77d27fec8df48dba56db7034d4d32ad62d4668fccfe3ecb09c58ca06d6c34e16",
+        "beforeXmlSha256": "a4ced7ec5bad74240ea204fb10d20b32a6bea3747cdcc43c35bcfe888beb0acb",
+        "afterXmlSha256": "3f4ca0914f6dcc48044bd0298b6c16e8767469d31db405c1eff30d132f6b7f41"
+      },
+      "header-unchecked": {
+        "windowId": 115,
+        "pngSha256": "864de237513a1725bd789fe7091c83c120ee4cc7b25fe3ffaab37b907869a143",
+        "beforeXmlSha256": "fc9e4e331f06a803a10b79cf9098f8679d91d5b7a580a31148252bbc480bd281",
+        "afterXmlSha256": "9f60bb657908f887a85f5b093dfa4279195455aedd3458c2853b4aee0cb37f85"
+      },
+      "header-checked": {
+        "windowId": 115,
+        "pngSha256": "53b63c2c9afe51c33b262fdff2e40ceb5b6f87bf1c0a15ad4a8cace8861e01ad",
+        "beforeXmlSha256": "ab8bf6a55f384b1df5fd6160629dc9301747abbee7db58c37d05dbc850935220",
+        "afterXmlSha256": "8681f323e2bc7e68a2f4290b65bdd2d503e08a7f92d172c8345a65b3530c9529"
+      },
+      "header-stopped": {
+        "windowId": 115,
+        "pngSha256": "1e0e42eff179cd8525ea887df85fb5ad338dafb0384d960fe93940ca2e6f1edc",
+        "beforeXmlSha256": "874fbe4e6d18eb0a8c38e5055b21876adc4e5136a7c442d1565839c85117584c",
+        "afterXmlSha256": "e983470daed17cb42668d99801a4b4600380b33206797273a4384e50dc75ac28"
+      },
+      "notice": {
+        "windowId": 120,
+        "pngSha256": "45c2f084506cf599a0130ee732453495b255f28c58528210810314892630471f",
+        "beforeXmlSha256": "0b400a84a4dd0b6a919e4ba9f8c9f0f238d91dcc45977dbffe75bcb22e7578f6",
+        "afterXmlSha256": "dbec188424bad56ca761d038330081940bf143c76383d6115a6e772078547b9d"
+      },
+      "settlement": {
+        "windowId": 115,
+        "pngSha256": "714c26dc3e20840aedec28c10609573ea692b18412f5ebd646bca87b7d9e7a51",
+        "beforeXmlSha256": "b3445970221422fdc405eb7a263e59f059c950b776f6f4b647a8126d02887f86",
+        "afterXmlSha256": "0cb0a9bf11731fff59255c59a0d1ac5bfe0bccabe69dd299d68939ceb573f4de"
+      },
+      "next-header": {
+        "windowId": 115,
+        "pngSha256": "5e9997bd73303dfa6f72ad3cac74fb79ee8bb13dd6c1506b433adc0b334fd714",
+        "beforeXmlSha256": "bd216804151d64cb13a1c983faa1b1d85013aac07fdab29db0486be84e81b62c",
+        "afterXmlSha256": "1fd7b0a32e2327d06b18c96e5f6e4cfdb7d7dfa76164a7baef66c1dd21651acf"
+      }
+    },
+    "nativeControls": {
+      "setup-unchecked": {
+        "label": "Show my chance to win",
+        "checked": false,
+        "class": "android.widget.CheckBox",
+        "bounds": {
+          "left": 61,
+          "top": 686,
+          "right": 1019,
+          "bottom": 818,
+          "width": 958,
+          "height": 132
+        }
+      },
+      "setup-checked": {
+        "label": "Show my chance to win",
+        "checked": true,
+        "class": "android.widget.CheckBox",
+        "bounds": {
+          "left": 61,
+          "top": 686,
+          "right": 1019,
+          "bottom": 818,
+          "width": 958,
+          "height": 132
+        }
+      },
+      "header-unchecked": {
+        "menu": {
+          "left": 33,
+          "top": 72,
+          "right": 165,
+          "bottom": 204,
+          "width": 132,
+          "height": 132
+        },
+        "title": {
+          "left": 187,
+          "top": 108,
+          "right": 328,
+          "bottom": 167,
+          "width": 141,
+          "height": 59
+        },
+        "checkbox": {
+          "label": "Start auto play for this hand",
+          "checked": false,
+          "class": "android.widget.CheckBox",
+          "bounds": {
+            "left": 812,
+            "top": 72,
+            "right": 1047,
+            "bottom": 204,
+            "width": 235,
+            "height": 132
+          }
+        },
+        "street": "Hand 1 · Preflop",
+        "streetBounds": {
+          "left": 33,
+          "top": 210,
+          "right": 810,
+          "bottom": 258,
+          "width": 777,
+          "height": 48
+        },
+        "estimatedChanceBounds": {
+          "left": 810,
+          "top": 204,
+          "right": 1047,
+          "bottom": 264,
+          "width": 237,
+          "height": 60
+        }
+      },
+      "header-checked": {
+        "menu": {
+          "left": 33,
+          "top": 72,
+          "right": 165,
+          "bottom": 204,
+          "width": 132,
+          "height": 132
+        },
+        "title": {
+          "left": 187,
+          "top": 108,
+          "right": 328,
+          "bottom": 167,
+          "width": 141,
+          "height": 59
+        },
+        "checkbox": {
+          "label": "Stop auto play for this hand",
+          "checked": true,
+          "class": "android.widget.CheckBox",
+          "bounds": {
+            "left": 812,
+            "top": 72,
+            "right": 1047,
+            "bottom": 204,
+            "width": 235,
+            "height": 132
+          }
+        },
+        "street": "Hand 1 · Preflop",
+        "streetBounds": {
+          "left": 33,
+          "top": 210,
+          "right": 810,
+          "bottom": 258,
+          "width": 777,
+          "height": 48
+        }
+      },
+      "header-stopped": {
+        "menu": {
+          "left": 33,
+          "top": 72,
+          "right": 165,
+          "bottom": 204,
+          "width": 132,
+          "height": 132
+        },
+        "title": {
+          "left": 187,
+          "top": 108,
+          "right": 328,
+          "bottom": 167,
+          "width": 141,
+          "height": 59
+        },
+        "checkbox": {
+          "label": "Start auto play for this hand",
+          "checked": false,
+          "class": "android.widget.CheckBox",
+          "bounds": {
+            "left": 812,
+            "top": 72,
+            "right": 1047,
+            "bottom": 204,
+            "width": 235,
+            "height": 132
+          }
+        },
+        "street": "Hand 1 · Flop",
+        "streetBounds": {
+          "left": 33,
+          "top": 210,
+          "right": 810,
+          "bottom": 258,
+          "width": 777,
+          "height": 48
+        }
+      },
+      "next-header": {
+        "menu": {
+          "left": 33,
+          "top": 72,
+          "right": 165,
+          "bottom": 204,
+          "width": 132,
+          "height": 132
+        },
+        "title": {
+          "left": 187,
+          "top": 108,
+          "right": 328,
+          "bottom": 167,
+          "width": 141,
+          "height": 59
+        },
+        "checkbox": {
+          "label": "Start auto play for this hand",
+          "checked": false,
+          "class": "android.widget.CheckBox",
+          "bounds": {
+            "left": 812,
+            "top": 72,
+            "right": 1047,
+            "bottom": 204,
+            "width": 235,
+            "height": 132
+          }
+        },
+        "street": "Hand 2 · Preflop",
+        "streetBounds": {
+          "left": 33,
+          "top": 210,
+          "right": 810,
+          "bottom": 258,
+          "width": 777,
+          "height": 48
+        },
+        "estimatedChanceBounds": {
+          "left": 810,
+          "top": 204,
+          "right": 1047,
+          "bottom": 264,
+          "width": 237,
+          "height": 60
+        }
+      },
+      "notice": {
+        "title": "Achievement progress",
+        "lines": [
+          "Reach your first showdown · Earned · 1/1"
+        ],
+        "titleBounds": {
+          "left": 116,
+          "top": 794,
+          "right": 964,
+          "bottom": 850,
+          "width": 848,
+          "height": 56
+        },
+        "closeBounds": {
+          "left": 792,
+          "top": 945,
+          "right": 975,
+          "bottom": 1077,
+          "width": 183,
+          "height": 132
+        }
+      },
+      "settlement": {
+        "hand": 1,
+        "description": "Hand 1 · Settled",
+        "bounds": {
+          "left": 33,
+          "top": 204,
+          "right": 1047,
+          "bottom": 252,
+          "width": 1014,
+          "height": 48
+        }
+      }
+    },
+    "physicalTaps": [
+      {
+        "action": "setup chance unchecked to checked",
+        "windowId": 115,
+        "x": 540,
+        "y": 752
+      },
+      {
+        "action": "setup chance checked to unchecked",
+        "windowId": 115,
+        "x": 540,
+        "y": 752
+      },
+      {
+        "action": "setup chance selected for tournament",
+        "windowId": 115,
+        "x": 540,
+        "y": 752
+      },
+      {
+        "action": "auto-play unchecked to checked",
+        "windowId": 115,
+        "x": 929,
+        "y": 138
+      },
+      {
+        "action": "auto-play checked to unchecked",
+        "windowId": 115,
+        "x": 929,
+        "y": 138
+      }
+    ],
+    "noticeHand": 1,
+    "nextHand": 2,
+    "ownerInventoryIdentical": true,
+    "leaseReleased": true,
+    "manualActions": [
+      "Check Hand 1",
+      "Check Hand 1",
+      "Check Hand 1"
+    ],
+    "synchronizedPngXmlPairs": 8,
+    "setupScreenNote": "The first two official screenshots include a Pixel Launcher banner over the setup title. The four-seat selector, normal level and measured checkbox remain visible below the banner."
+  },
+  "firstGuard": {
+    "outcome": "Setup and enable actions were recorded. The delegated Fold then disabled the active-hand checkbox before a manual stop.",
+    "trace": {
+      "path": "uix06-holdem-native-controls/native-holdem-delegated-fold/chronology.txt",
+      "bytes": 1004,
+      "sha256": "629de44afc9503584dd0429f2fb4a908659641db4339b612448255c6ce2adca6"
+    },
+    "secondAttempt": {
+      "outcome": "Both explicit transitions and the actual earned showdown notice were recorded. The modal occluded the settled root before the older guard assigned its hand.",
+      "trace": {
+        "path": "uix06-holdem-native-controls/native-holdem-notice-guard/chronology.txt",
+        "bytes": 1464,
+        "sha256": "ceffe795e16c18322fd025b213ac5d90630683ac3c7c3cd7ddb0afad3f84e0c1"
+      },
+      "noticePng": {
+        "path": "uix06-holdem-native-controls/native-holdem-notice-guard/refusal.png",
+        "bytes": 123146,
+        "sha256": "280ad75fc9cec831f6934f6fb8216284cac58b19a1c03c297a8e0adf9e7957a2"
+      },
+      "noticeXml": {
+        "path": "uix06-holdem-native-controls/native-holdem-notice-guard/refusal.xml",
+        "bytes": 4508,
+        "sha256": "d453c1e838e343cfa824ba2d8051ac4e52c91d457c959aa242f572b89520d406"
+      }
+    },
+    "ownerInventoryIdentical": true,
+    "leaseReleased": true
+  }
+}
