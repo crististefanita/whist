@@ -436,7 +436,7 @@ Every accepted stage was reused without another dispatch. Four completed replays
 Measured LangGraph resumes waited 1.41–1.96 s for the SDK before final verification. Completed replays left the SDK unloaded.
 
 - [Paired measurement and sealed journal reference](evidence/paired-process-resume-qualified.json)
-- [Remaining adoption criteria](../../docs/feedback/ATF_Governance.md#langgraph-shadow-pilot)
+- [Paired resume and completion proof](../rag-completion-handoff-recovery/README.md#rag-paired-prefix-and-completion)
 
 <a id="resume-sdk-overlap"></a>
 

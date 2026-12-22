@@ -380,7 +380,7 @@ Use runtime measurements to diagnose regressions. Preserve their input, stage an
 - [0.34.0 sealed pause replay](../../../artifacts/0.34.0/reports/diagnostics/rag/pause-replay.json)
 - [Final Java verification evidence](../../../release/whist-release-recovery/README.md#final-java-verification)
 - [Windows recovery parity and historical timings](../../../release/whist-release-recovery/README.md)
-- [Open decision and controlled proofs](../../feedback/ATF_Governance.md#langgraph-shadow-pilot)
+- [Paired resume and completion proof](../../../release/rag-completion-handoff-recovery/README.md#rag-paired-prefix-and-completion)
 
 ## Maven preparation boundaries
 
