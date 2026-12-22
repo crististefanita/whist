@@ -193,7 +193,7 @@ if ($Phase -ceq 'Prepare') {
         # A new Play Store profile starts these background services together and can stall System UI.
         $installed = Invoke-DeviceShell @('pm','list','packages','--user',[string]$createdUser)
         $quieted = @()
-        foreach ($background in @('com.google.android.gms','com.google.android.gsf','com.android.vending',
+        foreach ($background in @('com.google.android.gms','com.google.android.gsf','com.android.vending','com.google.android.apps.messaging',
                 'com.google.android.googlequicksearchbox','com.google.android.apps.docs','com.google.android.apps.maps',
                 'com.google.android.calendar','com.google.android.setupwizard','com.google.android.sdksetup',
                 'com.google.android.apps.photos','com.google.android.gm','com.google.android.youtube',
