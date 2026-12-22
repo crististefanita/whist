@@ -27,7 +27,6 @@ Tabelul ordonează criteriile de acceptanță după scor. Criteriile iOS sunt am
 | AND-03 | P1 | 89 | Califică navigarea sistemului API 37, reluarea, textul mărit și memoria pe un dispozitiv identificat. [Registru](platform/ATF_Android.md#acceptanță-nativă-android-17) |
 | UI-01 | P1 | 86 | Califică anteturile, chenarele, notificările și scenariile de editare Unicode rămase la consumatori. [Registru](platform/ATF_CardUi_Extraction.md#priorități-și-condiții-de-închidere) |
 | RAG-21 | P2 | 84 | Califică punctele de întrerupere rămase cu intrări READY și BLOCKED sigilate, verificare finală echivalentă și fără efecte repetate. [Registru](ATF_Governance.md#pilot-langgraph-în-umbră) |
-| WEB-15 | P2 | 77 | Califică următoarea pereche imuabilă de JAR-uri de rulare și de test în fiecare consumator, față de manifestul producătorului. [Registru](platform/ATF_UiBrowser.md#adoptarea-pachetului-comun) |
 | IOS-01 | P2 | 1 | Califică suprafețele pereche rămase, animația intermediară și viewport-ul inițial al mâinilor dense pe iOS și Android. [Registru](platform/ATF_iOS.md#ios-presentation-parity) |
 | IOS-02 | P2 | 1 | Califică perechile funcționale și de randare rămase, păstrând rolurile observațiilor și proveniența dovezilor reutilizate. [Registru](platform/ATF_iOS.md#ios-conformance-parity) |
 

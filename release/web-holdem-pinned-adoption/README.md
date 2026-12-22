@@ -30,4 +30,4 @@ flowchart LR
 
 - [Recipisa calificării Web Hold’em](evidence/qualification.json)
 - [Perechea publicată și versiunile fixate](../../atf-ui-browser/README.md#bibliotecă-pentru-adaptoare)
-- [Criteriile rămase pentru adoptarea pachetului comun](../../docs/feedback/platform/ATF_UiBrowser.md#adoptarea-pachetului-comun)
+- [Calificarea pachetului comun Browser 0.7](../web-browser-07-shared-package/README.md)

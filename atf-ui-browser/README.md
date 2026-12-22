@@ -227,6 +227,7 @@ Pentru un telefon conectat la rețeaua de test, `-ListenAddress $LocalLanAddress
 
 Whist construiește Web și APK din surse. Biblioteca pentru celelalte jocuri se exportă în două formate, cu verificări proprii la fiecare consumator.
 
+- Browser 0.7 este perechea comună calificată prin lansatoarele Rentz și Hold’em. [Pachet, proveniență și identitate APK](../release/web-browser-07-shared-package/README.md)
 - Biblioteca Web 0.6 are dovezi din lansatorul consumatorului Rentz. Calificarea consemnează identitatea JAR-urilor de rulare și de test și comportamentul observat în Rentz. [Calificarea în Rentz](../release/web-rentz-pinned-adoption/README.md)
 - Pentru Hold’em Web 0.5, proba consumatorului verifică JAR-urile fixate de rulare și de test și adaptorul obișnuit. [Calificarea în Hold’em](../release/web-holdem-pinned-adoption/README.md)
 

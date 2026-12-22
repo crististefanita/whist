@@ -1,0 +1,462 @@
+{
+  "schemaVersion": 1,
+  "version": "0.7",
+  "sourceCommit": "6adca0059cfb458909592815788c31797c7dd711",
+  "inputSha256": "4c917cf82b4e97644adafeafd4f6be00992b009befc6449fe0150414994fea39",
+  "inputs": [
+    {
+      "path": "atf-ui-browser/Package-CardTableBrowser.ps1",
+      "sha256": "73ebac3de4eee626697f43704341d6ec245ddabfc558ab009296b5c2b644ec00"
+    },
+    {
+      "path": "atf-ui-browser/Start-CardTableBrowser.ps1",
+      "sha256": "96412e97acbd4b782791afed7e83e2e065bfa04b8ca55a5fe87a1d8cb1c9ddac"
+    },
+    {
+      "path": "atf-ui-browser/build.gradle",
+      "sha256": "494d0cde753a81d8ee37b4fd26e6845230d1c13e73f59c760b0ed32bdff70519"
+    },
+    {
+      "path": "atf-ui-browser/src/main/java/ro/cardtable/browser/BrowserExperience.java",
+      "sha256": "f5f0ae7ce85783fcd6fafee9f049a683f662744eb23b94f4774511a149337f75"
+    },
+    {
+      "path": "atf-ui-browser/src/main/java/ro/cardtable/browser/BrowserGame.java",
+      "sha256": "6065745dd785ea26ae518496b0a1b7b375f8f8772d69caf6d34149946851a509"
+    },
+    {
+      "path": "atf-ui-browser/src/main/java/ro/cardtable/browser/BrowserGeometry.java",
+      "sha256": "475c53c13bdf60ec45c7363757b4655c6b5eb36aeec803f92b9bfd23c75b9096"
+    },
+    {
+      "path": "atf-ui-browser/src/main/java/ro/cardtable/browser/BrowserHandAdapter.java",
+      "sha256": "7c6a6fe118a8d396d1e623220957ef6a085ea5cb79464fe780d71179e81acf92"
+    },
+    {
+      "path": "atf-ui-browser/src/main/java/ro/cardtable/browser/BrowserJson.java",
+      "sha256": "d72ccd97d699f37fbe0a8952c07b00295c3c9b9567aaf8f77cc77817b5bf3f5c"
+    },
+    {
+      "path": "atf-ui-browser/src/main/java/ro/cardtable/browser/BrowserLayoutJson.java",
+      "sha256": "1a9a8ff57c3d04cf7cdc2f3995e2cb8b406f84e81de1e1455200ac986f1bbaeb"
+    },
+    {
+      "path": "atf-ui-browser/src/main/java/ro/cardtable/browser/BrowserServer.java",
+      "sha256": "117a368376732a17c009f9f02cbd01dd366eea1baea7bdd35ba1a2dee3c63a6d"
+    },
+    {
+      "path": "atf-ui-browser/src/main/java/ro/cardtable/browser/BrowserSession.java",
+      "sha256": "b520baadf3386b8d1a4fb73719cc8b910611390a97a884b0d88bd8c02943a09b"
+    },
+    {
+      "path": "atf-ui-browser/src/main/java/ro/cardtable/browser/tool/BrowserBuild.java",
+      "sha256": "c8ee838a4db0a1232ff8325c508b093a4596e04dff4938fe167d4c4679a3d583"
+    },
+    {
+      "path": "atf-ui-browser/src/main/web/Roboto-Bold.ttf",
+      "sha256": "36f3709dea3e3ce3c6aedc058079e55980825f898f1e901d091c73c40de8bab1"
+    },
+    {
+      "path": "atf-ui-browser/src/main/web/Roboto-NOTICE.txt",
+      "sha256": "8c6db340475136df3c1201d458fa5755698eace76e510471ecc9d857d6083dac"
+    },
+    {
+      "path": "atf-ui-browser/src/main/web/Roboto-Regular.ttf",
+      "sha256": "797e35f7f5d6020a5c6ea13b42ecd668bcfb3bbc4baa0e74773527e5b6cb3174"
+    },
+    {
+      "path": "atf-ui-browser/src/main/web/auto-game.mjs",
+      "sha256": "d22aa81c696c229dc1510096ed3eb85ac7853460dd0d602c413c7d4374db0e40"
+    },
+    {
+      "path": "atf-ui-browser/src/main/web/bid-viewport.mjs",
+      "sha256": "c8a5e09eb93c69e21d194d4f4dbb0b47aacb29f654622ef463c997796490fe93"
+    },
+    {
+      "path": "atf-ui-browser/src/main/web/card-suits-OFL.txt",
+      "sha256": "b118dd41337806a5d4797052c77caf3bd096aed783e5eb21b4d11154351e1ac0"
+    },
+    {
+      "path": "atf-ui-browser/src/main/web/card-suits.woff2",
+      "sha256": "9d61ec200ed1ec29915f888b791d7a17673b9b3fa272571f7daaca41221ca7da"
+    },
+    {
+      "path": "atf-ui-browser/src/main/web/collection.mjs",
+      "sha256": "f628a4b007274ce3411b4c5212af51443520348d161f95810ee235df62c0acff"
+    },
+    {
+      "path": "atf-ui-browser/src/main/web/display-frame.mjs",
+      "sha256": "8e9f778e74cfac4714995a1ad30af6ac143c42c5fa683b0e8b0beeabeb09851a"
+    },
+    {
+      "path": "atf-ui-browser/src/main/web/hand-feedback.mjs",
+      "sha256": "a93dad7d6d3f0030c5b4cd050afca61248bfe0b19249085d0e84f726476ac7bb"
+    },
+    {
+      "path": "atf-ui-browser/src/main/web/index.html",
+      "sha256": "663886501a06575326f276eabd399c5dbe762187d74a77497e6dc7780f065bf5"
+    },
+    {
+      "path": "atf-ui-browser/src/main/web/profile.mjs",
+      "sha256": "8abd6449ad3643dce66f1eb1a7e1a3b1059e3d88f5653bf963e9e6c9b1985e04"
+    },
+    {
+      "path": "atf-ui-browser/src/main/web/records.mjs",
+      "sha256": "eb04f4d42f006bbdb132162b3c93feb74ef37fd10adf4b27387bdaba108bf679"
+    },
+    {
+      "path": "atf-ui-browser/src/main/web/seat-presentation.mjs",
+      "sha256": "6151ffc4bd1776c5594a5b004a4df14c493b4c0ff5c87f8f929055fddd13fd00"
+    },
+    {
+      "path": "atf-ui-browser/src/main/web/surface-fit.mjs",
+      "sha256": "e5e7ac8908cfc0b6464bf73d44ff47355149658c388597e2ab9621c95086a14b"
+    },
+    {
+      "path": "atf-ui-browser/src/main/web/table-menu.mjs",
+      "sha256": "7324f80a6f04da9308fb46d08301aef9f6ad79d47a8b279ad6c7e990ebb68466"
+    },
+    {
+      "path": "atf-ui-browser/src/main/web/table.css",
+      "sha256": "151bd8b721af724bbc1d34a0cb5a0f25e67709e5537f2a6918c8e8d0af217000"
+    },
+    {
+      "path": "atf-ui-browser/src/main/web/table.mjs",
+      "sha256": "7d051e5de5087314562f217bb1c741faeea3fddeaa8ffacc6ac152156bb5f4bb"
+    },
+    {
+      "path": "atf-ui-browser/src/main/web/viewport.mjs",
+      "sha256": "db9286f721a99166c1f9feb2246640f65d94716981c7789c1d9dddb6daf4a90e"
+    },
+    {
+      "path": "atf-ui-browser/src/main/web/web-app.mjs",
+      "sha256": "2276d8bfb96e4ef03c5d20736619b0521a15ad31e55ca15d85e9e4080f24881a"
+    },
+    {
+      "path": "atf-ui-browser/tests/MenuHistoryProbe.java",
+      "sha256": "ce63927658f3eb638d2df58b0053765cab82c83614ca556ca87cba1dd2e6ba36"
+    },
+    {
+      "path": "atf-ui-browser/tests/ScoreTypographyProbe.java",
+      "sha256": "f3c45311ba40810ff2e196ff796faebc9d0ae4803fa89e0ee2dce44795d6bb99"
+    },
+    {
+      "path": "atf-ui-browser/tests/asset-revision.test.mjs",
+      "sha256": "9c8464da9e980738313cbc0a41798f364abc9f5ff736de9666381dcd8f582329"
+    },
+    {
+      "path": "atf-ui-browser/tests/automation-handoff.test.mjs",
+      "sha256": "42095f769112c90cd5646c729bd0ee917043e4bb6f1f4cd06b1238ac4f78b30e"
+    },
+    {
+      "path": "atf-ui-browser/tests/card-typography.mjs",
+      "sha256": "74cf3c31507825b2e23080830d8f0733115e6bdd3ff2fce17e1dac4c89d2a298"
+    },
+    {
+      "path": "atf-ui-browser/tests/fixtures.mjs",
+      "sha256": "1ffebf75d3b5b2bdab6f8b913a11b8a14d19a201d0426de8f81aef896ce79993"
+    },
+    {
+      "path": "atf-ui-browser/tests/flow-budget.mjs",
+      "sha256": "9ed5d54dafddb0d323d3ae4d928eab29f4e19d492bd18fa1cfdf71699de2b4a6"
+    },
+    {
+      "path": "atf-ui-browser/tests/flow-budget.test.mjs",
+      "sha256": "98853938e399098241c5d9fc1eb02a3d2a23e32895eed8afce7cb08651189ff3"
+    },
+    {
+      "path": "atf-ui-browser/tests/hand-lifecycle.test.mjs",
+      "sha256": "c3d9a7f00e7d4b7f849ef9041341bcb1aca29d7548d0ff76ba171d2bd9cc6891"
+    },
+    {
+      "path": "atf-ui-browser/tests/hand-presentation.mjs",
+      "sha256": "fe57c855c92911e42e4b6aeb7439f20a1f0404864b8378e6e2003a25cddda5bb"
+    },
+    {
+      "path": "atf-ui-browser/tests/layout-delivery.test.mjs",
+      "sha256": "883fa0a6b682177b7f647a2a54e59cf6692657bc191a6b0515ac82897444e5ce"
+    },
+    {
+      "path": "atf-ui-browser/tests/menu-history-contract.mjs",
+      "sha256": "c2af12eec9dd5bb9422802077c3e4add6d11209d5577b0abc3294e8f8592a15b"
+    },
+    {
+      "path": "atf-ui-browser/tests/menu-history.test.mjs",
+      "sha256": "b77f7a2a6084d8ac48fd4294a676bf9988c3246d5cf5eb7db51c09ce59be1197"
+    },
+    {
+      "path": "atf-ui-browser/tests/menu-presentation.mjs",
+      "sha256": "b8f8910ba8367986da427f4aa56956646dc36d67ca8bc5143ac41dbde5151354"
+    },
+    {
+      "path": "atf-ui-browser/tests/packaged-sanity.mjs",
+      "sha256": "aa02f26340c2e40f8d2d8401025b1a2742993bafcd3b481f61c3f035baae7bf6"
+    },
+    {
+      "path": "atf-ui-browser/tests/responsive-fixture.mjs",
+      "sha256": "cba867374de3d018be372a9854e5bfa00ff7998ea06807b603ee1ad858bcd530"
+    },
+    {
+      "path": "atf-ui-browser/tests/responsive-surface.test.mjs",
+      "sha256": "3787f7109bea09f4d56b7661f308cbb899baa788628b3675fcf0e4bf753b236f"
+    },
+    {
+      "path": "atf-ui-browser/tests/sanity-plan.mjs",
+      "sha256": "7245339f849c75fe00f9def490b675ebab2be9e8c2a5dc4cd525da520488c8d5"
+    },
+    {
+      "path": "atf-ui-browser/tests/score-presentation.mjs",
+      "sha256": "d9ef6a15489caba0577955c7cbb67998f6390a17faa4d99aa8b5744ad8226a77"
+    },
+    {
+      "path": "atf-ui-browser/tests/seat-measurements.test.mjs",
+      "sha256": "4cb7455a4ea1dfb99c4e5abb095463158d34028724fad894cc1a2b58eea3315d"
+    },
+    {
+      "path": "atf-ui-browser/tests/seat-paint.test.mjs",
+      "sha256": "b553b355eb182a9acd4874b0b4a02abd4723ed96b7d6ca4bbd5e2497742dbc4a"
+    },
+    {
+      "path": "atf-ui-browser/tests/seat-presentation.mjs",
+      "sha256": "597e393d237dd7e2607e2d50f4d2ee944e26b490063c2af7ce1bbc4cf37f4f71"
+    },
+    {
+      "path": "atf-ui-browser/tests/shared-presentation.test.mjs",
+      "sha256": "209f30f72ed33073f3fc631fcd2f46d8492b3b0fdf30ff28dd709e442188f806"
+    },
+    {
+      "path": "atf-ui-browser/tests/surface-lifecycle.test.mjs",
+      "sha256": "963a56c84158168b816580e9e3466d98bf93feb18d6c6d6524a43caee1898df6"
+    },
+    {
+      "path": "atf-ui-browser/tests/table-continuity.mjs",
+      "sha256": "c63e03c163e1d2f4a02b94287d2944f410bb41b64eb9632c9014a6b5daf3e282"
+    },
+    {
+      "path": "atf-ui-browser/tests/table-continuity.test.mjs",
+      "sha256": "71a3cefd57ff9dec6996cfd989fe9bddb01e525535e073680e2de4848b38933d"
+    },
+    {
+      "path": "atf-ui-browser/tests/table-height.test.mjs",
+      "sha256": "d30e2bf8f880748d95a717db2258a77439e9f6ccf2387582526efc50a2bbd550"
+    },
+    {
+      "path": "atf-ui-browser/tests/trick-playback.mjs",
+      "sha256": "b310ad5454e93252d95a826e5121b434dba9eb5290bbbe9bb2f489df440ecc1b"
+    },
+    {
+      "path": "atf-ui-browser/tests/trump-text-fit.mjs",
+      "sha256": "961ee78064c615804877b4a576feee1960c0565967810df014dcd9b3bf1075f0"
+    },
+    {
+      "path": "atf-ui-browser/tests/viewport-contract.mjs",
+      "sha256": "31568d54ae8bc8012fc0a8bab1ae28b161195ca15868d786ef2b1c5b312b8e79"
+    },
+    {
+      "path": "config/table-sanity-plan.json",
+      "sha256": "86260e092d90364fc2bb1f17fad89b568914a68c3a07b58ffde3edcd66957e07"
+    },
+    {
+      "path": "scripts/CardTableLibraryVersion.psm1",
+      "sha256": "e401836d5e0b0fe182f1a703d25ecfdd14fd9bd5b3179b0daa76e28f361e32d7"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/resources/whist-trump-text-fit.tsv",
+      "sha256": "485c9e658b0483dacdbbbec740071cbd3863027b25e9234fb308ad3c75dd90e0"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/build.gradle",
+      "sha256": "7cfd2b0e8a3ef92a33366a079a5af0401506a88d5fbda506e3565b016265cfee"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/animation/CollectionTarget.java",
+      "sha256": "9a9cec1a5d01010ee1e7e976fd8142be12e57c8761729703eac72eb1b875cc73"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/animation/TrickCollectionMotion.java",
+      "sha256": "4a9dd9763ad52e3808ad81e90bac2104d46f2152b080b071c2d3c2dfcfd23e86"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/animation/TrickCollectionRun.java",
+      "sha256": "1865788195d31ae27cecfa44d65c545df253e5a40cbe7f2db121feee6f996709"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/cards/CardFace.java",
+      "sha256": "816415e12b7e03ad9559e3f6ad8ae805295241cc759de71cc251c4b8d314bdf0"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/cards/CardFaceInk.java",
+      "sha256": "73b801dd3825c08209b356bcf33404d4d9037ffca139a838cd2270f6b313d050"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/cards/CardFaceMetrics.java",
+      "sha256": "74120211630c9657b0f561b9bf9cf0cc522c6f41e02f157c6dc114ca9b5918d6"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/cards/CardHighlight.java",
+      "sha256": "70b3f6b5eea205c6a52b99962147f0b74e108ffb132b520bea833e0d6121245c"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/hand/HandCard.java",
+      "sha256": "41a7d3b969b811c23660c06dfe4be37c9557e36872b39dc012d759023abba87b"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/hand/HandInput.java",
+      "sha256": "6ff6acfb249fc859f092e73def188001e6151e10574c76d6a122cebed89e3896"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/hand/HandLayoutMetrics.java",
+      "sha256": "cffb03db13373f658dc6af817c989ed821adbe9d6d713fdb248248dd8c6ee60b"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/menu/ActionTypography.java",
+      "sha256": "a5c60fb3d75a224d7bf4b222e5876707c3786190e2ad221c544ce5a8378ab738"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/menu/HomeMenuContent.java",
+      "sha256": "971f2bd3bcfe3ec50201e9a7a708f25bc7a416e7fdaa587f65bfb299f1431069"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/menu/MenuTypography.java",
+      "sha256": "eab6c3b48b643a4dc76840f9cc0dddb69a4d10882ba2dd6a64380b5f690b53b7"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/menu/TableMenuContent.java",
+      "sha256": "ab8cd0dd135bc92dd3ed8dd2e566ca9989057609aae9fdfaf8caa799f260efed"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/observation/RenderedSurface.java",
+      "sha256": "f71d835b2f1131b3508374f5765d6fde0ba0f48972e0f8ea327762db3389c218"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/observation/SurfaceEpoch.java",
+      "sha256": "1c0b437f42b6606cf2c5a5f1699b49369e4f36797e8164e2a72f5029a72b41e8"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/profile/NameEdit.java",
+      "sha256": "4675055b554c969da6a9868b91230693c1acd56e703ca8b0e022d491f6309432"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/score/HistoryAppearance.java",
+      "sha256": "6b9cf64e15358b7a10624f01aaa0a189116a4cafd876b91f59d322fd370f0032"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/score/HistoryContent.java",
+      "sha256": "1d607878498fd8d151b4f943354714d0345384d9eb45b55e4bc961c703d983ab"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/score/HistoryGridMetrics.java",
+      "sha256": "ed5dc73030e7b84a3f2e31af3daeaafc33f4365789bb2b92071863803bcaf9be"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/score/HistoryScrollSync.java",
+      "sha256": "fb440dec5db41ff57829ad9ebaf83827b67cad4ce845fc5ab8086f02859ccdff"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/score/ScoreTableContent.java",
+      "sha256": "7f42d36077e367b2b3fd3a35ef2f6034ff4084c8c106f5b5b4aff92fbee7a971"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/score/ScoreTypography.java",
+      "sha256": "81baefe89da0680573b2a7bc3000347204773ced5172c6dcc29b4d821139681e"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/screens/GameTitleLayout.java",
+      "sha256": "dce7747fd88c779f0bb19eaa13c402cb5c5b2ffd1b7269daf9474e2f2f472841"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/seat/PlayerSeatMetrics.java",
+      "sha256": "f4ad6832be20680affaba5a11354479e38c9e09a1e40f20fabfc571cbf8294cf"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/seat/SeatContent.java",
+      "sha256": "3caa63659c5e173670116ba4d8b05bb59b71114e7afa1fd519dc8fc9ffc21778"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/seat/SeatFactLayout.java",
+      "sha256": "8a8e99f4a995ab17ab33ffc7a84074a0388fe5f338221c3c3cee7e7577109ab0"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/seat/SeatTypography.java",
+      "sha256": "3e046c8a2fc3fb5cad2461c49aefdfacc95e64f16a2b457d20dee347e0ab2afd"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/table/PlayedCardContent.java",
+      "sha256": "86760b35358ad567c85007f86fc478b46792911c08edc8c0acb84961040c76a3"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/table/PlayedCardMetrics.java",
+      "sha256": "98799cd6520aeb8d4b2895cb0caa2ca6c538a13b46673c61f66900da77e4aa63"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/table/PlayedCardStyle.java",
+      "sha256": "b0d25c7d8582f07278bf498b6d2b6a056f28d81a0a6505ecb6c2872fe4d9bbf7"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/table/ScoreGridStyle.java",
+      "sha256": "4c9df2f361193ee44c2f35d878319bdb8cbe0fe47373645d9bc463b632cc6dd9"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/table/TableGeometry.java",
+      "sha256": "6832e888dd4e90f1ba9cd75b8a88c006fb8839e0ba312a0a65dfb1e1374aa41a"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/table/TableSeatLayout.java",
+      "sha256": "55c67c86c795c5b7b79974fb79d60ae56774610b08846e29edefc6ee9e666f9d"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/table/TableSizing.java",
+      "sha256": "975a6403bd2895b3c65a73c2e8ca2345f6293c4734840c959b34b292935f7b76"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/table/TableViewportPolicy.java",
+      "sha256": "c9cd138d5a28b636bcca2c5c98510d0368f28864be5bd16f2d2598353bcc0318"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/table/trump/TrumpTileMetrics.java",
+      "sha256": "9d46d105c5c4bfc5147a482a1b4171a7bd688b01e090edec9b2f5479dc76a789"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/theme/TableColors.java",
+      "sha256": "6371dc3e28e67803f701167833fef0e0187719d10007b7f8aedf395d079435e6"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/turn/TurnPacing.java",
+      "sha256": "f73c6c36846ca006b50bc05c689311ee0c18e8de51acebe79a0b1804ca089f47"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/test/resources/card-typography.tsv",
+      "sha256": "f279e760e52f6f1440fcc16b96961e47506d6e033795755ad7c5551001f23aaf"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/test/resources/hand-feedback.tsv",
+      "sha256": "ce034e2134716ef12a561046ed3fc318459f72ab48a6d335c5701b9ed2f5e94e"
+    },
+    {
+      "path": "whist-lab-app/card-table-names/src/main/java/ro/cardtable/names/PlayerNames.java",
+      "sha256": "6d36ccebafdd6a4c048336d9152e0affd6d31cf6816b14e51dd00fba76c5edce"
+    }
+  ],
+  "files": [
+    {
+      "path": "atf-ui-browser-0.7.jar",
+      "bytes": 565944,
+      "sha256": "6b4329df240bc47721049a511a651ab56e74474e7ce09ea7a5f312f539ed5f21"
+    },
+    {
+      "path": "atf-ui-browser-0.7.jar.sha256",
+      "bytes": 65,
+      "sha256": "ec15a134571c02547c6fd2868f5d7c9b0c4b083e1dd62a163d2d2af5261da5a3"
+    },
+    {
+      "path": "atf-ui-browser-0.7-tests.jar",
+      "bytes": 65057,
+      "sha256": "11f64d70a760811aaea360e9abc542e12ffe1ff9dea1dbbc628c086f96c13847"
+    },
+    {
+      "path": "atf-ui-browser-0.7-tests.jar.sha256",
+      "bytes": 65,
+      "sha256": "6fdd6d69e2fb6c1530e4ce11cfd3e270d2495978d13f652247eaab3f24c095d0"
+    }
+  ]
+}

@@ -6,43 +6,66 @@ Selecția focalizată reduce volumul de analiză la jocurile care aduc lecții d
 
 ## Mecanisme și stadiu
 
-Selecția datelor pentru analiză are mecanisme distincte, cu statut explicit:
-
-| Mecanism | Implementare și limită |
-|---|---|
-| Corpus activ | [whist-active-corpus](../../whist-lab-app/ai-lab/tools/corpus/whist-active-corpus.mjs): deduplicare a urmelor, origini protejate, acoperire ponderată prin raritate și schimburi cu progres strict, în bugetul declarat. |
-| Exemple de diagnostic | [whist-casebook](../../whist-lab-app/ai-lab/tools/corpus/whist-casebook.mjs): selectează câștiguri și regresii pe familie, plus erori de contract pe mărimea mâinii; din partidele alese extrage primele observații eligibile ale actorului după mărime și tipul deciziei. |
-| Subset focalizat după categorii | [Selectorul focalizat](../../whist-lab-app/ai-lab/tools/corpus/whist-corpus-focus.mjs) verifică un subset al manifestului de dezvoltare declarat, impune acoperirea minimă pentru fiecare lecție și consultă registrul de evaluare. |
+| Mecanism | Rol |
+| --- | --- |
+| [Corpus activ](../../whist-lab-app/ai-lab/tools/corpus/whist-active-corpus.mjs) | Deduplică urmele, păstrează originile protejate și prioritizează lecțiile rare în limita bugetului corpusului. |
+| [Casebook](../../whist-lab-app/ai-lab/tools/corpus/whist-casebook.mjs) | Selectează câștiguri, regresii și erori mari de licitare pentru a ilustra decizii după mărimea mâinii. |
+| [Selector focalizat](../../whist-lab-app/ai-lab/tools/corpus/whist-corpus-focus.mjs) | Extrage din corpusul activ sigilat un subset care acoperă pragurile declarate pentru lecții. |
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":36,"padding":8,"diagramPadding":16}}}%%
 flowchart LR
-    ARCH[Partide development] -->|curatează| ACTIVE[Manifest activ]
-    RUN[Invocări development] -->|selectează motive| CASE[Casebook]
-    ARCH -->|furnizează partidele| CASE
-    CASE -->|proiectează| OBS[Observații publice]
+    GAMES["Partide de<br/>dezvoltare"] -->|trec prin curator în| ACTIVE["Manifest activ<br/>sigilat"]
+    ACTIVE -->|ancorează| FOCUS{"Selector<br/>focalizat"}
+    RULES["Criterii și<br/>registru"] -->|impun limite| FOCUS
+    FOCUS -->|publică| SUBSET["Subset și<br/>acoperire"]
+    FOCUS -->|respinge| REFUSAL["Publicare<br/>oprită"]
+    GAMES -->|furnizează partide| CASE["Casebook"]
+    RUNS["Rulări de<br/>dezvoltare"] -->|furnizează rezultate| CASE
+    CASE -->|extrage| OBS["Observații<br/>publice"]
 ```
 
 <details>
-<summary><strong>Legendă: varietatea datelor și corectitudinea deciziei</strong></summary>
+<summary><strong>Legendă — traseele datelor și publicarea</strong></summary>
 
-- Curatorul produce corpusul activ, iar casebook-ul consumă separat invocări și partide de dezvoltare declarate.
-- Ambele păstrează proveniența; categoriile și exemplele extrase nu sunt acoperire de cod și nu etichetează o acțiune drept optimă.
+- Casebook-ul asociază rulările de dezvoltare încheiate cu partidele lor și păstrează observațiile publice ale actorului pentru analiză.
+- Criteriile stabilesc pragurile lecțiilor. Registrul admite seedurile de dezvoltare, iar selectorul publică după atingerea fiecărui prag.
+- Rezultatele păstrează identitatea surselor. Un exemplu intră în suita de regresie după verificarea independentă a așteptării.
 
 </details>
 
 ## Selectarea unui subset după categorii
 
-Furnizați SHA-256 pentru `manifest.json` părinte, criteriile JSON și un director de ieșire nou. Selectorul folosește spațiul de distribuții pentru Whist românesc la patru jucători. Fiecare criteriu declară `lesson` și `minimumGames`, calculate pe distribuții cu seed distinct și urme deduplicate.
+Selectorul folosește spațiul de distribuții pentru Whist românesc la patru jucători.
+
+| Argument | Contract |
+| --- | --- |
+| `<active-folder>` | Corpusul activ de dezvoltare și fișierul său `manifest.json` sigilat. |
+| `<manifest-sha256>` | SHA-256 al manifestului părinte. |
+| `criteria.json` | Valori `lesson` distincte și un `minimumGames` întreg pozitiv pentru fiecare. |
+| `<fresh-output>` | Calea unui director care încă nu există. |
 
 ```text
 node whist-lab-app/ai-lab/tools/corpus/whist-corpus-cli.mjs focus <active-folder> <manifest-sha256> <criteria.json> <fresh-output>
 ```
 
-De exemplu, `{"schemaVersion":1,"criteria":[{"lesson":"independent/2/exact/zero/void","minimumGames":1}]}` cere o distribuție eligibilă pentru acea lecție.
+<details>
+<summary>Exemplu de criteriu pentru o distribuție eligibilă</summary>
 
-Selectorul citește seedul și numărul de jucători din manifestul părinte sigilat înainte să deschidă jocurile. Regenerați manifestele vechi care nu conțin aceste câmpuri cu [utilitarul pentru corpusul activ](../../whist-lab-app/ai-lab/tools/corpus/whist-active-corpus.mjs).
+```json
+{
+  "schemaVersion": 1,
+  "criteria": [{ "lesson": "independent/2/exact/zero/void", "minimumGames": 1 }]
+}
+```
 
-Selectorul verifică inventarul de dezvoltare și octeții jocurilor față de manifestul părinte. Consultă registrul comun de evaluare și refuză loturile rezervate sau acoperirea insuficientă înainte de publicare. Rezultatul păstrează octeții jocurilor selectate, hashurile pentru manifestul părinte, criterii și registru, precum și acoperirea măsurată.
+</details>
+
+### Admitere și publicare
+
+- Verifică hashul manifestului părinte și octeții jocurilor. Manifestul consemnează seedul și numărul de jucători. Regenerează manifestele vechi cu [utilitarul pentru corpusul activ](../../whist-lab-app/ai-lab/tools/corpus/whist-active-corpus.mjs).
+- Folosește registrul de evaluare pentru a exclude seedurile rezervate. Numără seeduri și urme distincte pentru fiecare lecție. Acoperirea insuficientă oprește publicarea.
+- Publică octeții originali ai jocurilor selectate, acoperirea și hashurile manifestului părinte, criteriilor și registrului.
 
 [Calificarea selectorului focalizat](../../release/whist-focus-selection/README.md)
 

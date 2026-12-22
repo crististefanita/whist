@@ -2,7 +2,7 @@
 
 ## Pe scurt
 
-Registrul urmărește acceptanța APK și Chrome pe același dispozitiv și verificările rămase pentru adoptarea în alți consumatori. [Documentația adaptorului](../../../atf-ui-browser/README.md) · [Planul comun de afișaj](../../testing/ATF_TestingGuide.md#ui-three-module-plan)
+Registrul urmărește ce rămâne de calificat pentru APK și Chrome pe același dispozitiv. [Documentația adaptorului](../../../atf-ui-browser/README.md) · [Planul comun de afișaj](../../testing/ATF_TestingGuide.md#ui-three-module-plan)
 
 ## Calificarea pe același dispozitiv
 
@@ -13,14 +13,6 @@ Registrul urmărește acceptanța APK și Chrome pe același dispozitiv și veri
 ### Dovezi pereche pentru WEB-07 pe API 28
 
 Califică proba WEB-07 rămasă pe API 28, urmând [procedura de comparație APK și Chrome](../../platform/ATF_BrowserPresentation.md#paired-device-evidence). Păstrează capturile originale pentru verificările funcționale cu text mărit în RO/EN.
-
-## Adoptarea pachetului comun
-
-| ID | Lucrare rămasă | Criteriu de închidere |
-|---|---|---|
-| WEB-15 | Calificarea următoarei perechi imuabile de JAR-uri de rulare și de test. | Verifică perechea față de manifestul producătorului în fiecare consumator. Verifică identitatea artefactului Android asociat înainte și după probe. |
-
-Dovezile verificărilor încheiate. [Whist Web pe profilul standard](../../../release/whist-web-acceptance/README.md) · [Hold’em Web 0.5](../../../release/web-holdem-pinned-adoption/README.md) · [Rentz Web 0.6](../../../release/web-rentz-pinned-adoption/README.md)
 
 ## WEB-16 Suprafața de joc responsivă și tipografia meniurilor
 
