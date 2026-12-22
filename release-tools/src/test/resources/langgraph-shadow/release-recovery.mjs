@@ -3,7 +3,7 @@ import { lstat, realpath, rename } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
-import { publishCheckpoint, readCheckpointIdentity } from './checkpoint.mjs';
+import { publishCheckpoint, readCheckpointEnvelope, readCheckpointIdentity } from './checkpoint.mjs';
 import { assertExternalRunRoot, releaseRecoveryInputs, runReleaseStage, verifyReleaseStageReceipt } from './release-recovery-inputs.mjs';
 import { runSupervisedWorker } from './release-recovery-supervision.mjs';
 
@@ -54,6 +54,39 @@ async function runDeterministic({ pending, dispatch }) {
   for (const stage of pending) await dispatch(stage);
 }
 
+const releaseFlowKind = 'WHIST_LANGGRAPH_RELEASE_FLOW';
+
+async function readReleasePrefix(root, runId, runSha256) {
+  const receipts = [];
+  const receiptBinding = stage => ({ runId, stage, previousSha256: receipts.at(-1)?.sha256 ?? runSha256 });
+  const readAccepted = async (stage, file, verifiedOutcome) => {
+    const { tuple: { outcome, elapsedMs }, sha256 } = await readCheckpointIdentity(file, receiptBinding(stage));
+    validateStage(stage, outcome, receipts[1]?.outcome);
+    if (!Number.isFinite(elapsedMs) || elapsedMs < 0) throw new Error('RELEASE_RECOVERY_STAGE_TIME');
+    if (verifiedOutcome !== undefined && !isDeepStrictEqual(outcome, verifiedOutcome)) throw new Error('RELEASE_RECOVERY_SEALED_OUTCOME_DIFFERS');
+    receipts.push({ stage, outcome, elapsedMs, sha256 });
+  };
+  for (const [index, stage] of stages.entries()) {
+    const file = join(root, stageFilename(index, stage));
+    if (!await exists(file)) continue;
+    if (receipts.length !== index) throw new Error('RELEASE_RECOVERY_RECEIPT_GAP');
+    await readAccepted(stage, file);
+  }
+  return { receipts, receiptBinding, readAccepted };
+}
+
+export async function shouldPrefetchResumeGraph({ root, stopAfter, publishCompletion }, pilotBinding) {
+  if (publishCompletion || (stopAfter !== undefined && !stages.slice(0, -1).includes(stopAfter))) return false;
+  const end = stopAfter === undefined ? stages.length : stages.indexOf(stopAfter) + 1;
+  if (await exists(join(root, stageFilename(end - 1, stages[end - 1])))) return false;
+  const { binding, tuple, sha256 } = await readCheckpointEnvelope(join(root, 'run.json'));
+  if (binding?.kind !== releaseFlowKind || binding.root !== root || binding.coordinator !== undefined
+      || !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(tuple?.runId ?? '')
+      || Object.entries(pilotBinding).some(([key, value]) => !isDeepStrictEqual(binding.binding?.[key], value))) return false;
+  const { receipts } = await readReleasePrefix(root, tuple.runId, sha256);
+  return receipts.length < end;
+}
+
 export async function executeReleaseFlow({ root, binding, resume = false, stopAfter, publishCompletion = false,
   deterministic = false, execute,
   verifyReceipt = async () => {}, graphRunner = runLangGraph }) {
@@ -62,7 +95,7 @@ export async function executeReleaseFlow({ root, binding, resume = false, stopAf
   if (stopAfter !== undefined && !stages.slice(0, -1).includes(stopAfter)) throw new Error('RELEASE_RECOVERY_STOP_BOUNDARY');
   if (publishCompletion && (!resume || stopAfter !== undefined)) throw new Error('RELEASE_RECOVERY_COMPLETION_REQUIRES_REPLAY');
   const runFile = join(root, 'run.json');
-  const runBinding = { kind: 'WHIST_LANGGRAPH_RELEASE_FLOW', root, binding };
+  const runBinding = { kind: releaseFlowKind, root, binding };
   if (deterministic) runBinding.coordinator = 'deterministic';
   const initialized = await exists(runFile);
   if (resume && !initialized) throw new Error('RELEASE_RECOVERY_RUN_REQUIRED');
@@ -75,23 +108,7 @@ export async function executeReleaseFlow({ root, binding, resume = false, stopAf
     await publishCheckpoint(runFile, runBinding, { runId: randomUUID() });
   }
   const { tuple: { runId }, sha256: runSha256 } = await readCheckpointIdentity(runFile, runBinding);
-  const receipts = [];
-  let previousSha256 = runSha256;
-  const receiptBinding = stage => ({ runId, stage, previousSha256 });
-  const readAccepted = async (stage, file, verifiedOutcome) => {
-    const { tuple: { outcome, elapsedMs }, sha256 } = await readCheckpointIdentity(file, receiptBinding(stage));
-    validateStage(stage, outcome, receipts[1]?.outcome);
-    if (!Number.isFinite(elapsedMs) || elapsedMs < 0) throw new Error('RELEASE_RECOVERY_STAGE_TIME');
-    if (verifiedOutcome !== undefined && !isDeepStrictEqual(outcome, verifiedOutcome)) throw new Error('RELEASE_RECOVERY_SEALED_OUTCOME_DIFFERS');
-    receipts.push({ stage, outcome, elapsedMs, sha256 });
-    previousSha256 = sha256;
-  };
-  for (const [index, stage] of stages.entries()) {
-    const file = join(root, stageFilename(index, stage));
-    if (!await exists(file)) continue;
-    if (receipts.length !== index) throw new Error('RELEASE_RECOVERY_RECEIPT_GAP');
-    await readAccepted(stage, file);
-  }
+  const { receipts, receiptBinding, readAccepted } = await readReleasePrefix(root, runId, runSha256);
   const reused = receipts.map(row => row.stage);
   const end = stopAfter === undefined ? stages.length : stages.indexOf(stopAfter) + 1;
   if (stopAfter && end < reused.length) throw new Error('RELEASE_RECOVERY_STOP_ALREADY_ACCEPTED');
@@ -123,7 +140,7 @@ export async function executeReleaseFlow({ root, binding, resume = false, stopAf
     verdict: receipts[1]?.outcome.verdict ?? null };
   if (publishCompletion) {
     const file = join(root, 'completed-replay.json');
-    const completionBinding = { kind: 'WHIST_LANGGRAPH_COMPLETED_REPLAY', runId, lastReceiptSha256: previousSha256 };
+    const completionBinding = { kind: 'WHIST_LANGGRAPH_COMPLETED_REPLAY', runId, lastReceiptSha256: receipts.at(-1).sha256 };
     if (!await exists(file)) {
       try {
         await publishCheckpoint(file, completionBinding, result);
@@ -172,14 +189,25 @@ async function main(args, script) {
   let graphPreparation;
   let graphStartup;
   const prepareGraph = () => {
-    const started = performance.now();
-    graphPreparation = importLangGraph().then(sdk => ({ sdk, elapsedMs: performance.now() - started }));
-    // Report import failure at dispatch, after input admission has resolved.
-    graphPreparation.catch(() => {});
+    if (!graphPreparation) {
+      const started = performance.now();
+      graphPreparation = importLangGraph().then(sdk => ({ sdk, elapsedMs: performance.now() - started }));
+      // Report import failure at dispatch, after input admission has resolved.
+      graphPreparation.catch(() => {});
+    }
     return graphPreparation;
   };
-  const prefetch = options.deterministic || options.resume ? undefined : prepareGraph;
-  const inputs = await releaseRecoveryInputs(options, prefetch);
+  const prefetch = (root, pilotBinding) => {
+    if (!options.resume) {
+      prepareGraph();
+      return;
+    }
+    // A speculative import leaves authoritative input and receipt validation to the flow.
+    shouldPrefetchResumeGraph({ ...options, root }, pilotBinding).then(pending => {
+      if (pending) prepareGraph();
+    }, () => {});
+  };
+  const inputs = await releaseRecoveryInputs(options, options.deterministic ? undefined : prefetch);
   const inputAdmissionMs = performance.now() - started;
   const result = await executeReleaseFlow({ ...options, root: inputs.root, binding: inputs.binding,
     execute: stage => runReleaseStage(inputs, stage),

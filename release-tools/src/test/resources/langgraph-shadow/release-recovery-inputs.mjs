@@ -129,8 +129,10 @@ export async function releaseRecoveryInputs(options, onPilotVerified) {
     if (observed !== await hashFile(join(project, pilotDirectory, name))) throw new Error('RELEASE_RECOVERY_PILOT_DIFFERS');
     return observed;
   }));
-  onPilotVerified?.();
   const maven = options.maven ?? 'mvn';
+  const pilotBinding = { project, candidate, source, plan, retention: retention ?? null,
+    projectCommit, projectRefs, projectOriginSha256, pilot, nodeVersion: process.version, maven };
+  onPilotVerified?.(root, pilotBinding);
   const planInCandidate = inside(candidate, plan);
   const [candidateFiles, sourceFiles, externalPlanSha256, retentionSha256, launcherSha256, mavenSha256] = await Promise.all([
     inventory(candidate), inventory(source), planInCandidate ? null : hashFile(plan),
@@ -143,9 +145,8 @@ export async function releaseRecoveryInputs(options, onPilotVerified) {
   if (!manifestSha256 || !planSha256) throw new Error('RELEASE_RECOVERY_INVENTORY_MEMBER');
   const candidateSha256 = sha256Of(JSON.stringify(candidateFiles));
   const sourceSha256 = sha256Of(JSON.stringify(sourceFiles));
-  const binding = { project, candidate, source, plan, retention: retention ?? null, projectCommit, projectRefs, projectOriginSha256,
-    candidateSha256, sourceSha256, manifestSha256, planSha256, retentionSha256, launcherSha256, pilot,
-    nodeVersion: process.version, maven, mavenSha256 };
+  const binding = { ...pilotBinding, candidateSha256, sourceSha256, manifestSha256, planSha256,
+    retentionSha256, launcherSha256, mavenSha256 };
   return { ...binding, root, binding, verdict: join(root, 'verdict.json') };
 }
 

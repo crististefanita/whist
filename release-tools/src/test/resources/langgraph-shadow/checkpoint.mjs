@@ -87,7 +87,7 @@ export async function readCheckpoint(path, expectedBinding) {
     return (await readCheckpointIdentity(path, expectedBinding)).tuple;
 }
 
-export async function readCheckpointIdentity(path, expectedBinding) {
+export async function readCheckpointEnvelope(path) {
     const file = await checkpointPath(path);
     if (!(await lstat(file)).isFile()) throw new Error('Expected a regular shadow checkpoint file.');
     let bytes;
@@ -103,8 +103,13 @@ export async function readCheckpointIdentity(path, expectedBinding) {
     } catch (error) {
         throw new Error('Invalid shadow checkpoint.', { cause: error });
     }
-    if (!isDeepStrictEqual(payload?.binding, expectedBinding)) {
+    return { binding: payload?.binding, tuple: payload?.tuple, sha256: sha256Of(bytes) };
+}
+
+export async function readCheckpointIdentity(path, expectedBinding) {
+    const { binding, tuple, sha256 } = await readCheckpointEnvelope(path);
+    if (!isDeepStrictEqual(binding, expectedBinding)) {
         throw new Error('The shadow checkpoint belongs to different inputs or pilot code.');
     }
-    return { tuple: payload.tuple, sha256: sha256Of(bytes) };
+    return { tuple, sha256 };
 }
