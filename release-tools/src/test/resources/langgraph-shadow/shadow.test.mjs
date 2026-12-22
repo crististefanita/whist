@@ -43,6 +43,11 @@ test('release identity binds the manifest and enclosed plan to the same candidat
   await writeFile(plan, '{"plan":"inside"}');
   await writeFile(external, '{"plan":"outside"}');
   await writeFile(join(source, 'fixture.txt'), 'controlled source');
+  const largeBytes = Buffer.alloc(512 * 1024 + 17, 0x31);
+  largeBytes.fill(0x5b, 256 * 1024);
+  largeBytes[largeBytes.length - 1] = 0xfe;
+  await writeFile(join(candidate, 'reports', 'large.bin'), largeBytes);
+  await writeFile(join(source, 'large.bin'), largeBytes);
   const sha256 = value => createHash('sha256').update(value).digest('hex');
   const binding = async file => (await releaseRecoveryInputs({ root, project, candidate, source, plan: file })).binding;
   const manifestSha256 = sha256(await readFile(manifest));
@@ -53,7 +58,12 @@ test('release identity binds the manifest and enclosed plan to the same candidat
   assert.equal(first.projectOriginSha256, sha256('https://example.invalid/prepared-editions'));
   assert.equal(first.candidateSha256, sha256(JSON.stringify([
     ['release-validation.json', manifestSha256],
+    ['reports/large.bin', sha256(largeBytes)],
     ['reports/qualification-plan.json', planSha256]
+  ])));
+  assert.equal(first.sourceSha256, sha256(JSON.stringify([
+    ['fixture.txt', sha256('controlled source')],
+    ['large.bin', sha256(largeBytes)]
   ])));
   const outside = await binding(external);
   assert.equal(outside.candidateSha256, first.candidateSha256);

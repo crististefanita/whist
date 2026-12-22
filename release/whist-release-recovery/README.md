@@ -209,3 +209,53 @@ Diferențele în același mod scad timpul primei rulări din timpul celei următ
 O pereche din trei s-a încadrat în limita de 5%. Verdictul a rămas BLOCKED cu DIFF_SCOPE. Rămân de calificat gazdele reprezentative și timpul median de recuperare.
 
 - [Recipisa variației evaluatorului comun și a fluxului integral](evidence/blocked-common-evaluator-variation.json)
+
+<a id="blocked-repeated-source-evaluation"></a>
+
+## Evaluarea repetată a sursei pe BLOCKED
+
+După câte o încălzire integrală în fiecare mod, perechea inversată, controlul direct și repetarea inversă au folosit același dosar sigilat pe o singură gazdă Windows.
+
+```mermaid
+flowchart LR
+    D["Determinist"] -->|leagă| I["Legarea intrărilor"]
+    L["LangGraph"] -->|leagă| I
+    I -->|furnizează dosarul| E["Evaluator comun"]
+    E -->|verifică sursa| S["Instantaneu sursă"]
+    S -->|furnizează instantaneul verificat| C["Clasificarea diferențelor"]
+```
+
+<details>
+<summary><strong>Legendă — legarea intrărilor și evaluarea sursei</strong></summary>
+
+- D desemnează modul determinist, iar L desemnează LangGraph. Legarea intrărilor amprentează separat candidatul și sursa, în blocuri de 256 KiB.
+- Verificarea instantaneului măsoară separat manifestul, fișierele și inventarul independent. Clasificarea refolosește calculul pentru aceeași pereche de surse dintr-o comparație și păstrează decizia fiecărui grup.
+- Limita de 5% folosește durata integrală. Etapele comune și comparațiile în același mod arată variația observată în această serie.
+
+</details>
+
+| Ordine | Total D | Total L | Diferență | Evaluator D / L | În limita de 5% |
+| --- | ---: | ---: | ---: | ---: | --- |
+| L → D | 131,0 s | 264,6 s | +102,02% | 57,4 s / 103,8 s | Nu |
+| D → L | 105,6 s | 97,7 s | -7,50% | 45,7 s / 40,5 s | Da |
+| L → D repetată | 79,1 s | 68,5 s | -13,40% | 38,9 s / 31,0 s | Da |
+
+| Prima pereche inversată | Determinist | LangGraph |
+| --- | ---: | ---: |
+| Manifestul sursei | 0,0 s | 0,0 s |
+| Fișierele sursei | 19,2 s | 21,5 s |
+| Inventarul independent | 0,5 s | 4,0 s |
+| Calculul diferențelor | 6,1 s | 12,6 s |
+
+Fiecare diferență scade durata rulării precedente din durata următoarei rulări în același mod.
+
+| Mod consecutiv | Diferență integrală | Diferență evaluator | Diferență instantaneu |
+| --- | ---: | ---: | ---: |
+| Determinist | -25,3 s | -11,7 s | -8,1 s |
+| LangGraph | -29,2 s | -9,5 s | -2,7 s |
+
+Două perechi din trei s-au încadrat în limita de 5%. Toate rulările au dat BLOCKED cu DIFF_SCOPE. Rămân de calificat gazdele reprezentative și timpul median de recuperare.
+
+Curățarea profilului Android și o verificare anonimă în browser au coincis cu prima pereche inversată. Timpii reflectă activitatea observată pe această gazdă.
+
+- [Recipisa duratei integrale și a verificărilor comune](evidence/blocked-repeated-source-evaluation.json)

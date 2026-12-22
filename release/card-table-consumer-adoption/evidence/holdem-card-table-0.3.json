@@ -1,0 +1,258 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "criterion": "UIX06 Hold’em Card Table 0.3 pinned dependency identity",
+  "feedbackRefs": {
+    "main": "ec11f9835838658ff9c67d37b780bc6c3bed349f",
+    "main_RO": "82c1e162175db824b8585ccad8c1b1161dc9405e"
+  },
+  "sourceAuthority": {
+    "holdem": {
+      "repository": "https://github.com/crististefanita/atf_j6",
+      "publishedRef": "refs/heads/main",
+      "commit": "f5cace3d9e9bb43a800d984a6e84243507a0f52d",
+      "adoptionCommit": "35addb7267ddc444c6900aae926b42a5a62a1105",
+      "files": [
+        {
+          "commit": "f5cace3d9e9bb43a800d984a6e84243507a0f52d",
+          "path": "holdem-android/app/build.gradle",
+          "blob": "64bb774c513cc4e73d5079b5b70f1e2051176778",
+          "bytes": 8960,
+          "sha256": "22f6c452fdf27863f03e04babb69b0dc29d84b9476c4c5e59fa05cfd4e26103e"
+        },
+        {
+          "commit": "f5cace3d9e9bb43a800d984a6e84243507a0f52d",
+          "path": "holdem-android/settings.gradle",
+          "blob": "a0e5a90af6e96589c8609f7cff0acd032a07869a",
+          "bytes": 461,
+          "sha256": "3241f7e8bb40a7d462f7dfc59c5afe867e927b0a37b799e44de5cf0f63184d22"
+        },
+        {
+          "commit": "f5cace3d9e9bb43a800d984a6e84243507a0f52d",
+          "path": "holdem-android/ui-library/provenance.json",
+          "blob": "46bb7b4ef07b6cf1acb4f4f763d0377ffb1be561",
+          "bytes": 2874,
+          "sha256": "04f5c49934c4f751644fec6f144e766b4a46da57b94e967817e1b87335661476"
+        },
+        {
+          "commit": "f5cace3d9e9bb43a800d984a6e84243507a0f52d",
+          "path": "holdem-android/ui-library/ro/cardtable/card-table-ui/0.3/card-ui-build.json",
+          "blob": "a223a8ccac96445e96d8a32abd62d3ec7346e21d",
+          "bytes": 17755,
+          "sha256": "1072e9278974d95d252742dc21975b38d020cbee651d423ae39289b7e35c8b86"
+        }
+      ]
+    },
+    "whist": {
+      "repository": "https://github.com/crististefanita/whist",
+      "commit": "5d41b45b40c11dad541ac2fd46df8c38c4b21cb7",
+      "sourceStatus": "INPUT_MISMATCH",
+      "productionInputs": 81,
+      "matchingInputs": 78,
+      "mismatches": [
+        {
+          "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/score/ScoreHistoryView.java",
+          "blob": "057c0188ffbcf12cfcb106b65682ac5e1239c51d",
+          "manifestSha256": "9db7c61500da317112c83f49855951b7fe9255c0c7db62fba42ebb254b784de6",
+          "blobSha256": "20ad6da95e66ff7ec0b7c5fbf94656bb853d3468e787e7975f6e85bee88d9bcd",
+          "materialization": null,
+          "lfSha256": "20ad6da95e66ff7ec0b7c5fbf94656bb853d3468e787e7975f6e85bee88d9bcd",
+          "crlfSha256": "35e8f481e918382b8ec6ea55bd5b7febc69341755f3888583d127e17d5bcbe32"
+        },
+        {
+          "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/score/ScoreTableView.java",
+          "blob": "72c0fbdd63b24f58e616572bf265dc220df3e8b3",
+          "manifestSha256": "6a8c8afba63f36d75193d4fe5af56982e6c6322f6776118a2f2caa4d3156e8a4",
+          "blobSha256": "ea8029fa8f7db4387d1147f4b0981a073cc09dbbb251418ae7e0cfa14b7d53c3",
+          "materialization": null,
+          "lfSha256": "ea8029fa8f7db4387d1147f4b0981a073cc09dbbb251418ae7e0cfa14b7d53c3",
+          "crlfSha256": "8bf9047fd33bd4e1b73d27353b47f49eb88c77807b0791ac703df634d9f76fe5"
+        },
+        {
+          "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/score/HistoryContent.java",
+          "blob": "629332a896ded37a4c72b026f90b030a1c0cb25c",
+          "manifestSha256": "a1a1ebf781d4cca70fc218ec84c2e1ef1dd166a3097834bfa0b78246cdfc61af",
+          "blobSha256": "1d607878498fd8d151b4f943354714d0345384d9eb45b55e4bc961c703d983ab",
+          "materialization": null,
+          "lfSha256": "1d607878498fd8d151b4f943354714d0345384d9eb45b55e4bc961c703d983ab",
+          "crlfSha256": "c804f977bf7229d22808cc2594ab335bd3bcdfcd327da748afda79b41d4574b4"
+        }
+      ],
+      "sourceManifestSha256": "3d15fa2661ec45073c5dfc22971e5f61727f04ece0af872582b6a62f27577ea6"
+    },
+    "rentz": {
+      "repository": "https://github.com/crististefanita/rentz",
+      "release": "v0.36.6",
+      "commit": "4dc520892198d150f86f3d3b5a8fb3c7e5ac5db3",
+      "files": [
+        {
+          "commit": "4dc520892198d150f86f3d3b5a8fb3c7e5ac5db3",
+          "path": "rentz-lab-app/ui-library/provenance.json",
+          "blob": "79d52beb76d3cf6c594c1df2219ac89b6c6ae83d",
+          "bytes": 3041,
+          "sha256": "eec10b298573cc0eae4a249b61d0aa419bb20fbe2b84f551e4f20baaf951e604"
+        },
+        {
+          "commit": "4dc520892198d150f86f3d3b5a8fb3c7e5ac5db3",
+          "path": "rentz-lab-app/ui-library/ro/cardtable/card-table-ui/0.3/card-ui-build.json",
+          "blob": "a223a8ccac96445e96d8a32abd62d3ec7346e21d",
+          "bytes": 17755,
+          "sha256": "1072e9278974d95d252742dc21975b38d020cbee651d423ae39289b7e35c8b86"
+        }
+      ],
+      "priorNativeProof": {
+        "commit": "ec11f9835838658ff9c67d37b780bc6c3bed349f",
+        "path": "release/rentz-native-table-acceptance/evidence/header-autogame.json",
+        "blob": "f053251fdf4da4b02a5483b0152d101cb438124b",
+        "bytes": 16381,
+        "sha256": "f7357ddc5f056c3f62ddedf427310a44a2f8cdd2a434462c574600a6a82901d2"
+      }
+    }
+  },
+  "coordinates": [
+    "ro.cardtable:card-table-ui:0.3",
+    "ro.cardtable:card-table-core:0.3",
+    "ro.cardtable:card-table-names:0.1.0"
+  ],
+  "pinnedAar": {
+    "path": "ro/cardtable/card-table-ui/0.3/card-table-ui-0.3.aar",
+    "sha256": "0e338de4f0625439ab10d742b8ef3349d081e3106bcd5132d1f6d8e4a5120fb4",
+    "bytes": 95564,
+    "blob": "a2c669804c167254c70258712189e86077daec83"
+  },
+  "artifacts": [
+    {
+      "path": "ro/cardtable/card-table-ui/0.3/card-table-ui-0.3.aar",
+      "sha256": "0e338de4f0625439ab10d742b8ef3349d081e3106bcd5132d1f6d8e4a5120fb4",
+      "bytes": 95564,
+      "blob": "a2c669804c167254c70258712189e86077daec83"
+    },
+    {
+      "path": "ro/cardtable/card-table-ui/0.3/card-table-ui-0.3.pom",
+      "sha256": "603d6bb1fb22af5e190c2c06b6cb61ac7089a61f775b28e6bade6bbffcc1b2c9",
+      "bytes": 1320,
+      "blob": "69e41ce258461baf926b8637576cf6327d228738"
+    },
+    {
+      "path": "ro/cardtable/card-table-ui/0.3/card-table-ui-0.3.module",
+      "sha256": "531d4ebfe4f675c17adc611e2d39a7d1286375141da98539a0f31c4b6ea6f673",
+      "bytes": 3399,
+      "blob": "62717571b88a5d5434c6f28ee86639d74faca7fb"
+    },
+    {
+      "path": "ro/cardtable/card-table-ui/0.3/card-table-ui-0.3-sources.jar",
+      "sha256": "773c5b89da09c387f9016e9dae0086875d8f312bfda7b68b847f89397d70db63",
+      "bytes": 39454,
+      "blob": "aea96b9d92a37bcea1b5b9eac728337ed3405f2c"
+    },
+    {
+      "path": "ro/cardtable/card-table-core/0.3/card-table-core-0.3.jar",
+      "sha256": "54e39de0015d0af63b72bfbb7a99139930e59591abf6b9ac099c9c4f956b34fc",
+      "bytes": 99937,
+      "blob": "ab8e526d9d081d3cde3a4bd10ac1891761514380"
+    },
+    {
+      "path": "ro/cardtable/card-table-core/0.3/card-table-core-0.3.pom",
+      "sha256": "bb412bcdcdf698f4abbe3512fe85f267bbd860ef64682366a6b6949f4619e781",
+      "bytes": 769,
+      "blob": "40255312f5880aef4bb58baaf9612c5fc91322df"
+    },
+    {
+      "path": "ro/cardtable/card-table-core/0.3/card-table-core-0.3.module",
+      "sha256": "8ea663c2fb9711db29b87929188b0295f58b93216e4b0b132251847339a97bbe",
+      "bytes": 5106,
+      "blob": "0ef20d1b0d88553fdbe9db6f72d33d12986f81a8"
+    },
+    {
+      "path": "ro/cardtable/card-table-core/0.3/card-table-core-0.3-sources.jar",
+      "sha256": "d24ec4ab25d13350f0edbdcdc204293efae960d72b1fe18959ab71c4230a3987",
+      "bytes": 32374,
+      "blob": "51272ecbfb1847af59624f59d0efa22a5e08d5e4"
+    },
+    {
+      "path": "ro/cardtable/card-table-core/0.3/card-table-core-0.3-test-fixtures.jar",
+      "sha256": "9297e80204394777a64dd74266b8f702d3a2dc43ce86fed3ae38ce6db9898b0b",
+      "bytes": 7364,
+      "blob": "43932dd6734e2b65f9f99133ee02933199b3b2d4"
+    },
+    {
+      "path": "ro/cardtable/card-table-names/0.1.0/card-table-names-0.1.0.jar",
+      "sha256": "1706c80fcc5c8cfdd95e03e78eb4902044e6aaa66ac4f572d34120582091d137",
+      "bytes": 2814,
+      "blob": "0b5bf8ace12925c860a60840122f3760b879c842"
+    },
+    {
+      "path": "ro/cardtable/card-table-names/0.1.0/card-table-names-0.1.0.pom",
+      "sha256": "af9467211a33abf3b0aa1035b5f2b9d920580a32fe197f27b186e537a5a08eeb",
+      "bytes": 879,
+      "blob": "8f521c476414e3edc222a7738042a30b75fd660f"
+    },
+    {
+      "path": "ro/cardtable/card-table-names/0.1.0/card-table-names-0.1.0.module",
+      "sha256": "09b9987de3b49b8a3aee5f180326dc056a8e11f815be314a3eccb16278229ffb",
+      "bytes": 2714,
+      "blob": "2247220b5670f8b219fe6ffdff23d9535fbd0a7e"
+    },
+    {
+      "path": "ro/cardtable/card-table-names/0.1.0/card-table-names-0.1.0-sources.jar",
+      "sha256": "92a5fb18ad5e183f89a09392b177803b0b42227f83cf5a278012760291d3c030",
+      "bytes": 1570,
+      "blob": "43c498081dd95ef7c32f4474702ad630f538bc09"
+    }
+  ],
+  "tamper": {
+    "status": "REJECTED",
+    "mutation": "One bit flipped in memory",
+    "path": "ro/cardtable/card-table-ui/0.3/card-table-ui-0.3.aar",
+    "changedOffset": 47782,
+    "mutatedSha256": "0be9a4a462cfc6f2d386e930944cfbe7790df3954fe80e6e97486234182fd86d"
+  },
+  "qualifications": [
+    "Published Hold’em source pin and exclusive local Maven resolution for the three coordinates",
+    "Thirteen package files with exact SHA-256 and Git blob equality to Rentz v0.36.6 release source",
+    "AAR identity corroborated by the existing signed Rentz APK qualification",
+    "Nine producer-receipt output digests match the pinned UI and core bytes",
+    "AAR checksum rejects a one-bit mutation of the actual admitted bytes in memory"
+  ],
+  "remaining": [
+    "Hold’em native headers, checkboxes and notifications",
+    "Remaining Rentz native control paths",
+    "Reconcile producer source input discrepancies before measuring source and packaged build cost on matching inputs"
+  ],
+  "execution": {
+    "method": "Read-only Git object verification with Node.js SHA-256",
+    "node": "v24.24.0",
+    "git": "git version 2.45.1.windows.1",
+    "gradle": "Not invoked by this qualification",
+    "android": "Not invoked by this qualification",
+    "artifactsCopied": 0
+  },
+  "producerInputDiagnostic": {
+    "queriedWhistCommits": 7,
+    "matchingHistoricalBlobs": [],
+    "exactSourceJarEntries": [
+      {
+        "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/score/ScoreHistoryView.java",
+        "jar": "holdem-android/ui-library/ro/cardtable/card-table-ui/0.3/card-table-ui-0.3-sources.jar",
+        "jarSha256": "773c5b89da09c387f9016e9dae0086875d8f312bfda7b68b847f89397d70db63",
+        "entry": "ro/cardtable/ui/score/ScoreHistoryView.java",
+        "sha256": "9db7c61500da317112c83f49855951b7fe9255c0c7db62fba42ebb254b784de6"
+      },
+      {
+        "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/score/ScoreTableView.java",
+        "jar": "holdem-android/ui-library/ro/cardtable/card-table-ui/0.3/card-table-ui-0.3-sources.jar",
+        "jarSha256": "773c5b89da09c387f9016e9dae0086875d8f312bfda7b68b847f89397d70db63",
+        "entry": "ro/cardtable/ui/score/ScoreTableView.java",
+        "sha256": "6a8c8afba63f36d75193d4fe5af56982e6c6322f6776118a2f2caa4d3156e8a4"
+      },
+      {
+        "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/score/HistoryContent.java",
+        "jar": "holdem-android/ui-library/ro/cardtable/card-table-core/0.3/card-table-core-0.3-sources.jar",
+        "jarSha256": "d24ec4ab25d13350f0edbdcdc204293efae960d72b1fe18959ab71c4230a3987",
+        "entry": "ro/cardtable/ui/score/HistoryContent.java",
+        "sha256": "a1a1ebf781d4cca70fc218ec84c2e1ef1dd166a3097834bfa0b78246cdfc61af"
+      }
+    ],
+    "scope": "Diagnostic material outside the declared Whist source commit. The input mismatch at that commit remains open."
+  }
+}

@@ -65,3 +65,8 @@ flowchart LR
 </details>
 
 - [Recipisa antetului și a controlului AutoGame din Rentz](evidence/header-autogame.json)
+
+### Legarea AutoGame în limba română
+
+- Șapte verificări ale APK-ului semnat Rentz 0.36.6 urmăresc apelul de debifare. Acesta readuce descrierea de pornire, oprește AutoGame, anulează delegarea umană în așteptare și redesenează masa. [Recipisa verificării binare](evidence/header-autogame-ro-wiring.json)
+- Pentru acceptanța nativă rămâne de observat debifarea manuală în RO în timp ce aceeași mână este activă. [Criteriile UIX06 rămase](../../docs/feedback/platform/ATF_CardUi_Extraction.md#priorități-și-condiții-de-închidere)

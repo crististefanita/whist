@@ -21,9 +21,9 @@ function command(executable, args, cwd) {
   });
 }
 
-async function hashFile(file) {
+async function hashFile(file, options) {
   const hash = createHash('sha256');
-  for await (const chunk of createReadStream(file)) hash.update(chunk);
+  for await (const chunk of createReadStream(file, options)) hash.update(chunk);
   return hash.digest('hex');
 }
 
@@ -67,12 +67,13 @@ async function inventory(root) {
   await collect(root);
   files.sort();
   const rows = new Array(files.length);
+  const readOptions = { highWaterMark: 256 * 1024 };
   let next = 0;
   const hashEntries = async () => {
     while (next < files.length) {
       const index = next++;
       const file = files[index];
-      rows[index] = [relative(root, file).split(sep).join('/'), await hashFile(file)];
+      rows[index] = [relative(root, file).split(sep).join('/'), await hashFile(file, readOptions)];
     }
   };
   await Promise.all(Array.from({ length: Math.min(files.length, 8) }, hashEntries));
