@@ -18,7 +18,9 @@ Califică proba WEB-07 rămasă pe API 28, urmând [procedura de comparație APK
 
 | ID | Lucrare rămasă | Criteriu de închidere |
 |---|---|---|
-| WEB-15 | Distribuirea rămâne amânată până la acceptanța completă Whist Web. | Închideți lacunele Whist Web înaintea distribuirii unei perechi noi. Calificați apoi adaptoarele Rentz și Hold’em cu octeții producătorului și verificați identitatea artefactelor Android înainte și după probe. |
+| WEB-15 | Distribuirea rămâne amânată până la acceptanța completă Whist Web. | Califică următoarea pereche imuabilă în fiecare consumator față de manifestul producătorului. Verifică identitatea artefactului Android asociat înainte și după probe. |
+
+Versiunile fixate au dovezi separate. [Hold’em Web 0.5](../../../release/web-holdem-pinned-adoption/README.md) · [Rentz Web 0.6](../../../release/web-rentz-pinned-adoption/README.md)
 
 ## WEB-16 Suprafața de joc responsivă și tipografia meniurilor
 

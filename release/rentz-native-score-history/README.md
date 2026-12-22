@@ -59,8 +59,34 @@ flowchart LR
 
 - Două glisări în tabel au deplasat anteturile Alex și Lia și celulele lor cu aceiași 331 px, iar etichetele mâinilor au rămas fixe. O glisare pe antet a readus coloanele la pozițiile inițiale.
 - Tab și săgețile au mutat focusul pe primul rând, pe al doilea și apoi pe celula cu perechea accesibilă 30/30 din al doilea rând.
-- Închiderea a revenit la punctul confirmat al mâinii a doua, iar istoricul redeschis a păstrat ambele rânduri. Rămân de calificat derularea verticală, focusul prin servicii de accesibilitate și celelalte configurații ale consumatorilor.
+- Închiderea a revenit la punctul confirmat al mâinii a doua, iar istoricul redeschis a păstrat ambele rânduri.
 
 </details>
 
 - [Recipisa derulării orizontale și a focusului din tastatură](evidence/scroll-focus.json)
+
+<a id="rentz-native-history-accessibility-focus"></a>
+
+## Focusul de accesibilitate și redeschiderea istoricului la patru locuri
+
+APK-ul Rentz 0.36.6 semnat a rulat pe Android API 28, la patru locuri, în engleză și cu profilul standard de ecran. Primele două mâini încheiate, Levate și Dame, au furnizat rândurile reale din istoric.
+
+```mermaid
+flowchart LR
+    H["Două rânduri din mâini încheiate"] -->|solicită focusul de accesibilitate| F["Rândul mâinii ulterioare"]
+    F -->|deschide acțiunea rândului| D["Detaliile aceleiași mâini"]
+    D -->|revine la| H
+    H -->|se închide la| C["Același punct de joc confirmat"]
+    C -->|redeschide istoricul| H
+```
+
+<details>
+<summary><strong>Legendă — focusul de accesibilitate și identitatea rândului</strong></summary>
+
+- Evenimentul Android de focus de accesibilitate și o citire separată a focusului au identificat ambele al doilea rând, `2 · Queens / Luca`.
+- Acțiunea rândului a deschis detaliile mâinii a doua, cu Luca și cele patru perechi de scoruri. Revenirea și redeschiderea într-o fereastră nouă au păstrat ambele rânduri și toate cele opt perechi diferență și total.
+- Fiecare dintre cele opt capturi PNG native este încadrată de două citiri XML de accesibilitate. Închiderea probei a restaurat inventarul profilului Owner și a eliberat rezervarea.
+
+</details>
+
+- [Recipisa focusului nativ și a redeschiderii](evidence/accessibility-focus-reopen.json)
