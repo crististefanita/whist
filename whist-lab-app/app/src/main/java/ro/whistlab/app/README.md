@@ -271,7 +271,7 @@ Oprirea, revenirea la meniu și deschiderea dialogurilor suspendă automatizarea
 
 Reactivitatea pe dispozitiv și costul politicii au calificare distinctă de corectitudinea predării între executori. Randarea efectului de colectare și recuperarea stocării native cer calificarea binarului efectiv instalat.
 
-Calificările rămase sunt centralizate în [feedback-ul Android](../../../../../../../../docs/feedback/platform/ATF_Android.md). Reactivitatea și costul deciziei se măsoară separat pe mărimea mâinii și profilul dispozitivului, fără a deduce acceptanța APK-ului din componentele executorului.
+Calificările rămase sunt centralizate în [feedback-ul Android](../../../../../../../../docs/feedback/ATF_Android.md). Reactivitatea și costul deciziei se măsoară separat pe mărimea mâinii și profilul dispozitivului, fără a deduce acceptanța APK-ului din componentele executorului.
 
 ## Catalogul testelor
 

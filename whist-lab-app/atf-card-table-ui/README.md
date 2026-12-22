@@ -105,13 +105,15 @@ Din copia temporară a rădăcinii Android `whist-lab-app`, cu PowerShell 7, JDK
 
 Componentele existente de masă și mână rămân verificări de integrare, cu aserțiunile lor păstrate. Comparația cu snapshot-ul anterior și inspecția corpurilor de desen califică refactorizarea; pixelii, focusul și atingerea Android cer sanity nativ distinct.
 
+<a id="consumer-ownership"></a>
+
 ## Separarea jocurilor și a componentelor
 
 | Proprietar | Responsabilitate și teste |
 |---|---|
 | Biblioteca comună | Desen, măsurare, centrare, chenare, fapte afișate și mecanica widgeturilor; fără oracole de joc. |
 | Whist | `WhistTableContent`, configurație, legalitate, licitație, atu, punctaj și lifecycle; componentele existente cu motor rămân în aplicația Whist, cu așteptările originale. |
-| Consumator extern | Adaptor Android; păstrează regulile, sesiunea, checkpoint-ul și decizia în propriul motor, apoi folosește cadrul activ, temporizarea după primul cadru și geometria comună a mișcării. |
+| Proiect consumator, precum Rentz | Fiecare proiect răspunde de regulile jocului, adaptor, sesiune, checkpointuri, decizii și acceptanța produsului. Folosește cadrul activ, temporizarea după primul cadru și geometria mișcării oferite de bibliotecă. |
 
 - Ordinea vizuală pentru 3–6 locuri păstrează omul la indicele zero; adaptorul deține maparea stabilă spre identitățile motorului și actorul real.
 - `SeatContent.Fact` păstrează textul și ordinea; biblioteca nu adună puncte, nu interpretează valori negative și nu decide câștigătorul.
@@ -140,9 +142,9 @@ Din rădăcina ATF. Exportul folosește directorul libraries/card-table-ui din d
 - AAR-ul include clasele, manifestul și resursele Android, inclusiv CardTableTheme. Dependența se fixează prin coordonata Maven, cu proveniență și hash-uri. [Distribuția Web](../../atf-ui-browser/README.md#bibliotecă-pentru-adaptoare) compilează direct o selecție de surse portabile din modul și publică un JAR separat.
 - [Politica de nume](../card-table-names/README.md) se publică separat ca JAR Java, pentru motoare și probe JVM. O componentă de geometrie poate avea propria coordonată JAR dacă este Android-independentă și are cel puțin doi consumatori JVM reali.
 
-Comparați buildul din sursă cu pachetul fixat de consumator pe aceleași intrări. Păstrați AAR-ul sau JAR-ul exact, manifestul intrărilor și verdictul consumatorului împreună cu identitatea pachetului.
+Publică AAR-ul versionat și metadatele în depozitul Maven ales când un consumator are nevoie de pachet. Verifică aici contractul comun și identitatea pachetului, pe [fluxul de integrare a bibliotecilor](../../docs/platform/README.md#library-integration). Fiecare consumator fixează artefactul și își verifică propria aplicație.
 
-[Matricea afișajului](../../docs/testing/components/ATF_DisplayComponents.md) acoperă observațiile de componentă. [Feedbackul pentru interfața comună](../../docs/feedback/platform/README.md#shared-card-interface) enumeră verificările native rămase.
+[Matricea afișajului](../../docs/testing/components/ATF_DisplayComponents.md) acoperă observațiile de componentă. [Feedbackul pentru interfața comună](../../docs/feedback/ATF_Platform.md#shared-card-interface) enumeră verificările native rămase.
 
 ## Realizări
 
@@ -185,7 +187,7 @@ Jocul transmite cărțile legale și activează indiciul când jucătorul poate 
 - POM-ul păstrează runtime-ul Kotlin adăugat automat de toolchain, deja prezent în aplicația reper. [Kotlin integrat în AGP](https://developer.android.com/build/migrate-to-built-in-kotlin) și [dependența standard](https://kotlinlang.org/docs/gradle-configure-project.html) explică această contribuție.
 - Admiterea confruntă SHA-256, conținutul AAR, manifestul și dependențele înaintea build-ului consumatorului. Publicarea locală nu închide acceptanța UI a consumatorului.
 
-[Aplicația Whist](../app/src/main/java/ro/whistlab/app/README.md) · [Strategia componentelor](../../docs/testing/components/ATF_DisplayComponents.md) · [Verificări rămase la consumatori](../../docs/feedback/platform/README.md#shared-card-interface)
+[Aplicația Whist](../app/src/main/java/ro/whistlab/app/README.md) · [Strategia componentelor](../../docs/testing/components/ATF_DisplayComponents.md) · [Verificări rămase la consumatori](../../docs/feedback/ATF_Platform.md#shared-card-interface)
 
 ## Adaptoare comune pentru meniu și istoric
 

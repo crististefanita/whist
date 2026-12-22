@@ -82,7 +82,7 @@ flowchart LR
 |---|---|
 | [Indexul Web E2E](../../../artifacts/WEB/e2e/README.md) | Scenariul de verificare la masă consemnează jocul manual și AutoGame. Recipisa identifică browserul, viewportul, scara paginii, măsurătorile chenarelor și capturile inline. |
 | [Auditul livrării](../../../artifacts/README.md#parcurgerea-auditului) | Indexul Android E2E trimite la fluxurile pe APK-ul semnat. Fiecare recipisă identifică scenariul și profilul dispozitivului. |
-| [Acceptanța APK/Chrome pe același dispozitiv](../../feedback/platform/ATF_UiBrowser.md) | Comparația separată de la același checkpoint legal rămâne deschisă. Folosește același dispozitiv, compară limitele utile măsurate și păstrează identitățile rendererelor și capturilor originale. |
+| [Acceptanța APK/Chrome pe același dispozitiv](../../feedback/ATF_Platform.md#web-adapter-qualification) | Comparația separată de la același checkpoint legal rămâne deschisă. Folosește același dispozitiv, compară limitele utile măsurate și păstrează identitățile rendererelor și capturilor originale. |
 
 ## Bugetul E2E și proprietatea suitei
 

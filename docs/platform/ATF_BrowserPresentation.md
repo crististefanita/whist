@@ -56,7 +56,7 @@ flowchart LR
 - Folosiți un singur profil desktop lizibil pentru un parcurs E2E ilustrat; profilul `four-desktop` folosește 1920 × 1080. Argumentul opțional cu numărul final de cărți extinde aceeași partidă până la mâini de opt cărți. Alternați mâinile manuale cu AutoGame în locul multiplicării combinațiilor E2E de viewport; componentele dețin matricea geometrică.
 - [Punctele de control ordonate](../../atf-ui-browser/tests/table-checkpoints.mjs) compară fiecare depunere observată cu starea anterioară: limitele fiecărui chenar, rândurile numelui/licitației/levatelor, regiunile rezervate, fețele deja depuse și cărțile private neschimbate. O comandă umană reală păstrează propriile stări și capturi înainte/după. Recentrarea intenționată a evantaiului se distinge de deplasarea nepermisă; depunerile individuale omise nu pot primi calificare.
 - [Publicarea pentru navigator](../../atf-ui-browser/tests/BrowserExtent.java) emite pași Given/When/Then ordonați și aserțiuni individuale evaluate prin API-ul public Reporting. Fiecare pas păstrează datele originale înainte/după, intervalul observat măsurat și capturile inline proprii. Comenzile executate folosesc `ACTION`; observarea jocului AI sau a colectării folosește `OBSERVE`. Aserțiunile lipsă, ID-urile duplicate și verdictele contradictorii eșuează înaintea creării HTML-ului. Intrările agregate vechi rămân etichetate explicit ca rezumate; pașii istorici absenți nu sunt reconstruiți.
-- Concordanța logică și capturile browserului nu stabilesc identitatea fonturilor native. [Acceptanța rămasă](../feedback/platform/ATF_UiBrowser.md#web-16-suprafața-de-joc-responsivă-și-tipografia-meniurilor) compară un APK identificat și Chrome pe același Android; iOS este în afara acestei calificări.
+- Concordanța logică și capturile browserului nu stabilesc identitatea fonturilor native. [Acceptanța rămasă](../feedback/ATF_Platform.md#web-16-suprafața-de-joc-responsivă-și-tipografia-meniurilor) compară un APK identificat și Chrome pe același Android; iOS este în afara acestei calificări.
 
 </details>
 
@@ -124,7 +124,7 @@ Folosește [indexul dovezilor Web](../../artifacts/WEB/README.md) pentru rapoart
 |---|---|
 | Componente controlate | [Trecerea între jucători](../../atf-ui-browser/tests/seat-handoff.test.mjs) izolează necesarul intrinsec pentru diferite scări ale textului, lățimi și chenare anterioare. [Continuitatea fazelor](../../atf-ui-browser/tests/table-continuity.test.mjs) respinge deplasarea locurilor la licitare, trecere, depunere și colectare. |
 | Parcurs browser înregistrat | [Indexul E2E Web](../../artifacts/WEB/e2e/README.md) leagă observațiile manuale și AutoGame de profilul și capturile originale. |
-| Comparație nativă | [Criteriile de paritate deschise](../feedback/platform/ATF_UiBrowser.md) cer APK și Chrome pe același dispozitiv Android. Dosarul APK nativ și parcursul browser înregistrat își stabilesc fiecare propriul domeniu. |
+| Comparație nativă | [Criteriile de paritate deschise](../feedback/ATF_Platform.md#web-adapter-qualification) cer APK și Chrome pe același dispozitiv Android. Dosarul APK nativ și parcursul browser înregistrat își stabilesc fiecare propriul domeniu. |
 
 | Suprafață | Observații de componentă |
 |---|---|
@@ -175,7 +175,7 @@ node .\atf-ui-browser\pages\verify-card-adapter.mjs $Site $AdapterEvidence
 - Proba așteaptă conținutul paginii și evenimentul de redimensionare, apoi verifică cadrul logic, transformarea CSS și centrarea.
 - JAR-ul comun include contractul Node independent pentru telefon, desktop, redimensionare monotonă, dimensiuni nevalide și depășirea ambelor axe.
 
-`$MavenClasspath` este lista de dependențe produsă de poarta Maven de [componente](../testing/README.md). Raportul leagă comparațiile și imaginile inline de rularea browserului. [Criteriile de paritate încă deschise](../feedback/platform/ATF_UiBrowser.md)
+`$MavenClasspath` este lista de dependențe produsă de poarta Maven de [componente](../testing/README.md). Raportul leagă comparațiile și imaginile inline de rularea browserului. [Criteriile de paritate încă deschise](../feedback/ATF_Platform.md#web-adapter-qualification)
 
 | Nivel | Responsabilitate |
 |---|---|
@@ -244,7 +244,7 @@ flowchart LR
 
 </details>
 
-[Proba de reluare în Pages](../../atf-ui-browser/pages/verify-records.mjs) avansează licitația lui Toma până la decizia jucătorului, păstrează identificatorul partidei și verifică răspunsul HTTP 409 pentru o filă cu revizie veche. [Acceptanța rămasă pentru APK și Chrome pe același dispozitiv](../feedback/platform/ATF_UiBrowser.md#calificarea-pe-același-dispozitiv) compară randarea efectivă pornind din același checkpoint.
+[Proba de reluare în Pages](../../atf-ui-browser/pages/verify-records.mjs) avansează licitația lui Toma până la decizia jucătorului, păstrează identificatorul partidei și verifică răspunsul HTTP 409 pentru o filă cu revizie veche. [Acceptanța rămasă pentru APK și Chrome pe același dispozitiv](../feedback/ATF_Platform.md#calificarea-pe-același-dispozitiv) compară randarea efectivă pornind din același checkpoint.
 
 ## Tipografia acțiunilor de rezultat
 

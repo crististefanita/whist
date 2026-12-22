@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SCOPED",
+  "feedbackRefs": {
+    "main": "93070e318c2ca611b18ff8e31af465ad248fd1ed",
+    "main_RO": "fb25f84d267402896c5e4c40efdbad1370da4c86"
+  },
+  "criterion": "AI-01 archive import and recorded-play admission readiness",
+  "independentCohortStatus": "BLOCKED_NO_ELIGIBLE_PROJECT_RECORDS",
+  "independentGames": 0,
+  "calibrationRun": false,
+  "observedAvailability": {
+    "archive": false,
+    "curatedPointer": false,
+    "registry": false
+  },
+  "sourceInventory": [
+    {
+      "path": "whist-lab-app/ai-lab/tools/corpus/whist-archive-replay.mjs",
+      "sha256": "d4ce9b833221c34117840c008d49cf7787b789f616514b25cdb70c672aaead98"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/corpus/whist-corpus.mjs",
+      "sha256": "15677af6759ddf3220c7f8b0bf421bca954fe27fae0a80acd5f598dda1181da1"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/corpus/whist-corpus-cli.mjs",
+      "sha256": "2c88d237529232360ff3cde95da9fed125f6770368c0352e917e5e18661d3e62"
+    },
+    {
+      "path": "config/learning-corpus.json",
+      "sha256": "900d27f7039ffdc759fef0c50b64e4cbf234b2762ce877e08628a02636af5ae3"
+    },
+    {
+      "path": "config/whist-evaluation-policy.json",
+      "sha256": "04940c2da04fb1ddc3bf2815f2ece857a3812d49b44189d5570483898c43fa4c"
+    }
+  ],
+  "retainedSource": {
+    "path": "ai01-four-card/sealed-traces.json",
+    "bytes": 2873690,
+    "sha256": "16056d8089174100fc118748055d7cb819951e1b497f80549a8e41df63c66312"
+  },
+  "sample": {
+    "status": "PASS",
+    "hands": 24,
+    "bids": 96,
+    "tricks": 94,
+    "cards": 376,
+    "finalScores": [
+      60,
+      63,
+      88,
+      53
+    ]
+  },
+  "auctionRecords": 96,
+  "completeActorProjectionsVerified": true,
+  "controls": [
+    "unbound bytes",
+    "wrong-variant",
+    "partial-match",
+    "illegal-card",
+    "changed-trick-label",
+    "future bid in actor prefix"
+  ],
+  "knownExposure": {
+    "retainedSimulation": {
+      "knownSeed": true,
+      "knownSchedule": true,
+      "knownTrace": true,
+      "developmentPartition": true,
+      "automatedController": true
+    },
+    "relabelledCopy": {
+      "knownSeed": false,
+      "knownSchedule": true,
+      "knownTrace": false,
+      "developmentPartition": false,
+      "automatedController": false
+    },
+    "priorSeedSchedules": 8,
+    "priorTraces": 40
+  },
+  "requiredInput": [
+    "Immutable original capture and manifest with SHA-256, capture provenance and participant/controller roles",
+    "Complete replayable four-seat Romanian Standard deals, bids, trick actions and independently reconciled labels",
+    "An explicit assessment partition, consent or applicable permission for human records, and reviewed exposure history to reject overlaps"
+  ],
+  "limits": "A replayed, source-labelled development simulation when testing the exact archive contract. No independent human, heldout, probability calibration or strategic strength claim."
+}

@@ -105,7 +105,7 @@ Pentru exportul Extent opțional, transmiteți `-Datf.game.report.presentation=c
 | APK semnat | Recipisele Android identifică buildul, fluxul selectat, profilul dispozitivului și capturile de la checkpoint-uri. | [Auditul livrării](../../../artifacts/README.md#parcurgerea-auditului) |
 | Scenariul Web la masă | Recipisa browserului identifică rendererul, viewportul, scara paginii și tranzițiile capturate. | [Indexul Web E2E](../../../artifacts/WEB/e2e/README.md) |
 | Raportul opțional de reguli | Profilul vine din configurația meciului original și din totalurile observate. Raportul afișează numele trasei și amprenta SHA-256. | [Generatorul de reguli](../../../atf-tests/src/test/java/atf/tests/publishing/RuleComponentExtentReportTest.java) |
-| APK și Chrome pe același dispozitiv | Dosarul Web arhivat păstrează deschisă acceptarea comparației native pereche. | [Criteriile comparației](../../feedback/platform/ATF_UiBrowser.md) |
+| APK și Chrome pe același dispozitiv | Dosarul Web arhivat păstrează deschisă acceptarea comparației native pereche. | [Criteriile comparației](../../feedback/ATF_Platform.md#web-adapter-qualification) |
 
 ## Implementări și limite
 

@@ -2446,7 +2446,7 @@ testChanges:
 
 ## Interfața comună pentru jocuri de cărți
 
-[Feedback pentru interfața comună](../feedback/platform/README.md#shared-card-interface)
+[Feedback pentru interfața comună](../feedback/ATF_Platform.md#shared-card-interface)
 
 <details>
 <summary><strong>Declarații de test legate de bazele revizuite</strong></summary>

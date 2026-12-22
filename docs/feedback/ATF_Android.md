@@ -2,17 +2,17 @@
 
 ## Pe scurt
 
-Califică istoricul și schimbările de interfață pe APK-ul instalat, cu precondițiile și scopul scenariului declarate. [Testarea Android](../../testing/ATF_Android.md) · [Contractul de afișare](../../testing/reporting/ATF_Display.md)
+Califică istoricul și schimbările de interfață pe APK-ul instalat, cu precondițiile și scopul scenariului declarate. [Testarea Android](../testing/ATF_Android.md) · [Contractul de afișare](../testing/reporting/ATF_Display.md)
 
 ## Acceptanța nativă a proporțiilor și ordinii
 
-**AND-02 · Amânat.** Sunt verificate poziția locurilor și blocarea jocului manual în AutoGame în probele la cinci locuri. Dosarul păstrează combinațiile compacte rămase, vizibilitatea la text mărit și schimbările de actor pe profilul înalt. [Dosar și dovezi](../../../release/and-02/README.md)
+**AND-02 · Amânat.** Sunt verificate poziția locurilor și blocarea jocului manual în AutoGame în probele la cinci locuri. Dosarul păstrează combinațiile compacte rămase, vizibilitatea la text mărit și schimbările de actor pe profilul înalt. [Dosar și dovezi](../../release/and-02/README.md)
 
 ## Compatibilitatea istoricului
 
 ### P1 — calificarea nativă a istoricului cu două coloane
 
-Matricea urmărește verificările rămase pentru afișare și raster. [Integritatea istoricului și reluarea](../../game/ATF_ScoreHistory.md#verificarea-mecanismului) au dovezi separate.
+Matricea urmărește verificările rămase pentru afișare și raster. [Integritatea istoricului și reluarea](../game/ATF_ScoreHistory.md#verificarea-mecanismului) au dovezi separate.
 
 | Suprafață | Criteriu de închidere |
 |---|---|
@@ -38,10 +38,10 @@ Matricea urmărește verificările rămase pentru afișare și raster. [Integrit
 O schimbare de geometrie sau stil se leagă de sursele și APK-ul inspectate. Calificarea pe dispozitiv și auditul componentelor sunt înregistrări distincte, păstrate extern.
 
 - **Atu comun.** Comparați ramele complete la aceeași densitate și scară de text pentru o carte întoarsă, o culoare și lipsa atuului. Verificați ambele regiuni și identitatea accesibilă, cu starea fără atu în regiunea existentă.
-- **Eticheta butonului.** Verificați textul RO/EN complet la font normal și mărit. Conturul retras rămâne distinct de ținta tactilă. [Contractul afișajului](../../testing/reporting/ATF_Display.md)
+- **Eticheta butonului.** Verificați textul RO/EN complet la font normal și mărit. Conturul retras rămâne distinct de ținta tactilă. [Contractul afișajului](../testing/reporting/ATF_Display.md)
 
 ## Acceptanță nativă Android 17
 
-**AND-03 · P1 · 89/100.** Califică fereastra, reluarea și memoria pe un dispozitiv API 37 identificat. Verifică navigarea prin gesturi și trei butoane, decupajul, tastatura și câteva mâini. Păstrează hash-ul APK-ului, memoria și motivul terminării procesului. [Contractul livrării Android](../../platform/ATF_AndroidDelivery.md)
+**AND-03 · P1 · 89/100.** Califică fereastra, reluarea și memoria pe un dispozitiv API 37 identificat. Verifică navigarea prin gesturi și trei butoane, decupajul, tastatura și câteva mâini. Păstrează hash-ul APK-ului, memoria și motivul terminării procesului. [Contractul livrării Android](../platform/ATF_AndroidDelivery.md)
 
-[Exportul replay din buildul de depanare](../../../whist-lab-app/app/src/debug/java/ro/whistlab/app/fixtures/OriginalMatchReplay.java) înlocuiește atomic observația prin API-ul Android disponibil la minSdk 24. Gestul Back predictiv pentru ținta API 36+ rămâne în acceptanța nativă.
+[Exportul replay din buildul de depanare](../../whist-lab-app/app/src/debug/java/ro/whistlab/app/fixtures/OriginalMatchReplay.java) înlocuiește atomic observația prin API-ul Android disponibil la minSdk 24. Gestul Back predictiv pentru ținta API 36+ rămâne în acceptanța nativă.

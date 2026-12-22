@@ -46,6 +46,19 @@ flowchart LR
 - Numără o singură dată distribuțiile sau urmele repetate când verifici independența eșantionului.
 - Păstrează seed-ul ca șir zecimal exact pentru a păstra precizia tipului Java `long`.
 
+<a id="independently-recorded-games"></a>
+
+### Partide înregistrate independent
+
+| Pas de admitere | Dovezi de păstrat |
+|---|---|
+| Identifică înregistrarea | Păstrează fișierul original și hash-ul declarat la sursă, identitatea partidei, modul de înregistrare, regulile și cine sau ce a jucat la fiecare loc. Înregistrează partiția separat de proveniența sursei. |
+| Verifică expunerea anterioară | Compară identitățile surselor, distribuțiilor și traseelor canonice cu cele din corpus și din loturile deja expuse. Numără o singură dată materialul repetat. |
+| Reia partida | Verifică distribuția, ordinea licitațiilor, fiecare carte jucată și scorul prin reluarea din arhivă. Respinge acțiunile sau rezultatele incoerente înaintea estimării. |
+| Compară estimările | În momentul licitației, folosește aceeași mână a jucătorului și același istoric public în ambele estimări. Derivă îndeplinirea exactă a contractului din numărul de levate confirmat independent prin reluare. |
+
+Reluarea din arhivă confirmă legalitatea partidei și integritatea datelor. Admiterea în lot cere și proveniența documentată independent, împreună cu istoricul expunerii.
+
 ## Utilizare
 
 | Sarcină | Punct de intrare |

@@ -247,7 +247,7 @@ O modificare de formulă rulează întâi componentele; o schimbare de randare s
 
 [Auditul livrării](../../../artifacts/README.md#parcurgerea-auditului) indexează rapoartele de componente și fluxurile pe APK-ul semnat pentru versiunea curentă. Selecțiile pentru adaptorul Android, afișajul aplicației și istoricul aplicației au recipise de execuție proprii.
 
-Recipisele pentru APK-ul semnat identifică hash-ul buildului și profilul de afișaj pentru fiecare flux. [Comparația pereche cu Chrome](../../feedback/platform/ATF_UiBrowser.md) are criterii proprii de acceptanță.
+Recipisele pentru APK-ul semnat identifică hash-ul buildului și profilul de afișaj pentru fiecare flux. [Comparația pereche cu Chrome](../../feedback/ATF_Platform.md#web-adapter-qualification) are criterii proprii de acceptanță.
 
 ## Frontiera componentelor UI reutilizabile
 

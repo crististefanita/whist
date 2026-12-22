@@ -1,0 +1,46 @@
+# Feedback pentru platforme
+
+## Pe scurt
+
+Aici sunt criteriile de acceptanță Android și Web rămase deschise. [Ghidurile platformelor](../platform/README.md) descriu contractele de livrare și prezentare.
+
+- [Verificări rămase pentru afișare și interfață pe Android](ATF_Android.md)
+- [Interfața comună pentru jocuri de cărți](#shared-card-interface)
+- [Paritatea iOS cu Android, amânată](ATF_iOS.md)
+- [Calificarea adaptorului Web](#web-adapter-qualification)
+
+<a id="shared-card-interface"></a>
+
+## Interfața comună pentru jocuri de cărți
+
+- **UIX01 · UIX02.** În Whist, compară ancorele, rotunjirile și lizibilitatea cărților pentru configurațiile standard rămase. [Verificările afișajului comun](../../docs/testing/components/ATF_DisplayComponents.md)
+- **Controlul comun „Automat”.** În Whist, verifică zonele de atingere și spațiul controlului pe APK compact și cu text mărit în ambele limbi. [Contractul antetului](../../whist-lab-app/atf-card-table-ui/README.md#antetul-mesei)
+
+[Contractul bibliotecii](../../whist-lab-app/atf-card-table-ui/README.md) · [Matricea afișajului](../testing/components/ATF_DisplayComponents.md) · [Calificarea pachetului Web](../../atf-ui-browser/README.md#package-for-adapters)
+
+<a id="web-adapter-qualification"></a>
+
+## Calificarea adaptorului Web
+
+[Procedura de comparație APK și Chrome](../platform/ATF_BrowserPresentation.md#paired-device-evidence) · [Documentația adaptorului](../../atf-ui-browser/README.md) · [Planul comun de afișaj](../testing/ATF_TestingGuide.md#ui-three-module-plan)
+
+### Calificarea pe același dispozitiv
+
+<a id="dovezi-pereche-pentru-web-07-pe-api-28"></a>
+
+| ID | Probă rămasă | Criteriu de închidere |
+|---|---|---|
+| WEB-07 | Whist românesc 1–8–1 cu patru locuri pe același dispozitiv Android cu API 28 și text mărit în RO/EN. | Compară setările, Realizările, „Joacă din nou” și redeschiderea în APK și Chrome. Păstrează capturile originale. |
+
+### WEB-16 Suprafața de joc responsivă și tipografia meniurilor
+
+**P1 · 90/100.** Compară randarea în APK și Chrome pornind de la aceeași stare de joc validă. [Prezentarea browserului](../platform/ATF_BrowserPresentation.md) · [Verificarea geometriei și a transportului](../platform/ATF_BrowserPresentation.md#transportul-de-layout-și-viewporturile-late)
+
+| Suprafață | Observație cerută |
+|---|---|
+| Geometrie și text | Înregistrați limitele vizibile și intervalele de derulare pe profiluri compacte și desktop. Includeți etichetele la trei locuri și mâinile dense. Comparați dimensiunea intrinsecă a chenarelor și spațiul rezervat de APK pentru titlu și chenare. Confirmați că opțiunile moștenesc tipografia valorii selectate, dialogurile aplică scara textului o singură dată, iar celulele separă licitatul, levatele, punctele mâinii și totalul. |
+| Paginare și desenare | Calificați închiderea cititoarelor pe profiluri compacte, în ambele limbi. Verificați conturul compact și contrastul. La 3–6 locuri comparați antetele, atuul, rândurile jucătorilor, textul randat, nodurile mâinii, poziția de derulare și fețele depuse la trecerile AI–om. |
+| Comparație pe același dispozitiv | Extindeți comparația pe același Android la profilurile compacte și cu text mărit și păstrați o referință desktop. Includeți în Extent viewport-ul, densitatea, identitatea APK-ului și browserului, observațiile widgeturilor și capturile inline. |
+| Verdict | Acceptanța nativă rămâne deschisă cât comparația pereche lipsește sau orice widget raportează eroare, chiar cu zero aserțiuni eșuate. Înregistrați identitatea APK-ului și a artefactului testului înainte de interpretare. |
+
+[Indexul părinte](README.md).

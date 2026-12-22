@@ -92,6 +92,6 @@ Pentru ținta completă de teste de referință, pregătiți distribuția J2ObjC
 | E2E nativ | Un parcurs lizibil la patru jucători pentru profil, joc manual/AutoGame, scor/istoric și redeschidere; un caz de acceptanță cu checkpoint comun pentru randare RO/EN normală și mărită, inclusiv acces orizontal la o mână lungă. Fiecare caz păstrează cel mult patru capturi normale. |
 | Componente de referință | Motorul tradus și formatul checkpoint-ului prototipului rămân verificate independent, fără a înlocui rendererul de producție. |
 
-Acceptanța Android–iOS rămasă este amânată. Reluarea pornește de la verificările pereche și dovezile consemnate în feedback. Geometria redată se verifică separat pe fiecare dispozitiv, inclusiv când pachetul este comun. [IOS-01 și IOS-02](../docs/feedback/platform/ATF_iOS.md)
+Acceptanța Android–iOS rămasă este amânată. Reluarea pornește de la verificările pereche și dovezile consemnate în feedback. Geometria redată se verifică separat pe fiecare dispozitiv, inclusiv când pachetul este comun. [IOS-01 și IOS-02](../docs/feedback/ATF_iOS.md)
 
 [Scopul platformei](../docs/platform/ATF_iOSDelivery.md) · [Strategia comună de testare](../docs/testing/ATF_TestingGuide.md) · [WKWebView](https://developer.apple.com/documentation/webkit/wkwebview)

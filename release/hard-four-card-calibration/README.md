@@ -56,3 +56,15 @@ Tabelul cuprinde pozițiile cu licitații anterioare. Masa Normal folosește pat
 ### Dovezi rămase
 
 [Criteriile rămase pentru calibrare și forță de joc](../../docs/feedback/ATF_Ai.md#lacune-și-limite-de-calificare) sunt în registrul de feedback AI.
+
+[Admiterea partidelor înregistrate](../../docs/learning/ATF_Corpus.md#independently-recorded-games) descrie verificările de proveniență, expunere și reluare.
+
+<a id="recorded-play-admission"></a>
+
+### Verificarea admiterii partidelor înregistrate
+
+- Verificarea a reluat 24 de mâini dintr-o partidă Normal de dezvoltare. A reconciliat toate cele 96 de observații de la licitație, cu licitațiile ulterioare și rezultatul păstrate în afara observației jucătorului.
+- Cele șase controale negative au fost respinse. Verificarea suprapunerii a identificat și o copie reetichetată după distribuțiile păstrate.
+- Lotul verificat are zero partide independente admise. Calibrarea necesită un lot care poate fi reluat, cu sursa și istoricul expunerii verificate.
+
+[Dovada verificării admiterii](evidence/recorded-play-admission.json)

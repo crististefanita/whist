@@ -37,7 +37,7 @@ flowchart LR
 
 - [Recipisa mesei native](evidence/qualification.json)
 - [Verificarea interfeței comune](../../whist-lab-app/atf-card-table-ui/README.md#native-table-verification)
-- [Acceptanța rămasă la consumatori](../../docs/feedback/platform/README.md#shared-card-interface)
+- [Acceptanța rămasă la consumatori](../../docs/feedback/ATF_Platform.md#shared-card-interface)
 
 <a id="rentz-native-header-autogame"></a>
 
