@@ -126,6 +126,28 @@ testChanges:
 
 ```yaml
 testChanges:
+  - id: RAG-21-FINAL-PLAN-EN
+    status: ACTIVE
+    base: 47ef795aa68cd4ab88ee8d80f138ed1307dfe852
+    expires: 2027-01-19
+    reason: Bind the requested plan to the final advisory verdict while preserving the original Maven launcher and historical verifier callers.
+    proof: 'mvn -o -B -ntp -pl release-tools -am -Dtest=RagAdvisoryGateComponentTest,ReleaseToolsScriptBoundaryComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - release-tools/scripts/Invoke-ReleaseRag.ps1
+      - release-tools/src/main/java/atf/release/tools/RagAdvisoryGate.java
+      - release-tools/src/main/java/atf/release/tools/ReleaseToolsCli.java
+      - release-tools/src/test/java/atf/release/tools/RagAdvisoryGateComponentTest.java
+  - id: RAG-21-FINAL-PLAN-RO
+    status: ACTIVE
+    base: b7b6c2b4d16937c185a5dcbf857f11b11567e4ce
+    expires: 2027-01-19
+    reason: Bind the requested plan to the final advisory verdict while preserving the original Maven launcher and historical verifier callers.
+    proof: 'mvn -o -B -ntp -pl release-tools -am -Dtest=RagAdvisoryGateComponentTest,ReleaseToolsScriptBoundaryComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - release-tools/scripts/Invoke-ReleaseRag.ps1
+      - release-tools/src/main/java/atf/release/tools/RagAdvisoryGate.java
+      - release-tools/src/main/java/atf/release/tools/ReleaseToolsCli.java
+      - release-tools/src/test/java/atf/release/tools/RagAdvisoryGateComponentTest.java
   - id: RAG-21-RESUME-STARTUP-EN
     status: ACTIVE
     base: e320a70ec29cea38ca125ad051c727bd9b7929f8

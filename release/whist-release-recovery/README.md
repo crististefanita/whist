@@ -14,6 +14,34 @@ Fiecare coordonator reia rularea după evaluarea sigilată și execută o singur
 - [Verificarea Java finală](#final-java-verification)
 - [Studiul încărcării SDK în paralel](#resume-sdk-overlap)
 
+<a id="final-java-verification"></a>
+
+## Verificarea Java finală
+
+Lansatorul de livrare transmite planul cerut verificatorului Java. Verificatorul compară octeții planului cu planul sigilat în verdictul consultativ și reverifică manifestul candidatului și calea permisă a verdictului.
+
+```mermaid
+flowchart LR
+    P["Planul cerut"] -->|se compară cu octeții sigilați| G["Verificatorul Java final"]
+    D["Manifestul candidatului"] -->|leagă identitatea candidatului| G
+    V["Verdictul consultativ și planul sigilat"] -->|furnizează rezultatul înregistrat| G
+    G -->|emite READY sau BLOCKED verificat| H["Recipisă consultativă"]
+    G -->|respinge intrarea modificată| X["Verificarea se oprește"]
+```
+
+<details>
+<summary><strong>Legendă — verificarea finală</strong></summary>
+
+- Ambele stări valide produc o recipisă doar pentru citire. Responsabilul de livrare păstrează decizia de promovare, semnare sau publicare.
+- O copie echivalentă a planului este admisă după octeți. Un plan diferit sau un efect de livrare modificat este respins.
+- Verdictele originale și dosarul sunt păstrate împreună cu rezultatele noi ale verificatorului.
+
+</details>
+
+- [Recipisa verificatorului final](evidence/final-plan-verification.json)
+
+Studiile de mai jos păstrează pragurile de comparație și duratele folosite atunci. Măsurătorile descriu condițiile fiecărui experiment.
+
 <a id="uninterrupted-cost"></a>
 
 ## Costul rulării neîntrerupte pe Windows
