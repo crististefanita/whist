@@ -120,3 +120,33 @@ flowchart LR
 Proba rămâne `BLOCKED` pentru debifarea manuală în aceeași mână.
 
 - [Recipisa disponibilității și a probei native](evidence/rentz-ro-device-readiness.json)
+
+<a id="rentz-ro-foreground-qualification"></a>
+
+## Prim-planul Rentz după atingerea de bifare
+
+ActivityManager a atribuit aplicației Messaging deschiderea anterioară a ecranului cu detalii despre Google Play Services în profilul Android temporar. Inițializarea profilului oprește acum Messaging împreună cu celelalte pachete din fundal.
+
+```mermaid
+flowchart LR
+    M["Solicitarea anterioară de la Messaging"] -->|a deschis| A["Detalii despre Google Play Services"]
+    D["Profil temporar deținut de probă"] -->|oprește Messaging| R["Rentz RO ajunge la prima mână"]
+    R -->|primește atingerea protejată| T["Atingere pe controlul Joc automat"]
+    T -->|păstrează Rentz în prim-plan| F["Aceeași activitate la 0,17 s și 0,52 s"]
+    F -->|captura nativă ulterioară arată| S["Punctajul mâinii"]
+```
+
+<details>
+<summary><strong>Legendă — izolarea pachetelor și dovada prim-planului</strong></summary>
+
+- Prima reluare s-a oprit la o solicitare separată de detalii ale aplicației, de la Nexus Launcher, înainte de pornirea Rentz. A doua a ajuns la mâna activă și a întâlnit un nod rădăcină nul înaintea atingerii.
+- Verificarea focalizată a folosit APK-ul Rentz 0.36.6 semnat, la patru locuri, pe profilul standard Android API 28. Fereastra, activitatea reluată, utilizatorul temporar și procesul aplicației au coincis la ambele observații.
+- Primul PNG după atingere arăta încă controlul Joc automat debifat. O captură ulterioară arăta punctajul mâinii, iar verificarea de siguranță a oprit a doua atingere.
+
+</details>
+
+ActivityManager nu a înregistrat deschideri sau reluări ale ecranului de detalii în proba focalizată. Închiderea probei a restaurat inventarul profilului Owner și a eliberat rezervarea.
+
+Rămân de observat starea bifată și debifarea manuală cu XML-ul cerut în aceeași mână activă.
+
+- [Recipisa prim-planului și a restaurării](evidence/rentz-ro-foreground-qualification.json)

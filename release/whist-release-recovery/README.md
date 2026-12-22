@@ -10,7 +10,8 @@ Fiecare coordonator reia rularea după evaluarea sigilată și execută o singur
 
 - [Recipisa de paritate a recuperării](evidence/qualification.json)
 - [Contractul de recuperare și criteriile de adoptare](../../docs/testing/execution/ATF_QualificationExecution.md#criterii-de-adoptare)
-- [Măsurarea curentă în procese separate](#post-evaluation-process-recovery)
+- [Referința măsurată în procese separate](#post-evaluation-process-recovery)
+- [Măsurarea curentă cu încărcarea SDK în paralel](#resume-sdk-overlap)
 
 <a id="uninterrupted-cost"></a>
 
@@ -410,3 +411,44 @@ Rămân de calificat gazdele reprezentative și celelalte puncte de întrerupere
 
 - [Măsurarea în perechi și referința jurnalului sigilat](evidence/paired-process-resume-qualified.json)
 - [Criteriile rămase pentru adoptare](../../docs/feedback/ATF_Governance.md#pilot-langgraph-în-umbră)
+
+<a id="resume-sdk-overlap"></a>
+
+## Încărcarea SDK în paralel la reluarea cu etapă restantă
+
+După validarea pilotului față de checkout, jurnalul coerent cu o etapă restantă permite încărcarea SDK LangGraph în timpul inventarierii intrărilor. Identitatea integrală a intrărilor și recipisele admise sunt verificate înainte de lansarea următoarei etape. Reluarea unei rulări finalizate lasă SDK-ul neîncărcat.
+
+```mermaid
+flowchart LR
+    P["Pilot validat față de checkout"] -->|permite controlul preliminar| J["Prefix de jurnal și etapă restantă"]
+    P -->|pornește inventarul| I["Amprentele candidatului și ale sursei"]
+    J -->|permite încărcarea anticipată| S["SDK LangGraph"]
+    I -->|admit identitatea completă| V["Reverificarea recipiselor, jurnalelor și verdictului"]
+    V -->|autorizează etapa restantă| X["Verificarea finală"]
+    S -->|furnizează graful după verificare| X
+```
+
+<details>
+<summary><strong>Legendă — încărcare și lansarea comenzilor</strong></summary>
+
+- Verificarea preliminară poate porni încărcarea SDK. Lansarea unei comenzi cere verificarea integrală a recuperării.
+- Modul determinist folosește aceleași comenzi și aceleași intrări sigilate. Reluările după finalizare lansează zero comenzi.
+- Pragul de 20% folosește întreaga durată a procesului nou `--resume`. Așteptarea SDK se măsoară separat pentru diagnostic.
+
+</details>
+
+| Dosar | Mediană determinist | Mediană LangGraph | Câștig | Câștig ≥20% |
+| --- | ---: | ---: | ---: | --- |
+| Pregătit pentru revizuire | 11,97 s | 14,33 s | −19,72% | Nu |
+| Blocat (DIFF_SCOPE) | 11,44 s | 15,59 s | −36,24% | Nu |
+
+Așteptarea SDK la lansarea etapei a fost de 0,010–0,012 ms. Sesiunea anterioară a măsurat 1,41–1,96 s cu aceleași intrări sigilate.
+
+Verificarea finală comună a avut medianele de 8,23 s și 9,29 s pentru READY, respectiv 7,59 s și 9,54 s pentru BLOCKED, în ordinea determinist–LangGraph.
+
+Mașina virtuală locală a rulat trei perechi pentru fiecare dosar și a păstrat toate cele patru reluări de control fără comenzi lansate. Identitățile rapoartelor originale și ale fișierelor JUnit au fost păstrate.
+
+Rămân de calificat celelalte puncte de întrerupere și gazdele reprezentative.
+
+- [Recipisa măsurătorilor cu încărcare în paralel](evidence/resume-sdk-overlap.json)
+- [Referința în procese separate](#post-evaluation-process-recovery)

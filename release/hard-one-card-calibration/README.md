@@ -38,6 +38,7 @@ flowchart LR
 - O reluare independentă a confirmat toți cei 256 de câștigători. Jocurile înregistrate, celelalte mărimi de mână și forța strategică rămân deschise.
 
 - [Recipisa pentru Normal și regula independentă](evidence/qualification.json)
+- [Calibrarea la două cărți](../hard-two-card-calibration/README.md)
 - [Recipisa calibrării în autojoc Hard](evidence/hard-self-play-calibration.json)
 - [Modelul de decizie](../../docs/ai/ATF_DecisionModel.md#hard-one-card-calibration)
 - [Criteriile AI rămase](../../docs/feedback/ATF_Ai.md#lacune-și-limite-de-calificare)

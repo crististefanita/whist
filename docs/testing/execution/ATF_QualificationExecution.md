@@ -388,6 +388,7 @@ Un nod LangGraph reluat poate porni de la început. Aceste praguri se aplică or
 - [Instantaneul sursă într-o fereastră rezervată](../../../release/whist-release-recovery/README.md#blocked-source-snapshot-exclusive)
 - [Legarea intrărilor la repetarea ordinii inverse](../../../release/whist-release-recovery/README.md#blocked-input-binding-recheck)
 - [Recuperarea după evaluare în procese separate](../../../release/whist-release-recovery/README.md#post-evaluation-process-recovery)
+- [Încărcarea SDK în paralel la reluare](../../../release/whist-release-recovery/README.md#resume-sdk-overlap)
 - [Decizia deschisă și probele controlate](../../feedback/ATF_Governance.md#pilot-langgraph-în-umbră)
 
 ## Limitele pregătirii Maven

@@ -126,6 +126,44 @@ testChanges:
 
 ```yaml
 testChanges:
+  - id: RAG-21-RESUME-STARTUP-EN
+    status: ACTIVE
+    base: e320a70ec29cea38ca125ad051c727bd9b7929f8
+    expires: 2027-01-19
+    reason: Overlap SDK startup for a pending resume while preserving exact input, receipt and command admission.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=LangGraphReleaseRecoveryComponentTest,LangGraphReleaseHardStopComponentTest,LangGraphShadowCheckpointComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - release-tools/src/test/resources/langgraph-shadow/checkpoint.mjs
+      - release-tools/src/test/resources/langgraph-shadow/release-recovery-inputs.mjs
+      - release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs
+      - release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs
+  - id: UIX06-RENTZ-FOREGROUND-EN
+    status: ACTIVE
+    base: e320a70ec29cea38ca125ad051c727bd9b7929f8
+    expires: 2027-01-19
+    reason: Keep the background requester quiet inside the disposable profile while preserving ownership and original-user restoration.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AndroidUserOwnershipComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - scripts/Invoke-AtfAndroidDisposableUser.ps1
+  - id: RAG-21-RESUME-STARTUP-RO
+    status: ACTIVE
+    base: dc4aca56967f1aae1be170a79a8c992470b78e2b
+    expires: 2027-01-19
+    reason: Overlap SDK startup for a pending resume while preserving exact input, receipt and command admission.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=LangGraphReleaseRecoveryComponentTest,LangGraphReleaseHardStopComponentTest,LangGraphShadowCheckpointComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - release-tools/src/test/resources/langgraph-shadow/checkpoint.mjs
+      - release-tools/src/test/resources/langgraph-shadow/release-recovery-inputs.mjs
+      - release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs
+      - release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs
+  - id: UIX06-RENTZ-FOREGROUND-RO
+    status: ACTIVE
+    base: dc4aca56967f1aae1be170a79a8c992470b78e2b
+    expires: 2027-01-19
+    reason: Keep the background requester quiet inside the disposable profile while preserving ownership and original-user restoration.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AndroidUserOwnershipComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - scripts/Invoke-AtfAndroidDisposableUser.ps1
   - id: RAG-21-INPUT-BINDING-RECHECK-EN
     status: ACTIVE
     base: 4900c17c4e637daa7f17abdfac302a6b48138d36
