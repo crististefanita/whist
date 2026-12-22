@@ -2474,7 +2474,7 @@ testChanges:
     base: 7aceef6d9cff4cb044c5cdbdb7611791afbeb5e1
     expires: 2027-01-21
     reason: Păstrează același contract de flux în surse și în JAR-ul Browser de teste extras și leagă topologia dependențelor de intrările verificate.
-    proof: 'node --test atf-ui-browser/tests/flow-budget.test.mjs atf-ui-browser/tests/sanity-plan.test.mjs atf-tests/tools/atf-reader-seals.test.mjs'
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=WhistSurfaceAdapterComponentTest#minimalFlowsReconcileHandsAndRejectMatricesOrExcessiveCaptures,AtfCollectionOwnershipComponentTest#topologyMissingSealsAndUnknownReaderScopesCannotNarrowQualification -Dsurefire.failIfNoSpecifiedTests=false test; node --test atf-ui-browser/tests/flow-budget.test.mjs atf-ui-browser/tests/sanity-plan.test.mjs atf-tests/tools/atf-reader-seals.test.mjs'
     paths:
       - atf-ui-browser/tests/sanity-plan.mjs
       - config/atf-component-dependencies.json
@@ -2484,7 +2484,7 @@ testChanges:
     base: e23e043b359bf8055f627ac505e8c06ad4511dea
     expires: 2027-01-21
     reason: Păstrează același contract de flux în surse și în JAR-ul Browser de teste extras și leagă topologia dependențelor de intrările verificate.
-    proof: 'node --test atf-ui-browser/tests/flow-budget.test.mjs atf-ui-browser/tests/sanity-plan.test.mjs atf-tests/tools/atf-reader-seals.test.mjs'
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=WhistSurfaceAdapterComponentTest#minimalFlowsReconcileHandsAndRejectMatricesOrExcessiveCaptures,AtfCollectionOwnershipComponentTest#topologyMissingSealsAndUnknownReaderScopesCannotNarrowQualification -Dsurefire.failIfNoSpecifiedTests=false test; node --test atf-ui-browser/tests/flow-budget.test.mjs atf-ui-browser/tests/sanity-plan.test.mjs atf-tests/tools/atf-reader-seals.test.mjs'
     paths:
       - atf-ui-browser/tests/sanity-plan.mjs
       - config/atf-component-dependencies.json

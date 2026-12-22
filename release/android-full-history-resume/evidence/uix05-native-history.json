@@ -1,0 +1,564 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SCOPED",
+  "scopedStatus": "PASS_SCOPED",
+  "criterion": "UIX05 Whist native read-only history, vertical overflow, accessible score cell, score explanation and fresh opening",
+  "feedbackRefs": {
+    "main": "7aceef6d9cff4cb044c5cdbdb7611791afbeb5e1",
+    "main_RO": "e23e043b359bf8055f627ac505e8c06ad4511dea"
+  },
+  "profile": {
+    "androidApi": 28,
+    "display": "1080x1920@440",
+    "fontScale": 1,
+    "language": "EN",
+    "seats": 4,
+    "mode": "Romanian 1–8–1"
+  },
+  "signedRelease": {
+    "tag": "v0.34.0",
+    "sha256": "aa31dae3b22e5887a70b22b1ea8edd919862b512a8bd119630246f2e1e223aae",
+    "certificateSha256": "b80c45a9b52ef0c83dcb929ba4aeb8775c836e5e6d587324d7ec725c079fb4c3",
+    "signatureKind": "published Android Debug certificate",
+    "applicationId": "ro.whistlab.app",
+    "commit": "113d672e52a5267e45078c3f5c16b4afe97b7094"
+  },
+  "sourceBoundaries": {
+    "status": "PASS",
+    "nativeSharedHistoryAdopter": "Rentz",
+    "whist": {
+      "sourceCommit": "113d672e52a5267e45078c3f5c16b4afe97b7094",
+      "screen": {
+        "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/screens/ScoreScreens.java",
+        "blob": "fa2a76488d1641379f62d1abf9fb417288a1613e"
+      },
+      "grid": {
+        "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/score/ScoreHistoryView.java",
+        "blob": "d43fffb79395a827f9e3fbb67d08ee3323b53588"
+      },
+      "projection": {
+        "path": "whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/score/ScoreHistoryTable.java",
+        "blob": "baaff48f310459f77d92e308759633d27e6d7a86"
+      },
+      "boundary": "Consumer-specific read-only bid and point history. The Scoring details control belongs to the underlying score page.",
+      "priorSeriesEvidence": {
+        "path": "release/web-paired-play-history/evidence/qualification.json",
+        "blob": "0b665d51949363f9cd73f925be95faa6a3ad706e",
+        "sourceCommit": "2b971cc2ba10825561c1b8acb554e24d84df4280",
+        "apkSha256": "5b0b61bf048c619e5f05de8c6b97a22679c8ae23b44b9ac1ee13c32738ed430b",
+        "observedHand": 9,
+        "adjustments": [
+          -5,
+          10,
+          10,
+          10
+        ],
+        "identicalAwardSources": [
+          {
+            "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/score/ScoreHistoryView.java",
+            "blob": "d43fffb79395a827f9e3fbb67d08ee3323b53588"
+          },
+          {
+            "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/score/award/SeriesPointsView.java",
+            "blob": "036ac2727449ea20e2f7c462639902c803487b6a"
+          },
+          {
+            "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/score/award/SeriesPointsFrame.java",
+            "blob": "9455f904b478c43a607bf48c400826c7b6bf9498"
+          },
+          {
+            "path": "whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/score/ScoreHistoryTable.java",
+            "blob": "baaff48f310459f77d92e308759633d27e6d7a86"
+          },
+          {
+            "path": "whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/score/ScoreHistoryColumn.java",
+            "blob": "ad309cd7e4847019201ee0769a5d9d80fbd325d3"
+          },
+          {
+            "path": "whist-lab-app/game-core/src/main/java/ro/whistlab/core/session/scoring/PlayerScore.java",
+            "blob": "d807bf9054b8b5ecbe66b8ab2e91bbab09a3556c"
+          },
+          {
+            "path": "whist-lab-app/game-core/src/main/java/ro/whistlab/core/session/ScoreHistory.java",
+            "blob": "9f459cccab85342cefce2d321750e7fc0951e62b"
+          }
+        ]
+      }
+    },
+    "holdem": {
+      "observedSourceTags": [
+        {
+          "tag": "v0.19.5",
+          "commit": "4c977795bb2d523d7b6705f298db8cbde347f849",
+          "ledger": {
+            "path": "holdem-android/app/src/main/java/ro/atf/holdem/android/BettingLedgerView.java",
+            "blob": "cc5822b329e3444624415bcbd8d5b3147aad755a"
+          },
+          "table": {
+            "path": "holdem-android/app/src/main/java/ro/atf/holdem/android/HoldemTableView.java",
+            "blob": "c1c43de800e7547073296c125251857922465e6b"
+          },
+          "tagFilePublication": "DRAFT",
+          "tagFileApkSha256": null
+        },
+        {
+          "tag": "v0.20.0",
+          "commit": "71b741a1926e2afa71d7a830e2d82ec99356220d",
+          "ledger": {
+            "path": "holdem-android/app/src/main/java/ro/atf/holdem/android/BettingLedgerView.java",
+            "blob": "cc5822b329e3444624415bcbd8d5b3147aad755a"
+          },
+          "table": {
+            "path": "holdem-android/app/src/main/java/ro/atf/holdem/android/HoldemTableView.java",
+            "blob": "428b411cf52425456b018c0dff6452fae7f10c11"
+          },
+          "tagFilePublication": "DRAFT",
+          "tagFileApkSha256": null
+        }
+      ],
+      "officialAssociatedApk": {
+        "tag": "v0.20.0",
+        "sourceCommit": "71b741a1926e2afa71d7a830e2d82ec99356220d",
+        "applicationId": "ro.atf.holdem.android",
+        "bytes": 883814,
+        "sha256": "c8c8d0423fd08d80ec3bf75c986b0075172a6229592340defbada0fd8c948b7f",
+        "certificateSha256": "30213bddf2a1be800d19c588d5ebdfe22ab6b83d9128faee83bf58e260eab1ce",
+        "officialTransfer": "web15-associated-apk/holdem-official-transfer.json",
+        "verifiedSigner": "web15-associated-apk/after-holdem.json"
+      },
+      "boundary": "Separate sequence of betting actions and street contributions, with accessibility reveal, history offset and expand/collapse owned by the table.",
+      "nativeSharedScoreWidgetReferenceCount": 0
+    }
+  },
+  "observer": {
+    "package": "ro.atf.whist.historyprobe",
+    "targetPackage": "ro.atf.whist.historyprobe",
+    "apkSha256": "b2551cf05529d5c6537e285ec1c57274911ed9812206b948ade1f3d6b909c315",
+    "targetAppInstrumented": false,
+    "ownedDisposableProfile": true
+  },
+  "measurements": {
+    "status": "PASS",
+    "settledHands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "actualCompletedCells": 40,
+    "actualSeriesMarkers": [],
+    "phases": {
+      "settlement": {
+        "windowId": 82,
+        "pngSha256": "d957767b545ba6b21980437a771ccfcdd6bd96d3632a2edfe14d28e35f997574",
+        "beforeXmlSha256": "a4510ceb9638e3e58a13a28ad6ae3edc7d3ab1e0092a6047f57b08832474d998",
+        "afterXmlSha256": "c46c1db17dd871335483c735124a8549ba2a72e6d5ff7fc433b29d447518c06d"
+      },
+      "history-top": {
+        "windowId": 94,
+        "pngSha256": "d6e63cb8a794b87225eb50dd6889d7f43cc0cfba2808645250e356cbceb1cbc9",
+        "beforeXmlSha256": "de47f83e46be5bd967b91b9f138bdff56525a03172b8a8fac4c050220d766818",
+        "afterXmlSha256": "98cd2c085c684e468de9c32237a010fa6a8903750d42bc9e9f03411e9a358a61"
+      },
+      "history-middle": {
+        "windowId": 94,
+        "pngSha256": "474577cc0ee062e98bb00b6cbf2da60cf95fdbd1addc9e323fbc6a4407903366",
+        "beforeXmlSha256": "bcc3879fd5e7379bbd4e442c4dd464e7d90f7687bf6003f8449e57d91143de6a",
+        "afterXmlSha256": "d4fea9e7f681fe0194e6aada566edbe8f3dbdd7432637fbfe77b1adefa150997"
+      },
+      "history-focused": {
+        "windowId": 94,
+        "pngSha256": "b9e13f470afbc94ba6ed44c27fadb46c6d0d1a4f49b66d4684b63911dd91408c",
+        "beforeXmlSha256": "ee01bb7c44309e1e43fd8e13464c391d3a79df44f1d002e7d0c3a952739d8deb",
+        "afterXmlSha256": "06d6804a0028e0fed4fd999a057fa1e651b9084e22faab0a1b70cd15b53135fd"
+      },
+      "history-bottom": {
+        "windowId": 94,
+        "pngSha256": "0758af50688532f2cbfd83f2d628fa409e9df2a9b8c364fb7a65854d744c1cbb",
+        "beforeXmlSha256": "b7dcfb0c252bb56f2ff7d4a5a882f70eea972a5776cbff41de73d6c84771ef25",
+        "afterXmlSha256": "187e62b8e232a52488299fb0be6529c3a90da42599444f4d520bb9ebacc8ffa0"
+      },
+      "settlement-closed": {
+        "windowId": 82,
+        "pngSha256": "3dbba63a7297da343c3816230ed7030e0f9773235e41082fc86f91abe4caea91",
+        "beforeXmlSha256": "5a6eb5a6f2aca9351633e78c1f872644ae6e5522ce12c8bf044c781aa49e5284",
+        "afterXmlSha256": "e0f853f71af0c090f46576405de69672cfa7f982df3aeaf6723b0f5ee0ccf549"
+      },
+      "score-rules": {
+        "windowId": 95,
+        "pngSha256": "1df192fa72e4db7a7e4eb1b6d731b69e1af8b7bb15ccba228f13f05f67d00abf",
+        "beforeXmlSha256": "789d16229fc716ac440bae058a492255ea7df0cd4c5f5da32105028c4d75e46e",
+        "afterXmlSha256": "93d3b3b438a9501aaf6541f4dc34c099dea11402c268d26195f935ee611f0757"
+      },
+      "history-reopened": {
+        "windowId": 96,
+        "pngSha256": "d451b9459bd7569b999f9b73212bfe884374991da00abbcc70ee9e7fce2865ae",
+        "beforeXmlSha256": "d0760af40625386eb8731ef8a5e6b927764f84952feaf58cb3994e0a54b4a136",
+        "afterXmlSha256": "518d41730521c49460cf0a456c07e59e7dc82f149fcd5c1e8068526fa9394141"
+      }
+    },
+    "visibleHands": {
+      "top": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "middle": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "bottom": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "reopened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    "displacement": [
+      {
+        "hand": 3,
+        "player": "You",
+        "beforeY": 629,
+        "afterY": 465,
+        "upwardPx": 164
+      },
+      {
+        "hand": 3,
+        "player": "Ion",
+        "beforeY": 629,
+        "afterY": 465,
+        "upwardPx": 164
+      },
+      {
+        "hand": 3,
+        "player": "Radu",
+        "beforeY": 629,
+        "afterY": 465,
+        "upwardPx": 164
+      },
+      {
+        "hand": 3,
+        "player": "Lia",
+        "beforeY": 629,
+        "afterY": 465,
+        "upwardPx": 164
+      },
+      {
+        "hand": 4,
+        "player": "You",
+        "beforeY": 715,
+        "afterY": 551,
+        "upwardPx": 164
+      },
+      {
+        "hand": 4,
+        "player": "Ion",
+        "beforeY": 715,
+        "afterY": 551,
+        "upwardPx": 164
+      },
+      {
+        "hand": 4,
+        "player": "Radu",
+        "beforeY": 715,
+        "afterY": 551,
+        "upwardPx": 164
+      },
+      {
+        "hand": 4,
+        "player": "Lia",
+        "beforeY": 715,
+        "afterY": 551,
+        "upwardPx": 164
+      },
+      {
+        "hand": 5,
+        "player": "You",
+        "beforeY": 801,
+        "afterY": 637,
+        "upwardPx": 164
+      },
+      {
+        "hand": 5,
+        "player": "Ion",
+        "beforeY": 801,
+        "afterY": 637,
+        "upwardPx": 164
+      },
+      {
+        "hand": 5,
+        "player": "Radu",
+        "beforeY": 801,
+        "afterY": 637,
+        "upwardPx": 164
+      },
+      {
+        "hand": 5,
+        "player": "Lia",
+        "beforeY": 801,
+        "afterY": 637,
+        "upwardPx": 164
+      },
+      {
+        "hand": 6,
+        "player": "You",
+        "beforeY": 887,
+        "afterY": 723,
+        "upwardPx": 164
+      },
+      {
+        "hand": 6,
+        "player": "Ion",
+        "beforeY": 887,
+        "afterY": 723,
+        "upwardPx": 164
+      },
+      {
+        "hand": 6,
+        "player": "Radu",
+        "beforeY": 887,
+        "afterY": 723,
+        "upwardPx": 164
+      },
+      {
+        "hand": 6,
+        "player": "Lia",
+        "beforeY": 887,
+        "afterY": 723,
+        "upwardPx": 164
+      },
+      {
+        "hand": 7,
+        "player": "You",
+        "beforeY": 973,
+        "afterY": 809,
+        "upwardPx": 164
+      },
+      {
+        "hand": 7,
+        "player": "Ion",
+        "beforeY": 973,
+        "afterY": 809,
+        "upwardPx": 164
+      },
+      {
+        "hand": 7,
+        "player": "Radu",
+        "beforeY": 973,
+        "afterY": 809,
+        "upwardPx": 164
+      },
+      {
+        "hand": 7,
+        "player": "Lia",
+        "beforeY": 973,
+        "afterY": 809,
+        "upwardPx": 164
+      },
+      {
+        "hand": 8,
+        "player": "You",
+        "beforeY": 1059,
+        "afterY": 895,
+        "upwardPx": 164
+      },
+      {
+        "hand": 8,
+        "player": "Ion",
+        "beforeY": 1059,
+        "afterY": 895,
+        "upwardPx": 164
+      },
+      {
+        "hand": 8,
+        "player": "Radu",
+        "beforeY": 1059,
+        "afterY": 895,
+        "upwardPx": 164
+      },
+      {
+        "hand": 8,
+        "player": "Lia",
+        "beforeY": 1059,
+        "afterY": 895,
+        "upwardPx": 164
+      },
+      {
+        "hand": 9,
+        "player": "You",
+        "beforeY": 1145,
+        "afterY": 981,
+        "upwardPx": 164
+      },
+      {
+        "hand": 9,
+        "player": "Ion",
+        "beforeY": 1145,
+        "afterY": 981,
+        "upwardPx": 164
+      },
+      {
+        "hand": 9,
+        "player": "Radu",
+        "beforeY": 1145,
+        "afterY": 981,
+        "upwardPx": 164
+      },
+      {
+        "hand": 9,
+        "player": "Lia",
+        "beforeY": 1145,
+        "afterY": 981,
+        "upwardPx": 164
+      },
+      {
+        "hand": 10,
+        "player": "You",
+        "beforeY": 1231,
+        "afterY": 1067,
+        "upwardPx": 164
+      },
+      {
+        "hand": 10,
+        "player": "Ion",
+        "beforeY": 1231,
+        "afterY": 1067,
+        "upwardPx": 164
+      },
+      {
+        "hand": 10,
+        "player": "Radu",
+        "beforeY": 1231,
+        "afterY": 1067,
+        "upwardPx": 164
+      },
+      {
+        "hand": 10,
+        "player": "Lia",
+        "beforeY": 1231,
+        "afterY": 1067,
+        "upwardPx": 164
+      }
+    ],
+    "viewport": {
+      "left": 92,
+      "top": 457,
+      "right": 988,
+      "bottom": 1390
+    },
+    "anchorCaptions": [
+      {
+        "text": "Cards",
+        "bounds": "92 289 240 367"
+      },
+      {
+        "text": "B",
+        "bounds": "246 371 327 457"
+      },
+      {
+        "text": "P",
+        "bounds": "327 371 427 457"
+      },
+      {
+        "text": "B",
+        "bounds": "433 371 514 457"
+      },
+      {
+        "text": "P",
+        "bounds": "514 371 614 457"
+      },
+      {
+        "text": "B",
+        "bounds": "620 371 701 457"
+      },
+      {
+        "text": "P",
+        "bounds": "701 371 801 457"
+      },
+      {
+        "text": "B",
+        "bounds": "807 371 888 457"
+      },
+      {
+        "text": "P",
+        "bounds": "888 371 988 457"
+      },
+      {
+        "text": "B Bid · P Total score\nDiagonal slash: missed contract · Rectangle: series bonus or penalty",
+        "bounds": "72 1401 1008 1556"
+      }
+    ],
+    "accessibility": {
+      "cell": "You, Hand 4, Bid 1, Missed contract, Points -1, Total 14",
+      "event": "TYPE_VIEW_ACCESSIBILITY_FOCUSED",
+      "independentLookup": "FOCUS_ACCESSIBILITY",
+      "keyboardFocused": false,
+      "rowAction": false
+    },
+    "separateScoreExplanation": true,
+    "settledScoreRows": [
+      "You | Bid: 1 | Tricks won: 3 | Hand: -2 | Total: 28",
+      "Ion | Bid: 3 | Tricks won: 3 | Hand: +8 | Total: 30",
+      "Radu | Bid: 1 | Tricks won: 1 | Hand: +6 | Total: 30",
+      "Lia | Bid: 1 | Tricks won: 0 | Hand: -1 | Total: 28"
+    ],
+    "freshReopenOrigin": true,
+    "ownerInventoryIdentical": true,
+    "leaseReleased": true,
+    "synchronizedPngXmlPairs": 8
+  },
+  "firstGuard": {
+    "outcome": "Two real hands played. A replaced accessibility control rejected hand-three input.",
+    "trace": {
+      "path": "uix05-whist-native-history/native-whist-action-replaced/chronology.txt",
+      "bytes": 706,
+      "sha256": "ea49ea07b0c92d300e086ae1959668d89f87caa90c5e9d18ab4c7f920f2494b4"
+    },
+    "ownerInventoryIdentical": true,
+    "leaseReleased": true
+  }
+}

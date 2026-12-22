@@ -52,8 +52,11 @@ Creați conținutul dintr-un snapshot confirmat, furnizați un callback bazat pe
 - APK-ul Rentz semnat verifică etichetele Δ și Σ, detaliile rândului și redeschiderea la același punct confirmat. [Dovezile istoricului nativ](../../../../../../../../../release/rentz-native-score-history/README.md)
 - La șase locuri, istoricul nativ aliniază anteturile cu scorurile la derularea orizontală și permite navigarea din tastatură între rânduri și celule. [Dovezile derulării și focusului](../../../../../../../../../release/rentz-native-score-history/README.md#rentz-native-history-scroll-focus)
 - La patru locuri, focusul de accesibilitate selectează al doilea rând confirmat, iar acțiunea rândului deschide detaliile corespunzătoare. [Focus de accesibilitate și redeschidere](../../../../../../../../../release/rentz-native-score-history/README.md#rentz-native-history-accessibility-focus)
-
 - La patru locuri, glisarea verticală ajunge la rândurile ascunse, iar revenirea din detalii păstrează rândurile vizibile și pozițiile lor. [Derulare verticală și revenire](../../../../../../../../../release/rentz-native-score-history/README.md#rentz-native-history-vertical-restore)
+
+### Istoricul nativ în Whist și Hold’em
+
+- Whist deschide istoricul scorului și detaliile de punctaj prin acțiuni separate. Hold’em afișează acțiunile din mână în registrul de pariuri. [Trasee native și dovezi Whist](../../../../../../../../../release/android-full-history-resume/README.md#whist-native-history-scroll-and-focus)
 
 ## Tipografia acțiunilor de rezultat
 
