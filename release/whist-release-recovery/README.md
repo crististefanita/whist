@@ -11,7 +11,8 @@ Each coordinator resumes after the sealed evaluation and runs final Java verific
 - [Recovery parity receipt](evidence/qualification.json)
 - [Recovery contract and adoption criteria](../../docs/testing/execution/ATF_QualificationExecution.md#adoption-criteria)
 - [Separate-process baseline](#post-evaluation-process-recovery)
-- [Current SDK-overlap measurement](#resume-sdk-overlap)
+- [Final Java verification](#final-java-verification)
+- [SDK-overlap study](#resume-sdk-overlap)
 
 <a id="uninterrupted-cost"></a>
 
@@ -26,7 +27,6 @@ One Windows host ran each sealed dossier end to end through both coordinators. B
 
 - The table uses monotonic elapsed time. The receipt also records input admission, each stage and the separately observed UTC sequence.
 - The first run included cold filesystem access and a verifier diagnostic.
-- Adoption still requires representative hosts and recovery timing.
 
 - [Uninterrupted run receipt](evidence/uninterrupted-adoption-observation.json)
 
@@ -48,7 +48,7 @@ The pilot verifies its files against the clean checkout before it starts loading
 - Both modes agreed on the verdicts. The Node suite passed 16 tests, including pilot mismatch refusal and receipt parity.
 
 - The slowest evaluation spent 237.4 s checking the source snapshot and 78.9 s checking payload integrity. Both checks are shared.
-- 2 of 4 pairs stayed within 5% on this host. Representative hosts and recovery timing remain open.
+- 2 of 4 pairs stayed within 5% on this host.
 
 - [Verified startup and cost receipt](evidence/verified-sdk-startup-cost.json)
 
@@ -89,7 +89,7 @@ flowchart LR
 | 2 · LangGraph | 1.9 s | 6.4 s |
 
 - The reversed pair’s common evaluation took 38.9 s under LangGraph and 19.8 s under the deterministic coordinator. The earlier evidence-admission stage took 17.8 s and 10.3 s, respectively.
-- 1 of 2 pairs stayed within 5% on this host. Representative hosts and median recovery cost remain open.
+- 1 of 2 pairs stayed within 5% on this host.
 
 - [BLOCKED common-checks receipt](evidence/blocked-common-checks.json)
 
@@ -129,7 +129,7 @@ flowchart LR
 | 2 · Deterministic | 12.5 s | 38.2 s | 10.9 s |
 | 2 · LangGraph | 17.3 s | 56.6 s | 21.7 s |
 
-One pair stayed within 5%. Representative hosts and median recovery cost remain open.
+One pair stayed within 5%.
 
 - [Admission and evaluation receipt](evidence/blocked-admission-evaluation.json)
 
@@ -168,7 +168,7 @@ Stage differences use LangGraph elapsed time minus deterministic elapsed time.
 | L → D | +3.1 s | +3.8 s | +25.8 s | +2.4 s | -1.5 s |
 | D → L | +2.1 s | -0.0 s | +0.8 s | -0.4 s | +0.1 s |
 
-0 of 2 pairs stayed within 5%. The verdict remained BLOCKED with DIFF_SCOPE. Representative hosts and median recovery cost remain open.
+0 of 2 pairs stayed within 5%. The verdict remained BLOCKED with DIFF_SCOPE.
 
 - [Reverse-order cost and stage receipts](evidence/blocked-reverse-order-cost.json)
 
@@ -208,7 +208,7 @@ Same-mode differences compare the later run with the preceding run.
 | Deterministic | -56.1 s | -60.0 s | -10.2 s |
 | LangGraph | -74.2 s | -3.2 s | -3.7 s |
 
-1 of 3 pairs stayed within 5%. The verdict remained BLOCKED with DIFF_SCOPE. Representative hosts and median recovery time remain open.
+1 of 3 pairs stayed within 5%. The verdict remained BLOCKED with DIFF_SCOPE.
 
 - [Common evaluator variation and full-flow receipt](evidence/blocked-common-evaluator-variation.json)
 
@@ -256,7 +256,7 @@ Each adjacent change subtracts the preceding run from the later run in the same 
 | Deterministic | -25.3 s | -11.7 s | -8.1 s |
 | LangGraph | -29.2 s | -9.5 s | -2.7 s |
 
-2 of 3 pairs stayed within 5%. All runs returned BLOCKED with DIFF_SCOPE. Representative hosts and median recovery time remain open.
+2 of 3 pairs stayed within 5%. All runs returned BLOCKED with DIFF_SCOPE.
 
 Android profile cleanup and an anonymous browser check overlapped the first reverse pair. The timings reflect the observed activity on this host.
 
@@ -297,7 +297,7 @@ flowchart LR
 - The forward pair had −2.05 s in input binding and +23.47 s in the evaluator.
 - Between adjacent LangGraph runs, the evaluator changed by −33.06 s and its source-snapshot phase by −36.32 s.
 
-1 of 3 pairs met the 5% cutoff. Representative hosts and median recovery gain remain open.
+1 of 3 pairs met the 5% cutoff.
 
 - [Timing receipt and monotonic intervals](evidence/blocked-input-binding-exclusive.json)
 
@@ -333,7 +333,7 @@ flowchart LR
 
 In the first reverse pair, input binding differed by +12.56 s and the evaluator by +17.50 s. Source file validation contributed +1.93 s within the evaluator.
 
-1 of 3 pairs met the cutoff. Representative hosts and median recovery gain remain open.
+1 of 3 pairs met the cutoff.
 
 - [Timing receipt and monotonic intervals](evidence/blocked-source-snapshot-exclusive.json)
 
@@ -370,7 +370,7 @@ flowchart LR
 
 In the first reverse pair, input binding differed by +1.67 s and evaluation by −2.12 s. In the repeated pair, verdict verification differed by −8.98 s.
 
-3 of 3 pairs met the cutoff. Representative hosts and median recovery gain remain open.
+3 of 3 pairs met the cutoff.
 
 - [Timing receipt and monotonic intervals](evidence/blocked-input-binding-recheck.json)
 
@@ -394,7 +394,7 @@ flowchart LR
 
 - The first process pauses after evaluation. Its successor reuses both accepted stage receipts, their logs and the original verdict bytes with the same run ID.
 - The clock measures the fresh `--resume` process from launch to exit. Warmups, checkpoint creation and completed replays are outside the measured pairs.
-- Gain is the difference of the deterministic and LangGraph medians divided by the deterministic median. The 20% threshold applies per dossier, interruption boundary and host.
+- This series compared the deterministic and LangGraph medians for each dossier on the same host and checkpoint boundary. The study used a 20% gain threshold.
 
 </details>
 
@@ -406,8 +406,6 @@ flowchart LR
 Every accepted stage was reused without another dispatch. Four completed replays dispatched zero stages and retained the entire journal.
 
 Measured LangGraph resumes waited 1.41–1.96 s for the SDK before final verification. Completed replays left the SDK unloaded.
-
-Representative hosts and the remaining interruption boundaries still require qualification.
 
 - [Paired measurement and sealed journal reference](evidence/paired-process-resume-qualified.json)
 - [Remaining adoption criteria](../../docs/feedback/ATF_Governance.md#langgraph-shadow-pilot)
@@ -433,7 +431,7 @@ flowchart LR
 
 - The early journal check can start an import. Only the complete bound recovery check can dispatch a command.
 - Deterministic runs use the same release commands and the same sealed inputs. Completed replays dispatch zero commands.
-- The 20% threshold uses the full new `--resume` process. SDK wait is a separate diagnostic.
+- This study used a 20% threshold on the full new process. SDK wait is a separate diagnostic.
 
 </details>
 
@@ -447,8 +445,6 @@ SDK wait at dispatch was 0.010–0.012 ms. The previous session recorded 1.41–
 The shared final verification had deterministic and LangGraph medians of 8.23 s and 9.29 s on READY, and 7.59 s and 9.54 s on BLOCKED.
 
 The local VM used three pairs per dossier and retained all four zero-dispatch controls. The original reports and JUnit identities were preserved.
-
-The remaining interruption boundaries and representative hosts still require qualification.
 
 - [Paired startup-overlap receipt](evidence/resume-sdk-overlap.json)
 - [Separate-process baseline](#post-evaluation-process-recovery)

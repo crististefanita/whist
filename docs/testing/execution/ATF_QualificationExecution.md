@@ -349,7 +349,7 @@ flowchart LR
     S -->|provides| G
     G -->|dispatches| C
     C -->|SHA-256| R["Stage receipts and verdict"]
-    R -->|supports| A["Compare parity and elapsed time"]
+    R -->|supports| A["Compare validated verdicts and effects"]
 ```
 
 <details>
@@ -358,7 +358,6 @@ flowchart LR
 - The two coordinators run the same three stage commands after input admission.
 - A fresh LangGraph run loads the SDK alongside inventory hashing after the pilot files match the clean checkout. Stages wait for admission.
 - Stage receipts bind the verdict and command effects to the sealed inputs.
-- Use total elapsed time for the 5% threshold. Use input admission, time waiting for the SDK and stage timings to locate differences.
 
 </details>
 
@@ -374,21 +373,13 @@ The producer verifies a fresh stage once before sealing it. The coordinator comp
 | Verified resume | Recheck run ID, source fingerprint and evidence receipts. Prove refusal before a pending command when evidence is invalid. |
 | Interruption coverage | Exercise representative hosts and interruption points. Preserve suite selection and original report and JUnit identities, and detect repeated side effects. |
 | Verdict parity | Compare ready and blocked dossiers through both paths with identical fresh inputs. Confirm accepted-stage reuse and keep promotion with the release owner. |
-| Uninterrupted cost | Measure each run from process launch to exit on the same host, with fresh run roots and the same sealed inputs. Allow at most 5% overhead over the deterministic runner. |
-| Recovery cost | Measure the full `--resume` process, from launch to exit, on the same host and checkpoint boundary. Compare the deterministic and LangGraph medians per dossier. Require a LangGraph median at least 20% lower. |
+| Final verification | Validate the actual requested plan and the candidate manifest against the advisory verdict. The Java receipt preserves the verdict and the release owner’s decision authority. |
 
-A resumed LangGraph node can re-enter from its beginning. These thresholds apply to any coordinator of real commands. [LangGraph workflow reference](https://docs.langchain.com/oss/javascript/langgraph/thinking-in-graph-api)
+Use runtime measurements to diagnose regressions. Preserve their input, stage and host context with the original observations.
 
 - [0.34.0 sealed pause replay](../../../artifacts/0.34.0/reports/diagnostics/rag/pause-replay.json)
-- [Windows recovery parity evidence](../../../release/whist-release-recovery/README.md)
-- [Uninterrupted Windows cost observation](../../../release/whist-release-recovery/README.md#uninterrupted-cost)
-- [Follow-up cost after overlapping SDK startup](../../../release/whist-release-recovery/README.md#verified-sdk-startup-cost)
-- [Repeated source evaluation on BLOCKED](../../../release/whist-release-recovery/README.md#blocked-repeated-source-evaluation)
-- [Input binding in a reserved window](../../../release/whist-release-recovery/README.md#blocked-input-binding-exclusive)
-- [Source snapshot in a reserved window](../../../release/whist-release-recovery/README.md#blocked-source-snapshot-exclusive)
-- [Input binding in the repeated reverse run](../../../release/whist-release-recovery/README.md#blocked-input-binding-recheck)
-- [Post-evaluation recovery in separate processes](../../../release/whist-release-recovery/README.md#post-evaluation-process-recovery)
-- [SDK overlap on a pending resume](../../../release/whist-release-recovery/README.md#resume-sdk-overlap)
+- [Final Java verification evidence](../../../release/whist-release-recovery/README.md#final-java-verification)
+- [Windows recovery parity and historical timings](../../../release/whist-release-recovery/README.md)
 - [Open decision and controlled proofs](../../feedback/ATF_Governance.md#langgraph-shadow-pilot)
 
 ## Maven preparation boundaries

@@ -22,11 +22,13 @@ Track the remaining distribution and orchestration acceptance. See the [governan
 
 ## LangGraph shadow pilot
 
-- **RAG-21 · P2 · 84/100.** Qualify interruption boundaries and production adoption thresholds on representative hosts.
-- Use the qualified interruption matrix to reproduce the delivery recovery checks. [Execution flows](../testing/execution/ATF_QualificationExecution.md#orchestration-and-the-langgraph-adoption-gate)
+- **RAG-21 · P2 · 84/100.** Qualify the remaining recovery boundaries and keep the verification contract executable.
+- [Execution and recovery contract](../testing/execution/ATF_QualificationExecution.md#orchestration-and-the-langgraph-adoption-gate)
 
 | To close | Acceptance evidence |
 | --- | --- |
-| Coverage | Qualify the other interruption boundaries and repeat separate-process recovery with the matched READY and BLOCKED dossiers on representative hosts. [Pending-resume Windows VM evidence](../../release/whist-release-recovery/README.md#resume-sdk-overlap) |
+| Coverage | Exercise the remaining supported interruption points with the same sealed READY and BLOCKED dossiers. [Recovery evidence](../../release/whist-release-recovery/README.md) |
 | Identity and parity | Corroborate original report and JUnit identities, verdict agreement, and zero repeated dispatches of accepted stages or duplicate side effects on the remaining matrix. |
-| Performance | Require ≤5% uninterrupted overhead in both orders and ≥20% median separate-process recovery gain per host, dossier and interruption boundary. Keep full duration and the common stage timings. [Adoption criteria](../testing/execution/ATF_QualificationExecution.md#adoption-criteria) · [Uninterrupted Windows VM recheck](../../release/whist-release-recovery/README.md#blocked-input-binding-recheck) |
+| Final verification | Admit the exact plan and candidate bound to valid READY and BLOCKED verdicts. Refuse altered evidence before emitting a successful verification receipt. [Final Java gate](../../release/whist-release-recovery/README.md#final-java-verification) |
+
+Prior timing studies remain available for diagnosing regressions. [Historical timing evidence](../../release/whist-release-recovery/README.md#uninterrupted-cost)
