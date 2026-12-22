@@ -259,3 +259,42 @@ Două perechi din trei s-au încadrat în limita de 5%. Toate rulările au dat B
 Curățarea profilului Android și o verificare anonimă în browser au coincis cu prima pereche inversată. Timpii reflectă activitatea observată pe această gazdă.
 
 - [Recipisa duratei integrale și a verificărilor comune](evidence/blocked-repeated-source-evaluation.json)
+
+<a id="blocked-input-binding-exclusive"></a>
+
+## Legarea intrărilor într-o fereastră rezervată
+
+O singură gazdă Windows a rulat dosarul BLOCKED sigilat. Câte o încălzire integrală în fiecare mod a precedat cele două perechi inversate și controlul direct.
+
+```mermaid
+flowchart LR
+    D["Determinist"] -->|leagă| B["Inventarele intrărilor"]
+    L["LangGraph"] -->|leagă| B
+    B -->|citește independent| P["Dosar"]
+    B -->|citește independent| S["Sursă"]
+    P -->|furnizează identitatea fișierelor| G["Trei etape reale"]
+    S -->|furnizează identitatea sursei| G
+    G -->|încheie cronometrul integral| W["Pragul de 5% pe pereche"]
+```
+
+<details>
+<summary><strong>Legendă — legarea intrărilor și măsurarea</strong></summary>
+
+- D desemnează modul determinist, iar L desemnează LangGraph. Fiecare inventar are opt cititori. Un cititor refolosește un buffer de 256 KiB între fișiere și amprentează exact octeții citiți.
+- Același ceas monoton ordonează cele două încălziri și cele șase rulări măsurate. Lucrul programat în proiect s-a încheiat înainte de serie. Inventarele de la capete păstrează procesele de fundal observate.
+- Fiecare pereche folosește durata integrală dintre pornirea și ieșirea procesului. Legarea intrărilor are un timp separat pentru diagnostic. Toate rulările au dat BLOCKED cu DIFF_SCOPE.
+
+</details>
+
+| Ordine | Total D | Total L | Supracost | Legarea intrărilor D / L |
+| --- | ---: | ---: | ---: | ---: |
+| L → D | 66,74 s | 73,46 s | +10,07% | 4,35 s / 8,29 s |
+| D → L | 53,88 s | 74,28 s | +37,86% | 6,61 s / 4,56 s |
+| L → D repetată | 38,16 s | 39,83 s | +4,38% | 2,69 s / 6,07 s |
+
+- În perechea directă, legarea intrărilor a variat cu −2,05 s, iar evaluatorul cu +23,47 s.
+- Între rulările LangGraph consecutive, evaluatorul a variat cu −33,06 s, iar verificarea instantaneului sursă cu −36,32 s.
+
+O pereche din trei s-a încadrat în pragul de 5%. Rămân de calificat gazdele reprezentative și câștigul median la recuperare.
+
+- [Recipisa cronometrării și intervalele monotone](evidence/blocked-input-binding-exclusive.json)

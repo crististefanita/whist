@@ -126,6 +126,24 @@ testChanges:
 
 ```yaml
 testChanges:
+  - id: RAG-21-BOUNDED-READS-EN
+    status: ACTIVE
+    base: 3a8160a8c891806f41eb7d42193b0fe4fcf2d50a
+    expires: 2027-01-19
+    reason: Reuse bounded reader buffers with unchanged ordered file digests, independent inventories and fail-closed recovery.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am "-Dtest=ComponentEvidenceScopeComponentTest#sharedDependenciesAndUnknownInputsCannotReuseTheirConsumers,ReleaseRagProvenanceComponentTest#changedSourceAndArtifactBytesBlockWithSeparateDiagnostics,LangGraphReleaseRecoveryComponentTest#reusesSealedStagesAcrossProcesses+rejectsTamperedOrForeignRecoveryBeforeCommands" -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - release-tools/src/test/resources/langgraph-shadow/release-recovery-inputs.mjs
+      - release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs
+  - id: RAG-21-BOUNDED-READS-RO
+    status: ACTIVE
+    base: bad6627fd9625a494c70bb5772f45326c28759b8
+    expires: 2027-01-19
+    reason: Reuse bounded reader buffers with unchanged ordered file digests, independent inventories and fail-closed recovery.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am "-Dtest=ComponentEvidenceScopeComponentTest#sharedDependenciesAndUnknownInputsCannotReuseTheirConsumers,ReleaseRagProvenanceComponentTest#changedSourceAndArtifactBytesBlockWithSeparateDiagnostics,LangGraphReleaseRecoveryComponentTest#reusesSealedStagesAcrossProcesses+rejectsTamperedOrForeignRecoveryBeforeCommands" -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - release-tools/src/test/resources/langgraph-shadow/release-recovery-inputs.mjs
+      - release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs
   - id: RAG-21-REPEATED-SOURCE-EN
     status: ACTIVE
     base: ec11f9835838658ff9c67d37b780bc6c3bed349f
