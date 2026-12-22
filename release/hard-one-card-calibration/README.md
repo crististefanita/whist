@@ -20,7 +20,7 @@ flowchart LR
 <details>
 <summary><strong>Legend — one-card calibration</strong></summary>
 
-- Each of the 256 deals runs under production Normal and an independent rank-and-trump bidding rule.
+- Each of the 256 deals runs under production Normal, an independent rank-and-trump bidding rule and production Hard self-play.
 - The two estimates see the same seat view. A separate replay checks the real winner from the four forced card plays.
 - Compare squared probability error on seats with preceding bids. Bootstrap whole deals to keep the observations from one deal together.
 
@@ -32,10 +32,12 @@ flowchart LR
 | --- | ---: | ---: | ---: | --- |
 | Production Normal | 0.07567 | 0.07417 | +0.00150 | −0.00543 … +0.00872 |
 | Independent rank and trump | 0.07325 | 0.07417 | −0.00093 | −0.00811 … +0.00663 |
+| Production Hard self-play | 0.06031 | 0.07417 | −0.01386 | −0.01935 … −0.00838 |
 
-- The estimates agreed before any bids. Both confidence intervals for positions with prior bids span zero.
-- These results establish a reproducible baseline for two simulated policies. Calibration on recorded play and strategic strength remain open.
+- The estimates agreed before any bid. The intervals for the Normal and rank-and-trump policies span zero. Hard self-play improved the Brier score over 768 positions with preceding bids.
+- An independent replay confirmed all 256 winners. Recorded play, other hand sizes and strategic strength remain open.
 
-- [Calibration receipt](evidence/qualification.json)
+- [Normal and independent-policy receipt](evidence/qualification.json)
+- [Hard self-play calibration receipt](evidence/hard-self-play-calibration.json)
 - [Decision model](../../docs/ai/ATF_DecisionModel.md#hard-one-card-calibration)
 - [Remaining AI acceptance](../../docs/feedback/ATF_Ai.md#levels-and-qualification-limits)

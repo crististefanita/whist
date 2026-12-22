@@ -27,6 +27,6 @@ Track the remaining distribution and orchestration acceptance. See the [governan
 
 | To close | Acceptance evidence |
 | --- | --- |
-| Coverage | Repeat separate-process delivery recovery with matched ready and blocked dossiers on other representative hosts. |
+| Coverage | Qualify the other interruption boundaries and repeat separate-process recovery with the matched READY and BLOCKED dossiers on representative hosts. [Post-evaluation Windows VM observation](../../release/whist-release-recovery/README.md#post-evaluation-process-recovery) |
 | Identity and parity | Corroborate original report and JUnit identities, verdict agreement, and zero repeated dispatches of accepted stages or duplicate side effects on the remaining matrix. |
-| Performance | Repeat both orders on representative hosts. Keep full duration, input binding, independent inventory and evaluator timings with each pair. The [adoption thresholds](../testing/execution/ATF_QualificationExecution.md#adoption-criteria) apply to uninterrupted overhead and median recovery time. [Input binding in the repeated reverse run](../../release/whist-release-recovery/README.md#blocked-input-binding-recheck) |
+| Performance | Require ≤5% uninterrupted overhead in both orders and ≥20% median separate-process recovery gain per host, dossier and interruption boundary. Keep full duration and the common stage timings. [Adoption criteria](../testing/execution/ATF_QualificationExecution.md#adoption-criteria) · [Uninterrupted Windows VM recheck](../../release/whist-release-recovery/README.md#blocked-input-binding-recheck) |

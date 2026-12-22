@@ -375,7 +375,7 @@ The producer verifies a fresh stage once before sealing it. The coordinator comp
 | Interruption coverage | Exercise representative hosts and interruption points. Preserve suite selection and original report and JUnit identities, and detect repeated side effects. |
 | Verdict parity | Compare ready and blocked dossiers through both paths with identical fresh inputs. Confirm accepted-stage reuse and keep promotion with the release owner. |
 | Uninterrupted cost | Measure each run from process launch to exit on the same host, with fresh run roots and the same sealed inputs. Allow at most 5% overhead over the deterministic runner. |
-| Recovery cost | Measure at least 20% lower median recovery time against the deterministic runner. |
+| Recovery cost | Measure the full `--resume` process, from launch to exit, on the same host and checkpoint boundary. Compare the deterministic and LangGraph medians per dossier. Require a LangGraph median at least 20% lower. |
 
 A resumed LangGraph node can re-enter from its beginning. These thresholds apply to any coordinator of real commands. [LangGraph workflow reference](https://docs.langchain.com/oss/javascript/langgraph/thinking-in-graph-api)
 
@@ -387,6 +387,7 @@ A resumed LangGraph node can re-enter from its beginning. These thresholds apply
 - [Input binding in a reserved window](../../../release/whist-release-recovery/README.md#blocked-input-binding-exclusive)
 - [Source snapshot in a reserved window](../../../release/whist-release-recovery/README.md#blocked-source-snapshot-exclusive)
 - [Input binding in the repeated reverse run](../../../release/whist-release-recovery/README.md#blocked-input-binding-recheck)
+- [Post-evaluation recovery in separate processes](../../../release/whist-release-recovery/README.md#post-evaluation-process-recovery)
 - [Open decision and controlled proofs](../../feedback/ATF_Governance.md#langgraph-shadow-pilot)
 
 ## Maven preparation boundaries

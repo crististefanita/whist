@@ -10,6 +10,7 @@ Each coordinator resumes after the sealed evaluation and runs final Java verific
 
 - [Recovery parity receipt](evidence/qualification.json)
 - [Recovery contract and adoption criteria](../../docs/testing/execution/ATF_QualificationExecution.md#adoption-criteria)
+- [Current separate-process benchmark](#post-evaluation-process-recovery)
 
 <a id="uninterrupted-cost"></a>
 
@@ -371,3 +372,41 @@ In the first reverse pair, input binding differed by +1.67 s and evaluation by �
 3 of 3 pairs met the cutoff. Representative hosts and median recovery gain remain open.
 
 - [Timing receipt and monotonic intervals](evidence/blocked-input-binding-recheck.json)
+
+<a id="post-evaluation-process-recovery"></a>
+
+## Post-evaluation recovery in separate processes
+
+One Windows VM ran three pairs per dossier in alternating coordinator order. The sealed Whist 0.34.0 READY and BLOCKED dossiers retained their original report and JUnit identities.
+
+```mermaid
+flowchart LR
+    P["First process"] -->|seals admission and evaluation| J["Journal checkpoints 01 and 02"]
+    P -->|exits with 75| F["Fresh resume process"]
+    J -->|provides the accepted prefix| F
+    F -->|dispatches only| V["03 · Java verdict verification"]
+    V -->|seals completion| R["Optional replay with zero dispatches"]
+```
+
+<details>
+<summary><strong>Legend — recovery boundary and clock</strong></summary>
+
+- The first process pauses after evaluation. Its successor reuses both accepted stage receipts, their logs and the original verdict bytes with the same run ID.
+- The clock measures the fresh `--resume` process from launch to exit. Warmups, checkpoint creation and completed replays are outside the measured pairs.
+- Gain is the difference of the deterministic and LangGraph medians divided by the deterministic median. The 20% threshold applies per dossier, interruption boundary and host.
+
+</details>
+
+| Dossier | Deterministic median | LangGraph median | Gain | Gain ≥20% |
+| --- | ---: | ---: | ---: | --- |
+| Ready for review | 13.13 s | 16.14 s | −22.88% | No |
+| Blocked (DIFF_SCOPE) | 13.15 s | 15.39 s | −17.02% | No |
+
+Every accepted stage was reused without another dispatch. Four completed replays dispatched zero stages and retained the entire journal.
+
+Measured LangGraph resumes waited 1.41–1.96 s for the SDK before final verification. Completed replays left the SDK unloaded.
+
+Representative hosts and the remaining interruption boundaries still require qualification.
+
+- [Paired measurement and sealed journal reference](evidence/paired-process-resume-qualified.json)
+- [Remaining adoption criteria](../../docs/feedback/ATF_Governance.md#langgraph-shadow-pilot)

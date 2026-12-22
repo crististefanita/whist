@@ -93,3 +93,30 @@ flowchart LR
 </details>
 
 - [Native attempt and restoration receipt](evidence/header-autogame-ro-attempt.json)
+
+<a id="rentz-ro-android-readiness"></a>
+
+### Android readiness and the Rentz RO retry
+
+One SystemUI Wait action cleared the dialog. The authorized Android API 28 emulator passed the 65-second readiness check and opened the signed Rentz 0.36.6 APK in a disposable profile.
+
+```mermaid
+flowchart LR
+    W["SystemUI Wait"] -->|clears the dialog| A["Stable launcher for 65 seconds"]
+    A -->|admits four-seat RO run| H["Active hand 1/32 in RO"]
+    H -->|records the first check touch| T["Native UI observation"]
+    T -->|loses the Rentz foreground| B["Manual uncheck blocked"]
+```
+
+<details>
+<summary><strong>Legend — native Rentz RO retry</strong></summary>
+
+- PNG and XML show `Mâna 1/32`, `Levate` and the unchecked `Joc automat` control before the tap.
+- Android UiAutomation reported `null root node` after the first tap. The foreground moved to Android app details, and the foreground guard prevented the manual uncheck.
+- Teardown removed the disposable profile and verified restoration of the previous Owner state.
+
+</details>
+
+The retry remains `BLOCKED` for same-hand manual unchecking.
+
+- [Readiness and native retry receipt](evidence/rentz-ro-device-readiness.json)
