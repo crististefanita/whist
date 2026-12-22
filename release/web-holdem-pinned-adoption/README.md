@@ -30,4 +30,4 @@ flowchart LR
 
 - [Hold’em Web qualification receipt](evidence/qualification.json)
 - [Published compatibility pair and consumer pins](../../atf-ui-browser/README.md#adapter-library)
-- [Remaining shared-package adoption](../../docs/feedback/platform/ATF_UiBrowser.md#shared-package-adoption)
+- [Browser 0.7 shared package qualification](../web-browser-07-shared-package/README.md)

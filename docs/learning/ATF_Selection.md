@@ -6,43 +6,66 @@ Focused selection reduces the volume of analysis in games that bring distinct le
 
 ## Mechanisms and stage
 
-The selection of data for analysis has distinct mechanisms with explicit status:
-
-| Mechanism | Execution and limit |
-|---|---|
-| Active corpus | [whist-active-corpus](../../whist-lab-app/ai-lab/tools/corpus/whist-active-corpus.mjs): trace re-scoring, protected origins, rarity-weighted coverage and exchanges with strict progress in the declared budget. |
-| Diagnostic examples | [whist-casebook](../../whist-lab-app/ai-lab/tools/corpus/whist-casebook.mjs): selects family gains and regressions, plus contract errors by hand size; the chosen games extract the first eligible observations of the actor by size and type of decision. |
-| Sub-set by category | The [focus selector](../../whist-lab-app/ai-lab/tools/corpus/whist-corpus-focus.mjs) verifies a subset of a declared development manifest, enforces minimum coverage per lesson and checks it against the evaluation registry. |
+| Mechanism | Role |
+| --- | --- |
+| [Active corpus](../../whist-lab-app/ai-lab/tools/corpus/whist-active-corpus.mjs) | Deduplicates traces, preserves protected origins and prioritizes rare lessons within the corpus budget. |
+| [Casebook](../../whist-lab-app/ai-lab/tools/corpus/whist-casebook.mjs) | Selects gains, regressions and large bidding errors to illustrate decisions by hand size. |
+| [Focused selector](../../whist-lab-app/ai-lab/tools/corpus/whist-corpus-focus.mjs) | Derives a subset of a sealed active corpus that meets the declared lesson minima. |
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":36,"padding":8,"diagramPadding":16}}}%%
 flowchart LR
-    ARCH[Development games] -->|clean| ACTIVE[Active manifest]
-    RUN[Development invocations] -->|select reasons| CASE[Casebook]
-    ARCH -->|supplies games| CASE
-    CASE -->|design| OBS[Public observations]
+    GAMES["Development<br/>games"] -->|feeds curator| ACTIVE["Sealed active<br/>manifest"]
+    ACTIVE -->|anchors| FOCUS{"Focused<br/>selector"}
+    RULES["Criteria and<br/>registry"] -->|sets bounds for| FOCUS
+    FOCUS -->|publishes| SUBSET["Subset and<br/>coverage"]
+    FOCUS -->|rejects| REFUSAL["Publication<br/>blocked"]
+    GAMES -->|supplies games to| CASE["Casebook"]
+    RUNS["Development<br/>runs"] -->|supplies results to| CASE
+    CASE -->|extracts| OBS["Public<br/>observations"]
 ```
 
 <details>
-<summary><strong>Legend: data variety and fairness of decision</strong></summary>
+<summary><strong>Legend — data paths and publication</strong></summary>
 
-- The curator produces the active corpus, and the casebook consumes separately declared claims and development games.
-- Both preserve provenance; the categories and examples extracted are not code coverage and do not label an action as optimal.
+- The casebook pairs completed development runs with their games and keeps the actor’s public observations for review.
+- The criteria set lesson minima. The registry admits development seeds, and the selector publishes only after meeting every minimum.
+- The outputs preserve source identity. A case enters the regression suite after its expectation has been verified independently.
 
 </details>
 
 ## Select a subset by category
 
-Supply the SHA-256 of the parent `manifest.json`, the JSON criteria and a fresh output directory. The selector uses the four-player Romanian Whist seed namespace. Each criterion sets `lesson` and `minimumGames`, counted by distinct deal seeds and deduplicated traces.
+The selector uses the four-player Romanian Whist seed namespace.
+
+| Argument | Contract |
+| --- | --- |
+| `<active-folder>` | The active development corpus with its sealed `manifest.json`. |
+| `<manifest-sha256>` | The SHA-256 of that parent manifest. |
+| `criteria.json` | Distinct `lesson` tokens and a positive integer `minimumGames` for each one. |
+| `<fresh-output>` | A directory path that does not exist. |
 
 ```text
 node whist-lab-app/ai-lab/tools/corpus/whist-corpus-cli.mjs focus <active-folder> <manifest-sha256> <criteria.json> <fresh-output>
 ```
 
-For example, `{"schemaVersion":1,"criteria":[{"lesson":"independent/2/exact/zero/void","minimumGames":1}]}` asks for one eligible deal matching that lesson.
+<details>
+<summary>Example criterion for one eligible deal</summary>
 
-The selector reads the seed and player count from the sealed parent before opening any game. Regenerate older manifests that lack these fields with the [active corpus curator](../../whist-lab-app/ai-lab/tools/corpus/whist-active-corpus.mjs).
+```json
+{
+  "schemaVersion": 1,
+  "criteria": [{ "lesson": "independent/2/exact/zero/void", "minimumGames": 1 }]
+}
+```
 
-The selector verifies the development inventory and game bytes against the parent. It checks the shared evaluation registry and refuses reserved lots or insufficient coverage before publication. The output preserves selected game bytes and records the parent, criteria and registry hashes and the observed coverage.
+</details>
+
+### Admission and publication
+
+- Check the parent hash and game bytes. The parent records each seed and player count. Regenerate older manifests with the [active corpus curator](../../whist-lab-app/ai-lab/tools/corpus/whist-active-corpus.mjs).
+- Use the evaluation registry to exclude reserved seeds. Count distinct seeds and traces per lesson. Insufficient coverage stops publication.
+- Publish the original bytes of the selected games with coverage and the parent, criteria and registry hashes.
 
 [Focus selector qualification](../../release/whist-focus-selection/README.md)
 

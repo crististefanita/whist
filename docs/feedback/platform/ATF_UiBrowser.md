@@ -2,7 +2,7 @@
 
 ## Overview
 
-This register tracks same-device APK and Chrome acceptance and the checks still required for consumer adoption. [Adapter documentation](../../../atf-ui-browser/README.md) · [Shared display plan](../../testing/ATF_TestingGuide.md#ui-three-module-plan)
+This register tracks the remaining APK and Chrome acceptance on the same device. [Adapter documentation](../../../atf-ui-browser/README.md) · [Shared display plan](../../testing/ATF_TestingGuide.md#ui-three-module-plan)
 
 ## Qualification on the same device
 
@@ -13,14 +13,6 @@ This register tracks same-device APK and Chrome acceptance and the checks still 
 ### Paired evidence for WEB-07 on API 28
 
 Qualify the remaining WEB-07 sample on API 28 using the [paired APK and Chrome procedure](../../platform/ATF_BrowserPresentation.md#paired-device-evidence). Retain original captures for the functional checks with enlarged text in RO/EN.
-
-## Shared-package adoption
-
-| ID | Remaining work | Closure criterion |
-|---|---|---|
-| WEB-15 | Qualification of the next immutable runtime and shared test JAR pair. | Match the producer manifest in each consumer. Verify the associated Android artifact identity before and after the checks. |
-
-Evidence for completed checks. [Whist Web on the standard profile](../../../release/whist-web-acceptance/README.md) · [Hold’em Web 0.5](../../../release/web-holdem-pinned-adoption/README.md) · [Rentz Web 0.6](../../../release/web-rentz-pinned-adoption/README.md)
 
 ## WEB-16 Responsive game surface and menu typography
 

@@ -2459,3 +2459,36 @@ testChanges:
 ```
 
 </details>
+
+## Browser shared test package
+
+[Browser 0.7 qualification](../../release/web-browser-07-shared-package/README.md) records the positive export and the omitted-plan control.
+
+<details>
+<summary><strong>Test declarations bound to reviewed baselines</strong></summary>
+
+```yaml
+testChanges:
+  - id: WEB15-PACKAGED-FLOW-PLAN-EN
+    status: ACTIVE
+    base: 7aceef6d9cff4cb044c5cdbdb7611791afbeb5e1
+    expires: 2027-01-21
+    reason: Preserve the same flow contract in source and in the extracted Browser test JAR, and bind the actual dependency topology to its reviewed inputs.
+    proof: 'node --test atf-ui-browser/tests/flow-budget.test.mjs atf-ui-browser/tests/sanity-plan.test.mjs atf-tests/tools/atf-reader-seals.test.mjs'
+    paths:
+      - atf-ui-browser/tests/sanity-plan.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+  - id: WEB15-PACKAGED-FLOW-PLAN-RO
+    status: ACTIVE
+    base: e23e043b359bf8055f627ac505e8c06ad4511dea
+    expires: 2027-01-21
+    reason: Preserve the same flow contract in source and in the extracted Browser test JAR, and bind the actual dependency topology to its reviewed inputs.
+    proof: 'node --test atf-ui-browser/tests/flow-budget.test.mjs atf-ui-browser/tests/sanity-plan.test.mjs atf-tests/tools/atf-reader-seals.test.mjs'
+    paths:
+      - atf-ui-browser/tests/sanity-plan.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+```
+
+</details>

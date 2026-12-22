@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SCOPED",
+  "feedbackRefs": {
+    "main": "7aceef6d9cff4cb044c5cdbdb7611791afbeb5e1",
+    "main_RO": "e23e043b359bf8055f627ac505e8c06ad4511dea"
+  },
+  "criterion": "WEB-15 shared Web runtime and component-test pair 0.7",
+  "qualification": "Exact Whist producer package qualified in current Rentz and Hold’em consumer launchers and normal game smoke. Publication and external adoption are separate.",
+  "producer": {
+    "commit": "6adca0059cfb458909592815788c31797c7dd711",
+    "parent": "7aceef6d9cff4cb044c5cdbdb7611791afbeb5e1",
+    "version": "0.7",
+    "sourceInputs": 108,
+    "sourceInputsMatchedGit": 108,
+    "inputManifestSha256": "4c917cf82b4e97644adafeafd4f6be00992b009befc6449fe0150414994fea39",
+    "manifest": {
+      "path": "web15-next-pair/producer-qualified/atf-ui-browser-0.7/browser-build.json",
+      "bytes": 20244,
+      "sha256": "d9827052fb12faa5716a77cb0538473bc881adc500878d195f4cfca5257defc8"
+    },
+    "packageFiles": [
+      {
+        "path": "web15-next-pair/producer-qualified/atf-ui-browser-0.7/atf-ui-browser-0.7.jar",
+        "bytes": 565944,
+        "sha256": "6b4329df240bc47721049a511a651ab56e74474e7ce09ea7a5f312f539ed5f21"
+      },
+      {
+        "path": "web15-next-pair/producer-qualified/atf-ui-browser-0.7/atf-ui-browser-0.7.jar.sha256",
+        "bytes": 65,
+        "sha256": "ec15a134571c02547c6fd2868f5d7c9b0c4b083e1dd62a163d2d2af5261da5a3"
+      },
+      {
+        "path": "web15-next-pair/producer-qualified/atf-ui-browser-0.7/atf-ui-browser-0.7-tests.jar",
+        "bytes": 65057,
+        "sha256": "11f64d70a760811aaea360e9abc542e12ffe1ff9dea1dbbc628c086f96c13847"
+      },
+      {
+        "path": "web15-next-pair/producer-qualified/atf-ui-browser-0.7/atf-ui-browser-0.7-tests.jar.sha256",
+        "bytes": 65,
+        "sha256": "6fdd6d69e2fb6c1530e4ce11cfd3e270d2495978d13f652247eaab3f24c095d0"
+      }
+    ],
+    "sameRuntimeBytesAsInitialCandidate": true,
+    "dependencyCache": "JDK-only producer build. Rentz reuses its existing Gradle cache and org.json:json:20240205 directly."
+  },
+  "sharedExport": {
+    "sourcePlanTests": 6,
+    "exportedTests": 17,
+    "exportedTestModulesLoaded": 13,
+    "initialExportRefusedMissingLoader": true,
+    "missingEmbeddedPlanRefused": true,
+    "checks": [
+      "asset revision",
+      "AutoGame ownership",
+      "flow plan and capture bounds",
+      "hand lifecycle",
+      "table continuity"
+    ]
+  },
+  "consumers": {
+    "rentz": {
+      "source": "8d6f8b0b981747c9de4843669fc5f671b0025224",
+      "existingPin": "0.6",
+      "staging": "Pin-only scripts in disposable C3 checkout and direct use of canonical producer pair",
+      "changedPaths": [
+        "atf-ui-browser/Start-RentzBrowser.ps1",
+        "atf-ui-browser/Test-RentzBrowserComponents.ps1"
+      ],
+      "existingPairBytesUnchanged": true,
+      "sharedCases": 51,
+      "normalAdapter": {
+        "checks": 10187
+      },
+      "game": {
+        "manualCards": 8,
+        "contract": "Levate",
+        "totals": [
+          "0",
+          "-10",
+          "-10",
+          "-60"
+        ],
+        "revision": 11,
+        "reopened": true,
+        "nextHand": "Mâna 2"
+      },
+      "browser": "Edg/159.0.4402.72",
+      "profile": {
+        "width": 1280,
+        "height": 720,
+        "dpr": 1,
+        "zoom": 1
+      },
+      "startedAt": "2026-12-22T13:55:06.7361802+00:00",
+      "finishedAt": "2026-12-22T13:56:21.095Z",
+      "smoke": "web15-next-pair/rentz-qualified-smoke.json",
+      "capture": "web15-next-pair/rentz-qualified-standard.png",
+      "sourcePinRefusal": "web15-next-pair/rentz-qualified-foreign-pin.log"
+    },
+    "holdem": {
+      "source": "f5cace3d9e9bb43a800d984a6e84243507a0f52d",
+      "existingPin": "0.5",
+      "staging": "Pin-only scripts in disposable C3 checkout and direct use of canonical producer pair",
+      "changedPaths": [
+        "atf-ui-browser/Start-HoldemBrowser.ps1",
+        "atf-ui-browser/Test-SharedBrowserComponents.ps1"
+      ],
+      "existingPairBytesUnchanged": true,
+      "sharedCases": 51,
+      "normalAdapter": {
+        "compiled": true
+      },
+      "game": {
+        "communityCards": 5,
+        "total": 8000,
+        "revision": 5,
+        "actions": 4,
+        "reopened": true,
+        "nextHand": "Mâna 2"
+      },
+      "browser": "Edg/159.0.4402.72",
+      "profile": {
+        "width": 1280,
+        "height": 720,
+        "dpr": 1,
+        "zoom": 1
+      },
+      "startedAt": "2026-12-22T13:55:06.7582382+00:00",
+      "finishedAt": "2026-12-22T13:56:08.907Z",
+      "smoke": "web15-next-pair/holdem-qualified-smoke.json",
+      "capture": "web15-next-pair/holdem-qualified-standard.png",
+      "sourcePinRefusal": "web15-next-pair/holdem-qualified-foreign-pin.log"
+    }
+  },
+  "remaining": [
+    "publish the qualified immutable pair from Whist",
+    "adopt the 0.7 pin in each downstream public repository"
+  ],
+  "apkIdentity": "Separate same-window signed Android release artifact evidence for the producer and consumers."
+}

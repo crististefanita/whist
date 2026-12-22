@@ -25,4 +25,5 @@ lib/*-tools-loader.mjs -text
 /whist-lab-app/game-core/src/test/resources/app-help/english.txt text eol=lf whitespace=-blank-at-eof
 
 # Keep published Web JARs, checksums and receipts byte-exact.
-/atf-ui-browser/lib/* -text
+/atf-ui-browser/lib/** -text
+/atf-ui-browser/lib/atf-ui-browser-0.7/browser-build.json whitespace=cr-at-eol

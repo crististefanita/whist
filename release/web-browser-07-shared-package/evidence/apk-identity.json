@@ -1,0 +1,289 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SCOPED",
+  "producer": {
+    "version": "0.7",
+    "sourceCommit": "6adca0059cfb458909592815788c31797c7dd711",
+    "manifestSha256": "d9827052fb12faa5716a77cb0538473bc881adc500878d195f4cfca5257defc8",
+    "inputSha256": "4c917cf82b4e97644adafeafd4f6be00992b009befc6449fe0150414994fea39",
+    "jars": [
+      {
+        "path": "atf-ui-browser-0.7.jar",
+        "bytes": 565944,
+        "sha256": "6b4329df240bc47721049a511a651ab56e74474e7ce09ea7a5f312f539ed5f21"
+      },
+      {
+        "path": "atf-ui-browser-0.7-tests.jar",
+        "bytes": 65057,
+        "sha256": "11f64d70a760811aaea360e9abc542e12ffe1ff9dea1dbbc628c086f96c13847"
+      }
+    ]
+  },
+  "scope": "APK identity regression check for each pinned Browser 0.7 consumer. Signed Android releases were built from their recorded release commits. The Web candidate ran against its own producer manifest.",
+  "installedOnDevice": false,
+  "officialReleaseProof": {
+    "path": "official-releases-after.json",
+    "sha256": "c057aedaa555e36aa6f35df7a934153336a3dc2d11ed0768229348d64fab850b"
+  },
+  "consumerWindows": {
+    "path": "consumer-windows.json",
+    "sha256": "423ba842f79afc3281675e5d0faa8662616eb72c10b73bc76e8031ecf4485f8e"
+  },
+  "whistWindowScope": {
+    "path": "whist-qualification-window.json",
+    "sha256": "f48cb192fc28dc2735fb61027dacf99b0270fec4432a8cef61651a8bc5f5e6a8"
+  },
+  "holdemTransfer": {
+    "path": "holdem-official-transfer.json",
+    "sha256": "fa08dd3b1ab91406ed91670a19310ca8b7c19e3b05752f586e2b3adddda707ad"
+  },
+  "verified": [
+    {
+      "game": "whist",
+      "consumerSource": "6adca0059cfb458909592815788c31797c7dd711",
+      "releaseSource": "113d672e52a5267e45078c3f5c16b4afe97b7094",
+      "release": {
+        "tag": "v0.34.0",
+        "id": 488949504,
+        "assetId": 905287903,
+        "url": "https://github.com/crististefanita/whist/releases/tag/v0.34.0",
+        "officialAccess": "authenticated"
+      },
+      "apk": {
+        "name": "WhistLab-0.34.0.apk",
+        "applicationId": "ro.whistlab.app",
+        "version": "0.34.0",
+        "versionCode": 88,
+        "bytes": 2267133,
+        "sha256": "aa31dae3b22e5887a70b22b1ea8edd919862b512a8bd119630246f2e1e223aae",
+        "certificateSha256": "b80c45a9b52ef0c83dcb929ba4aeb8775c836e5e6d587324d7ec725c079fb4c3",
+        "verifiedSchemeV2": true,
+        "debuggable": true
+      },
+      "before": {
+        "byteIdentityAtUtc": "2026-12-22T13:54:09.0080584Z",
+        "source": {
+          "path": "before-replay-whist.json",
+          "sha256": "5c008588faba17d6c82af8d8e572bbb4a382c369f875bac4ce4bd5f2ee4da55e"
+        },
+        "signerLog": {
+          "path": "before-replay-whist-apksigner.txt",
+          "sha256": "03131ea329b33f2cb4202a31b8546d18bd8383a904f25daff72cea5040b55291"
+        },
+        "badgingLog": {
+          "path": "before-replay-whist-aapt2.txt",
+          "sha256": "25f4bd802504c642e2be77f19114832e8b05b8dd8bb75967d61792777e6a2b13"
+        }
+      },
+      "window": {
+        "startedAtUtc": "2026-12-22T13:55:07.7205619Z",
+        "finishedAtUtc": "2026-12-22T13:55:08.6839540Z",
+        "evidence": [
+          {
+            "path": "web15-next-pair/qualified-exported-tests.log",
+            "sha256": "d3c89684bbb5519a77578e20492697e724d8d24d03f4a82107663ec89e83cf20"
+          },
+          {
+            "path": "web15-next-pair/source-flow-contract.log",
+            "sha256": "ac2634ab8a00bd307603158871c806ce3e0372dced0f1ff803494cac6779e3a3"
+          },
+          {
+            "path": "web15-next-pair/producer-qualified-build.log",
+            "sha256": "d6e6866ba55b2c4d81e2bf69c44d40c41875b082b4f0ff3c2c3d3f3d75bbc46f"
+          },
+          {
+            "path": "web15-whist-acceptance/qualification-portable.json",
+            "sha256": "baa2b20b5bfd540d3245786ab3642ec7e2ae3e30a1b51d542e8c2402cd8c8032"
+          }
+        ]
+      },
+      "after": {
+        "byteIdentityAtUtc": "2026-12-22T13:57:32.3260930Z",
+        "guardThroughUtc": "2026-12-22T13:56:21.095Z",
+        "unchanged": true,
+        "source": {
+          "path": "after-whist.json",
+          "sha256": "195656bae281548ba1ad1f557454932129392c583cc127264ca57d25ff694dc1"
+        },
+        "signerLog": {
+          "path": "after-whist-apksigner.txt",
+          "sha256": "03131ea329b33f2cb4202a31b8546d18bd8383a904f25daff72cea5040b55291"
+        },
+        "badgingLog": {
+          "path": "after-whist-aapt2.txt",
+          "sha256": "25f4bd802504c642e2be77f19114832e8b05b8dd8bb75967d61792777e6a2b13"
+        }
+      },
+      "authority": {
+        "gitBlob": "94c319ddaa03f349ced81a128b4c083151548a90",
+        "path": "whist-apk-authority.json",
+        "sha256": "edb8c16ba191e42498fb270867dbb1a92a6348bb372bf014eb360e5fab3b2dbf"
+      }
+    },
+    {
+      "game": "rentz",
+      "consumerSource": "8d6f8b0b981747c9de4843669fc5f671b0025224",
+      "releaseSource": "4dc520892198d150f86f3d3b5a8fb3c7e5ac5db3",
+      "release": {
+        "tag": "v0.36.6",
+        "id": 479878648,
+        "assetId": 871979840,
+        "url": "https://github.com/crististefanita/rentz/releases/tag/v0.36.6",
+        "officialAccess": "anonymous"
+      },
+      "apk": {
+        "name": "RentzLab-0.36.6.apk",
+        "applicationId": "ro.rentzlab.app",
+        "version": "0.36.6",
+        "versionCode": 46,
+        "bytes": 970198,
+        "sha256": "1f02770e65e8a18032f5e0e00c790bab391c2e5e16c4051c78ff4163f3a3e6ac",
+        "certificateSha256": "81957593fdc2af3c4d9809c8dd46eb8ac26fc7de78402a364e3c98a568e74829",
+        "verifiedSchemeV2": true,
+        "debuggable": false
+      },
+      "before": {
+        "byteIdentityAtUtc": "2026-12-22T13:52:59.0304654Z",
+        "source": {
+          "path": "before-replay-rentz.json",
+          "sha256": "f00d9cf36991ee46813f292b7458d85503591169f96de7ee154bb9051e5369cd"
+        },
+        "signerLog": {
+          "path": "before-replay-rentz-apksigner.txt",
+          "sha256": "e53406c5a6550072fbb6714b7bc1db7a0dd1e70244ff9d477726930c444015f7"
+        },
+        "badgingLog": {
+          "path": "before-replay-rentz-aapt2.txt",
+          "sha256": "2a7f751bba9cd5a1a75e7985b543cbc8ee18beb1a9ed145ab9cc00e5dd48124a"
+        }
+      },
+      "window": {
+        "startedAtUtc": "2026-12-22T13:55:06.7361802+00:00",
+        "finishedAtUtc": "2026-12-22T13:56:21.095Z",
+        "evidence": [
+          {
+            "path": "web15-next-pair/rentz-qualified-pair-before.json",
+            "sha256": "e6c72989fa31ccc59392fe6e18ffdb4088628424e0567b2ea425028972054fa1"
+          },
+          {
+            "path": "web15-next-pair/rentz-qualified-pair-after-components.json",
+            "sha256": "5bec2ce49373f72416341a425d8d1ceddf49360b19b92190444b962e1284a1f6"
+          },
+          {
+            "path": "web15-next-pair/rentz-qualified-components.log",
+            "sha256": "2ae23ed1414dc4519b7d9e013fb79b0801d5308d8cd972feecde6a39e23c4a68"
+          },
+          {
+            "path": "web15-next-pair/rentz-qualified-smoke.json",
+            "sha256": "13b47375f828a86e14d07e6e0a2efdc8e899b37f0ee593cd30088991b64fe2a5"
+          }
+        ]
+      },
+      "after": {
+        "byteIdentityAtUtc": "2026-12-22T13:57:28.1065174Z",
+        "guardThroughUtc": "2026-12-22T13:56:21.095Z",
+        "unchanged": true,
+        "source": {
+          "path": "after-rentz.json",
+          "sha256": "a4bd3a12ac30099a7b59733dd91c5f3995dad5c1aed7453d043fc774a7c2f643"
+        },
+        "signerLog": {
+          "path": "after-rentz-apksigner.txt",
+          "sha256": "e53406c5a6550072fbb6714b7bc1db7a0dd1e70244ff9d477726930c444015f7"
+        },
+        "badgingLog": {
+          "path": "after-rentz-aapt2.txt",
+          "sha256": "2a7f751bba9cd5a1a75e7985b543cbc8ee18beb1a9ed145ab9cc00e5dd48124a"
+        }
+      },
+      "authority": {
+        "gitBlob": "9dfd25b7b92a10520b9b3593a02dfea75878a90e",
+        "path": "rentz-apk-authority.json",
+        "sha256": "5d19d8800c5764813e22a764d59427337f84ae66e3bb5ce1fc145d0e0e6e0e0f"
+      }
+    },
+    {
+      "game": "holdem",
+      "consumerSource": "f5cace3d9e9bb43a800d984a6e84243507a0f52d",
+      "releaseSource": "71b741a1926e2afa71d7a830e2d82ec99356220d",
+      "release": {
+        "tag": "v0.20.0",
+        "id": 446272092,
+        "assetId": 751937795,
+        "url": "https://github.com/crististefanita/atf_j6/releases/tag/v0.20.0",
+        "officialAccess": "authenticated"
+      },
+      "apk": {
+        "name": "HoldemLab-0.20.0.apk",
+        "applicationId": "ro.atf.holdem.android",
+        "version": "0.20.0",
+        "versionCode": 36,
+        "bytes": 883814,
+        "sha256": "c8c8d0423fd08d80ec3bf75c986b0075172a6229592340defbada0fd8c948b7f",
+        "certificateSha256": "30213bddf2a1be800d19c588d5ebdfe22ab6b83d9128faee83bf58e260eab1ce",
+        "verifiedSchemeV2": true,
+        "debuggable": false
+      },
+      "before": {
+        "byteIdentityAtUtc": "2026-12-22T13:52:58.1106054Z",
+        "source": {
+          "path": "before-replay-holdem.json",
+          "sha256": "7a55150fa94da144c8d97261ede2d930d4ca3b70891a3ab9008fe2a4be38e6e0"
+        },
+        "signerLog": {
+          "path": "before-replay-holdem-apksigner.txt",
+          "sha256": "a87a253d6763a94ca49a5bbf58325aac7760598f77e3c3ec5df2f8a87ab2249c"
+        },
+        "badgingLog": {
+          "path": "before-replay-holdem-aapt2.txt",
+          "sha256": "21c5b592dc86807fcf12f1438e25259125abde65b99cc06a352fb92fd71b2938"
+        }
+      },
+      "window": {
+        "startedAtUtc": "2026-12-22T13:55:06.7582382+00:00",
+        "finishedAtUtc": "2026-12-22T13:56:08.907Z",
+        "evidence": [
+          {
+            "path": "web15-next-pair/holdem-qualified-pair-before.json",
+            "sha256": "47534b516ccceba4141c30ebd2c6d2b679c9ce46084a750eee481c9b77fe7cf9"
+          },
+          {
+            "path": "web15-next-pair/holdem-qualified-pair-after-components.json",
+            "sha256": "78f28977533bef364ea9b5347426de10c89e31e400b53b4697ba354293d2dae7"
+          },
+          {
+            "path": "web15-next-pair/holdem-qualified-components.log",
+            "sha256": "aa891cd1d66487d929a95d46502fd20eb558dc139410ac528b301182bfa06ac0"
+          },
+          {
+            "path": "web15-next-pair/holdem-qualified-smoke.json",
+            "sha256": "25deceb4c4430a62cefcbb6a0931a427bb3bd7d575d95a0d84ca236e9893389a"
+          }
+        ]
+      },
+      "after": {
+        "byteIdentityAtUtc": "2026-12-22T13:56:23.6115451Z",
+        "guardThroughUtc": "2026-12-22T13:56:08.907Z",
+        "unchanged": true,
+        "source": {
+          "path": "after-holdem.json",
+          "sha256": "8cc7dea8252012c9a0dc1872b80a09743344f215aad8715853d3ab042f997f28"
+        },
+        "signerLog": {
+          "path": "after-holdem-apksigner.txt",
+          "sha256": "a87a253d6763a94ca49a5bbf58325aac7760598f77e3c3ec5df2f8a87ab2249c"
+        },
+        "badgingLog": {
+          "path": "after-holdem-aapt2.txt",
+          "sha256": "21c5b592dc86807fcf12f1438e25259125abde65b99cc06a352fb92fd71b2938"
+        }
+      },
+      "authority": {
+        "gitBlob": "9732d07dd91a3d6ebf8ec2f9d518958b50aaa6c5",
+        "path": "holdem-apk-authority.json",
+        "sha256": "7aed85e274dfa6d393bb4ef6a6ce3fc6f5c9a2ebb23802457272d4b32e46b445"
+      }
+    }
+  ],
+  "archiveScope": "web15-associated-apk"
+}

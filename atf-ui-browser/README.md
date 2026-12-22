@@ -227,6 +227,7 @@ For a phone connected to the test network, `-ListenAddress $LocalLanAddress` sel
 
 Whist builds Web and APK from sources. The library for other games is exported in two formats with own checks on each consumer.
 
+- Browser 0.7 is the shared pair qualified through the Rentz and Hold’em launchers. [Package, provenance and APK identity](../release/web-browser-07-shared-package/README.md)
 - Pinned Web library 0.6 has consumer evidence from the Rentz launcher. The qualification records the runtime and test JAR identities and the observed Rentz behavior. [Rentz qualification](../release/web-rentz-pinned-adoption/README.md)
 - Hold’em Web 0.5 has downstream evidence for the pinned runtime and tests and the normal adapter. [Hold’em qualification](../release/web-holdem-pinned-adoption/README.md)
 
