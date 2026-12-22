@@ -33,6 +33,19 @@ flowchart LR
 | Hold’em | 51 shared cases passed and the adapter compiled. A normal hand reached a five-card showdown with 8,000 chips conserved and reopened at the saved state. |
 | Android identity | Whist 0.34.0, Rentz 0.36.6 and Hold’em 0.20.0 kept their published SHA-256, package identity and APK v2 signer before and after the checks. The Hold’em binary was retrieved through authenticated official release access. |
 
+<a id="holdem-five-six-seat-web"></a>
+
+## Hold’em browser delivery and adoption
+
+| Hold’em pin | Standard desktop observation |
+| --- | --- |
+| Published 0.5 | `table.mjs` imports `seat-presentation.mjs`. The module is present in the immutable JAR. The server omits its HTTP route, returns 404 and leaves the setup screen unrendered. |
+| 0.7 in the qualification checkout | The module returns 200. One minimum raise at each of five and six seats advances one revision and preserves all seat rectangles. |
+
+Hold’em’s published source still pins 0.5. Adoption of the qualified 0.7 pair belongs to the downstream consumer.
+
+- [Desktop and JVM receipt](../card-table-consumer-adoption/evidence/holdem-five-six-seat-preflight.json) · [Five- and six-seat observations](../card-table-consumer-adoption/README.md#holdem-five-six-seat-preflight) · [Pinned 0.5 HTTP API proof](../web-holdem-pinned-adoption/README.md)
+
 ## Package and receipts
 
 - [Runtime JAR](../../atf-ui-browser/lib/atf-ui-browser-0.7/atf-ui-browser-0.7.jar) · [SHA-256](../../atf-ui-browser/lib/atf-ui-browser-0.7/atf-ui-browser-0.7.jar.sha256)

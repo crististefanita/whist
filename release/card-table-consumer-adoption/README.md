@@ -134,3 +134,29 @@ The original PNGs supplied 38 raster samples covering faces, fan edges and empty
 
 - [Four-seat geometry receipt](evidence/native-table-geometry.json)
 - [Shared native table checks](../../whist-lab-app/atf-card-table-ui/README.md#native-table-verification)
+
+<a id="holdem-five-six-seat-preflight"></a>
+
+## Hold’em at five and six seats
+
+The JVM projection and the staged Browser 0.7 run exercised a legal raise at five and six seats on the standard profile.
+
+```mermaid
+flowchart LR
+    GAME["Normal tournament"] -->|maps| TABLE["Physical seats"]
+    TABLE -->|identifies| TURN["Active player"]
+    TURN -->|submits| RAISE["Minimum raise"]
+    RAISE -->|hands off to| NEXT["Next active seat"]
+```
+
+<details>
+<summary><strong>Legend — seat order, move and replay</strong></summary>
+
+- The seeded JVM tournament placed the viewer at physical seat 3. Display order started there and wrapped through every other physical seat exactly once.
+- One raise of 40 advanced the actor from physical seat 3 to 4, increased the pot from 30 to 70 and conserved chips. Reloading the checkpoint reproduced the entire projection.
+- Edge ran at 1280 × 720, DPR 1 and 100% zoom with the staged 0.7 pin. Each real click advanced one revision. Names and seat rectangles stayed fixed in the before and after frames.
+
+</details>
+
+- The installed APK still needs standard-profile geometry and touch verification at five and six seats. [Four-seat Android geometry](#native-table-geometry)
+- [Seat order and legal move receipt](evidence/holdem-five-six-seat-preflight.json) · [Web package and adoption](../web-browser-07-shared-package/README.md#holdem-five-six-seat-web)

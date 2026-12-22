@@ -25,8 +25,10 @@ flowchart LR
 | Check | Result |
 | --- | --- |
 | Shared contract | 51 of 51 cases passed through the normal Hold’em component launcher. |
-| Actual adapter | Two four-seat Normal hands settled in a loopback session. The run checked legal action order, one revision per accepted action, chip conservation and stable reopening. |
+| Actual adapter | Two four-seat Normal hands settled through the loopback HTTP API. The run checked legal action order, one revision per accepted action, chip conservation and stable reopening. |
 | Android identity | The 13 pinned package files and associated manifests matched before and after the Web run. The APK identity comes from its published metadata. The anonymous URL returned HTTP 404. |
+
+The standard Edge run found a separate module-delivery gap in the 0.5 pin. [Current delivery and 0.7 qualification](../web-browser-07-shared-package/README.md#holdem-five-six-seat-web)
 
 - [Hold’em Web qualification receipt](evidence/qualification.json)
 - [Published compatibility pair and consumer pins](../../atf-ui-browser/README.md#adapter-library)

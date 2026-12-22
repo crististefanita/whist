@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SCOPED",
+  "feedbackRefs": {
+    "main": "c097390ea941c55cd3dac26a680835f64b88579d",
+    "main_RO": "2af6f87b09cdf9580a0bc8acf5e8ec1d762c4324"
+  },
+  "criterion": "UI-01 / UIX04 Hold’em five- and six-seat order and one legal move",
+  "consumerCommit": "f5cace3d9e9bb43a800d984a6e84243507a0f52d",
+  "scope": "Real JVM tournament with the Android table projector and ordinary Edge rendering on the 0.7 staged Browser package.",
+  "nativeBoundary": {
+    "packageCoordinates": [
+      "ro.cardtable:card-table-ui:0.3",
+      "ro.cardtable:card-table-core:0.3",
+      "ro.cardtable:card-table-names:0.1.0"
+    ],
+    "installedApkDeviceRequalificationPending": true
+  },
+  "browserProfile": {
+    "engine": "Edg/159.0.4402.72",
+    "width": 1280,
+    "height": 720,
+    "dpr": 1,
+    "zoom": 1
+  },
+  "checks": [
+    {
+      "seats": 5,
+      "projection": {
+        "viewerPhysical": 3,
+        "displayOrder": [
+          3,
+          4,
+          0,
+          1,
+          2
+        ],
+        "action": "minimum raise",
+        "actorBefore": 3,
+        "actorAfter": 4,
+        "pot": [
+          30,
+          70
+        ],
+        "checkpointIdentical": true
+      },
+      "browser": {
+        "action": "RAISE/40",
+        "revision": [
+          1,
+          2
+        ],
+        "seatBoundsMaxDeltaCssPixels": 0,
+        "screenshots": [
+          "ui01-holdem-large-table/holdem-5-before.png",
+          "ui01-holdem-large-table/holdem-5-after.png"
+        ]
+      }
+    },
+    {
+      "seats": 6,
+      "projection": {
+        "viewerPhysical": 3,
+        "displayOrder": [
+          3,
+          4,
+          5,
+          0,
+          1,
+          2
+        ],
+        "action": "minimum raise",
+        "actorBefore": 3,
+        "actorAfter": 4,
+        "pot": [
+          30,
+          70
+        ],
+        "checkpointIdentical": true
+      },
+      "browser": {
+        "action": "RAISE/40",
+        "revision": [
+          1,
+          2
+        ],
+        "seatBoundsMaxDeltaCssPixels": 0,
+        "screenshots": [
+          "ui01-holdem-large-table/holdem-6-before.png",
+          "ui01-holdem-large-table/holdem-6-after.png"
+        ]
+      }
+    }
+  ],
+  "delivery": {
+    "stock": {
+      "consumerVersion": "0.5",
+      "result": "BLOCKED",
+      "producerCommit": "944e05bf17e1e79ee5c902a78e0f8744ec3a2ca5",
+      "requestedModule": "/seat-presentation.mjs",
+      "entryBytes": 2698,
+      "entrySha256": "f393cfcf06997d0f7ce63e2f36d97870a86645109092110fdee15ae0bf3acafa",
+      "observedHttpStatus": 404,
+      "moduleImported": true,
+      "routeInProducer": false,
+      "setupRendered": false,
+      "trace": "ui01-holdem-large-table/holdem-5-failed.json"
+    },
+    "candidate": {
+      "version": "0.7",
+      "result": "PASS",
+      "producerCommit": "6adca0059cfb458909592815788c31797c7dd711",
+      "observedHttpStatus": 200,
+      "routeInProducer": true,
+      "integration": "Qualification-only adapter pin in a disposable C3 environment"
+    }
+  },
+  "evidence": {
+    "projection": "ui01-holdem-large-table/projection-result.json",
+    "browser": "ui01-holdem-large-table/browser-qualification-0.7.json",
+    "packageManifest": "web15-next-pair/producer-qualified/atf-ui-browser-0.7/browser-build.json"
+  },
+  "remaining": [
+    "Downstream adoption of the qualified Web pair",
+    "Native APK geometry and device gestures for the remaining seat counts"
+  ]
+}
