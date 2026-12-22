@@ -15,6 +15,7 @@ import java.nio.file.StandardOpenOption;
 import java.security.MessageDigest;
 import java.util.Base64;
 import java.util.HexFormat;
+import java.util.concurrent.TimeUnit;
 
 import static atf.testkit.assertions.AuditedAssertions.*;
 
@@ -82,6 +83,34 @@ class RagAdvisoryGateComponentTest {
                 () -> new RagAdvisoryGate().verify(nestedOutput.project, nestedOutput.candidate, nestedOutput.source, movedInside)).getMessage());
     }
 
+    @Test void verifiesAnIdenticalPlanCopyAndRefusesChangedBytesWithoutAReceipt(@TempDir Path scratch) throws Exception {
+        Fixture fixture = fixture(scratch, "READY_FOR_HUMAN_REVIEW", "NONE");
+        Path copiedPlan = Files.copy(fixture.plan, scratch.resolve("copied-plan.json"));
+        String success = verifyWithPlan(fixture, copiedPlan, scratch.resolve("admitted.log"), 0);
+        assertEquals("PASS", JSON.readTree(success).path("status").asText());
+
+        Files.writeString(copiedPlan, "\n", StandardOpenOption.APPEND);
+        String failure = verifyWithPlan(fixture, copiedPlan, scratch.resolve("refused.log"), 1);
+        assertEquals("RAG_PLAN_INPUT_MISMATCH", failure.strip());
+    }
+
+    private static String verifyWithPlan(Fixture fixture, Path plan, Path log, int expectedExit) throws Exception {
+        Path bin = Path.of(System.getProperty("java.home"), "bin");
+        Path java = Files.exists(bin.resolve("java.exe")) ? bin.resolve("java.exe") : bin.resolve("java");
+        Process child = new ProcessBuilder(java.toString(), "-cp", System.getProperty("java.class.path"),
+                ReleaseToolsCli.class.getName(), "verify-rag", fixture.project.toString(), fixture.candidate.toString(),
+                fixture.source.toString(), fixture.verdict.toString(), plan.toString())
+                .redirectErrorStream(true).redirectOutput(log.toFile()).start();
+        try {
+            assertTrue(child.waitFor(15, TimeUnit.SECONDS), "Release gate did not finish");
+            String result = Files.readString(log);
+            assertEquals(expectedExit, child.exitValue(), result);
+            return result;
+        } finally {
+            if (child.isAlive()) child.destroyForcibly();
+        }
+    }
+
     private static Fixture fixture(Path base, String verdictStatus, String lifecycleEffect) throws Exception {
         Path project = Files.createDirectories(base.resolve("project"));
         Path candidate = Files.createDirectories(base.resolve("candidate"));
@@ -104,6 +133,7 @@ class RagAdvisoryGateComponentTest {
         Files.write(manifestPath, manifestBytes);
 
         byte[] plan = "{\"releaseVersion\":\"0.26.0\"}".getBytes(StandardCharsets.UTF_8);
+        Path planFile = Files.write(base.resolve("qualification-plan.json"), plan);
         String planHash = sha256(plan);
         ObjectNode report = JSON.createObjectNode();
         report.put("schemaVersion", 1);
@@ -124,12 +154,12 @@ class RagAdvisoryGateComponentTest {
         report.put("writesOnly", "../verdict.json");
         Path verdict = base.resolve("verdict.json");
         Files.write(verdict, JSON.writeValueAsBytes(report));
-        return new Fixture(project, candidate, source, verdict);
+        return new Fixture(project, candidate, source, verdict, planFile);
     }
 
     private static String sha256(byte[] bytes) throws Exception {
         return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes));
     }
 
-    private record Fixture(Path project, Path candidate, Path source, Path verdict) { }
+    private record Fixture(Path project, Path candidate, Path source, Path verdict, Path plan) { }
 }

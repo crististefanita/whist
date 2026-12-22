@@ -47,8 +47,9 @@ public final class ReleaseToolsCli {
     }
 
     private static void verifyRag(String[] args) throws Exception {
-        if (args.length != 5) throw new IllegalArgumentException("USE_VERIFY_RAG_PROJECT_CANDIDATE_SOURCE_VERDICT");
-        var result = new RagAdvisoryGate().verify(Path.of(args[1]), Path.of(args[2]), Path.of(args[3]), Path.of(args[4]));
+        if (args.length != 5 && args.length != 6) throw new IllegalArgumentException("USE_VERIFY_RAG_PROJECT_CANDIDATE_SOURCE_VERDICT");
+        Path plan = args.length == 6 ? Path.of(args[5]) : null;
+        var result = new RagAdvisoryGate().verify(Path.of(args[1]), Path.of(args[2]), Path.of(args[3]), Path.of(args[4]), plan);
         System.out.println(JSON.writeValueAsString(Map.of("status", "PASS", "verdict", result.verdict(),
                 "releaseVersion", result.releaseVersion(), "verdictSha256", result.verdictSha256(),
                 "candidateManifestSha256", result.candidateManifestSha256(), "checks", result.checks(),

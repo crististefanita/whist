@@ -9,6 +9,7 @@ import java.nio.file.LinkOption;
 import java.nio.file.Path;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.util.Arrays;
 import java.util.Base64;
 import java.util.HexFormat;
 import java.util.Iterator;
@@ -23,6 +24,11 @@ public final class RagAdvisoryGate {
     private static final Pattern VERSION = Pattern.compile("0\\.(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)");
 
     public Assessment verify(Path projectDirectory, Path candidateDirectory, Path sourceDirectory, Path verdictFile) throws IOException {
+        return verify(projectDirectory, candidateDirectory, sourceDirectory, verdictFile, null);
+    }
+
+    public Assessment verify(Path projectDirectory, Path candidateDirectory, Path sourceDirectory, Path verdictFile,
+                             Path planFile) throws IOException {
         Path project = projectDirectory.toRealPath();
         Path candidate = candidateDirectory.toRealPath();
         Path source = sourceDirectory.toRealPath();
@@ -44,7 +50,7 @@ public final class RagAdvisoryGate {
         if (!"NONE".equals(text(report, "lifecycleEffect"))) throw new IllegalArgumentException("RAG_VERDICT_SIDE_EFFECT");
         rejectCredentialFields(report);
         verifyCandidateBinding(report, candidate);
-        verifyPlanSnapshot(report);
+        verifyPlanSnapshot(report, planFile);
         verifyChecks(report, status);
 
         String expectedOutput = project.relativize(realVerdict).toString().replace('\\', '/');
@@ -69,7 +75,7 @@ public final class RagAdvisoryGate {
         }
     }
 
-    private static void verifyPlanSnapshot(JsonNode report) {
+    private static void verifyPlanSnapshot(JsonNode report, Path planFile) throws IOException {
         JsonNode snapshot = report.path("qualificationPlan");
         if (!"base64-utf8".equals(text(snapshot, "encoding"))) throw new IllegalArgumentException("RAG_PLAN_SNAPSHOT_ENCODING");
         String expected = text(snapshot, "sha256");
@@ -80,6 +86,9 @@ public final class RagAdvisoryGate {
         try { bytes = Base64.getDecoder().decode(text(snapshot, "contentBase64")); }
         catch (IllegalArgumentException invalidBase64) { throw new IllegalArgumentException("RAG_PLAN_SNAPSHOT_ENCODING", invalidBase64); }
         if (!sha256(bytes).equals(expected)) throw new IllegalArgumentException("RAG_PLAN_SNAPSHOT_DIGEST");
+        if (planFile != null && !Arrays.equals(bytes, Files.readAllBytes(planFile))) {
+            throw new IllegalArgumentException("RAG_PLAN_INPUT_MISMATCH");
+        }
     }
 
     private static void verifyChecks(JsonNode report, String status) {
