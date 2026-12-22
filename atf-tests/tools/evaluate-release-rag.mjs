@@ -6,7 +6,7 @@ import {recoveryArtifactRows, readRecoveryArtifacts} from './component-recovery-
 import {componentInputMap, digest, inputFingerprint, safeRelative} from './source-input-identity.mjs';
 export {componentInputMap, digest, inputFingerprint} from './source-input-identity.mjs';
 import {createHash} from 'node:crypto';
-import {createReadStream} from 'node:fs';
+import {createReadStream, lstatSync, realpathSync} from 'node:fs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -229,17 +229,30 @@ export async function strictJson(file, {lineDepth = Infinity} = {}) {
   const parsed = new StrictJsonReader(text).parse(lineDepth);
   return {value: parsed.value, lines: parsed.lines, bytes, sha256: digest(bytes), text};
 }
+function requireRegularSegment(entry, leaf, relative) {
+  if (entry.isSymbolicLink() || (leaf ? !entry.isFile() : !entry.isDirectory())) throw Error('INVALID_FILE:' + relative);
+}
 export async function regularFile(root, relative) {
   const file = inside(root, relative), segments = safeRelative(relative).split('/');
   let current = root;
   for (let index = 0; index < segments.length; index++) {
     current = path.join(current, segments[index]);
-    const entry = await fs.lstat(current);
-    if (entry.isSymbolicLink() || (index < segments.length - 1 && !entry.isDirectory())
-        || (index === segments.length - 1 && !entry.isFile())) throw Error('INVALID_FILE:' + relative);
+    requireRegularSegment(await fs.lstat(current), index === segments.length - 1, relative);
   }
   const real = await fs.realpath(file);
   if (!isWithin(root, real)) throw Error('INVALID_FILE:' + relative);
+  return file;
+}
+
+function snapshotRegularFile(root, relative) {
+  const file = inside(root, relative), segments = safeRelative(relative).split('/');
+  let current = root;
+  // Avoid a thread-pool handoff for each segment. File reads still use the bounded async readers.
+  for (let index = 0; index < segments.length; index++) {
+    current = path.join(current, segments[index]);
+    requireRegularSegment(lstatSync(current), index === segments.length - 1, relative);
+  }
+  if (!isWithin(root, realpathSync.native(file))) throw Error('INVALID_FILE:' + relative);
   return file;
 }
 export async function readApkArtifact(root, release) {
@@ -275,6 +288,16 @@ async function mapBounded(items, mapper) {
   await Promise.all(Array.from({length: Math.min(4, items.length)}, () => worker()));
   if (failureIndex !== items.length) throw failure;
   return values;
+}
+
+export function sourceSnapshotFileProblems(source, sourceChecks) {
+  return mapBounded(sourceChecks, async ({relative, sha256, problem}) => {
+    if (problem !== undefined) return problem;
+    try {
+      const file = snapshotRegularFile(source, relative), actualHash = digest(await fs.readFile(file));
+      if (actualHash !== sha256) return `Hash mismatch for ${relative}: manifest=${sha256}, source=${actualHash}`;
+    } catch (error) { return `Missing or inaccessible source ${relative}: ${error.message}`; }
+  });
 }
 
 async function inventory(root, ignoredDirectory) {
@@ -731,13 +754,7 @@ export async function evaluateRelease({projectRoot, candidateDir, sourceRoot, pl
       return {relative, sha256: row.sha256};
     });
     const fileProblems = await timing.measure('rag.source_snapshot.file_validation', () =>
-      mapBounded(sourceChecks, async ({relative, sha256, problem}) => {
-        if (problem !== undefined) return problem;
-        try {
-          const file = await regularFile(source, relative), actualHash = digest(await fs.readFile(file));
-          if (actualHash !== sha256) return `Hash mismatch for ${relative}: manifest=${sha256}, source=${actualHash}`;
-        } catch (error) { return `Missing or inaccessible source ${relative}: ${error.message}`; }
-      }), problems => problems.some(problem => problem !== undefined) ? 'BLOCKED' : 'PASS');
+      sourceSnapshotFileProblems(source, sourceChecks), problems => problems.some(problem => problem !== undefined) ? 'BLOCKED' : 'PASS');
     for (const problem of fileProblems) if (problem !== undefined) sourceProblems.push(problem);
     const inventoryProblems = await timing.measure('rag.source_snapshot.inventory', () =>
       sourceInventoryProblems(source, componentInputMap(rows)), problems => problems.length ? 'BLOCKED' : 'PASS');
