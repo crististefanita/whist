@@ -298,3 +298,39 @@ flowchart LR
 O pereche din trei s-a încadrat în pragul de 5%. Rămân de calificat gazdele reprezentative și câștigul median la recuperare.
 
 - [Recipisa cronometrării și intervalele monotone](evidence/blocked-input-binding-exclusive.json)
+
+<a id="blocked-source-snapshot-exclusive"></a>
+
+## Instantaneul sursă într-o fereastră rezervată
+
+Același dosar BLOCKED sigilat cuprinde 208 fișiere în pachet și 1.759 de intrări sursă. Câte o încălzire integrală în fiecare mod a precedat cele două perechi inversate și controlul direct pe o gazdă Windows.
+
+```mermaid
+flowchart LR
+    D["Determinist"] -->|pornește evaluatorul| M["Manifest sursă"]
+    L["LangGraph"] -->|pornește evaluatorul| M
+    M -->|declară căile și amprentele| V["Validarea fișierelor"]
+    V -->|precedă parcurgerea separată| I["Inventar independent"]
+    I -->|încheie verificarea sursei| S["Verdictul sursei"]
+```
+
+<details>
+<summary><strong>Legendă — instantaneul sursă</strong></summary>
+
+- D desemnează modul determinist, iar L desemnează LangGraph. Apelurile native verifică fiecare segment, tipul fișierului și încadrarea căii rezolvate. Patru cititori asincroni amprentează conținutul integral.
+- Inventarul verifică acoperirea printr-o parcurgere independentă. Toate rulările măsurate execută cele trei etape reale și păstrează verdictul BLOCKED cu DIFF_SCOPE.
+- Pragul de 5% se aplică duratei integrale a procesului. Același ceas monoton confirmă ordinea rulărilor. Restul lucrărilor programate s-au încheiat înainte de încălzire.
+
+</details>
+
+| Ordine | Total D / L | Supracost | Validare fișiere D / L | Inventar D / L | În 5% |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| L → D | 35,40 s / 79,86 s | +125,62% | 1,56 s / 3,50 s | 0,30 s / 0,43 s | Nu |
+| D → L | 34,90 s / 35,52 s | +1,77% | 1,58 s / 1,57 s | 0,36 s / 0,31 s | Da |
+| L → D repetată | 34,11 s / 37,39 s | +9,63% | 1,31 s / 1,49 s | 0,28 s / 0,28 s | Nu |
+
+În prima pereche inversată, legarea intrărilor a variat cu +12,56 s, iar evaluatorul cu +17,50 s. În evaluator, validarea fișierelor sursă a contribuit cu +1,93 s.
+
+O pereche din trei s-a încadrat în prag. Rămân de calificat gazdele reprezentative și câștigul median la recuperare.
+
+- [Recipisa cronometrării și intervalele monotone](evidence/blocked-source-snapshot-exclusive.json)
