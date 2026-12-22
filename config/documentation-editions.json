@@ -3,7 +3,7 @@
   "englishBranch": "main",
   "romanianBranch": "main_RO",
   "documents": 221,
-  "englishSha256": "a54b03df29f53a01c7165eafbe466a5093bde6c080131e46db64c1733a5bee4c",
-  "romanianSha256": "82bd57005abb488bccc55ed633634ee0c5ee386e9b46e1249ba7d5442366c247",
-  "romanianCommit": "56db98253bfc4c93752cfba6646d75b8d3892467"
+  "englishSha256": "840dd2b2aa00d30cfda0775064cf7e884a5c55d5ce9fa17d3e5a0a8916ed7822",
+  "romanianSha256": "5745d143cd7ef74af68a6ee912801af0cbaee409c06963b508022908a9c947bd",
+  "romanianCommit": "613ea2e35894a501dbc54276264e0f2708f267ee"
 }
