@@ -289,6 +289,8 @@ Vezi [Prezentarea browserului și contractele adaptoarelor](../docs/platform/ATF
 
 Consultă documentul responsabil: [Prezentarea browserului și contractele adaptoarelor](../docs/platform/ATF_BrowserPresentation.md#verificare).
 
+[Acceptanța Whist Web pe profilul standard](../release/whist-web-acceptance/README.md) consemnează rularea JVM și Pages și verificarea publicării în sesiune anonimă.
+
 ### Spațiul etichetei de acțiune
 
 Vezi [Prezentarea browserului și contractele adaptoarelor](../docs/platform/ATF_BrowserPresentation.md#spațiul-etichetei-de-acțiune).

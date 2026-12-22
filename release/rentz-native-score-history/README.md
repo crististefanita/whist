@@ -90,3 +90,29 @@ flowchart LR
 </details>
 
 - [Recipisa focusului nativ și a redeschiderii](evidence/accessibility-focus-reopen.json)
+
+<a id="rentz-native-history-vertical-restore"></a>
+
+## Derularea verticală și revenirea din detalii
+
+APK-ul Rentz 0.36.6 semnat a încheiat 15 mâini pe Android API 28, la patru locuri, în engleză și pe profilul standard.
+
+```mermaid
+flowchart LR
+    SCORE[Scor confirmat] -->|deschide| TOP[Istoric la început]
+    TOP -->|derulează| POSITION[Rânduri vizibile după glisare]
+    POSITION -->|deschide după identitatea rândului| DETAIL[Detaliile mâinii]
+    DETAIL -->|revine la| POSITION
+    POSITION -->|închide la| SCORE
+```
+
+<details>
+<summary><strong>Legendă — identitatea rândului și poziția verticală</strong></summary>
+
+- O glisare verticală a deplasat rândul 3 cu 189 px. Continuarea derulării a făcut vizibil complet rândul 15.
+- Revenirea din detaliile rândului `3 · Rentz / Teo` a restaurat pozițiile rândurilor în același dialog. Închiderea și redeschiderea au păstrat jocul confirmat și au deschis un nou istoric de la primul rând.
+- Șapte capturi PNG native corespund instantaneelor XML care le încadrează. XML-ul detaliilor confirmă mâna aleasă, iar captura sa surprinde tranziția de ieșire. La final, inventarul original al profilului Owner a fost restaurat și rezervarea dispozitivului a fost eliberată.
+
+</details>
+
+[Dovada derulării verticale și a revenirii](evidence/vertical-restore.json)

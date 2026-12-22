@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SCOPED",
+  "feedbackRefs": {
+    "main": "973e9c943b72dfc156d404460f0523930e80f5ff",
+    "main_RO": "13b12eae2e2556bef9966f695946b669ff12e841"
+  },
+  "criterion": "WEB-15 Whist Web standard-profile acceptance",
+  "scope": "Shipped local JVM launcher and Pages build, ordinary legal play in both transports. The public deployed artifact is matched separately by exact assets.",
+  "source": {
+    "commit": "973e9c943b72dfc156d404460f0523930e80f5ff",
+    "tree": "a0830a020817c4ab3c4a6929881dd66789a8c9c1",
+    "cleanAfter": true,
+    "productionChanges": false
+  },
+  "profile": {
+    "browser": "Edg/159.0.4402.72",
+    "width": 1280,
+    "height": 720,
+    "dpr": 1,
+    "zoom": 1,
+    "language": "en",
+    "players": 4,
+    "difficulty": "NORMAL",
+    "variant": "ROMANIAN_WHIST"
+  },
+  "verified": [
+    "legal manual bid and card, and first-hand score",
+    "history bids and totals equal the score for all four seats",
+    "opening and closing live history preserves the second hand",
+    "main menu and Resume game preserve the second hand",
+    "same match after reload",
+    "second-hand AutoGame settles with all four totals, then automation is off on the next hand"
+  ],
+  "modes": [
+    {
+      "transport": "JVM",
+      "report": "web15-whist-acceptance/jvm-2-browser.json",
+      "settledHands": 2,
+      "manual": 1,
+      "automatic": 1,
+      "freshDocument": "same game immediately",
+      "screenshots": [
+        "web15-whist-acceptance/jvm-2-ready.png",
+        "web15-whist-acceptance/jvm-2-score.png",
+        "web15-whist-acceptance/jvm-2-history.png",
+        "web15-whist-acceptance/jvm-2-returned.png"
+      ]
+    },
+    {
+      "transport": "TeaVM Pages",
+      "report": "web15-whist-acceptance/pages-3-browser.json",
+      "settledHands": 2,
+      "manual": 1,
+      "automatic": 1,
+      "freshDocument": "home then Resume game",
+      "screenshots": [
+        "web15-whist-acceptance/pages-3-ready.png",
+        "web15-whist-acceptance/pages-3-score.png",
+        "web15-whist-acceptance/pages-3-history.png",
+        "web15-whist-acceptance/pages-3-returned.png"
+      ]
+    }
+  ],
+  "componentChecks": {
+    "navigation": 6,
+    "cardAdapter": 7,
+    "reports": [
+      "web15-whist-acceptance/pages-navigation/browser-checks.json",
+      "web15-whist-acceptance/pages-adapter/browser-checks.json"
+    ]
+  },
+  "transport": {
+    "jvmHttp200Responses": 35,
+    "pagesRequestsToGameApi": 0,
+    "workerAndEngineHttp200": 4
+  },
+  "pages": {
+    "localBuildId": "9e2014e8987811bad2f5ed2d4d7e391852250e97918d31065f3f69a4f1e63da5",
+    "assetCount": 28,
+    "byteExactWithPublic": true,
+    "workflowRun": 51067201537,
+    "manifest": "web15-whist-acceptance/pages-build/browser-bf37a6b515e94547871934250b1d838f/site/offline-assets.json",
+    "deployedAssets": "uix05-web15-acceptance/public-pages-assets.json",
+    "deployment": "uix05-web15-acceptance/public-pages-deployment.json"
+  },
+  "dependencies": {
+    "teaVmLocalCache": "C3 shared Maven cache",
+    "teaVmClasspathEntries": 29,
+    "json": {
+      "identity": "org.json:json:20240205",
+      "cache": "existing Gradle cache",
+      "bytes": 78349,
+      "sha256": "e89df61466f0807f8a86db0e8805a837e59462c8ca47c67786e432133c490aca"
+    },
+    "localProductionModuleJarsMatch": true
+  },
+  "remaining": [
+    "next immutable runtime and test JAR distribution",
+    "qualify both downstream consumers against that same producer manifest and record the associated Android artifact identity"
+  ],
+  "publicBrowser": {
+    "status": "PASS_SCOPED",
+    "url": "https://crististefanita.github.io/whist/",
+    "buildId": "9e2014e8987811bad2f5ed2d4d7e391852250e97918d31065f3f69a4f1e63da5",
+    "browser": "Edg/159.0.4402.72",
+    "freshAnonymousProfile": true,
+    "settledHands": 1,
+    "scoreRows": 4,
+    "localCheckpoint": true,
+    "receipt": "web15-public-first-hand/clear-score/qualification.json",
+    "sha256": "be7f227826a402a0308d3458215a4e52d49028c46ad26a6b52416bc2f201c2be",
+    "screenshots": [
+      "web15-public-first-hand/clear-score/public-first-bid.png",
+      "web15-public-first-hand/clear-score/public-first-hand-notice.png",
+      "web15-public-first-hand/clear-score/public-first-hand-score.png"
+    ],
+    "visibleScoreRows": 4
+  }
+}

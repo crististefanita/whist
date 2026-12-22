@@ -53,6 +53,8 @@ Creați conținutul dintr-un snapshot confirmat, furnizați un callback bazat pe
 - La șase locuri, istoricul nativ aliniază anteturile cu scorurile la derularea orizontală și permite navigarea din tastatură între rânduri și celule. [Dovezile derulării și focusului](../../../../../../../../../release/rentz-native-score-history/README.md#rentz-native-history-scroll-focus)
 - La patru locuri, focusul de accesibilitate selectează al doilea rând confirmat, iar acțiunea rândului deschide detaliile corespunzătoare. [Focus de accesibilitate și redeschidere](../../../../../../../../../release/rentz-native-score-history/README.md#rentz-native-history-accessibility-focus)
 
+- La patru locuri, glisarea verticală ajunge la rândurile ascunse, iar revenirea din detalii păstrează rândurile vizibile și pozițiile lor. [Derulare verticală și revenire](../../../../../../../../../release/rentz-native-score-history/README.md#rentz-native-history-vertical-restore)
+
 ## Tipografia acțiunilor de rezultat
 
 Acțiunile scorului au roluri comune dedicate: acțiunile principale folosesc 24 de unități logice, iar cele secundare 21, cu 50% peste rolurile vechi 16/14. Android consumă sp, iar Web rem; mărirea accesibilă se aplică o singură dată.
