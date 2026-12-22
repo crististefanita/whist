@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SCOPED",
+  "scopedStatus": "PASS_SCOPED",
+  "criterion": "UIX05 Rentz native accessibility-service focus, row actions and reopening identity",
+  "feedbackRefs": {
+    "main": "7d523bc76554b24f5a733697934d299b9e710a9c",
+    "main_RO": "18933ebe6e0f782197b1b1896d6bf81b92ebd36a"
+  },
+  "profile": {
+    "androidApi": 28,
+    "display": "1080x1920@440",
+    "fontScale": 1,
+    "language": "EN",
+    "seats": 4
+  },
+  "signedRelease": {
+    "tag": "v0.36.6",
+    "sha256": "1f02770e65e8a18032f5e0e00c790bab391c2e5e16c4051c78ff4163f3a3e6ac",
+    "certificateSha256": "81957593fdc2af3c4d9809c8dd46eb8ac26fc7de78402a364e3c98a568e74829",
+    "applicationId": "ro.rentzlab.app",
+    "commit": "4dc520892198d150f86f3d3b5a8fb3c7e5ac5db3",
+    "pinnedAar": {
+      "coordinate": "ro.cardtable:card-table-ui:0.3",
+      "sourceBlob": "a2c669804c167254c70258712189e86077daec83",
+      "sha256": "0e338de4f0625439ab10d742b8ef3349d081e3106bcd5132d1f6d8e4a5120fb4"
+    }
+  },
+  "observer": {
+    "package": "ro.atf.rentz.historyprobe",
+    "apkSha256": "e54e63750f3615a23d8f77dfadf7556824f4c1cfbefab76e4fd599a8ef40cae5",
+    "targetPackage": "ro.atf.rentz.historyprobe",
+    "targetAppInstrumented": false,
+    "ownedDisposableProfile": true,
+    "mechanisms": [
+      "UiAutomation",
+      "ACTION_ACCESSIBILITY_FOCUS",
+      "TYPE_VIEW_ACCESSIBILITY_FOCUSED",
+      "findFocus(FOCUS_ACCESSIBILITY)",
+      "native PNG and platform accessibility XML"
+    ]
+  },
+  "observed": {
+    "outcome": "PASS_ACCESSIBILITY_FOCUS_AND_HISTORY_IDENTITY",
+    "selectedRow": "2 · Queens\nLuca",
+    "detailsTitle": "Hand 2 · Queens",
+    "detailsChooser": "Luca",
+    "detailsSeats": [
+      {
+        "hand": 2,
+        "player": "You",
+        "delta": -25,
+        "total": -25
+      },
+      {
+        "hand": 2,
+        "player": "Luca",
+        "delta": -50,
+        "total": -60
+      },
+      {
+        "hand": 2,
+        "player": "Teo",
+        "delta": 0,
+        "total": -40
+      },
+      {
+        "hand": 2,
+        "player": "Oana",
+        "delta": -25,
+        "total": -55
+      }
+    ],
+    "rows": {
+      "labels": [
+        "1 · Tricks\nYou",
+        "2 · Queens\nLuca"
+      ],
+      "points": [
+        {
+          "hand": 1,
+          "player": "You",
+          "delta": 0,
+          "total": 0
+        },
+        {
+          "hand": 1,
+          "player": "Luca",
+          "delta": -10,
+          "total": -10
+        },
+        {
+          "hand": 1,
+          "player": "Teo",
+          "delta": -40,
+          "total": -40
+        },
+        {
+          "hand": 1,
+          "player": "Oana",
+          "delta": -30,
+          "total": -30
+        },
+        {
+          "hand": 2,
+          "player": "You",
+          "delta": -25,
+          "total": -25
+        },
+        {
+          "hand": 2,
+          "player": "Luca",
+          "delta": -50,
+          "total": -60
+        },
+        {
+          "hand": 2,
+          "player": "Teo",
+          "delta": 0,
+          "total": -40
+        },
+        {
+          "hand": 2,
+          "player": "Oana",
+          "delta": -25,
+          "total": -55
+        }
+      ]
+    },
+    "event": "TYPE_VIEW_ACCESSIBILITY_FOCUSED",
+    "independentLookup": "FOCUS_ACCESSIBILITY",
+    "observedAccessibilityFocused": true,
+    "keyboardFocused": false,
+    "captures": {
+      "score-one": {
+        "windowId": 50,
+        "pngSha256": "e2096f29230db2f109630d9ac28d2e79c6dfff03d4d5cbe1c97a0dd541678d9e",
+        "beforeXmlSha256": "4843893d296c1527f9a35a1ba022bd2d645864c820b9449d0da560694f853424",
+        "afterXmlSha256": "a1beb0bbf87e45fac37e8b8a1f8297517733204cdbd3cbf9768731fca15b55e9"
+      },
+      "score-two": {
+        "windowId": 50,
+        "pngSha256": "dc0cbb34a6bbbb19b12c10f426dd21689b72b2de1e95ae1b8b1e843c4be9805e",
+        "beforeXmlSha256": "13ff9e5f59476227c6080df9414e4f09e43dac9a1c63a4a1d57dab8045a3dcf1",
+        "afterXmlSha256": "600ccc841bf3aa3f77dbd8b01f5a6c128a8d151289f0e63a2a43d3b12466ffbe"
+      },
+      "history": {
+        "windowId": 56,
+        "pngSha256": "5dad6284ac278e9027cae119c40c5403542d61a3d241cc71e8b35f4670b90181",
+        "beforeXmlSha256": "16b9e3f9def3154a94d804f1647c9cdef5e587de7fc099b7151d1fc4d05c976c",
+        "afterXmlSha256": "a50a7088c8f5bbb64d01519b4adb743d80cc85a27a13942261c0cbd687b1cdc3"
+      },
+      "focused": {
+        "windowId": 56,
+        "pngSha256": "5dad6284ac278e9027cae119c40c5403542d61a3d241cc71e8b35f4670b90181",
+        "beforeXmlSha256": "bb5f29011d04bf74d9b6f4666669fc55d2f2cac5d5ab408815f203dfc5523461",
+        "afterXmlSha256": "032c94eaed082c1e9e1d00e97be6bbef19de5ef7c3c404e62da557a7480131eb"
+      },
+      "details": {
+        "windowId": 56,
+        "pngSha256": "5bcb94b559a8fc63ab129186772e6f2735a9f0fdc8c1d2cd64e5426a15f142e6",
+        "beforeXmlSha256": "5f03d4a3930050b3aa069f793b63302a91115077016931cffd1697211a61747a",
+        "afterXmlSha256": "ede7b4c1f8aed2ad0949160f1b9e264f001ab52e1cbf857c60ff3aebd25fdf82"
+      },
+      "returned": {
+        "windowId": 56,
+        "pngSha256": "5dad6284ac278e9027cae119c40c5403542d61a3d241cc71e8b35f4670b90181",
+        "beforeXmlSha256": "6ac64c738daaffd4d62bb31d33d7477280a39fb7ddb98fae77e62da82db3bcea",
+        "afterXmlSha256": "31391d4814bbd663bdb96d3a2ff93e6484ea792b297ba956385b781fe6d1e75c"
+      },
+      "score-after-close": {
+        "windowId": 50,
+        "pngSha256": "cf5aba43c15f5ae86c8185995595dabd2e5b8f083e009aede2d66344deed22ca",
+        "beforeXmlSha256": "321a47443e241fded9722f0990e8d55b20a438be7b83ff5ffb8adb71c4d472a3",
+        "afterXmlSha256": "2d37430a7ab91f9a6304373a8a79500c1adbe7142cd51a457449a179b820e9aa"
+      },
+      "reopened": {
+        "windowId": 57,
+        "pngSha256": "5dad6284ac278e9027cae119c40c5403542d61a3d241cc71e8b35f4670b90181",
+        "beforeXmlSha256": "ebff74ea713960e1560548d806afe11160aaf5a1a01af58a5b1d4509071d34c1",
+        "afterXmlSha256": "ae41958020d0b33d991e3455ac195db56542d992d291455adb84b64338aaf3ab"
+      }
+    },
+    "route": [
+      "Score history",
+      "Focus second row through accessibility",
+      "Open second hand details",
+      "Return to history",
+      "Close to same settlement",
+      "Reopen history"
+    ]
+  },
+  "firstAttempt": {
+    "outcome": "FOCUS_AND_DETAILS_OBSERVED_RETURN_GUARD_REFUSED",
+    "selectedRow": "2 · Diamonds\nIris",
+    "detailsTitle": "Hand 2 · Diamonds",
+    "returnControlObserved": "BACK TO HISTORY",
+    "guardExpected": "Back to history",
+    "proof": [
+      {
+        "path": "uix05-rentz-history-focus/native-rentz-first-guard/chronology.txt",
+        "bytes": 1121,
+        "sha256": "288dc15a230f4cb3b51adb48854ba0058b11df19f69f62d7c1970eddf56c3485"
+      },
+      {
+        "path": "uix05-rentz-history-focus/native-rentz-first-guard/focused.xml",
+        "bytes": 25020,
+        "sha256": "9d1f2b12da2346ffb8347f347a01b1fb8b8d08f00d88b09b7210e8de52db937f"
+      },
+      {
+        "path": "uix05-rentz-history-focus/native-rentz-first-guard/refusal.xml",
+        "bytes": 8192,
+        "sha256": "d6bcc4f639e1818b5ab74700a7a555f51e440bbde00113ca02c354d5a2e7f535"
+      }
+    ],
+    "observerSha256": "f34fb79af1922bbcd27d54b42445e9009823edc5fb7ced2394cf3332f2c5364b",
+    "ownerInventoryIdentical": true,
+    "leaseReleased": true
+  },
+  "restoration": {
+    "ownerInventoryIdentical": true,
+    "leaseReleased": true
+  },
+  "remaining": "Vertical overflow and the remaining consumer configurations. This scope covers accessibility focus, row action and reopening on the declared Rentz profile."
+}

@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SCOPED",
+  "criterion": "WEB-15 immutable Hold’em browser pair in the normal consumer components and loopback session",
+  "feedbackRefs": {
+    "main": "7d523bc76554b24f5a733697934d299b9e710a9c",
+    "main_RO": "18933ebe6e0f782197b1b1896d6bf81b92ebd36a"
+  },
+  "consumer": {
+    "repo": "crististefanita/atf_j6",
+    "branch": "main",
+    "commit": "f5cace3d9e9bb43a800d984a6e84243507a0f52d",
+    "cleanBeforeAndAfter": true
+  },
+  "producer": {
+    "repo": "crististefanita/whist",
+    "receiptCommit": "7d523bc76554b24f5a733697934d299b9e710a9c",
+    "buildSourceCommit": "944e05bf17e1e79ee5c902a78e0f8744ec3a2ca5",
+    "sourceManifestSha256": "49a3791d54db11ff08d134ce1b9ce321e6093188662b931fa2401bd902a7226d",
+    "sourceInputs": 73,
+    "identicalManifest": true,
+    "originalInputs": {
+      "crlf": 62,
+      "git-bytes": 10,
+      "published-sources-jar": 1
+    },
+    "sourceWitness": {
+      "archive": {
+        "path": "holdem-android/ui-library/ro/cardtable/card-table-core/0.3/card-table-core-0.3-sources.jar",
+        "bytes": 32374,
+        "sha256": "d24ec4ab25d13350f0edbdcdc204293efae960d72b1fe18959ab71c4230a3987"
+      },
+      "entry": "ro/cardtable/ui/score/HistoryContent.java",
+      "extracted": {
+        "path": "producer-source-witness-HistoryContent.java",
+        "bytes": 2054,
+        "sha256": "a1a1ebf781d4cca70fc218ec84c2e1ef1dd166a3097834bfa0b78246cdfc61af"
+      }
+    },
+    "files": [
+      {
+        "path": "atf-ui-browser-0.5.jar",
+        "bytes": 162081,
+        "sha256": "afd9c818bd72a184a1ee715772041c49d444fb8ccc2326303cb91525f1f9033a"
+      },
+      {
+        "path": "atf-ui-browser-0.5.jar.sha256",
+        "bytes": 65,
+        "sha256": "8db568c295cb5ebf3dcbe1ca942effdd9fcca0561354dec08311e90add2aed3c"
+      },
+      {
+        "path": "atf-ui-browser-0.5-tests.jar",
+        "bytes": 29219,
+        "sha256": "c9bb9b1a29214157b8e3e79633e31f5f8af94bae6cd69139e2cadf26e1d1105d"
+      },
+      {
+        "path": "atf-ui-browser-0.5-tests.jar.sha256",
+        "bytes": 65,
+        "sha256": "390a12e7abd536a61b4171ceb1a46aa27d1ef1564fa9c78c7fd0819b6b2b8444"
+      }
+    ],
+    "manifestRepair": {
+      "path": "atf-ui-browser/lib/browser-build.json",
+      "sourceCandidate": "ec358dbe2bf468c9510990cd3c1f1ba12243c307",
+      "originalPublication": "5f3f603fb18f51784d30cc66a0d8e7328be4a393",
+      "remappedSources": 32,
+      "driftedManifestSha256": "7a225611f878284e14e84cde6bc8137312aa7b070f9441099d9a709e3b979466",
+      "restoredManifestSha256": "d0adbfdc54f511c1dc6c65b5e8125bb3162aa67a88ef2867bd3879ca73f0cc58",
+      "driftedListSha256": "3ee6e2e426c45ca5c8b082bf14c813a06db8490665647591bcacb8686ea12193",
+      "driftedReceiptRefused": true,
+      "restoredReceiptAccepted": true,
+      "jarBytesUnchanged": true,
+      "checkout": {
+        "scope": "/atf-ui-browser/lib/* -text",
+        "coreAutocrlf": true,
+        "allFivePublishedFilesByteExact": true,
+        "priorCrlfChecksumRefused": true
+      }
+    }
+  },
+  "version": "0.5",
+  "normalComponents": {
+    "command": "atf-ui-browser/Test-SharedBrowserComponents.ps1 -WorkRoot <external-work>",
+    "caseCount": 51,
+    "adapterProductionLauncherCompiled": true,
+    "negativeForeignSourcePinRefused": true
+  },
+  "ordinarySession": {
+    "players": 4,
+    "difficulty": "NORMAL",
+    "checks": [
+      "Immutable packaged viewport served by real Hold’em loopback server",
+      "Four seats and two private cards, no opponent cards projected before play",
+      "Minimum legal raise and each chosen check or call advanced exactly one revision",
+      "Five community cards at both showdowns and conserved tournament chips",
+      "Reopening settled state preserved the visible snapshot and revision",
+      "Normal next action entered hand two with the same four player identities"
+    ],
+    "settled": [
+      {
+        "hand": 1,
+        "boardCards": 5,
+        "totalStack": 8000,
+        "revision": 5
+      },
+      {
+        "hand": 2,
+        "boardCards": 5,
+        "totalStack": 8000,
+        "revision": 10
+      }
+    ],
+    "servedModule": {
+      "path": "/viewport.mjs",
+      "bytes": 1440,
+      "sha256": "17a5521b039af1a3cf65c22362e0494f81c22a8fb57ea3f438c02ec8292cc178"
+    }
+  },
+  "rentz": {
+    "pin": "0.6",
+    "relationship": "Separately qualified consumer version",
+    "receipt": "release/web-rentz-pinned-adoption/evidence/qualification.json"
+  },
+  "android": {
+    "unchanged": true,
+    "checked": 13,
+    "coordinates": [
+      "ro.cardtable:card-table-ui:0.3",
+      "ro.cardtable:card-table-core:0.3",
+      "ro.cardtable:card-table-names:0.1.0"
+    ],
+    "aarSha256": "0e338de4f0625439ab10d742b8ef3349d081e3106bcd5132d1f6d8e4a5120fb4",
+    "release": {
+      "version": "0.20.0",
+      "sha256": "c8c8d0423fd08d80ec3bf75c986b0075172a6229592340defbada0fd8c948b7f",
+      "bytes": 883814
+    },
+    "apk": {
+      "kind": "unauthenticated-published-url",
+      "httpStatus": 404,
+      "read": "No binary retained. Recorded release manifest and Android dependency identities only."
+    },
+    "installed": false
+  },
+  "verification": {
+    "runtime": "OpenJDK 21.0.12.1+1",
+    "cachePolicy": "Use the consumer’s tracked, admitted Web JAR pair directly. The checked-in launcher uses the JDK compiler without resolving Maven dependencies."
+  },
+  "remaining": [
+    "Whist Web visual acceptance and publication of a new pair",
+    "Qualification of both consumers against that future pair"
+  ],
+  "traceHashes": {
+    "before.json": "d5537cd7a7679b9827e592d7b0d841235cf97ea7e453a541e38231e7d26fcebc",
+    "after.json": "d5537cd7a7679b9827e592d7b0d841235cf97ea7e453a541e38231e7d26fcebc",
+    "adapter-session.json": "9c52b263eafdf9b3776d97e25d8b93f93368d8cccc02191cd68124b69700c223",
+    "producer-source-inputs.json": "8c3c4f94bec760a52cd0fd85c9e03a60ee392338d4e4bb1748c7863e0ed4e944",
+    "components.log": "be7ce8c08c41d975c6eeca7c34e8ef610cf071e39a6285ae6239ce5b08482607",
+    "negative-pin.log": "f80c3822b9b61c88ce1de453bb5144799c72b0eec3d73a063e3077faae221ab7",
+    "apk-download-result.json": "0b959593b35590383c8d594db4eccaa5a1ef775ce9abc73c0792826a493bff3d"
+  }
+}

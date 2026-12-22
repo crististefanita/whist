@@ -18,7 +18,9 @@ Qualify the remaining WEB-07 sample on API 28 using the [paired APK and Chrome p
 
 | ID | Remaining work | Closure criterion |
 |---|---|---|
-| WEB-15 | Distribution stays deferred until Whist Web acceptance is complete. | Close the Whist Web display gaps before distributing a new pair. Then qualify the Rentz and Hold’em adapters against the producer bytes and verify Android artifact identity before and after the checks. |
+| WEB-15 | Distribution stays deferred until Whist Web acceptance is complete. | Qualify the next immutable pair in each consumer against its producer manifest. Verify the associated Android artifact identity before and after the checks. |
+
+The existing pins have separate evidence. [Hold’em Web 0.5](../../../release/web-holdem-pinned-adoption/README.md) · [Rentz Web 0.6](../../../release/web-rentz-pinned-adoption/README.md)
 
 ## WEB-16 Responsive game surface and menu typography
 

@@ -51,6 +51,7 @@ Create content from a confirmed snapshot, pass a callback keyed by stable row id
 
 - The signed Rentz APK verifies its game-owned Δ and Σ labels, row details and reopening at the same settled checkpoint. [Native history evidence](../../../../../../../../../release/rentz-native-score-history/README.md)
 - At six seats, native history keeps headers and scores aligned during horizontal scrolling and exposes keyboard focus across rows and score cells. [Scrolling and focus evidence](../../../../../../../../../release/rentz-native-score-history/README.md#rentz-native-history-scroll-focus)
+- At four seats, a native accessibility focus action selects the second settled row and its action opens the matching details. [Accessibility focus and reopening](../../../../../../../../../release/rentz-native-score-history/README.md#rentz-native-history-accessibility-focus)
 
 ## Result action typography
 

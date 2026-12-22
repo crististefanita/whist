@@ -27,7 +27,7 @@ The table tracks remaining acceptance in score order. The iOS criteria are defer
 | AND-03 | P1 | 89 | Qualify API 37 system navigation, resumption, enlarged text and memory on an identified device. [Register](platform/ATF_Android.md#native-acceptance-on-android-17) |
 | UI-01 | P1 | 86 | Qualify the remaining consumer headers, player boxes, notifications and Unicode name-input scenarios. [Register](platform/ATF_CardUi_Extraction.md#priorities-and-closing-conditions) |
 | RAG-21 | P2 | 84 | Qualify the remaining interruption boundaries with sealed READY and BLOCKED inputs, equivalent final verification and no repeated effects. [Register](ATF_Governance.md#langgraph-shadow-pilot) |
-| WEB-15 | P2 | 77 | Finish Whist Web acceptance and qualify the next immutable runtime and test JAR pair across consumers. [Register](platform/ATF_UiBrowser.md#shared-package-adoption) |
+| WEB-15 | P2 | 77 | Complete Whist Web acceptance and qualify each consumer against the producer manifest of the next immutable runtime and test JAR pair. [Register](platform/ATF_UiBrowser.md#shared-package-adoption) |
 | IOS-01 | P2 | 1 | Qualify remaining paired surfaces, intermediate animation and the initial viewport of dense hands on iOS and Android. [Register](platform/ATF_iOS.md#ios-presentation-parity) |
 | IOS-02 | P2 | 1 | Qualify the remaining functional and rendering pairs, preserving named observation roles and the provenance of reused evidence. [Register](platform/ATF_iOS.md#ios-conformance-parity) |
 

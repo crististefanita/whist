@@ -59,8 +59,34 @@ flowchart LR
 
 - Two body swipes moved the Alex and Lia headings and their score cells by the same 331 px while both hand labels stayed pinned. A header swipe returned the columns to their initial bounds.
 - Tab and D-pad navigation selected the first row, the second row and then the second-row cell with the accessible pair 30/30.
-- Closing returned to the Hand 2 checkpoint and reopening kept both settled rows. Vertical overflow, accessibility-service focus and the remaining consumer configurations are still open.
+- Closing returned to the Hand 2 checkpoint and reopening kept both settled rows.
 
 </details>
 
 - [Horizontal scrolling and keyboard focus receipt](evidence/scroll-focus.json)
+
+<a id="rentz-native-history-accessibility-focus"></a>
+
+## Accessibility focus and reopening at four seats
+
+The signed Rentz 0.36.6 APK ran on Android API 28 at four seats in English with the standard display profile. The first two completed hands, Tricks and Queens, supplied the real history rows.
+
+```mermaid
+flowchart LR
+    H["Two settled history rows"] -->|requests accessibility focus| F["Later hand row"]
+    F -->|opens row action| D["Details for the same hand"]
+    D -->|returns to| H
+    H -->|closes at| C["Same settled game checkpoint"]
+    C -->|reopens history| H
+```
+
+<details>
+<summary><strong>Legend — accessibility focus and row identity</strong></summary>
+
+- The Android accessibility event and a separate focus query both identified the second row, `2 · Queens / Luca`.
+- The row action opened Hand 2 details with Luca and all four score pairs. Returning and reopening in a new window preserved both rows and all eight delta and total pairs.
+- Eight native PNGs are each bracketed by two accessibility XML snapshots. Teardown restored the original Owner inventory and released the lease.
+
+</details>
+
+- [Native history focus and reopening receipt](evidence/accessibility-focus-reopen.json)

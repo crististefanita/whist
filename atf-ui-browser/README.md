@@ -228,6 +228,7 @@ For a phone connected to the test network, `-ListenAddress $LocalLanAddress` sel
 Whist builds Web and APK from sources. The library for other games is exported in two formats with own checks on each consumer.
 
 - Pinned Web library 0.6 has consumer evidence from the Rentz launcher. The qualification records the runtime and test JAR identities and the observed Rentz behavior. [Rentz qualification](../release/web-rentz-pinned-adoption/README.md)
+- Hold’em Web 0.5 has downstream evidence for the pinned runtime and tests and the normal adapter. [Hold’em qualification](../release/web-holdem-pinned-adoption/README.md)
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24,"wrap":true}}}%%
@@ -258,7 +259,9 @@ flowchart LR
 
 </details>
 
-### Current qualified package: 0.5
+<a id="current-qualified-package-05"></a>
+
+### Published compatibility pair 0.5
 
 The adjacent `browser-build.json` binds this release to its source commit, input inventory and artifact hashes.
 
