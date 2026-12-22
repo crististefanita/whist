@@ -4,18 +4,16 @@
 
 Urmărește acceptanța rămasă pentru distribuție. Controalele adoptate sunt în [ghidurile de guvernanță](../governance/README.md).
 
-## Descărcarea prin browser
+## Acceptanța distribuției
 
-| Prioritate | Lacună delimitată | Criteriu de închidere |
-|---|---|---|
-| P2 | Verificarea în browser a versiunilor care cer autentificare. | Deschideți versiunea publicată într-un browser cu o sesiune autentificată. Descărcați APK-ul și fișierul SHA-256, comparați suma APK-ului primit cu cea publicată și deschideți auditul de la commitul indicat în notele versiunii. Înregistrați separat răspunsurile anonime și restricțiile locale ale browserului. |
+| Perimetru | Prioritate | Criteriu de închidere | Responsabilitate și dovezi |
+| --- | --- | --- | --- |
+| <a id="descărcarea-prin-browser"></a>Descărcare prin browser cu autentificare obligatorie | P2 | Deschide o versiune care cere autentificare. În browserul autentificat, descarcă APK-ul și fișierul SHA-256, verifică octeții și deschide auditul la commitul indicat în notele versiunii. Înregistrează separat răspunsurile anonime și restricțiile locale ale browserului. | [Calificarea prin browser](../platform/ATF_AndroidDelivery.md#browser-download-qualification) · [Acces anonim](../platform/ATF_AndroidDelivery.md#accesul-anonim-și-ruta-publică) |
+| <a id="acceptanța-nativă-a-distribuției"></a>Transfer nativ | P2 | Înlocuiește lansarea gestionată de operator cu un adaptor versionat care se activează explicit. Adaptorul citește identitatea candidatului și folosește permisiuni Android proprii. Califică un transfer efectiv pe Android. | [Contractul transferului Android](../platform/ATF_AndroidDelivery.md#separarea-accesului-de-transferul-android) |
 
-[Verificările distribuției](../platform/ATF_AndroidDelivery.md#verificări-automate-ale-distribuției) · [Acces anonim](../platform/ATF_AndroidDelivery.md#accesul-anonim-și-ruta-publică) · [Calificarea prin browser](../platform/ATF_AndroidDelivery.md#browser-download-qualification) · [Dosarul versiunii active](../../artifacts/README.md)
+- **Controalele adaptorului nativ.** Verifică separat accesul și transferul pe Android. Acoperă răspunsul HTTP 404, fișierul trunchiat, SHA-256 sau CRC greșit, certificatul absent sau diferit și expirarea timpului de așteptare.
+- **Dovezile native și curățarea.** Păstrează în Extent comparațiile, cauzele, duratele și sursele originale. Exclude din dovezi URL-urile de redirecționare semnate și elimină doar resursele deținute de rulare.
 
-## Acceptanța nativă a distribuției
+[Verificarea pe gazdă](../platform/ATF_AndroidDelivery.md#whist-distribution-host-evidence) acoperă APK-ul Whist publicat, expirarea cererii înainte de antete și comparația semnatarului. Transferul Android și controalele de pe dispozitiv rămân deschise.
 
-| Prioritate | Lacună delimitată | Criteriu de închidere |
-|---|---|---|
-| P2 | Proba nativă este păstrată cu sursele în Extent, dar lansarea ei este încă o operație TMP a operatorului. | Adaptor opt-in versionat: citește identitatea candidatului, folosește permisiuni Android proprii și separă accesul de transfer. Componentele injectează 404, fișier scurt, hash/CRC greșit, certificat absent ori diferit și timeout; nu salvează redirectul semnat. Raportul păstrează comparațiile, eroarea și durata originale, iar cleanup-ul elimină doar resursele deținute. Calificați un singur transfer nativ pentru livrare. |
-
-[Dovada transferului Android](../platform/ATF_AndroidDelivery.md#separarea-accesului-de-transferul-android)
+[Verificările distribuției](../platform/ATF_AndroidDelivery.md#verificări-automate-ale-distribuției) · [Dosarul versiunii active](../../artifacts/README.md)

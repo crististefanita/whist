@@ -76,6 +76,8 @@ flowchart LR
 | Durata checkpointului | Proba nativă măsoară separat pregătirea, scrierea sincronă și salvarea completă pe firul care deține sesiunea Android. [Dovezile măsurătorilor](../../release/android-checkpoint-latency/README.md) |
 | Recuperare nativă pe APK-ul semnat | Cele patru faze au verificat toate cele 19 cazuri pe Android API 28. Proba a acoperit scrierile întrerupte, recuperarea exactă între procese și păstrarea datelor deteriorate, cu mesaje de eroare în ambele limbi. [Calificarea recuperării stocării](../../release/android-storage-recovery/README.md) |
 
+[Exportul replay din buildul de depanare](../../whist-lab-app/app/src/debug/java/ro/whistlab/app/fixtures/OriginalMatchReplay.java) scrie un fișier temporar lângă observație, apoi înlocuiește atomic observația cu `Os.rename`. API-ul Android de fișiere este disponibil la minSdk 24.
+
 ## E2E-ul Whist Lab
 
 | Runner | Selecție |

@@ -185,6 +185,22 @@ flowchart LR
 - **Audit:** păstrați JSON-ul rezultatului și sursele probei inline în Extent, cu durata execuției capturate. Încercările eșuate rămân în diagnosticul separat; republicarea offline nu inventează o nouă execuție ori invocări JUnit.
 - **Limită:** transferul nativ autorizat califică fișierul primit pe Android. Traseul vizual README → autentificare → Assets → fișier salvat necesită o probă distinctă în browser. Eliminați aplicația temporară și eliberați rezervarea după verificare.
 
+<a id="whist-distribution-host-evidence"></a>
+
+### Verificarea pe gazdă a APK-ului Whist semnat
+
+APK-ul publicat Whist 0.34.0 din canalul Test a trecut un transfer pe server local prin clientul de distribuție. Uneltele Android SDK au verificat identitatea pachetului, alinierea și semnatarul v2 așteptat al fișierului primit.
+
+| Etapă | Observație pe gazdă |
+|---|---|
+| Acces și transfer | Clientul a respins separat răspunsurile 404 pentru căutarea versiunii și pentru fișier. A respins și un fișier trunchiat, un SHA-256 diferit și o intrare ZIP cu CRC greșit. |
+| Termenul cererii | Clientul a raportat expirarea cererii HTTP înainte să primească antetele întârziate ale fișierului. |
+| Semnătură și curățare | APK-ul primit a avut semnatarul așteptat. Controalele au respins semnatarul absent sau diferit, iar erorile de transfer au eliminat doar fișierele parțiale create de probă. |
+
+Pe dispozitiv rămân de calificat transferul prin DownloadManager, permisiunile adaptorului, verificarea semnatarului prin PackageManager, timpii de așteptare și curățarea.
+
+[Dovada transferului și a semnatarului verificate pe gazdă](../../release/android-distribution/evidence/host-qualification.json)
+
 ## Procesul unei versiuni
 
 [Ghidul de calificare](../testing/ATF_ReleaseQualification.md) deține selecția testelor, revizia HTML și pregătirea candidatului.

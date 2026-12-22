@@ -12,16 +12,18 @@ Califică istoricul și schimbările de interfață pe APK-ul instalat, cu preco
 
 ### P1 — calificarea nativă a istoricului cu două coloane
 
-Matricea urmărește verificările rămase pentru afișare și raster. [Integritatea istoricului și reluarea](../game/ATF_ScoreHistory.md#verificarea-mecanismului) au dovezi separate.
+Folosește [contractul istoricului de scor](../game/ATF_ScoreHistory.md#compatibilitate-și-ui) pentru a stabili valorile și marcajele așteptate. Califică observațiile următoare pe APK-ul instalat. [Dovezile de istoric păstrate](../game/ATF_ScoreHistory.md#verificarea-mecanismului)
 
 | Suprafață | Criteriu de închidere |
 |---|---|
-| Două coloane | Afișați licitatul și scorul cumulat al fiecărui jucător după fiecare mână. `P` include zero și valori negative. Verificați prima și ultima mână și toate locurile, în RO/EN cu text normal și mărit pe un APK care include contractul. |
-| Dreptunghi de serie | Desenați contur normal după cinci reușite eligibile și roșu după cinci ratări eligibile, chiar când totalul rămâne pozitiv. Ajustarea ±5/±10 apare numai în celula `P` a mâinii care o declanșează. Celelalte celule rămân nemarcate. |
-| Randare | Pe APK-ul care include marcajul, capturați cele patru laturi, cifrele și semnul lizibile, spațiul până la contur și eventualele suprapuneri, inclusiv la text mărit. Păstrați rasterul original ca probă de aspect. |
-| Tăietură oblică | Afișați o tăietură lizibilă la licitațiile ratate, inclusiv la zero și text mărit. Comparați pixelii Android cu un contract reușit și verificați lizibilitatea cifrei. |
-| Integritatea marcajelor | Verificați că marcajele rămân la mâna și locul corecte după redeschiderea istoricului pe profilurile native rămase. |
-| Separatoare | Țintă de 2,1 dp, cu o singură rotunjire în pixeli. Aliniați separatoarele între antet și corp. Rasterul de componentă verifică geometria și culoarea JVM. APK-ul instalat verifică fonturile și pixelii Android. |
+| Două coloane | Compară licitatul și scorul cumulat pentru fiecare loc la prima și ultima mână. Include zero și valori negative în `P`, în RO/EN cu text normal și mărit. |
+| Dreptunghi de serie | Compară contururile de bonus și penalizare pentru ±5 și ±10, inclusiv o penalizare cu total pozitiv. Verifică apariția marcajului numai în celula `P` care primește ajustarea. |
+| Randare | Păstrează rasterul original de pe APK și verifică toate cele patru laturi, lizibilitatea cifrelor și a semnului, precum și spațiul până la contur fără suprapuneri, inclusiv la text mărit. |
+| Tăietură oblică | Pe profilurile rămase, compară licitațiile ratate cu cele îndeplinite, inclusiv la zero. Verifică tăietura și lizibilitatea cifrei în rasterul Android original. |
+| Integritatea marcajelor | Redeschide istoricul pe profilurile native rămase și verifică mâna și locul fiecărui marcaj afișat. |
+| Separatoare | Compară pixelii Android de la antet la rânduri cu [contractul de afișare](../testing/reporting/ATF_Display.md#antet-și-afișarea-scorului) pentru aliniere și o singură rotunjire la pixeli. |
+
+[Proba nativă la cinci locuri](../../release/android-full-history-resume/README.md#five-seat-native-history-marks) acoperă un zero ratat, un zero îndeplinit și cinci marcaje de serie după redeschidere, în engleză, cu text la scara standard.
 
 ## Calificarea modificărilor vizuale
 
@@ -44,4 +46,4 @@ O schimbare de geometrie sau stil se leagă de sursele și APK-ul inspectate. Ca
 
 **AND-03 · P1 · 89/100.** Califică fereastra, reluarea și memoria pe un dispozitiv API 37 identificat. Verifică navigarea prin gesturi și trei butoane, decupajul, tastatura și câteva mâini. Păstrează hash-ul APK-ului, memoria și motivul terminării procesului. [Contractul livrării Android](../platform/ATF_AndroidDelivery.md)
 
-[Exportul replay din buildul de depanare](../../whist-lab-app/app/src/debug/java/ro/whistlab/app/fixtures/OriginalMatchReplay.java) înlocuiește atomic observația prin API-ul Android disponibil la minSdk 24. Gestul Back predictiv pentru ținta API 36+ rămâne în acceptanța nativă.
+Verifică gestul Back predictiv pentru ținta API 36+ pe dispozitivul identificat.

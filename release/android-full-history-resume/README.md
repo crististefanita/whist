@@ -35,8 +35,28 @@ flowchart LR
 - O glisare verticală a deplasat uniform cu 164 px cele 32 de grupuri de scor vizibile, cu antetele Cards, B și P și legenda fixe. Proba a reconciliat toate cele 40 de celule confirmate. Ultimul rând din program a afișat mâna 24 în așteptare.
 - Evenimentul Android și citirea independentă a focusului au indicat aceeași celulă a jucătorului You din mâna 4. Închiderea a păstrat toate cele patru scoruri ale mâinii 10. Redeschiderea a creat un istoric nou de la primul rând.
 - Whist deschide detaliile de punctaj din pagina de scor. Proba semnată anterioară acoperă premiile de serie confirmate, cu aceleași surse de scor și proiecție în APK-ul verificat. [Dovezile semnate pentru serii](../web-paired-play-history/README.md)
-- Opt capturi PNG native corespund instantaneelor XML care le încadrează. În Hold’em 0.20.0, istoricul acțiunilor este registrul nativ de pariuri, identificat prin APK-ul publicat și sursa de referință.
+- Opt capturi PNG native corespund instantaneelor XML care le încadrează.
 
 </details>
 
 [Dovada calificării native UIX05](evidence/uix05-native-history.json)
+
+<a id="five-seat-native-history-marks"></a>
+
+## Licitații de zero și marcaje de serie la cinci locuri
+
+APK-ul Whist 0.34.0 semnat din canalul Test a deschis un checkpoint legal al mâinii 10 la cinci locuri pe Android API 28, în engleză, cu text la scara standard. Derularea orizontală nativă a expus ultima coloană de scor la fiecare deschidere.
+
+| Loc | Licitat | Levate | Total `P` | Ajustare de serie |
+|---:|---:|---:|---:|---:|
+| 0 | 0 | 2 | −16 | −5 |
+| 1 | 1 | 1 | 67 | +10 |
+| 2 | 0 | 0 | 68 | +10 |
+| 3 | 2 | 2 | 66 | +10 |
+| 4 | 1 | 1 | 62 | +10 |
+
+- La ambele deschideri, zero-ul ratat a avut o tăietură roșie și cifra lizibilă. Zero-ul îndeplinit a rămas lizibil și fără tăietură. Rasterul a măsurat 180 de pixeli ai tăieturii pentru zero-ul ratat și zero pentru cel îndeplinit.
+- Toate cele cinci contururi au rămas în celulele `P` ale mâinii 10. Cele zece celule vecine din mâinile 9 și 11 au rămas nemarcate. Checkpointul admis a rămas identic după redeschidere.
+- Patru capturi PNG originale cu XML pereche acoperă ambele poziții orizontale la fiecare deschidere. Recipisa leagă cele 34 de regiuni măsurate de APK, fixture și edițiile sursă.
+
+[Dovada marcajelor la cinci locuri](evidence/five-seat-history-marks.json) · [Contractul istoricului](../../docs/game/ATF_ScoreHistory.md)

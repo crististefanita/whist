@@ -1,0 +1,226 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SCOPED",
+  "feedbackRefs": {
+    "main": "823b91cb94a2e73f32e21cc5736a797dfafc629c",
+    "main_RO": "6f01da51fbe60a82785b8d6afc66fcbd640d41e4"
+  },
+  "criterion": "P2 Whist APK host transport and pinned public identity",
+  "scope": "Local loopback HTTP; exact published APK and unchanged Whist production download and integrity primitives.",
+  "sourceCommit": "113d672e52a5267e45078c3f5c16b4afe97b7094",
+  "publication": {
+    "state": "PUBLISHED",
+    "channel": "TEST",
+    "declaredAccess": "AUTHENTICATED",
+    "retainedAccessReceipt": {
+      "status": "PASS",
+      "channel": "GitHub API authenticated",
+      "observedUtc": "2026-12-19T09:29:18.371Z"
+    },
+    "remoteRequestInThisRun": false
+  },
+  "apk": {
+    "name": "WhistLab-0.34.0.apk",
+    "bytes": 2267133,
+    "sha256": "aa31dae3b22e5887a70b22b1ea8edd919862b512a8bd119630246f2e1e223aae",
+    "applicationId": "ro.whistlab.app",
+    "versionName": "0.34.0",
+    "versionCode": 88,
+    "minSdk": 24,
+    "targetSdk": 36,
+    "zipCrc": "PASS",
+    "signature": "PASS",
+    "zipalignment": "PASS",
+    "certificateSha256": "b80c45a9b52ef0c83dcb929ba4aeb8775c836e5e6d587324d7ec725c079fb4c3",
+    "debuggable": true
+  },
+  "transport": [
+    {
+      "name": "complete",
+      "metadataStatus": 200,
+      "metadataRequests": 1,
+      "assetStatus": 200,
+      "assetRequests": 1,
+      "expectedStage": "APK_TRANSFER",
+      "result": "PASS",
+      "durationMillis": 1937,
+      "finalFilePresent": true,
+      "ownedPartialRemoved": true,
+      "unrelatedFilePreserved": true,
+      "servedBodyBytes": 2267133,
+      "failureCode": null
+    },
+    {
+      "name": "access-not-found",
+      "metadataStatus": 404,
+      "metadataRequests": 1,
+      "assetStatus": null,
+      "assetRequests": 0,
+      "expectedStage": "METADATA_ACCESS",
+      "result": "REFUSED",
+      "durationMillis": 48,
+      "finalFilePresent": false,
+      "ownedPartialRemoved": true,
+      "unrelatedFilePreserved": true,
+      "servedBodyBytes": 0,
+      "failureCode": "Release download HTTP 404"
+    },
+    {
+      "name": "transfer-not-found",
+      "metadataStatus": 200,
+      "metadataRequests": 1,
+      "assetStatus": 404,
+      "assetRequests": 1,
+      "expectedStage": "APK_TRANSFER",
+      "result": "REFUSED",
+      "durationMillis": 151,
+      "finalFilePresent": false,
+      "ownedPartialRemoved": true,
+      "unrelatedFilePreserved": true,
+      "servedBodyBytes": 0,
+      "failureCode": "Release download HTTP 404"
+    },
+    {
+      "name": "short-body",
+      "metadataStatus": 200,
+      "metadataRequests": 1,
+      "assetStatus": 200,
+      "assetRequests": 1,
+      "expectedStage": "APK_TRANSFER",
+      "result": "REFUSED",
+      "durationMillis": 353,
+      "finalFilePresent": false,
+      "ownedPartialRemoved": true,
+      "unrelatedFilePreserved": true,
+      "servedBodyBytes": 2267132,
+      "failureCode": "APK response is incomplete"
+    },
+    {
+      "name": "wrong-sha256",
+      "metadataStatus": 200,
+      "metadataRequests": 1,
+      "assetStatus": 200,
+      "assetRequests": 1,
+      "expectedStage": "APK_TRANSFER",
+      "result": "REFUSED",
+      "durationMillis": 375,
+      "finalFilePresent": false,
+      "ownedPartialRemoved": true,
+      "unrelatedFilePreserved": true,
+      "servedBodyBytes": 2267133,
+      "failureCode": "APK-HASH"
+    },
+    {
+      "name": "wrong-entry-crc",
+      "metadataStatus": 200,
+      "metadataRequests": 1,
+      "assetStatus": 200,
+      "assetRequests": 1,
+      "expectedStage": "APK_TRANSFER",
+      "result": "REFUSED",
+      "durationMillis": 320,
+      "finalFilePresent": false,
+      "ownedPartialRemoved": true,
+      "unrelatedFilePreserved": true,
+      "servedBodyBytes": 2267133,
+      "failureCode": "APK-CRC"
+    },
+    {
+      "name": "asset-header-timeout",
+      "metadataStatus": 200,
+      "metadataRequests": 1,
+      "assetStatus": null,
+      "assetRequests": 1,
+      "expectedStage": "APK_TRANSFER",
+      "result": "REFUSED",
+      "durationMillis": 47640,
+      "finalFilePresent": false,
+      "ownedPartialRemoved": true,
+      "unrelatedFilePreserved": true,
+      "servedBodyBytes": 0,
+      "failureCode": "request timed out"
+    }
+  ],
+  "certificateControls": {
+    "check": "PASS",
+    "observedPins": [
+      "b80c45a9b52ef0c83dcb929ba4aeb8775c836e5e6d587324d7ec725c079fb4c3"
+    ],
+    "missingExpected": {
+      "outcome": "REFUSED",
+      "reason": "EXPECTED_CERTIFICATE_MISSING_OR_INVALID"
+    },
+    "mismatchedExpected": {
+      "outcome": "REFUSED",
+      "reason": "APK_CERTIFICATE_MISMATCH"
+    },
+    "missingObserved": {
+      "outcome": "REFUSED",
+      "reason": "APK_CERTIFICATE_MISMATCH"
+    }
+  },
+  "runtime": {
+    "javaMajor": 21,
+    "androidBuildTools": "36.0.0",
+    "directMavenCache": true,
+    "jarInputs": [
+      {
+        "coordinate": "com/fasterxml/jackson/core/jackson-annotations/2.17.2/jackson-annotations-2.17.2.jar",
+        "sha256": "873a606e23507969f9bbbea939d5e19274a88775ea5a169ba7e2d795aa5156e1"
+      },
+      {
+        "coordinate": "com/fasterxml/jackson/core/jackson-core/2.17.2/jackson-core-2.17.2.jar",
+        "sha256": "721a189241dab0525d9e858e5cb604d3ecc0ede081e2de77d6f34fa5779a5b46"
+      },
+      {
+        "coordinate": "com/fasterxml/jackson/core/jackson-databind/2.17.2/jackson-databind-2.17.2.jar",
+        "sha256": "c04993f33c0f845342653784f14f38373d005280e6359db5f808701cfae73c0c"
+      }
+    ],
+    "productionInputs": [
+      {
+        "path": "atf-tests/src/main/java/atf/tests/distribution/ApkDownloadTarget.java",
+        "bytes": 1326,
+        "sha256": "930aad802ffefe30d74b70f58103c96dce73707b7c73af2705231e4d487cdbd9"
+      },
+      {
+        "path": "atf-tests/src/main/java/atf/tests/distribution/ApkPayload.java",
+        "bytes": 2780,
+        "sha256": "2a5836a4c0343e82c3e1270fc9a6a1b8db278f07f770bded37aaa53fa99b162a"
+      },
+      {
+        "path": "atf-tests/src/main/java/atf/tests/distribution/GitHubApkDownload.java",
+        "bytes": 7625,
+        "sha256": "e33010149233cddd1813a92c779606fb68a687d55b5a1769ae2be2bf92e807d6"
+      },
+      {
+        "path": "atf-tests/src/main/java/atf/tests/distribution/ReleaseDownloadSelection.java",
+        "bytes": 2526,
+        "sha256": "0c88dc72b19b63c87e89355a79c028b6a1d9146a59035f0a9125810485a8774f"
+      },
+      {
+        "path": "atf-tests/src/main/java/atf/tests/distribution/ReleasePaths.java",
+        "bytes": 784,
+        "sha256": "27f155a9b7f271c4edd7ceef24479c31d47e62840dc29ae93bb51ac9654b30cf"
+      },
+      {
+        "path": "atf-tests/src/main/java/atf/tests/distribution/ReleaseVersion.java",
+        "bytes": 1126,
+        "sha256": "38e29630116fc6fa9ae211d466eae4f9fc3916f7382594bc7224db3f3a78598f"
+      }
+    ]
+  },
+  "pending": [
+    "Versioned Android DownloadManager adapter and permission ownership",
+    "Native network transfer and PackageManager signer paths",
+    "Device timeout and resources cleanup"
+  ],
+  "timeoutScope": {
+    "metadataStatus": 200,
+    "assetResponseHeadersObserved": false,
+    "requestDeadlineSeconds": 60,
+    "outcome": "java.net.http.HttpTimeoutException",
+    "bodyReadQualified": false,
+    "androidQualified": false
+  }
+}

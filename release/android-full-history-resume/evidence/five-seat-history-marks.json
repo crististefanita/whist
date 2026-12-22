@@ -1,0 +1,1488 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SCOPED",
+  "feedbackRefs": {
+    "main": "823b91cb94a2e73f32e21cc5736a797dfafc629c",
+    "main_RO": "6f01da51fbe60a82785b8d6afc66fcbd640d41e4"
+  },
+  "criterion": "Android P1 two-column Whist history: missed versus fulfilled zero bids and retained series marker identity",
+  "scope": "Five-seat Romanian Whist on the published signed Whist 0.34.0 Test APK, standard English portrait API 28. Opened, horizontally scrolled to the fifth seat, closed and reopened the same saved history, then repeated the native scroll.",
+  "apk": {
+    "status": "PASS",
+    "provenance": "published-signed-apk",
+    "version": "v0.34.0",
+    "applicationId": "ro.whistlab.app",
+    "sha256": "aa31dae3b22e5887a70b22b1ea8edd919862b512a8bd119630246f2e1e223aae",
+    "bytes": 2267133,
+    "certificateSha256": "b80c45a9b52ef0c83dcb929ba4aeb8775c836e5e6d587324d7ec725c079fb4c3",
+    "signatureKind": "published Android Debug certificate",
+    "verifiedV2": true,
+    "sourceCommit": "113d672e52a5267e45078c3f5c16b4afe97b7094"
+  },
+  "profile": {
+    "androidApi": 28,
+    "display": "1080x1920@440",
+    "fontScale": 1,
+    "language": "EN",
+    "seats": 5
+  },
+  "fixture": {
+    "nativeMatchId": "whist-native-zero-series-5",
+    "hand": 10,
+    "nativeFormat": 8,
+    "engineInputSha256": "79e2a6fd637c8554fac5e95244151a07b10ac54eca1cafa3687e86ca0f0ad192",
+    "derivation": "Same five-seat fixture seed and legal moves, with human bid zero on settled Hand 10 only. Every intermediate saved state was round-tripped through the pinned production checkpoint codec.",
+    "sourceCommit": "113d672e52a5267e45078c3f5c16b4afe97b7094",
+    "sourceTrees": [
+      {
+        "path": "whist-lab-app/card-table-core/src/main/java",
+        "gitObject": "c279b8ec14f338172bc58448bfdb806f6ea25a55"
+      },
+      {
+        "path": "whist-lab-app/game-core/src/main/java",
+        "gitObject": "565366381748d33dcfc6c33fc471bf1be18434f8"
+      },
+      {
+        "path": "whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/persistence",
+        "gitObject": "b03982b60087c087d8a07cf5de8c36c8f8e2aa73"
+      },
+      {
+        "path": "atf-ui-browser/pages/WhistRecordsFixture.java",
+        "gitObject": "4e515a0b1a034b8b4e69e19269e4139942617c8a"
+      },
+      {
+        "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/score/series/ScoredHandFixture.java",
+        "gitObject": "956d99a73e363f4065eaaff06d705503b34a0356"
+      },
+      {
+        "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/score/layout/BidStrikeGeometry.java",
+        "gitObject": "1972dbd5d3adf478903bd45b20ad2d04c22108d5"
+      },
+      {
+        "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/score/ScoreHistoryView.java",
+        "gitObject": "d43fffb79395a827f9e3fbb67d08ee3323b53588"
+      },
+      {
+        "path": "whist-lab-app/card-table-names/src/main/java/ro/cardtable/names/PlayerNames.java",
+        "gitObject": "a5a3a235e2c52dd82789e6a9895c886734a4162f"
+      }
+    ],
+    "cells": [
+      {
+        "seat": 0,
+        "name": "WebProbe",
+        "bid": 0,
+        "tricks": 2,
+        "ordinary": -2,
+        "handPoints": -7,
+        "adjustment": -5,
+        "total": -16
+      },
+      {
+        "seat": 1,
+        "name": "Alex",
+        "bid": 1,
+        "tricks": 1,
+        "ordinary": 6,
+        "handPoints": 16,
+        "adjustment": 10,
+        "total": 67
+      },
+      {
+        "seat": 2,
+        "name": "Vlad",
+        "bid": 0,
+        "tricks": 0,
+        "ordinary": 5,
+        "handPoints": 15,
+        "adjustment": 10,
+        "total": 68
+      },
+      {
+        "seat": 3,
+        "name": "Emil",
+        "bid": 2,
+        "tricks": 2,
+        "ordinary": 7,
+        "handPoints": 17,
+        "adjustment": 10,
+        "total": 66
+      },
+      {
+        "seat": 4,
+        "name": "Nora",
+        "bid": 1,
+        "tricks": 1,
+        "ordinary": 6,
+        "handPoints": 16,
+        "adjustment": 10,
+        "total": 62
+      }
+    ],
+    "admittedSha256": "02bd07120bdee74c4007b24927b8e6400da20f903ae0d86d8175e44ca7018f48",
+    "checkpointByteIdenticalAfterReopen": true
+  },
+  "coverage": {
+    "pngXmlBrackets": 4,
+    "acceptedPOutlinesPerOpening": 5,
+    "adjacentClearPCellsPerOpening": 10,
+    "nativeRasterRegions": 34,
+    "horizontalOffsetPx": 133,
+    "missedZero": [
+      {
+        "region": "history-initial-hand-10-seat-0-B",
+        "role": "missed-zero",
+        "slashPixels": 180,
+        "glyphInkPixels": 122,
+        "slashBoundsSizePx": [
+          30,
+          36
+        ],
+        "slashRisePx": 27.47,
+        "outline": "not-applicable"
+      },
+      {
+        "region": "history-reopened-hand-10-seat-0-B",
+        "role": "missed-zero",
+        "slashPixels": 180,
+        "glyphInkPixels": 122,
+        "slashBoundsSizePx": [
+          30,
+          36
+        ],
+        "slashRisePx": 27.47,
+        "outline": "not-applicable"
+      }
+    ],
+    "fulfilledZero": [
+      {
+        "region": "history-initial-hand-10-seat-2-B",
+        "role": "fulfilled-zero",
+        "slashPixels": 0,
+        "glyphInkPixels": 153,
+        "slashBoundsSizePx": [
+          0,
+          0
+        ],
+        "slashRisePx": 0,
+        "outline": "not-applicable"
+      },
+      {
+        "region": "history-reopened-hand-10-seat-2-B",
+        "role": "fulfilled-zero",
+        "slashPixels": 0,
+        "glyphInkPixels": 153,
+        "slashBoundsSizePx": [
+          0,
+          0
+        ],
+        "slashRisePx": 0,
+        "outline": "not-applicable"
+      }
+    ],
+    "distinctNativeDialogWindows": true,
+    "ownerInventoryRestored": true,
+    "testUserRemoved": true,
+    "emulatorLeaseReleased": true
+  },
+  "captures": {
+    "history-initial": {
+      "windowId": 123,
+      "uptimeNs": [
+        14308479517562,
+        14308522721562,
+        14308942650662,
+        14308950993572
+      ],
+      "rows": {
+        "9": [
+          {
+            "seat": 0,
+            "name": "WebProbe",
+            "hand": 9,
+            "bidText": "1",
+            "totalText": "-9",
+            "bidBounds": [
+              192,
+              1145,
+              244,
+              1231
+            ],
+            "totalBounds": [
+              244,
+              1145,
+              373,
+              1231
+            ],
+            "description": "WebProbe, Hand 9, Bid 1, Missed contract, Points -1, Total -9"
+          },
+          {
+            "seat": 1,
+            "name": "Alex",
+            "hand": 9,
+            "bidText": "0",
+            "totalText": "51",
+            "bidBounds": [
+              379,
+              1145,
+              431,
+              1231
+            ],
+            "totalBounds": [
+              431,
+              1145,
+              560,
+              1231
+            ],
+            "description": "Alex, Hand 9, Bid 0, Contract made, Points +5, Total 51"
+          },
+          {
+            "seat": 2,
+            "name": "Vlad",
+            "hand": 9,
+            "bidText": "4",
+            "totalText": "53",
+            "bidBounds": [
+              566,
+              1145,
+              618,
+              1231
+            ],
+            "totalBounds": [
+              618,
+              1145,
+              747,
+              1231
+            ],
+            "description": "Vlad, Hand 9, Bid 4, Contract made, Points +9, Total 53"
+          },
+          {
+            "seat": 3,
+            "name": "Emil",
+            "hand": 9,
+            "bidText": "1",
+            "totalText": "49",
+            "bidBounds": [
+              753,
+              1145,
+              805,
+              1231
+            ],
+            "totalBounds": [
+              805,
+              1145,
+              934,
+              1231
+            ],
+            "description": "Emil, Hand 9, Bid 1, Contract made, Points +6, Total 49"
+          },
+          {
+            "seat": 4,
+            "name": "Nora",
+            "hand": 9,
+            "bidText": "0",
+            "totalText": "46",
+            "bidBounds": [
+              940,
+              1145,
+              992,
+              1231
+            ],
+            "totalBounds": [
+              992,
+              1145,
+              1008,
+              1231
+            ],
+            "description": "Nora, Hand 9, Bid 0, Contract made, Points +5, Total 46"
+          }
+        ],
+        "10": [
+          {
+            "seat": 0,
+            "name": "WebProbe",
+            "hand": 10,
+            "bidText": "0",
+            "totalText": "-16",
+            "bidBounds": [
+              192,
+              1231,
+              244,
+              1317
+            ],
+            "totalBounds": [
+              244,
+              1231,
+              373,
+              1317
+            ],
+            "description": "WebProbe, Hand 10, Bid 0, Missed contract, Points -7, Total -16, Series penalty -5"
+          },
+          {
+            "seat": 1,
+            "name": "Alex",
+            "hand": 10,
+            "bidText": "1",
+            "totalText": "67",
+            "bidBounds": [
+              379,
+              1231,
+              431,
+              1317
+            ],
+            "totalBounds": [
+              431,
+              1231,
+              560,
+              1317
+            ],
+            "description": "Alex, Hand 10, Bid 1, Contract made, Points +16, Total 67, Series bonus +10"
+          },
+          {
+            "seat": 2,
+            "name": "Vlad",
+            "hand": 10,
+            "bidText": "0",
+            "totalText": "68",
+            "bidBounds": [
+              566,
+              1231,
+              618,
+              1317
+            ],
+            "totalBounds": [
+              618,
+              1231,
+              747,
+              1317
+            ],
+            "description": "Vlad, Hand 10, Bid 0, Contract made, Points +15, Total 68, Series bonus +10"
+          },
+          {
+            "seat": 3,
+            "name": "Emil",
+            "hand": 10,
+            "bidText": "2",
+            "totalText": "66",
+            "bidBounds": [
+              753,
+              1231,
+              805,
+              1317
+            ],
+            "totalBounds": [
+              805,
+              1231,
+              934,
+              1317
+            ],
+            "description": "Emil, Hand 10, Bid 2, Contract made, Points +17, Total 66, Series bonus +10"
+          },
+          {
+            "seat": 4,
+            "name": "Nora",
+            "hand": 10,
+            "bidText": "1",
+            "totalText": "62",
+            "bidBounds": [
+              940,
+              1231,
+              992,
+              1317
+            ],
+            "totalBounds": [
+              992,
+              1231,
+              1008,
+              1317
+            ],
+            "description": "Nora, Hand 10, Bid 1, Contract made, Points +16, Total 62, Series bonus +10"
+          }
+        ],
+        "11": [
+          {
+            "seat": 0,
+            "name": "WebProbe",
+            "hand": 11,
+            "bidText": "—",
+            "totalText": "—",
+            "bidBounds": [
+              192,
+              1317,
+              244,
+              1390
+            ],
+            "totalBounds": [
+              244,
+              1317,
+              373,
+              1390
+            ],
+            "description": "WebProbe, Hand 11, Bid unrecorded, Points unrecorded, Total —, not completed"
+          },
+          {
+            "seat": 1,
+            "name": "Alex",
+            "hand": 11,
+            "bidText": "—",
+            "totalText": "—",
+            "bidBounds": [
+              379,
+              1317,
+              431,
+              1390
+            ],
+            "totalBounds": [
+              431,
+              1317,
+              560,
+              1390
+            ],
+            "description": "Alex, Hand 11, Bid unrecorded, Points unrecorded, Total —, not completed"
+          },
+          {
+            "seat": 2,
+            "name": "Vlad",
+            "hand": 11,
+            "bidText": "—",
+            "totalText": "—",
+            "bidBounds": [
+              566,
+              1317,
+              618,
+              1390
+            ],
+            "totalBounds": [
+              618,
+              1317,
+              747,
+              1390
+            ],
+            "description": "Vlad, Hand 11, Bid unrecorded, Points unrecorded, Total —, not completed"
+          },
+          {
+            "seat": 3,
+            "name": "Emil",
+            "hand": 11,
+            "bidText": "—",
+            "totalText": "—",
+            "bidBounds": [
+              753,
+              1317,
+              805,
+              1390
+            ],
+            "totalBounds": [
+              805,
+              1317,
+              934,
+              1390
+            ],
+            "description": "Emil, Hand 11, Bid unrecorded, Points unrecorded, Total —, not completed"
+          },
+          {
+            "seat": 4,
+            "name": "Nora",
+            "hand": 11,
+            "bidText": "—",
+            "totalText": "—",
+            "bidBounds": [
+              940,
+              1317,
+              992,
+              1390
+            ],
+            "totalBounds": [
+              992,
+              1317,
+              1008,
+              1390
+            ],
+            "description": "Nora, Hand 11, Bid unrecorded, Points unrecorded, Total —, not completed"
+          }
+        ]
+      },
+      "beforeXmlSha256": "f4bc2728fa20ac1c3ac5bacbf9f8652cfec139d55fbac74f20d7573d5fdf578b",
+      "afterXmlSha256": "0ae88bd8ad461b8672def7d794ad548f7734d9f53347aa021d33bd2554c17d7a",
+      "pngSha256": "19c0337df1f390a246be43c3f5d751d3f6c3799310cc35b265ae3dc7e7ffc6fe"
+    },
+    "history-initial-right": {
+      "windowId": 123,
+      "uptimeNs": [
+        14314247240402,
+        14314265597422,
+        14314358515262,
+        14314365137062
+      ],
+      "rows": {
+        "9": [
+          {
+            "seat": 0,
+            "name": "WebProbe",
+            "hand": 9,
+            "bidText": "1",
+            "totalText": "-9",
+            "bidBounds": [
+              72,
+              1145,
+              111,
+              1231
+            ],
+            "totalBounds": [
+              111,
+              1145,
+              240,
+              1231
+            ],
+            "description": "WebProbe, Hand 9, Bid 1, Missed contract, Points -1, Total -9"
+          },
+          {
+            "seat": 1,
+            "name": "Alex",
+            "hand": 9,
+            "bidText": "0",
+            "totalText": "51",
+            "bidBounds": [
+              246,
+              1145,
+              298,
+              1231
+            ],
+            "totalBounds": [
+              298,
+              1145,
+              427,
+              1231
+            ],
+            "description": "Alex, Hand 9, Bid 0, Contract made, Points +5, Total 51"
+          },
+          {
+            "seat": 2,
+            "name": "Vlad",
+            "hand": 9,
+            "bidText": "4",
+            "totalText": "53",
+            "bidBounds": [
+              433,
+              1145,
+              485,
+              1231
+            ],
+            "totalBounds": [
+              485,
+              1145,
+              614,
+              1231
+            ],
+            "description": "Vlad, Hand 9, Bid 4, Contract made, Points +9, Total 53"
+          },
+          {
+            "seat": 3,
+            "name": "Emil",
+            "hand": 9,
+            "bidText": "1",
+            "totalText": "49",
+            "bidBounds": [
+              620,
+              1145,
+              672,
+              1231
+            ],
+            "totalBounds": [
+              672,
+              1145,
+              801,
+              1231
+            ],
+            "description": "Emil, Hand 9, Bid 1, Contract made, Points +6, Total 49"
+          },
+          {
+            "seat": 4,
+            "name": "Nora",
+            "hand": 9,
+            "bidText": "0",
+            "totalText": "46",
+            "bidBounds": [
+              807,
+              1145,
+              859,
+              1231
+            ],
+            "totalBounds": [
+              859,
+              1145,
+              988,
+              1231
+            ],
+            "description": "Nora, Hand 9, Bid 0, Contract made, Points +5, Total 46"
+          }
+        ],
+        "10": [
+          {
+            "seat": 0,
+            "name": "WebProbe",
+            "hand": 10,
+            "bidText": "0",
+            "totalText": "-16",
+            "bidBounds": [
+              72,
+              1231,
+              111,
+              1317
+            ],
+            "totalBounds": [
+              111,
+              1231,
+              240,
+              1317
+            ],
+            "description": "WebProbe, Hand 10, Bid 0, Missed contract, Points -7, Total -16, Series penalty -5"
+          },
+          {
+            "seat": 1,
+            "name": "Alex",
+            "hand": 10,
+            "bidText": "1",
+            "totalText": "67",
+            "bidBounds": [
+              246,
+              1231,
+              298,
+              1317
+            ],
+            "totalBounds": [
+              298,
+              1231,
+              427,
+              1317
+            ],
+            "description": "Alex, Hand 10, Bid 1, Contract made, Points +16, Total 67, Series bonus +10"
+          },
+          {
+            "seat": 2,
+            "name": "Vlad",
+            "hand": 10,
+            "bidText": "0",
+            "totalText": "68",
+            "bidBounds": [
+              433,
+              1231,
+              485,
+              1317
+            ],
+            "totalBounds": [
+              485,
+              1231,
+              614,
+              1317
+            ],
+            "description": "Vlad, Hand 10, Bid 0, Contract made, Points +15, Total 68, Series bonus +10"
+          },
+          {
+            "seat": 3,
+            "name": "Emil",
+            "hand": 10,
+            "bidText": "2",
+            "totalText": "66",
+            "bidBounds": [
+              620,
+              1231,
+              672,
+              1317
+            ],
+            "totalBounds": [
+              672,
+              1231,
+              801,
+              1317
+            ],
+            "description": "Emil, Hand 10, Bid 2, Contract made, Points +17, Total 66, Series bonus +10"
+          },
+          {
+            "seat": 4,
+            "name": "Nora",
+            "hand": 10,
+            "bidText": "1",
+            "totalText": "62",
+            "bidBounds": [
+              807,
+              1231,
+              859,
+              1317
+            ],
+            "totalBounds": [
+              859,
+              1231,
+              988,
+              1317
+            ],
+            "description": "Nora, Hand 10, Bid 1, Contract made, Points +16, Total 62, Series bonus +10"
+          }
+        ],
+        "11": [
+          {
+            "seat": 0,
+            "name": "WebProbe",
+            "hand": 11,
+            "bidText": "—",
+            "totalText": "—",
+            "bidBounds": [
+              72,
+              1317,
+              111,
+              1390
+            ],
+            "totalBounds": [
+              111,
+              1317,
+              240,
+              1390
+            ],
+            "description": "WebProbe, Hand 11, Bid unrecorded, Points unrecorded, Total —, not completed"
+          },
+          {
+            "seat": 1,
+            "name": "Alex",
+            "hand": 11,
+            "bidText": "—",
+            "totalText": "—",
+            "bidBounds": [
+              246,
+              1317,
+              298,
+              1390
+            ],
+            "totalBounds": [
+              298,
+              1317,
+              427,
+              1390
+            ],
+            "description": "Alex, Hand 11, Bid unrecorded, Points unrecorded, Total —, not completed"
+          },
+          {
+            "seat": 2,
+            "name": "Vlad",
+            "hand": 11,
+            "bidText": "—",
+            "totalText": "—",
+            "bidBounds": [
+              433,
+              1317,
+              485,
+              1390
+            ],
+            "totalBounds": [
+              485,
+              1317,
+              614,
+              1390
+            ],
+            "description": "Vlad, Hand 11, Bid unrecorded, Points unrecorded, Total —, not completed"
+          },
+          {
+            "seat": 3,
+            "name": "Emil",
+            "hand": 11,
+            "bidText": "—",
+            "totalText": "—",
+            "bidBounds": [
+              620,
+              1317,
+              672,
+              1390
+            ],
+            "totalBounds": [
+              672,
+              1317,
+              801,
+              1390
+            ],
+            "description": "Emil, Hand 11, Bid unrecorded, Points unrecorded, Total —, not completed"
+          },
+          {
+            "seat": 4,
+            "name": "Nora",
+            "hand": 11,
+            "bidText": "—",
+            "totalText": "—",
+            "bidBounds": [
+              807,
+              1317,
+              859,
+              1390
+            ],
+            "totalBounds": [
+              859,
+              1317,
+              988,
+              1390
+            ],
+            "description": "Nora, Hand 11, Bid unrecorded, Points unrecorded, Total —, not completed"
+          }
+        ]
+      },
+      "beforeXmlSha256": "6cc6b6ff819ecf9e994a19bf9d6daeb25c235627af663ed5d178b4b676cf8dbf",
+      "afterXmlSha256": "9c1fd62f9ba4cbc6766175a4185b610e20a4fde288806ca884bf2238927fbf66",
+      "pngSha256": "de60d4fb6c646a837bf753b7d9329f93d9113541e8d47f522c6591eb7019645f"
+    },
+    "history-reopened": {
+      "windowId": 124,
+      "uptimeNs": [
+        14320428556932,
+        14320432212352,
+        14320497610382,
+        14320514078772
+      ],
+      "rows": {
+        "9": [
+          {
+            "seat": 0,
+            "name": "WebProbe",
+            "hand": 9,
+            "bidText": "1",
+            "totalText": "-9",
+            "bidBounds": [
+              192,
+              1145,
+              244,
+              1231
+            ],
+            "totalBounds": [
+              244,
+              1145,
+              373,
+              1231
+            ],
+            "description": "WebProbe, Hand 9, Bid 1, Missed contract, Points -1, Total -9"
+          },
+          {
+            "seat": 1,
+            "name": "Alex",
+            "hand": 9,
+            "bidText": "0",
+            "totalText": "51",
+            "bidBounds": [
+              379,
+              1145,
+              431,
+              1231
+            ],
+            "totalBounds": [
+              431,
+              1145,
+              560,
+              1231
+            ],
+            "description": "Alex, Hand 9, Bid 0, Contract made, Points +5, Total 51"
+          },
+          {
+            "seat": 2,
+            "name": "Vlad",
+            "hand": 9,
+            "bidText": "4",
+            "totalText": "53",
+            "bidBounds": [
+              566,
+              1145,
+              618,
+              1231
+            ],
+            "totalBounds": [
+              618,
+              1145,
+              747,
+              1231
+            ],
+            "description": "Vlad, Hand 9, Bid 4, Contract made, Points +9, Total 53"
+          },
+          {
+            "seat": 3,
+            "name": "Emil",
+            "hand": 9,
+            "bidText": "1",
+            "totalText": "49",
+            "bidBounds": [
+              753,
+              1145,
+              805,
+              1231
+            ],
+            "totalBounds": [
+              805,
+              1145,
+              934,
+              1231
+            ],
+            "description": "Emil, Hand 9, Bid 1, Contract made, Points +6, Total 49"
+          },
+          {
+            "seat": 4,
+            "name": "Nora",
+            "hand": 9,
+            "bidText": "0",
+            "totalText": "46",
+            "bidBounds": [
+              940,
+              1145,
+              992,
+              1231
+            ],
+            "totalBounds": [
+              992,
+              1145,
+              1008,
+              1231
+            ],
+            "description": "Nora, Hand 9, Bid 0, Contract made, Points +5, Total 46"
+          }
+        ],
+        "10": [
+          {
+            "seat": 0,
+            "name": "WebProbe",
+            "hand": 10,
+            "bidText": "0",
+            "totalText": "-16",
+            "bidBounds": [
+              192,
+              1231,
+              244,
+              1317
+            ],
+            "totalBounds": [
+              244,
+              1231,
+              373,
+              1317
+            ],
+            "description": "WebProbe, Hand 10, Bid 0, Missed contract, Points -7, Total -16, Series penalty -5"
+          },
+          {
+            "seat": 1,
+            "name": "Alex",
+            "hand": 10,
+            "bidText": "1",
+            "totalText": "67",
+            "bidBounds": [
+              379,
+              1231,
+              431,
+              1317
+            ],
+            "totalBounds": [
+              431,
+              1231,
+              560,
+              1317
+            ],
+            "description": "Alex, Hand 10, Bid 1, Contract made, Points +16, Total 67, Series bonus +10"
+          },
+          {
+            "seat": 2,
+            "name": "Vlad",
+            "hand": 10,
+            "bidText": "0",
+            "totalText": "68",
+            "bidBounds": [
+              566,
+              1231,
+              618,
+              1317
+            ],
+            "totalBounds": [
+              618,
+              1231,
+              747,
+              1317
+            ],
+            "description": "Vlad, Hand 10, Bid 0, Contract made, Points +15, Total 68, Series bonus +10"
+          },
+          {
+            "seat": 3,
+            "name": "Emil",
+            "hand": 10,
+            "bidText": "2",
+            "totalText": "66",
+            "bidBounds": [
+              753,
+              1231,
+              805,
+              1317
+            ],
+            "totalBounds": [
+              805,
+              1231,
+              934,
+              1317
+            ],
+            "description": "Emil, Hand 10, Bid 2, Contract made, Points +17, Total 66, Series bonus +10"
+          },
+          {
+            "seat": 4,
+            "name": "Nora",
+            "hand": 10,
+            "bidText": "1",
+            "totalText": "62",
+            "bidBounds": [
+              940,
+              1231,
+              992,
+              1317
+            ],
+            "totalBounds": [
+              992,
+              1231,
+              1008,
+              1317
+            ],
+            "description": "Nora, Hand 10, Bid 1, Contract made, Points +16, Total 62, Series bonus +10"
+          }
+        ],
+        "11": [
+          {
+            "seat": 0,
+            "name": "WebProbe",
+            "hand": 11,
+            "bidText": "—",
+            "totalText": "—",
+            "bidBounds": [
+              192,
+              1317,
+              244,
+              1390
+            ],
+            "totalBounds": [
+              244,
+              1317,
+              373,
+              1390
+            ],
+            "description": "WebProbe, Hand 11, Bid unrecorded, Points unrecorded, Total —, not completed"
+          },
+          {
+            "seat": 1,
+            "name": "Alex",
+            "hand": 11,
+            "bidText": "—",
+            "totalText": "—",
+            "bidBounds": [
+              379,
+              1317,
+              431,
+              1390
+            ],
+            "totalBounds": [
+              431,
+              1317,
+              560,
+              1390
+            ],
+            "description": "Alex, Hand 11, Bid unrecorded, Points unrecorded, Total —, not completed"
+          },
+          {
+            "seat": 2,
+            "name": "Vlad",
+            "hand": 11,
+            "bidText": "—",
+            "totalText": "—",
+            "bidBounds": [
+              566,
+              1317,
+              618,
+              1390
+            ],
+            "totalBounds": [
+              618,
+              1317,
+              747,
+              1390
+            ],
+            "description": "Vlad, Hand 11, Bid unrecorded, Points unrecorded, Total —, not completed"
+          },
+          {
+            "seat": 3,
+            "name": "Emil",
+            "hand": 11,
+            "bidText": "—",
+            "totalText": "—",
+            "bidBounds": [
+              753,
+              1317,
+              805,
+              1390
+            ],
+            "totalBounds": [
+              805,
+              1317,
+              934,
+              1390
+            ],
+            "description": "Emil, Hand 11, Bid unrecorded, Points unrecorded, Total —, not completed"
+          },
+          {
+            "seat": 4,
+            "name": "Nora",
+            "hand": 11,
+            "bidText": "—",
+            "totalText": "—",
+            "bidBounds": [
+              940,
+              1317,
+              992,
+              1390
+            ],
+            "totalBounds": [
+              992,
+              1317,
+              1008,
+              1390
+            ],
+            "description": "Nora, Hand 11, Bid unrecorded, Points unrecorded, Total —, not completed"
+          }
+        ]
+      },
+      "beforeXmlSha256": "c2ec6e03daa246835a31c9a6ff2a1840fe33173d94eff3fe298c775b0a65ca36",
+      "afterXmlSha256": "ee4a83be96e7cc572b92bf299d0c930c4af6310f3d6690f3afdf94aad68732a8",
+      "pngSha256": "19c0337df1f390a246be43c3f5d751d3f6c3799310cc35b265ae3dc7e7ffc6fe"
+    },
+    "history-reopened-right": {
+      "windowId": 124,
+      "uptimeNs": [
+        14327915898672,
+        14327924818152,
+        14328048568462,
+        14328059854772
+      ],
+      "rows": {
+        "9": [
+          {
+            "seat": 0,
+            "name": "WebProbe",
+            "hand": 9,
+            "bidText": "1",
+            "totalText": "-9",
+            "bidBounds": [
+              72,
+              1145,
+              111,
+              1231
+            ],
+            "totalBounds": [
+              111,
+              1145,
+              240,
+              1231
+            ],
+            "description": "WebProbe, Hand 9, Bid 1, Missed contract, Points -1, Total -9"
+          },
+          {
+            "seat": 1,
+            "name": "Alex",
+            "hand": 9,
+            "bidText": "0",
+            "totalText": "51",
+            "bidBounds": [
+              246,
+              1145,
+              298,
+              1231
+            ],
+            "totalBounds": [
+              298,
+              1145,
+              427,
+              1231
+            ],
+            "description": "Alex, Hand 9, Bid 0, Contract made, Points +5, Total 51"
+          },
+          {
+            "seat": 2,
+            "name": "Vlad",
+            "hand": 9,
+            "bidText": "4",
+            "totalText": "53",
+            "bidBounds": [
+              433,
+              1145,
+              485,
+              1231
+            ],
+            "totalBounds": [
+              485,
+              1145,
+              614,
+              1231
+            ],
+            "description": "Vlad, Hand 9, Bid 4, Contract made, Points +9, Total 53"
+          },
+          {
+            "seat": 3,
+            "name": "Emil",
+            "hand": 9,
+            "bidText": "1",
+            "totalText": "49",
+            "bidBounds": [
+              620,
+              1145,
+              672,
+              1231
+            ],
+            "totalBounds": [
+              672,
+              1145,
+              801,
+              1231
+            ],
+            "description": "Emil, Hand 9, Bid 1, Contract made, Points +6, Total 49"
+          },
+          {
+            "seat": 4,
+            "name": "Nora",
+            "hand": 9,
+            "bidText": "0",
+            "totalText": "46",
+            "bidBounds": [
+              807,
+              1145,
+              859,
+              1231
+            ],
+            "totalBounds": [
+              859,
+              1145,
+              988,
+              1231
+            ],
+            "description": "Nora, Hand 9, Bid 0, Contract made, Points +5, Total 46"
+          }
+        ],
+        "10": [
+          {
+            "seat": 0,
+            "name": "WebProbe",
+            "hand": 10,
+            "bidText": "0",
+            "totalText": "-16",
+            "bidBounds": [
+              72,
+              1231,
+              111,
+              1317
+            ],
+            "totalBounds": [
+              111,
+              1231,
+              240,
+              1317
+            ],
+            "description": "WebProbe, Hand 10, Bid 0, Missed contract, Points -7, Total -16, Series penalty -5"
+          },
+          {
+            "seat": 1,
+            "name": "Alex",
+            "hand": 10,
+            "bidText": "1",
+            "totalText": "67",
+            "bidBounds": [
+              246,
+              1231,
+              298,
+              1317
+            ],
+            "totalBounds": [
+              298,
+              1231,
+              427,
+              1317
+            ],
+            "description": "Alex, Hand 10, Bid 1, Contract made, Points +16, Total 67, Series bonus +10"
+          },
+          {
+            "seat": 2,
+            "name": "Vlad",
+            "hand": 10,
+            "bidText": "0",
+            "totalText": "68",
+            "bidBounds": [
+              433,
+              1231,
+              485,
+              1317
+            ],
+            "totalBounds": [
+              485,
+              1231,
+              614,
+              1317
+            ],
+            "description": "Vlad, Hand 10, Bid 0, Contract made, Points +15, Total 68, Series bonus +10"
+          },
+          {
+            "seat": 3,
+            "name": "Emil",
+            "hand": 10,
+            "bidText": "2",
+            "totalText": "66",
+            "bidBounds": [
+              620,
+              1231,
+              672,
+              1317
+            ],
+            "totalBounds": [
+              672,
+              1231,
+              801,
+              1317
+            ],
+            "description": "Emil, Hand 10, Bid 2, Contract made, Points +17, Total 66, Series bonus +10"
+          },
+          {
+            "seat": 4,
+            "name": "Nora",
+            "hand": 10,
+            "bidText": "1",
+            "totalText": "62",
+            "bidBounds": [
+              807,
+              1231,
+              859,
+              1317
+            ],
+            "totalBounds": [
+              859,
+              1231,
+              988,
+              1317
+            ],
+            "description": "Nora, Hand 10, Bid 1, Contract made, Points +16, Total 62, Series bonus +10"
+          }
+        ],
+        "11": [
+          {
+            "seat": 0,
+            "name": "WebProbe",
+            "hand": 11,
+            "bidText": "—",
+            "totalText": "—",
+            "bidBounds": [
+              72,
+              1317,
+              111,
+              1390
+            ],
+            "totalBounds": [
+              111,
+              1317,
+              240,
+              1390
+            ],
+            "description": "WebProbe, Hand 11, Bid unrecorded, Points unrecorded, Total —, not completed"
+          },
+          {
+            "seat": 1,
+            "name": "Alex",
+            "hand": 11,
+            "bidText": "—",
+            "totalText": "—",
+            "bidBounds": [
+              246,
+              1317,
+              298,
+              1390
+            ],
+            "totalBounds": [
+              298,
+              1317,
+              427,
+              1390
+            ],
+            "description": "Alex, Hand 11, Bid unrecorded, Points unrecorded, Total —, not completed"
+          },
+          {
+            "seat": 2,
+            "name": "Vlad",
+            "hand": 11,
+            "bidText": "—",
+            "totalText": "—",
+            "bidBounds": [
+              433,
+              1317,
+              485,
+              1390
+            ],
+            "totalBounds": [
+              485,
+              1317,
+              614,
+              1390
+            ],
+            "description": "Vlad, Hand 11, Bid unrecorded, Points unrecorded, Total —, not completed"
+          },
+          {
+            "seat": 3,
+            "name": "Emil",
+            "hand": 11,
+            "bidText": "—",
+            "totalText": "—",
+            "bidBounds": [
+              620,
+              1317,
+              672,
+              1390
+            ],
+            "totalBounds": [
+              672,
+              1317,
+              801,
+              1390
+            ],
+            "description": "Emil, Hand 11, Bid unrecorded, Points unrecorded, Total —, not completed"
+          },
+          {
+            "seat": 4,
+            "name": "Nora",
+            "hand": 11,
+            "bidText": "—",
+            "totalText": "—",
+            "bidBounds": [
+              807,
+              1317,
+              859,
+              1390
+            ],
+            "totalBounds": [
+              859,
+              1317,
+              988,
+              1390
+            ],
+            "description": "Nora, Hand 11, Bid unrecorded, Points unrecorded, Total —, not completed"
+          }
+        ]
+      },
+      "beforeXmlSha256": "a2b7e28ebb33daab3f50e0132abaad6d0ef52fdf4d6d04a9dbfa196ed22694b9",
+      "afterXmlSha256": "38e4269849a78fff4a3eeba17815847e8c91abd3febd0a2247b3b228b68e6c95",
+      "pngSha256": "58c4494f937d269584e3c698f38b7dff4ebf08495edb08ac7cfc345f85816fde"
+    }
+  },
+  "scoringVisualReview": {
+    "status": "PASS",
+    "method": "Read the four unmodified screen PNGs at source resolution and match the underlying Android XML. Both images of the left viewport show legible missed and fulfilled zeroes, their distinct strike states, and the leading four P rectangles.",
+    "frames": [
+      "history-initial",
+      "history-initial-right",
+      "history-reopened",
+      "history-reopened-right"
+    ],
+    "leftViewport": "Nora P is naturally clipped and is excluded from all left-side raster observations.",
+    "rightViewport": "Normal horizontal scrolling reveals full Nora B/P and its Hand 10 bonus rectangle. The card count and leading column are partially outside the right viewport, so their accepted raster evidence comes from the paired left capture.",
+    "controls": "Hand 9 has totals with no rectangles. Hand 11 remains pending and has dashes with no rectangles. No system overlay obscures the native acceptance regions."
+  },
+  "limits": [
+    "Five seats, EN and normal font scale. Other native profiles, enlarged text, positive-total penalty controls and later Android API acceptance remain separate.",
+    "The established same-certificate Android instrumentation admitted the controlled fixture in the owned test profile. The published application then resumed it and rendered the normal dialog. The window was closed and reopened within that native application session.",
+    "The initial left viewport clips the last P column. Its fully visible cells are measured only on the two captures after actual horizontal scrolling."
+  ]
+}
