@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import { admitEvidence, compareRecordedReuse, planRoutes } from './shadow.mjs';
-import { executeReleaseFlow } from './release-recovery.mjs';
+import { executeReleaseFlow, shouldPrefetchResumeGraph } from './release-recovery.mjs';
 import { releaseRecoveryInputs } from './release-recovery-inputs.mjs';
 
 test('release identity binds the manifest and enclosed plan to the same candidate inventory', async t => {
@@ -125,6 +125,46 @@ test('release identity binds the manifest and enclosed plan to the same candidat
     'commit', '-qm', 'Foreign release pilot');
   await assert.rejects(releaseRecoveryInputs(options, () => assert.fail('A foreign pilot must not start loading')),
     /RELEASE_RECOVERY_PILOT_DIFFERS/);
+});
+
+test('only an intact pending resume with the same pilot can prefetch the graph', async t => {
+  const root = await mkdtemp(join(tmpdir(), 'whist-resume-prefetch-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const pilot = { projectCommit: 'same checkout', pilot: ['verified bytes'] };
+  const calls = [];
+  const receipt = { verdict: 'BLOCKED', exitCode: 2, verdictSha256: 'a'.repeat(64) };
+  const options = { root, binding: { ...pilot, sourceSha256: 'pinned source' },
+    execute: async stage => {
+      calls.push(stage);
+      return stage === 'admit-evidence' ? { exitCode: 0 } : receipt;
+    },
+    graphRunner: async ({ pending, dispatch }) => {
+      for (const stage of pending) await dispatch(stage);
+    }
+  };
+  await executeReleaseFlow({ ...options, stopAfter: 'evaluate' });
+  assert.equal(await shouldPrefetchResumeGraph({ root }, pilot), true);
+  assert.equal(await shouldPrefetchResumeGraph({ root, stopAfter: 'evaluate' }, pilot), false);
+  assert.equal(await shouldPrefetchResumeGraph({ root, publishCompletion: true }, pilot), false);
+  assert.equal(await shouldPrefetchResumeGraph({ root }, { ...pilot, pilot: ['changed bytes'] }), false);
+
+  const first = join(root, '01-admit-evidence.json');
+  const accepted = await readFile(first);
+  await writeFile(first, '{}');
+  await assert.rejects(shouldPrefetchResumeGraph({ root }, pilot), /Invalid shadow checkpoint/);
+  await rm(first);
+  await assert.rejects(shouldPrefetchResumeGraph({ root }, pilot), /RELEASE_RECOVERY_RECEIPT_GAP/);
+  await writeFile(first, accepted);
+
+  await assert.rejects(executeReleaseFlow({ ...options, resume: true, verifyReceipt: async () => {
+    throw new Error('Rejected external stage evidence');
+  } }), /Rejected external stage evidence/);
+  assert.deepEqual(calls, ['admit-evidence', 'evaluate']);
+
+  await executeReleaseFlow({ ...options, resume: true });
+  assert.equal(await shouldPrefetchResumeGraph({ root }, pilot), false);
+  assert.deepEqual((await executeReleaseFlow({ ...options, resume: true })).executed, []);
+  assert.deepEqual(calls, ['admit-evidence', 'evaluate', 'verify-verdict']);
 });
 
 for (const [verdict, exitCode] of [['READY_FOR_HUMAN_REVIEW', 0], ['BLOCKED', 2]]) {
