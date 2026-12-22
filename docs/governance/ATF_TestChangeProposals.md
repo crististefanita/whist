@@ -365,6 +365,32 @@ testChanges:
       - release-tools/src/test/resources/langgraph-shadow/release-recovery-inputs.mjs
       - release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs
       - release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs
+  - id: WHIST-0350-METADATA-EN
+    status: ACTIVE
+    base: c097390ea941c55cd3dac26a680835f64b88579d
+    expires: 2027-01-19
+    reason: Avansează versiunea Android pentru schimbările de joc deja integrate și califică trecerea la versiunea minoră înaintea distribuirii APK-ului semnat.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am "-Dtest=ReleaseVersionComponentTest#theApplicationUsesTheDeclaredPatchReleaseConvention+aChangeRiskCannotClaimAnIncorrectVersionIncrement" -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.governance.documentation.release.versioning.ReleaseVersionComponentTest#theApplicationUsesTheDeclaredPatchReleaseConvention
+      negative:
+        - atf.tests.governance.documentation.release.versioning.ReleaseVersionComponentTest#aChangeRiskCannotClaimAnIncorrectVersionIncrement
+    paths:
+      - whist-lab-app/app/build.gradle
+  - id: WHIST-0350-METADATA-RO
+    status: ACTIVE
+    base: 2af6f87b09cdf9580a0bc8acf5e8ec1d762c4324
+    expires: 2027-01-19
+    reason: Avansează versiunea Android pentru schimbările de joc deja integrate și califică trecerea la versiunea minoră înaintea distribuirii APK-ului semnat.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am "-Dtest=ReleaseVersionComponentTest#theApplicationUsesTheDeclaredPatchReleaseConvention+aChangeRiskCannotClaimAnIncorrectVersionIncrement" -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.governance.documentation.release.versioning.ReleaseVersionComponentTest#theApplicationUsesTheDeclaredPatchReleaseConvention
+      negative:
+        - atf.tests.governance.documentation.release.versioning.ReleaseVersionComponentTest#aChangeRiskCannotClaimAnIncorrectVersionIncrement
+    paths:
+      - whist-lab-app/app/build.gradle
   - id: WHIST-0310-METADATA-EN
     status: ACTIVE
     base: e6c3e7d9fb9aafe0a89e2a40430da27d55da2b51
