@@ -6,7 +6,7 @@ This register holds the active proposals for changes to protected tests. Each en
 
 ## Whist Achievements
 
-[Achievements feedback](../feedback/ATF_Achievements.md)
+[Achievements feedback](../feedback/README.md#achievements-human-calibration)
 
 <details>
 <summary><strong>Test-change declarations bound to reviewed baselines</strong></summary>

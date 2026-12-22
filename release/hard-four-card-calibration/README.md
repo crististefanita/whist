@@ -1,6 +1,7 @@
-# Hard probability in four- to six-card Whist
+# Hard probability by hand size in Whist
 
 <a id="hard-probability-in-four--and-five-card-whist"></a>
+<a id="hard-probability-in-four--to-six-card-whist"></a>
 
 ## Overview
 
@@ -40,11 +41,14 @@ The table covers positions with earlier bids. Normal uses four production Normal
 | Five cards | Mixed | 192 | 0.22037 | 0.22520 | −0.00483 | [−0.00997, +0.00023] |
 | <a id="six-card-calibration"></a>[Six cards, hands 9 and 16](evidence/six-card-qualification.json) | Normal | 48 | 0.17148 | 0.16499 | +0.00649 | [+0.00241, +0.01127] |
 | Six cards | Mixed | 192 | 0.21194 | 0.21150 | +0.00044 | [−0.00510, +0.00721] |
+| <a id="seven-card-calibration"></a>[Seven cards, hands 10 and 15](evidence/seven-card-qualification.json) | Normal | 48 | 0.22425 | 0.22795 | −0.00371 | [−0.00904, +0.00140] |
+| Seven cards | Mixed | 192 | 0.23637 | 0.23936 | −0.00299 | [−0.00763, +0.00121] |
 
 - All 80 forecast pairs per hand size before the first bid matched the neutral control.
 - Four cards. Both hand-7 intervals and the mixed table’s Normal bidder interval include zero. Median sample counts were 64 for Hard and 32 for the neutral control, with production early stopping.
 - Five cards. Both intervals include zero. Median sample counts were 64 for Hard and 48 for the neutral control on both tables, with production early stopping.
 - Six cards. Hard scored worse than the neutral control at the all-Normal table. The mixed table interval includes zero. Both results describe the reused development sample.
+- Seven cards. Hard had lower observed Brier scores on both tables. Both descriptive intervals include zero.
 
 ### Remaining evidence
 

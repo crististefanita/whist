@@ -103,8 +103,15 @@ The Gradle component verifies snapshot recreation, position bounds, resolution o
 - Compare streak bonuses and penalties of 5 and 10 on paired deals; report Play to Zero separately.
 - It uses disjoint seed intervals between calibration and holdout, keeping the simulation of the configurations in each phase. The distribution print includes the order of all hands, the divisionaries, the cards and the trump.
 - For new thresholds, the CSV per game keeps the gross measure. The value of `NA` marks a match without the minimum number of eligible opportunities.
-- Low frequency in self-game does not prove human impossibility; any changed threshold must be confirmed and keep the progress saved.
 
 Calibration simulation is an experiment separate from the active AI learning corpus. It can detect objectives without occasion, redundant advances and thresholds that do not fit the simulated policies; its results describe self-game Normal/Hard and are not presented as probabilities for people. The calibration and holdout selection, seedants, configuration and source hashes shall be kept together in external artifacts.
+
+<a id="human-calibration"></a>
+
+### Human calibration
+
+- Use the same protocol in Romanian and English to record whether players understand the descriptions, how they judge the difficulty and whether the unlock order and pace of progress feel natural.
+- Keep player observations, simulation development data and simulation holdout in separate collections. Simulation measures opportunities and rates under declared policies.
+- Require repeated observations before changing a threshold or eligibility rule. Keep achievement IDs stable and verify compatibility with saved progress.
 
 [Variant contracts](README.md) · [JVM application components](../../whist-lab-app/app/src/test/README.md) · [Test strategy](../testing/README.md)

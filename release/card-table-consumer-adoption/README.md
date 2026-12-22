@@ -139,14 +139,14 @@ The original PNGs supplied 38 raster samples covering faces, fan edges and empty
 
 ## Hold’em at five and six seats
 
-The JVM projection and the staged Browser 0.7 run exercised a legal raise at five and six seats on the standard profile.
+The JVM projection and the staged Browser 0.7 run exercised a legal raise at five and six seats. The native run on the installed Hold’em APK with AAR 0.3 confirmed seat order and one legal action.
 
 ```mermaid
 flowchart LR
     GAME["Normal tournament"] -->|maps| TABLE["Physical seats"]
     TABLE -->|identifies| TURN["Active player"]
-    TURN -->|submits| RAISE["Minimum raise"]
-    RAISE -->|hands off to| NEXT["Next active seat"]
+    TURN -->|submits| MOVE["Legal action"]
+    MOVE -->|hands off to| NEXT["Next active seat"]
 ```
 
 <details>
@@ -158,8 +158,24 @@ flowchart LR
 
 </details>
 
-- The installed APK still needs standard-profile geometry and touch verification at five and six seats. [Four-seat Android geometry](#native-table-geometry)
 - [Seat order and legal move receipt](evidence/holdem-five-six-seat-preflight.json) · [Web package and adoption](../web-browser-07-shared-package/README.md#holdem-five-six-seat-web)
+
+<a id="holdem-five-six-seats-native"></a>
+
+### Installed Android APK
+
+The retained Hold’em 0.20.0 debug APK with AAR 0.3 ran on standard Android API 28, in English at 100% text size. The pinned core anchors and the dealer, small blind and big blind markers identify the physical seats.
+
+| Seats | Clockwise order from the human player | Next actor after Call |
+|---:|---|---|
+| 5 | 3 → 4 → 0 → 1 → 2 | Alex |
+| 6 | 3 → 4 → 5 → 0 → 1 → 2 | Toma |
+
+- At each table, one tap on `Call · 20` raised the pot from 30 to 50, passed the turn to an opponent and added the human call to the action log.
+- The fresh-process resume restored the full table and retained the original human call as play continued.
+- A system banner covered the upper seat labels in three PNGs. The paired XML records the full table before the six-seat call and after both resumes.
+
+[Native seat order and legal input receipt](evidence/holdem-aar03-native-five-six-seat.json) · [Four-seat Android geometry](#native-table-geometry) · [Four-seat Rentz input](../rentz-native-table-acceptance/README.md)
 
 <a id="native-unicode-name-editor"></a>
 
