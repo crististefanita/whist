@@ -60,7 +60,7 @@ flowchart LR
 
 - EN PNG and XML confirm both changes while Hand 1/32 and Tricks remain visible.
 - RO resumes the same hand with localized progress, contract and AutoGame labels. The checked state is visible in PNG. The next XML capture records settlement.
-- The settled review retains progress and contract and removes the control. Manual unchecking in RO, notifications and comparison of source and package build costs remain open.
+- The settled review retains progress and contract and removes the control.
 
 </details>
 
@@ -70,3 +70,26 @@ flowchart LR
 
 - Seven checks on the signed Rentz 0.36.6 APK trace the unchecked callback. It restores the start description, stops AutoGame, cancels pending human delegation and redraws the table. [Binary wiring receipt](evidence/header-autogame-ro-wiring.json)
 - Native acceptance still requires the manual RO transition while the same hand is active. [Remaining UIX06 criteria](../../docs/feedback/platform/ATF_CardUi_Extraction.md#priorities-and-closing-conditions)
+
+<a id="rentz-ro-autogame-manual-off-attempt"></a>
+
+### Romanian manual unchecking attempt
+
+```mermaid
+flowchart LR
+    A["First trial"] -->|stops at| P["Language selector"]
+    B["Corrected retry"] -->|returns to| H["Owner before gameplay"]
+    P -->|releases test profile| R["Verified restoration"]
+    H -->|releases test profile| R
+```
+
+<details>
+<summary><strong>Legend — standard Android attempts</strong></summary>
+
+- The language selector stopped the first trial. The retry left the test profile before locale selection.
+- Both disposable profiles were removed and the original Owner state was verified.
+- Manual unchecking during a live Romanian hand remains open.
+
+</details>
+
+- [Native attempt and restoration receipt](evidence/header-autogame-ro-attempt.json)

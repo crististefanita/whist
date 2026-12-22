@@ -386,6 +386,7 @@ A resumed LangGraph node can re-enter from its beginning. These thresholds apply
 - [Repeated source evaluation on BLOCKED](../../../release/whist-release-recovery/README.md#blocked-repeated-source-evaluation)
 - [Input binding in a reserved window](../../../release/whist-release-recovery/README.md#blocked-input-binding-exclusive)
 - [Source snapshot in a reserved window](../../../release/whist-release-recovery/README.md#blocked-source-snapshot-exclusive)
+- [Input binding in the repeated reverse run](../../../release/whist-release-recovery/README.md#blocked-input-binding-recheck)
 - [Open decision and controlled proofs](../../feedback/ATF_Governance.md#langgraph-shadow-pilot)
 
 ## Maven preparation boundaries

@@ -334,3 +334,40 @@ In the first reverse pair, input binding differed by +12.56 s and the evaluator 
 1 of 3 pairs met the cutoff. Representative hosts and median recovery gain remain open.
 
 - [Timing receipt and monotonic intervals](evidence/blocked-source-snapshot-exclusive.json)
+
+<a id="blocked-input-binding-recheck"></a>
+
+## Input binding in the repeated reverse run
+
+A single Windows host ran the same sealed BLOCKED dossier. One complete warm-up in each mode preceded the two reverse pairs and the forward control.
+
+```mermaid
+flowchart LR
+    D["Deterministic"] -->|binds| B["Local project and pilot"]
+    L["LangGraph"] -->|binds| B
+    B -->|admits separately| P["Dossier inventory"]
+    B -->|admits separately| S["Source inventory"]
+    P -->|supplies content identity| G["Three real stages"]
+    S -->|supplies content identity| G
+```
+
+<details>
+<summary><strong>Legend — ordered binding and complete timing</strong></summary>
+
+- D is deterministic and L is LangGraph. Each inventory enumerates up to four directories at a time and checks the public snapshot boundary. It reads complete file bytes and preserves the established digest order.
+- The quoted 5% cutoff uses the full process duration. Binding and evaluator durations are diagnostic. Parallel spans can overlap within one process.
+- A common monotonic clock orders invocations. Other scheduled project work ends before warm-up. The three executable stages preserve BLOCKED with DIFF_SCOPE.
+
+</details>
+
+| Order | Full D / L | Overhead | Input binding D / L | Overhead ≤5% |
+| --- | ---: | ---: | ---: | ---: |
+| L → D | 41.80 s / 39.48 s | −5.55% | 2.62 s / 4.30 s | Yes |
+| D → L | 41.42 s / 38.75 s | −6.44% | 2.58 s / 3.39 s | Yes |
+| L → D again | 42.78 s / 36.40 s | −14.92% | 2.39 s / 3.99 s | Yes |
+
+In the first reverse pair, input binding differed by +1.67 s and evaluation by −2.12 s. In the repeated pair, verdict verification differed by −8.98 s.
+
+3 of 3 pairs met the cutoff. Representative hosts and median recovery gain remain open.
+
+- [Timing receipt and monotonic intervals](evidence/blocked-input-binding-recheck.json)

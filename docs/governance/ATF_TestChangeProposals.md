@@ -126,6 +126,24 @@ testChanges:
 
 ```yaml
 testChanges:
+  - id: RAG-21-INPUT-BINDING-RECHECK-EN
+    status: ACTIVE
+    base: 4900c17c4e637daa7f17abdfac302a6b48138d36
+    expires: 2027-01-19
+    reason: Preserve independent ordered file digests, exact pilot and project binding and sealed recovery.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am "-Dtest=ComponentEvidenceScopeComponentTest#sharedDependenciesAndUnknownInputsCannotReuseTheirConsumers,ReleaseRagProvenanceComponentTest#changedSourceAndArtifactBytesBlockWithSeparateDiagnostics+anApkDigestInThePinnedMainReadmeBlocksRagWithoutMaskingTheSourceCheck+refusesAPlanThatSubstitutesItsOwnBaselineOrOmitsSnapshotFiles,LangGraphReleaseRecoveryComponentTest#reusesSealedStagesAcrossProcesses+rejectsTamperedOrForeignRecoveryBeforeCommands,LangGraphShadowCheckpointComponentTest#checkpointPublicationPreservesBoundBytes+checkpointAdmissionRejectsForeignAndAlteredPayloads" -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - release-tools/src/test/resources/langgraph-shadow/release-recovery-inputs.mjs
+      - release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs
+  - id: RAG-21-INPUT-BINDING-RECHECK-RO
+    status: ACTIVE
+    base: b5f53d963d27a6616343d9a93507b0cd1c2b873d
+    expires: 2027-01-19
+    reason: Preserve independent ordered file digests, exact pilot and project binding and sealed recovery.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am "-Dtest=ComponentEvidenceScopeComponentTest#sharedDependenciesAndUnknownInputsCannotReuseTheirConsumers,ReleaseRagProvenanceComponentTest#changedSourceAndArtifactBytesBlockWithSeparateDiagnostics+anApkDigestInThePinnedMainReadmeBlocksRagWithoutMaskingTheSourceCheck+refusesAPlanThatSubstitutesItsOwnBaselineOrOmitsSnapshotFiles,LangGraphReleaseRecoveryComponentTest#reusesSealedStagesAcrossProcesses+rejectsTamperedOrForeignRecoveryBeforeCommands,LangGraphShadowCheckpointComponentTest#checkpointPublicationPreservesBoundBytes+checkpointAdmissionRejectsForeignAndAlteredPayloads" -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - release-tools/src/test/resources/langgraph-shadow/release-recovery-inputs.mjs
+      - release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs
   - id: RAG-21-ISOLATED-SNAPSHOT-EN
     status: ACTIVE
     base: 1353ce1bdfc2fc297a225b93326128547e469602
