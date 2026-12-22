@@ -2,17 +2,17 @@
 
 ## Overview
 
-Qualify history and interface changes on the installed APK with a declared setup and purpose. [Android testing](../../testing/ATF_Android.md) · [Display contract](../../testing/reporting/ATF_Display.md)
+Qualify history and interface changes on the installed APK with a declared setup and purpose. [Android testing](../testing/ATF_Android.md) · [Display contract](../testing/reporting/ATF_Display.md)
 
 ## Native acceptance of proportions and order
 
-**AND-02 · Deferred.** The five-seat checks verified fixed seats and locked manual play during AutoGame. The dossier tracks the remaining compact combinations, enlarged-text visibility and tall-profile actor transitions. [Dossier and evidence](../../../release/and-02/README.md)
+**AND-02 · Deferred.** The five-seat checks verified fixed seats and locked manual play during AutoGame. The dossier tracks the remaining compact combinations, enlarged-text visibility and tall-profile actor transitions. [Dossier and evidence](../../release/and-02/README.md)
 
 ## The compatibility of history
 
 ### P1 - Native qualification of the two-column history
 
-The matrix tracks remaining native presentation and raster checks. [History integrity and resumption](../../game/ATF_ScoreHistory.md#verification-of-mechanism) has its own evidence.
+The matrix tracks remaining native presentation and raster checks. [History integrity and resumption](../game/ATF_ScoreHistory.md#verification-of-mechanism) has its own evidence.
 
 | Surface | Closure criterion |
 |---|---|
@@ -38,10 +38,10 @@ The matrix tracks remaining native presentation and raster checks. [History inte
 A change of geometry or style is linked to the sources and APK inspected. The device qualification and component audit are separate records, kept externally.
 
 - **Shared trump.** Compare complete frames at the same density and text scale for a turned card, a suit and no trump. Check both regions and accessible identity, with the no-trump state in its existing region.
-- **Button label.** Check the full RO/EN label in normal and enlarged text. The inset outline is distinct from the touch target. [Display contract](../../testing/reporting/ATF_Display.md)
+- **Button label.** Check the full RO/EN label in normal and enlarged text. The inset outline is distinct from the touch target. [Display contract](../testing/reporting/ATF_Display.md)
 
 ## Native acceptance on Android 17
 
-**AND-03 · P1 · 89/100.** Qualify the actual window, resume and memory behavior on an identified API 37 device. Exercise gesture and three-button navigation, cutouts, keyboard and several hands. Capture the APK hash, memory use and process exit reason. [Android delivery contract](../../platform/ATF_AndroidDelivery.md)
+**AND-03 · P1 · 89/100.** Qualify the actual window, resume and memory behavior on an identified API 37 device. Exercise gesture and three-button navigation, cutouts, keyboard and several hands. Capture the APK hash, memory use and process exit reason. [Android delivery contract](../platform/ATF_AndroidDelivery.md)
 
-The [debug replay export](../../../whist-lab-app/app/src/debug/java/ro/whistlab/app/fixtures/OriginalMatchReplay.java) replaces its observation atomically through the Android file API available at minSdk 24. Predictive Back for target API 36+ remains part of native acceptance.
+The [debug replay export](../../whist-lab-app/app/src/debug/java/ro/whistlab/app/fixtures/OriginalMatchReplay.java) replaces its observation atomically through the Android file API available at minSdk 24. Predictive Back for target API 36+ remains part of native acceptance.

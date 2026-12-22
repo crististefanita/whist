@@ -9,7 +9,7 @@ Whist policy manager holds these research and qualification criteria. The rules 
 | Priority | subject | Closure status and criterion |
 |---|---|---|
 | P1 | Bidding inference at 2–8 cards | Qualify richer joint inference about opponent behavior using identified patterns, legal support, regularization and independent lots. The rules configuration documents the bounded public-bid weights already in use. [Behavior inference](../ai/ATF_RulesConfiguration.md#behavior-inference) |
-| P1 | Probability interpretation | Calibrate on independently recorded play and qualify the remaining opponent policies. [Development calibrations](../ai/ATF_DecisionModel.md#hard-probability-calibration) · [Sample admission](../ai/ATF_DecisionModel.md#reproducibility-and-limits) |
+| P1 | Probability interpretation | Calibrate on independently recorded play and qualify the remaining opponent policies. [Development calibrations](../ai/ATF_DecisionModel.md#hard-probability-calibration) · [Recorded-game admission](../learning/ATF_Corpus.md#independently-recorded-games) |
 | P1 | Cost on the target device | Measure latency and resource use on an identified Android profile. [JVM measurements and budgets](../ai/ATF_CostQualification.md) |
 | P1 | Strategic strength | Confirm strategic strength on admitted reserved deals and representative opponent policies, with results by seat and role. [Offline evaluation](../learning/README.md#interpretation) |
 

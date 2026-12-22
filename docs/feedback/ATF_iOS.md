@@ -33,4 +33,4 @@ Native accessibility selectors must admit the actual semantic role of a pressed 
 - Keep each parent criterion open while required pairs are missing or mismatched.
 - Record the source commit, owned-input fingerprint, native toolchain and original verdict for each pair. The simulator covers local acceptance. Physical-device delivery has its own policy.
 
-[Native implementation and test selection](../../../ios/README.md) · [Platform policy](../../platform/ATF_iOSDelivery.md) · [Shared test strategy](../../testing/ATF_TestingGuide.md)
+[Native implementation and test selection](../../ios/README.md) · [Platform policy](../platform/ATF_iOSDelivery.md) · [Shared test strategy](../testing/ATF_TestingGuide.md)

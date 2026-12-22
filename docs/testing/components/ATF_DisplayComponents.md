@@ -247,7 +247,7 @@ A formula change first runs the components; a change of rendering or integration
 
 [Release audit](../../../artifacts/README.md#reading-the-audit) indexes the component reports and signed APK flows for the current release. The Android adapter, app display and app history selections retain their own execution receipts.
 
-Signed APK receipts identify the build hash and display profile for each flow. The [paired Chrome comparison](../../feedback/platform/ATF_UiBrowser.md) has its own acceptance criteria.
+Signed APK receipts identify the build hash and display profile for each flow. The [paired Chrome comparison](../../feedback/ATF_Platform.md#web-adapter-qualification) has its own acceptance criteria.
 
 ## Frontier of reusable UI components
 

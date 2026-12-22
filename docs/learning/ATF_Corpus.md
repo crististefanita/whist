@@ -46,6 +46,19 @@ flowchart LR
 - Count repeated deals or traces once when assessing independence.
 - Store the seed as an exact decimal string to preserve Java `long` precision.
 
+<a id="independently-recorded-games"></a>
+
+### Independently recorded games
+
+| Admission step | Evidence to retain |
+|---|---|
+| Identify the recording | Keep the original file and its source-supplied digest, game identity, capture method, rules and who or what controlled each seat. Record the partition separately from source provenance. |
+| Check prior exposure | Compare source identities and canonical deal and trace identities against the corpus and exposed evaluation lots. Count repeated material once. |
+| Replay the game | Use archive replay to verify the deal, ordered bids, every play and scoring. Reject inconsistent actions or outcomes before building a forecast. |
+| Compare the forecasts | At the submitted bid, give both estimators the same acting hand and public prefix. Derive the exact-contract label from the independently replayed trick count. |
+
+The archive replay check establishes rules and input integrity. Cohort admission also needs independently documented origin and exposure history.
+
 ## Usage
 
 | Task | Entry point |

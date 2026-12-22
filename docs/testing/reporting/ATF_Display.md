@@ -72,7 +72,7 @@ The requirement uses the geometry and Android settings, separated from the comme
 | Text | Scale 1,0/1,15/1,3/1,5 in components; native sanity checks select normal or enlarged text according to risk. |
 | Identity | Scenario names and requirements describe geometry; original observations retain the device and settings actually captured. |
 
-Compare the turn label, hand and all seat boxes in the same observed state. [History](../../game/ATF_ScoreHistory.md) holds the semantics of columns; [Feedback Android](../../feedback/platform/ATF_Android.md) only keeps the qualifications still required.
+Compare the turn label, hand and all seat boxes in the same observed state. [History](../../game/ATF_ScoreHistory.md) holds the semantics of columns; [Feedback Android](../../feedback/ATF_Android.md) only keeps the qualifications still required.
 
 ## Minimum matrix by risk
 

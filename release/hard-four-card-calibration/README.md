@@ -56,3 +56,15 @@ The table covers positions with earlier bids. Normal uses four production Normal
 ### Remaining evidence
 
 [Open calibration and playing-strength criteria](../../docs/feedback/ATF_Ai.md#levels-and-qualification-limits) are maintained in the AI feedback register.
+
+[Recorded-game admission](../../docs/learning/ATF_Corpus.md#independently-recorded-games) documents the source, exposure and replay checks.
+
+<a id="recorded-play-admission"></a>
+
+### Recorded-play admission check
+
+- A retained Normal development game replayed 24 hands. The probe reconciled all 96 auction observations, keeping later bids and the outcome outside the actor’s observation.
+- Six controls were refused. The overlap check also identified a relabelled copy by the unchanged deal schedule.
+- The check admitted zero independent games. Calibration requires a sourced, replayable cohort with verified exposure history.
+
+[Recorded-play admission receipt](evidence/recorded-play-admission.json)

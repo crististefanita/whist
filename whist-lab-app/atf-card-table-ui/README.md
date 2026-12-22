@@ -105,13 +105,15 @@ From the temporary copy of the Android root `whist-lab-app`, with PowerShell 7, 
 
 Existing table and hand components remain integration checks with their retained assertions. Comparison with the previous snapshots and inspection of drawing bodies qualifies refactorization; pixels, focus and touch Android require native distinct sanity.
 
+<a id="consumer-ownership"></a>
+
 ## Separation of games and components
 
 | Owner | Liability and tests |
 |---|---|
 | Common Library | Drawing, measuring, centering, caging, displayed facts and widgework mechanics; no game oracles. |
 | Whist | `WhistTableContent`, configuration, legality, bid, trump, score and lifecycle; existing engine components remain in the Whist application, with original expectations. |
-| External consumer | Android Adapter; keeps the rules, session, checkpoint and decision in his own engine, then uses the active frame, the timing after the first frame and the common geometry of movement. |
+| Consumer project, such as Rentz | Each project owns its game rules, adapter, session, checkpoints, decisions and product acceptance. It uses the library’s active frame, first-frame timing and movement geometry. |
 
 - The visual order for 3–6 places keeps man at zero; the adapter holds the stable mapping to the engine identities and the actual actor.
 - `SeatContent.Fact` keeps text and order; the library does not collect points, does not interpret negative values and does not decide the winner.
@@ -140,9 +142,9 @@ ATF root. The export uses the libraries/card-table-ui directory from the externa
 - The AAR includes Android classes, the manifest and resources such as CardTableTheme. The Maven coordinate pins the dependency and the export records provenance and hashes. [Web distribution](../../atf-ui-browser/README.md#adapter-library) compiles a portable subset and publishes a separate JAR.
 - [Name policy](../card-table-names/README.md) shall be published separately as JAR Java for JVM engines and samples. A geometry component can have its own JAR coordinated if it is independent android and has at least two real JVM consumers.
 
-Compare the source build and the pinned consumer package on identical inputs. Retain the exact AAR or JAR, its input manifest and the consumer’s verdict with the package identity.
+Publish the versioned AAR and metadata to the selected Maven repository when a consumer needs the package. Verify the shared contract and package identity here, using the [library integration workflow](../../docs/platform/README.md#library-integration). Each consumer pins the artifact and verifies its own application.
 
-The [display matrix](../../docs/testing/components/ATF_DisplayComponents.md) covers component observations. [Shared interface feedback](../../docs/feedback/platform/README.md#shared-card-interface) lists the remaining native acceptance.
+The [display matrix](../../docs/testing/components/ATF_DisplayComponents.md) covers component observations. [Shared interface feedback](../../docs/feedback/ATF_Platform.md#shared-card-interface) lists the remaining native acceptance.
 
 ## Achievements
 
@@ -185,7 +187,7 @@ The game transmits the legal cards and activates the clue when the player can mo
 - The POM keeps the Kotlin runtime automatically added by the toolchain, already present in the application reference [Kotlin integrated into AGP](https://developer.android.com/build/migrate-to-built-in-kotlin) and [standard dependence](https://kotlinlang.org/docs/gradle-configure-project.html) explains this contribution.
 - Admission Face SHA-256, the content of the AAR, manifest and dependencies before the consumer's building. Local publication does not close the consumer's acceptance of the IU.
 
-[Whist app](../app/src/main/java/ro/whistlab/app/README.md) · [Component strategy](../../docs/testing/components/ATF_DisplayComponents.md) · [Remaining consumer checks](../../docs/feedback/platform/README.md#shared-card-interface)
+[Whist app](../app/src/main/java/ro/whistlab/app/README.md) · [Component strategy](../../docs/testing/components/ATF_DisplayComponents.md) · [Remaining consumer checks](../../docs/feedback/ATF_Platform.md#shared-card-interface)
 
 ## Shared menu and history adapters
 

@@ -82,7 +82,7 @@ flowchart LR
 |---|---|
 | [Web E2E index](../../../artifacts/WEB/e2e/README.md) | The table sanity flow records manual play and AutoGame. Its receipt identifies the browser, viewport, page scale, frame measurements and inline captures. |
 | [Release audit](../../../artifacts/README.md#reading-the-audit) | The Android E2E index links signed APK flows. Each receipt identifies the scenario and device profile. |
-| [Same-device APK/Chrome acceptance](../../feedback/platform/ATF_UiBrowser.md) | A separate comparison from the same legal checkpoint remains open. Use the same device, compare actual usable bounds and retain the original renderer and capture identities. |
+| [Same-device APK/Chrome acceptance](../../feedback/ATF_Platform.md#web-adapter-qualification) | A separate comparison from the same legal checkpoint remains open. Use the same device, compare actual usable bounds and retain the original renderer and capture identities. |
 
 ## E2E budget and suite ownership
 

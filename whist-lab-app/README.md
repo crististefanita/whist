@@ -127,4 +127,4 @@ Current contracts and mechanisms are in [Documentation](../docs).
 | New profile and compatible restoration | The configuration, score, restoration, AI projections and aid RO/EN use the same rules identity; the historical profile explicitly retains its values. |
 | Guide and interface | Labels and access to the history of all places follow the current texts and commands; the complete procedures belong to the responsible guides. |
 
-[Rules and score](../docs/game/README.md) owns the product contract and [Android qualifications](../docs/feedback/platform/ATF_Android.md) keeps the criteria still open.
+[Rules and score](../docs/game/README.md) owns the product contract and [Android qualifications](../docs/feedback/ATF_Android.md) keeps the criteria still open.

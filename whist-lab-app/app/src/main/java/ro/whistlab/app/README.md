@@ -271,7 +271,7 @@ Stopping, returning to the menu and opening of dialogues suspend automation. The
 
 Reactivity on the device and the cost of policy have a distinct qualification from the correctness of the handoff between executors. The yield of the collection effect and the recovery of native storage require the qualification of the actual installed binary.
 
-The remaining qualifications are centralised in [Feedback Android](../../../../../../../../docs/feedback/platform/ATF_Android.md). The reactivity and cost of the decision shall be measured separately on the size of the hand and the profile of the device, without deducting the acceptance of the APK from the executor's components.
+The remaining qualifications are centralised in [Feedback Android](../../../../../../../../docs/feedback/ATF_Android.md). The reactivity and cost of the decision shall be measured separately on the size of the hand and the profile of the device, without deducting the acceptance of the APK from the executor's components.
 
 ## Test catalogue
 

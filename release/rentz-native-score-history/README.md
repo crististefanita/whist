@@ -37,7 +37,7 @@ flowchart LR
 
 - [Native score history receipt](evidence/qualification.json)
 - [Score and history widget contract](../../whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/score/README.md#rentz-native-history)
-- [Remaining consumer acceptance](../../docs/feedback/platform/README.md#shared-card-interface)
+- [Remaining consumer acceptance](../../docs/feedback/ATF_Platform.md#shared-card-interface)
 
 <a id="rentz-native-history-scroll-focus"></a>
 

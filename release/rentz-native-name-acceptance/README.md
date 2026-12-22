@@ -44,4 +44,4 @@ The stock trace covers ordinary Latin input in Rentz. The earlier Unicode edit r
 - [Native qualification receipt](evidence/cold-restart-and-keyboard.json)
 - [Original edit and readback receipt](evidence/qualification.json)
 - [Shared Android UI contract](../../whist-lab-app/atf-card-table-ui/README.md)
-- [Active consumer checks](../../docs/feedback/platform/README.md#shared-card-interface)
+- [Active consumer checks](../../docs/feedback/ATF_Platform.md#shared-card-interface)

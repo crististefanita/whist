@@ -104,7 +104,7 @@ flowchart LR
 
 A check covers its recorded profile, locale and seat count. Keep the failed attempt and retry only its unresolved observation.
 
-[Android feedback](../feedback/platform/ATF_Android.md) · [Shared UI feedback](../feedback/platform/README.md#shared-card-interface) · [Release evidence](../../artifacts/README.md)
+[Android feedback](../feedback/ATF_Android.md) · [Shared UI feedback](../feedback/ATF_Platform.md#shared-card-interface) · [Release evidence](../../artifacts/README.md)
 
 ## Profile, history, leaderboards and series
 
