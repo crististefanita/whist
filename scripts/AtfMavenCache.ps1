@@ -11,13 +11,25 @@ function Get-AtfSharedMavenCache([string]$Cache, [switch]$Required) {
     $path = [IO.Path]::TrimEndingDirectorySeparator([IO.Path]::GetFullPath($Cache))
     $identity = Get-Content -LiteralPath $marker -Raw | ConvertFrom-Json
     if (![IO.Path]::IsPathFullyQualified($Cache) -or $path.Contains(',') -or
-            $identity.schemaVersion -ne 1 -or $identity.kind -cne 'ATF_MAVEN_DEPENDENCIES' -or
-            (Test-Path -LiteralPath (Join-Path $path 'atf'))) {
+            $identity.schemaVersion -ne 1 -or $identity.kind -cne 'ATF_MAVEN_DEPENDENCIES') {
         throw "MAVEN_SHARED_CACHE_INVALID: $Cache"
     }
     for ($entry = $marker; $entry; $entry = [IO.Path]::GetDirectoryName($entry)) {
         if ([IO.File]::GetAttributes($entry) -band [IO.FileAttributes]::ReparsePoint) {
             throw "MAVEN_SHARED_CACHE_INVALID: $Cache"
+        }
+    }
+    $atf = Join-Path $path 'atf'
+    if (Test-Path -LiteralPath $atf) {
+        $namespaces = @(Get-ChildItem -LiteralPath $atf -Force)
+        if ($namespaces.Count -ne 1 -or $namespaces[0].Name -cne 'api' -or !$namespaces[0].PSIsContainer) {
+            throw "MAVEN_SHARED_CACHE_INVALID: $Cache"
+        }
+        foreach ($entry in Get-ChildItem -LiteralPath $atf -Recurse -Force) {
+            if (($entry.Attributes -band [IO.FileAttributes]::ReparsePoint) -or
+                    ($entry.PSIsContainer -and $entry.Name -like '*-SNAPSHOT')) {
+                throw "MAVEN_SHARED_CACHE_INVALID: $Cache"
+            }
         }
     }
     $path

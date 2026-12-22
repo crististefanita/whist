@@ -22,7 +22,8 @@ $ErrorActionPreference='Stop'
 $shared = New-Item -ItemType Directory (Join-Path $Root 'shared')
 $work = New-Item -ItemType Directory (Join-Path $Root 'work')
 $marker = Join-Path $shared.FullName 'atf-shared-cache.json'
-$jar = Join-Path $shared.FullName 'dependency.jar'
+$version = New-Item -ItemType Directory -Force (Join-Path $shared.FullName 'atf/api/atf-core/1.0.0-c6')
+$jar = Join-Path $version.FullName 'atf-core-1.0.0-c6.jar'
 [IO.File]::WriteAllText($marker, '{"schemaVersion":1,"kind":"ATF_MAVEN_DEPENDENCIES"}')
 [IO.File]::WriteAllText($jar, 'original')
 $private = Join-Path $work.FullName 'maven-repository'
@@ -72,6 +73,10 @@ $lastWrite = [IO.File]::GetLastWriteTimeUtc($jar)
 if (Read-AtfPreparedComponentMaven $work.FullName $identity @()) { throw 'Changed JAR was admitted' }
 try { Assert-AtfMavenDependencyFingerprint $tail $sealed; throw 'Changed shared tail was admitted' }
 catch { if ($_.Exception.Message -cne 'MAVEN_SHARED_CACHE_CHANGED') { throw } }
+$localVersion = New-Item -ItemType Directory (Join-Path $tail 'atf/api/atf-core/1.0.0-SNAPSHOT')
+try { $null = Get-AtfSharedMavenCache $tail -Required; throw 'Local reactor snapshot was admitted' }
+catch { if (!$_.Exception.Message.StartsWith('MAVEN_SHARED_CACHE_INVALID:')) { throw } }
+Remove-Item -LiteralPath $localVersion.FullName
 $linkType = if ($IsWindows) { 'Junction' } else { 'SymbolicLink' }
 $null = New-Item -ItemType $linkType -Path (Join-Path $tail 'indirect') -Target $private
 try { $null = Get-AtfMavenDependencyFingerprint $tail; throw 'Indirect shared path was admitted' }

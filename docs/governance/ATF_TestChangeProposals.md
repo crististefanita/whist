@@ -391,6 +391,36 @@ testChanges:
         - atf.tests.governance.documentation.release.versioning.ReleaseVersionComponentTest#aChangeRiskCannotClaimAnIncorrectVersionIncrement
     paths:
       - whist-lab-app/app/build.gradle
+  - id: WHIST-0350-SHARED-ATF-CACHE-EN
+    status: ACTIVE
+    base: c097390ea941c55cd3dac26a680835f64b88579d
+    expires: 2027-01-19
+    reason: Admite dependențele ATF publicate în cache-ul Maven comun și refuză artefactele locale SNAPSHOT din același spațiu de nume.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am "-Dtest=ComponentEvidenceScopeComponentTest#sharedMavenCacheAdmitsAnUnchangedTailWithoutCopyingJars+sharedMavenCacheRejectsModifiedBytesAndIndirectPaths" -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.governance.documentation.release.rag.scope.ComponentEvidenceScopeComponentTest#sharedMavenCacheAdmitsAnUnchangedTailWithoutCopyingJars
+      negative:
+        - atf.tests.governance.documentation.release.rag.scope.ComponentEvidenceScopeComponentTest#sharedMavenCacheRejectsModifiedBytesAndIndirectPaths
+    paths:
+      - atf-tests/tools/component-maven-reuse.test.mjs
+      - config/atf-component-reader-seals.json
+      - scripts/AtfMavenCache.ps1
+  - id: WHIST-0350-SHARED-ATF-CACHE-RO
+    status: ACTIVE
+    base: 2af6f87b09cdf9580a0bc8acf5e8ec1d762c4324
+    expires: 2027-01-19
+    reason: Admite dependențele ATF publicate în cache-ul Maven comun și refuză artefactele locale SNAPSHOT din același spațiu de nume.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am "-Dtest=ComponentEvidenceScopeComponentTest#sharedMavenCacheAdmitsAnUnchangedTailWithoutCopyingJars+sharedMavenCacheRejectsModifiedBytesAndIndirectPaths" -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.governance.documentation.release.rag.scope.ComponentEvidenceScopeComponentTest#sharedMavenCacheAdmitsAnUnchangedTailWithoutCopyingJars
+      negative:
+        - atf.tests.governance.documentation.release.rag.scope.ComponentEvidenceScopeComponentTest#sharedMavenCacheRejectsModifiedBytesAndIndirectPaths
+    paths:
+      - atf-tests/tools/component-maven-reuse.test.mjs
+      - config/atf-component-reader-seals.json
+      - scripts/AtfMavenCache.ps1
   - id: WHIST-0310-METADATA-EN
     status: ACTIVE
     base: e6c3e7d9fb9aafe0a89e2a40430da27d55da2b51
