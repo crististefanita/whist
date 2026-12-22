@@ -38,6 +38,6 @@ if ($Stage -in @('all','evaluate')) {
 }
 
 if ($Stage -in @('all','verify-verdict')) {
-    Invoke-ReleaseToolsJavaGate $root @('verify-rag', $root, $candidate, $source, $output) $Maven
+    Invoke-ReleaseToolsJavaGate $root @('verify-rag', $root, $candidate, $source, $output, $plan) $Maven
 }
 if ($ragExit -ne 0) { exit $ragExit }
