@@ -12,16 +12,18 @@ Qualify history and interface changes on the installed APK with a declared setup
 
 ### P1 - Native qualification of the two-column history
 
-The matrix tracks remaining native presentation and raster checks. [History integrity and resumption](../game/ATF_ScoreHistory.md#verification-of-mechanism) has its own evidence.
+Use the [score history contract](../game/ATF_ScoreHistory.md#compatibility-and-ui) to set the expected values and markers. Qualify the following observations on the installed APK. [Retained history evidence](../game/ATF_ScoreHistory.md#verification-of-mechanism)
 
 | Surface | Closure criterion |
 |---|---|
-| Two columns | Show each player's bid and cumulative score after each hand. `P` includes zero and negative values. Check the first and last hand and every seat, in RO/EN at normal and enlarged text on an APK with this contract. |
-| Streak rectangle | Draw a regular outline after five eligible successes and red after five eligible failures, even with a positive total. The ±5/±10 award appears only in the `P` cell of the triggering hand. All other cells remain clear. |
-| Rendering | On the APK that contains the marking, capture all four sides, legible digits and sign, clearance to the outline and any overlaps, including at enlarged text. Keep the original raster as the evidence for appearance. |
-| Missed-contract slash | Show a legible slash on missed bids, including zero and enlarged text. Compare its Android pixels with a fulfilled contract and verify that the digit remains readable. |
-| Marker integrity | Check that markers remain associated with the right hand and seat after reopening history on the remaining native profiles. |
-| Separators | Target 2.1 dp, with one rounding to device pixels. Align boundaries between headings and body. The component raster establishes JVM geometry and color. The installed APK establishes Android fonts and pixels. |
+| Two columns | Compare the bid and cumulative score for every seat in the first and last hands. Include zero and negative values in `P`, in RO/EN at normal and enlarged text. |
+| Streak rectangle | Compare bonus and penalty outlines for ±5 and ±10, including a penalty with a positive total. Verify the marker appears only in the triggering `P` cell. |
+| Rendering | Keep the original APK raster and check all four outline sides, legible digits and sign, and clearance without overlap, including at enlarged text. |
+| Missed-contract slash | On the remaining profiles, compare missed and fulfilled bids, including zero. Check the visible stroke and digit in the original Android raster. |
+| Marker integrity | On the remaining native profiles, reopen history and reconcile each visible mark against its hand and seat. |
+| Separators | Compare Android pixels from the headings through the rows against the [display contract](../testing/reporting/ATF_Display.md#header-and-score-displays) for alignment and one rounding to device pixels. |
+
+[Five-seat native evidence](../../release/android-full-history-resume/README.md#five-seat-native-history-marks) covers a missed zero, a fulfilled zero and five series marks after reopening in English at standard text size.
 
 ## Qualification of visual changes
 
@@ -44,4 +46,4 @@ A change of geometry or style is linked to the sources and APK inspected. The de
 
 **AND-03 · P1 · 89/100.** Qualify the actual window, resume and memory behavior on an identified API 37 device. Exercise gesture and three-button navigation, cutouts, keyboard and several hands. Capture the APK hash, memory use and process exit reason. [Android delivery contract](../platform/ATF_AndroidDelivery.md)
 
-The [debug replay export](../../whist-lab-app/app/src/debug/java/ro/whistlab/app/fixtures/OriginalMatchReplay.java) replaces its observation atomically through the Android file API available at minSdk 24. Predictive Back for target API 36+ remains part of native acceptance.
+Verify predictive Back for target API 36+ on the identified device.

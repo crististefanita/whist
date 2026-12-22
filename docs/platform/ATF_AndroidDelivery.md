@@ -185,6 +185,22 @@ flowchart LR
 - **Audit:** retain the transfer result JSON and test sources inline in Extent for the captured execution. Keep failed attempts separately as diagnostics; republishing evidence does not create a new execution or JUnit invocation.
 - **Limit:** native transfer qualifies the file received on Android. The README → authentication → Assets → saved-file browser route requires a separate check. Remove the temporary test app and release the lease afterward.
 
+<a id="whist-distribution-host-evidence"></a>
+
+### Host verification of the signed Whist APK
+
+The published Whist 0.34.0 Test APK passed a loopback transfer through the release client. Android SDK tools verified package identity, alignment and the pinned v2 signer on the received file.
+
+| Boundary | Observed on the host |
+|---|---|
+| Access and transfer | The client refused the release lookup and asset 404 in separate runs. It also refused a short file, a SHA-256 mismatch and a ZIP entry CRC mismatch. |
+| Request deadline | The client reported an HTTP request timeout before the delayed asset headers arrived. |
+| Signature and cleanup | The received APK matched its expected signer. Controls refused a missing or mismatched signer, and transport failures removed only the partial files owned by the run. |
+
+The device path still needs its own DownloadManager transfer, permission ownership, PackageManager signer checks, timeouts and cleanup.
+
+[Host transport and signer receipt](../../release/android-distribution/evidence/host-qualification.json)
+
 ## Process of a version
 
 The [qualification guide](../testing/ATF_ReleaseQualification.md) owns test selection, HTML review and candidate preparation.

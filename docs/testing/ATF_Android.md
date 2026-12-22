@@ -76,6 +76,8 @@ flowchart LR
 | Checkpoint timing | The native probe separates preparation, synchronous commit and total save time on the Android session owner. [Checkpoint timing evidence](../../release/android-checkpoint-latency/README.md) |
 | Native recovery on the signed APK | The four ordered phases verified all 19 cases on Android API 28. They covered interrupted writes, byte-exact recovery across processes and retained damaged data with error messages in both languages. [Storage recovery qualification](../../release/android-storage-recovery/README.md) |
 
+The [debug replay export](../../whist-lab-app/app/src/debug/java/ro/whistlab/app/fixtures/OriginalMatchReplay.java) writes a pending file beside the observation, then replaces the observation atomically with `Os.rename`. This Android file API is available at minSdk 24.
+
 ## Whist Lab E2E
 
 | Runner | Selection |

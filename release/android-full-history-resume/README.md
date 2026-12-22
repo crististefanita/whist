@@ -35,8 +35,28 @@ flowchart LR
 - A physical vertical drag moved 32 visible score groups by the same 164 px while the Cards, B and P headings and legend stayed fixed. All 40 settled cells were reconciled, and the final scheduled row still showed Hand 24 as pending.
 - The Android accessibility event and a separate focus query agreed on the Hand 4 cell for You. Closing preserved all four Hand 10 scores. Reopening created a fresh history at the first row.
 - Whist opens Scoring details from the score page. The earlier signed capture covers the settled series awards, with the same score and projection sources in the reviewed APK. [Signed series evidence](../web-paired-play-history/README.md)
-- Eight native PNGs match their XML brackets. Hold’em 0.20.0 uses its native betting ledger for action history, as identified by its published APK and pinned source.
+- Eight native PNGs match their XML brackets.
 
 </details>
 
 [Native UIX05 qualification receipt](evidence/uix05-native-history.json)
+
+<a id="five-seat-native-history-marks"></a>
+
+## Five-seat zero bids and series marks
+
+The signed Whist 0.34.0 Test APK opened a legal five-seat Hand 10 checkpoint on Android API 28 in English at standard text size. Native horizontal scrolling exposed the last score column at each opening.
+
+| Seat | Bid | Tricks | `P` total | Series adjustment |
+|---:|---:|---:|---:|---:|
+| 0 | 0 | 2 | −16 | −5 |
+| 1 | 1 | 1 | 67 | +10 |
+| 2 | 0 | 0 | 68 | +10 |
+| 3 | 2 | 2 | 66 | +10 |
+| 4 | 1 | 1 | 62 | +10 |
+
+- In both openings, the missed zero had a red diagonal and a readable digit. The fulfilled zero stayed readable with no strike. The raster counted 180 strike pixels for the missed zero and zero for the fulfilled zero.
+- All five outlines stayed on the assigned Hand 10 `P` cells. All ten neighboring Hand 9 and Hand 11 score cells stayed clear. The admitted checkpoint remained identical after reopening.
+- Four original PNGs with paired XML cover both horizontal positions at both openings. The receipt binds 34 measured raster regions to the exact APK, fixture and source editions.
+
+[Five-seat marker qualification receipt](evidence/five-seat-history-marks.json) · [Score history contract](../../docs/game/ATF_ScoreHistory.md)
