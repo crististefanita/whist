@@ -1,6 +1,6 @@
 # Probabilitățile Hard la Whist cu trei cărți
 
-## Calibrare pe distribuții de dezvoltare
+## Pe scurt
 
 Prima mână de trei cărți din Whist românesc Standard la patru locuri a fost evaluată pe 256 de distribuții fixe de dezvoltare. Estimarea Hard și controlul cu ponderi neutre au evaluat realizarea exactă a contractului licitat de Normal.
 

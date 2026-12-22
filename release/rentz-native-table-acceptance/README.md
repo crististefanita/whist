@@ -69,7 +69,7 @@ flowchart LR
 ### Legarea AutoGame în limba română
 
 - Șapte verificări ale APK-ului semnat Rentz 0.36.6 urmăresc apelul de debifare. Acesta readuce descrierea de pornire, oprește AutoGame, anulează delegarea umană în așteptare și redesenează masa. [Recipisa verificării binare](evidence/header-autogame-ro-wiring.json)
-- Pentru acceptanța nativă rămâne de observat debifarea manuală în RO în timp ce aceeași mână este activă. [Criteriile UIX06 rămase](../../docs/feedback/platform/ATF_CardUi_Extraction.md#priorități-și-condiții-de-închidere)
+- Tranziția manuală este documentată în [calificarea în aceeași mână](#rentz-ro-autogame-cycle).
 
 <a id="rentz-ro-autogame-manual-off-attempt"></a>
 
@@ -88,7 +88,7 @@ flowchart LR
 
 - Selectorul de limbă a oprit prima încercare. La reluare, Android a părăsit profilul de test înainte de selectarea limbii.
 - Ambele profiluri temporare au fost eliminate, iar starea inițială a profilului Owner a fost verificată.
-- Debifarea manuală în timpul unei mâini active în RO rămâne deschisă.
+- Încercările s-au încheiat înainte de observarea debifării în mâna activă.
 
 </details>
 
@@ -117,7 +117,7 @@ flowchart LR
 
 </details>
 
-Proba rămâne `BLOCKED` pentru debifarea manuală în aceeași mână.
+Proba s-a oprit înainte de confirmarea debifării în aceeași mână.
 
 - [Recipisa disponibilității și a probei native](evidence/rentz-ro-device-readiness.json)
 
@@ -147,6 +147,32 @@ flowchart LR
 
 ActivityManager nu a înregistrat deschideri sau reluări ale ecranului de detalii în proba focalizată. Închiderea probei a restaurat inventarul profilului Owner și a eliberat rezervarea.
 
-Rămân de observat starea bifată și debifarea manuală cu XML-ul cerut în aceeași mână activă.
+O încercare ulterioară surprinde ambele tranziții. [Calificarea PNG și XML în aceeași mână](#rentz-ro-autogame-cycle)
 
 - [Recipisa prim-planului și a restaurării](evidence/rentz-ro-foreground-qualification.json)
+
+<a id="rentz-ro-autogame-cycle"></a>
+
+## Bifarea și debifarea Joc automat în aceeași mână Rentz RO
+
+APK-ul Rentz 0.36.6 semnat a rulat pe Android API 28 la patru locuri, cu profilul standard de ecran. Ambele atingeri au fost observate în prima mână activă Levate, în română.
+
+```mermaid
+flowchart LR
+    O["Mână activă RO · Joc automat debifat"] -->|bifare| C["Aceeași mână · Joc automat bifat"]
+    C -->|debifare| U["Aceeași mână · Joc automat debifat"]
+    O -->|înregistrează perechea| E["PNG nativ și XML de accesibilitate"]
+    C -->|înregistrează perechea| E
+    U -->|înregistrează perechea| E
+```
+
+<details>
+<summary><strong>Legendă — captură și acceptanță nativă</strong></summary>
+
+- Fiecare PNG este încadrat de două observații XML de accesibilitate. Mâna, contractul, fereastra și controlul activ au coincis în toate cele trei etape. Primul și ultimul PNG sunt identice octet cu octet.
+- Adaptorul de test a folosit Android UiAutomation pentru arborele de accesibilitate și captura nativă a APK-ului semnat. Fiecare fișier exportat a fost verificat față de amprenta de pe dispozitiv.
+- Proba a rulat într-un profil temporar. Închiderea a restaurat inventarul profilului Owner și a eliberat rezervarea.
+
+</details>
+
+- [Recipisa calificării PNG și XML în aceeași mână](evidence/rentz-ro-autogame-cycle.json)
