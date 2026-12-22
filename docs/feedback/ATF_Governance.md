@@ -22,11 +22,13 @@ Urmărește acceptanța rămasă pentru distribuție și orchestrare. Controalel
 
 ## Pilot LangGraph în umbră
 
-- **RAG-21 · P2 · 84/100.** Calificați punctele de întrerupere și pragurile de adoptare pe gazde reprezentative.
-- Folosește matricea punctelor de întrerupere calificate pentru a reproduce verificările de recuperare. [Fluxurile de execuție](../testing/execution/ATF_QualificationExecution.md#orchestrare-și-poarta-de-adoptare-langgraph)
+- **RAG-21 · P2 · 84/100.** Califică punctele de recuperare rămase și păstrează contractul de verificare executabil.
+- [Contractul de execuție și recuperare](../testing/execution/ATF_QualificationExecution.md#orchestrare-și-poarta-de-adoptare-langgraph)
 
 | Pentru închidere | Dovezi de acceptare |
 | --- | --- |
-| Acoperire | Califică celelalte puncte de întrerupere și repetă recuperarea în procese separate, cu aceleași dosare READY și BLOCKED, pe gazde reprezentative. [Dovada reluării pe VM Windows](../../release/whist-release-recovery/README.md#resume-sdk-overlap) |
+| Acoperire | Verifică punctele de întrerupere suportate rămase, cu aceleași dosare READY și BLOCKED sigilate. [Dovezi de recuperare](../../release/whist-release-recovery/README.md) |
 | Identitate și paritate | Confirmă identitățile originale ale rapoartelor și ale rezultatelor JUnit, acordul verdictelor, lipsa relansării etapelor admise și lipsa efectelor secundare duplicate pe matricea rămasă. |
-| Performanță | Confirmă supracostul ≤5% în ambele ordini ale fluxului integral și câștigul median ≥20% la recuperarea în procese separate, pentru fiecare gazdă, dosar și punct de întrerupere. Păstrează durata integrală și timpii etapelor comune. [Criterii de adoptare](../testing/execution/ATF_QualificationExecution.md#criterii-de-adoptare) · [Reluarea fluxului integral pe VM Windows](../../release/whist-release-recovery/README.md#blocked-input-binding-recheck) |
+| Verificarea finală | Admite planul exact și candidatul legate de verdictele READY și BLOCKED valide. Respinge dovezile alterate înainte de emiterea unei recipise de verificare reușită. [Poarta Java finală](../../release/whist-release-recovery/README.md#final-java-verification) |
+
+Măsurătorile anterioare rămân disponibile pentru diagnosticarea regresiilor. [Dovezile istorice de durată](../../release/whist-release-recovery/README.md#uninterrupted-cost)

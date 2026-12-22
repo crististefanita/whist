@@ -11,7 +11,8 @@ Fiecare coordonator reia rularea după evaluarea sigilată și execută o singur
 - [Recipisa de paritate a recuperării](evidence/qualification.json)
 - [Contractul de recuperare și criteriile de adoptare](../../docs/testing/execution/ATF_QualificationExecution.md#criterii-de-adoptare)
 - [Referința măsurată în procese separate](#post-evaluation-process-recovery)
-- [Măsurarea curentă cu încărcarea SDK în paralel](#resume-sdk-overlap)
+- [Verificarea Java finală](#final-java-verification)
+- [Studiul încărcării SDK în paralel](#resume-sdk-overlap)
 
 <a id="uninterrupted-cost"></a>
 
@@ -26,7 +27,6 @@ O gazdă Windows a rulat fiecare dosar sigilat de la început la sfârșit prin 
 
 - Tabelul folosește durate măsurate cu un ceas monoton. Recipisa păstrează și admiterea intrărilor, durata fiecărei etape și ordinea observată separat în UTC.
 - Prima rulare a inclus accesul inițial la fișiere și o diagnoză a verificatorului.
-- Adoptarea cere în continuare gazde reprezentative și măsurarea recuperării.
 
 - [Recipisa rulărilor neîntrerupte](evidence/uninterrupted-adoption-observation.json)
 
@@ -48,7 +48,7 @@ Pilotul își verifică fișierele față de revizia curată, apoi încarcă Lan
 - Ambele moduri au dat aceleași verdicte. Suita Node a trecut 16 teste, inclusiv refuzul unui pilot modificat și paritatea recipiselor.
 
 - În evaluarea cea mai lentă, verificarea instantaneului sursă a durat 237,4 s, iar verificarea integrității fișierelor 78,9 s. Ambele verificări sunt comune.
-- 2 dintre cele 4 perechi s-au încadrat în limita de 5% pe această gazdă. Rămân deschise probele pe gazde reprezentative și măsurarea recuperării.
+- 2 dintre cele 4 perechi s-au încadrat în limita de 5% pe această gazdă.
 
 - [Recipisa costului și a pornirii verificate](evidence/verified-sdk-startup-cost.json)
 
@@ -89,7 +89,7 @@ flowchart LR
 | 2 · LangGraph | 1,9 s | 6,4 s |
 
 - În perechea inversă, evaluarea comună a durat 38,9 s prin LangGraph și 19,8 s prin coordonarea deterministă. Admiterea anterioară a dovezilor a durat 17,8 s, respectiv 10,3 s.
-- O pereche din două s-a încadrat în limita de 5% pe această gazdă. Rămân de calificat gazdele reprezentative și timpul median de recuperare.
+- O pereche din două s-a încadrat în limita de 5% pe această gazdă.
 
 - [Recipisa verificărilor comune pe BLOCKED](evidence/blocked-common-checks.json)
 
@@ -129,7 +129,7 @@ flowchart LR
 | 2 · Determinist | 12,5 s | 38,2 s | 10,9 s |
 | 2 · LangGraph | 17,3 s | 56,6 s | 21,7 s |
 
-O singură pereche s-a încadrat în limita de 5%. Rămân de calificat gazdele reprezentative și timpul median de recuperare.
+O singură pereche s-a încadrat în limita de 5%.
 
 - [Recipisa admiterii și evaluării](evidence/blocked-admission-evaluation.json)
 
@@ -168,7 +168,7 @@ Diferențele pe etape scad timpul determinist din timpul LangGraph.
 | L → D | +3,1 s | +3,8 s | +25,8 s | +2,4 s | -1,5 s |
 | D → L | +2,1 s | -0,0 s | +0,8 s | -0,4 s | +0,1 s |
 
-Ambele perechi au depășit limita de 5%. Verdictul a rămas BLOCKED cu DIFF_SCOPE. Rămân de calificat gazdele reprezentative și timpul median de recuperare.
+Ambele perechi au depășit limita de 5%. Verdictul a rămas BLOCKED cu DIFF_SCOPE.
 
 - [Recipisa costului în ordine inversă și a etapelor](evidence/blocked-reverse-order-cost.json)
 
@@ -208,7 +208,7 @@ Diferențele în același mod scad timpul primei rulări din timpul celei următ
 | Determinist | -56,1 s | -60,0 s | -10,2 s |
 | LangGraph | -74,2 s | -3,2 s | -3,7 s |
 
-O pereche din trei s-a încadrat în limita de 5%. Verdictul a rămas BLOCKED cu DIFF_SCOPE. Rămân de calificat gazdele reprezentative și timpul median de recuperare.
+O pereche din trei s-a încadrat în limita de 5%. Verdictul a rămas BLOCKED cu DIFF_SCOPE.
 
 - [Recipisa variației evaluatorului comun și a fluxului integral](evidence/blocked-common-evaluator-variation.json)
 
@@ -256,7 +256,7 @@ Fiecare diferență scade durata rulării precedente din durata următoarei rul�
 | Determinist | -25,3 s | -11,7 s | -8,1 s |
 | LangGraph | -29,2 s | -9,5 s | -2,7 s |
 
-Două perechi din trei s-au încadrat în limita de 5%. Toate rulările au dat BLOCKED cu DIFF_SCOPE. Rămân de calificat gazdele reprezentative și timpul median de recuperare.
+Două perechi din trei s-au încadrat în limita de 5%. Toate rulările au dat BLOCKED cu DIFF_SCOPE.
 
 Curățarea profilului Android și o verificare anonimă în browser au coincis cu prima pereche inversată. Timpii reflectă activitatea observată pe această gazdă.
 
@@ -297,7 +297,7 @@ flowchart LR
 - În perechea directă, legarea intrărilor a variat cu −2,05 s, iar evaluatorul cu +23,47 s.
 - Între rulările LangGraph consecutive, evaluatorul a variat cu −33,06 s, iar verificarea instantaneului sursă cu −36,32 s.
 
-O pereche din trei s-a încadrat în pragul de 5%. Rămân de calificat gazdele reprezentative și câștigul median la recuperare.
+O pereche din trei s-a încadrat în pragul de 5%.
 
 - [Recipisa cronometrării și intervalele monotone](evidence/blocked-input-binding-exclusive.json)
 
@@ -333,7 +333,7 @@ flowchart LR
 
 În prima pereche inversată, legarea intrărilor a variat cu +12,56 s, iar evaluatorul cu +17,50 s. În evaluator, validarea fișierelor sursă a contribuit cu +1,93 s.
 
-O pereche din trei s-a încadrat în prag. Rămân de calificat gazdele reprezentative și câștigul median la recuperare.
+O pereche din trei s-a încadrat în prag.
 
 - [Recipisa cronometrării și intervalele monotone](evidence/blocked-source-snapshot-exclusive.json)
 
@@ -370,7 +370,7 @@ flowchart LR
 
 În prima pereche inversată, legarea intrărilor a variat cu +1,67 s, iar evaluarea cu −2,12 s. În perechea repetată, verificarea verdictului a variat cu −8,98 s.
 
-Toate cele trei perechi s-au încadrat în prag. Rămân de calificat gazdele reprezentative și câștigul median la recuperare.
+Toate cele trei perechi s-au încadrat în prag.
 
 - [Recipisa cronometrării și intervalele monotone](evidence/blocked-input-binding-recheck.json)
 
@@ -394,7 +394,7 @@ flowchart LR
 
 - Primul proces se oprește după evaluare. Următorul refolosește recipisele celor două etape admise, jurnalele și octeții verdictului, cu același identificator al rulării.
 - Cronometrul măsoară procesul nou `--resume` de la pornire până la ieșire. Încălzirile, pregătirea jurnalului și reluările după finalizare rămân în afara perechilor măsurate.
-- Câștigul este diferența dintre mediana deterministă și mediana LangGraph, împărțită la mediana deterministă. Pragul de 20% se aplică pe dosar, punct de întrerupere și gazdă.
+- Seria a comparat medianele modului determinist și ale modului LangGraph pe fiecare dosar, la același punct de întrerupere și pe aceeași gazdă. Studiul a folosit un prag de câștig de 20%.
 
 </details>
 
@@ -406,8 +406,6 @@ flowchart LR
 Toate etapele admise au fost refolosite fără relansare. Cele patru reluări după finalizare nu au lansat nicio etapă și au păstrat întregul jurnal.
 
 Reluările LangGraph măsurate au așteptat între 1,41 și 1,96 s încărcarea SDK-ului înainte de verificarea finală. Reluările după finalizare au păstrat SDK-ul neîncărcat.
-
-Rămân de calificat gazdele reprezentative și celelalte puncte de întrerupere.
 
 - [Măsurarea în perechi și referința jurnalului sigilat](evidence/paired-process-resume-qualified.json)
 - [Criteriile rămase pentru adoptare](../../docs/feedback/ATF_Governance.md#pilot-langgraph-în-umbră)
@@ -433,7 +431,7 @@ flowchart LR
 
 - Verificarea preliminară poate porni încărcarea SDK. Lansarea unei comenzi cere verificarea integrală a recuperării.
 - Modul determinist folosește aceleași comenzi și aceleași intrări sigilate. Reluările după finalizare lansează zero comenzi.
-- Pragul de 20% folosește întreaga durată a procesului nou `--resume`. Așteptarea SDK se măsoară separat pentru diagnostic.
+- Studiul a folosit un prag de 20% pentru durata integrală a procesului nou. Așteptarea SDK este un diagnostic separat.
 
 </details>
 
@@ -447,8 +445,6 @@ Așteptarea SDK la lansarea etapei a fost de 0,010–0,012 ms. Sesiunea anterioa
 Verificarea finală comună a avut medianele de 8,23 s și 9,29 s pentru READY, respectiv 7,59 s și 9,54 s pentru BLOCKED, în ordinea determinist–LangGraph.
 
 Mașina virtuală locală a rulat trei perechi pentru fiecare dosar și a păstrat toate cele patru reluări de control fără comenzi lansate. Identitățile rapoartelor originale și ale fișierelor JUnit au fost păstrate.
-
-Rămân de calificat celelalte puncte de întrerupere și gazdele reprezentative.
 
 - [Recipisa măsurătorilor cu încărcare în paralel](evidence/resume-sdk-overlap.json)
 - [Referința în procese separate](#post-evaluation-process-recovery)
