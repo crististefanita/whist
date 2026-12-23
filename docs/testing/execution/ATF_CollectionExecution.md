@@ -179,8 +179,8 @@ flowchart LR
 - [Publicatorul](../../../atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryPublication.java) republică valorile originale admise prin Reporting, alături de rezultatele proaspete ale reluării.
 - O reluare eșuată rămâne FAIL; raportul original nu este editat niciodată.
 - Extent-ul canonic rămâne autonom, cu valori complete și hash-urile provenienței.
-- Indexul însoțitor leagă încercările imuabile prin căi relative; un prefix reconstruit după întreruperea procesului este etichetat explicit ca republicare.
-- Reutilizarea unui responsabil recuperat și trecut verifică și păstrează artefactele sigilate ale încercărilor.
+- Indexul însoțitor descrie rezultatul acceptat și listează digesturile rapoartelor HTML inițial și de reluare din zona temporară. Un prefix reconstruit după întreruperea procesului este etichetat ca republicare.
+- Reutilizarea unei colecții recuperate cu verdict PASS verifică dovezile sigilate de recuperare.
 - Compilarea, responsabilul complet și invocările au reguli separate de reutilizare; generarea nouă a probelor testChanges execută fiecare control declarat; recuperarea focalizată a unei probe urmează același contract de capturi neutre, cu identități suplimentare pentru Git, selectori și compilator.
 
 </details>
@@ -275,7 +275,7 @@ flowchart LR
 | `RUN_*` | Caz eșuat, întrerupt sau nedescoperit, identitate dinamică ori dependență în afara profilului verificat. |
 | `RUN_ALL` | Originale lipsă, cod executabil schimbat, diff necunoscut, populație schimbată ori dependențe neverificate ale fixture-urilor. |
 
-Profilul inițial acoperă registrul, metadatele reviziei și numai adăugarea sau eliminarea de linii goale în cele două fișiere lansator verificate. Scanările surselor live și cazurile dinamice se execută. RAG verifică `attempts/source-repair.json` față de surse, checkpointul original și ID-urile reconciliate.
+Profilul inițial acoperă registrul, metadatele reviziei și numai adăugarea sau eliminarea de linii goale în cele două fișiere lansator verificate. Scanările surselor live și cazurile dinamice se execută. RAG verifică `recovery/source-repair.json` față de surse, checkpointul original și ID-urile reconciliate.
 
 <a id="reuse-published-documentation-observations"></a>
 
@@ -299,7 +299,7 @@ flowchart LR
 - Profilul leagă cele două cataloage, checkpointul și raportul original, precum și inventarul sursei candidatului. Hashurile profilului și sigiliului bilingv se păstrează în inventar.
 - Profilul indică fixture-urile și metodele revizuite. Un observator afectat, un FAIL sau o metodă fără revizie intră în execuție.
 - Transmite colecția restaurată prin `-RepairFrom` și sursa calificată prin `-RepairSourceRoot`. Pentru catalogul revizuit, o dovadă de documentație invalidă oprește reluarea înainte de JUnit.
-- Extent leagă originalul de reluare. RAG recalculează decizia pentru fiecare ID JUnit.
+- Recipisa leagă verdictul original și eventuala reluare de raportul acceptat. RAG recalculează decizia pentru fiecare ID JUnit.
 
 </details>
 

@@ -2,7 +2,8 @@ import {linksToTestingStrategy} from './release-report-navigation.mjs';
 import {atfCollections, atfComponentGroups, hasAtfCollections, releaseSnapshotRequired} from './atf-component-ownership.mjs';
 import {verifyQualificationContext} from './component-qualification-context.mjs';
 import {verifyComponentReuseBinding} from './component-reuse-binding.mjs';
-import {recoveryArtifactRows, readRecoveryArtifacts} from './component-recovery-artifacts.mjs';
+import {isAttemptPath, recoveryArtifactRows, readRecoveryArtifacts, requireFinalRecoveryPaths,
+  requiresFinalRecoveryEvidence} from './component-recovery-artifacts.mjs';
 import {componentInputMap, digest, inputFingerprint, safeRelative} from './source-input-identity.mjs';
 export {componentInputMap, digest, inputFingerprint} from './source-input-identity.mjs';
 import {createHash} from 'node:crypto';
@@ -300,11 +301,12 @@ export function sourceSnapshotFileProblems(source, sourceChecks) {
   });
 }
 
-async function inventory(root, ignoredDirectory) {
+async function inventory(root, ignoredDirectory, inspectPath = () => {}) {
   const found = [];
   async function visit(directory) {
     for (const entry of await fs.readdir(directory, {withFileTypes: true})) {
       const file = path.join(directory, entry.name);
+      inspectPath(posix(path.relative(root, file)));
       if (entry.isSymbolicLink()) throw Error('SYMLINK:' + posix(path.relative(root, file)));
       if (entry.isDirectory()) {
         if (directory !== root || entry.name !== ignoredDirectory) await visit(file);
@@ -315,6 +317,12 @@ async function inventory(root, ignoredDirectory) {
   }
   await visit(root); return found.sort();
 }
+export async function rejectAttemptDirectories(root) {
+  await inventory(root, undefined, name => {
+    if (isAttemptPath(name)) throw Error('RELEASE_ATTEMPTS_OUTSIDE_FINAL_DOSSIER:' + name);
+  });
+}
+
 function addCheck(checks, code, pass, message, evidence = [], details = []) {
   const boundedDetails = details.length > 30
       ? [...details.slice(0, 30), `... ${details.length - 30} further details omitted; inspect the cited manifests.`]
@@ -703,11 +711,12 @@ export async function evaluateRelease({projectRoot, candidateDir, sourceRoot, pl
             || !Number.isSafeInteger(item.bytes) || item.bytes < 0) throw Error('INVALID_RECEIPT_ENTRY:' + relative);
         declared.set(relative, item);
       }
+      requireFinalRecoveryPaths(version, declared.keys());
       await mapBounded([...declared], async ([relative, item]) => {
         const file = await regularFile(candidate, relative), bytes = await fs.readFile(file);
         if (bytes.length !== item.bytes || digest(bytes) !== item.sha256) throw Error('PAYLOAD_MISMATCH:' + relative);
       });
-      const actual = await inventory(candidate);
+      const actual = await inventory(candidate, undefined, file => requireFinalRecoveryPaths(version, [file]));
       const expected = ['release-validation.json', ...declared.keys()].sort();
       payloadOkay = actual.length === expected.length && actual.every((name, index) => name === expected[index]);
       if (!payloadOkay) payloadProblem = summarizeListDiff(expected, actual, 'expected', 'actual');
@@ -1071,7 +1080,7 @@ export async function evaluateRelease({projectRoot, candidateDir, sourceRoot, pl
         if (declared.get(relative)?.sha256 !== sha256) throw Error('RECOVERY_ARTIFACT_NOT_DECLARED:' + relative);
         bindingEvidence.push(citation(relative, sha256));
         return bytes;
-      }, origin);
+      }, origin, {finalRelease: requiresFinalRecoveryEvidence(version)});
       if (releaseSnapshotRequired(name, origin.sourceSet) && testScope?.catalogued === false) {
         await timing.measure('rag.component_binding.governance_catalog',
           () => verifyGovernanceReleaseSnapshot(project, origin.releaseInputs));

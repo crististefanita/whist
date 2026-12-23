@@ -52,7 +52,7 @@ artifacts/
 | Intrare | Sursă |
 | --- | --- |
 | Cod, ediții de documentație și taguri | Preluați `main`, `main_RO` și tagurile edițiilor păstrate din `origin`. Verificați checkout-ul live față de aceste referințe înainte de pregătirea candidatului. |
-| Rezultate de componentă reutilizabile | Transmiteți dosarul publicat `artifacts/<version>/reports/component` la `-ReuseFrom`. Admiterea verifică recipisele, proveniența și octeții rapoartelor. |
+| Rezultate de componentă reutilizabile | Transmiteți directorul canonic <code>reports/component</code> la <code>-ReuseFrom</code>. [Restaurați întâi edițiile compacte](../../atf-tests/tools/README.md#published-report-store). |
 | Identitate de semnare și unelte | Folosiți identitatea de semnare păstrată în checkout-ul live, SDK-ul și uneltele configurate. Cheile rămân în afara Git și a spațiului de pregătire. |
 | Calificare întreruptă | Folosiți `-ResumeFrom` cu încercarea originală și intrările fixate. Un spațiu gol permite o calificare nouă, pornind de la ediția publicată. |
 
@@ -168,10 +168,12 @@ Un manifest schimbat invalidează observația sa chiar dacă APK-ul este neschim
 |---|---|
 | Observații Extent | Dosarul publicat păstrează o singură copie a fiecărui corp text identic per SHA-256. O pagină HTML mică la calea originală indică restaurarea offline. |
 | Invocări originale și preluate | Un inventar comun referă fișierele identice din dosar sau un singur corp stocat per SHA-256. Pentru reluare, restaurează seturile sigilate în directorul temporar extern. |
-| Încercări și recuperare | Păstrează fiecare fișier declarat de manifest sau de recipisa de recuperare. Lasă încercările de test nesigilate și diagnosticul util în zona temporară externă. |
+| Încercări și recuperare | Din 0.35.0, dosarul păstrează raportul acceptat, recipisa de execuție și checkpointul de recuperare, plus recipisa de reparare a sursei când este necesară. Rapoartele încercărilor rămân în zona temporară externă. |
 | Versiuni istorice | Auditează reprezentarea originală, inclusiv arhivele existente de invocări, la commiturile fixate. |
 
 Căile, dimensiunile și digesturile din manifest descriu dovezile originale. Auditul offline reface acei octeți din forma compactă și verifică inventarul fizic față de index. [Comenzile de publicare și restaurare](../../release-tools/scripts/README.md#compact-publication)
+
+Poarta de release refuză căile din directoare `attempts/` în dosarele noi. Edițiile anterioare își păstrează dovezile și manifestele originale în procesul de rotație. [Recipise și zonă de lucru](../testing/reporting/ATF_Handoff.md#component-release-recovery)
 
 <a id="offline-retained-release-audit"></a>
 

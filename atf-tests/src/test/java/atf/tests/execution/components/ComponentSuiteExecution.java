@@ -81,16 +81,8 @@ public final class ComponentSuiteExecution {
                 var defects=ComponentReportCoverage.violations(listener.invocations(),Files.readString(retryReport));
                 if(!defects.isEmpty()) throw new IllegalStateException("Retry HTML differs from executed observations: "+defects);
             }
-            reconciliation=atf.tests.execution.recovery.RecoveryPublication.publishSeeded(recovery,listener.invocations(),output);
-            if (repairReceipt != null) {
-                Path selection = output.resolve("attempts/source-repair.json");
-                byte[] bytes = mapper.writerWithDefaultPrettyPrinter().writeValueAsBytes(repairReceipt);
-                Files.write(selection,bytes,StandardOpenOption.CREATE_NEW);
-                var artifacts = new ArrayList<Object>((List<?>) reconciliation.get("artifacts"));
-                artifacts.add(Map.of("path","attempts/source-repair.json","sha256",digest(bytes)));
-                reconciliation = new LinkedHashMap<>(reconciliation);
-                reconciliation.put("artifacts",artifacts);
-            }
+            reconciliation = atf.tests.execution.recovery.RecoveryPublication.publishSeeded(
+                    recovery, listener.invocations(), output, repairReceipt);
             checkpoint.save(invocations,true,listener.containerFailures());
             checkpoint.requireSaved();
         }

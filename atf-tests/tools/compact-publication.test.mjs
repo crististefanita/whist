@@ -7,6 +7,7 @@ import {fileURLToPath} from 'node:url';
 import {promisify} from 'node:util';
 import {packPublishedReportStore, publishedReportIndexPath, publishedReportPoolPath} from './compact-report-store.mjs';
 import {digest} from './evaluate-release-rag.mjs';
+import {readRecoveryArtifacts, recoveryArtifactRows} from './component-recovery-artifacts.mjs';
 import {invocationStorePath, packInvocationBodyStore} from './invocation-body-store.mjs';
 import {loadGithubPublication, prepareCompactGithubPublication} from './publish-github-release.mjs';
 import {checkout} from './release-git-fixture.mjs';
@@ -152,4 +153,73 @@ test('the publisher rejects an invalid Git-pinned compact pool with an intact ca
   await f.prepare();
   await f.pack();
   await assert.rejects(loadGithubPublication(f.repository, f.output, f.verdictFile), /GITHUB_AUDIT_PAYLOAD/);
+});
+
+
+const recoveryGroup = 'reports/component/atf-tests-reporting/';
+
+function finalRecovery() {
+  const invocations = [{id: 'retained', outcome: 'PASS'}, {id: 'retried', outcome: 'PASS'}];
+  const checkpoint = JSON.stringify({invocations: [invocations[0], {...invocations[1], outcome: 'FAIL'}]});
+  const readme = '# Recovered invocation evidence\n';
+  const files = [['README.md', readme], ['recovery/original-checkpoint.json', checkpoint]];
+  const execution = {invocations, recovery: {schemaVersion: 2, originalCheckpointSha256: digest(checkpoint),
+    reusedInvocationIds: ['retained'], executedInvocationIds: ['retried'],
+    attempts: {originalReportSha256: digest('original HTML'), retryReportSha256: digest('retry HTML')},
+    artifacts: files.map(([path, bytes]) => ({path, sha256: digest(bytes)}))}};
+  return {execution, files};
+}
+
+test('recovery v2 verifies the canonical checkpoint and accepts only digest-level attempt diagnostics', async () => {
+  const {execution, files} = finalRecovery();
+  const read = async name => Buffer.from(new Map(files).get(name));
+  const options = {finalRelease: true};
+  assert.deepEqual((await readRecoveryArtifacts(execution, read, undefined, options)).map(row => row.path),
+    ['README.md', 'recovery/original-checkpoint.json']);
+  const missing = structuredClone(execution);
+  delete missing.recovery.attempts.retryReportSha256;
+  assert.throws(() => recoveryArtifactRows(missing, options), /COMPONENT_RECOVERY_DIAGNOSTIC_DIGESTS/);
+  const localLink = structuredClone(execution);
+  localLink.recovery.attempts.retryReportPath = 'attempts/retry-report.html';
+  assert.throws(() => recoveryArtifactRows(localLink, options), /COMPONENT_RECOVERY_DIAGNOSTIC_DIGESTS/);
+  const unproven = structuredClone(execution);
+  unproven.recovery.reusedInvocationIds = ['retried'];
+  unproven.recovery.executedInvocationIds = ['retained'];
+  await assert.rejects(readRecoveryArtifacts(unproven, read, undefined, options), /COMPONENT_RECOVERY_CHECKPOINT_POPULATION/);
+  await assert.rejects(readRecoveryArtifacts(execution, async name => name.endsWith('checkpoint.json')
+    ? Buffer.from('tampered checkpoint') : read(name), undefined, options), /COMPONENT_RECOVERY_ARTIFACT_HASH/);
+
+  const legacy = structuredClone(execution);
+  legacy.recovery.schemaVersion = 1;
+  delete legacy.recovery.attempts;
+  legacy.recovery.artifacts[1].path = 'attempts/original-checkpoint.json';
+  legacy.recovery.artifacts.push({path: 'attempts/retry-report.html', sha256: digest('retry HTML')});
+  assert.equal((await readRecoveryArtifacts(legacy, async name => Buffer.from(name.endsWith('checkpoint.json')
+    ? files[1][1] : name.endsWith('.html') ? 'retry HTML' : files[0][1]))).length, 3);
+  assert.throws(() => recoveryArtifactRows(legacy, options), /COMPONENT_RECOVERY_FINAL_SCHEMA/);
+});
+
+test('the publisher keeps final recovery proof and rejects attempt trees in physical, declared and pinned evidence', async t => {
+  const f = await fixture(t);
+  const {execution, files} = finalRecovery();
+  const attempt = recoveryGroup + 'Attempts';
+  const retiredReport = attempt + '/retry-report.html';
+  await f.prepare([...files.map(([name, bytes]) => [recoveryGroup + name, bytes]),
+    [recoveryGroup + 'execution.json', JSON.stringify(execution)]]);
+  await fs.mkdir(path.join(f.prepared, attempt));
+  await assert.rejects(f.pack(), /RELEASE_ATTEMPTS_OUTSIDE_FINAL_DOSSIER/);
+  await assert.rejects(loadGithubPublication(f.repository, f.prepared, f.verdictFile), /RELEASE_ATTEMPTS_OUTSIDE_FINAL_DOSSIER/);
+  await fs.rmdir(path.join(f.prepared, attempt));
+
+  const packed = await f.pack();
+  assert.equal(packed.status, 'PASS');
+  assert.equal((await loadGithubPublication(f.repository, f.output, f.verdictFile)).identity.manifestSha256, packed.manifestSha256);
+  await write(f.candidate, retiredReport, 'pinned intermediate report');
+  f.git('add', '.');
+  f.git('commit', '-qm', 'Pinned attempt diagnostics');
+  await f.prepare();
+  await assert.rejects(loadGithubPublication(f.repository, f.prepared, f.verdictFile), /RELEASE_ATTEMPTS_OUTSIDE_FINAL_DOSSIER/);
+  await f.prepare([[retiredReport, 'declared intermediate report']]);
+  await assert.rejects(loadGithubPublication(f.repository, f.prepared, f.verdictFile,
+    {allowLegacyArchives: true}), /RELEASE_ATTEMPTS_OUTSIDE_FINAL_DOSSIER/);
 });

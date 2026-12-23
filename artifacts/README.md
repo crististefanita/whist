@@ -41,6 +41,8 @@ Pregătirea, calificarea și publicarea urmează [procesul RAG](../docs/testing/
 
 Dosarele noi păstrează dovezile de invocare sub `reports/component/`, într-un depozit comun. Dosarele istorice păstrează arhivele `invocation-originals.tar.gz` și `invocation-inherited.tar.gz` declarate în manifeste. [Stocare și recuperare](../docs/platform/ATF_ReleaseRetention.md#compact-published-evidence)
 
+Recuperarea componentelor publică raportul acceptat și recipisele de recuperare. Încercările intermediare rămân în zona temporară externă. [Dovezi de recuperare](../docs/testing/reporting/ATF_Handoff.md#component-release-recovery)
+
 ## Adoptarea bibliotecilor
 
 [Adoptarea Reporting](reporting-adoption/README.md) păstrează verificarea pachetului folosit de Whist, cu sursa și hash-urile originale.

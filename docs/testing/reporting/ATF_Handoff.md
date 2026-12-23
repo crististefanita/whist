@@ -100,6 +100,27 @@ Pentru exportul Extent opțional, transmiteți `-Datf.game.report.presentation=c
 
 Pentru stocarea unui candidat sigilat, predarea compactă partajează câte un corp text per SHA-256 între rapoartele Extent din dosar. RAG restaurează HTML-ul canonic înainte de admitere. [Predarea compactă a candidatului](../../../release-tools/scripts/README.md#compact-candidate-handoff)
 
+<a id="component-release-recovery"></a>
+
+## Recuperarea componentelor pentru release
+
+```mermaid
+flowchart LR
+    ATTEMPTS["Rulare inițială și reluare în zona temporară"] -->|selectează invocările acceptate| MERGE["Raport final al componentei"]
+    ATTEMPTS -->|sigilează checkpointul și digesturile| RECEIPT["Recipisă de recuperare"]
+    MERGE -->|verifică rezultatul exact| RAG["Dosar de release"]
+    RECEIPT -->|leagă sursa și deciziile| RAG
+```
+
+<details>
+<summary><strong>Legendă — dovezi de recuperare și diagnostic</strong></summary>
+
+- Raportul Extent acceptat și recipisa de execuție identifică rezultatul final complet.
+- Checkpointul de recuperare și recipisa de reparare a sursei, dacă există, leagă decizia pentru fiecare invocare. Recipisa de execuție consemnează hash-urile rapoartelor HTML inițial și de reluare păstrate în zona temporară.
+- Publică fișierele declarate de recipisa de recuperare. Păstrează directorul de lucru <code>attempts/</code> în zona temporară externă. [Retenția release-urilor](../../platform/ATF_ReleaseRetention.md#compact-published-evidence)
+
+</details>
+
 ## Citirea rezultatelor consemnate
 
 | Arhivă | Scop verificat | Unde se verifică |
