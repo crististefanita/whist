@@ -13,6 +13,32 @@ Registrul cuprinde propunerile active de modificare a testelor protejate. Fiecar
 
 ```yaml
 testChanges:
+  - id: WHIST-COMPACT-RAG-HANDOFF-EN
+    status: ACTIVE
+    base: 82941effa0b32b8020cbc1ecdf14e71d85dc8959
+    expires: 2027-01-13
+    reason: Qualify byte-exact compact report restoration before the RAG gates and keep the reviewed dependency graph current.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=QualificationLauncherComponentTest#compactCandidateRestoresBeforeRagAdmission,ReleaseToolsScriptBoundaryComponentTest,AtfCollectionOwnershipComponentTest#postPublicationSelectionUsesQualifiedReaders -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java
+      - atf-tests/tools/compact-report-rag-launcher.test.mjs
+      - atf-tests/tools/compact-report-store.test.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - release-tools/scripts/Invoke-ReleaseRag.ps1
+  - id: WHIST-COMPACT-RAG-HANDOFF-RO
+    status: ACTIVE
+    base: 51873af2a034d9e5bdbeb8e2d6d7d8cc4f3133f5
+    expires: 2027-01-13
+    reason: Qualify byte-exact compact report restoration before the RAG gates and keep the reviewed dependency graph current.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=QualificationLauncherComponentTest#compactCandidateRestoresBeforeRagAdmission,ReleaseToolsScriptBoundaryComponentTest,AtfCollectionOwnershipComponentTest#postPublicationSelectionUsesQualifiedReaders -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java
+      - atf-tests/tools/compact-report-rag-launcher.test.mjs
+      - atf-tests/tools/compact-report-store.test.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - release-tools/scripts/Invoke-ReleaseRag.ps1
   - id: WHIST-REVIEWED-READER-SELECTION-DEADLINE-RO
     status: ACTIVE
     base: 79b203e0f4db4cd1c933bda6f8f9aadabc28837d

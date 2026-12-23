@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SCOPED",
+  "scope": "Storage and restoration of the retained Whist 0.34.0 candidate followed by actual RAG evidence admission.",
+  "feedbackRefs": {
+    "main": "82941effa0b32b8020cbc1ecdf14e71d85dc8959",
+    "main_RO": "51873af2a034d9e5bdbeb8e2d6d7d8cc4f3133f5"
+  },
+  "sample": {
+    "version": "0.34.0",
+    "sourceCommit": "113d672e52a5267e45078c3f5c16b4afe97b7094",
+    "manifestSha256": "2cd80eb7d4eb1cb86f83901f4eecf1575a5725e5f59895b4fa2802b1d107f295",
+    "canonicalPayloadFiles": 221
+  },
+  "compact": {
+    "reports": 40,
+    "bodyReferences": 20962,
+    "uniqueBodySha256": 12486,
+    "pooledBytes": 27379652,
+    "packedFiles": 224,
+    "canonicalBytes": 283110489,
+    "compactBytes": 258024741,
+    "bytesSaved": 25085748,
+    "indexSha256": "84eb3fd717fef6be67f6579045141aae3e58dcc58a02fba1bd6c318be591e721",
+    "poolSha256": "b19fe3b1ce89a7b35e57ae64e34e0a8a687595f34387cfa64802a96a8032931d"
+  },
+  "ragAdmission": {
+    "entryPoint": "release-tools/scripts/Invoke-ReleaseRag.ps1",
+    "stage": "admit-evidence",
+    "javaGate": "ReleaseEvidenceGate",
+    "filesVerified": 221,
+    "manifestSha256": "2cd80eb7d4eb1cb86f83901f4eecf1575a5725e5f59895b4fa2802b1d107f295",
+    "restoreReceiptSha256": "bbd46740431143328df3631481a974fe9e53feefcc261d8530db2fcb131550e1"
+  },
+  "sourceSha256": {
+    "atf-tests/tools/compact-report-store.mjs": "bbbc3b543ea9022db3e001946265d35551b6862ca54b3ecf48588276b59dfb51",
+    "release-tools/scripts/Invoke-ReleaseRag.ps1": "de375911714840206ba0949d888305c535a4a56c790d6a0f6a4f9b2205fc1b4a"
+  }
+}

@@ -98,6 +98,8 @@ Proba pe raportul detașat verifică textul integral, verdictele comparațiilor 
 
 Pentru exportul Extent opțional, transmiteți `-Datf.game.report.presentation=compact` procesului care rulează `GameReportSession`. Sesiunea păstrează raportul canonic și scrie un HTML autonom la `compact/<SHA-256 canonic>/<numele raportului>`, relativ la directorul lui. Rezumatul arată dimensiunile pe categorii, iar fiecare observație păstrează textul integral. [Calificarea exportului compact în producție](../../../artifacts/qualification/component-compact-report/README.md)
 
+Pentru stocarea unui candidat sigilat, predarea compactă partajează câte un corp text per SHA-256 între rapoartele Extent din dosar. RAG restaurează HTML-ul canonic înainte de admitere. [Predarea compactă a candidatului](../../../release-tools/scripts/README.md#compact-candidate-handoff)
+
 ## Citirea rezultatelor consemnate
 
 | Arhivă | Scop verificat | Unde se verifică |

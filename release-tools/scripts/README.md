@@ -15,6 +15,34 @@ Aceste scripturi oferă intrări portabile pentru operațiile de release. Rezolv
 
 RAG citește intrările sigilate și scrie o recomandare auditabilă pentru revizia umană. Adaptoarele de build, semnare și livrare verifică fiecare propriile intrări, ieșiri și coduri de terminare.
 
+<a id="compact-candidate-handoff"></a>
+
+## Predarea compactă a candidatului
+
+[Comanda de împachetare](../../atf-tests/tools/README.md#compact-report-store) pregătește candidatul compact într-un dosar extern. Transmiteți dosarul la `-CandidateDirectory` și un director extern existent la `-RestoreRoot`.
+
+```mermaid
+flowchart LR
+    STORE["Candidat compact sigilat"] -->|reconstruiește fișierele| RESTORE["Restaurare externă"]
+    RESTORE -->|verifică dimensiunea și SHA-256| MANIFEST["Manifestul original"]
+    MANIFEST -->|admite octeții verificați| RAG["RAG și verificatoarele Java"]
+```
+
+<details>
+<summary><strong>Legendă — stocare și admitere</strong></summary>
+
+- Pachetul partajează corpurile text Extent identice între rapoarte. Fiecare fișier restaurat are calea și octeții originali.
+- Recipisa restaurării identifică dosarul de lucru și manifestul. Verdictul RAG continuă să descrie dovezile canonice.
+
+</details>
+
+```powershell
+./release-tools/scripts/Invoke-ReleaseRag.ps1 -CandidateDirectory $compact `
+    -RestoreRoot $scratch -SourceDirectory $source -PlanFile $plan -VerdictFile $verdict
+```
+
+Lansatorul creează un candidat restaurat nou și așază recipisa restaurării alături. Păstrați candidatul compact și recipisa pentru auditul repetabil. Catalogul și dosarul publicat își păstrează contractul actual de inventar. [Testele lansatorului](../../atf-tests/tools/compact-report-rag-launcher.test.mjs)
+
 ## Ordinea calificării
 
 1. Lansatorul comun din rădăcină validează checkoutul, rădăcinile temp/dovezi, proprietarii afectați și intrările sursei fixate înaintea probelor de capabilitate, creării directorului de execuție sau stagingului.

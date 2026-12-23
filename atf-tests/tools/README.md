@@ -45,6 +45,18 @@ node atf-tests/tools/record-release-integrity.mjs
 
 `--project <root>` și `--version <version>` permit o rădăcină și o ediție explicite. Unealta nu execută teste și nu promovează calificarea; [verificatorul Java](../src/test/java/atf/tests/governance/documentation/release/integrity/ReleaseIntegrity.java) confruntă separat octeții și rezultatele JUnit. [Componentele manifestului](../src/test/java/atf/tests/governance/documentation/release/integrity/ManifestIntegrityComponentTest.java) exercită și lansatorul real pe fișiere temporare, inclusiv pe căi cu spații și diacritice.
 
+<a id="compact-report-store"></a>
+
+## Stocarea compactă a rapoartelor
+
+Folosiți [stocarea compactă](compact-report-store.mjs) pentru a păstra un candidat sigilat într-un dosar extern. Creați un director nou pentru pachet. Pachetul păstrează manifestul original și o singură copie pentru fiecare corp text Extent identic după SHA-256, în toate rapoartele HTML ale candidatului.
+
+```powershell
+node ./atf-tests/tools/compact-report-store.mjs pack --candidate $candidate --output $compact
+```
+
+[Lansatorul RAG](../../release-tools/scripts/README.md#compact-candidate-handoff) restaurează și verifică fișierele canonice înainte de admitere. [Testele stocării](compact-report-store.test.mjs)
+
 ## Evaluarea RAG a candidatului
 
 [Selectorul](plan-release-tests.mjs) compară inventarul fixat cu ultima sursă publicată relevantă din catalog. Generează planul de selecție și grupurile E2E cerute înainte de build. [Evaluatorul](evaluate-release-rag.mjs) recalculează selecția și confruntă planul, manifestul, payload-ul și snapshot-ul APK. [Comanda de selecție](../../docs/testing/execution/ATF_ReleaseEvidence.md#selecția-testelor-din-diff)

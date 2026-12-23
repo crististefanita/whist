@@ -12,3 +12,11 @@ Publicatoarele de componente care folosesc `GameReportSession` cu Extent pot gen
 
 - [Recipisa de calificare](evidence/qualification.json)
 - [Contractul predării rapoartelor](../../../docs/testing/reporting/ATF_Handoff.md)
+
+## Predarea compactă în RAG
+
+Proba pe dosarul Whist 0.34.0 păstrat a reconstruit 40 de rapoarte HTML. Pachetul a stocat 12.486 de corpuri text Extent unice pentru 20.962 de referințe și a economisit 25.085.748 de octeți în întregul dosar.
+
+Lansatorul RAG a admis prin verificatorul Java 221 de fișiere restaurate, pe baza manifestului original. Proba păstrează dovezile rulării originale și asocierea cu proprietarul lor.
+
+[Recipisa predării compacte](evidence/rag-handoff.json) · [Contractul lansatorului RAG](../../../release-tools/scripts/README.md#compact-candidate-handoff)
