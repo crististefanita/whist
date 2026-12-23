@@ -32,7 +32,8 @@ class ReleaseCommitEvidenceComponentTest {
         published.putObject("release").put("versionName", "1.2.3").put("apkSha256", "a".repeat(64)).put("apkBytes", 123);
         published.putObject("source").put("sourceCommit", source);
         var retained = published.putObject("evidenceRetention").put("canonicalReport", "reports/extent.html");
-        Files.writeString(report, "<html>Final report</html>\r\n");
+        // A retained Git report can exceed the Java process text output budget.
+        Files.writeString(report, "<html>" + "x".repeat(4 * 1024 * 1024) + "</html>\r\n");
         String expected = hash(report);
         retained.put("canonicalReportSha256", expected);
         Files.writeString(manifest, published.toString());
@@ -48,7 +49,8 @@ class ReleaseCommitEvidenceComponentTest {
         Files.writeString(index, "[Extent](other.html)\n");
         String wrongLink = commit(root, "wrong index link");
 
-        AuditedAssertions.assertEquals(expected, ReleaseCommitEvidence.verify(root, "1.2.3", correct, published));
+        AuditedAssertions.assertEquals(expected, ReleaseCommitEvidence.verify(root, "1.2.3", correct, published),
+                "The full Git report remains verifiable beyond the text stdout budget");
         for (var rejection : Map.of(source, "BLOB", inconsistent, "BLOB-HASH",
                 otherReport, "RETAINED-HASH", wrongLink, "INDEX-LINK", "0".repeat(40), "GIT").entrySet()) {
             var failure = AuditedAssertions.assertThrows(IOException.class,

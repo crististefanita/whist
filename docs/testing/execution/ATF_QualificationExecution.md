@@ -377,7 +377,7 @@ Producătorul verifică o etapă nouă o singură dată, înainte de sigilare. C
 
 Folosește duratele pentru a diagnostica regresiile. Păstrează contextul intrărilor, etapelor și gazdei împreună cu observațiile originale.
 
-- [Reluarea pauzelor sigilate în 0.34.0](../../../artifacts/0.34.0/reports/diagnostics/rag/pause-replay.json)
+- [Dovada reluării după pauzele sigilate](../../../artifacts/qualification/whist-release-recovery/README.md#sealed-pause-replay)
 - [Dovezile verificării Java finale](../../../artifacts/qualification/whist-release-recovery/README.md#final-java-verification)
 - [Paritatea recuperării pe Windows și duratele istorice](../../../artifacts/qualification/whist-release-recovery/README.md)
 - [Dovada reluării în pereche și a finalizării](../../../artifacts/qualification/rag-completion-handoff-recovery/README.md#rag-paired-prefix-and-completion)

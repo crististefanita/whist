@@ -38,25 +38,39 @@ public final class HierarchyDocument {
     }
 
     public static List<Node> nodes(String xml) throws Exception {
+        return nodes(elements(xml));
+    }
+
+    public static Optional<ScrollViewport> firstScrollViewport(String xml) throws Exception {
         NodeList elements = elements(xml);
-        List<Node> result = new ArrayList<>(elements.getLength());
         for (int index = 0; index < elements.getLength(); index++) {
             Element element = (Element) elements.item(index);
-            result.add(
-                    new Node(
-                            CardLabelText.normalize(element.getAttribute("text")),
-                            element.getAttribute("class"),
-                            element.getAttribute("bounds"),
-                            Boolean.parseBoolean(element.getAttribute("clickable")),
-                            Boolean.parseBoolean(element.getAttribute("enabled")),
-                            Boolean.parseBoolean(element.getAttribute("selected")),
-                            Boolean.parseBoolean(element.getAttribute("scrollable")),
-                            element.getAttribute("content-desc"),
-                            element.getParentNode() instanceof Element parent
-                                    ? parent.getAttribute("bounds")
-                                    : ""));
+            if (element.getAttribute("class").equals("android.widget.ScrollView")) {
+                return Optional.of(new ScrollViewport(node(element), nodes(element.getElementsByTagName("node"))));
+            }
+        }
+        return Optional.empty();
+    }
+
+    private static List<Node> nodes(NodeList elements) {
+        List<Node> result = new ArrayList<>(elements.getLength());
+        for (int index = 0; index < elements.getLength(); index++) {
+            result.add(node((Element) elements.item(index)));
         }
         return result;
+    }
+
+    private static Node node(Element element) {
+        return new Node(
+                CardLabelText.normalize(element.getAttribute("text")),
+                element.getAttribute("class"),
+                element.getAttribute("bounds"),
+                Boolean.parseBoolean(element.getAttribute("clickable")),
+                Boolean.parseBoolean(element.getAttribute("enabled")),
+                Boolean.parseBoolean(element.getAttribute("selected")),
+                Boolean.parseBoolean(element.getAttribute("scrollable")),
+                element.getAttribute("content-desc"),
+                element.getParentNode() instanceof Element parent ? parent.getAttribute("bounds") : "");
     }
 
     public static Optional<String> systemAnrTitle(String xml) throws Exception {
@@ -92,6 +106,8 @@ public final class HierarchyDocument {
                                         xml.getBytes(java.nio.charset.StandardCharsets.UTF_8)))
                         .getElementsByTagName("node");
     }
+
+    public record ScrollViewport(Node container, List<Node> descendants) {}
 
     public record Node(
             String text,

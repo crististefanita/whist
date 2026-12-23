@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import org.w3c.dom.Element;
 
@@ -16,6 +17,7 @@ import static atf.tests.quality.QualityXml.text;
 /** Governs JaCoCo wiring independently of the measured test population. */
 public final class MavenCoverageProfile {
     private static final String AGENT = "jacoco-maven-plugin";
+    private static final Pattern PROJECT_PROPERTY = Pattern.compile("\\$\\{([A-Za-z0-9_.-]+)}");
     private static final String DATA_FILE = "${project.build.directory}/coverage/jacoco.exec";
     private static final String JVM_OPTIONS = "${atf.test.jvm.options}";
     private static final String ARGUMENTS = "@{atf.coverage.argLine} " + JVM_OPTIONS + " ${argLine}";
@@ -40,14 +42,19 @@ public final class MavenCoverageProfile {
         if (agents.size() != 1 || matching(QualityXml.descendants(pom, "plugin"), "artifactId", AGENT).size() != 1) {
             findings.add("COVERAGE-TOOL: declare JaCoCo exclusively in coverage-audit");
         } else {
-            inspectAgent(agents.getFirst(), findings);
+            inspectAgent(agents.getFirst(), child(pom, "properties"), findings);
         }
         inspectForks(pom, profile, findings);
         return List.copyOf(findings);
     }
 
-    private static void inspectAgent(Element agent, List<String> findings) {
-        if (!"org.jacoco".equals(text(agent, "groupId")) || !text(agent, "version").matches("[0-9]+(?:\\.[0-9]+)+")) {
+    private static void inspectAgent(Element agent, Element projectProperties, List<String> findings) {
+        String version = text(agent, "version");
+        var reference = PROJECT_PROPERTY.matcher(version);
+        if (reference.matches()) {
+            version = text(projectProperties, reference.group(1));
+        }
+        if (!"org.jacoco".equals(text(agent, "groupId")) || !version.matches("[0-9]+(?:\\.[0-9]+)+")) {
             findings.add("COVERAGE-VERSION: pin a numeric org.jacoco Maven plugin version");
         }
         var executions = children(child(agent, "executions"), "execution");

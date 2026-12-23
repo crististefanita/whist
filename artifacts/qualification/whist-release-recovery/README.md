@@ -476,3 +476,9 @@ Mașina virtuală locală a rulat trei perechi pentru fiecare dosar și a păstr
 
 - [Recipisa măsurătorilor cu încărcare în paralel](evidence/resume-sdk-overlap.json)
 - [Referința în procese separate](#post-evaluation-process-recovery)
+
+<a id="sealed-pause-replay"></a>
+
+## Reluarea după pauzele sigilate
+
+Recipisa 0.34.0 consemnează etapa de reluare și prefixul sigilat la calificare. [Recipisa istorică](https://github.com/crististefanita/whist/blob/3643840fc6e3bd0800ef25f89e3ae29500758c78/artifacts/0.34.0/reports/diagnostics/rag/pause-replay.json)

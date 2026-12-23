@@ -3,7 +3,6 @@ package atf.tests.governance.documentation.release.handoff;
 import atf.android.process.CommandProcess;
 import atf.tests.distribution.ReleasePaths;
 import atf.tests.distribution.ReleaseVersion;
-import atf.tests.governance.documentation.release.PublishedReleasePayload;
 import atf.tests.governance.support.GovernanceProject;
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.databind.DeserializationFeature;
@@ -13,10 +12,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
-import java.security.MessageDigest;
 import java.time.Duration;
 import java.util.ArrayList;
-import java.util.HexFormat;
 import java.util.List;
 import java.util.Map;
 import java.util.regex.Pattern;
@@ -65,14 +62,11 @@ public final class ReleaseCommitEvidence {
     }
 
     private static String reportHash(Path root, String commit, String prefix, String report) throws Exception {
-        if (git(root, "ls-tree", "-z", commit, "--", prefix + PublishedReleasePayload.COMPACT_DIRECTORY).length == 0) {
-            return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(blob(root, commit, prefix + report)));
-        }
         Path project = GovernanceProject.locateProjectRoot();
         var output = CommandProcess.execute(List.of("node", project.resolve("atf-tests/tools/published-report-hash.mjs").toString(),
                 root.toString(), commit, prefix, report), project, Map.of(), Duration.ofSeconds(120), false);
         String hash = text(output.stdout()).strip();
-        require(output.exitCode() == 0 && hash.matches("[0-9a-f]{64}"), "COMPACT-REPORT", output.stderr().strip());
+        require(output.exitCode() == 0 && hash.matches("[0-9a-f]{64}"), "REPORT-BLOB", output.stderr().strip());
         return hash;
     }
 

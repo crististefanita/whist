@@ -14,7 +14,7 @@ Tratarea excepțiilor este în afara [contorului JaCoCo pentru ramuri](https://w
 
 ## Rularea unei cohorte selectate
 
-[Profilul Maven de acoperire](../../pom.xml) atașează un agent la un singur proces Surefire reutilizat în fiecare modul, conform modelului folosit în proiect. Motorul Gradle păstrează [propria sarcină de acoperire](../../whist-lab-app/game-core/build.gradle).
+[Profilul Maven de acoperire](../../../pom.xml) atașează un agent la un singur proces Surefire reutilizat în fiecare modul, conform modelului folosit în proiect. Motorul Gradle păstrează [propria sarcină de acoperire](../../../whist-lab-app/game-core/build.gradle).
 
 <details>
 <summary><strong>Măsoară acoperirea testelor selectate</strong></summary>
@@ -41,7 +41,7 @@ mvn -Pcoverage-audit -pl atf-tests -am "-Dtest=$testSelector" '-Dsurefire.failIf
 - Comparați candidatul unitar cu aceleași surse și cu testele de componentă originale, apoi verificați fiecare așteptare pozitivă și negativă păstrată.
 - Păstrați cazurile care demonstrează limita verificată, inclusiv cauzele originale ale erorilor și efectele secundare observabile. Paritatea acoperirii singură nu demonstrează paritatea funcțională.
 - Verificați la nivel unitar diagnosticul pentru clase lipsă și admiterea raportului nativ corectat. Păstrați codul de ieșire al producătorului, metadatele invocării și actualitatea raportului în componenta CLI auditată.
-- Păstrați [observațiile analizei statice](source/ATF_StaticAnalysis.md), măsurătorile de acoperire și comparațiile Extent în formatele lor de dovadă.
-- Înregistrează lacunele care cer intervenție în [registrul de guvernanță](../feedback/ATF_Governance.md).
+- Păstrați [observațiile analizei statice](ATF_StaticAnalysis.md), măsurătorile de acoperire și comparațiile Extent în formatele lor de dovadă.
+- Înregistrează lacunele care cer intervenție în [registrul de guvernanță](../../feedback/ATF_Governance.md).
 
-[Indexul guvernanței](README.md) · [Strategia de testare](../testing/ATF_TestingGuide.md)
+[Indexul guvernanței](../README.md) · [Strategia de testare](../../testing/ATF_TestingStrategy.md)

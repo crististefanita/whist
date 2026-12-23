@@ -125,7 +125,7 @@ Configurați Android SDK pentru platforma declarată, un director extern de util
 - Graful de sarcini admite compilarea și cerințele ei. Respinge execuția testelor, împachetarea APK, instalarea și semnarea.
 - Inventarul compilatorului, classpath-ul uneltelor, XML-ul nativ și confirmările de admitere rămân lângă metadatele rulării. Păstrați octeții rapoartelor împreună cu identitățile surselor, bytecode-ului și dependențelor.
 - Configurează limita per proces cu `-PhaseTimeoutSeconds`. Alocă timp suplimentar pentru pornirea fără cache a Gradle și compilarea pe mașini cu resurse reduse.
-- Folosiți [acoperirea testelor](../ATF_TestCoverage.md) pentru a verifica nivelul de testare care execută o decizie și aserțiunile care o protejează.
+- Folosiți [acoperirea testelor](ATF_TestCoverage.md) pentru a verifica nivelul de testare care execută o decizie și aserțiunile care o protejează.
 
 ## Revizie și întreținere
 
