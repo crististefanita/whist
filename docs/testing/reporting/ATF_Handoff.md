@@ -98,6 +98,8 @@ The detached report probe verifies complete bodies, comparison verdicts and each
 
 To export the optional Extent companion, pass `-Datf.game.report.presentation=compact` to the process running `GameReportSession`. The session keeps the canonical report and writes one standalone HTML at `compact/<canonical SHA-256>/<report filename>` relative to its directory. The Overview lists sizes by category, and each observation retains its complete body. [Production compact qualification](../../../artifacts/qualification/component-compact-report/README.md)
 
+For sealed candidate storage, the compact handoff shares one text body per SHA-256 across the Extent reports in the dossier. RAG restores the canonical HTML before admission. [Compact candidate handoff](../../../release-tools/scripts/README.md#compact-candidate-handoff)
+
 ## Reading the recorded results
 
 | Archive | Verified scope | Where to check |

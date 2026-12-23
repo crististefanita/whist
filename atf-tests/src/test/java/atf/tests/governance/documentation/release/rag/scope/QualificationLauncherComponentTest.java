@@ -42,6 +42,14 @@ class QualificationLauncherComponentTest {
     private boolean realEditorial;
 
     @Test @org.junit.jupiter.api.extension.ExtendWith(atf.tests.reporting.GameReportAudit.class)
+    void compactCandidateRestoresBeforeRagAdmission(ComponentInputs inputs) throws Exception {
+        inputs.add("Compact handoff scope", "Real report store and PowerShell RAG adapter. The ordinary Java and Node gate endpoints are controlled.");
+        NodeReleaseContracts.runContracts(
+                output -> inputs.add("Compact handoff and rejection observations", output),
+                "compact-report-store.test.mjs", "compact-report-rag-launcher.test.mjs");
+    }
+
+    @Test @org.junit.jupiter.api.extension.ExtendWith(atf.tests.reporting.GameReportAudit.class)
     void metadataDefectsStopBothLaunchersBeforeCopyCacheOrMaven(ComponentInputs inputs) throws Exception {
         inputs.add("Precondition", "Both actual entry points, real metadata admission and the prepared canonical editorial CLI. Compiler and source-proof neighbours are independently controlled; Maven is an unentered local probe.");
         realEditorial = true;

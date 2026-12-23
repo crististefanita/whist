@@ -7,7 +7,8 @@ param(
     [Parameter(Mandatory)][string]$VerdictFile,
     [string]$GithubRetentionFile = '',
     [string]$Maven = 'mvn',
-    [ValidateSet('all','admit-evidence','evaluate','verify-verdict')][string]$Stage = 'all'
+    [ValidateSet('all','admit-evidence','evaluate','verify-verdict')][string]$Stage = 'all',
+    [string]$RestoreRoot = ''
 )
 
 $ErrorActionPreference = 'Stop'
@@ -20,6 +21,33 @@ $plan = (Resolve-Path -LiteralPath $PlanFile).Path
 $output = Assert-ReleaseToolsExternalPath $VerdictFile @($root, $candidate, $source, $plan, $GithubRetentionFile)
 $outputParent = Split-Path -Parent $output
 if (-not (Test-Path -LiteralPath $outputParent -PathType Container)) { throw 'RAG_VERDICT_PARENT_MISSING' }
+if ($RestoreRoot) {
+    $restoreParent = Assert-ReleaseToolsExternalPath $RestoreRoot @($root, $candidate, $source, $plan, $output, $GithubRetentionFile)
+    if (-not (Test-Path -LiteralPath $restoreParent -PathType Container)) { throw 'RAG_RESTORE_ROOT_MISSING' }
+    . (Join-Path $root 'scripts/AtfSigningSourcePolicy.ps1')
+    Assert-AtfDirectSourcePath $restoreParent
+    $restored = Join-Path $restoreParent ('rag-candidate-' + [guid]::NewGuid().ToString('N'))
+    $node = Get-Command node -ErrorAction Stop
+    $codec = Join-Path $root 'atf-tests/tools/compact-report-store.mjs'
+    $result = & $node.Source $codec restore --store $candidate --output $restored
+    if ($LASTEXITCODE -ne 0) { throw "RAG_REPORT_RESTORE_FAILED:$LASTEXITCODE" }
+    $json = $result -join "`n"
+    $receipt = $json | ConvertFrom-Json
+    if ($receipt.schemaVersion -ne 1 -or $receipt.kind -cne 'ATF_COMPACT_REPORT_RESTORE' -or
+        $receipt.status -cne 'PASS' -or $receipt.output -ne $restored -or
+        $receipt.manifestSha256 -cnotmatch '^[a-f0-9]{64}$') {
+        throw 'RAG_REPORT_RESTORE_RECEIPT_INVALID'
+    }
+    foreach ($directory in @($candidate, $restored)) {
+        $manifest = Join-Path $directory 'release-validation.json'
+        if ((Get-FileHash -LiteralPath $manifest -Algorithm SHA256).Hash.ToLowerInvariant() -cne $receipt.manifestSha256) {
+            throw 'RAG_REPORT_RESTORE_MANIFEST_MISMATCH'
+        }
+    }
+    [IO.File]::WriteAllText($restored + '.restore.json', $json + "`n")
+    Write-Output $json
+    $candidate = $restored
+}
 if ($Stage -in @('all','admit-evidence')) {
     Invoke-ReleaseToolsJavaGate $root @('verify-evidence', $candidate, 'release-validation.json') $Maven
 }

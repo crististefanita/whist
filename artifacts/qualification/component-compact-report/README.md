@@ -12,3 +12,11 @@ Component publishers that use `GameReportSession` with Extent can opt in to an o
 
 - [Qualification receipt](evidence/qualification.json)
 - [Report handoff contract](../../../docs/testing/reporting/ATF_Handoff.md)
+
+## Compact RAG handoff
+
+The retained Whist 0.34.0 candidate reconstructed 40 HTML reports. The package stored 12,486 unique Extent text bodies for 20,962 references and saved 25,085,748 bytes across the complete dossier.
+
+The RAG launcher admitted 221 restored files through its Java evidence gate against the original manifest. The instance preserves the original execution evidence and its owner.
+
+[Compact handoff receipt](evidence/rag-handoff.json) · [RAG launcher contract](../../../release-tools/scripts/README.md#compact-candidate-handoff)

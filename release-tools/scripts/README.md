@@ -15,6 +15,34 @@ These scripts provide portable command entry points for release operations. They
 
 RAG reads sealed inputs and writes an auditable recommendation for human review. The separate build, signing and delivery adapters each enforce their input and output boundaries and exit codes.
 
+<a id="compact-candidate-handoff"></a>
+
+## Compact candidate handoff
+
+The [pack command](../../atf-tests/tools/README.md#compact-report-store) prepares the compact candidate in an external dossier. Point `-CandidateDirectory` at that store and use an existing external directory for `-RestoreRoot`.
+
+```mermaid
+flowchart LR
+    STORE["Sealed compact candidate"] -->|reconstructs files| RESTORE["External restoration"]
+    RESTORE -->|verifies size and SHA-256| MANIFEST["Original manifest"]
+    MANIFEST -->|admits verified bytes| RAG["RAG and Java gates"]
+```
+
+<details>
+<summary><strong>Legend — storage and admission</strong></summary>
+
+- The store shares identical Extent text bodies across reports. Each restored file has the original path and bytes.
+- The restore receipt identifies the working candidate and its manifest. The RAG verdict continues to describe the canonical evidence.
+
+</details>
+
+```powershell
+./release-tools/scripts/Invoke-ReleaseRag.ps1 -CandidateDirectory $compact `
+    -RestoreRoot $scratch -SourceDirectory $source -PlanFile $plan -VerdictFile $verdict
+```
+
+The launcher creates a fresh restored candidate and a sibling restore receipt. Keep the compact candidate and receipt for repeatable audit. The release catalog and the published dossier keep their existing inventory contract. [Launcher tests](../../atf-tests/tools/compact-report-rag-launcher.test.mjs)
+
 ## Qualification sequence
 
 1. The shared root runner validates the checkout, temp/evidence roots, changed owners and pinned source inputs before tool capability probes, run-directory creation or staging.

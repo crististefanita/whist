@@ -21,10 +21,10 @@ The table tracks remaining acceptance in score order. The iOS criteria are defer
 | ID | Priority | Score | Closure criterion |
 |---|---:|---:|---|
 | WEB-07 | P1 | 92 | Extend settings, Achievements, Play again and reopening checks to enlarged text in RO/EN on the same APK–Chrome device. [Register](ATF_Platform.md#qualification-on-the-same-device) |
-| AI-01 | P1 | 91 | Calibrate Hard on independently recorded play and qualify the remaining opponent policies. Confirm strategic strength on reserved independent deals with representative opponents. [Register](ATF_Ai.md#levels-and-qualification-limits) |
 | WEB-16 | P1 | 90 | Extend the same-device APK–Chrome comparison and its widget diagnostics to compact and enlarged-text profiles. [Register](ATF_Platform.md#web-16-responsive-game-surface-and-menu-typography) |
 | AND-03 | P1 | 89 | Qualify API 37 system navigation, resumption, enlarged text and memory on an identified device. [Register](ATF_Android.md#native-acceptance-on-android-17) |
 | UI-01 | P1 | 86 | Qualify the remaining standard layouts of the shared card interface in Whist, including anchors, rounding and card readability. [Register](ATF_Platform.md#shared-card-interface) |
+| AI-01 | P1 | 50 | Calibrate Hard on independently recorded play and qualify the remaining opponent policies. Confirm strategic strength on reserved independent deals with representative opponents. [Register](ATF_Ai.md#levels-and-qualification-limits) |
 | IOS-01 | P2 | 1 | Qualify remaining paired surfaces, intermediate animation and the initial viewport of dense hands on iOS and Android. [Register](ATF_iOS.md#ios-presentation-parity) |
 | IOS-02 | P2 | 1 | Qualify the remaining functional and rendering pairs, preserving named observation roles and the provenance of reused evidence. [Register](ATF_iOS.md#ios-conformance-parity) |
 

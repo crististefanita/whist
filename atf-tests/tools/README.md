@@ -45,6 +45,18 @@ node atf-tests/tools/record-release-integrity.mjs
 
 `--project <root>` and `--version <version>` allow an explicit root and edition. The tool does not perform tests and does not promote qualification; [Java verifier](../src/test/java/atf/tests/governance/documentation/release/integrity/ReleaseIntegrity.java) checks bytes and JUnit outcomes separately. [Manifest components](../src/test/java/atf/tests/governance/documentation/release/integrity/ManifestIntegrityComponentTest.java) exercise the actual launcher on temporary files, including paths with spaces and diacritics.
 
+<a id="compact-report-store"></a>
+
+## Compact report storage
+
+Use the [compact store](compact-report-store.mjs) to retain a sealed candidate in an external dossier. Pack to a fresh directory. The store keeps the original manifest and one copy of each identical Extent observation text body per SHA-256 across the candidate's HTML reports.
+
+```powershell
+node ./atf-tests/tools/compact-report-store.mjs pack --candidate $candidate --output $compact
+```
+
+The [RAG launcher](../../release-tools/scripts/README.md#compact-candidate-handoff) restores and verifies the canonical files before admission. [Storage tests](compact-report-store.test.mjs)
+
 ## Candidate RAG evaluation
 
 The [selector](plan-release-tests.mjs) compares the pinned inventory with the last relevant published source in the catalog. It generates the selection plan and required E2E groups before the build; the [evaluator](evaluate-release-rag.mjs) recomputes selection and reconciles the plan, manifest, payload and APK snapshot. [Selection command](../../docs/testing/execution/ATF_ReleaseEvidence.md#selection-of-diff-tests)
