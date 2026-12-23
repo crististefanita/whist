@@ -2735,6 +2735,7 @@ testChanges:
   - id: WHIST-FINAL-RELEASE-GOVERNANCE-EN
     status: ACTIVE
     base: ec3aeab8aa5513ad64a37a2ff5327e408dede99c
+    allowDelete: true
     expires: 2027-01-20
     reason: Verify package ownership, centralized coverage, native viewport bounds, and the original bytes of retained reports.
     proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfSourceQualityGovernanceTest#sourcesRespectPackagePathsImportsAndProductionBoundaries,ReleaseIntegrityGovernanceTest,ReleaseCommitEvidenceComponentTest,MavenCoverageProfileComponentTest,TestChangeDomainComponentTest,AndroidUiDriverComponentTest,ReleasePresentationGovernanceTest#everyHandoffKeepsSchematicNotesBoundToItsActualStateAndAsset,DocumentationReadmeStructureGovernanceTest#ownerDocumentsKeepAReadableStableShape,TestingStrategyGovernanceTest#oneStrategyOwnerServesAllReleasesAndGenericTestingGuides -Dsurefire.failIfNoSpecifiedTests=false test'
@@ -2764,6 +2765,7 @@ testChanges:
   - id: WHIST-FINAL-RELEASE-GOVERNANCE-RO
     status: ACTIVE
     base: 7ed287f9c76a0923dac0732203436201e23b8937
+    allowDelete: true
     expires: 2027-01-20
     reason: Verify package ownership, centralized coverage, native viewport bounds, and the original bytes of retained reports.
     proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfSourceQualityGovernanceTest#sourcesRespectPackagePathsImportsAndProductionBoundaries,ReleaseIntegrityGovernanceTest,ReleaseCommitEvidenceComponentTest,MavenCoverageProfileComponentTest,TestChangeDomainComponentTest,AndroidUiDriverComponentTest,ReleasePresentationGovernanceTest#everyHandoffKeepsSchematicNotesBoundToItsActualStateAndAsset,DocumentationReadmeStructureGovernanceTest#ownerDocumentsKeepAReadableStableShape,TestingStrategyGovernanceTest#oneStrategyOwnerServesAllReleasesAndGenericTestingGuides -Dsurefire.failIfNoSpecifiedTests=false test'
