@@ -2807,7 +2807,7 @@ Licitația și jocul observă rădăcina montată a mesei. Testul verifică leg�
 testChanges:
   - id: WHIST-MOUNTED-BINDINGS-EN
     status: ACTIVE
-    base: 3643840fc6e3bd0800ef25f89e3ae29500758c78
+    base: ec3aeab8aa5513ad64a37a2ff5327e408dede99c
     expires: 2027-01-20
     reason: Require the mounted observation root for both bidding and play, preserving the binding failure checks.
     proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=WhistBindingComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
@@ -2820,7 +2820,7 @@ testChanges:
       - atf-ui-browser/tests/whist-native-bindings.test.mjs
   - id: WHIST-MOUNTED-BINDINGS-RO
     status: ACTIVE
-    base: aa49b3c2d6872c2e067a1a1299d2b22bfda1363c
+    base: 7ed287f9c76a0923dac0732203436201e23b8937
     expires: 2027-01-20
     reason: Require the mounted observation root for both bidding and play, preserving the binding failure checks.
     proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=WhistBindingComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
