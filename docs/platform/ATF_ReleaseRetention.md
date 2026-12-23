@@ -160,6 +160,19 @@ A changed manifest invalidates its observation even when the APK is unchanged. T
 - Verify the exact sealed inventory on disk and in the published Git dossier. Check `release-validation.json` separately and match each remaining file to its declared path and SHA-256.
 - Remove draft or audit-only files from the published dossier, including an inherited `release-notes.template.md`. Preserve the original audit commit and its evidence link.
 
+<a id="compact-published-evidence"></a>
+
+## Compact published evidence
+
+| Evidence | Storage and recovery |
+|---|---|
+| Extent observations | The published dossier keeps one copy of each identical text body per SHA-256. A small HTML page at the original report path links to the offline restore command. |
+| Original and inherited invocations | A shared inventory references exact member bytes in the dossier or a single stored body per SHA-256. Restore the sealed sets into external staging when needed for replay. |
+| Attempts and recovery | Retain every file declared by the manifest or recovery receipt. Keep unsealed test attempts and useful diagnostics in external staging. |
+| Historical releases | Audit the original representations, including existing invocation archives, at their pinned commits. |
+
+The file paths, sizes and digests in the manifest describe the original evidence. The offline audit restores those bytes from the compact form and checks the physical inventory against its index. [Publication and restoration commands](../../release-tools/scripts/README.md#compact-publication)
+
 <a id="offline-retained-release-audit"></a>
 
 ## Offline audit of a retained release

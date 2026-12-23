@@ -281,11 +281,11 @@ The initial profile covers ledger and review metadata plus empty-line-only corre
 
 ## Reuse published documentation observations
 
-The published component archive contains the original checkpoint, captures, execution receipt and Extent report. Check the archive against the published manifest before extracting it into an external workspace.
+Published component evidence includes the original checkpoint, captures, execution receipt and Extent report. Restore the original and inherited trees to a fresh external workspace before reviewing their invocations.
 
 ```mermaid
 flowchart LR
-    ORIGINAL["Published originals"] -->|verify hashes| REVIEW["Reviewed source and catalog"]
+    ORIGINAL["Published invocation evidence"] -->|verify and restore| REVIEW["Reviewed source and catalog"]
     REVIEW -->|unchanged dependencies| CARRY["Carry original PASS"]
     REVIEW -->|affected or failed| RUN["Execute selected JUnit IDs"]
     CARRY -->|adds original comparisons| EXTENT["Canonical Extent"]
@@ -298,10 +298,18 @@ flowchart LR
 
 - The reviewed profile binds both catalogs, the original checkpoint and report, and the complete candidate source inventory. The profile and bilingual seal are excluded from the source digest to avoid self-reference. Their own hashes remain in the source inventory.
 - The profile lists the reviewed fixture owners and methods. A changed observer, a failed invocation or a method outside the review requires execution.
-- Supply the extracted archive through `-RepairFrom` and the qualified baseline through `-RepairSourceRoot`. For the reviewed catalog, an invalid documentation checkpoint or review stops the repair before JUnit executes.
+- Supply the restored collection through `-RepairFrom` and the qualified baseline through `-RepairSourceRoot`. For the reviewed catalog, an invalid documentation checkpoint or review stops the repair before JUnit executes.
 - The report links the original and retry attempts. RAG recomputes the decision for each JUnit ID from its original outcome and the sealed review.
 
 </details>
+
+For a compact publication, [restore the published dossier](../../../atf-tests/tools/README.md#published-report-store) to `$CanonicalDossier`, then restore its invocation evidence to `$RepairOrigins`.
+
+```powershell
+node atf-tests/tools/invocation-body-store.mjs restore --candidate $CanonicalDossier --output $RepairOrigins
+```
+
+The [invocation restorer](../../../atf-tests/tools/invocation-body-store.mjs) verifies hashes and scope before exposing the sealed trees under `originals/` and `inherited/`. For a legacy edition, verify the archive hashes against the published manifest before extracting the same trees.
 
 <a id="review-the-unresolved-methods-before-junit"></a>
 
@@ -317,11 +325,11 @@ The [review profile](../../../config/atf-catalog-repair-profile.json) names the 
 
 A directory selector covers additions and removals. The dossier records the affected paths beside each decision, so the review can finish before JUnit starts.
 
-- Run the [published invocation planner](../../../atf-tests/tools/plan-published-repair.mjs) with current source and catalog inventories, the two extracted archives and an external output directory.
+- Run the [published invocation planner](../../../atf-tests/tools/plan-published-repair.mjs) with current source and catalog inventories, the two restored trees and an external output directory.
 - Review each invocation decision before adopting the proposed profile.
 
 - A carried collection keeps its original fingerprints.
-- The profile identifies the archive that owns its checkpoint.
+- The profile identifies the published tree that owns its checkpoint.
 - A Governance Kit transition requires both edition receipts and exact JAR and POM hashes.
 - Other library changes block this repair.
 
@@ -375,12 +383,14 @@ A missing capture, foreign file diff or unreviewed source profile selects the fu
 | Shared fixture, launcher, Java declaration or Reporting package | Select the methods that read those inputs. |
 | Prior FAIL or missing original | Execute the affected invocation under the existing recovery rules. |
 
+Run the standalone review when the baseline's `originals` seal lists `atf-tests-orchestration`. The published invocation planner also reviews the inherited tree.
+
 ```powershell
 node atf-tests/tools/corpus-invocation-scope.mjs --published $BaselineVersion `
-  $ExtractedOriginals $CandidateSourceInputs $CandidateCatalogInputs
+  (Join-Path $RepairOrigins 'originals') $CandidateSourceInputs $CandidateCatalogInputs
 ```
 
-Merge `review.rules` into `publishedGroups.atf-tests-orchestration.rules` only when both reviews bind the same candidate and original. Keep `decisions` in the qualification evidence. The [review command](../../../atf-tests/tools/corpus-invocation-scope.mjs) checks the published archive seal, checkpoint, HTML, provenance and exact JUnit method IDs.
+Merge `review.rules` into `publishedGroups.atf-tests-orchestration.rules` only when both reviews bind the same candidate and original. Keep `decisions` in the qualification evidence. The [review command](../../../atf-tests/tools/corpus-invocation-scope.mjs) checks the published invocation seal, checkpoint, HTML, provenance and exact JUnit method IDs.
 
 <a id="reviewed-draft-correction"></a>
 

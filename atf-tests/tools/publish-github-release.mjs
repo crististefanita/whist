@@ -2,12 +2,14 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
-import {digest, strictJson} from './evaluate-release-rag.mjs';
+import {digest, regularFile, strictJson} from './evaluate-release-rag.mjs';
 import {evidenceFreshness, observationDeadline} from './release-evidence-freshness.mjs';
 import {githubReleaseApi, githubId, gitCommit} from './github-release-api.mjs';
 import {catalogVersions, expectedEdition} from './github-release-retention.mjs';
 import {loadPublication, publicationJournalName, sameBytes, withPublicationJournal} from './github-release-journal.mjs';
 import {verifyPublicationAudit} from './publication-audit.mjs';
+import {packPublishedReportStore, verifyPublishedReportStore} from './compact-report-store.mjs';
+import {verifyInvocationBodyStore} from './invocation-body-store.mjs';
 
 const downloadPrefix = repository => 'https://github.com/' + repository + '/releases/download/';
 
@@ -278,21 +280,67 @@ function within(root, target) {
   return relative === '' || (!path.isAbsolute(relative) && relative !== '..' && !relative.startsWith('..' + path.sep));
 }
 
+async function verifyPublicationBodies(manifest, read) {
+  const rows = new Map(manifest.integrity.files.map(row => [row.path, row]));
+  const invocations = ['originals', 'inherited'].map(set => `reports/component/invocation-${set}`);
+  if (invocations.some(name => rows.has(name + '.tar.gz'))) throw Error('GITHUB_COMPACT_INVOCATION_ARCHIVE');
+  const store = await verifyInvocationBodyStore({files: rows.keys(), read: async relative => {
+    const row = rows.get(relative);
+    if (!row) throw Error('GITHUB_CANDIDATE_HASH: ' + relative);
+    const bytes = await read(relative);
+    if (!sameBytes(bytes, {size: row.bytes, sha256: row.sha256})) throw Error('GITHUB_CANDIDATE_HASH: ' + relative);
+    return bytes;
+  }});
+  if (!store && invocations.some(name => rows.has(name + '.json'))) throw Error('GITHUB_COMPACT_INVOCATION_STORE');
+}
+
+export async function prepareCompactGithubPublication(projectArg, candidateArg, verdictArg, outputArg) {
+  const [project, candidate, verdictFile] = await Promise.all([projectArg, candidateArg, verdictArg].map(file => fs.realpath(file)));
+  const requested = path.resolve(outputArg);
+  const output = path.join(await fs.realpath(path.dirname(requested)), path.basename(requested));
+  if ([project, candidate, verdictFile].some(input => within(input, output))) throw Error('OUTPUT_MUST_BE_OUTSIDE_INPUTS');
+  const {identity, manifest} = await loadPublication(candidate, verdictFile);
+  await verifyPublicationBodies(manifest, async name => fs.readFile(await regularFile(candidate, name)));
+  return packPublishedReportStore(candidate, output, {expectedManifestSha256: identity.manifestSha256});
+}
+
+export async function loadGithubPublication(project, candidateDir, verdictFile, {allowLegacyArchives = false} = {}) {
+  const candidate = await loadPublication(candidateDir, verdictFile);
+  const compact = await fs.lstat(path.join(candidateDir, 'reports', 'compact')).catch(error => {
+    if (error.code !== 'ENOENT') throw error;
+  });
+  if (compact) {
+    const storage = await verifyPublishedReportStore(candidateDir);
+    if (storage.manifestSha256 !== candidate.identity.manifestSha256) throw Error('GITHUB_QUALIFICATION_MISMATCH');
+    await verifyPublicationBodies(candidate.manifest, storage.read);
+  } else if (!allowLegacyArchives) {
+    await verifyPublicationBodies(candidate.manifest, async name => fs.readFile(await regularFile(candidateDir, name)));
+  }
+  verifyPublicationAudit(project, candidate);
+  return candidate;
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
     if (process.argv[2] === 'push-refs') {
       if (process.argv.length !== 5) throw Error('Use: node publish-github-release.mjs push-refs <project> <ref-plan-json>');
       console.log(JSON.stringify(await pushReleaseRefs(process.argv[3], process.argv[4])));
     } else {
-      if (process.argv.length !== 7) throw Error('Use: node publish-github-release.mjs <publish|verify-rotation> <project> <qualified-candidate> <verdict-json> <external-journal-dir>');
-      const [mode, projectArg, candidateArg, verdictArg, journalArg] = process.argv.slice(2);
-      const [project, candidateDir, verdictFile, journalDir] = await Promise.all(
-        [projectArg, candidateArg, verdictArg, journalArg].map(file => fs.realpath(file)));
-      if (within(project, journalDir) || within(candidateDir, journalDir)
-          || path.join(journalDir, publicationJournalName) === verdictFile) throw Error('OUTPUT_MUST_BE_OUTSIDE_INPUTS');
-      const candidate = await loadPublication(candidateDir, verdictFile);
-      verifyPublicationAudit(project, candidate);
-      const result = await runGithubPublication({mode, candidate, journalDir, token: process.env.GH_TOKEN || process.env.GITHUB_TOKEN});
+      const [mode, projectArg, candidateArg, verdictArg, outputArg] = process.argv.slice(2);
+      if (process.argv.length !== 7 || !['prepare-compact', 'publish', 'verify-rotation'].includes(mode)) {
+        throw Error('Use: node publish-github-release.mjs <prepare-compact|publish|verify-rotation> <project> <qualified-candidate> <verdict-json> <new-compact-directory|external-journal-dir>');
+      }
+      let result;
+      if (mode === 'prepare-compact') {
+        result = await prepareCompactGithubPublication(projectArg, candidateArg, verdictArg, outputArg);
+      } else {
+        const [project, candidateDir, verdictFile, journalDir] = await Promise.all(
+          [projectArg, candidateArg, verdictArg, outputArg].map(file => fs.realpath(file)));
+        if (within(project, journalDir) || within(candidateDir, journalDir)
+            || path.join(journalDir, publicationJournalName) === verdictFile) throw Error('OUTPUT_MUST_BE_OUTSIDE_INPUTS');
+        const candidate = await loadGithubPublication(project, candidateDir, verdictFile, {allowLegacyArchives: mode === 'verify-rotation'});
+        result = await runGithubPublication({mode, candidate, journalDir, token: process.env.GH_TOKEN || process.env.GITHUB_TOKEN});
+      }
       console.log(JSON.stringify(result, null, 2));
     }
   } catch (error) {

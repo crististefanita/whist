@@ -2600,3 +2600,72 @@ testChanges:
 ```
 
 </details>
+
+## Compact RAG publication
+
+[Publication qualification](../../artifacts/qualification/component-compact-report/README.md) records the sealed report, the restored invocations and the historical conversion trial.
+
+<details>
+<summary><strong>Test declarations bound to reviewed baselines</strong></summary>
+
+```yaml
+testChanges:
+  - id: WHIST-COMPACT-RAG-PUBLICATION-EN
+    status: ACTIVE
+    base: 37ccc46c353179c446f0a745888a1c99e98495d1
+    expires: 2027-01-20
+    reason: Qualify compact release publication and offline restoration against the original sealed manifest.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ReleasePublicationSealComponentTest,ComponentEvidenceScopeComponentTest#githubPublicationResumesByIdAndVerifiesDownloadsBeforeRotation,ReleaseCommitEvidenceComponentTest,ReleaseIntegrityGovernanceTest,ReleaseEvidenceRetentionGovernanceTest,ReleaseSuiteReportingGovernanceTest,ReleaseToolsScriptBoundaryComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.governance.documentation.release.rag.scope.ReleasePublicationSealComponentTest#compactPublicationPreservesOfflineEvidence
+      negative:
+        - atf.tests.governance.documentation.release.rag.scope.ReleasePublicationSealComponentTest#publicationSealsTheManifestBeforeObservingGithub
+    paths:
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/PublishedReleasePayload.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseEvidenceRetentionGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseIntegrityGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidence.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/ComponentEvidenceScopeComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/ReleasePublicationSealComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/reporting/ReleaseSuiteReportingGovernanceTest.java
+      - atf-tests/tools/compact-publication.test.mjs
+      - atf-tests/tools/compact-report-store.test.mjs
+      - atf-tests/tools/invocation-body-store.test.mjs
+      - atf-tests/tools/local-release-sync.test.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - release-tools/scripts/Invoke-ReleaseRag.ps1
+      - release-tools/scripts/Publish-GithubRelease.ps1
+      - release-tools/scripts/README.md
+  - id: WHIST-COMPACT-RAG-PUBLICATION-RO
+    status: ACTIVE
+    base: 548484fe3dfb964c3f5b210f1be6f8926f56341a
+    expires: 2027-01-20
+    reason: Qualify compact release publication and offline restoration against the original sealed manifest.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ReleasePublicationSealComponentTest,ComponentEvidenceScopeComponentTest#githubPublicationResumesByIdAndVerifiesDownloadsBeforeRotation,ReleaseCommitEvidenceComponentTest,ReleaseIntegrityGovernanceTest,ReleaseEvidenceRetentionGovernanceTest,ReleaseSuiteReportingGovernanceTest,ReleaseToolsScriptBoundaryComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.governance.documentation.release.rag.scope.ReleasePublicationSealComponentTest#compactPublicationPreservesOfflineEvidence
+      negative:
+        - atf.tests.governance.documentation.release.rag.scope.ReleasePublicationSealComponentTest#publicationSealsTheManifestBeforeObservingGithub
+    paths:
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/PublishedReleasePayload.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseEvidenceRetentionGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseIntegrityGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidence.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/ComponentEvidenceScopeComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/ReleasePublicationSealComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/reporting/ReleaseSuiteReportingGovernanceTest.java
+      - atf-tests/tools/compact-publication.test.mjs
+      - atf-tests/tools/compact-report-store.test.mjs
+      - atf-tests/tools/invocation-body-store.test.mjs
+      - atf-tests/tools/local-release-sync.test.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - release-tools/scripts/Invoke-ReleaseRag.ps1
+      - release-tools/scripts/Publish-GithubRelease.ps1
+      - release-tools/scripts/README.md
+```
+
+</details>

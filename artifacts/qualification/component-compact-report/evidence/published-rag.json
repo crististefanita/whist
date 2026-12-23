@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "kind": "ATF_COMPACT_PUBLICATION_QUALIFICATION",
+  "status": "PASS",
+  "sourceRef": "37ccc46c353179c446f0a745888a1c99e98495d1",
+  "scope": "RETAINED_EVIDENCE_ONLY",
+  "network": "GIT_PROTOCOLS_DISABLED",
+  "samples": [
+    {
+      "version": "0.34.0",
+      "manifestSha256": "2cd80eb7d4eb1cb86f83901f4eecf1575a5725e5f59895b4fa2802b1d107f295",
+      "offlineFiles": 221,
+      "reports": {
+        "pooled": 40,
+        "references": 20962,
+        "uniqueBodies": 12486,
+        "canonicalDossierBytes": 283110489,
+        "compactDossierBytes": 258042510
+      },
+      "invocations": {
+        "exactMembers": 1239,
+        "legacyArchiveBytes": 33459600,
+        "compactStoreBytes": 5393537,
+        "sharedCandidateMembers": 49
+      }
+    },
+    {
+      "version": "0.33.8",
+      "manifestSha256": "f358c3cc1729f499590c6ab8659c5d4732634f71a1c41bf6172f5845ded02a72",
+      "offlineFiles": 167,
+      "reports": {
+        "pooled": 32,
+        "references": 20930,
+        "uniqueBodies": 12372,
+        "canonicalDossierBytes": 253763516,
+        "compactDossierBytes": 228654203
+      },
+      "invocations": {
+        "exactMembers": 1235,
+        "legacyArchiveBytes": 33301656,
+        "compactStoreBytes": 5381924,
+        "sharedCandidateMembers": 45
+      }
+    }
+  ],
+  "admission": {
+    "stage": "admit-evidence",
+    "version": "0.34.0",
+    "files": 221,
+    "manifestSha256": "2cd80eb7d4eb1cb86f83901f4eecf1575a5725e5f59895b4fa2802b1d107f295"
+  },
+  "flow": {
+    "id": "signed-release-auto-game",
+    "canonicalReportSha256": "ebdaf7592e7593a7c8c4a5633abcb62796fa3782d04a296fe85c6631b8db346a"
+  },
+  "historicalReportProjection": {
+    "newGitObjectBytes": 84770371,
+    "checkoutSavedBytes": 50177292,
+    "applied": false
+  },
+  "combinedProjection": {
+    "version": "0.34.0",
+    "status": "PASS",
+    "scope": "ISOLATED_STORAGE_TRIAL",
+    "fixtureManifestSha256": "7e8897e47ebeeccc05b69299eb9adca305f2f4c946c3a42a112179ac209264e3",
+    "verifiedFiles": 1410,
+    "canonicalBytes": 283110489,
+    "physicalBytes": 230264630,
+    "invocations": {
+      "sets": [
+        "inherited",
+        "originals"
+      ],
+      "members": 1239,
+      "uniqueBodies": 1190,
+      "reusedMembers": 49,
+      "storedBytes": 4863362
+    }
+  }
+}

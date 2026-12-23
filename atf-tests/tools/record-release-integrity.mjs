@@ -12,6 +12,10 @@ export async function recordIntegrity(project, version) {
   if (await fs.realpath(folder) !== folder) throw Error('Release directory must have its canonical location');
   const manifest = path.join(folder, 'release-validation.json'), original = await fs.readFile(manifest);
   const value = JSON.parse(original);
+  const compact = await fs.lstat(path.join(folder, 'reports', 'compact')).catch(error => {
+    if (error.code !== 'ENOENT') throw error;
+  });
+  if (compact) throw Error('RELEASE_INTEGRITY_RESTORE_COMPACT_FIRST');
   if (value.release?.versionName !== version) throw Error('Release identity differs');
   const hash = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
   async function inventory() {

@@ -39,7 +39,7 @@ The [test strategy](../docs/testing/README.md) applies to every edition. This do
 
 [Offline audit of a retained release](../docs/platform/ATF_ReleaseRetention.md#offline-retained-release-audit) verifies the archived dossier and resolves a named Android flow to its original selector and report.
 
-The `reports/component/` directory retains compressed invocation evidence with each Android edition. `invocation-originals.tar.gz` contains evidence produced for that edition. `invocation-inherited.tar.gz` contains source snapshots and reports used to substantiate carried invocations.
+New dossiers keep invocation evidence under `reports/component/` in a shared body store. Historical dossiers retain the `invocation-originals.tar.gz` and `invocation-inherited.tar.gz` named by their manifests. [Storage and recovery](../docs/platform/ATF_ReleaseRetention.md#compact-published-evidence)
 
 ## Library adoption
 

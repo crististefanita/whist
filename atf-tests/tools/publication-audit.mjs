@@ -1,5 +1,7 @@
 import {digest} from './source-input-identity.mjs';
-import {artifactCatalogPath, assertAncestor, catalogPrefix, gitBlob, legacyCatalogPath} from './git-snapshot-blobs.mjs';
+import {artifactCatalogPath, assertAncestor, catalogPrefix, gitBlob, legacyCatalogPath, trackedEntries} from './git-snapshot-blobs.mjs';
+import {isPublishedReportStore} from './compact-report-store.mjs';
+import {openReleaseGitPayload} from './release-git-payload.mjs';
 
 /** Read-only admission, before journal creation or any GitHub mutation. */
 export function verifyPublicationAudit(repository, {identity, manifest, notes}) {
@@ -15,16 +17,22 @@ export function verifyPublicationAudit(repository, {identity, manifest, notes}) 
   if (url.origin !== 'https://github.com' || url.username || url.password || url.search || url.hash
       || !/^[a-f0-9]{40}$/.test(commit) || url.pathname !== expectedPrefix + commit + '/' + prefix + 'reports/README.md')
     throw Error('GITHUB_AUDIT_LINK');
-  const read = name => {
+  const raw = name => {
     try { return gitBlob(repository, commit, prefix + name); }
     catch (cause) { throw new Error('GITHUB_AUDIT_BLOB: ' + name, {cause}); }
   };
-  const pinned = JSON.parse(read('release-validation.json'));
+  const pinned = JSON.parse(raw('release-validation.json'));
   if (!['QUALIFIED', 'PUBLISHED'].includes(pinned.publication?.state) || pinned.qualification?.state !== 'PASS'
       || pinned.source?.sourceCommit !== identity.commit || pinned.release?.versionName !== version
       || pinned.release.apkSha256 !== manifest.release.apkSha256 || pinned.release.apkBytes !== manifest.release.apkBytes)
     throw Error('GITHUB_AUDIT_SOURCE');
   assertAncestor(repository, identity.commit, commit);
+  let read = raw;
+  const reportEntries = trackedEntries(repository, commit, prefix + 'reports/');
+  if (isPublishedReportStore([...reportEntries.keys()].map(name => name.slice(prefix.length)))) {
+    try { read = openReleaseGitPayload(repository, commit, prefix, pinned.integrity?.files, 'GITHUB_AUDIT_PAYLOAD').read; }
+    catch (cause) { throw new Error('GITHUB_AUDIT_PAYLOAD: ' + cause.message, {cause}); }
+  }
   const report = manifest.qualification?.auditedGroups?.['atf-tests']?.report;
   if (typeof report !== 'string' || !report.startsWith('reports/') || report.includes('..') || report.includes('\\')
       || pinned.qualification?.auditedGroups?.['atf-tests']?.report !== report) throw Error('GITHUB_AUDIT_REPORT');

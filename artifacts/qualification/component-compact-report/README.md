@@ -20,3 +20,17 @@ The retained Whist 0.34.0 candidate reconstructed 40 HTML reports. The package s
 The RAG launcher admitted 221 restored files through its Java evidence gate against the original manifest. The instance preserves the original execution evidence and its owner.
 
 [Compact handoff receipt](evidence/rag-handoff.json) · [RAG launcher contract](../../../release-tools/scripts/README.md#compact-candidate-handoff)
+
+## Compact RAG publication
+
+| Retained sample | Files in offline audit | Invocations restored byte for byte | Checkout savings for report projection |
+|---|---:|---:|---:|
+| 0.34.0 | 221 | 1,239 | 25,067,979 B |
+| 0.33.8 | 167 | 1,235 | 25,109,313 B |
+
+- RAG's Java evidence gate admitted all 221 restored files for 0.34.0 against the original manifest. The offline Git audit reproduced the canonical AutoGame report.
+- The separate invocation projection would reduce both archive pairs by 55,985,795 B. The trial retained the original SHA-256 of every member.
+- The combined 0.34.0 trial verified 1,410 files offline, retained the same AutoGame report, and used 52,845,859 fewer bytes.
+- Projecting the retained reports added 84,770,371 B of Git objects in the isolated trial. The published historical dossiers therefore stay in their original representation.
+
+[Publication qualification receipt](evidence/published-rag.json) · [Storage and audit contract](../../../docs/platform/ATF_ReleaseRetention.md#compact-published-evidence)

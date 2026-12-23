@@ -57,6 +57,38 @@ node ./atf-tests/tools/compact-report-store.mjs pack --candidate $candidate --ou
 
 The [RAG launcher](../../release-tools/scripts/README.md#compact-candidate-handoff) restores and verifies the canonical files before admission. [Storage tests](compact-report-store.test.mjs)
 
+<a id="published-report-store"></a>
+
+## Published report storage and offline audit
+
+| Step | Verified output |
+|---|---|
+| `prepare-compact` | External projection of a `PREPARED` dossier and its exact `READY_FOR_HUMAN_REVIEW` manifest. The command runs offline. |
+| `pack-published` | Compact format of the sealed qualification audit or final edition for Git staging in `artifacts/<version>/`. |
+| `audit-retained-release` | Verification of the logical inventory from a pinned Git ref, with the tagged source and optional signed-flow evidence. |
+| `restore-published` | Canonical files in a fresh external directory. The supplied manifest, file paths and SHA-256 values match exactly. |
+
+The published projection keeps `release-validation.json`, ordinary files, and HTML locators at their report links. `reports/compact/` holds the templates, index and a single pool with one copy per SHA-256 of each eligible observation body. Git audit reconstructs the original report bytes before checking the manifest. [Preparation and delivery adapter](../../release-tools/scripts/README.md#compact-publication) · [Publication tests](compact-publication.test.mjs)
+
+Run the [integrity recorder](record-release-integrity.mjs) on the canonical dossier before packing. After a publication-state or receipt change, record the final canonical integrity and pack that edition to a fresh directory.
+
+```powershell
+node ./atf-tests/tools/compact-report-store.mjs pack-published --candidate $sealedDossier --output $compactEdition
+node ./atf-tests/tools/audit-retained-release.mjs --repo . --ref origin/main --version $version --flow signed-release-smoke
+node ./atf-tests/tools/compact-report-store.mjs restore-published --store ./artifacts/$version --output $restored
+```
+
+- Seal the ordinary files. Pack the extracted sources and their receipts, stage the generated files under `reports/component/`, and refresh candidate integrity before RAG.
+- The body index reuses identical bytes already declared in the dossier and stores one copy of each remaining body. Historic archives remain readable in their original dossiers. [Invocation storage](invocation-body-store.mjs)
+
+```powershell
+node ./atf-tests/tools/invocation-body-store.mjs pack --candidate $candidate --output $invocationStore `
+    --originals $originals --originals-seal $originalsSeal
+node ./atf-tests/tools/invocation-body-store.mjs restore --candidate $restored --output $restoredInvocations
+```
+
+Use the paired `--inherited` and `--inherited-seal` options for inherited evidence. Restore invocation members from the canonical dossier with a new external output path.
+
 ## Candidate RAG evaluation
 
 The [selector](plan-release-tests.mjs) compares the pinned inventory with the last relevant published source in the catalog. It generates the selection plan and required E2E groups before the build; the [evaluator](evaluate-release-rag.mjs) recomputes selection and reconciles the plan, manifest, payload and APK snapshot. [Selection command](../../docs/testing/execution/ATF_ReleaseEvidence.md#selection-of-diff-tests)

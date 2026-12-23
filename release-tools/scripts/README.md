@@ -9,7 +9,7 @@ These scripts provide portable command entry points for release operations. They
 | `Invoke-ReleaseRag.ps1` | `atf-tests/tools/evaluate-release-rag.mjs` and `RagAdvisoryGate` | Verdict outside all inputs; human review only. |
 | `Invoke-ReleaseToolsJavaGate.ps1` | `release-tools` Java evidence, verdict and certificate gates | Maven build directory outside the checkout. A failed gate stops the caller. |
 | `Build-SignedReleaseApk.ps1` | Android Gradle application module | Builds from a pinned source directory; APK and checksum outside the checkout. |
-| `Publish-GithubRelease.ps1` | `atf-tests/tools/publish-github-release.mjs` | Journal outside project and candidate; credentials remain in the caller environment. |
+| `Publish-GithubRelease.ps1` | `atf-tests/tools/publish-github-release.mjs` | Fresh external compact dossier for preparation. The delivery modes use a separate external journal. |
 | `Verify-GithubReleaseDownload.ps1` | `atf-tests/tools/collect-github-release-retention.mjs` | New observation file outside the project. |
 | `Sync-LocalRelease.ps1` | `atf-tests/tools/verify-release-git-snapshot.mjs` | Receipt outside the repository; only verified published bytes are projected. |
 
@@ -41,7 +41,40 @@ flowchart LR
     -RestoreRoot $scratch -SourceDirectory $source -PlanFile $plan -VerdictFile $verdict
 ```
 
-The launcher creates a fresh restored candidate and a sibling restore receipt. Keep the compact candidate and receipt for repeatable audit. The release catalog and the published dossier keep their existing inventory contract. [Launcher tests](../../atf-tests/tools/compact-report-rag-launcher.test.mjs)
+The launcher creates a fresh restored candidate and a sibling restore receipt. Keep the compact candidate and receipt for repeatable audit. The manifest identifies the canonical files in both storage layouts. [Launcher tests](../../atf-tests/tools/compact-report-rag-launcher.test.mjs)
+
+<a id="compact-publication"></a>
+
+## Compact GitHub publication
+
+```mermaid
+flowchart LR
+    PREPARED["PREPARED and matching READY verdict"] -->|prepare-compact| STAGE["Compact external dossier"]
+    STAGE -->|publish| ASSETS["GitHub APK and checksum"]
+    PIN["Qualified audit commit"] -->|pinned evidence| ASSETS
+    ASSETS -->|seal distribution receipts| FINAL["Final canonical dossier"]
+    FINAL -->|pack-published| GIT["Edition in artifacts/"]
+    GIT -->|audit offline| VERIFY["Verified canonical evidence"]
+```
+
+<details>
+
+<summary><strong>Legend — preparation and delivery</strong></summary>
+
+- `prepare-compact` binds the verdict to the original manifest and verifies the complete dossier. It runs offline and writes a fresh external directory.
+- `publish` verifies the compact dossier and the pinned Git audit before opening its GitHub journal. `verify-rotation` repeats admission and checks both retained downloads.
+- Record integrity on the canonical dossier after adding final receipts and state, before packing and staging the compact edition in `artifacts/`. [Projection and offline audit commands](../../atf-tests/tools/README.md#published-report-store)
+
+</details>
+
+```powershell
+./release-tools/scripts/Publish-GithubRelease.ps1 -Mode prepare-compact `
+    -QualifiedCandidate $candidate -VerdictFile $verdict -CompactOutputDirectory $projection
+./release-tools/scripts/Publish-GithubRelease.ps1 -Mode publish `
+    -QualifiedCandidate $projection -VerdictFile $verdict -ExternalJournalDirectory $journal
+```
+
+Review the verdict before delivery. Pass `-Mode verify-rotation` with the same dossier, verdict and journal after the final edition is sealed on `main`. [Publication boundary](../../docs/platform/ATF_ReleaseRetention.md#compact-published-evidence)
 
 ## Qualification sequence
 
