@@ -6,7 +6,8 @@ import {readE2eEvidence} from './android-e2e-evidence.mjs';
 import {verifyNativeSourceDocument} from './android-e2e-provenance.mjs';
 import {assertAncestor, catalogPrefix, commitId, gitBlob, gitCatalogPath} from './git-snapshot-blobs.mjs';
 import {catalogVersions} from './github-release-retention.mjs';
-import {verifyReleaseGitPayload} from './release-git-payload.mjs';
+import {verifyInvocationBodyStore} from './invocation-body-store.mjs';
+import {openReleaseGitPayload} from './release-git-payload.mjs';
 import {digest} from './source-input-identity.mjs';
 
 export async function auditRetainedRelease({repository, reference, version, flow}) {
@@ -28,12 +29,13 @@ export async function auditRetainedRelease({repository, reference, version, flow
   if (sourceCommit !== manifest.source?.sourceCommit) throw Error('RETAINED_RELEASE_TAG:' + tag);
   assertAncestor(repository, sourceCommit, retainedCommit);
 
-  const declared = verifyReleaseGitPayload(repository, retainedCommit, root, manifest.integrity?.files, 'RETAINED_RELEASE_PAYLOAD');
+  const payload = openReleaseGitPayload(repository, retainedCommit, root, manifest.integrity?.files, 'RETAINED_RELEASE_PAYLOAD');
+  const {declared} = payload;
   const apk = declared.get(release.apkRelativePath);
   if (!apk || apk.sha256 !== release.apkSha256 || apk.bytes !== release.apkBytes) throw Error('RETAINED_RELEASE_APK');
   const read = relative => {
     if (!declared.has(relative)) throw Error('RETAINED_RELEASE_UNDECLARED:' + relative);
-    const bytes = gitBlob(repository, retainedCommit, root + relative);
+    const bytes = payload.read(relative);
     return {bytes, sha256: digest(bytes)};
   };
   const readDocument = relative => {
@@ -41,12 +43,16 @@ export async function auditRetainedRelease({repository, reference, version, flow
     return {...file, value: JSON.parse(file.bytes)};
   };
   verifyNativeSourceDocument(manifest, readDocument(manifest.source.inputManifest));
+  const invocationStore = await verifyInvocationBodyStore({
+    files: declared.keys(), read: payload.read, readMany: payload.readMany
+  });
 
   const e2e = manifest.qualification?.e2e;
   const groups = e2e?.status === 'PASS' ? e2e.groups : [];
   if (!Array.isArray(groups)) throw Error('RETAINED_RELEASE_E2E_GROUPS');
   const result = {status: 'PASS', scope: 'RETAINED_EVIDENCE_ONLY', version: selected, retainedCommit, sourceCommit,
     manifestSha256: digest(manifestBytes), verifiedFiles: declared.size, apk, androidFlows: groups};
+  if (invocationStore) result.invocationStore = invocationStore;
   if (flow === undefined) return result;
   if (!groups.includes(flow)) throw Error('RETAINED_RELEASE_UNKNOWN_FLOW:' + flow);
   const profile = e2e.executionProfile;

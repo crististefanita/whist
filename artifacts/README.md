@@ -39,7 +39,7 @@ Pregătirea, calificarea și publicarea urmează [procesul RAG](../docs/testing/
 
 [Auditul offline al unei versiuni păstrate](../docs/platform/ATF_ReleaseRetention.md#offline-retained-release-audit) verifică dosarul arhivat și găsește selectorul și raportul original al unui flux Android indicat.
 
-Directorul `reports/component/` păstrează dovezile de invocare comprimate în dosarul fiecărei ediții Android. `invocation-originals.tar.gz` conține dovezile produse pentru ediția respectivă. `invocation-inherited.tar.gz` conține snapshoturile de sursă și rapoartele care susțin invocările preluate.
+Dosarele noi păstrează dovezile de invocare sub `reports/component/`, într-un depozit comun. Dosarele istorice păstrează arhivele `invocation-originals.tar.gz` și `invocation-inherited.tar.gz` declarate în manifeste. [Stocare și recuperare](../docs/platform/ATF_ReleaseRetention.md#compact-published-evidence)
 
 ## Adoptarea bibliotecilor
 

@@ -31,4 +31,14 @@ class ReleasePublicationSealComponentTest {
                         && output.contains("cleanup refuses a stale verdict or changed published report"),
                 "This single reconstruction owner retains the existing source and published-payload regressions");
     }
+
+    @Test void compactPublicationPreservesOfflineEvidence() throws Exception {
+        String reports = runContracts("compact-report-store.test.mjs");
+        String invocations = runContracts("invocation-body-store.test.mjs");
+        String delivery = runContracts("local-release-sync.test.mjs");
+        AuditedAssertions.assertTrue(reports.contains("offline")
+                        && invocations.contains("normal invocation store shares identical bodies across both sets")
+                        && delivery.contains("a compact published candidate synchronizes canonical files"),
+                "Report restoration, shared invocation storage and the local delivery projection preserve sealed bytes");
+    }
 }

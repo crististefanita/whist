@@ -21,6 +21,8 @@ $plan = (Resolve-Path -LiteralPath $PlanFile).Path
 $output = Assert-ReleaseToolsExternalPath $VerdictFile @($root, $candidate, $source, $plan, $GithubRetentionFile)
 $outputParent = Split-Path -Parent $output
 if (-not (Test-Path -LiteralPath $outputParent -PathType Container)) { throw 'RAG_VERDICT_PARENT_MISSING' }
+$publishedReports = Test-Path -LiteralPath (Join-Path $candidate 'reports/compact')
+if ($publishedReports -and !$RestoreRoot) { throw 'RAG_PUBLISHED_REPORT_RESTORE_ROOT_REQUIRED' }
 if ($RestoreRoot) {
     $restoreParent = Assert-ReleaseToolsExternalPath $RestoreRoot @($root, $candidate, $source, $plan, $output, $GithubRetentionFile)
     if (-not (Test-Path -LiteralPath $restoreParent -PathType Container)) { throw 'RAG_RESTORE_ROOT_MISSING' }
@@ -29,7 +31,8 @@ if ($RestoreRoot) {
     $restored = Join-Path $restoreParent ('rag-candidate-' + [guid]::NewGuid().ToString('N'))
     $node = Get-Command node -ErrorAction Stop
     $codec = Join-Path $root 'atf-tests/tools/compact-report-store.mjs'
-    $result = & $node.Source $codec restore --store $candidate --output $restored
+    $restoreMode = if ($publishedReports) { 'restore-published' } else { 'restore' }
+    $result = & $node.Source $codec $restoreMode --store $candidate --output $restored
     if ($LASTEXITCODE -ne 0) { throw "RAG_REPORT_RESTORE_FAILED:$LASTEXITCODE" }
     $json = $result -join "`n"
     $receipt = $json | ConvertFrom-Json

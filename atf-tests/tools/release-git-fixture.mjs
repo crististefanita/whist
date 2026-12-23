@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {digest, inputFingerprint, strictJson} from './evaluate-release-rag.mjs';
 
-export async function checkout(t, {mixed = false, sourceOnly = false, contentChanged = false, version = '0.21.4'} = {}) {
+export async function checkout(t, {mixed = false, sourceOnly = false, contentChanged = false, version = '0.21.4', reportHtml = '<html></html>'} = {}) {
   const fixture = await fs.mkdtemp(path.join(os.tmpdir(), 'release-git-'));
   t.after(() => fs.rm(fixture, {recursive: true, force: true}));
   const repository = path.join(fixture, 'repo'), qualifiedRoot = path.join(fixture, 'qualified');
@@ -32,7 +32,7 @@ export async function checkout(t, {mixed = false, sourceOnly = false, contentCha
   const apkName = 'WhistLab-' + version + '.apk', apk = 'APK fixture', checksum = digest(apk) + '  ' + apkName + '\n';
   const input = {sourceCommit, fingerprint: sourceFingerprint, files: rows};
   const releaseFiles = [[apkName, apk], [apkName + '.sha256', checksum], ['reports/apk-inputs.json', input],
-    ['reports/report.html', '<html></html>'], ['README.md', '# Edition'], ['reports/README.md', '# Audit']];
+    ['reports/report.html', reportHtml], ['README.md', '# Edition'], ['reports/README.md', '# Audit']];
   await write(path.join(repository, 'artifacts', 'index.json'), {
     schemaVersion: 2, currentVersion: version, versions: [version, '0.21.3']
   });

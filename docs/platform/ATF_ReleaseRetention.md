@@ -160,6 +160,19 @@ Un manifest schimbat invalidează observația sa chiar dacă APK-ul este neschim
 - Verifică inventarul sigilat exact pe disc și în dosarul publicat în Git. Verifică separat `release-validation.json` și compară fiecare fișier rămas cu calea declarată și hash-ul SHA-256.
 - Elimină fișierele de lucru și fișierele rezervate auditului din dosarul publicat, inclusiv un `release-notes.template.md` preluat din audit. Păstrează commitul original al auditului și linkul către dovezi.
 
+<a id="compact-published-evidence"></a>
+
+## Dovezi publicate compact
+
+| Dovadă | Stocare și recuperare |
+|---|---|
+| Observații Extent | Dosarul publicat păstrează o singură copie a fiecărui corp text identic per SHA-256. O pagină HTML mică la calea originală indică restaurarea offline. |
+| Invocări originale și preluate | Un inventar comun referă fișierele identice din dosar sau un singur corp stocat per SHA-256. Pentru reluare, restaurează seturile sigilate în directorul temporar extern. |
+| Încercări și recuperare | Păstrează fiecare fișier declarat de manifest sau de recipisa de recuperare. Lasă încercările de test nesigilate și diagnosticul util în zona temporară externă. |
+| Versiuni istorice | Auditează reprezentarea originală, inclusiv arhivele existente de invocări, la commiturile fixate. |
+
+Căile, dimensiunile și digesturile din manifest descriu dovezile originale. Auditul offline reface acei octeți din forma compactă și verifică inventarul fizic față de index. [Comenzile de publicare și restaurare](../../release-tools/scripts/README.md#compact-publication)
+
 <a id="offline-retained-release-audit"></a>
 
 ## Audit offline al unei versiuni păstrate

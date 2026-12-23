@@ -5,7 +5,9 @@ import path from 'node:path';
 import {test} from 'node:test';
 import {checkout} from './release-git-fixture.mjs';
 import {syncLocalRelease, verifyLocalRelease} from './local-release-sync.mjs';
+import {recordIntegrity} from './record-release-integrity.mjs';
 import {verifyGitSnapshot} from './verify-release-git-snapshot.mjs';
+import {packPublishedReportStore, publishedReportPoolPath} from './compact-report-store.mjs';
 
 test('materializes only the current published release and preserves bytes', async t => {
   const f = await checkout(t);
@@ -33,6 +35,32 @@ test('materializes only the current published release and preserves bytes', asyn
   await fs.writeFile(path.join(destination, '0.21.4', 'reports/report.html'), 'local notes');
   await assert.rejects(syncLocalRelease(options), /LOCAL_RELEASE_PAYLOAD_HASH/);
   assert.equal(await fs.readFile(path.join(destination, '0.21.4', 'reports/report.html'), 'utf8'), 'local notes');
+});
+
+test('a compact published candidate synchronizes canonical files and rejects an altered pool', async t => {
+  const reportHtml = '<html><pre class="json-code atf-observation-body" tabindex="0">Retained report</pre></html>';
+  const f = await checkout(t, {reportHtml});
+  const proof = await verifyGitSnapshot(f);
+  const stagingParent = path.dirname(f.repository);
+  const compact = path.join(stagingParent, 'compact');
+  await packPublishedReportStore(f.candidate, compact);
+  const preparationRoot = path.join(stagingParent, 'preparation');
+  const prepared = path.join(preparationRoot, 'artifacts', '0.21.4');
+  await fs.mkdir(path.dirname(prepared), {recursive: true});
+  await fs.rename(compact, prepared);
+  await assert.rejects(recordIntegrity(preparationRoot, '0.21.4'), /RELEASE_INTEGRITY_RESTORE_COMPACT_FIRST/);
+  assert.deepEqual(await fs.readFile(path.join(prepared, 'release-validation.json')),
+    await fs.readFile(path.join(f.candidate, 'release-validation.json')));
+  await fs.rename(prepared, compact);
+  const destination = path.join(stagingParent, 'artifacts');
+  const options = {...f, candidate: compact, proof, destination, stagingParent};
+  assert.equal((await syncLocalRelease(options)).status, 'SYNCED');
+  const report = path.join(destination, '0.21.4', 'reports/report.html');
+  assert.equal(await fs.readFile(report, 'utf8'), reportHtml);
+  assert.equal((await syncLocalRelease(options)).status, 'UNCHANGED');
+  await fs.writeFile(path.join(compact, publishedReportPoolPath), 'changed');
+  await assert.rejects(syncLocalRelease(options), /COMPACT_POOL/);
+  assert.equal(await fs.readFile(report, 'utf8'), reportHtml);
 });
 
 test('refuses unpublished proof, a modified candidate, and unknown local data', async t => {

@@ -281,11 +281,11 @@ Profilul inițial acoperă registrul, metadatele reviziei și numai adăugarea s
 
 ## Reutilizarea observațiilor publicate de documentație
 
-Arhiva de componente conține checkpointul, capturile, recipisa și raportul Extent. Verifică hash-ul arhivei în manifestul publicat înainte de extragerea într-un workspace extern.
+Dovezile publicate ale componentelor includ checkpointul, capturile, recipisa și raportul Extent. Restaurează arborii original și moștenit într-un director extern nou înainte de revizuirea invocărilor.
 
 ```mermaid
 flowchart LR
-    ORIGINAL["Originale publicate"] -->|verifică hashurile| REVIEW["Sursă și catalog revizuite"]
+    ORIGINAL["Dovezi publicate de invocare"] -->|verifică și restaurează| REVIEW["Sursă și catalog revizuite"]
     REVIEW -->|intrări identice| CARRY["Păstrează PASS original"]
     REVIEW -->|afectat sau eșuat| RUN["Execută ID-urile selectate"]
     CARRY -->|aduce comparațiile originale| EXTENT["Extent canonic"]
@@ -298,10 +298,18 @@ flowchart LR
 
 - Profilul leagă cele două cataloage, checkpointul și raportul original, precum și inventarul sursei candidatului. Hashurile profilului și sigiliului bilingv se păstrează în inventar.
 - Profilul indică fixture-urile și metodele revizuite. Un observator afectat, un FAIL sau o metodă fără revizie intră în execuție.
-- Transmite arhiva extrasă prin `-RepairFrom` și sursa calificată prin `-RepairSourceRoot`. Pentru catalogul revizuit, o dovadă de documentație invalidă oprește reluarea înainte de JUnit.
+- Transmite colecția restaurată prin `-RepairFrom` și sursa calificată prin `-RepairSourceRoot`. Pentru catalogul revizuit, o dovadă de documentație invalidă oprește reluarea înainte de JUnit.
 - Extent leagă originalul de reluare. RAG recalculează decizia pentru fiecare ID JUnit.
 
 </details>
+
+Pentru o ediție compactă, [restaurează dosarul publicat](../../../atf-tests/tools/README.md#published-report-store) în `$CanonicalDossier`, apoi restaurează dovezile de invocare în `$RepairOrigins`.
+
+```powershell
+node atf-tests/tools/invocation-body-store.mjs restore --candidate $CanonicalDossier --output $RepairOrigins
+```
+
+[Comanda de restaurare](../../../atf-tests/tools/invocation-body-store.mjs) verifică hash-urile și domeniul, apoi pune arborii sigilați la dispoziție în `originals/` și `inherited/`. Pentru o ediție veche, verifică hash-urile arhivelor în manifestul publicat înainte de extragerea acelorași arbori.
 
 <a id="review-the-unresolved-methods-before-junit"></a>
 
@@ -317,11 +325,11 @@ flowchart LR
 
 Un selector de director detectează adăugările și eliminările. Dosarul consemnează căile afectate lângă fiecare decizie, înainte de pornirea JUnit.
 
-- Rulează [planificatorul invocărilor publicate](../../../atf-tests/tools/plan-published-repair.mjs) cu inventarele sursei și catalogului, cele două arhive extrase și un director extern de ieșire.
+- Rulează [planificatorul invocărilor publicate](../../../atf-tests/tools/plan-published-repair.mjs) cu inventarele sursei și catalogului, cei doi arbori restaurați și un director extern de ieșire.
 - Revizuiește deciziile pe invocare înainte de a adopta profilul propus.
 
 - O colecție preluată își păstrează amprentele originale.
-- Profilul indică arhiva care deține checkpointul.
+- Profilul indică arborele publicat care deține checkpointul.
 - Trecerea Governance Kit cere recipisa ambelor ediții și hash-urile JAR/POM.
 - Alte schimbări de biblioteci blochează această reluare.
 
@@ -375,12 +383,14 @@ O captură lipsă, un diff străin sau un profil neverificat selectează suita c
 | Probă comună, lansator, declarație Java sau pachet Reporting | Selectează metodele care citesc aceste intrări. |
 | FAIL anterior sau original lipsă | Execută invocarea afectată după regulile de recuperare. |
 
+Rulează revizia separată când sigiliul `originals` al ediției de referință include `atf-tests-orchestration`. Planificatorul invocărilor publicate revizuiește și arborele moștenit.
+
 ```powershell
 node atf-tests/tools/corpus-invocation-scope.mjs --published $BaselineVersion `
-  $ExtractedOriginals $CandidateSourceInputs $CandidateCatalogInputs
+  (Join-Path $RepairOrigins 'originals') $CandidateSourceInputs $CandidateCatalogInputs
 ```
 
-Integrează `review.rules` în `publishedGroups.atf-tests-orchestration.rules` când ambele revizii leagă același candidat și același original. Păstrează `decisions` în dosarul de calificare. [Comanda de revizie](../../../atf-tests/tools/corpus-invocation-scope.mjs) verifică sigiliul arhivei publicate, checkpointul, raportul HTML, proveniența și ID-urile exacte ale metodelor JUnit.
+Integrează `review.rules` în `publishedGroups.atf-tests-orchestration.rules` când ambele revizii leagă același candidat și același original. Păstrează `decisions` în dosarul de calificare. [Comanda de revizie](../../../atf-tests/tools/corpus-invocation-scope.mjs) verifică sigiliul invocărilor publicate, checkpointul, raportul HTML, proveniența și ID-urile exacte ale metodelor JUnit.
 
 <a id="reviewed-draft-correction"></a>
 

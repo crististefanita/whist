@@ -9,6 +9,13 @@ const manifestName = 'release-validation.json';
 const indexName = 'compact-report-store.json';
 const poolName = 'report-bodies.bin';
 const payload = 'payload/';
+const publishedRoot = 'reports/compact/';
+const templateRoot = publishedRoot + 'templates/';
+export const publishedReportIndexPath = publishedRoot + indexName;
+export const publishedReportPoolPath = publishedRoot + poolName;
+const scratchLayout = {indexPath: indexName, poolPath: poolName, kind: 'ATF_COMPACT_REPORT_STORE'};
+const publishedLayout = {indexPath: publishedReportIndexPath, poolPath: publishedReportPoolPath,
+  kind: 'ATF_PUBLISHED_COMPACT_REPORT_STORE', published: true};
 const checkout = fileURLToPath(new URL('../../', import.meta.url));
 const sha256 = /^[a-f0-9]{64}$/;
 const bodyStart = Buffer.from('<pre class="json-code atf-observation-body" tabindex="0">');
@@ -106,6 +113,43 @@ function isReport(name) {
   return name.startsWith('reports/') && name.endsWith('.html');
 }
 
+export function isPublishedReportStore(names) {
+  for (const name of names) {
+    const folded = name.toLowerCase();
+    if (folded === publishedRoot.slice(0, -1) || folded.startsWith(publishedRoot)) return true;
+  }
+  return false;
+}
+
+function requirePublishedPaths(names) {
+  for (const name of names) {
+    const root = name.split('/', 1)[0];
+    require(root.toLowerCase() !== 'reports' || (root === 'reports' && name !== root),
+      'COMPACT_RESERVED_PATH', name);
+    require(!isPublishedReportStore([name]), 'COMPACT_RESERVED_PATH', name);
+  }
+}
+
+function hasFields(value, fields) {
+  const keys = Object.keys(value);
+  return keys.length === fields.length && fields.every(field => Object.hasOwn(value, field));
+}
+
+function locator(name) {
+  const link = path.posix.relative(path.posix.dirname(name), publishedReportIndexPath);
+  return Buffer.from([
+    '<!doctype html>',
+    '<html lang="en">',
+    '<meta charset="utf-8">',
+    '<title>Compact qualification report</title>',
+    '<h1>Compact qualification report</h1>',
+    '<p>Restore the edition with <code>node atf-tests/tools/compact-report-store.mjs restore-published --store &lt;edition-directory&gt; --output &lt;fresh-external-directory&gt;</code> to read the canonical report.</p>',
+    '<p><a href="' + link + '">Compact report index</a></p>',
+    '</html>',
+    ''
+  ].join('\n'));
+}
+
 function editBodies(bytes, name, replacement) {
   const parts = [];
   let previous = 0;
@@ -165,24 +209,26 @@ function receipt(action, index, canonicalFiles) {
   };
 }
 
-async function inspectStore(root, destination) {
-  const manifest = await readDirect(root, manifestName);
+function openIndex(manifest, indexBytes, pool, layout) {
   const files = canonicalInventory(manifest);
-  await requireInventory(root, [manifestName, indexName, poolName, ...files.map(row => payload + row.path)]);
-  const indexBytes = await readDirect(root, indexName);
+  const declared = new Map(files.map(row => [row.path, row]));
+  if (layout.published) requirePublishedPaths(declared.keys());
   const index = JSON.parse(utf8.decode(indexBytes));
   require(indexBytes.equals(Buffer.from(JSON.stringify(index, null, 2) + '\n')), 'COMPACT_INDEX_FORMAT');
-  require(index?.schemaVersion === 1 && index.kind === 'ATF_COMPACT_REPORT_STORE'
+  require(index?.schemaVersion === 1 && index.kind === layout.kind
     && index.manifestSha256 === digest(manifest) && Number.isSafeInteger(index.pooledBytes) && index.pooledBytes >= 0
     && sha256.test(index.poolSha256 ?? '') && Array.isArray(index.bodies) && Array.isArray(index.reports),
   'COMPACT_INDEX');
-  const pool = verified(await readDirect(root, poolName), {bytes: index.pooledBytes, sha256: index.poolSha256}, 'COMPACT_POOL');
+  if (layout.published) require(hasFields(index,
+    ['schemaVersion', 'kind', 'manifestSha256', 'pooledBytes', 'poolSha256', 'bodies', 'reports']), 'COMPACT_INDEX_FIELDS');
+  verified(pool, {bytes: index.pooledBytes, sha256: index.poolSha256}, 'COMPACT_POOL');
   const bodies = new Map(), used = new Set();
   let end = 0, previous = '';
   for (const body of index.bodies) {
     require(body && typeof body.sha256 === 'string' && sha256.test(body.sha256) && body.sha256 > previous
       && body.offset === end && Number.isSafeInteger(body.bytes) && body.bytes > 0 && body.bytes <= pool.length - end,
     'COMPACT_BODY_INDEX');
+    if (layout.published) require(hasFields(body, ['sha256', 'offset', 'bytes']), 'COMPACT_BODY_INDEX');
     const blob = pool.subarray(end, end + body.bytes);
     require(isPooledBody(blob) && digest(blob) === body.sha256, 'COMPACT_BODY_HASH', body.sha256);
     bodies.set(body.sha256, blob);
@@ -191,58 +237,120 @@ async function inspectStore(root, destination) {
   }
   require(end === pool.length, 'COMPACT_POOL_LAYOUT');
   const reports = files.filter(row => isReport(row.path));
-  require(index.reports.length === reports.length, 'COMPACT_REPORT_INVENTORY');
+  if (!layout.published) require(index.reports.length === reports.length, 'COMPACT_REPORT_INVENTORY');
   const templates = new Map();
-  for (const [i, expected] of reports.entries()) {
-    const report = index.reports[i];
-    require(report?.path === expected.path && Array.isArray(report.references)
+  let priorReport = '';
+  for (const [i, report] of index.reports.entries()) {
+    const name = report?.path;
+    require((layout.published ? declared.has(name) && isReport(name) && name > priorReport : name === reports[i].path)
+      && Array.isArray(report.references)
       && Number.isSafeInteger(report.bytes) && report.bytes >= 0 && sha256.test(report.sha256 ?? ''),
-    'COMPACT_REPORT_INDEX', expected.path);
+    'COMPACT_REPORT_INDEX', name);
+    for (const hash of report.references) {
+      if (hash === null) continue;
+      require(bodies.has(hash), 'COMPACT_BODY_REFERENCE', name);
+      used.add(hash);
+    }
+    if (layout.published) require(hasFields(report, ['path', 'bytes', 'sha256', 'references'])
+      && report.references.some(Boolean), 'COMPACT_REPORT_INDEX', name);
     templates.set(report.path, report);
+    priorReport = name;
   }
-  for (const expected of files) {
-    const physical = await readDirect(root, payload + expected.path);
-    const template = templates.get(expected.path);
+  require(used.size === bodies.size, 'COMPACT_ORPHAN_BODY');
+
+  const physicalPaths = [manifestName, layout.indexPath, layout.poolPath];
+  const data = new Map(), locators = new Set();
+  for (const row of files) {
+    let physical = payload + row.path;
+    if (layout.published) {
+      physical = row.path;
+      if (templates.has(row.path)) {
+        locators.add(physical);
+        physicalPaths.push(physical);
+        physical = templateRoot + row.path;
+      }
+    }
+    data.set(row.path, physical);
+    physicalPaths.push(physical);
+  }
+
+  function restore(name, physical) {
+    const expected = declared.get(name);
+    require(expected, 'COMPACT_UNDECLARED_FILE', name);
+    const template = templates.get(name);
     let original = physical;
     if (template) {
-      verified(physical, template, 'COMPACT_TEMPLATE_HASH', expected.path);
-      const restored = editBodies(physical, expected.path, (body, position) => {
+      verified(physical, template, 'COMPACT_TEMPLATE_HASH', name);
+      const restored = editBodies(physical, name, (body, position) => {
         const hash = template.references[position];
         if (hash === null) {
-          require(!isPooledBody(body), 'COMPACT_INLINE_BODY', expected.path);
+          require(!isPooledBody(body), 'COMPACT_INLINE_BODY', name);
           return body;
         }
         const blob = bodies.get(hash);
-        require(body.length === 0 && blob !== undefined, 'COMPACT_BODY_REFERENCE', expected.path);
-        used.add(hash);
+        require(body.length === 0 && blob !== undefined, 'COMPACT_BODY_REFERENCE', name);
         return blob;
       });
-      require(restored.slots === template.references.length, 'COMPACT_REFERENCE_COUNT', expected.path);
+      require(restored.slots === template.references.length, 'COMPACT_REFERENCE_COUNT', name);
       original = restored.bytes;
+    } else if (layout.published && isReport(name)) {
+      editBodies(physical, name, body => {
+        require(!isPooledBody(body), 'COMPACT_INLINE_BODY', name);
+        return body;
+      });
     }
-    verified(original, expected, 'COMPACT_CANONICAL_HASH', expected.path);
-    if (destination) await write(destination, expected.path, original);
+    return verified(original, expected, 'COMPACT_CANONICAL_HASH', name);
   }
-  require(used.size === bodies.size, 'COMPACT_ORPHAN_BODY');
-  if (destination) {
-    await write(destination, manifestName, manifest);
-    await requireInventory(destination, [manifestName, ...files.map(row => row.path)]);
-    verified(await readDirect(destination, manifestName), {bytes: manifest.length, sha256: index.manifestSha256},
-      'COMPACT_RESTORED_HASH', manifestName);
-    for (const row of files) verified(await readDirect(destination, row.path), row, 'COMPACT_RESTORED_HASH', row.path);
-  }
-  return {index, canonicalFiles: files.length};
+
+  return {index, declared, physicalPaths, data, locators, restore, verifyLocator(name, bytes) {
+    require(locators.has(name) && bytes.equals(locator(name)), 'COMPACT_LOCATOR', name);
+  }};
 }
 
-export async function packReportStore(candidate, output) {
+export function openPublishedReportIndex(manifest, index, pool) {
+  return openIndex(manifest, index, pool, publishedLayout);
+}
+
+async function inspectStore(root, layout, destination) {
+  const manifest = await readDirect(root, manifestName);
+  const indexBytes = await readDirect(root, layout.indexPath);
+  const pool = await readDirect(root, layout.poolPath);
+  const reportStore = openIndex(manifest, indexBytes, pool, layout);
+  const {index, declared, physicalPaths, data, locators, restore, verifyLocator} = reportStore;
+  await requireInventory(root, physicalPaths);
+  const read = async name => {
+    require(data.has(name), 'COMPACT_UNDECLARED_FILE', name);
+    return restore(name, await readDirect(root, data.get(name)));
+  };
+  for (const name of locators) verifyLocator(name, await readDirect(root, name));
+  for (const name of declared.keys()) {
+    const original = await read(name);
+    if (destination) await write(destination, name, original);
+  }
+  if (destination) {
+    await write(destination, manifestName, manifest);
+    await requireInventory(destination, [manifestName, ...declared.keys()]);
+    verified(await readDirect(destination, manifestName), {bytes: manifest.length, sha256: index.manifestSha256},
+      'COMPACT_RESTORED_HASH', manifestName);
+    for (const row of declared.values()) verified(await readDirect(destination, row.path), row, 'COMPACT_RESTORED_HASH', row.path);
+  }
+  return {index, canonicalFiles: declared.size, read};
+}
+
+async function pack(candidate, output, layout, expectedManifestSha256) {
   return publish(candidate, output, async (source, stage) => {
     const manifest = await readDirect(source, manifestName);
     const files = canonicalInventory(manifest);
+    if (expectedManifestSha256 !== undefined) {
+      require(digest(manifest) === expectedManifestSha256, 'COMPACT_SOURCE_MANIFEST_CHANGED');
+    }
+    if (layout.published) requirePublishedPaths(files.map(row => row.path));
     await requireInventory(source, [manifestName, ...files.map(row => row.path)]);
     const pool = new Map(), reports = [];
     for (const row of files) {
       const original = verified(await readDirect(source, row.path), row, 'COMPACT_SOURCE_HASH', row.path);
       let stored = original;
+      let physical = layout.published ? row.path : payload + row.path;
       if (isReport(row.path)) {
         const references = [];
         stored = editBodies(original, row.path, body => {
@@ -256,9 +364,15 @@ export async function packReportStore(candidate, output) {
           references.push(hash);
           return Buffer.alloc(0);
         }).bytes;
-        reports.push({path: row.path, bytes: stored.length, sha256: digest(stored), references});
+        if (!layout.published || references.some(Boolean)) {
+          reports.push({path: row.path, bytes: stored.length, sha256: digest(stored), references});
+          if (layout.published) {
+            await write(stage, row.path, locator(row.path));
+            physical = templateRoot + row.path;
+          }
+        }
       }
-      await write(stage, payload + row.path, stored);
+      await write(stage, physical, stored);
     }
     let offset = 0;
     const values = [], bodies = [];
@@ -269,33 +383,49 @@ export async function packReportStore(candidate, output) {
       offset += body.length;
     }
     const pooled = Buffer.concat(values, offset);
-    const index = {schemaVersion: 1, kind: 'ATF_COMPACT_REPORT_STORE', manifestSha256: digest(manifest),
+    const index = {schemaVersion: 1, kind: layout.kind, manifestSha256: digest(manifest),
       pooledBytes: pooled.length, poolSha256: digest(pooled), bodies, reports};
     await write(stage, manifestName, manifest);
-    await write(stage, poolName, pooled);
-    await write(stage, indexName, JSON.stringify(index, null, 2) + '\n');
+    await write(stage, layout.poolPath, pooled);
+    await write(stage, layout.indexPath, JSON.stringify(index, null, 2) + '\n');
     require(manifest.equals(await readDirect(source, manifestName)), 'COMPACT_SOURCE_MANIFEST_CHANGED');
     await requireInventory(source, [manifestName, ...files.map(row => row.path)]);
-    await inspectStore(stage);
+    await inspectStore(stage, layout);
     return receipt('PACK', index, files.length);
   });
 }
 
-export async function restoreReportStore(store, output) {
+async function restore(store, output, layout) {
   return publish(store, output, async (source, stage) => {
-    const {index, canonicalFiles} = await inspectStore(source, stage);
+    const {index, canonicalFiles} = await inspectStore(source, layout, stage);
     return receipt('RESTORE', index, canonicalFiles);
   });
+}
+
+export const packReportStore = (candidate, output) => pack(candidate, output, scratchLayout);
+export const restoreReportStore = (store, output) => restore(store, output, scratchLayout);
+
+export const packPublishedReportStore = (candidate, output, {expectedManifestSha256} = {}) =>
+  pack(candidate, output, publishedLayout, expectedManifestSha256);
+export const restorePublishedReportStore = (store, output) => restore(store, output, publishedLayout);
+
+export async function verifyPublishedReportStore(directory) {
+  const {index, canonicalFiles, read} = await inspectStore(await directDirectory(directory), publishedLayout);
+  return {...receipt('VERIFY', index, canonicalFiles), read};
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
     const [action, ...args] = process.argv.slice(2);
-    require(action === 'pack' || action === 'restore', 'COMPACT_ACTION', 'pack or restore');
-    const input = action === 'pack' ? 'candidate' : 'store';
+    const actions = new Map([
+      ['pack', packReportStore], ['restore', restoreReportStore],
+      ['pack-published', packPublishedReportStore], ['restore-published', restorePublishedReportStore]
+    ]);
+    const run = actions.get(action);
+    require(run, 'COMPACT_ACTION', 'pack, restore, pack-published or restore-published');
+    const input = action.startsWith('pack') ? 'candidate' : 'store';
     const {values, tokens} = parseArgs({args, tokens: true, options: {[input]: {type: 'string'}, output: {type: 'string'}}});
     require(tokens.length === 2 && values[input] && values.output, 'COMPACT_ARGS', '--' + input + ' <path> --output <fresh path>');
-    const run = action === 'pack' ? packReportStore : restoreReportStore;
     console.log(JSON.stringify(await run(values[input], values.output)));
   } catch (error) {
     console.error(error.message);

@@ -3,6 +3,8 @@ package atf.tests.governance.documentation.release.handoff;
 import atf.android.process.CommandProcess;
 import atf.tests.distribution.ReleasePaths;
 import atf.tests.distribution.ReleaseVersion;
+import atf.tests.governance.documentation.release.PublishedReleasePayload;
+import atf.tests.governance.support.GovernanceProject;
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.JsonNode;
@@ -55,12 +57,23 @@ public final class ReleaseCommitEvidence {
         require(LINK.matcher(index).results().anyMatch(entry -> entry.group(1).equals(link)), "INDEX-LINK", link);
         String expected = pinned.at("/evidenceRetention/canonicalReportSha256").asText();
         require(expected.matches("[0-9a-f]{64}"), "HASH-FORMAT", commit);
-        byte[] bytes = blob(root, commit, prefix + report);
-        String actual = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes));
+        String actual = reportHash(root, commit, prefix, report);
         require(actual.equals(expected), "BLOB-HASH", commit + " expected=" + expected + " actual=" + actual);
         String retained = published.at("/evidenceRetention/canonicalReportSha256").asText();
         require(actual.equals(retained), "RETAINED-HASH", commit + " expected=" + retained + " actual=" + actual);
         return actual;
+    }
+
+    private static String reportHash(Path root, String commit, String prefix, String report) throws Exception {
+        if (git(root, "ls-tree", "-z", commit, "--", prefix + PublishedReleasePayload.COMPACT_DIRECTORY).length == 0) {
+            return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(blob(root, commit, prefix + report)));
+        }
+        Path project = GovernanceProject.locateProjectRoot();
+        var output = CommandProcess.execute(List.of("node", project.resolve("atf-tests/tools/published-report-hash.mjs").toString(),
+                root.toString(), commit, prefix, report), project, Map.of(), Duration.ofSeconds(120), false);
+        String hash = text(output.stdout()).strip();
+        require(output.exitCode() == 0 && hash.matches("[0-9a-f]{64}"), "COMPACT-REPORT", output.stderr().strip());
+        return hash;
     }
 
     private static String dossier(Path root, String commit, String version) throws Exception {

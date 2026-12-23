@@ -5,6 +5,7 @@ import {digest, regularFile, strictJson} from './evaluate-release-rag.mjs';
 import {catalogVersions} from './github-release-retention.mjs';
 import {gitBlob} from './git-snapshot-blobs.mjs';
 import {within} from './release-timing.mjs';
+import {isPublishedReportStore, verifyPublishedReportStore} from './compact-report-store.mjs';
 import {publishedVersionPattern as versionPattern} from './release-version.mjs';
 
 const manifestName = 'release-validation.json';
@@ -64,9 +65,15 @@ async function qualifiedPayload(root, expectedManifestHash) {
   if (!['README.md', 'reports/README.md'].every(name => rows.some(row => row.path === name))) {
     throw Error('LOCAL_RELEASE_DOCUMENTATION');
   }
+  const names = await inventory(root);
+  if (isPublishedReportStore(names)) {
+    const compact = await verifyPublishedReportStore(root);
+    if (compact.manifestSha256 !== doc.sha256) throw Error('LOCAL_RELEASE_MANIFEST_CHANGED');
+    return {version, manifestHash: doc.sha256, rows, read: row => compact.read(row.path)};
+  }
   const expected = [manifestName, ...rows.map(row => row.path)].sort();
-  if (JSON.stringify(await inventory(root)) !== JSON.stringify(expected)) throw Error('LOCAL_RELEASE_PAYLOAD_INVENTORY');
-  return {version, manifestHash: doc.sha256, rows};
+  if (JSON.stringify(names) !== JSON.stringify(expected)) throw Error('LOCAL_RELEASE_PAYLOAD_INVENTORY');
+  return {version, manifestHash: doc.sha256, rows, read: row => verifyFile(root, row)};
 }
 
 async function verifyFile(root, row) {
@@ -91,7 +98,7 @@ async function inspectTarget(target) {
     if (previous.version !== version || files.some(name => name !== 'index.json' && name !== 'README.md' && !name.startsWith(version + '/'))) {
       throw Error('LOCAL_RELEASE_MODIFIED_INVENTORY');
     }
-    for (const row of previous.rows) await verifyFile(path.join(target, version), row);
+    for (const row of previous.rows) await previous.read(row);
     return previous.manifestHash;
   }
   // One-time migration permits a tracked historical release with locally removed files.
@@ -135,7 +142,7 @@ export async function syncLocalRelease({repository, candidate, proof, destinatio
     if (digest(manifest) !== payload.manifestHash) throw Error('LOCAL_RELEASE_MANIFEST_CHANGED');
     await fs.writeFile(path.join(edition, manifestName), manifest, {flag: 'wx'});
     for (const row of payload.rows) {
-      const bytes = await verifyFile(candidate, row);
+      const bytes = await payload.read(row);
       const targetFile = path.join(edition, ...row.path.split('/'));
       await fs.mkdir(path.dirname(targetFile), {recursive: true});
       await fs.writeFile(targetFile, bytes, {flag: 'wx'});

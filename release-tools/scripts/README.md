@@ -9,7 +9,7 @@ Aceste scripturi oferă intrări portabile pentru operațiile de release. Rezolv
 | `Invoke-ReleaseRag.ps1` | `atf-tests/tools/evaluate-release-rag.mjs` și `RagAdvisoryGate` | Verdict în afara tuturor intrărilor; doar revizie umană. |
 | `Invoke-ReleaseToolsJavaGate.ps1` | Porțile Java din `release-tools` pentru dovezi, verdict și certificat | Directorul de build Maven rămâne în afara checkoutului. Un refuz oprește apelantul. |
 | `Build-SignedReleaseApk.ps1` | Modulul aplicației Android Gradle | Construiește dintr-un director de sursă fixat; APK-ul și checksum-ul rămân în afara checkoutului. |
-| `Publish-GithubRelease.ps1` | `atf-tests/tools/publish-github-release.mjs` | Jurnal în afara proiectului și candidatului; credențialele rămân în mediul apelantului. |
+| `Publish-GithubRelease.ps1` | `atf-tests/tools/publish-github-release.mjs` | Dosar compact extern nou la pregătire. Modurile de livrare folosesc un jurnal extern separat. |
 | `Verify-GithubReleaseDownload.ps1` | `atf-tests/tools/collect-github-release-retention.mjs` | Fișier nou de observație în afara proiectului. |
 | `Sync-LocalRelease.ps1` | `atf-tests/tools/verify-release-git-snapshot.mjs` | Chitanță în afara depozitului; se proiectează doar octeții publicați și verificați. |
 
@@ -41,7 +41,40 @@ flowchart LR
     -RestoreRoot $scratch -SourceDirectory $source -PlanFile $plan -VerdictFile $verdict
 ```
 
-Lansatorul creează un candidat restaurat nou și așază recipisa restaurării alături. Păstrați candidatul compact și recipisa pentru auditul repetabil. Catalogul și dosarul publicat își păstrează contractul actual de inventar. [Testele lansatorului](../../atf-tests/tools/compact-report-rag-launcher.test.mjs)
+Lansatorul creează un candidat restaurat nou și așază recipisa restaurării alături. Păstrați candidatul compact și recipisa pentru auditul repetabil. Manifestul identifică fișierele canonice în ambele formate de stocare. [Testele lansatorului](../../atf-tests/tools/compact-report-rag-launcher.test.mjs)
+
+<a id="compact-publication"></a>
+
+## Publicarea compactă pe GitHub
+
+```mermaid
+flowchart LR
+    PREPARED["PREPARED și verdict READY asociat"] -->|prepare-compact| STAGE["Dosar compact extern"]
+    STAGE -->|publish| ASSETS["APK și sumă de control pe GitHub"]
+    PIN["Commitul auditului calificat"] -->|dovadă fixată| ASSETS
+    ASSETS -->|sigilează recipisele de distribuție| FINAL["Dosar canonic final"]
+    FINAL -->|pack-published| GIT["Ediția în artifacts/"]
+    GIT -->|audit offline| VERIFY["Dovezi canonice verificate"]
+```
+
+<details>
+
+<summary><strong>Legendă — pregătire și livrare</strong></summary>
+
+- `prepare-compact` leagă verdictul de manifestul original și verifică dosarul complet. Rulează offline și scrie într-un director extern nou.
+- `publish` verifică dosarul compact și auditul fixat în Git înaintea deschiderii jurnalului de publicare. `verify-rotation` reia verificările și confirmă descărcările ambelor ediții păstrate.
+- Înregistrați integritatea în dosarul canonic după adăugarea recipiselor și stării finale, înainte de a împacheta ediția compactă și a o introduce în `artifacts/`. [Comenzile de proiecție și audit offline](../../atf-tests/tools/README.md#published-report-store)
+
+</details>
+
+```powershell
+./release-tools/scripts/Publish-GithubRelease.ps1 -Mode prepare-compact `
+    -QualifiedCandidate $candidate -VerdictFile $verdict -CompactOutputDirectory $projection
+./release-tools/scripts/Publish-GithubRelease.ps1 -Mode publish `
+    -QualifiedCandidate $projection -VerdictFile $verdict -ExternalJournalDirectory $journal
+```
+
+Revizuiți verdictul înainte de livrare. După sigilarea ediției finale în `main`, folosiți `-Mode verify-rotation` cu același dosar, verdict și jurnal. [Limita publicării](../../docs/platform/ATF_ReleaseRetention.md#compact-published-evidence)
 
 ## Ordinea calificării
 

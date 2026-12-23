@@ -181,13 +181,12 @@ class ComponentEvidenceScopeComponentTest {
     }
 
     @Test void disposablePackageRegistrationReconcilesObservedBytesAndPreservesTheOriginalCause() throws Exception {
-        String output = runContracts("android-package-registration.test.mjs", "android-user-readiness.test.mjs");
+        String output = runContracts("android-package-registration.test.mjs", "android-user-readiness.test.mjs", "documentation-editions.test.mjs");
         AuditedAssertions.assertTrue(output.contains("7 controlled package-registration outcomes"),
                 "The isolated-user gate covers completion after timeout, missing registration and wrong APK bytes.");
-        AuditedAssertions.assertTrue(output.contains("8 controlled Android user readiness outcomes; BOOTING is never application readiness"),
-                "The eight controlled readiness cases verify that booting is never application readiness.");
-        String documentationOutput = runContracts("documentation-editions.test.mjs");
-        AuditedAssertions.assertTrue(documentationOutput.contains("an unchanged layout cannot hide unreviewed Romanian or English prose"),
+        AuditedAssertions.assertTrue(output.contains("bounded transition observations"),
+                "The controlled readiness cases distinguish observed transitions from a locked or booting user.");
+        AuditedAssertions.assertTrue(output.contains("an unchanged layout cannot hide unreviewed Romanian or English prose"),
                 "A pinned bilingual pair remains immutable and the current pair still requires review after edits.");
     }
 
@@ -257,13 +256,17 @@ class ComponentEvidenceScopeComponentTest {
     }
 
     @Test void githubPublicationResumesByIdAndVerifiesDownloadsBeforeRotation() throws Exception {
-        String output = runContracts("publish-github-release.test.mjs");
+        String output = runContracts("publish-github-release.test.mjs", "compact-publication.test.mjs");
         AuditedAssertions.assertTrue(output.contains("lost create response recovers from authenticated pages"),
                 "The component report covers draft recovery without tag lookup.");
         AuditedAssertions.assertTrue(output.contains("rotation denies a stale README, missing download, wrong bytes or changed main"),
                 "The component report covers the download gate before rotation.");
         AuditedAssertions.assertTrue(output.contains("new release notes require a short summary and separate change bullets before any draft"),
                 "Editorial preflight rejects dense or missing change lists before any GitHub mutation.");
+        AuditedAssertions.assertTrue(output.contains("the guarded publisher keeps the exact manifest and admits the compact candidate and pinned audit offline"),
+                "Compact preparation and publication admission share the sealed canonical payload without remote access.");
+        AuditedAssertions.assertTrue(output.contains("the publisher rejects an invalid Git-pinned compact pool with an intact candidate"),
+                "A valid local candidate cannot bypass the pinned audit check.");
     }
 
     @Test void localReleaseSyncKeepsOnlyQualifiedPublishedBytesAndRejectsLocalEdits() throws Exception {

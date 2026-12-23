@@ -30,8 +30,11 @@ class ReleaseEvidenceRetentionGovernanceTest {
     private Path attributeRepository;
 
     @Test void activeReleasesDoNotRetainExactCopiesOfImagesAlreadyEmbeddedInTheirHtml() throws Exception {
-        for (Path folder : ReleaseArtifactCatalog.folders(GovernanceProject.locateProjectRoot()))
-            AuditedAssertions.assertEquals(List.of(), unapprovedCopies(folder), "RELEASE-DUPLICATE-INLINE-IMAGE: " + folder);
+        Path root = GovernanceProject.locateProjectRoot();
+        for (Path folder : ReleaseArtifactCatalog.folders(root)) {
+            Path canonical = PublishedReleasePayload.canonicalDirectory(root, folder, temporary);
+            AuditedAssertions.assertEquals(List.of(), unapprovedCopies(canonical), "RELEASE-DUPLICATE-INLINE-IMAGE: " + folder);
+        }
     }
 
     @Test void everyDuplicatePathIsReportedIncludingNestedAndUppercaseImages() throws Exception {
@@ -67,6 +70,13 @@ class ReleaseEvidenceRetentionGovernanceTest {
             paths.add(root.relativize(folder.resolve("release-validation.json")).toString().replace('\\', '/'));
             for (var file : manifest.required("integrity").required("files"))
                 paths.add(root.relativize(folder.resolve(file.required("path").asText())).toString().replace('\\', '/'));
+            Path compact = folder.resolve(PublishedReleasePayload.COMPACT_DIRECTORY);
+            if (Files.exists(compact)) {
+                try (var files = Files.walk(compact)) {
+                    files.filter(Files::isRegularFile).map(root::relativize)
+                            .map(path -> path.toString().replace('\\', '/')).sorted().forEach(paths::add);
+                }
+            }
             AuditedAssertions.assertEquals(List.of(), textConversions(root, paths),
                     "RELEASE-GIT-BYTES: effective attributes must disable checkout and index text conversion");
         }

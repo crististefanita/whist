@@ -57,6 +57,38 @@ node ./atf-tests/tools/compact-report-store.mjs pack --candidate $candidate --ou
 
 [Lansatorul RAG](../../release-tools/scripts/README.md#compact-candidate-handoff) restaurează și verifică fișierele canonice înainte de admitere. [Testele stocării](compact-report-store.test.mjs)
 
+<a id="published-report-store"></a>
+
+## Stocarea rapoartelor publicate și auditul offline
+
+| Pas | Rezultat verificat |
+|---|---|
+| `prepare-compact` | Proiecție externă a dosarului `PREPARED` cu manifestul asociat verdictului `READY_FOR_HUMAN_REVIEW`. Comanda rulează offline. |
+| `pack-published` | Format compact pentru auditul de calificare sigilat sau ediția finală care intră în Git sub `artifacts/<version>/`. |
+| `audit-retained-release` | Verificarea inventarului logic dintr-o referință Git fixată, cu sursa etichetată și, opțional, dovezile unui flux pe APK-ul semnat. |
+| `restore-published` | Fișiere canonice într-un director extern nou. Manifestul, căile fișierelor și valorile SHA-256 coincid exact. |
+
+Proiecția publicată păstrează `release-validation.json`, fișierele obișnuite și pagini HTML de orientare la linkurile către rapoarte. `reports/compact/` conține șabloanele, indexul și un singur fișier cu câte un exemplar per SHA-256 pentru fiecare corp de observație eligibil. Auditul Git reconstruiește octeții originali ai raportului înainte de verificarea manifestului. [Adaptorul de pregătire și livrare](../../release-tools/scripts/README.md#compact-publication) · [Testele publicării](compact-publication.test.mjs)
+
+Rulați [înregistrarea integrității](record-release-integrity.mjs) pe dosarul canonic înainte de împachetare. După schimbarea stării de publicare sau a recipiselor, înregistrați integritatea canonică finală și împachetați ediția într-un director nou.
+
+```powershell
+node ./atf-tests/tools/compact-report-store.mjs pack-published --candidate $sealedDossier --output $compactEdition
+node ./atf-tests/tools/audit-retained-release.mjs --repo . --ref origin/main --version $version --flow signed-release-smoke
+node ./atf-tests/tools/compact-report-store.mjs restore-published --store ./artifacts/$version --output $restored
+```
+
+- Sigilați fișierele obișnuite. Împachetați sursele extrase și recipisele lor, copiați fișierele generate sub `reports/component/` și actualizați integritatea candidatului înainte de RAG.
+- Indexul reutilizează octeții identici declarați deja în dosar și stochează un exemplar din fiecare corp rămas. Arhivele istorice rămân lizibile în dosarele lor originale. [Stocarea invocărilor](invocation-body-store.mjs)
+
+```powershell
+node ./atf-tests/tools/invocation-body-store.mjs pack --candidate $candidate --output $invocationStore `
+    --originals $originals --originals-seal $originalsSeal
+node ./atf-tests/tools/invocation-body-store.mjs restore --candidate $restored --output $restoredInvocations
+```
+
+Pentru dovezile moștenite, folosiți împreună `--inherited` și `--inherited-seal`. Restaurați membrii invocărilor din dosarul canonic într-un director extern nou.
+
 ## Evaluarea RAG a candidatului
 
 [Selectorul](plan-release-tests.mjs) compară inventarul fixat cu ultima sursă publicată relevantă din catalog. Generează planul de selecție și grupurile E2E cerute înainte de build. [Evaluatorul](evaluate-release-rag.mjs) recalculează selecția și confruntă planul, manifestul, payload-ul și snapshot-ul APK. [Comanda de selecție](../../docs/testing/execution/ATF_ReleaseEvidence.md#selecția-testelor-din-diff)
