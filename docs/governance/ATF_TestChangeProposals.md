@@ -2722,3 +2722,74 @@ testChanges:
 ```
 
 </details>
+
+## Full release governance
+
+Release qualification checks the shared coverage pin and the package responsible for published evidence. [Recovery handoff](../testing/reporting/ATF_Handoff.md#component-release-recovery)
+
+<details>
+<summary><strong>Controls for the reviewed baselines</strong></summary>
+
+```yaml
+testChanges:
+  - id: WHIST-FINAL-RELEASE-GOVERNANCE-EN
+    status: ACTIVE
+    base: ec3aeab8aa5513ad64a37a2ff5327e408dede99c
+    expires: 2027-01-20
+    reason: Verify package ownership, centralized coverage, native viewport bounds, and the original bytes of retained reports.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfSourceQualityGovernanceTest#sourcesRespectPackagePathsImportsAndProductionBoundaries,ReleaseIntegrityGovernanceTest,ReleaseCommitEvidenceComponentTest,MavenCoverageProfileComponentTest,TestChangeDomainComponentTest,AndroidUiDriverComponentTest,ReleasePresentationGovernanceTest#everyHandoffKeepsSchematicNotesBoundToItsActualStateAndAsset,DocumentationReadmeStructureGovernanceTest#ownerDocumentsKeepAReadableStableShape,TestingStrategyGovernanceTest#oneStrategyOwnerServesAllReleasesAndGenericTestingGuides -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.governance.source.AtfSourceQualityGovernanceTest#sourcesRespectPackagePathsImportsAndProductionBoundaries
+        - atf.tests.governance.source.quality.coverage.MavenCoverageProfileComponentTest#liveProfileCapturesUnfilteredCoverageInOneOptInFork
+        - atf.android.e2e.driver.AndroidUiDriverComponentTest#fixedHeaderSiblingsDoNotEnterTheScrollViewportContract
+      negative:
+        - atf.android.e2e.driver.AndroidUiDriverComponentTest#nonScrollableViewportRejectsNestedContentBeyondItsBounds
+        - atf.tests.governance.source.quality.coverage.MavenCoverageProfileComponentTest#rejectsActivationStaleDataFilteringAndIncompleteReports
+    paths:
+      - atf-test-android/src/test/java/atf/android/e2e/driver/AndroidUiDriverComponentTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/driver/UiHierarchy.java
+      - atf-test-android/src/test/java/atf/android/e2e/driver/hierarchy/HierarchyDocument.java
+      - atf-tests/src/main/java/atf/tests/quality/MavenCoverageProfile.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/PublishedReleasePayload.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseEvidenceRetentionGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseIntegrityGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/PublishedReleasePayload.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidence.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidenceComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/reporting/ReleaseSuiteReportingGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/quality/coverage/MavenCoverageProfileComponentTest.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+  - id: WHIST-FINAL-RELEASE-GOVERNANCE-RO
+    status: ACTIVE
+    base: 7ed287f9c76a0923dac0732203436201e23b8937
+    expires: 2027-01-20
+    reason: Verify package ownership, centralized coverage, native viewport bounds, and the original bytes of retained reports.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfSourceQualityGovernanceTest#sourcesRespectPackagePathsImportsAndProductionBoundaries,ReleaseIntegrityGovernanceTest,ReleaseCommitEvidenceComponentTest,MavenCoverageProfileComponentTest,TestChangeDomainComponentTest,AndroidUiDriverComponentTest,ReleasePresentationGovernanceTest#everyHandoffKeepsSchematicNotesBoundToItsActualStateAndAsset,DocumentationReadmeStructureGovernanceTest#ownerDocumentsKeepAReadableStableShape,TestingStrategyGovernanceTest#oneStrategyOwnerServesAllReleasesAndGenericTestingGuides -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.governance.source.AtfSourceQualityGovernanceTest#sourcesRespectPackagePathsImportsAndProductionBoundaries
+        - atf.tests.governance.source.quality.coverage.MavenCoverageProfileComponentTest#liveProfileCapturesUnfilteredCoverageInOneOptInFork
+        - atf.android.e2e.driver.AndroidUiDriverComponentTest#fixedHeaderSiblingsDoNotEnterTheScrollViewportContract
+      negative:
+        - atf.android.e2e.driver.AndroidUiDriverComponentTest#nonScrollableViewportRejectsNestedContentBeyondItsBounds
+        - atf.tests.governance.source.quality.coverage.MavenCoverageProfileComponentTest#rejectsActivationStaleDataFilteringAndIncompleteReports
+    paths:
+      - atf-test-android/src/test/java/atf/android/e2e/driver/AndroidUiDriverComponentTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/driver/UiHierarchy.java
+      - atf-test-android/src/test/java/atf/android/e2e/driver/hierarchy/HierarchyDocument.java
+      - atf-tests/src/main/java/atf/tests/quality/MavenCoverageProfile.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/PublishedReleasePayload.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseEvidenceRetentionGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseIntegrityGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/PublishedReleasePayload.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidence.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidenceComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/reporting/ReleaseSuiteReportingGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/quality/coverage/MavenCoverageProfileComponentTest.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+```
+
+</details>

@@ -1,6 +1,7 @@
 package atf.android.e2e.driver;
 
 import static atf.android.e2e.driver.hierarchy.HierarchyDocument.bounds;
+import static atf.android.e2e.driver.hierarchy.HierarchyDocument.firstScrollViewport;
 import static atf.android.e2e.driver.hierarchy.HierarchyDocument.nodes;
 import static atf.android.e2e.driver.hierarchy.HierarchyDocument.toBounds;
 
@@ -137,16 +138,11 @@ final class UiHierarchy {
     }
 
     static boolean allContentFitsViewport(String xml) throws Exception {
-        List<Node> elements = nodes(xml);
-        Node viewport =
-                elements.stream()
-                        .filter(node -> node.className().equals("android.widget.ScrollView"))
-                        .findFirst()
-                        .orElseThrow(
-                                () -> new IllegalStateException("Screen has no scroll viewport"));
-        if (viewport.scrollable()) return false;
-        int[] viewportBounds = bounds(viewport.bounds());
-        return elements.stream()
+        var viewport = firstScrollViewport(xml)
+                .orElseThrow(() -> new IllegalStateException("Screen has no scroll viewport"));
+        if (viewport.container().scrollable()) return false;
+        int[] viewportBounds = bounds(viewport.container().bounds());
+        return viewport.descendants().stream()
                 .filter(
                         node ->
                                 !node.text().isBlank()

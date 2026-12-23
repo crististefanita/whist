@@ -63,6 +63,42 @@ class AndroidUiDriverComponentTest {
     }
 
     @Test
+    void fixedHeaderSiblingsDoNotEnterTheScrollViewportContract() throws Exception {
+        String hierarchy = """
+                <hierarchy>
+                  <node class="android.widget.FrameLayout" bounds="[0,0][720,1280]">
+                    <node class="android.widget.Button" content-desc="Game menu" clickable="true" bounds="[27,40][107,120]" />
+                    <node class="android.widget.TextView" text="Whist" bounds="[120,40][520,130]" />
+                    <node class="android.widget.CheckBox" text="Auto-play" clickable="true" bounds="[540,40][693,130]" />
+                    <node class="android.widget.ScrollView" scrollable="false" bounds="[27,167][693,1167]">
+                      <node class="android.widget.FrameLayout" bounds="[27,167][693,1167]">
+                        <node class="android.view.View" content-desc="Playing surface" bounds="[27,167][693,1030]" />
+                        <node class="android.view.View" content-desc="Your hand" bounds="[27,1030][693,1167]" />
+                      </node>
+                    </node>
+                  </node>
+                </hierarchy>
+                """;
+
+        assertTrue(UiHierarchy.allContentFitsViewport(hierarchy));
+    }
+
+    @Test
+    void nonScrollableViewportRejectsNestedContentBeyondItsBounds() throws Exception {
+        String hierarchy = """
+                <hierarchy>
+                  <node class="android.widget.ScrollView" scrollable="false" bounds="[27,167][693,1167]">
+                    <node class="android.widget.FrameLayout" bounds="[27,167][693,1167]">
+                      <node class="android.widget.TextView" text="Partly outside" bounds="[27,1030][693,1168]" />
+                    </node>
+                  </node>
+                </hierarchy>
+                """;
+
+        assertFalse(UiHierarchy.allContentFitsViewport(hierarchy));
+    }
+
+    @Test
     void enabledNumericBidsAreResolvedAsButtonsDespiteRepeatedSeatLabels() throws Exception {
         String hierarchy = """
                 <hierarchy>

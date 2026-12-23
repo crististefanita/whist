@@ -476,3 +476,9 @@ The local VM used three pairs per dossier and retained all four zero-dispatch co
 
 - [Paired startup-overlap receipt](evidence/resume-sdk-overlap.json)
 - [Separate-process baseline](#post-evaluation-process-recovery)
+
+<a id="sealed-pause-replay"></a>
+
+## Sealed pause replay
+
+The 0.34.0 receipt records the resume stage and the sealed prefix at the time of qualification. [Historical receipt](https://github.com/crististefanita/whist/blob/3643840fc6e3bd0800ef25f89e3ae29500758c78/artifacts/0.34.0/reports/diagnostics/rag/pause-replay.json)

@@ -228,6 +228,7 @@ public final class CommandProcess {
         private static final Deadline UNBOUNDED = new Deadline(null, 0, 0, System::nanoTime);
 
         private Deadline { Objects.requireNonNull(ticks, "ticks"); }
+
         private static Deadline startingNow(Duration timeout) {
             Objects.requireNonNull(timeout);
             if (timeout.isZero() || timeout.isNegative()) throw new IllegalArgumentException("timeout must be positive");

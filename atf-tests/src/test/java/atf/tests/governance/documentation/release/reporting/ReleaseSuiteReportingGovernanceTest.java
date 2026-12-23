@@ -2,7 +2,7 @@ package atf.tests.governance.documentation.release.reporting;
 
 import atf.testkit.AtfComponentTest;
 import atf.tests.distribution.ReleaseVersion;
-import atf.tests.governance.documentation.release.PublishedReleasePayload;
+import atf.tests.governance.documentation.release.handoff.PublishedReleasePayload;
 import atf.tests.governance.support.GovernanceProject;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;

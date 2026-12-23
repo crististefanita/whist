@@ -1,4 +1,4 @@
-package atf.tests.governance.documentation.release;
+package atf.tests.governance.documentation.release.handoff;
 
 import atf.android.process.CommandProcess;
 

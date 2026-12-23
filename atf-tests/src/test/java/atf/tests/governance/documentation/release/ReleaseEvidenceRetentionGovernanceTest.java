@@ -3,6 +3,7 @@ package atf.tests.governance.documentation.release;
 import atf.testkit.assertions.AuditedAssertions;
 
 import atf.testkit.AtfComponentTest;
+import atf.tests.governance.documentation.release.handoff.PublishedReleasePayload;
 import atf.tests.governance.support.GovernanceProject;
 import java.nio.file.Files;
 import java.nio.file.Path;

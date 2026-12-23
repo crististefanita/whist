@@ -14,7 +14,7 @@ Exception handling is outside the [JaCoCo branch counter](https://www.jacoco.org
 
 ## Run a selected cohort
 
-The Maven [coverage profile](../../pom.xml) follows the repository model of attaching one agent to one reused Surefire fork per module. The Gradle engine retains its own [coverage task](../../whist-lab-app/game-core/build.gradle).
+The Maven [coverage profile](../../../pom.xml) follows the repository model of attaching one agent to one reused Surefire fork per module. The Gradle engine retains its own [coverage task](../../../whist-lab-app/game-core/build.gradle).
 
 <details>
 <summary><strong>Measure coverage for the selected tests</strong></summary>
@@ -41,7 +41,7 @@ mvn -Pcoverage-audit -pl atf-tests -am "-Dtest=$testSelector" '-Dsurefire.failIf
 - Compare the unit candidate against the same source with the original component cases, then check every retained positive and negative expectation.
 - Keep cases that establish the boundary, including original error causes and observable side effects. Coverage parity alone cannot demonstrate functional parity.
 - Verify missing-class diagnostics and acceptance of the repaired native report at unit level. Keep producer exit, invocation metadata and report freshness in the audited CLI component.
-- Keep [static-analysis observations](source/ATF_StaticAnalysis.md), coverage measurements and Extent comparisons in their respective evidence formats.
-- Record actionable gaps in the [governance backlog](../feedback/ATF_Governance.md).
+- Keep [static-analysis observations](ATF_StaticAnalysis.md), coverage measurements and Extent comparisons in their respective evidence formats.
+- Record actionable gaps in the [governance backlog](../../feedback/ATF_Governance.md).
 
-[Governance index](README.md) · [Testing strategy](../testing/ATF_TestingGuide.md)
+[Governance index](../README.md) · [Testing strategy](../../testing/ATF_TestingStrategy.md)

@@ -377,7 +377,7 @@ The producer verifies a fresh stage once before sealing it. The coordinator comp
 
 Use runtime measurements to diagnose regressions. Preserve their input, stage and host context with the original observations.
 
-- [0.34.0 sealed pause replay](../../../artifacts/0.34.0/reports/diagnostics/rag/pause-replay.json)
+- [Sealed pause replay evidence](../../../artifacts/qualification/whist-release-recovery/README.md#sealed-pause-replay)
 - [Final Java verification evidence](../../../artifacts/qualification/whist-release-recovery/README.md#final-java-verification)
 - [Windows recovery parity and historical timings](../../../artifacts/qualification/whist-release-recovery/README.md)
 - [Paired resume and completion proof](../../../artifacts/qualification/rag-completion-handoff-recovery/README.md#rag-paired-prefix-and-completion)
