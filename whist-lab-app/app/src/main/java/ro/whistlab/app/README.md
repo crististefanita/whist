@@ -215,7 +215,7 @@ flowchart LR
 - [The components of persistence](../../../../../test/java/ro/whistlab/app/persistence/GamePersistenceComponentTest.java) checks order and stop steps through controlled ports; blocking uses handshake without performance threshold.
 - [Components of the numerical codecon](../../../../../test/java/ro/whistlab/app/persistence/GameSessionNumbersComponentTest.java) faces actual rescue, valid neighbor, seedbed limits and loss of precision, with the same cause located in the field.
 - [Rating components](../../../../../test/java/ro/whistlab/app/persistence/GamePersistenceRankingComponentTest.java) faces the retrial with the actual repository and a restored session, without duplicate points or places.
-- [Native storage recovery](../../../../../../../../docs/testing/ATF_Android.md#storage-recovery) and [checkpoint timing](../../../../../../../../release/android-checkpoint-latency/README.md) have distinct device evidence.
+- [Native storage recovery](../../../../../../../../docs/testing/ATF_Android.md#storage-recovery) and [checkpoint timing](../../../../../../../../artifacts/qualification/android-checkpoint-latency/README.md) have distinct device evidence.
 
 ## Automatic turn coordination
 
@@ -255,7 +255,7 @@ Stopping, returning to the menu and opening of dialogues suspend automation. The
 
 ### AutoGame for active hand
 
-- Stopping from the active header cancels the human-seat AI response before it can apply a command. The queued bid and card probes check the saved session and accepted command trace after delivery. [AutoGame stop qualification](../../../../../../../../release/autogame-pending-stop/README.md)
+- Stopping from the active header cancels the human-seat AI response before it can apply a command. The queued bid and card probes check the saved session and accepted command trace after delivery. [AutoGame stop qualification](../../../../../../../../artifacts/qualification/autogame-pending-stop/README.md)
 
 - The right header tick starts automation for the current hand. The common Header keeps the title and the tick above the row with progress, bids and trump. The table menu displays the stop while the automation is active. [Shared header](../../../../../../../atf-card-table-ui/README.md#table-header)
 - The leasehold allows `AiTurnRequest` to calculate for the human place only while it is active; coordination, checking the snapshots and single application remain on the existing AI path.

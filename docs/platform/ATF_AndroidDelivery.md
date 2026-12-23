@@ -197,7 +197,7 @@ The published Whist 0.34.0 Test APK passed a loopback transfer through the relea
 | Request deadline | The client reported an HTTP request timeout before the delayed asset headers arrived. |
 | Signature and cleanup | The received APK matched its expected signer. Controls refused a missing or mismatched signer, and transport failures removed only the partial files owned by the run. |
 
-[Host transport and signer receipt](../../release/android-distribution/evidence/host-qualification.json)
+[Host transport and signer receipt](../../artifacts/qualification/android-distribution/evidence/host-qualification.json)
 
 <a id="whist-distribution-native-evidence"></a>
 
@@ -229,7 +229,7 @@ flowchart LR
 | Retry | The current helper built successfully. The emulator was unavailable through its ADB server before device admission. |
 | Cleanup | The probe removed its DownloadManager entries and downloaded files. The launcher removed the disposable user, restored the Owner baseline and released the lease. |
 
-[Versioned launcher](../../atf-test-android/tools/README.md#whist-native-distribution) · [Partial receipt](../../release/android-distribution/evidence/downloadmanager-qualification.json) · [Remaining controls](../feedback/ATF_Governance.md#native-acceptance-of-distribution)
+[Versioned launcher](../../atf-test-android/tools/README.md#whist-native-distribution) · [Partial receipt](../../artifacts/qualification/android-distribution/evidence/downloadmanager-qualification.json) · [Remaining controls](../feedback/ATF_Governance.md#native-acceptance-of-distribution)
 
 ## Process of a version
 
@@ -393,7 +393,7 @@ The checks on 22 December 2026 covered the published APK and SHA-256 file. [Whis
 | Anonymous HTTP | The release page and pinned audit returned `200`. Both direct download links returned `302`. |
 | Authenticated GitHub API | Received the same APK and checksum bytes as the browser. The audit content matched the pinned commit. |
 
-[Qualification receipt](../../release/browser-download-audit/evidence/qualification.json) · [Pinned audit](https://github.com/crististefanita/whist/blob/2920b431e2f0dbde87c7f19860e469465488de28/artifacts/0.34.0/reports/README.md)
+[Qualification receipt](../../artifacts/qualification/browser-download-audit/evidence/qualification.json) · [Pinned audit](https://github.com/crististefanita/whist/blob/2920b431e2f0dbde87c7f19860e469465488de28/artifacts/0.34.0/reports/README.md)
 
 ### Automatic distribution checks
 

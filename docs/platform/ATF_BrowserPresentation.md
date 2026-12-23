@@ -31,7 +31,7 @@ flowchart LR
 <summary><strong>Legend — policy, measurement and committed display</strong></summary>
 
 - The useful policy viewport selects the compact layout. Increasing the required height of a fitted scene leaves that policy unchanged.
-- Whist opts into `usesMeasuredSeatFrames`. Other adapters keep raw seat geometry and own their action-label reservation. [Qualified frame opt-in and palette reuse](../../release/web-measured-frame-adoption/README.md)
+- Whist opts into `usesMeasuredSeatFrames`. Other adapters keep raw seat geometry and own their action-label reservation. [Qualified frame opt-in and palette reuse](../../artifacts/qualification/web-measured-frame-adoption/README.md)
 - `PlayerSeatMetrics` keeps the native heading reserve and frame expansion. Measure a seat's intrinsic content independently of its previous assigned height.
 - Reserve a band for every action label, including hidden labels. Combine measured non-board flow and `minimumBoardHeight` before laying out the hidden table.
 - Keep the seat anchors across bidding, play and collection for the same match, viewport, language and text scale. Previous absolute children and AutoGame overlays cannot request a new fit.
@@ -200,10 +200,10 @@ The trump tile loads a local subset of Noto Sans Symbols 2 containing the four s
 
 The [display matrix](../testing/reporting/ATF_Display.md) defines profiles and normalization. The [paired sanity contract](../testing/components/ATF_TableContinuity.md#paired-sanity-roles) defines the ordered roles and capture budgets.
 
-- On one API 28 Android emulator in standard portrait with default text scale, the signed debug APK and Chrome used the same Romanian 1–8–1 final checkpoint. Both languages passed setup, Achievements, Play again and reopening. [Paired standard navigation evidence](../../release/web-navigation-reopen/README.md)
-- The standard Android qualification pairs the signed APK and Chrome on one emulator. It covers Home and Setup bounds, the eight-card checkpoint, and manual bidding and play in EN and RO. [Eight-card Android evidence](../../release/web-eight-card-android/README.md)
-- The paired play probe used separate legal checkpoints for the final trick and the adjusted history. It observed all four faces moving before score and verified the signed history markers after reopening. [Paired final trick and adjusted history](../../release/web-paired-play-history/README.md)
-- Reconciliation of the retained Android pair records the four moving faces and score in both languages with APK bounds in dp and Chrome bounds in CSS pixels. The POM-bound publisher carries the original captures inline in Extent. [Standard Android widget diagnostics](../../release/web-android-normal-diagnostics/README.md)
+- On one API 28 Android emulator in standard portrait with default text scale, the signed debug APK and Chrome used the same Romanian 1–8–1 final checkpoint. Both languages passed setup, Achievements, Play again and reopening. [Paired standard navigation evidence](../../artifacts/qualification/web-navigation-reopen/README.md)
+- The standard Android qualification pairs the signed APK and Chrome on one emulator. It covers Home and Setup bounds, the eight-card checkpoint, and manual bidding and play in EN and RO. [Eight-card Android evidence](../../artifacts/qualification/web-eight-card-android/README.md)
+- The paired play probe used separate legal checkpoints for the final trick and the adjusted history. It observed all four faces moving before score and verified the signed history markers after reopening. [Paired final trick and adjusted history](../../artifacts/qualification/web-paired-play-history/README.md)
+- Reconciliation of the retained Android pair records the four moving faces and score in both languages with APK bounds in dp and Chrome bounds in CSS pixels. The POM-bound publisher carries the original captures inline in Extent. [Standard Android widget diagnostics](../../artifacts/qualification/web-android-normal-diagnostics/README.md)
 
 ### Action-label clearance
 
@@ -269,9 +269,9 @@ Score actions have dedicated shared roles: primary actions use 24 logical units 
 
 The regular history profile removes bold headings and uses two logical units with the Whist divider color. Existing callers retain the legacy native constructor and the unchanged default Web appearance. Appearance is per table; clearing it restores defaults without changing unrelated styles.
 
-- The standard desktop Whist Pages qualification covers paging and dismissal for Game Rules and Achievements in English and Romanian. It records both disabled boundaries and the return to a working home menu. [Reader qualification](../../release/web-reader-paging/README.md)
-- The standard desktop high-scores qualification covers Top 10 and Top 20, both paging boundaries and menu return in English and Romanian. The displayed rows are reconciled with the compiled engine response. [High-scores qualification](../../release/web-high-scores-paging/README.md)
-- The standard desktop Whist Pages qualification covers Score history from the final score and from the menu of an active game in English and Romanian. It records reader dismissal and continuation from the same checkpoint. [Desktop score history](../../release/web-score-history-desktop/README.md)
+- The standard desktop Whist Pages qualification covers paging and dismissal for Game Rules and Achievements in English and Romanian. It records both disabled boundaries and the return to a working home menu. [Reader qualification](../../artifacts/qualification/web-reader-paging/README.md)
+- The standard desktop high-scores qualification covers Top 10 and Top 20, both paging boundaries and menu return in English and Romanian. The displayed rows are reconciled with the compiled engine response. [High-scores qualification](../../artifacts/qualification/web-high-scores-paging/README.md)
+- The standard desktop Whist Pages qualification covers Score history from the final score and from the menu of an active game in English and Romanian. It records reader dismissal and continuation from the same checkpoint. [Desktop score history](../../artifacts/qualification/web-score-history-desktop/README.md)
 
 New shared UI coordinates use two-part 0.x versions. Existing three-part coordinates may only be reused after their input manifest and artifact hashes are verified; changed bytes require a new coordinate. Runtime, portable tests and checksums are delivered together.
 

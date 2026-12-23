@@ -54,7 +54,7 @@ From the `whist-lab-app` directory of a full temporary copy of the project, with
 .\gradlew.bat -p algorithm-build :ai-lab:testTools --offline --no-daemon
 ```
 
-The collection runner fixture uses the launcher’s pinned wrapper inputs and source inventory. The normal task starts the corpus workload in a Node process with the heap declared in its profile. [Windows qualification](../../../release/whist-focus-selection/evidence/test-tools.json)
+The collection runner fixture uses the launcher’s pinned wrapper inputs and source inventory. The normal task starts the corpus workload in a Node process with the heap declared in its profile. [Windows qualification](../../../artifacts/qualification/whist-focus-selection/evidence/test-tools.json)
 
 - **Resolution:** Gradle executes Node from the root of the project copy. The imports and resources of the tools shall be resolved against the file which holds them; CLI inputs and external destinations shall be declared by the caller.
 - **Local data:** tests [corpus](corpus/whist-corpus.test.mjs) and [curator](corpus/whist-active-corpus.test.mjs) use [matches constructed](testing/legal-game-fixture.mjs), with distribution, bids, legal game and score calculated separately from the validator. Temporary files belong to the test. `--offline` requires the Gradle dependencies to be available separately.

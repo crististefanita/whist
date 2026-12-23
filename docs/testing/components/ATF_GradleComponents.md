@@ -85,7 +85,7 @@ RAG records each validated task independently before starting the next task. Reu
 
 ## Rules, policies and memory
 
-The default `:game-core:test` publishes Extent once at worker shutdown. JUnit invocations and audit evidence accumulate until publication, then a separate verifier checks case identities and outcomes. Class checkpoints remain available in the selections that request them. [Complete Gradle qualification](../../../release/game-core-660/README.md)
+The default `:game-core:test` publishes Extent once at worker shutdown. JUnit invocations and audit evidence accumulate until publication, then a separate verifier checks case identities and outcomes. Class checkpoints remain available in the selections that request them. [Complete Gradle qualification](../../../artifacts/qualification/game-core-660/README.md)
 
 Full offline games and combinatorial rule checks belong to component collections with legal setups and the real engine. AI learning and reserved evaluation lots are opt-in; a policy metric is distinct from a legal-game oracle.
 

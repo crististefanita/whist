@@ -18,7 +18,8 @@ final class ReleaseArtifactCatalog {
 
     static List<Path> folders(Path project) throws IOException {
         require(!Files.exists(project.resolve("dist")), "LEGACY-DIST", project.resolve("dist"));
-        require(!Files.exists(project.resolve("release")), "LEGACY-RELEASE", project.resolve("release"));
+        require(!Files.exists(project.resolve("release"), java.nio.file.LinkOption.NOFOLLOW_LINKS),
+                "LEGACY-RELEASE", project.resolve("release"));
         Path root = project.resolve("artifacts");
         require(Files.isDirectory(root) && root.toRealPath().startsWith(project.toRealPath()), "ROOT", root);
         var index = JSON.readTree(root.resolve("index.json").toFile());
@@ -58,6 +59,19 @@ final class ReleaseArtifactCatalog {
             require(dossier.path("schemaVersion").asInt() == 1
                     && "WHIST_WEB_TEST_DOSSIER".equals(dossier.path("kind").asText()), "WEB-SCHEMA", web);
             expected.add("WEB");
+        }
+        if (index.has("qualificationDossier")) {
+            require("qualification/README.md".equals(index.get("qualificationDossier").asText()),
+                    "QUALIFICATION-REGISTRATION", root);
+            Path dossier = root.resolve("qualification");
+            require(Files.isDirectory(dossier, java.nio.file.LinkOption.NOFOLLOW_LINKS)
+                    && dossier.toRealPath().equals(root.toRealPath().resolve("qualification")),
+                    "QUALIFICATION-FOLDER", dossier);
+            Path guide = dossier.resolve("README.md");
+            require(Files.isRegularFile(guide, java.nio.file.LinkOption.NOFOLLOW_LINKS)
+                    && guide.toRealPath().equals(dossier.toRealPath().resolve("README.md")),
+                    "QUALIFICATION-REQUIRED", guide);
+            expected.add("qualification");
         }
         var adoptions = index.path("libraryAdoptions");
         require(adoptions.isMissingNode() || adoptions.isArray(), "LIBRARY-REGISTRATION", root);

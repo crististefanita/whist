@@ -70,7 +70,7 @@ Four Maven owners, nine Gradle owners and one launcher owner are scored separate
 ## Chess calibration and parallel improvements
 
 - The Windows ownership spot check passed 52 cases and found one stale reader fixture.
-- The original spot check found an unsealed reader in the narrow-scope fixture. The corrected contract uses a reviewed reader for scoped selection, checks the unsealed fallback separately and confirms that the unaffected evidence stays byte-identical. [Reader selection qualification](../../release/deka-reader-fixture-repair/README.md)
+- The original spot check found an unsealed reader in the narrow-scope fixture. The corrected contract uses a reviewed reader for scoped selection, checks the unsealed fallback separately and confirms that the unaffected evidence stays byte-identical. [Reader selection qualification](../../artifacts/qualification/deka-reader-fixture-repair/README.md)
 
 Chess makes the path from the source owner to the exact selector visible in one matrix. The prerequisites and retained report scope are part of the same route. [Chess executable test matrix](https://github.com/crististefanita/chess/blob/b7e02dc7a32403ca54ce3980194127d761de176c/atf-tests/test-matrix.md)
 

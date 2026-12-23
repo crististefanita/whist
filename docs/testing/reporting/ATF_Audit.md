@@ -204,7 +204,7 @@ Passing structural checks alone does not prove readability or interactive naviga
 
 `ComponentReportPublication` owns the consumer transaction. Rendering and Reporting finalization write a private candidate; the authored scenario profile and mandatory values are verified before atomic promotion. A failed render, inspection, size guard or changed candidate preserves the previous canonical HTML.
 
-Process failure has a separate acceptance boundary. [Consumer recovery evidence with the pinned Extent renderer](../../../release/report-consumer-recovery/README.md#consumer-recovery)
+Process failure has a separate acceptance boundary. [Consumer recovery evidence with the pinned Extent renderer](../../../artifacts/qualification/report-consumer-recovery/README.md#consumer-recovery)
 
 | Boundary | Component obligation |
 |---|---|

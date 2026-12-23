@@ -14,7 +14,7 @@ The JVM verifies the game rules and controlled state transitions. Native checks 
 
 [Test Kit](../../lib/README.TestKit.md#purpose-and-integration) owns the shared primitives and their controlled checks. Android-adapter concurrency is qualified by the consumer running the adapter.
 
-The consumer qualification exercised two overlapping ADB flows with distinct serials and output roots. Cases used an explicit positive timeout in both editions. [Adapter concurrency qualification](../../release/android-adapter-concurrency/README.md)
+The consumer qualification exercised two overlapping ADB flows with distinct serials and output roots. Cases used an explicit positive timeout in both editions. [Adapter concurrency qualification](../../artifacts/qualification/android-adapter-concurrency/README.md)
 
 ## Preparation and containment
 
@@ -73,8 +73,8 @@ flowchart LR
 | Native launcher | Supply a new external `RunRoot`, `ApkPath`, `TestApkPath` and `OriginalApkPath`. [Launcher](../../scripts/run-native-storage-components.ps1) |
 | Phase inventory | Use the checked-in order and case IDs. [Storage phase plan](../../config/native-storage-components.json) |
 | Evidence boundary | Native storage components keep data comparisons and phase receipts. Release qualification, rendered display and checkpoint latency have separate evidence. |
-| Checkpoint timing | The native probe separates preparation, synchronous commit and total save time on the Android session owner. [Checkpoint timing evidence](../../release/android-checkpoint-latency/README.md) |
-| Native recovery on the signed APK | The four ordered phases verified all 19 cases on Android API 28. They covered interrupted writes, byte-exact recovery across processes and retained damaged data with error messages in both languages. [Storage recovery qualification](../../release/android-storage-recovery/README.md) |
+| Checkpoint timing | The native probe separates preparation, synchronous commit and total save time on the Android session owner. [Checkpoint timing evidence](../../artifacts/qualification/android-checkpoint-latency/README.md) |
+| Native recovery on the signed APK | The four ordered phases verified all 19 cases on Android API 28. They covered interrupted writes, byte-exact recovery across processes and retained damaged data with error messages in both languages. [Storage recovery qualification](../../artifacts/qualification/android-storage-recovery/README.md) |
 
 The [debug replay export](../../whist-lab-app/app/src/debug/java/ro/whistlab/app/fixtures/OriginalMatchReplay.java) writes a pending file beside the observation, then replaces the observation atomically with `Os.rename`. This Android file API is available at minSdk 24.
 
@@ -100,9 +100,9 @@ The [debug replay export](../../whist-lab-app/app/src/debug/java/ro/whistlab/app
 |---|---|
 | Table actor | Keep the seat hierarchy and screenshot together. The seat description carries the turn marker when the compact layout has no separate badge node. |
 | Fixed seats | Compare exact seat rectangles between bidding and play. Record card bounds and the APK, locale, font scale and viewport. |
-| AutoGame | Record control state through bidding and play, a stable checkpoint during a pause, the first move on resume, the score and the return to manual bidding. [Native lifecycle qualification](../../release/android-autogame-lifecycle/README.md) |
+| AutoGame | Record control state through bidding and play, a stable checkpoint during a pause, the first move on resume, the score and the return to manual bidding. [Native lifecycle qualification](../../artifacts/qualification/android-autogame-lifecycle/README.md) |
 | Unicode names | Record native input and paste, selection, the tenth code point, rejection of the eleventh and the name after restarting the activity. |
-| Trick collection at 3–6 seats | The signed debug APK was checked at each seat count for card bounds, clipping, restoration after cancellation and normal collection before the final score. [Native collection qualification](../../release/android-collection-seat-matrix/README.md) |
+| Trick collection at 3–6 seats | The signed debug APK was checked at each seat count for card bounds, clipping, restoration after cancellation and normal collection before the final score. [Native collection qualification](../../artifacts/qualification/android-collection-seat-matrix/README.md) |
 
 A check covers its recorded profile, locale and seat count. Keep the failed attempt and retry only its unresolved observation.
 

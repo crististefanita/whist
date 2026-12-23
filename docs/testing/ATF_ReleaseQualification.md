@@ -111,7 +111,7 @@ Each executed primary component or E2E selection owns a canonical Extent report 
 - The evaluator rejects missing or duplicate files, unsafe paths, absent receipts and mismatched outcomes, hashes or provenance.
 - `executionReceipt` links each E2E group to the receipt beside its report.
 - JUnit XML remains temporarily independent; the final dossier does not keep a second report.
-- The captures are inline Base64; release folder does not duplicate PNG files already incorporated.
+- The version dossier keeps its report captures inline as Base64.
 
 ## Release dossier README
 
@@ -130,10 +130,12 @@ Start with the main report and qualification status. Keep details schematic, wit
 
 ## Public README contract
 
-- **Public README:** the main page advertises the current version and direct download. SHA-256 stays in manifests and evidence; RAG separately verifies that the link identifies the binary.
-- **Candidate:** `artifacts/index.json` retains published editions and may declare `candidateVersion`. Check README consistency with `artifacts/candidate.json` in `PREPARED`; use the [branch test channel](../platform/ATF_AndroidDelivery.md#distribution-through-github) for access before qualification.
-- **Promotion:** after qualification, move manifest and evidence into `release/{version}/`, update `currentVersion` and `versions`, and remove `candidateVersion`. The README belongs to the source fingerprint; a later link change requires reevaluation.
+The [catalog under `artifacts/`](../../artifacts/README.md) is the repository's sole delivery and evidence root. Keep source snapshots, build output and in-progress runs in the external staging directory.
 
+- **Public README.** The main page advertises the current version and direct download. RAG verifies that the link identifies the binary by its manifest and evidence.
+- **Candidate.** `artifacts/index.json` retains published editions and may declare `candidateVersion`. Check README consistency with `artifacts/candidate.json` in `PREPARED`. Use the [branch test channel](../platform/ATF_AndroidDelivery.md#distribution-through-github) for access before qualification.
+- **Promotion.** Place the qualified manifest and evidence in `artifacts/<version>/`, update `currentVersion` and `versions`, and remove `candidateVersion`. A subsequent README link change affects the source fingerprint and requires reevaluation.
+- **Retained checks.** Keep independent qualification receipts in [artifacts/qualification](../../artifacts/qualification/README.md), with their original execution identity. Candidate evidence stays with the candidate dossier.
 - **Status:** `PENDING` means unexecuted; `SKIP` or abort records an actual invocation outcome. Preserve `FAIL` and publication errors with their qualification impact.
 - **History:** label earlier evidence with its binary and purpose. Moving documents or updating a README does not qualify a new APK.
 - **Correction:** retain original result provenance and identify the rechecked selection. Combining historical results does not create one new execution.

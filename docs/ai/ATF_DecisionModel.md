@@ -147,13 +147,13 @@ flowchart LR
 
 ## Reproducibility and limits
 
-An independent finite enumeration measures proposal bias and weighted estimate uncertainty for declared late four-seat positions. The receipt records the uniform reference, the exact weighted target and repeated estimate errors. [Hard sampler distribution evidence](../../release/hard-proposal-uncertainty/README.md)
+An independent finite enumeration measures proposal bias and weighted estimate uncertainty for declared late four-seat positions. The receipt records the uniform reference, the exact weighted target and repeated estimate errors. [Hard sampler distribution evidence](../../artifacts/qualification/hard-proposal-uncertainty/README.md)
 
-- The earlier three- and four-seat profile verifies finite support with public trump and unused stock. It measures the production proposal and the uncertainty of weighted estimates against a uniform finite reference. [Hard diagnostics with trump and stock](../../release/hard-proposal-trump-stock/README.md)
+- The earlier three- and four-seat profile verifies finite support with public trump and unused stock. It measures the production proposal and the uncertainty of weighted estimates against a uniform finite reference. [Hard diagnostics with trump and stock](../../artifacts/qualification/hard-proposal-trump-stock/README.md)
 
-`meanContractPoints` is the weighted mean of Romanian Whist contract scores from the admitted continuations. The RoundSix comparison uses the same public prefix with neutral bid weights. A forced two-trick continuation checks the weighted estimate and the exact-contract frequency separately. [Gradle game-core qualification](../../release/game-core-660/README.md)
+`meanContractPoints` is the weighted mean of Romanian Whist contract scores from the admitted continuations. The RoundSix comparison uses the same public prefix with neutral bid weights. A forced two-trick continuation checks the weighted estimate and the exact-contract frequency separately. [Gradle game-core qualification](../../artifacts/qualification/game-core-660/README.md)
 
-The generated four-player qualification records legal world support, sample counts and effective sample size for Hard. [Hard sampler evidence](../../release/hard-world-support/README.md)
+The generated four-player qualification records legal world support, sample counts and effective sample size for Hard. [Hard sampler evidence](../../artifacts/qualification/hard-world-support/README.md)
 
 - `BidSampleEvidence` admits a complete sample transactionally: legal bid identities are unique, exact-contract values lie in `[0,1]`, and weights, utilities and prospective aggregates must be finite and representable. A rejected row leaves means, paired variance, raw count and effective sample size unchanged.
 - Weighted contract frequency, expected points, raw sample count and effective sample size have separate meanings. Components compare the accumulator and Romanian score function with independent finite-population arithmetic; those controlled outcomes neither calibrate the hidden-world sampler nor demonstrate stronger play.
@@ -174,8 +174,8 @@ The generated four-player qualification records legal world support, sample coun
 
 | Hand size | Development evidence |
 |---|---|
-| [One card](../../release/hard-one-card-calibration/README.md) | 256 frozen deals under Normal, an independent rank-and-trump rule and Hard self-play. |
-| [Two cards](../../release/hard-two-card-calibration/README.md) and [three cards](../../release/hard-three-card-calibration/README.md) | 256 frozen development deals per size under production Normal. |
-| [Four cards](../../release/hard-four-card-calibration/README.md#four-card-calibration) · [Five cards](../../release/hard-four-card-calibration/README.md#five-card-calibration) · [Six cards](../../release/hard-four-card-calibration/README.md#six-card-calibration) · [Seven cards](../../release/hard-four-card-calibration/README.md#seven-card-calibration) · [Eight cards](../../release/hard-four-card-calibration/README.md#eight-card-calibration) | Recorded simulations at Normal and mixed tables using the same eight previously exposed seed schedules. |
+| [One card](../../artifacts/qualification/hard-one-card-calibration/README.md) | 256 frozen deals under Normal, an independent rank-and-trump rule and Hard self-play. |
+| [Two cards](../../artifacts/qualification/hard-two-card-calibration/README.md) and [three cards](../../artifacts/qualification/hard-three-card-calibration/README.md) | 256 frozen development deals per size under production Normal. |
+| [Four cards](../../artifacts/qualification/hard-four-card-calibration/README.md#four-card-calibration) · [Five cards](../../artifacts/qualification/hard-four-card-calibration/README.md#five-card-calibration) · [Six cards](../../artifacts/qualification/hard-four-card-calibration/README.md#six-card-calibration) · [Seven cards](../../artifacts/qualification/hard-four-card-calibration/README.md#seven-card-calibration) · [Eight cards](../../artifacts/qualification/hard-four-card-calibration/README.md#eight-card-calibration) | Recorded simulations at Normal and mixed tables using the same eight previously exposed seed schedules. |
 
 [Remaining qualification criteria](../feedback/ATF_Ai.md#levels-and-qualification-limits)

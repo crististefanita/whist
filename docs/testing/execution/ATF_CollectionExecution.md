@@ -76,7 +76,7 @@ node .\atf-tests\tools\atf-dependency-cli.mjs '<scratch-root>/source-inputs.json
 - Review the declared reader scopes and generated providers before adopting the topology proposal and its sibling `atf-component-reader-seals.json`. Changes to readers or selection need reviewed positive and negative controls.
 - The proposal creates candidate policy files for review. Qualification admits the reviewed inputs and original evidence separately.
 - The reuse plan records the topology and seal hashes, the changed readers and the dependency chain or observer scope for each selection. Admission requires original receipts, JUnit identities and Extent hashes.
-- The [concurrent Maven proof](../../../release/deka-reader-fixture-repair/README.md#concurrent-reader-selection) links the selection controls to the two complete ownership class runs.
+- The [concurrent Maven proof](../../../artifacts/qualification/deka-reader-fixture-repair/README.md#concurrent-reader-selection) links the selection controls to the two complete ownership class runs.
 
 - `prepare-component-reuse.mjs` verifies the original source, release snapshot, root run, JUnit identities and report hashes before copying unchanged bytes. The evaluator requires every new ATF owner whenever the candidate source contains the new descriptor, independently of the claimed release version. Historical sources without that descriptor retain the monolithic contract; their reports cannot be relabeled as partition evidence.
 
@@ -438,7 +438,7 @@ flowchart LR
 
 Use `run-component-suites.ps1 -ReuseFrom <rejected-run> -RunRoot <new-external-run>` with the required `-Groups`, explicit Git review base and configured local tool/cache paths. `-ResumeFrom` remains restricted to identical complete snapshots; documentation edits require a new snapshot. Compiler reuse remains an independent byte-verified decision.
 
-The ownership component test runs the complete documentation selection, including independent receipt reuse and refusal cases. The Maven qualification records the elapsed time and the execution budget for each edition. [Maven documentation reuse qualification](../../../release/deka-reader-fixture-repair/evidence/maven-documentation-reuse.json)
+The ownership component test runs the complete documentation selection, including independent receipt reuse and refusal cases. The Maven qualification records the elapsed time and the execution budget for each edition. [Maven documentation reuse qualification](../../../artifacts/qualification/deka-reader-fixture-repair/evidence/maven-documentation-reuse.json)
 
 <a id="launcher-fixtures"></a>
 

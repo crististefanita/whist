@@ -63,13 +63,13 @@ The facades are compatibility adapters with a single implementation of the algor
 
 ### Native name dialog
 
-- The consumer owns persistence of the name saved through the shared dialog. The signed APK observations use the standard Android profile. [Rentz native evidence](../../release/rentz-native-name-acceptance/README.md)
+- The consumer owns persistence of the name saved through the shared dialog. The signed APK observations use the standard Android profile. [Rentz native evidence](../../artifacts/qualification/rentz-native-name-acceptance/README.md)
 
 <a id="native-table-verification"></a>
 
 ### Native table order and play
 
-- The signed consumer APK verifies its clockwise seats and one legal touch on the active card. The normal four-seat Rentz proof is bound to the exact package and Android profile. [Rentz table evidence](../../release/rentz-native-table-acceptance/README.md)
+- The signed consumer APK verifies its clockwise seats and one legal touch on the active card. The normal four-seat Rentz proof is bound to the exact package and Android profile. [Rentz table evidence](../../artifacts/qualification/rentz-native-table-acceptance/README.md)
 
 ### Card rank typography
 
@@ -138,7 +138,7 @@ ATF root. The export uses the libraries/card-table-ui directory from the externa
 
 - `:card-table-android` is the Gradle project name. Its sources live in the `atf-card-table-ui` directory. The distribution coordinate is `ro.cardtable:card-table-ui`, with the declared version in the building. The export contains AAR, POM, Gradle metadata and source JAR.
 - [Export](../../scripts/export-card-table-ui.ps1) keeps the production input manifest and SHA-256 for each coordinate file. Repeated export with the same entries checks the artifacts and reuses them. The change of entries under an existing coordination requires a new version.
-- Whist builds the library from source. Rentz and Hold'em pin the same version 0.3 AAR and retain its production manifest. [Consumer package identity](../../release/card-table-consumer-adoption/README.md)
+- Whist builds the library from source. Rentz and Hold'em pin the same version 0.3 AAR and retain its production manifest. [Consumer package identity](../../artifacts/qualification/card-table-consumer-adoption/README.md)
 - The AAR includes Android classes, the manifest and resources such as CardTableTheme. The Maven coordinate pins the dependency and the export records provenance and hashes. [Web distribution](../../atf-ui-browser/README.md#adapter-library) compiles a portable subset and publishes a separate JAR.
 - [Name policy](../card-table-names/README.md) shall be published separately as JAR Java for JVM engines and samples. A geometry component can have its own JAR coordinated if it is independent android and has at least two real JVM consumers.
 
@@ -159,10 +159,10 @@ The table popup uses `TableMenuContent`: a direct localized score-history action
 
 [`GameTitleBar`](src/main/java/ro/cardtable/ui/screens/GameTitleBar.java) measures the title and the native tick before choosing the line. The title may take up to two rows and shall keep the full description for accessibility. The check shall be first as long as the title is at least 1,5 times the width of the action on the left; the check shall be carried out in the next row when the space would make the title illegible.
 
-- [Native Rentz header and AutoGame evidence](../../release/rentz-native-table-acceptance/README.md#rentz-native-header-autogame)
+- [Native Rentz header and AutoGame evidence](../../artifacts/qualification/rentz-native-table-acceptance/README.md#rentz-native-header-autogame)
 
 - Rentz may provide two rows of the title by the same measured header. The game keeps the contract, progress and actions on the menu.
-- The adapter supplies `Automat` in Romanian and `Auto play` in English with an action description and the current value. Mounting or rebuilding the header restores that value with zero callbacks. A tap on an enabled control emits one boolean change. [Native AutoGame header qualification](../../release/android-autogame-header-contract/README.md)
+- The adapter supplies `Automat` in Romanian and `Auto play` in English with an action description and the current value. Mounting or rebuilding the header restores that value with zero callbacks. A tap on an enabled control emits one boolean change. [Native AutoGame header qualification](../../artifacts/qualification/android-autogame-header-contract/README.md)
 - Under the header, Whist places progress and bids on the left, and the trump on the right. Rentz and Hold'em can place the hand or stage details in the same place.
 - JVM checks cover the arrangement decision, including at the limit of a pixel. The instrumented sample measures the texts in RO and EN and the tactile target of minimum 48 × 48 d. [Tests native](src/androidTest/README.md)
 

@@ -38,6 +38,32 @@ test('metadata admission reads declared identity without reading artifacts or qu
   assert.throws(()=>verifyMetadataSnapshot(observed,changed),/SNAPSHOT-CHANGED/);
 });
 
+test('qualification metadata stays in the artifacts catalog and binds its guide', async t => {
+  const f = await fixture(t);
+  const legacy = path.join(f.root, 'release');
+  await fs.mkdir(legacy);
+  await assert.rejects(inspectReleaseMetadata(f.root), /LEGACY-RELEASE/);
+  await fs.rmdir(legacy);
+
+  const guide = 'artifacts/qualification/README.md';
+  await f.write(guide, '# Qualification\n');
+  await assert.rejects(inspectReleaseMetadata(f.root), /QUALIFICATION-DOSSIER/);
+
+  f.catalog.qualificationDossier = 'qualification/README.md';
+  await f.save();
+  const admitted = await inspectReleaseMetadata(f.root);
+  assert.deepEqual(admitted.editorialFiles, ['artifacts/README.md']);
+  assert.ok(admitted.inputs.some(input => input.path === guide));
+  await f.write(guide, '# Revised qualification\n');
+  const revised = await inspectReleaseMetadata(f.root);
+  assert.throws(() => verifyMetadataSnapshot(admitted, revised), /SNAPSHOT-CHANGED/);
+
+  f.catalog.qualificationDossier = '../qualification/README.md';
+  await f.save();
+  await assert.rejects(inspectReleaseMetadata(f.root), /QUALIFICATION-DOSSIER/);
+  console.log('qualification dossier registration, source binding and legacy rejection exercised');
+});
+
 test('metadata rejections cover inventory aliasing unsupported decisions missing links and foreign identities',async t=>{
   let cases=0;
   for(const defect of ['duplicate-version','wrong-version','missing-decision','unselected','duplicate-selection','unknown-group','aliased-report','wrong-receipt','failed-e2e','missing-guide','no-rationale']){

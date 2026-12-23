@@ -6,10 +6,22 @@ import {releaseVersionPattern} from './release-version.mjs';
 import {androidFlows, androidExecutionProfile, e2ePaths, signedE2eProtocol} from './android-e2e-contract.mjs';
 import {digest} from './source-input-identity.mjs';
 
+async function hasEntry(root, relative) {
+  try {
+    await fs.lstat(path.join(root, relative));
+    return true;
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+    return false;
+  }
+}
+
 // Metadata admission deliberately never opens APKs, report HTML or execution receipts.
 export async function inspectReleaseMetadata(project) {
   const root = await fs.realpath(project);
+  if (await hasEntry(root, 'release')) throw Error('RELEASE-METADATA-LEGACY-RELEASE');
   const inputs = [];
+  const catalogGuide = 'artifacts/README.md';
   const read = async name => {
     const document = await strictJson(await regularFile(root, name));
     inputs.push({path:name,sha256:document.sha256});
@@ -20,7 +32,12 @@ export async function inspectReleaseMetadata(project) {
   if(catalog.schemaVersion !== 2 || !Array.isArray(versions) || versions.length < 1 || versions.length > 2
       || versions.some(version => typeof version !== 'string' || !releaseVersionPattern.test(version))
       || new Set(versions).size !== versions.length || catalog.currentVersion !== versions[0]) throw Error('RELEASE-METADATA-CATALOG');
-  inputs.push({path:'artifacts/README.md',sha256:digest(await fs.readFile(await regularFile(root,'artifacts/README.md')))});
+  const bindGuide = async file => inputs.push({path:file,sha256:digest(await fs.readFile(await regularFile(root,file)))});
+  await bindGuide(catalogGuide);
+  if (Object.hasOwn(catalog, 'qualificationDossier') || await hasEntry(root, 'artifacts/qualification')) {
+    if (catalog.qualificationDossier !== 'qualification/README.md') throw Error('RELEASE-METADATA-QUALIFICATION-DOSSIER');
+    await bindGuide('artifacts/qualification/README.md');
+  }
   let active;
   for(const version of versions) {
     for(const name of ['README.md','reports/README.md']) await regularFile(root,`artifacts/${version}/${name}`);
@@ -48,7 +65,7 @@ export async function inspectReleaseMetadata(project) {
   } else if(groups.length || decision.groups !== undefined && (!Array.isArray(decision.groups) || decision.groups.length)
       || typeof decision.rationale !== 'string' || decision.rationale.trim().length < 12) throw Error('RELEASE-METADATA-E2E-RATIONALE');
   return {schemaVersion:1,kind:'ATF_RELEASE_METADATA_PREFLIGHT',status:'PASS',releaseVersion:catalog.currentVersion,
-    inputs,e2eGroups:groups,editorialFiles:['artifacts/README.md'],qualification:false,
+    inputs,e2eGroups:groups,editorialFiles:[catalogGuide],qualification:false,
     limit:'Metadata only. APK/report bytes, original outcomes, full editorial governance and final qualification remain mandatory.'};
 }
 

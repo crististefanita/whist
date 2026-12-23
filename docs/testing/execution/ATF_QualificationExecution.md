@@ -205,11 +205,11 @@ flowchart LR
 <details>
 <summary><strong>Evidence — qualified verdict checkpoints</strong></summary>
 
-- The Windows identity probe interrupts immediately before and after atomic publication of `run.json` on ready and blocked dossiers. Resume refuses an absent identity, then runs stages 01–03 once from the published identity. The coordinator refuses concurrent recovery and reinitialization. A completed replay dispatches no stages. [Run identity recovery evidence](../../../release/rag-run-identity-recovery/README.md)
-- The Windows admission probe covers ready and blocked dossiers on both sides of atomic receipt 01 publication. It retries unaccepted admission once, reuses the accepted receipt byte for byte and confirms zero stage dispatches on completed replay. [Admission recovery evidence](../../../release/rag-admission-recovery/README.md)
-- The Windows recovery probe interrupts after the evaluator writes its verdict and before receipt 02 publication. It verifies retained bytes, reuse of admission, one evaluation retry and zero work on a completed replay for both ready and blocked dossiers. [Recovery qualification](../../../release/rag-preseal-recovery/README.md)
-- The Windows evaluation probe stops immediately after receipt 02 is published. Recovery reuses admission, evaluation and the exact verdict bytes, then runs only verification for both the ready and blocked dossiers. A completed replay dispatches no stages. [Evaluation publication recovery evidence](../../../release/rag-evaluation-postseal/README.md)
-- The Windows verification probe exercises ready and blocked dossiers on both sides of publication of receipt 03. Before publication it reuses 01 and 02 and repeats the unaccepted verification once. The completed chain reopens with zero stage commands. [Verification recovery evidence](../../../release/rag-verification-recovery/README.md)
+- The Windows identity probe interrupts immediately before and after atomic publication of `run.json` on ready and blocked dossiers. Resume refuses an absent identity, then runs stages 01–03 once from the published identity. The coordinator refuses concurrent recovery and reinitialization. A completed replay dispatches no stages. [Run identity recovery evidence](../../../artifacts/qualification/rag-run-identity-recovery/README.md)
+- The Windows admission probe covers ready and blocked dossiers on both sides of atomic receipt 01 publication. It retries unaccepted admission once, reuses the accepted receipt byte for byte and confirms zero stage dispatches on completed replay. [Admission recovery evidence](../../../artifacts/qualification/rag-admission-recovery/README.md)
+- The Windows recovery probe interrupts after the evaluator writes its verdict and before receipt 02 publication. It verifies retained bytes, reuse of admission, one evaluation retry and zero work on a completed replay for both ready and blocked dossiers. [Recovery qualification](../../../artifacts/qualification/rag-preseal-recovery/README.md)
+- The Windows evaluation probe stops immediately after receipt 02 is published. Recovery reuses admission, evaluation and the exact verdict bytes, then runs only verification for both the ready and blocked dossiers. A completed replay dispatches no stages. [Evaluation publication recovery evidence](../../../artifacts/qualification/rag-evaluation-postseal/README.md)
+- The Windows verification probe exercises ready and blocked dossiers on both sides of publication of receipt 03. Before publication it reuses 01 and 02 and repeats the unaccepted verification once. The completed chain reopens with zero stage commands. [Verification recovery evidence](../../../artifacts/qualification/rag-verification-recovery/README.md)
 
 </details>
 
@@ -280,7 +280,7 @@ node $Recovery @RagInputs --resume --publish-completion
 
 </details>
 
-After a completed replay, `--publish-completion` publishes `completed-replay.json` atomically. Repeating the request verifies the existing receipt and preserves its bytes. A different receipt blocks recovery. [Windows completion handoff qualification](../../../release/rag-completion-handoff-recovery/README.md)
+After a completed replay, `--publish-completion` publishes `completed-replay.json` atomically. Repeating the request verifies the existing receipt and preserves its bytes. A different receipt blocks recovery. [Windows completion handoff qualification](../../../artifacts/qualification/rag-completion-handoff-recovery/README.md)
 
 <a id="delivery-interruption-evidence"></a>
 
@@ -307,11 +307,11 @@ flowchart LR
 
 | Interruption boundary | Verified recovery |
 | --- | --- |
-| Draft created, acknowledgement lost | Find the existing draft in the authenticated release inventory, record its original ID and finish the pending uploads. [Draft creation recovery](../../../release/rag-draft-ack-recovery/README.md) |
-| APK accepted | Reuse the accepted APK, upload the sidecar and promote the draft. [APK upload recovery](../../../release/rag-apk-upload-recovery/README.md) |
-| Checksum sidecar accepted | Reuse the matching sidecar and finish promotion without sending it again. [Checksum upload recovery](../../../release/rag-checksum-upload-recovery/README.md) |
-| Draft promoted | Read back the accepted release and both matching assets. [Promotion acknowledgement recovery](../../../release/rag-promotion-ack-recovery/README.md) |
-| Journal remains locked | Verify the stopped process and clear the stale fixture lock before retry. [Assisted lock recovery](../../../release/rag-journal-lock-recovery/README.md) |
+| Draft created, acknowledgement lost | Find the existing draft in the authenticated release inventory, record its original ID and finish the pending uploads. [Draft creation recovery](../../../artifacts/qualification/rag-draft-ack-recovery/README.md) |
+| APK accepted | Reuse the accepted APK, upload the sidecar and promote the draft. [APK upload recovery](../../../artifacts/qualification/rag-apk-upload-recovery/README.md) |
+| Checksum sidecar accepted | Reuse the matching sidecar and finish promotion without sending it again. [Checksum upload recovery](../../../artifacts/qualification/rag-checksum-upload-recovery/README.md) |
+| Draft promoted | Read back the accepted release and both matching assets. [Promotion acknowledgement recovery](../../../artifacts/qualification/rag-promotion-ack-recovery/README.md) |
+| Journal remains locked | Verify the stopped process and clear the stale fixture lock before retry. [Assisted lock recovery](../../../artifacts/qualification/rag-journal-lock-recovery/README.md) |
 
 <details>
 <summary><strong>Controls — pinned inputs and process recovery</strong></summary>
@@ -378,9 +378,9 @@ The producer verifies a fresh stage once before sealing it. The coordinator comp
 Use runtime measurements to diagnose regressions. Preserve their input, stage and host context with the original observations.
 
 - [0.34.0 sealed pause replay](../../../artifacts/0.34.0/reports/diagnostics/rag/pause-replay.json)
-- [Final Java verification evidence](../../../release/whist-release-recovery/README.md#final-java-verification)
-- [Windows recovery parity and historical timings](../../../release/whist-release-recovery/README.md)
-- [Paired resume and completion proof](../../../release/rag-completion-handoff-recovery/README.md#rag-paired-prefix-and-completion)
+- [Final Java verification evidence](../../../artifacts/qualification/whist-release-recovery/README.md#final-java-verification)
+- [Windows recovery parity and historical timings](../../../artifacts/qualification/whist-release-recovery/README.md)
+- [Paired resume and completion proof](../../../artifacts/qualification/rag-completion-handoff-recovery/README.md#rag-paired-prefix-and-completion)
 
 ## Maven preparation boundaries
 
@@ -535,7 +535,7 @@ Acquire an active lease for the same serial and original run path before recover
 
 `Invoke-AtfAndroidDisposableUser.ps1 -Phase Recover` requires `RunRoot`, `Serial`, `AdbExecutable`, `LeasePath`, `LeaseId` and `OwnershipJournal`. It records creation and recovery lease IDs with `applicationVerdict: NOT_RUN`; it does not generate successful readiness or E2E-cleanup receipts. The journal preserves preparation and cleanup failures; rerun preparation only after ownership recovery is confirmed.
 
-- Verified on a signed Android APK with Owner initially free of Whist packages. The owned user reached the unlocked state, recovery restored the Owner-only baseline under the same lease and a fresh user completed all storage cases. [Disposable-profile evidence](../../../release/android-storage-recovery/README.md#disposable-profile)
+- Verified on a signed Android APK with Owner initially free of Whist packages. The owned user reached the unlocked state, recovery restored the Owner-only baseline under the same lease and a fresh user completed all storage cases. [Disposable-profile evidence](../../../artifacts/qualification/android-storage-recovery/README.md#disposable-profile)
 
 
 ## Resume a qualification

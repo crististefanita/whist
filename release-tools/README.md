@@ -41,7 +41,7 @@ flowchart LR
 | Shared suite, source and governance ownership | [config](../config) at project root |
 | Shared diff selector, evidence engines and test/report tooling | [atf-tests/tools](../atf-tests/tools/README.md) |
 | Cross-module suite, governance and Android launchers | [root scripts](../scripts/README.md) |
-| Delivered APK and release evidence | [release](../artifacts/README.md) |
+| Delivered APK and release evidence | [artifacts/](../artifacts/README.md) |
 
 - The release policy has one owner under this module; Android preflight and qualification read that same file.
 - `release-tools/` owns release-specific decisions and operator commands. Root `scripts/` owns runners used across modules, `atf-tests/tools/` owns reusable test/evidence engines, and root `config/` owns shared suite and source governance.
@@ -68,7 +68,7 @@ The checkout remains the complete runnable project. `release-tools/` is the rele
 | Remote release and asset downloads | `scripts/Verify-GithubReleaseDownload.ps1` | Authenticated observation of the two catalogued releases and exact downloaded bytes. |
 | Local release synchronization | `scripts/Sync-LocalRelease.ps1` | Published Git payload, post-publication verdict and verified release projection. |
 
-Use `-ProjectRoot` or `ATF_PROJECT_ROOT` when the checkout is not the script's detected root. The selected root must contain the reactor POM, active release policy and release catalog. Relative paths are resolved from the selected project, never from a developer-specific drive.
+Use `-ProjectRoot` or `ATF_PROJECT_ROOT` when the checkout is not the script's detected root. The selected root must contain the reactor POM, active release policy and catalog at `artifacts/index.json`. Relative paths are resolved from the selected project, never from a developer-specific drive.
 
 - Start with the shared root runner. It identifies affected collections, validates external roots, stages pinned sources and produces source-bound receipts.
 - Build the signed APK and collect the required Android evidence for those exact bytes.

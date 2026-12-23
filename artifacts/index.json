@@ -6,6 +6,7 @@
     "0.33.8"
   ],
   "webDossier": "WEB/index.json",
+  "qualificationDossier": "qualification/README.md",
   "libraryAdoptions": [
     "reporting-adoption",
     "governance-legend-adoption"

@@ -49,14 +49,14 @@ Create content from a confirmed snapshot, pass a callback keyed by stable row id
 
 ### Rentz native history acceptance
 
-- The signed Rentz APK verifies its game-owned Δ and Σ labels, row details and reopening at the same settled checkpoint. [Native history evidence](../../../../../../../../../release/rentz-native-score-history/README.md)
-- At six seats, native history keeps headers and scores aligned during horizontal scrolling and exposes keyboard focus across rows and score cells. [Scrolling and focus evidence](../../../../../../../../../release/rentz-native-score-history/README.md#rentz-native-history-scroll-focus)
-- At four seats, a native accessibility focus action selects the second settled row and its action opens the matching details. [Accessibility focus and reopening](../../../../../../../../../release/rentz-native-score-history/README.md#rentz-native-history-accessibility-focus)
-- At four seats, a vertical swipe reaches hidden rows and returning from details preserves the visible rows and their positions. [Vertical scrolling and return](../../../../../../../../../release/rentz-native-score-history/README.md#rentz-native-history-vertical-restore)
+- The signed Rentz APK verifies its game-owned Δ and Σ labels, row details and reopening at the same settled checkpoint. [Native history evidence](../../../../../../../../../artifacts/qualification/rentz-native-score-history/README.md)
+- At six seats, native history keeps headers and scores aligned during horizontal scrolling and exposes keyboard focus across rows and score cells. [Scrolling and focus evidence](../../../../../../../../../artifacts/qualification/rentz-native-score-history/README.md#rentz-native-history-scroll-focus)
+- At four seats, a native accessibility focus action selects the second settled row and its action opens the matching details. [Accessibility focus and reopening](../../../../../../../../../artifacts/qualification/rentz-native-score-history/README.md#rentz-native-history-accessibility-focus)
+- At four seats, a vertical swipe reaches hidden rows and returning from details preserves the visible rows and their positions. [Vertical scrolling and return](../../../../../../../../../artifacts/qualification/rentz-native-score-history/README.md#rentz-native-history-vertical-restore)
 
 ### Whist and Hold’em native history
 
-- Whist exposes its score history and Scoring details through separate actions. Hold’em exposes its hand actions through its betting ledger. [Native scope and Whist evidence](../../../../../../../../../release/android-full-history-resume/README.md#whist-native-history-scroll-and-focus)
+- Whist exposes its score history and Scoring details through separate actions. Hold’em exposes its hand actions through its betting ledger. [Native scope and Whist evidence](../../../../../../../../../artifacts/qualification/android-full-history-resume/README.md#whist-native-history-scroll-and-focus)
 
 ## Result action typography
 

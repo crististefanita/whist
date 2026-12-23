@@ -1,0 +1,20 @@
+# Qualification evidence
+
+## Overview
+
+These dossiers retain scoped Android, Web, game and RAG observations across versions. Follow the [artifact catalog](../README.md) for a specific signed release or the Web test dossier.
+
+## Find a dossier
+
+| Area | Entry points |
+|---|---|
+| Android interaction | [Score history](android-full-history-resume/README.md) · [Storage recovery](android-storage-recovery/README.md) |
+| Whist rules and strategy | [Engine regression](whist-engine-regression/README.md) · [Hard calibration](hard-four-card-calibration/README.md) |
+| Web and shared presentation | [Whist Web acceptance](whist-web-acceptance/README.md) · [Card table consumers](card-table-consumer-adoption/README.md) |
+| Release and reporting workflow | [Release recovery](whist-release-recovery/README.md) · [Report consumer recovery](report-consumer-recovery/README.md) |
+| Delivery checks | [Native APK distribution](../../docs/platform/ATF_AndroidDelivery.md#whist-distribution-native-evidence) · [Browser download audit](browser-download-audit/evidence/qualification.json) |
+
+## Historical paths
+
+- The dossiers live at `artifacts/qualification/<dossier>/`. Original receipts, captures and hashes remain intact.
+- Resolve an original `release/<dossier>/` path from the commit named by its receipt. Signed release inventories retain their recorded source paths.

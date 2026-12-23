@@ -67,7 +67,7 @@ node whist-lab-app/ai-lab/tools/corpus/whist-corpus-cli.mjs focus <active-folder
 - Use the evaluation registry to exclude reserved seeds. Count distinct seeds and traces per lesson. Insufficient coverage stops publication.
 - Publish the original bytes of the selected games with coverage and the parent, criteria and registry hashes.
 
-[Focus selector qualification](../../release/whist-focus-selection/README.md)
+[Focus selector qualification](../../artifacts/qualification/whist-focus-selection/README.md)
 
 ## Diagnostic categories
 

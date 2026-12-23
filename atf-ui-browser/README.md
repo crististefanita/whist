@@ -136,8 +136,8 @@ node .\atf-ui-browser\pages\verify.mjs $Site $EvidenceRoot
 
 - For bidding changes, AutoGame, language or achievements, run `node .\atf-ui-browser\pages\verify-controls.mjs $Site $EvidenceRoot`. The sample uses the engine compiled and replaces the timer and the browser storage in controlled cases.
 - With `verify.mjs`, `--ui-only` selects geometry and move pacing. Supply the Chrome or Edge executable before the option to include rendered checks. `--browser-only` selects only the browser journey and requires that executable.
-- For score history and checkpoint compatibility, generate legal data with [WhistRecordsFixture](pages/WhistRecordsFixture.java) and run [checking Pages](pages/verify-records.mjs) with site directory, evidence file and JSON data file. The fixture compiles with the JVM launcher and `ScoredHandFixture` of the application tests. [Paired final play and score history evidence](../release/web-paired-play-history/README.md)
-- For language, settings, navigation and Play again, run `node .\atf-ui-browser\pages\verify-navigation.mjs $Site $EvidenceRoot`. The sample also produces a local checkpoint for visual check of resumption from the final score. [Standard Android and Chrome navigation evidence](../release/web-navigation-reopen/README.md)
+- For score history and checkpoint compatibility, generate legal data with [WhistRecordsFixture](pages/WhistRecordsFixture.java) and run [checking Pages](pages/verify-records.mjs) with site directory, evidence file and JSON data file. The fixture compiles with the JVM launcher and `ScoredHandFixture` of the application tests. [Paired final play and score history evidence](../artifacts/qualification/web-paired-play-history/README.md)
+- For language, settings, navigation and Play again, run `node .\atf-ui-browser\pages\verify-navigation.mjs $Site $EvidenceRoot`. The sample also produces a local checkpoint for visual check of resumption from the final score. [Standard Android and Chrome navigation evidence](../artifacts/qualification/web-navigation-reopen/README.md)
 - For bookmarking, trick order and resize, run `node .\atf-ui-browser\pages\verify-effects.mjs $Site $EvidenceRoot`.
 - For reaction to card pressing, lifting and trick face, run `node .\atf-ui-browser\pages\verify-card-adapter.mjs $Site $EvidenceRoot`. The JVM check and the UI module test consume the same [gestures scenario](../whist-lab-app/card-table-core/src/test/resources/hand-feedback.tsv).
 - Use `--contract-only` to check only geometry on phases and curve samples from the compiled artifact. For this selection, omit the browser executable.
@@ -229,9 +229,9 @@ For a phone connected to the test network, `-ListenAddress $LocalLanAddress` sel
 
 Whist builds Web and APK from sources. The library for other games is exported in two formats with own checks on each consumer.
 
-- Browser 0.7 is the shared pair qualified through the Rentz and Hold’em launchers. [Package, provenance and APK identity](../release/web-browser-07-shared-package/README.md)
-- Pinned Web library 0.6 has consumer evidence from the Rentz launcher. The qualification records the runtime and test JAR identities and the observed Rentz behavior. [Rentz qualification](../release/web-rentz-pinned-adoption/README.md)
-- Hold’em Web 0.5 has downstream evidence for the pinned runtime and tests and the normal adapter. [Hold’em qualification](../release/web-holdem-pinned-adoption/README.md)
+- Browser 0.7 is the shared pair qualified through the Rentz and Hold’em launchers. [Package, provenance and APK identity](../artifacts/qualification/web-browser-07-shared-package/README.md)
+- Pinned Web library 0.6 has consumer evidence from the Rentz launcher. The qualification records the runtime and test JAR identities and the observed Rentz behavior. [Rentz qualification](../artifacts/qualification/web-rentz-pinned-adoption/README.md)
+- Hold’em Web 0.5 has downstream evidence for the pinned runtime and tests and the normal adapter. [Hold’em qualification](../artifacts/qualification/web-holdem-pinned-adoption/README.md)
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24,"wrap":true}}}%%
@@ -287,4 +287,4 @@ The source packaging plan exports pagination, mounted-board continuity, automati
 ## Verification
 
 - [Browser verification](../docs/platform/ATF_BrowserPresentation.md#verification) defines which checks to run and what evidence to retain.
-- [Whist Web acceptance on the standard profile](../release/whist-web-acceptance/README.md) records the JVM and Pages runs and the anonymous deployment check.
+- [Whist Web acceptance on the standard profile](../artifacts/qualification/whist-web-acceptance/README.md) records the JVM and Pages runs and the anonymous deployment check.

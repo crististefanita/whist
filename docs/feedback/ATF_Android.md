@@ -6,7 +6,7 @@ Qualify history and interface changes on the installed APK with a declared setup
 
 ## Native acceptance of proportions and order
 
-**AND-02 · Deferred.** The five-seat checks verified fixed seats and locked manual play during AutoGame. The dossier tracks the remaining compact combinations, enlarged-text visibility and tall-profile actor transitions. [Dossier and evidence](../../release/and-02/README.md)
+**AND-02 · Deferred.** The five-seat checks verified fixed seats and locked manual play during AutoGame. The dossier tracks the remaining compact combinations, enlarged-text visibility and tall-profile actor transitions. [Dossier and evidence](../../artifacts/qualification/and-02/README.md)
 
 ## The compatibility of history
 
@@ -23,7 +23,7 @@ Use the [score history contract](../game/ATF_ScoreHistory.md#compatibility-and-u
 | Marker integrity | On the remaining native profiles, reopen history and reconcile each visible mark against its hand and seat. |
 | Separators | Compare Android pixels from the headings through the rows against the [display contract](../testing/reporting/ATF_Display.md#header-and-score-displays) for alignment and one rounding to device pixels. |
 
-Native history at standard text size in English preserves missed and fulfilled zero bids and their row’s series marks after reopening. [Five seats](../../release/android-full-history-resume/README.md#five-seat-native-history-marks) · [Six seats](../../release/android-full-history-resume/README.md#six-seat-native-history-marks)
+Native history at standard text size in English preserves missed and fulfilled zero bids and their row’s series marks after reopening. [Five seats](../../artifacts/qualification/android-full-history-resume/README.md#five-seat-native-history-marks) · [Six seats](../../artifacts/qualification/android-full-history-resume/README.md#six-seat-native-history-marks)
 
 ## Qualification of visual changes
 

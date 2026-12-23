@@ -133,9 +133,9 @@ flowchart LR
 - The isolated profiles vary comparison count, body size, failure density and image count independently before the combined case.
 - The receipt measures bytes allocated by the publication thread and records the existing elapsed stages.
 - Cumulative heap peaks describe the isolated JVM. Browser navigation and the library's individual memory peaks require their own measurements. [Profile matrix](../../../config/report-heap-profile.json) · [Resource component](../../../atf-tests/src/test/java/atf/tests/reporting/acceptance/heap/ReportHeapComponentTest.java)
-- Two Gradle component profiles compare periodic flushing with publication at close. The dossier records JVM render and Chromium navigation peaks. [Production report qualification](../../../release/report-production-peaks/README.md)
+- Two Gradle component profiles compare periodic flushing with publication at close. The dossier records JVM render and Chromium navigation peaks. [Production report qualification](../../../artifacts/qualification/report-production-peaks/README.md)
 
-A fixed workload for the pinned Extent renderer measures the final render in a fresh JVM and opens the generated HTML in a separate offline Chromium process tree. The control adds three eager full-document staging writes before the same terminal publication. [Isolated resource measurements](../../../release/report-isolated-peaks/README.md)
+A fixed workload for the pinned Extent renderer measures the final render in a fresh JVM and opens the generated HTML in a separate offline Chromium process tree. The control adds three eager full-document staging writes before the same terminal publication. [Isolated resource measurements](../../../artifacts/qualification/report-isolated-peaks/README.md)
 
 The sampled-report control retains the original failure and confirms the omission inventory in HTML. Its negative case removes only the omitted ID while keeping the original comparisons intact. [Sampling and omission component](../../../atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionContractTest.java)
 

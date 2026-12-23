@@ -92,11 +92,11 @@ flowchart LR
 
 [Detached audit contract](ATF_Audit.md)
 
-An offline rehearsal evaluated internal references for repeated byte-identical report bodies against their original owners and values. [Detached report reference evidence](../../../release/report-body-references/README.md)
+An offline rehearsal evaluated internal references for repeated byte-identical report bodies against their original owners and values. [Detached report reference evidence](../../../artifacts/qualification/report-body-references/README.md)
 
-The detached report probe verifies complete bodies, comparison verdicts and each original PNG opened from its checkpoint. [Checkpoint and detached report evidence](../../../release/compact-checkpoint/README.md)
+The detached report probe verifies complete bodies, comparison verdicts and each original PNG opened from its checkpoint. [Checkpoint and detached report evidence](../../../artifacts/qualification/compact-checkpoint/README.md)
 
-To export the optional Extent companion, pass `-Datf.game.report.presentation=compact` to the process running `GameReportSession`. The session keeps the canonical report and writes one standalone HTML at `compact/<canonical SHA-256>/<report filename>` relative to its directory. The Overview lists sizes by category, and each observation retains its complete body. [Production compact qualification](../../../release/component-compact-report/README.md)
+To export the optional Extent companion, pass `-Datf.game.report.presentation=compact` to the process running `GameReportSession`. The session keeps the canonical report and writes one standalone HTML at `compact/<canonical SHA-256>/<report filename>` relative to its directory. The Overview lists sizes by category, and each observation retains its complete body. [Production compact qualification](../../../artifacts/qualification/component-compact-report/README.md)
 
 ## Reading the recorded results
 

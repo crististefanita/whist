@@ -363,6 +363,27 @@ class ReleaseArtifactLayoutGovernanceTest {
         rejected(root, "WEB-SCHEMA");
     }
 
+    @Test void qualificationDossierNeedsCanonicalRegistrationAndGuide() throws Exception {
+        Path root = project("0.1.0", List.of("0.1.0"));
+        Path catalog = root.resolve("artifacts/index.json");
+        var json = new com.fasterxml.jackson.databind.ObjectMapper();
+        var index = (com.fasterxml.jackson.databind.node.ObjectNode) json.readTree(catalog.toFile());
+
+        assertEquals(1, ReleaseArtifactCatalog.folders(root).size(), "Prior catalogs still open");
+        Path dossier = Files.createDirectory(root.resolve("artifacts/qualification"));
+        rejected(root, "UNREGISTERED");
+        index.put("qualificationDossier", "../qualification/README.md");
+        json.writeValue(catalog.toFile(), index);
+        rejected(root, "QUALIFICATION-REGISTRATION");
+        index.put("qualificationDossier", "qualification/README.md");
+        json.writeValue(catalog.toFile(), index);
+        rejected(root, "QUALIFICATION-REQUIRED");
+
+        Files.writeString(dossier.resolve("README.md"), "# Qualification");
+        assertEquals(1, ReleaseArtifactCatalog.folders(root).size(),
+                "The dossier does not add an Android edition");
+    }
+
     private Path project(String current, List<String> versions) throws Exception {
         Path root = Files.createDirectory(temporary.resolve("project"));
         Files.createDirectories(root.resolve("artifacts"));

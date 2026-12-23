@@ -2,9 +2,10 @@
 
 ## Overview
 
-The catalog tracks the current Android edition and its immediate predecessor. A release is published only after its APK, source-bound evidence and diff-selected qualification pass the RAG process.
+`artifacts/` is the project's delivery and evidence catalog. The Android dossiers cover the current edition and its immediate predecessor. Publication requires a signed APK and source-bound evidence admitted by RAG.
 
-The [Web test dossier](WEB/README.md) has its own reports, publication snapshot and qualification scope.
+- [Web test dossier](WEB/README.md) holds Web reports and the publication snapshot.
+- [Qualification evidence](qualification/README.md) holds retained checks that belong outside an individual Android or Web dossier.
 
 ## Current version
 
@@ -37,6 +38,8 @@ Preparation, qualification and publication follow the [RAG process](../docs/test
 The [test strategy](../docs/testing/README.md) applies to every edition. This dossier records the signed build and its admitted evidence. Later source checks have their own execution receipts.
 
 [Offline audit of a retained release](../docs/platform/ATF_ReleaseRetention.md#offline-retained-release-audit) verifies the archived dossier and resolves a named Android flow to its original selector and report.
+
+The `reports/component/` directory retains compressed invocation evidence with each Android edition. `invocation-originals.tar.gz` contains evidence produced for that edition. `invocation-inherited.tar.gz` contains source snapshots and reports used to substantiate carried invocations.
 
 ## Library adoption
 

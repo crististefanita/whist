@@ -2,7 +2,7 @@
 
 ## Overview
 
-Git and GitHub retain the current published release and its immediate predecessor. A local delivery mirror holds only the newest qualified published release; its index is a projection of the canonical catalog.
+Git and GitHub retain the current published release and its immediate predecessor. The repository catalog lives under `artifacts/`. A local delivery mirror projects only the newest qualified published release.
 
 ## Active structure
 
@@ -20,6 +20,9 @@ New application releases use `0.<minor>.<patch>` for the Android name, dossier, 
 artifacts/
   README.md
   index.json
+  WEB/
+  qualification/
+    README.md
   <versionName>/
     README.md
     WhistLab-<versionName>.apk
@@ -38,8 +41,8 @@ artifacts/
 
 - The index uses `schemaVersion: 2`, `currentVersion` and up to two entries in `versions`, starting with the current edition and then the immediate previous edition.
 - The main README and index identify the current version. An older reference can support the audit, but cannot replace the active candidate's APK, link or verified download.
-- The APK, checksum and version manifest belong in the same version directory. Do not keep a competing active copy in a distribution directory; the main README links to the `release` catalog.
-- `release` contains the catalog, index, at most two Android version directories and the explicitly registered Web dossier. Each Android directory name must match its manifest, and `currentVersion` must be the first entry.
+- The APK, checksum and version manifest belong in the same `artifacts/<versionName>/` dossier. The main README links to the [catalog](../../artifacts/README.md).
+- The catalog registers the [Web dossier](../../artifacts/WEB/README.md), library adoption records and the [qualification dossier](../../artifacts/qualification/README.md) alongside Android editions. The `qualificationDossier` entry identifies `qualification/README.md`.
 - The version README presents delivery and links to `reports/README.md`, which describes selections, results and limits. The manifest and presentation metadata belong at version level; canonical reports and diagnostics belong under `reports`.
 - Keep canonical reports and only evidence or diagnostics justified for that APK. [Handoff contract](../testing/reporting/ATF_Handoff.md#compact-handoff-and-exceptions) removes incorporated duplicates and preserves unique evidence until publication completes. Keep omitted or blocked results explicit; never inherit another version's verdict automatically.
 - Builds, intermediate candidates and historical diagnostics stay in external staging or an explicitly retained archive. [Shared test strategy](../testing/README.md) remains version-independent.
@@ -78,7 +81,7 @@ Run `node atf-tests/tools/web-release-dossier.mjs $ProjectRoot` after updating l
 4. Add the qualified edition and retain the previous current version. Retire older editions only after verifying the retained copy; update the catalog, index, presentation and report index. Reject an empty catalog, more than two versions, unknown files or relabeled historical reports.
 5. Retain the rotation journal, archive identity and original hashes. On failure, restore the complete previous directory and index.
 
-- **Catalog relocation.** [Artifacts](../../artifacts/README.md) contains the two Android editions and the Web dossier. Verify every file during relocation. Reports, manifests and digests retain the original execution bytes. Pinned links use the catalog path of their historical commit.
+- **Catalog relocation.** Verify every retained file during relocation. Reports, manifests and digests retain the original execution bytes. Pinned links use the catalog path of their historical commit.
 - **Identity:** moving reports neither publishes a GitHub Release nor turns a Git-file link into a downloadable asset. [Download process](ATF_AndroidDelivery.md#main-link-and-download-test) owns that verification.
 
 Do not rewrite captures, HTML or raw traces to alter provenance. Active links and navigation metadata can change with the layout; preserve original evidence in the retained copy and Git history.

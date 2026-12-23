@@ -64,7 +64,7 @@ mvn -B -pl atf-test-android -am '-Dtest=AndroidUnitSuite,AndroidComponentSuite' 
 | [AndroidUiFlowTimingComponentSuite](src/test/java/atf/android/e2e/support/AndroidUiFlowTimingComponentSuite.java) | Flow timing through component checks. |
 | [AndroidDisplayComponentSuite](src/test/java/atf/android/suites/AndroidDisplayComponentSuite.java) | Profiles, parsing, geometry and synthetic raster; Maven profile `display-components` excludes the compilation of AI algorithms. |
 
-For the separate overlapping-process probe and its host scope, see the [consumer qualification](../release/android-adapter-concurrency/README.md).
+For the separate overlapping-process probe and its host scope, see the [consumer qualification](../artifacts/qualification/android-adapter-concurrency/README.md).
 
 The launcher’s `-ComponentsOnly` option selects the display collection without the device. The [display-component guide](../docs/testing/components/ATF_DisplayComponents.md) defines simulated inputs, controlled defects and verification limits.
 

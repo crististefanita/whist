@@ -126,6 +126,30 @@ testChanges:
 
 ```yaml
 testChanges:
+  - id: WHIST-ARTIFACTS-QUALIFICATION-DOSSIER-EN
+    status: ACTIVE
+    base: 1cfe953c462a488fa2bb39493c261cf36014c5b2
+    expires: 2027-01-13
+    reason: Register the qualification dossier, keep rejection of a separate release tree and qualify the observed dependency topology.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ReleaseArtifactLayoutGovernanceTest,ReleaseMetadataComponentTest,AtfCollectionOwnershipComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseArtifactCatalog.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseArtifactLayoutGovernanceTest.java
+      - atf-tests/tools/release-metadata-preflight.test.mjs
+      - config/atf-component-reader-seals.json
+      - config/atf-component-dependencies.json
+  - id: WHIST-ARTIFACTS-QUALIFICATION-DOSSIER-RO
+    status: ACTIVE
+    base: 7c34db5b4e6a825710ee564a15935ce1d6ae83e6
+    expires: 2027-01-13
+    reason: Register the qualification dossier, keep rejection of a separate release tree and qualify the observed dependency topology.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ReleaseArtifactLayoutGovernanceTest,ReleaseMetadataComponentTest,AtfCollectionOwnershipComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseArtifactCatalog.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseArtifactLayoutGovernanceTest.java
+      - atf-tests/tools/release-metadata-preflight.test.mjs
+      - config/atf-component-reader-seals.json
+      - config/atf-component-dependencies.json
   - id: RAG-21-FINAL-PLAN-EN
     status: ACTIVE
     base: 47ef795aa68cd4ab88ee8d80f138ed1307dfe852
@@ -2475,7 +2499,7 @@ testChanges:
 
 ## Browser Extent publisher
 
-The PowerShell launcher and the cached classpath were exercised in both editions. The paired report also preserves the original device captures inline. [Qualification receipt](../../release/web-android-normal-diagnostics/evidence/qualification.json)
+The PowerShell launcher and the cached classpath were exercised in both editions. The paired report also preserves the original device captures inline. [Qualification receipt](../../artifacts/qualification/web-android-normal-diagnostics/evidence/qualification.json)
 
 <details>
 <summary><strong>Test-change declarations bound to reviewed baselines</strong></summary>
@@ -2518,7 +2542,7 @@ testChanges:
 
 ## Browser shared test package
 
-[Browser 0.7 qualification](../../release/web-browser-07-shared-package/README.md) records the positive export and the omitted-plan control.
+[Browser 0.7 qualification](../../artifacts/qualification/web-browser-07-shared-package/README.md) records the positive export and the omitted-plan control.
 
 <details>
 <summary><strong>Test declarations bound to reviewed baselines</strong></summary>
