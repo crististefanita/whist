@@ -2795,3 +2795,42 @@ testChanges:
 ```
 
 </details>
+
+## Mounted Whist bindings
+
+Bidding and play observe the mounted table root. The fixture checks current bindings and rejects invalid bindings.
+
+<details>
+<summary><strong>Whist binding review</strong></summary>
+
+```yaml
+testChanges:
+  - id: WHIST-MOUNTED-BINDINGS-EN
+    status: ACTIVE
+    base: 3643840fc6e3bd0800ef25f89e3ae29500758c78
+    expires: 2027-01-20
+    reason: Require the mounted observation root for both bidding and play, preserving the binding failure checks.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=WhistBindingComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.governance.documentation.release.rag.nativeproof.WhistBindingComponentTest#mountedWhistViewsSupplyCurrentHeaderTrumpAndCardBindings
+      negative:
+        - atf.tests.governance.documentation.release.rag.nativeproof.WhistBindingComponentTest#missingDuplicateClippedAndDisposedWhistBindingsAreRejected
+    paths:
+      - atf-ui-browser/tests/whist-native-bindings.test.mjs
+  - id: WHIST-MOUNTED-BINDINGS-RO
+    status: ACTIVE
+    base: aa49b3c2d6872c2e067a1a1299d2b22bfda1363c
+    expires: 2027-01-20
+    reason: Require the mounted observation root for both bidding and play, preserving the binding failure checks.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=WhistBindingComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.governance.documentation.release.rag.nativeproof.WhistBindingComponentTest#mountedWhistViewsSupplyCurrentHeaderTrumpAndCardBindings
+      negative:
+        - atf.tests.governance.documentation.release.rag.nativeproof.WhistBindingComponentTest#missingDuplicateClippedAndDisposedWhistBindingsAreRejected
+    paths:
+      - atf-ui-browser/tests/whist-native-bindings.test.mjs
+```
+
+</details>
