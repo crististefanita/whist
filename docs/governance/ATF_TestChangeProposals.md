@@ -26,12 +26,13 @@ testChanges:
       - config/atf-component-dependencies.json
       - config/atf-component-reader-seals.json
       - release-tools/scripts/Invoke-ReleaseRag.ps1
+      - release-tools/scripts/README.md
   - id: WHIST-COMPACT-RAG-HANDOFF-RO
     status: ACTIVE
     base: 51873af2a034d9e5bdbeb8e2d6d7d8cc4f3133f5
     expires: 2027-01-13
     reason: Qualify byte-exact compact report restoration before the RAG gates and keep the reviewed dependency graph current.
-    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=QualificationLauncherComponentTest#compactCandidateRestoresBeforeRagAdmission,ReleaseToolsScriptBoundaryComponentTest,AtfCollectionOwnershipComponentTest#postPublicationSelectionUsesQualifiedReaders -Dsurefire.failIfNoSpecifiedTests=false test'
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=QualificationLauncherComponentTest#compactCandidateRestoresBeforeRagAdmission,ReleaseToolsScriptBoundaryComponentTest,AtfCollectionOwnershipComponentTest#realDependencyClosuresSelectOnlyTheirConsumers -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
       - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java
       - atf-tests/tools/compact-report-rag-launcher.test.mjs
@@ -39,6 +40,7 @@ testChanges:
       - config/atf-component-dependencies.json
       - config/atf-component-reader-seals.json
       - release-tools/scripts/Invoke-ReleaseRag.ps1
+      - release-tools/scripts/README.md
   - id: WHIST-REVIEWED-READER-SELECTION-DEADLINE-RO
     status: ACTIVE
     base: 79b203e0f4db4cd1c933bda6f8f9aadabc28837d
