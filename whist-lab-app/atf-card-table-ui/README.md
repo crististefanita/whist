@@ -63,13 +63,13 @@ Fațadele sunt adaptoare de compatibilitate, cu o singură implementare a algori
 
 ### Dialogul nativ de nume
 
-- Consumatorul răspunde de persistența numelui salvat din dialogul comun. Observațiile pe APK-ul semnat folosesc profilul Android standard. [Dovezi native Rentz](../../release/rentz-native-name-acceptance/README.md)
+- Consumatorul răspunde de persistența numelui salvat din dialogul comun. Observațiile pe APK-ul semnat folosesc profilul Android standard. [Dovezi native Rentz](../../artifacts/qualification/rentz-native-name-acceptance/README.md)
 
 <a id="native-table-verification"></a>
 
 ### Ordinea mesei și mutarea nativă
 
-- APK-ul semnat al consumatorului verifică ordinea locurilor în sens orar și o atingere legală pe cartea activă. Proba Rentz la patru locuri leagă observația de pachet și de profilul Android. [Dovezile mesei Rentz](../../release/rentz-native-table-acceptance/README.md)
+- APK-ul semnat al consumatorului verifică ordinea locurilor în sens orar și o atingere legală pe cartea activă. Proba Rentz la patru locuri leagă observația de pachet și de profilul Android. [Dovezile mesei Rentz](../../artifacts/qualification/rentz-native-table-acceptance/README.md)
 
 ### Tipografia rangurilor cărților
 
@@ -138,7 +138,7 @@ Din rădăcina ATF. Exportul folosește directorul libraries/card-table-ui din d
 
 - `:card-table-android` este numele proiectului Gradle. Sursele lui sunt în directorul `atf-card-table-ui`. Coordonata de distribuție este `ro.cardtable:card-table-ui`, cu versiunea declarată în build. Exportul conține AAR, POM, metadate Gradle și JAR-ul de surse.
 - [Exportul](../../scripts/export-card-table-ui.ps1) păstrează manifestul intrărilor de producție și SHA-256 pentru fiecare fișier al coordonatei. Un export repetat cu aceleași intrări verifică artefactele și le reutilizează. Modificarea intrărilor sub o coordonată existentă cere o versiune nouă.
-- Whist construiește biblioteca din sursă. Rentz și Hold’em fixează același AAR 0.3 și păstrează manifestul de producție. [Identitatea pachetului la consumatori](../../release/card-table-consumer-adoption/README.md)
+- Whist construiește biblioteca din sursă. Rentz și Hold’em fixează același AAR 0.3 și păstrează manifestul de producție. [Identitatea pachetului la consumatori](../../artifacts/qualification/card-table-consumer-adoption/README.md)
 - AAR-ul include clasele, manifestul și resursele Android, inclusiv CardTableTheme. Dependența se fixează prin coordonata Maven, cu proveniență și hash-uri. [Distribuția Web](../../atf-ui-browser/README.md#bibliotecă-pentru-adaptoare) compilează direct o selecție de surse portabile din modul și publică un JAR separat.
 - [Politica de nume](../card-table-names/README.md) se publică separat ca JAR Java, pentru motoare și probe JVM. O componentă de geometrie poate avea propria coordonată JAR dacă este Android-independentă și are cel puțin doi consumatori JVM reali.
 
@@ -159,10 +159,10 @@ Meniul mesei folosește `TableMenuContent`: acțiunea directă și localizată p
 
 [`GameTitleBar`](src/main/java/ro/cardtable/ui/screens/GameTitleBar.java) măsoară titlul și bifa nativă înainte de a alege rândul. Titlul poate ocupa cel mult două rânduri și păstrează descrierea completă pentru accesibilitate. Bifa rămâne pe primul rând cât timp titlul are cel puțin 1,5 ori lățimea acțiunii din stânga; controlul trece pe rândul următor când spațiul ar face titlul ilizibil.
 
-- [Dovezile native pentru antet și AutoGame în Rentz](../../release/rentz-native-table-acceptance/README.md#rentz-native-header-autogame)
+- [Dovezile native pentru antet și AutoGame în Rentz](../../artifacts/qualification/rentz-native-table-acceptance/README.md#rentz-native-header-autogame)
 
 - Rentz poate furniza două rânduri de titlu prin același antet măsurat. Jocul păstrează contractul, progresul și acțiunile din meniu.
-- Adaptorul furnizează `Automat` în română și `Auto play` în engleză, cu descrierea acțiunii și valoarea curentă. Montarea sau refacerea antetului restabilește valoarea cu zero apeluri. O atingere a controlului activ emite o singură schimbare booleană. [Calificarea nativă a antetului AutoGame](../../release/android-autogame-header-contract/README.md)
+- Adaptorul furnizează `Automat` în română și `Auto play` în engleză, cu descrierea acțiunii și valoarea curentă. Montarea sau refacerea antetului restabilește valoarea cu zero apeluri. O atingere a controlului activ emite o singură schimbare booleană. [Calificarea nativă a antetului AutoGame](../../artifacts/qualification/android-autogame-header-contract/README.md)
 - Sub antet, Whist așază progresul și licitațiile în stânga, iar atuul în dreapta. Rentz și Hold’em pot așeza în același loc detaliile specifice mâinii sau etapei.
 - Verificările JVM acoperă decizia de dispunere, inclusiv la limita unui pixel. Proba instrumentată măsoară textele în RO și EN și ținta tactilă de minimum 48 × 48 dp. [Testele native](src/androidTest/README.md)
 

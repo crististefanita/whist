@@ -2,9 +2,10 @@
 
 ## Pe scurt
 
-Catalogul urmărește ediția Android curentă și predecesoarea imediată. Un release se publică numai după ce APK-ul, dovezile legate de sursă și calificarea selectată prin diff trec procesul RAG.
+`artifacts/` este catalogul de livrare și dovezi al proiectului. Dosarele Android acoperă ediția curentă și predecesoarea imediată. Publicarea cere un APK semnat și dovezi legate de sursă, admise prin RAG.
 
-[Dosarul de teste Web](WEB/README.md) are propriile rapoarte, propriul snapshot de publicare și propriul perimetru de calificare.
+- [Dosarul de teste Web](WEB/README.md) păstrează rapoartele Web și snapshotul de publicare.
+- [Dovezile de calificare](qualification/README.md) păstrează verificările independente de dosarul unei ediții Android sau Web.
 
 ## Versiunea curentă
 
@@ -37,6 +38,8 @@ Pregătirea, calificarea și publicarea urmează [procesul RAG](../docs/testing/
 [Strategia de testare](../docs/testing/README.md) se aplică fiecărei ediții. Acest dosar păstrează build-ul semnat și dovezile admise pentru el. Verificările ulterioare pe sursă au propriile recipise de execuție.
 
 [Auditul offline al unei versiuni păstrate](../docs/platform/ATF_ReleaseRetention.md#offline-retained-release-audit) verifică dosarul arhivat și găsește selectorul și raportul original al unui flux Android indicat.
+
+Directorul `reports/component/` păstrează dovezile de invocare comprimate în dosarul fiecărei ediții Android. `invocation-originals.tar.gz` conține dovezile produse pentru ediția respectivă. `invocation-inherited.tar.gz` conține snapshoturile de sursă și rapoartele care susțin invocările preluate.
 
 ## Adoptarea bibliotecilor
 

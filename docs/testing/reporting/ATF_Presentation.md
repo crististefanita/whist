@@ -133,9 +133,9 @@ flowchart LR
 - Profilurile izolate variază independent numărul comparațiilor, mărimea corpurilor, densitatea eșecurilor și numărul capturilor, apoi le combină într-un singur caz.
 - Recipisa măsoară octeții alocați de firul de publicare și consemnează duratele etapelor existente.
 - Vârfurile cumulative de heap descriu JVM-ul izolat. Navigarea în browser și vârfurile de memorie ale etapelor interne ale bibliotecii cer măsurători proprii. [Matricea profilurilor](../../../config/report-heap-profile.json) · [Componenta de măsurare](../../../atf-tests/src/test/java/atf/tests/reporting/acceptance/heap/ReportHeapComponentTest.java)
-- Două profiluri de componente Gradle compară scrierea periodică și publicarea la închidere. Dosarul consemnează vârfurile de memorie la randare și la navigare. [Calificarea rapoartelor de producție](../../../release/report-production-peaks/README.md)
+- Două profiluri de componente Gradle compară scrierea periodică și publicarea la închidere. Dosarul consemnează vârfurile de memorie la randare și la navigare. [Calificarea rapoartelor de producție](../../../artifacts/qualification/report-production-peaks/README.md)
 
-O probă cu date fixe măsoară randarea finală cu rendererul Extent declarat într-un JVM nou și deschide HTML-ul generat într-un arbore Chromium separat, fără rețea. Controlul adaugă trei scrieri integrale intermediare înaintea aceleiași publicări finale. [Măsurătorile izolate](../../../release/report-isolated-peaks/README.md)
+O probă cu date fixe măsoară randarea finală cu rendererul Extent declarat într-un JVM nou și deschide HTML-ul generat într-un arbore Chromium separat, fără rețea. Controlul adaugă trei scrieri integrale intermediare înaintea aceleiași publicări finale. [Măsurătorile izolate](../../../artifacts/qualification/report-isolated-peaks/README.md)
 
 Controlul raportului eșantionat păstrează eșecul original și confirmă inventarul omisiunilor în HTML. Cazul negativ șterge doar identificatorul omis și păstrează comparațiile originale. [Componenta de selecție și omisiuni](../../../atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionContractTest.java)
 

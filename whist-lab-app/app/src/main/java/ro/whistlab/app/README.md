@@ -215,7 +215,7 @@ flowchart LR
 - [Componentele persistenței](../../../../../test/java/ro/whistlab/app/persistence/GamePersistenceComponentTest.java) verifică ordinea și oprirea etapelor prin porturi controlate; blocarea folosește handshake, fără prag de performanță.
 - [Componentele codec-ului numeric](../../../../../test/java/ro/whistlab/app/persistence/GameSessionNumbersComponentTest.java) confruntă salvarea reală, vecinul valid, limitele seed-ului și refuzul pierderii de precizie, cu aceeași cauză localizată pe câmp.
 - [Componentele clasamentului](../../../../../test/java/ro/whistlab/app/persistence/GamePersistenceRankingComponentTest.java) confruntă reîncercarea cu repository-ul real și o sesiune restaurată, fără puncte sau locuri duplicate.
-- [Recuperarea stocării native](../../../../../../../../docs/testing/ATF_Android.md#recuperarea-stocării) și [măsurarea checkpointului](../../../../../../../../release/android-checkpoint-latency/README.md) au dovezi distincte pe dispozitiv.
+- [Recuperarea stocării native](../../../../../../../../docs/testing/ATF_Android.md#recuperarea-stocării) și [măsurarea checkpointului](../../../../../../../../artifacts/qualification/android-checkpoint-latency/README.md) au dovezi distincte pe dispozitiv.
 
 ## Coordonarea turelor automate
 
@@ -255,7 +255,7 @@ Oprirea, revenirea la meniu și deschiderea dialogurilor suspendă automatizarea
 
 ### AutoGame pentru mâna activă
 
-- Oprirea din antet anulează răspunsul AI pentru locul uman înainte să poată aplica o comandă. Probele cu licitația și cartea deja pregătite verifică sesiunea salvată și jurnalul comenzilor acceptate după livrare. [Calificarea opririi AutoGame](../../../../../../../../release/autogame-pending-stop/README.md)
+- Oprirea din antet anulează răspunsul AI pentru locul uman înainte să poată aplica o comandă. Probele cu licitația și cartea deja pregătite verifică sesiunea salvată și jurnalul comenzilor acceptate după livrare. [Calificarea opririi AutoGame](../../../../../../../../artifacts/qualification/autogame-pending-stop/README.md)
 
 - Bifa din dreapta antetului pornește automatizarea pentru mâna curentă. Antetul comun păstrează titlul și bifa deasupra rândului cu progres, licitații și atu. Meniul mesei afișează oprirea cât timp automatizarea este activă. [Antetul comun](../../../../../../../atf-card-table-ui/README.md#antetul-mesei)
 - Lease-ul permite `AiTurnRequest` să calculeze pentru locul uman numai cât timp este activ; coordonarea, verificarea snapshot-ului și aplicarea unică rămân pe calea AI existentă.

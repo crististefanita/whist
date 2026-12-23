@@ -85,7 +85,7 @@ RAG înregistrează independent fiecare task validat înainte să înceapă urm�
 
 ## Reguli, politici și memorie
 
-Taskul implicit `:game-core:test` publică raportul Extent o singură dată, la închiderea workerului. Invocările JUnit și dovezile de audit se acumulează până la publicare, iar un verificator separat confruntă identitățile și verdictele. Selecțiile care cer checkpointuri la nivel de clasă le pot folosi în continuare. [Calificarea Gradle completă](../../../release/game-core-660/README.md)
+Taskul implicit `:game-core:test` publică raportul Extent o singură dată, la închiderea workerului. Invocările JUnit și dovezile de audit se acumulează până la publicare, iar un verificator separat confruntă identitățile și verdictele. Selecțiile care cer checkpointuri la nivel de clasă le pot folosi în continuare. [Calificarea Gradle completă](../../../artifacts/qualification/game-core-660/README.md)
 
 Partidele offline complete și verificările combinatorii ale regulilor aparțin colecțiilor de componentă, cu configurări legale și motor real. Învățarea AI și loturile rezervate de evaluare sunt opționale; o metrică a politicii este distinctă de oracolul jocului legal.
 

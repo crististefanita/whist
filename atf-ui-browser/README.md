@@ -136,8 +136,8 @@ node .\atf-ui-browser\pages\verify.mjs $Site $EvidenceRoot
 
 - Pentru modificările de licitare, AutoGame, limbă sau realizări, rulați `node .\atf-ui-browser\pages\verify-controls.mjs $Site $EvidenceRoot`. Proba folosește motorul compilat și înlocuiește temporizatoarele și stocarea browserului în cazurile controlate.
 - În `verify.mjs`, `--ui-only` selectează geometria și ritmul mutărilor. Furnizați executabilul Chrome sau Edge înaintea opțiunii pentru a include verificările randate. `--browser-only` selectează numai parcursul în browser și cere acel executabil.
-- Pentru istoricul scorului și compatibilitatea checkpointului, generați datele legale cu [WhistRecordsFixture](pages/WhistRecordsFixture.java) și rulați [verificarea Pages](pages/verify-records.mjs) cu directorul site, dosarul de dovezi și fișierul JSON al datelor. Fixture-ul compilează cu classpath-ul lansatorului JVM și `ScoredHandFixture` din testele aplicației. [Dovezi pentru ultima levată și istoricul în pereche](../release/web-paired-play-history/README.md)
-- Pentru limbă, setări, navigare și Joacă din nou, rulați `node .\atf-ui-browser\pages\verify-navigation.mjs $Site $EvidenceRoot`. Proba produce și un checkpoint local pentru verificarea vizuală a reluării de la scorul final. [Dovezi pentru navigarea standard pe Android și Chrome](../release/web-navigation-reopen/README.md)
+- Pentru istoricul scorului și compatibilitatea checkpointului, generați datele legale cu [WhistRecordsFixture](pages/WhistRecordsFixture.java) și rulați [verificarea Pages](pages/verify-records.mjs) cu directorul site, dosarul de dovezi și fișierul JSON al datelor. Fixture-ul compilează cu classpath-ul lansatorului JVM și `ScoredHandFixture` din testele aplicației. [Dovezi pentru ultima levată și istoricul în pereche](../artifacts/qualification/web-paired-play-history/README.md)
+- Pentru limbă, setări, navigare și Joacă din nou, rulați `node .\atf-ui-browser\pages\verify-navigation.mjs $Site $EvidenceRoot`. Proba produce și un checkpoint local pentru verificarea vizuală a reluării de la scorul final. [Dovezi pentru navigarea standard pe Android și Chrome](../artifacts/qualification/web-navigation-reopen/README.md)
 - Pentru marcajul cărților, ordinea levatelor și redimensionare, rulați `node .\atf-ui-browser\pages\verify-effects.mjs $Site $EvidenceRoot`.
 - Pentru reacția la apăsarea cărții, ridicare și fața din levată, rulați `node .\atf-ui-browser\pages\verify-card-adapter.mjs $Site $EvidenceRoot`. Proba și testul JVM al modulului UI consumă același [scenariu de gesturi](../whist-lab-app/card-table-core/src/test/resources/hand-feedback.tsv).
 - Folosiți `--contract-only` pentru a verifica doar geometria pe faze și mostrele curbei din artefactul compilat. Pentru această selecție, omiteți executabilul browserului.
@@ -229,9 +229,9 @@ Pentru un telefon conectat la rețeaua de test, `-ListenAddress $LocalLanAddress
 
 Whist construiește Web și APK din surse. Biblioteca pentru celelalte jocuri se exportă în două formate, cu verificări proprii la fiecare consumator.
 
-- Browser 0.7 este perechea comună calificată prin lansatoarele Rentz și Hold’em. [Pachet, proveniență și identitate APK](../release/web-browser-07-shared-package/README.md)
-- Biblioteca Web 0.6 are dovezi din lansatorul consumatorului Rentz. Calificarea consemnează identitatea JAR-urilor de rulare și de test și comportamentul observat în Rentz. [Calificarea în Rentz](../release/web-rentz-pinned-adoption/README.md)
-- Pentru Hold’em Web 0.5, proba consumatorului verifică JAR-urile fixate de rulare și de test și adaptorul obișnuit. [Calificarea în Hold’em](../release/web-holdem-pinned-adoption/README.md)
+- Browser 0.7 este perechea comună calificată prin lansatoarele Rentz și Hold’em. [Pachet, proveniență și identitate APK](../artifacts/qualification/web-browser-07-shared-package/README.md)
+- Biblioteca Web 0.6 are dovezi din lansatorul consumatorului Rentz. Calificarea consemnează identitatea JAR-urilor de rulare și de test și comportamentul observat în Rentz. [Calificarea în Rentz](../artifacts/qualification/web-rentz-pinned-adoption/README.md)
+- Pentru Hold’em Web 0.5, proba consumatorului verifică JAR-urile fixate de rulare și de test și adaptorul obișnuit. [Calificarea în Hold’em](../artifacts/qualification/web-holdem-pinned-adoption/README.md)
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24,"wrap":true}}}%%
@@ -287,4 +287,4 @@ Planul de împachetare al sursei exportă componente pentru paginare, continuita
 ## Verificare
 
 - [Verificarea în browser](../docs/platform/ATF_BrowserPresentation.md#verificare) stabilește probele de rulat și dovezile de păstrat.
-- [Acceptanța Whist Web pe profilul standard](../release/whist-web-acceptance/README.md) consemnează rularea JVM și Pages și verificarea publicării în sesiune anonimă.
+- [Acceptanța Whist Web pe profilul standard](../artifacts/qualification/whist-web-acceptance/README.md) consemnează rularea JVM și Pages și verificarea publicării în sesiune anonimă.

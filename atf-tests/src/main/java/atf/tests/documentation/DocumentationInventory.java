@@ -98,7 +98,7 @@ public final class DocumentationInventory {
         if (relative.getName(0).toString().equals("artifacts")) {
             if (relative.getNameCount() == 1) return false;
             if (relative.getNameCount() == 2) {
-                return !Set.of("README.md", "WEB").contains(name)
+                return !Set.of("README.md", "WEB", "qualification").contains(name)
                         && !name.matches("[0-9]+\\.[0-9]+(?:\\.[0-9]+)?(?:-[\\w.-]+)?")
                         && !name.matches("[a-z][a-z0-9-]*-adoption");
             }

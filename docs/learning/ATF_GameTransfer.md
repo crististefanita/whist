@@ -71,7 +71,7 @@ Numele de mai jos descriu responsabilități de proiectare, fără a declara un 
 | Lecție | Aplicare în domeniul nou | Verificare |
 |---|---|---|
 | Sursele rezultatului așteptat | Consemnați separat regula confirmată, comportamentul observat și ipotezele care așteaptă dovezi. | Stabiliți așteptarea independent și verificați că proba deliberat greșită dă un rezultat diferit. |
-| Limitele mock-ului | Modelați stări, tranziții și refuzuri. Verificați cazuri reprezentative la intrarea în produs. | Raportați separat diferențele mock-ului și rezultatele produsului. [Calificarea ultimei oferte](../../release/whist-bid-observation/README.md) |
+| Limitele mock-ului | Modelați stări, tranziții și refuzuri. Verificați cazuri reprezentative la intrarea în produs. | Raportați separat diferențele mock-ului și rezultatele produsului. [Calificarea ultimei oferte](../../artifacts/qualification/whist-bid-observation/README.md) |
 | Înfrângerea localizează analiza | Reduceți prima divergență la o proprietate și la frontiera ei. | Vecinul valid exclude o regulă prea largă; victoria unei partide nu devine etichetă de optimalitate. |
 | Predicția diferă de decizie | Modelul estimează comportament; politica urmărește obiectivul declarat. | Eroarea predictivă, legalitatea și progresul strategic au criterii separate. |
 | Parametrul și contextul au ritmuri diferite | Recalculați caracteristicile din evenimente; modificați parametrii numai prin candidat identificat. | Aceeași sursă și configurație păstrează definiția caracteristicilor, unitățile și fallback-ul. |

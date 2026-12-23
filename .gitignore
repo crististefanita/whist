@@ -35,6 +35,8 @@ __pycache__/
 !/artifacts/[0-9]*/**
 !/artifacts/WEB/
 !/artifacts/WEB/**
+!/artifacts/qualification/
+!/artifacts/qualification/**
 !/artifacts/*-adoption/
 !/artifacts/*-adoption/README.md
 !/artifacts/*-adoption/verification.json

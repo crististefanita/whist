@@ -205,11 +205,11 @@ flowchart LR
 <details>
 <summary><strong>Dovezi — checkpointurile calificate ale verdictului</strong></summary>
 
-- Proba Windows întrerupe rularea înainte și după publicarea atomică a fișierului `run.json`, pentru dosare pregătite și blocate. Reluarea refuză o identitate lipsă, apoi execută etapele 01–03 o singură dată de la identitatea publicată. Coordonatorul refuză reluarea concurentă și reinițializarea. Redeschiderea rulării complete nu lansează nicio etapă. [Dovada reluării de la identitatea rulării](../../../release/rag-run-identity-recovery/README.md)
-- Proba de admitere pe Windows acoperă dosare pregătite și blocate înainte și după publicarea atomică a recipisei 01. Reia o singură dată admiterea nepublicată, reutilizează recipisa publicată octet cu octet și redeschide dosarul complet cu zero etape lansate. [Dovada reluării admiterii](../../../release/rag-admission-recovery/README.md)
-- Proba Windows întrerupe execuția după scrierea verdictului și înainte de publicarea recipisei 02. Verifică păstrarea octeților, reutilizarea admiterii, o singură repetare a evaluării și redeschiderea fără execuții pentru dosarele pregătite și blocate. [Calificarea reluării](../../../release/rag-preseal-recovery/README.md)
-- Proba de evaluare pe Windows oprește execuția imediat după publicarea recipisei 02. Reluarea reutilizează admiterea, evaluarea și octeții exacți ai verdictului, apoi execută doar verificarea pentru dosarul pregătit și cel blocat. Redeschiderea dosarului complet nu lansează nicio etapă. [Dovada reluării după publicarea evaluării](../../../release/rag-evaluation-postseal/README.md)
-- Proba de verificare pe Windows folosește dosare admise și blocate înainte și după publicarea recipisei 03. Înainte de publicare reutilizează 01 și 02 și repetă o singură dată verificarea neadmisă. Lanțul complet se redeschide fără lansarea etapelor. [Dovada reluării verificării](../../../release/rag-verification-recovery/README.md)
+- Proba Windows întrerupe rularea înainte și după publicarea atomică a fișierului `run.json`, pentru dosare pregătite și blocate. Reluarea refuză o identitate lipsă, apoi execută etapele 01–03 o singură dată de la identitatea publicată. Coordonatorul refuză reluarea concurentă și reinițializarea. Redeschiderea rulării complete nu lansează nicio etapă. [Dovada reluării de la identitatea rulării](../../../artifacts/qualification/rag-run-identity-recovery/README.md)
+- Proba de admitere pe Windows acoperă dosare pregătite și blocate înainte și după publicarea atomică a recipisei 01. Reia o singură dată admiterea nepublicată, reutilizează recipisa publicată octet cu octet și redeschide dosarul complet cu zero etape lansate. [Dovada reluării admiterii](../../../artifacts/qualification/rag-admission-recovery/README.md)
+- Proba Windows întrerupe execuția după scrierea verdictului și înainte de publicarea recipisei 02. Verifică păstrarea octeților, reutilizarea admiterii, o singură repetare a evaluării și redeschiderea fără execuții pentru dosarele pregătite și blocate. [Calificarea reluării](../../../artifacts/qualification/rag-preseal-recovery/README.md)
+- Proba de evaluare pe Windows oprește execuția imediat după publicarea recipisei 02. Reluarea reutilizează admiterea, evaluarea și octeții exacți ai verdictului, apoi execută doar verificarea pentru dosarul pregătit și cel blocat. Redeschiderea dosarului complet nu lansează nicio etapă. [Dovada reluării după publicarea evaluării](../../../artifacts/qualification/rag-evaluation-postseal/README.md)
+- Proba de verificare pe Windows folosește dosare admise și blocate înainte și după publicarea recipisei 03. Înainte de publicare reutilizează 01 și 02 și repetă o singură dată verificarea neadmisă. Lanțul complet se redeschide fără lansarea etapelor. [Dovada reluării verificării](../../../artifacts/qualification/rag-verification-recovery/README.md)
 
 </details>
 
@@ -280,7 +280,7 @@ node $Recovery @RagInputs --resume --publish-completion
 
 </details>
 
-După reluarea completă, `--publish-completion` publică atomic `completed-replay.json`. Repetarea cererii verifică recipisa existentă și îi păstrează octeții. O recipisă diferită oprește reluarea. [Calificarea predării locale pe Windows](../../../release/rag-completion-handoff-recovery/README.md)
+După reluarea completă, `--publish-completion` publică atomic `completed-replay.json`. Repetarea cererii verifică recipisa existentă și îi păstrează octeții. O recipisă diferită oprește reluarea. [Calificarea predării locale pe Windows](../../../artifacts/qualification/rag-completion-handoff-recovery/README.md)
 
 <a id="delivery-interruption-evidence"></a>
 
@@ -307,11 +307,11 @@ flowchart LR
 
 | Punct de întrerupere | Recuperare verificată |
 | --- | --- |
-| Ciornă creată, confirmare pierdută | Găsește ciorna existentă în inventarul autentificat, înregistrează ID-ul original și reia încărcările rămase. [Recuperarea după crearea ciornei](../../../release/rag-draft-ack-recovery/README.md) |
-| APK acceptat | Reutilizează APK-ul acceptat, încarcă fișierul sumei de control și promovează ciorna. [Reluarea încărcării APK](../../../release/rag-apk-upload-recovery/README.md) |
-| Fișierul sumei de control acceptat | Reutilizează fișierul cu suma de control potrivită și încheie promovarea fără să îl trimită din nou. [Reluarea încărcării sumei de control](../../../release/rag-checksum-upload-recovery/README.md) |
-| Ciornă promovată | Verifică prin citiri publicarea acceptată și ambele fișiere. [Reluarea confirmării promovării](../../../release/rag-promotion-ack-recovery/README.md) |
-| Jurnal rămas blocat | Verifică identitatea procesului oprit și elimină blocarea rămasă în fixture înainte de reîncercare. [Recuperarea asistată a blocării](../../../release/rag-journal-lock-recovery/README.md) |
+| Ciornă creată, confirmare pierdută | Găsește ciorna existentă în inventarul autentificat, înregistrează ID-ul original și reia încărcările rămase. [Recuperarea după crearea ciornei](../../../artifacts/qualification/rag-draft-ack-recovery/README.md) |
+| APK acceptat | Reutilizează APK-ul acceptat, încarcă fișierul sumei de control și promovează ciorna. [Reluarea încărcării APK](../../../artifacts/qualification/rag-apk-upload-recovery/README.md) |
+| Fișierul sumei de control acceptat | Reutilizează fișierul cu suma de control potrivită și încheie promovarea fără să îl trimită din nou. [Reluarea încărcării sumei de control](../../../artifacts/qualification/rag-checksum-upload-recovery/README.md) |
+| Ciornă promovată | Verifică prin citiri publicarea acceptată și ambele fișiere. [Reluarea confirmării promovării](../../../artifacts/qualification/rag-promotion-ack-recovery/README.md) |
+| Jurnal rămas blocat | Verifică identitatea procesului oprit și elimină blocarea rămasă în fixture înainte de reîncercare. [Recuperarea asistată a blocării](../../../artifacts/qualification/rag-journal-lock-recovery/README.md) |
 
 <details>
 <summary><strong>Controale — intrări fixate și recuperarea proceselor</strong></summary>
@@ -378,9 +378,9 @@ Producătorul verifică o etapă nouă o singură dată, înainte de sigilare. C
 Folosește duratele pentru a diagnostica regresiile. Păstrează contextul intrărilor, etapelor și gazdei împreună cu observațiile originale.
 
 - [Reluarea pauzelor sigilate în 0.34.0](../../../artifacts/0.34.0/reports/diagnostics/rag/pause-replay.json)
-- [Dovezile verificării Java finale](../../../release/whist-release-recovery/README.md#final-java-verification)
-- [Paritatea recuperării pe Windows și duratele istorice](../../../release/whist-release-recovery/README.md)
-- [Dovada reluării în pereche și a finalizării](../../../release/rag-completion-handoff-recovery/README.md#rag-paired-prefix-and-completion)
+- [Dovezile verificării Java finale](../../../artifacts/qualification/whist-release-recovery/README.md#final-java-verification)
+- [Paritatea recuperării pe Windows și duratele istorice](../../../artifacts/qualification/whist-release-recovery/README.md)
+- [Dovada reluării în pereche și a finalizării](../../../artifacts/qualification/rag-completion-handoff-recovery/README.md#rag-paired-prefix-and-completion)
 
 ## Limitele pregătirii Maven
 
@@ -535,7 +535,7 @@ Obțineți o rezervare activă pentru același serial și calea originală a rul
 
 `Invoke-AtfAndroidDisposableUser.ps1 -Phase Recover` cere `RunRoot`, `Serial`, `AdbExecutable`, `LeasePath`, `LeaseId` și `OwnershipJournal`. Consemnează ID-urile rezervărilor de creare și recuperare cu `applicationVerdict: NOT_RUN`; nu generează chitanțe de pregătire reușită sau curățare E2E reușită. Jurnalul păstrează erorile de pregătire și curățare; reluați pregătirea doar după confirmarea recuperării deținerii.
 
-- APK-ul Android semnat a fost verificat cu profilul Owner inițial fără pachetele Whist. Profilul de test a fost deblocat, recuperarea a refăcut starea inițială sub aceeași rezervare, iar un profil nou a trecut toate cazurile de stocare. [Dovada profilului temporar](../../../release/android-storage-recovery/README.md#profilul-temporar)
+- APK-ul Android semnat a fost verificat cu profilul Owner inițial fără pachetele Whist. Profilul de test a fost deblocat, recuperarea a refăcut starea inițială sub aceeași rezervare, iar un profil nou a trecut toate cazurile de stocare. [Dovada profilului temporar](../../../artifacts/qualification/android-storage-recovery/README.md#profilul-temporar)
 
 
 ## Reluarea unei calificări

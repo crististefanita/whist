@@ -70,7 +70,7 @@ Notele acoperă separat patru proprietari Maven, nouă proprietari Gradle și pr
 ## Calibrare cu Chess și îmbunătățiri în paralel
 
 - Proba punctuală de proprietate pe Windows a trecut 52 de cazuri și a găsit un fixture de cititor învechit.
-- Proba punctuală inițială a găsit un cititor fără sigiliu în fixture-ul pentru selecție restrânsă. Contractul corectat folosește un cititor revizuit pentru selecție restrânsă, verifică separat fallback-ul pentru cititorul fără sigiliu și confirmă că dovezile neafectate păstrează aceiași octeți. [Calificarea selecției cititorilor](../../release/deka-reader-fixture-repair/README.md)
+- Proba punctuală inițială a găsit un cititor fără sigiliu în fixture-ul pentru selecție restrânsă. Contractul corectat folosește un cititor revizuit pentru selecție restrânsă, verifică separat fallback-ul pentru cititorul fără sigiliu și confirmă că dovezile neafectate păstrează aceiași octeți. [Calificarea selecției cititorilor](../../artifacts/qualification/deka-reader-fixture-repair/README.md)
 
 Chess arată într-o singură matrice traseul de la proprietarul sursei la selectorul exact. Condițiile de pornire și perimetrul raportului păstrat fac parte din același traseu. [Matricea executabilă Chess](https://github.com/crististefanita/chess/blob/b7e02dc7a32403ca54ce3980194127d761de176c/atf-tests/test-matrix.md)
 

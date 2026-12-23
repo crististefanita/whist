@@ -147,13 +147,13 @@ flowchart LR
 
 ## Reproductibilitate și limite
 
-O enumerare finită independentă măsoară abaterea propunerilor și incertitudinea estimărilor ponderate pe poziții declarate de final la patru jucători. Recipisa consemnează referința uniformă, valoarea ponderată exactă și erorile estimărilor repetate. [Dovezile distribuției propunerilor Hard](../../release/hard-proposal-uncertainty/README.md)
+O enumerare finită independentă măsoară abaterea propunerilor și incertitudinea estimărilor ponderate pe poziții declarate de final la patru jucători. Recipisa consemnează referința uniformă, valoarea ponderată exactă și erorile estimărilor repetate. [Dovezile distribuției propunerilor Hard](../../artifacts/qualification/hard-proposal-uncertainty/README.md)
 
-- Profilul mai timpuriu, la trei și patru locuri, verifică suportul finit cu atu public și stoc nefolosit. Măsoară distribuția propunerilor și incertitudinea estimărilor ponderate față de o referință finită uniformă. [Dovezile Hard cu atu și stoc](../../release/hard-proposal-trump-stock/README.md)
+- Profilul mai timpuriu, la trei și patru locuri, verifică suportul finit cu atu public și stoc nefolosit. Măsoară distribuția propunerilor și incertitudinea estimărilor ponderate față de o referință finită uniformă. [Dovezile Hard cu atu și stoc](../../artifacts/qualification/hard-proposal-trump-stock/README.md)
 
-`meanContractPoints` reprezintă media ponderată a punctelor de contract din continuările admise. Comparația cu RoundSix folosește același prefix public, cu ponderi neutre pentru licitații. Un final forțat de două levate verifică separat estimarea ponderată și frecvența contractului exact. [Calificarea Gradle a motorului](../../release/game-core-660/README.md)
+`meanContractPoints` reprezintă media ponderată a punctelor de contract din continuările admise. Comparația cu RoundSix folosește același prefix public, cu ponderi neutre pentru licitații. Un final forțat de două levate verifică separat estimarea ponderată și frecvența contractului exact. [Calificarea Gradle a motorului](../../artifacts/qualification/game-core-660/README.md)
 
-Calificarea pe poziții generate la patru jucători consemnează legalitatea distribuirilor, numărul de eșantioane și mărimea efectivă a eșantionului pentru Hard. [Dovezile eșantionării Hard](../../release/hard-world-support/README.md)
+Calificarea pe poziții generate la patru jucători consemnează legalitatea distribuirilor, numărul de eșantioane și mărimea efectivă a eșantionului pentru Hard. [Dovezile eșantionării Hard](../../artifacts/qualification/hard-world-support/README.md)
 
 - `BidSampleEvidence` admite tranzacțional un eșantion complet: identitățile licitațiilor legale sunt unice, valorile contractului exact sunt în `[0,1]`, iar ponderile, utilitățile și agregatele propuse trebuie să fie finite și reprezentabile. Un rând respins lasă neschimbate mediile, varianța perechilor, numărul brut și dimensiunea efectivă a eșantionului.
 - Frecvența ponderată a contractului, punctele așteptate, numărul brut și dimensiunea efectivă a eșantionului au sensuri separate. Componentele compară acumulatorul și funcția scorului românesc cu aritmetică independentă pe populații finite; rezultatele controlate nu calibrează eșantionarea lumii ascunse și nu demonstrează joc mai puternic.
@@ -175,8 +175,8 @@ Calificarea pe poziții generate la patru jucători consemnează legalitatea dis
 
 | Mărimea mâinii | Dovezi din dezvoltare |
 |---|---|
-| [O carte](../../release/hard-one-card-calibration/README.md) | 256 de distribuții fixate, cu Normal, cu o regulă independentă după rang și atu și cu Hard la toate locurile. |
-| [Două cărți](../../release/hard-two-card-calibration/README.md) și [trei cărți](../../release/hard-three-card-calibration/README.md) | Câte 256 de distribuții de dezvoltare cu Normal din producție. |
-| [Patru cărți](../../release/hard-four-card-calibration/README.md#four-card-calibration) · [Cinci cărți](../../release/hard-four-card-calibration/README.md#five-card-calibration) · [Șase cărți](../../release/hard-four-card-calibration/README.md#six-card-calibration) · [Șapte cărți](../../release/hard-four-card-calibration/README.md#seven-card-calibration) · [Opt cărți](../../release/hard-four-card-calibration/README.md#eight-card-calibration) | Simulări înregistrate la mese Normal și mixte, cu aceleași opt seeduri deja expuse. |
+| [O carte](../../artifacts/qualification/hard-one-card-calibration/README.md) | 256 de distribuții fixate, cu Normal, cu o regulă independentă după rang și atu și cu Hard la toate locurile. |
+| [Două cărți](../../artifacts/qualification/hard-two-card-calibration/README.md) și [trei cărți](../../artifacts/qualification/hard-three-card-calibration/README.md) | Câte 256 de distribuții de dezvoltare cu Normal din producție. |
+| [Patru cărți](../../artifacts/qualification/hard-four-card-calibration/README.md#four-card-calibration) · [Cinci cărți](../../artifacts/qualification/hard-four-card-calibration/README.md#five-card-calibration) · [Șase cărți](../../artifacts/qualification/hard-four-card-calibration/README.md#six-card-calibration) · [Șapte cărți](../../artifacts/qualification/hard-four-card-calibration/README.md#seven-card-calibration) · [Opt cărți](../../artifacts/qualification/hard-four-card-calibration/README.md#eight-card-calibration) | Simulări înregistrate la mese Normal și mixte, cu aceleași opt seeduri deja expuse. |
 
 [Criteriile de calificare rămase](../feedback/ATF_Ai.md#lacune-și-limite-de-calificare)

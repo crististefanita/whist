@@ -111,7 +111,7 @@ Fiecare selecție primară de componentă sau E2E executată deține un raport E
 - Evaluatorul blochează căile lipsă, duplicate sau necanonice, receipt-urile absente și nepotrivirile de rezultate, hash sau proveniență.
 - Câmpul `executionReceipt` leagă grupul E2E de receipt-ul alăturat raportului.
 - JUnit XML rămâne oracol temporar independent; dosarul final nu păstrează un al doilea raport.
-- Capturile sunt inline Base64; dosarul de release nu duplică fișiere PNG deja încorporate.
+- Dosarul versiunii păstrează capturile raportului încorporate în Base64.
 
 ## README-ul dosarului
 
@@ -130,10 +130,12 @@ Prima parte oferă raportul principal și starea calificării. Detaliile rămân
 
 ## Suprafața README-ului public
 
-- **README public:** pagina principală oferă versiunea curentă și descărcarea directă. SHA-256 rămâne în manifest și în dovezi; RAG verifică separat că linkul corespunde binarului.
-- **Candidat:** `artifacts/index.json` păstrează edițiile publicate și poate declara `candidateVersion`. README-ul se confruntă cu `artifacts/candidate.json`, în starea `PREPARED`. Folosiți [canalul de test din ramură](../platform/ATF_AndroidDelivery.md#distribuția-prin-github) când se cere acces înainte de calificare.
-- **Promovare:** după calificare, mutați manifestul și dovezile în `release/{version}/`, actualizați `currentVersion` și `versions`, apoi eliminați `candidateVersion`. README-ul face parte din amprenta surselor; orice schimbare a linkului după selecții cere reluarea calificării.
+[Catalogul din `artifacts/`](../../artifacts/README.md) este singura rădăcină de livrare și dovezi a repository-ului. Păstrați snapshoturile de sursă, rezultatele de build și rulările în curs în directorul extern de pregătire.
 
+- **README public.** Pagina principală oferă versiunea curentă și descărcarea directă. RAG verifică identitatea binarului indicat de link pe baza manifestului și a dovezilor.
+- **Candidat.** `artifacts/index.json` păstrează edițiile publicate și poate declara `candidateVersion`. Verificați concordanța dintre README și `artifacts/candidate.json` în starea `PREPARED`. Folosiți [canalul de test din ramură](../platform/ATF_AndroidDelivery.md#distribuția-prin-github) pentru acces înainte de calificare.
+- **Promovare.** Așezați manifestul și dovezile calificate în `artifacts/<version>/`, actualizați `currentVersion` și `versions`, apoi eliminați `candidateVersion`. Modificarea ulterioară a linkului din README schimbă amprenta surselor și cere reevaluarea.
+- **Verificări păstrate.** Păstrați recipisele de calificare independente în [artifacts/qualification](../../artifacts/qualification/README.md), cu identitatea execuției originale. Dovezile candidatului rămân în dosarul lui.
 - **Stări:** `PENDING` exprimă un pas neexecutat; `SKIP`/abort exprimă rezultatul invocării. Un rezultat `FAIL` sau o eroare de publicare se păstrează, împreună cu impactul asupra calificării.
 - **Istoric:** o probă anterioară poate fi reper explicit, cu binarul și scopul ei. Mutarea documentelor sau actualizarea README-ului nu califică un APK nou.
 - **Retratare:** la corecția documentelor, păstrați sursa rezultatelor și descrieți selecția reverificată; o compoziție de rezultate trecute nu devine o singură rulare integrală nouă.

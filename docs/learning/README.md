@@ -30,8 +30,8 @@ Fiecare candidat reprezintă o modificare identificată a licitării sau a alege
 
 ## Interpretare
 
-- Comparația JVM dintre Hard și Normal din producție a folosit 64 de perechi de partide complete și a grupat incertitudinea pe seed. Dovezile tratează separat scorul, contractele exacte și interpretarea probabilităților. [Calificarea strategică pe profil](../../release/hard-normal-strategy-pairs/README.md)
-- Comparația suplimentară cu motorul JVM din producție a acoperit 48 de perechi împotriva unui adversar care își adaptează jocul la contract, cu distribuții înghețate pentru dezvoltare și toate cele patru locuri. [Lotul cu adversar adaptat la contract](../../release/ai-hard-contract-aware-cohort/README.md)
+- Comparația JVM dintre Hard și Normal din producție a folosit 64 de perechi de partide complete și a grupat incertitudinea pe seed. Dovezile tratează separat scorul, contractele exacte și interpretarea probabilităților. [Calificarea strategică pe profil](../../artifacts/qualification/hard-normal-strategy-pairs/README.md)
+- Comparația suplimentară cu motorul JVM din producție a acoperit 48 de perechi împotriva unui adversar care își adaptează jocul la contract, cu distribuții înghețate pentru dezvoltare și toate cele patru locuri. [Lotul cu adversar adaptat la contract](../../artifacts/qualification/ai-hard-contract-aware-cohort/README.md)
 
 - Un seed cu locurile rotite dă mai multe partide corelate.
 - Contractele exacte, punctele și victoriile împărțite la egalitate se citesc separat.

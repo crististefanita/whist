@@ -2,7 +2,7 @@
 
 ## Pe scurt
 
-Git și GitHub păstrează versiunea publicată curentă și predecesoarea imediată. O oglindă locală de livrare conține doar ultima versiune publicată și calificată; indexul ei este o proiecție a catalogului canonic.
+Git și GitHub păstrează versiunea publicată curentă și predecesoarea imediată. Catalogul repository-ului se află în `artifacts/`. Oglinda locală de livrare preia doar cea mai recentă versiune publicată și calificată.
 
 ## Structură activă
 
@@ -20,6 +20,9 @@ Edițiile noi ale aplicației folosesc `0.<minor>.<patch>` pentru numele Android
 artifacts/
   README.md
   index.json
+  WEB/
+  qualification/
+    README.md
   <versionName>/
     README.md
     WhistLab-<versionName>.apk
@@ -38,8 +41,8 @@ artifacts/
 
 - Indexul folosește `schemaVersion: 2`, `currentVersion` și cel mult două intrări în `versions`, începând cu ediția curentă și apoi ediția imediat anterioară.
 - README-ul principal și indexul identifică exclusiv versiunea curentă. Un reper anterior poate documenta auditul, dar nu înlocuiește APK-ul, linkul sau proba descărcării candidatului activ.
-- APK-ul și checksum-ul aparțin aceluiași dosar cu manifestul versiunii; nu se păstrează o a doua copie activă într-un director de distribuție. README-ul principal trimite la catalogul `release`.
-- `release` conține catalogul, indexul, cel mult două directoare de versiune Android și dosarul Web înregistrat explicit. Numele fiecărui director Android corespunde manifestului, iar `currentVersion` este prima intrare.
+- APK-ul, checksum-ul și manifestul versiunii aparțin aceluiași dosar `artifacts/<versionName>/`. README-ul principal trimite la [catalog](../../artifacts/README.md).
+- Catalogul înregistrează [dosarul Web](../../artifacts/WEB/README.md), dosarele de adoptare a bibliotecilor și [dosarul de calificare](../../artifacts/qualification/README.md), alături de edițiile Android. Câmpul `qualificationDossier` indică `qualification/README.md`.
 - README-ul versiunii prezintă livrarea și trimite la `reports/README.md`, care explică selecțiile, rezultatele și limitele. Manifestul și metadatele prezentării aparțin versiunii; raportul canonic și diagnosticele aparțin subdirectorului `reports`.
 - Dosarul păstrează raportul canonic și numai dovezile ori diagnosticele auxiliare justificate pentru APK. [Contractul predării](../testing/reporting/ATF_Handoff.md#livrabil-compact-și-excepții) cere eliminarea copiilor deja încorporate și păstrarea dovezii unice până la publicarea completă. Un rezultat omis sau blocat rămâne explicit; nu se preia automat verdictul altei versiuni.
 - Build-urile, candidații intermediari și diagnosticele istorice rămân în TMP sau în arhiva externă. [Strategia comună](../testing/README.md) rămâne independentă de versiune.
@@ -78,7 +81,7 @@ Rulați `node atf-tests/tools/web-release-dossier.mjs $ProjectRoot` după actual
 4. Adăugați ediția calificată, păstrați versiunea curentă precedentă drept reper și arhivați numai edițiile mai vechi după verificarea arhivei. Actualizați catalogul, indexul, prezentarea versiunii și indexul rapoartelor. Refuzați o populație goală, mai mult de două versiuni, dosare nerecunoscute sau redenumirea unui raport vechi drept versiune nouă.
 5. Păstrați jurnalul de retenție, identitatea arhivei externe și hash-urile originale. La eșec, restaurați întregul dosar și indexul anterior.
 
-- **Catalogul mutat.** Consultă [artifacts](../../artifacts/README.md) pentru cele două ediții Android și dosarul Web. Verifică fiecare fișier la mutare. Rapoartele, manifestele și sumele rămân cele din execuția originală. Linkurile fixate la un commit istoric păstrează calea acelui commit.
+- **Mutarea catalogului.** Verificați fiecare fișier păstrat la mutare. Rapoartele, manifestele și hash-urile își păstrează octeții originali. Linkurile fixate la un commit istoric păstrează calea acelui commit.
 - **Identitate:** mutarea rapoartelor nu publică un GitHub Release și nu transformă un link către un fișier Git într-un asset descărcabil. [Procesul descărcării](ATF_AndroidDelivery.md#linkul-principal-și-proba-descărcării) deține această verificare.
 
 Nu rescrieți capturile, HTML-ul sau trace-ul brut pentru a modifica proveniența. Legăturile active și metadatele de navigare pot fi adaptate la noua structură; copia originală rămâne în arhivă și în istoricul Git.

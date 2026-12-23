@@ -67,7 +67,7 @@ node whist-lab-app/ai-lab/tools/corpus/whist-corpus-cli.mjs focus <active-folder
 - Folosește registrul de evaluare pentru a exclude seedurile rezervate. Numără seeduri și urme distincte pentru fiecare lecție. Acoperirea insuficientă oprește publicarea.
 - Publică octeții originali ai jocurilor selectate, acoperirea și hashurile manifestului părinte, criteriilor și registrului.
 
-[Calificarea selectorului focalizat](../../release/whist-focus-selection/README.md)
+[Calificarea selectorului focalizat](../../artifacts/qualification/whist-focus-selection/README.md)
 
 ## Categorii de diagnostic
 

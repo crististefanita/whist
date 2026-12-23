@@ -54,7 +54,7 @@ Din directorul `whist-lab-app` al unei copii temporare complete a proiectului, c
 .\gradlew.bat -p algorithm-build :ai-lab:testTools --offline --no-daemon
 ```
 
-Fixture-ul pentru lansarea colecțiilor folosește intrările fixate ale wrapperului și inventarul de surse. Fluxul normal rulează proba corpusului într-un proces Node cu heapul declarat în profil. [Calificarea pe Windows](../../../release/whist-focus-selection/evidence/test-tools.json)
+Fixture-ul pentru lansarea colecțiilor folosește intrările fixate ale wrapperului și inventarul de surse. Fluxul normal rulează proba corpusului într-un proces Node cu heapul declarat în profil. [Calificarea pe Windows](../../../artifacts/qualification/whist-focus-selection/evidence/test-tools.json)
 
 - **Rezolvare:** Gradle execută Node din rădăcina copiei proiectului. Importurile și resursele uneltelor se rezolvă față de fișierul care le deține; intrările CLI și destinațiile externe sunt declarate de apelant.
 - **Date locale:** testele de [corpus](corpus/whist-corpus.test.mjs) și de [curator](corpus/whist-active-corpus.test.mjs) folosesc [partide construite](testing/legal-game-fixture.mjs), cu distribuire, licitații, joc legal și scor calculate separat de validator. Fișierele temporare aparțin testului. `--offline` cere separat dependențe Gradle disponibile local.

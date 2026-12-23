@@ -76,7 +76,7 @@ node .\atf-tests\tools\atf-dependency-cli.mjs '<scratch-root>/source-inputs.json
 - Revizuiește domeniile cititorilor și furnizorii generați înainte de adoptarea propunerii de topologie și a fișierului vecin `atf-component-reader-seals.json`. Schimbările cititorilor sau ale selecției cer controale pozitive și negative revizuite.
 - Propunerea creează fișiere candidat pentru revizie. Calificarea admite separat intrările revizuite și dovezile originale.
 - Planul de reutilizare înregistrează hash-urile topologiei și ale sigiliilor, cititorii schimbați și lanțul de dependențe sau domeniul observatorului pentru fiecare selecție. Admiterea cere recipisele originale, identitățile JUnit și hash-urile Extent.
-- [Proba Maven concurentă](../../../release/deka-reader-fixture-repair/README.md#concurrent-reader-selection) leagă controalele de selecție de cele două rulări complete ale clasei de proprietate.
+- [Proba Maven concurentă](../../../artifacts/qualification/deka-reader-fixture-repair/README.md#concurrent-reader-selection) leagă controalele de selecție de cele două rulări complete ale clasei de proprietate.
 
 - `prepare-component-reuse.mjs` verifică sursa originală, snapshot-ul release-ului, rularea rădăcină, identitățile JUnit și hash-urile rapoartelor înaintea copierii octeților neschimbați. Evaluatorul cere fiecare responsabil ATF nou atunci când sursa candidatului conține noul descriptor, indiferent de versiunea de release declarată. Sursele istorice fără descriptor păstrează contractul monolitic; rapoartele lor nu pot fi reetichetate drept dovezi ale partițiilor.
 
@@ -438,7 +438,7 @@ flowchart LR
 
 Folosiți `run-component-suites.ps1 -ReuseFrom <rejected-run> -RunRoot <new-external-run>` cu selecțiile `-Groups` necesare, baza Git explicită pentru revizie și căile locale configurate ale uneltelor/cache-ului. `-ResumeFrom` rămâne limitat la snapshot-uri complete identice; editarea documentației cere un snapshot nou. Reutilizarea compilatorului rămâne o decizie independentă, verificată la nivel de octeți.
 
-Testul Maven de proprietate rulează întreaga selecție de documentație, inclusiv cazurile de reutilizare independentă a recipiselor și de refuz. În ediția românească, această invocare folosește un termen Java separat de cinci minute. Calificarea consemnează durata și limita de execuție pentru fiecare ediție. [Calificarea reutilizării documentației prin Maven](../../../release/deka-reader-fixture-repair/evidence/maven-documentation-reuse.json)
+Testul Maven de proprietate rulează întreaga selecție de documentație, inclusiv cazurile de reutilizare independentă a recipiselor și de refuz. În ediția românească, această invocare folosește un termen Java separat de cinci minute. Calificarea consemnează durata și limita de execuție pentru fiecare ediție. [Calificarea reutilizării documentației prin Maven](../../../artifacts/qualification/deka-reader-fixture-repair/evidence/maven-documentation-reuse.json)
 
 <a id="launcher-fixtures"></a>
 

@@ -31,7 +31,7 @@ flowchart LR
 <summary><strong>Legendă — politică, măsurare și afișaj aplicat</strong></summary>
 
 - Viewportul util pentru politică selectează așezarea compactă. Creșterea înălțimii necesare pentru încadrare păstrează politica selectată.
-- Whist activează explicit `usesMeasuredSeatFrames`. Celelalte adaptoare păstrează geometria brută a locurilor și gestionează rezerva pentru etichetele de acțiune. [Calificarea chenarelor măsurate și a paletei reutilizate](../../release/web-measured-frame-adoption/README.md)
+- Whist activează explicit `usesMeasuredSeatFrames`. Celelalte adaptoare păstrează geometria brută a locurilor și gestionează rezerva pentru etichetele de acțiune. [Calificarea chenarelor măsurate și a paletei reutilizate](../../artifacts/qualification/web-measured-frame-adoption/README.md)
 - `PlayerSeatMetrics` păstrează rezerva nativă a antetului și extinderea chenarului. Măsoară conținutul intrinsec al unui loc independent de înălțimea atribuită anterior.
 - Rezervă o bandă pentru fiecare etichetă de acțiune, inclusiv pentru etichetele ascunse. Combină fluxul măsurat din afara mesei cu `minimumBoardHeight` înainte de a așeza masa ascunsă.
 - Păstrează ancorele locurilor între licitare, joc și colectare pentru aceeași partidă, același viewport, aceeași limbă și aceeași scară a textului. Copiii poziționați anterior și suprapunerile AutoGame nu pot cere o nouă încadrare.
@@ -200,10 +200,10 @@ Chenarul de atu încarcă local un subset Noto Sans Symbols 2 cu cele patru simb
 
 [Matricea afișajului](../testing/reporting/ATF_Display.md) definește profilurile și normalizarea. [Contractul sanity pereche](../testing/components/ATF_TableContinuity.md#rolurile-sanity-pereche) definește rolurile ordonate și bugetele capturilor.
 
-- Pe același emulator Android API 28, în portret standard și cu scara implicită a textului, APK-ul de depanare semnat și Chrome au folosit același checkpoint final românesc 1–8–1. Setările, Realizările, „Joacă din nou” și redeschiderea au trecut în ambele limbi. [Dovezi pentru navigarea standard în pereche](../../release/web-navigation-reopen/README.md)
-- Calificarea Android la profil standard compară APK-ul semnat și Chrome pe același emulator. Acoperă limitele meniului principal și ale configurării, checkpointul de opt cărți și acțiunile manuale în EN și RO. [Dovezi Android pentru opt cărți](../../release/web-eight-card-android/README.md)
-- Proba pereche a folosit checkpointuri legale distincte pentru ultima levată și istoricul ajustat. A observat mișcarea celor patru cărți înaintea scorului și a verificat semnul marcajelor de serie după redeschidere. [Ultima levată și istoricul ajustat în pereche](../../release/web-paired-play-history/README.md)
-- Reconcilierea perechii Android arhivate consemnează cele patru fețe în mișcare și scorul în ambele limbi, cu limitele APK în dp și Chrome în pixeli CSS. Publicatorul citește versiunea din POM și păstrează capturile originale inline în Extent. [Diagnostice pe Android standard](../../release/web-android-normal-diagnostics/README.md)
+- Pe același emulator Android API 28, în portret standard și cu scara implicită a textului, APK-ul de depanare semnat și Chrome au folosit același checkpoint final românesc 1–8–1. Setările, Realizările, „Joacă din nou” și redeschiderea au trecut în ambele limbi. [Dovezi pentru navigarea standard în pereche](../../artifacts/qualification/web-navigation-reopen/README.md)
+- Calificarea Android la profil standard compară APK-ul semnat și Chrome pe același emulator. Acoperă limitele meniului principal și ale configurării, checkpointul de opt cărți și acțiunile manuale în EN și RO. [Dovezi Android pentru opt cărți](../../artifacts/qualification/web-eight-card-android/README.md)
+- Proba pereche a folosit checkpointuri legale distincte pentru ultima levată și istoricul ajustat. A observat mișcarea celor patru cărți înaintea scorului și a verificat semnul marcajelor de serie după redeschidere. [Ultima levată și istoricul ajustat în pereche](../../artifacts/qualification/web-paired-play-history/README.md)
+- Reconcilierea perechii Android arhivate consemnează cele patru fețe în mișcare și scorul în ambele limbi, cu limitele APK în dp și Chrome în pixeli CSS. Publicatorul citește versiunea din POM și păstrează capturile originale inline în Extent. [Diagnostice pe Android standard](../../artifacts/qualification/web-android-normal-diagnostics/README.md)
 
 ### Spațiul etichetei de acțiune
 
@@ -269,9 +269,9 @@ Acțiunile scorului au roluri comune dedicate: acțiunile principale folosesc 24
 
 Profilul obișnuit al istoricului elimină antetele îngroșate și folosește două unități logice cu nuanța separatorului Whist. Apelanții existenți păstrează constructorul nativ anterior și aspectul implicit neschimbat pentru navigator. Aspectul aparține fiecărui tabel; eliminarea lui restabilește valorile implicite fără modificarea altor stiluri.
 
-- Calificarea Whist Pages pe desktop standard acoperă paginarea și închiderea pentru Reguli de joc și Realizări în engleză și română. Dovezile consemnează ambele limite inactive și revenirea la meniul principal funcțional. [Calificarea cititoarelor](../../release/web-reader-paging/README.md)
-- Calificarea clasamentelor pe desktop standard acoperă Top 10, Top 20, ambele limite ale paginării și revenirea la meniu în engleză și română. Rândurile afișate sunt confruntate cu răspunsul motorului compilat. [Calificarea clasamentelor](../../release/web-high-scores-paging/README.md)
-- Calificarea Whist Pages pe desktop standard acoperă istoricul scorului deschis din scorul final și din meniul unei partide active, în engleză și română. Dovezile consemnează închiderea istoricului și continuarea din același checkpoint. [Istoricul scorului pe desktop](../../release/web-score-history-desktop/README.md)
+- Calificarea Whist Pages pe desktop standard acoperă paginarea și închiderea pentru Reguli de joc și Realizări în engleză și română. Dovezile consemnează ambele limite inactive și revenirea la meniul principal funcțional. [Calificarea cititoarelor](../../artifacts/qualification/web-reader-paging/README.md)
+- Calificarea clasamentelor pe desktop standard acoperă Top 10, Top 20, ambele limite ale paginării și revenirea la meniu în engleză și română. Rândurile afișate sunt confruntate cu răspunsul motorului compilat. [Calificarea clasamentelor](../../artifacts/qualification/web-high-scores-paging/README.md)
+- Calificarea Whist Pages pe desktop standard acoperă istoricul scorului deschis din scorul final și din meniul unei partide active, în engleză și română. Dovezile consemnează închiderea istoricului și continuarea din același checkpoint. [Istoricul scorului pe desktop](../../artifacts/qualification/web-score-history-desktop/README.md)
 
 Coordonatele UI comune noi folosesc versiuni 0.x cu două segmente. Coordonatele existente cu trei segmente se pot doar reutiliza după verificarea manifestului intrărilor și a hash-urilor; octeții modificați cer o coordonată nouă. Biblioteca de execuție, testele portabile și hash-urile se livrează împreună.
 

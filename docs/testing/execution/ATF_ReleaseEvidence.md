@@ -262,7 +262,7 @@ Politica de calificare citește ora UTC a observației, cu milisecunde și sufix
 
 Verificați ferestrele în [politica executabilă](../../../release-tools/config/release-platform-rag-policy.json). RAG verifică din nou prospețimea inventarului GitHub la finalul evaluării curente și păstrează revalidarea istorică prin verdictul original și dovezile fixate.
 
-Măsurați separat verificarea catalogului din depozit și predarea rapoartelor. Legați ambele măsurători de raportul și rezultatele JUnit originale pentru a compara duratele cu aceeași identitate de execuție. [Dovezile privind durata rotației rapoartelor](../../../release/report-rotation/README.md)
+Măsurați separat verificarea catalogului din depozit și predarea rapoartelor. Legați ambele măsurători de raportul și rezultatele JUnit originale pentru a compara duratele cu aceeași identitate de execuție. [Dovezile privind durata rotației rapoartelor](../../../artifacts/qualification/report-rotation/README.md)
 
 <a id="web-verdict-evidence"></a>
 

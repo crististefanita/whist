@@ -64,7 +64,7 @@ mvn -B -pl atf-test-android -am '-Dtest=AndroidUnitSuite,AndroidComponentSuite' 
 | [AndroidUiFlowTimingComponentSuite](src/test/java/atf/android/e2e/support/AndroidUiFlowTimingComponentSuite.java) | Temporizarea fluxului prin componente. |
 | [AndroidDisplayComponentSuite](src/test/java/atf/android/suites/AndroidDisplayComponentSuite.java) | Profile, parsare, geometrie și raster sintetic; profilul Maven `display-components` exclude compilarea algoritmilor AI. |
 
-Proba separată pe procese suprapuse și condițiile ei sunt descrise în [calificarea la consumator](../release/android-adapter-concurrency/README.md).
+Proba separată pe procese suprapuse și condițiile ei sunt descrise în [calificarea la consumator](../artifacts/qualification/android-adapter-concurrency/README.md).
 
 Opțiunea `-ComponentsOnly` a lansatorului selectează colecția display fără dispozitiv. [Ghidul componentelor display](../docs/testing/components/ATF_DisplayComponents.md) definește intrările simulate, defectele controlate și limitele verificării.
 

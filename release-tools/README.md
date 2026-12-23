@@ -41,7 +41,7 @@ flowchart LR
 | Proprietatea comună a suitelor, surselor și guvernanței | [configurația comună](../config) din rădăcină |
 | Selectorul comun de diff, motoarele de dovezi și instrumentele de test | [atf-tests/tools](../atf-tests/tools/README.md) |
 | Lansatoarele comune pentru suite, guvernanță și Android | [scripts din rădăcină](../scripts/README.md) |
-| APK-ul și dovezile de release livrate | [release](../artifacts/README.md) |
+| APK-ul și dovezile de release livrate | [artifacts/](../artifacts/README.md) |
 
 - Politica de release are un singur proprietar în acest modul; preflight-ul Android și calificarea citesc același fișier.
 - `release-tools/` deține deciziile și comenzile specifice release-ului. `scripts/` din rădăcină deține lansatoarele folosite între module, `atf-tests/tools/` deține motoarele reutilizabile pentru teste și dovezi, iar `config/` din rădăcină deține guvernanța comună a suitelor și surselor.
@@ -68,7 +68,7 @@ Checkoutul rămâne proiectul complet și executabil. `release-tools/` deține f
 | Descărcarea release-ului și a asset-urilor la distanță | `scripts/Verify-GithubReleaseDownload.ps1` | Observație autentificată pentru ultimele două release-uri din catalog și octeții descărcați exacți. |
 | Sincronizarea release-ului local | `scripts/Sync-LocalRelease.ps1` | Payload Git publicat, verdict după publicare și proiecție verificată a release-ului. |
 
-Folosește `-ProjectRoot` sau `ATF_PROJECT_ROOT` când checkoutul nu este detectat din calea scriptului. Rădăcina aleasă trebuie să conțină POM-ul reactorului, politica activă de release și catalogul. Căile relative se rezolvă din proiectul ales, nu dintr-o literă de unitate specifică unui dezvoltator.
+Folosește `-ProjectRoot` sau `ATF_PROJECT_ROOT` când checkoutul nu este detectat din calea scriptului. Rădăcina aleasă trebuie să conțină POM-ul reactorului, politica activă de release și catalogul `artifacts/index.json`. Căile relative se rezolvă din proiectul ales, nu dintr-o literă de unitate specifică unui dezvoltator.
 
 - Pornește de la lansatorul comun din rădăcină. El identifică colecțiile afectate, validează rădăcinile externe, pregătește sursa fixată și produce recipise legate de sursă.
 - Construiește APK-ul semnat și colectează dovezile Android necesare pentru aceiași octeți.

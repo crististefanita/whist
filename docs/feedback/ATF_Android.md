@@ -6,7 +6,7 @@ Califică istoricul și schimbările de interfață pe APK-ul instalat, cu preco
 
 ## Acceptanța nativă a proporțiilor și ordinii
 
-**AND-02 · Amânat.** Sunt verificate poziția locurilor și blocarea jocului manual în AutoGame în probele la cinci locuri. Dosarul păstrează combinațiile compacte rămase, vizibilitatea la text mărit și schimbările de actor pe profilul înalt. [Dosar și dovezi](../../release/and-02/README.md)
+**AND-02 · Amânat.** Sunt verificate poziția locurilor și blocarea jocului manual în AutoGame în probele la cinci locuri. Dosarul păstrează combinațiile compacte rămase, vizibilitatea la text mărit și schimbările de actor pe profilul înalt. [Dosar și dovezi](../../artifacts/qualification/and-02/README.md)
 
 ## Compatibilitatea istoricului
 
@@ -23,7 +23,7 @@ Folosește [contractul istoricului de scor](../game/ATF_ScoreHistory.md#compatib
 | Integritatea marcajelor | Redeschide istoricul pe profilurile native rămase și verifică mâna și locul fiecărui marcaj afișat. |
 | Separatoare | Compară pixelii Android de la antet la rânduri cu [contractul de afișare](../testing/reporting/ATF_Display.md#antet-și-afișarea-scorului) pentru aliniere și o singură rotunjire la pixeli. |
 
-După redeschidere, istoricul nativ păstrează licitațiile de zero ratate și îndeplinite și marcajele de serie ale mâinii, în engleză, cu text la scara standard. [Cinci locuri](../../release/android-full-history-resume/README.md#five-seat-native-history-marks) · [Șase locuri](../../release/android-full-history-resume/README.md#six-seat-native-history-marks)
+După redeschidere, istoricul nativ păstrează licitațiile de zero ratate și îndeplinite și marcajele de serie ale mâinii, în engleză, cu text la scara standard. [Cinci locuri](../../artifacts/qualification/android-full-history-resume/README.md#five-seat-native-history-marks) · [Șase locuri](../../artifacts/qualification/android-full-history-resume/README.md#six-seat-native-history-marks)
 
 ## Calificarea modificărilor vizuale
 

@@ -14,7 +14,7 @@ JVM verifică regulile jocului și tranzițiile controlate de stare. Verificări
 
 [Test Kit](../../lib/README.TestKit.md#scope-și-integrare) deține primitivele comune și verificările lor controlate. Consumatorul care execută adaptorul Android califică utilizarea sa concurentă.
 
-Calificarea la consumator a suprapus două fluxuri ADB cu seriale și directoare de ieșire distincte. Cazurile au folosit un termen-limită explicit și pozitiv în ambele ediții. [Calificarea concurenței adaptorului](../../release/android-adapter-concurrency/README.md)
+Calificarea la consumator a suprapus două fluxuri ADB cu seriale și directoare de ieșire distincte. Cazurile au folosit un termen-limită explicit și pozitiv în ambele ediții. [Calificarea concurenței adaptorului](../../artifacts/qualification/android-adapter-concurrency/README.md)
 
 ## Pregătire și izolare
 
@@ -73,8 +73,8 @@ flowchart LR
 | Lansator nativ | Furnizează un `RunRoot` extern nou, `ApkPath`, `TestApkPath` și `OriginalApkPath`. [Lansator](../../scripts/run-native-storage-components.ps1) |
 | Inventarul fazelor | Folosește ordinea și ID-urile cazurilor din proiect. [Planul fazelor de stocare](../../config/native-storage-components.json) |
 | Limita probei | Componentele native de stocare păstrează comparațiile datelor și recipisele fazelor. Calificarea release-ului, afișarea randată și latența checkpoint-ului au dovezi separate. |
-| Durata checkpointului | Proba nativă măsoară separat pregătirea, scrierea sincronă și salvarea completă pe firul care deține sesiunea Android. [Dovezile măsurătorilor](../../release/android-checkpoint-latency/README.md) |
-| Recuperare nativă pe APK-ul semnat | Cele patru faze au verificat toate cele 19 cazuri pe Android API 28. Proba a acoperit scrierile întrerupte, recuperarea exactă între procese și păstrarea datelor deteriorate, cu mesaje de eroare în ambele limbi. [Calificarea recuperării stocării](../../release/android-storage-recovery/README.md) |
+| Durata checkpointului | Proba nativă măsoară separat pregătirea, scrierea sincronă și salvarea completă pe firul care deține sesiunea Android. [Dovezile măsurătorilor](../../artifacts/qualification/android-checkpoint-latency/README.md) |
+| Recuperare nativă pe APK-ul semnat | Cele patru faze au verificat toate cele 19 cazuri pe Android API 28. Proba a acoperit scrierile întrerupte, recuperarea exactă între procese și păstrarea datelor deteriorate, cu mesaje de eroare în ambele limbi. [Calificarea recuperării stocării](../../artifacts/qualification/android-storage-recovery/README.md) |
 
 [Exportul replay din buildul de depanare](../../whist-lab-app/app/src/debug/java/ro/whistlab/app/fixtures/OriginalMatchReplay.java) scrie un fișier temporar lângă observație, apoi înlocuiește atomic observația cu `Os.rename`. API-ul Android de fișiere este disponibil la minSdk 24.
 
@@ -100,9 +100,9 @@ flowchart LR
 |---|---|
 | Actorul mesei | Păstrează ierarhia locurilor alături de captură. Descrierea locului include marcajul turei când profilul compact nu are un nod separat pentru insignă. |
 | Locuri fixe | Compară dreptunghiurile exacte între licitare și joc. Înregistrează limitele cărții, APK-ul, limba, scara textului și profilul. |
-| AutoGame | Înregistrează starea bifei la licitare și joc, checkpointul stabil pe durata pauzei, prima mutare la reluare, scorul și revenirea la licitare manuală. [Calificarea nativă a ciclului AutoGame](../../release/android-autogame-lifecycle/README.md) |
+| AutoGame | Înregistrează starea bifei la licitare și joc, checkpointul stabil pe durata pauzei, prima mutare la reluare, scorul și revenirea la licitare manuală. [Calificarea nativă a ciclului AutoGame](../../artifacts/qualification/android-autogame-lifecycle/README.md) |
 | Nume Unicode | Înregistrează intrarea și lipirea nativă, selecția, al zecelea punct de cod, respingerea celui de-al unsprezecelea și numele după repornirea activității. |
-| Colectarea levatei la 3–6 locuri | APK-ul de depanare semnat a fost verificat la fiecare număr de locuri pentru limitele cărților, decupare, restaurarea după anulare și colectarea normală înainte de scorul final. [Calificarea nativă a colectării](../../release/android-collection-seat-matrix/README.md) |
+| Colectarea levatei la 3–6 locuri | APK-ul de depanare semnat a fost verificat la fiecare număr de locuri pentru limitele cărților, decupare, restaurarea după anulare și colectarea normală înainte de scorul final. [Calificarea nativă a colectării](../../artifacts/qualification/android-collection-seat-matrix/README.md) |
 
 O probă acoperă profilul, limba și numărul de locuri înregistrate. Păstrează încercarea eșuată și reia doar observația rămasă.
 

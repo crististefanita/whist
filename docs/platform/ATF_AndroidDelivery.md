@@ -197,7 +197,7 @@ APK-ul publicat Whist 0.34.0 din canalul Test a trecut un transfer pe server loc
 | Termenul cererii | Clientul a raportat expirarea cererii HTTP înainte să primească antetele întârziate ale fișierului. |
 | Semnătură și curățare | APK-ul primit a avut semnatarul așteptat. Controalele au respins semnatarul absent sau diferit, iar erorile de transfer au eliminat doar fișierele parțiale create de probă. |
 
-[Dovada transferului și a semnatarului verificate pe gazdă](../../release/android-distribution/evidence/host-qualification.json)
+[Dovada transferului și a semnatarului verificate pe gazdă](../../artifacts/qualification/android-distribution/evidence/host-qualification.json)
 
 <a id="whist-distribution-native-evidence"></a>
 
@@ -229,7 +229,7 @@ flowchart LR
 | Reluare | Versiunea curentă a probei s-a compilat. Emulatorul a devenit indisponibil prin ADB înainte de pregătirea profilului de test. |
 | Curățare | Proba și-a eliminat intrările DownloadManager și fișierele descărcate. Lansatorul a șters utilizatorul temporar, a restaurat starea Owner și a eliberat rezervarea. |
 
-[Lansatorul versionat](../../atf-test-android/tools/README.md#whist-native-distribution) · [Dovada parțială](../../release/android-distribution/evidence/downloadmanager-qualification.json) · [Controalele rămase](../feedback/ATF_Governance.md#acceptanța-nativă-a-distribuției)
+[Lansatorul versionat](../../atf-test-android/tools/README.md#whist-native-distribution) · [Dovada parțială](../../artifacts/qualification/android-distribution/evidence/downloadmanager-qualification.json) · [Controalele rămase](../feedback/ATF_Governance.md#acceptanța-nativă-a-distribuției)
 
 ## Procesul unei versiuni
 
@@ -393,7 +393,7 @@ Verificările din 22 decembrie 2026 au acoperit APK-ul publicat și fișierul SH
 | HTTP anonim | Pagina versiunii și auditul de la commitul indicat au răspuns cu `200`. Ambele linkuri directe de descărcare au răspuns cu `302`. |
 | API GitHub autentificat | A primit aceiași octeți pentru APK și fișierul SHA-256 ca browserul. Conținutul auditului a coincis cu cel de la commitul indicat. |
 
-[Dovada calificării](../../release/browser-download-audit/evidence/qualification.json) · [Auditul de la commitul indicat](https://github.com/crististefanita/whist/blob/2920b431e2f0dbde87c7f19860e469465488de28/artifacts/0.34.0/reports/README.md)
+[Dovada calificării](../../artifacts/qualification/browser-download-audit/evidence/qualification.json) · [Auditul de la commitul indicat](https://github.com/crististefanita/whist/blob/2920b431e2f0dbde87c7f19860e469465488de28/artifacts/0.34.0/reports/README.md)
 
 ### Verificări automate ale distribuției
 
