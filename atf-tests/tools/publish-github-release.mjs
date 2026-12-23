@@ -2,10 +2,11 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
-import {digest, regularFile, strictJson} from './evaluate-release-rag.mjs';
+import {digest, regularFile, rejectAttemptDirectories, strictJson} from './evaluate-release-rag.mjs';
 import {evidenceFreshness, observationDeadline} from './release-evidence-freshness.mjs';
 import {githubReleaseApi, githubId, gitCommit} from './github-release-api.mjs';
 import {catalogVersions, expectedEdition} from './github-release-retention.mjs';
+import {recoveryArtifactRows, requireFinalRecoveryPaths, requiresFinalRecoveryEvidence} from './component-recovery-artifacts.mjs';
 import {loadPublication, publicationJournalName, sameBytes, withPublicationJournal} from './github-release-journal.mjs';
 import {verifyPublicationAudit} from './publication-audit.mjs';
 import {packPublishedReportStore, verifyPublishedReportStore} from './compact-report-store.mjs';
@@ -280,8 +281,23 @@ function within(root, target) {
   return relative === '' || (!path.isAbsolute(relative) && relative !== '..' && !relative.startsWith('..' + path.sep));
 }
 
-async function verifyPublicationBodies(manifest, read) {
+async function verifyPublicationBodies(manifest, read, directory) {
   const rows = new Map(manifest.integrity.files.map(row => [row.path, row]));
+  const version = manifest.release.versionName;
+  if (requiresFinalRecoveryEvidence(version)) {
+    requireFinalRecoveryPaths(version, rows.keys());
+    await rejectAttemptDirectories(directory);
+    for (const [file, row] of rows) {
+      if (!/^reports\/component\/[a-z0-9][a-z0-9-]{0,79}\/execution\.json$/.test(file)) continue;
+      const bytes = await read(file);
+      if (!sameBytes(bytes, {size: row.bytes, sha256: row.sha256})) throw Error('GITHUB_CANDIDATE_HASH: ' + file);
+      const artifacts = recoveryArtifactRows(JSON.parse(bytes), {finalRelease: true});
+      for (const artifact of artifacts) {
+        const name = path.posix.join(path.posix.dirname(file), artifact.path);
+        if (rows.get(name)?.sha256 !== artifact.sha256) throw Error('GITHUB_RECOVERY_ARTIFACT: ' + name);
+      }
+    }
+  }
   const invocations = ['originals', 'inherited'].map(set => `reports/component/invocation-${set}`);
   if (invocations.some(name => rows.has(name + '.tar.gz'))) throw Error('GITHUB_COMPACT_INVOCATION_ARCHIVE');
   const store = await verifyInvocationBodyStore({files: rows.keys(), read: async relative => {
@@ -300,7 +316,7 @@ export async function prepareCompactGithubPublication(projectArg, candidateArg, 
   const output = path.join(await fs.realpath(path.dirname(requested)), path.basename(requested));
   if ([project, candidate, verdictFile].some(input => within(input, output))) throw Error('OUTPUT_MUST_BE_OUTSIDE_INPUTS');
   const {identity, manifest} = await loadPublication(candidate, verdictFile);
-  await verifyPublicationBodies(manifest, async name => fs.readFile(await regularFile(candidate, name)));
+  await verifyPublicationBodies(manifest, async name => fs.readFile(await regularFile(candidate, name)), candidate);
   return packPublishedReportStore(candidate, output, {expectedManifestSha256: identity.manifestSha256});
 }
 
@@ -312,9 +328,9 @@ export async function loadGithubPublication(project, candidateDir, verdictFile, 
   if (compact) {
     const storage = await verifyPublishedReportStore(candidateDir);
     if (storage.manifestSha256 !== candidate.identity.manifestSha256) throw Error('GITHUB_QUALIFICATION_MISMATCH');
-    await verifyPublicationBodies(candidate.manifest, storage.read);
-  } else if (!allowLegacyArchives) {
-    await verifyPublicationBodies(candidate.manifest, async name => fs.readFile(await regularFile(candidateDir, name)));
+    await verifyPublicationBodies(candidate.manifest, storage.read, candidateDir);
+  } else if (!allowLegacyArchives || requiresFinalRecoveryEvidence(candidate.manifest.release.versionName)) {
+    await verifyPublicationBodies(candidate.manifest, async name => fs.readFile(await regularFile(candidateDir, name)), candidateDir);
   }
   verifyPublicationAudit(project, candidate);
   return candidate;

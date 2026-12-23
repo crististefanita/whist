@@ -41,6 +41,8 @@ The [test strategy](../docs/testing/README.md) applies to every edition. This do
 
 New dossiers keep invocation evidence under `reports/component/` in a shared body store. Historical dossiers retain the `invocation-originals.tar.gz` and `invocation-inherited.tar.gz` named by their manifests. [Storage and recovery](../docs/platform/ATF_ReleaseRetention.md#compact-published-evidence)
 
+Component recovery publishes the accepted report and its recovery receipts. Intermediate attempts stay in external staging. [Recovery evidence](../docs/testing/reporting/ATF_Handoff.md#component-release-recovery)
+
 ## Library adoption
 
 [Reporting adoption](reporting-adoption/README.md) retains the verification of the package Whist consumes, with its original source and digests.

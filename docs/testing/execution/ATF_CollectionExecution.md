@@ -179,8 +179,8 @@ flowchart LR
 - The [publisher](../../../atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryPublication.java) republishes admitted original values through Reporting alongside fresh retry outcomes.
 - A failed retry remains FAIL; the original report is never edited.
 - Canonical Extent remains standalone with complete values and lineage hashes.
-- Its companion index links immutable attempts through relative paths; a prefix rebuilt after process interruption is explicitly labeled as republication.
-- Reuse of a recovered passing owner verifies and retains its sealed attempt artifacts.
+- Its companion index describes the accepted result and lists the digests of the original and retry HTML in external staging. A prefix rebuilt after process interruption is labeled as republication.
+- Reuse of a recovered passing collection verifies its sealed recovery evidence.
 - Compiler, whole-owner and invocation reuse have separate admission rules; fresh testChanges proof generation executes every declared control; focused proof recovery follows the same neutral-capture contract with additional Git, selector and compiler identities.
 
 </details>
@@ -275,7 +275,7 @@ flowchart LR
 | `RUN_*` | Failed, aborted or undiscovered case, dynamic identity, or an input dependency outside the reviewed profile. |
 | `RUN_ALL` | Missing originals, changed executable source, unknown diff, changed population or unreviewed fixture dependencies. |
 
-The initial profile covers ledger and review metadata plus empty-line-only corrections to the two reviewed launcher files. Live source scans and dynamic cases rerun. RAG checks the sealed `attempts/source-repair.json` against the source, original checkpoint and reconciled invocation IDs.
+The initial profile covers ledger and review metadata plus empty-line-only corrections to the two reviewed launcher files. Live source scans and dynamic cases rerun. RAG checks the sealed `recovery/source-repair.json` against the source, original checkpoint and reconciled invocation IDs.
 
 <a id="reuse-published-documentation-observations"></a>
 
@@ -299,7 +299,7 @@ flowchart LR
 - The reviewed profile binds both catalogs, the original checkpoint and report, and the complete candidate source inventory. The profile and bilingual seal are excluded from the source digest to avoid self-reference. Their own hashes remain in the source inventory.
 - The profile lists the reviewed fixture owners and methods. A changed observer, a failed invocation or a method outside the review requires execution.
 - Supply the restored collection through `-RepairFrom` and the qualified baseline through `-RepairSourceRoot`. For the reviewed catalog, an invalid documentation checkpoint or review stops the repair before JUnit executes.
-- The report links the original and retry attempts. RAG recomputes the decision for each JUnit ID from its original outcome and the sealed review.
+- The receipt binds the original outcome and any retry to the accepted report. RAG recomputes the decision for each JUnit ID from the sealed review.
 
 </details>
 

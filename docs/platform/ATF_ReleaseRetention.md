@@ -52,7 +52,7 @@ artifacts/
 | Input | Read from |
 | --- | --- |
 | Source, bilingual editions and release tags | Fetch `main`, `main_RO` and the retained release tags from `origin`. Check the live checkout against those refs before staging the candidate. |
-| Reusable component results | Pass the published `artifacts/<version>/reports/component` to `-ReuseFrom`. Its receipts, provenance and report bytes determine admission. |
+| Reusable component results | Pass the canonical <code>reports/component</code> directory to <code>-ReuseFrom</code>. [Restore compact editions first](../../atf-tests/tools/README.md#published-report-store). |
 | Signing identity and toolchain | Use the retained signing identity in the live checkout and the configured SDK and build tools. Keep key material out of Git and external staging. |
 | Unfinished qualification | Use `-ResumeFrom` only with the original attempt and its pinned inputs. An empty workspace can start a new qualification from the published baseline. |
 
@@ -168,10 +168,12 @@ A changed manifest invalidates its observation even when the APK is unchanged. T
 |---|---|
 | Extent observations | The published dossier keeps one copy of each identical text body per SHA-256. A small HTML page at the original report path links to the offline restore command. |
 | Original and inherited invocations | A shared inventory references exact member bytes in the dossier or a single stored body per SHA-256. Restore the sealed sets into external staging when needed for replay. |
-| Attempts and recovery | Retain every file declared by the manifest or recovery receipt. Keep unsealed test attempts and useful diagnostics in external staging. |
+| Attempts and recovery | Release 0.35.0 onward keeps the accepted report, execution receipt and recovery checkpoint, plus any required source-repair receipt. Original and retry reports live in external staging. |
 | Historical releases | Audit the original representations, including existing invocation archives, at their pinned commits. |
 
 The file paths, sizes and digests in the manifest describe the original evidence. The offline audit restores those bytes from the compact form and checks the physical inventory against its index. [Publication and restoration commands](../../release-tools/scripts/README.md#compact-publication)
+
+The release gate refuses paths under an `attempts/` directory in new dossiers. Keep the older edition and its original manifests through normal catalog rotation. [Receipt format and staging](../testing/reporting/ATF_Handoff.md#component-release-recovery)
 
 <a id="offline-retained-release-audit"></a>
 

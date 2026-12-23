@@ -1,59 +1,95 @@
 import {catalogRepairDecision,catalogRepairProfilePath,readCatalogRepairProfile,readDraftCorrection,readPublishedRotation} from './catalog-repair-profile.mjs';
 import {isDeepStrictEqual} from 'node:util';
 import {componentInputMap,digest} from './source-input-identity.mjs';
+import {releaseVersionAtLeast} from './release-version.mjs';
 
 const hash=/^[0-9a-f]{64}$/;
-const allowed=new Set(['README.md','attempts/original-report.html','attempts/retry-report.html','attempts/original-checkpoint.json','attempts/source-repair.json']);
+const legacyArtifacts=new Set(['README.md','attempts/original-report.html','attempts/retry-report.html','attempts/original-checkpoint.json','attempts/source-repair.json']);
+const retainedArtifacts=new Set(['README.md','recovery/original-checkpoint.json','recovery/source-repair.json']);
+const diagnosticDigests=new Set(['originalReportSha256','retryReportSha256']);
+export const requiresFinalRecoveryEvidence=version=>releaseVersionAtLeast(version, '0.35.0');
+export const isAttemptPath=file=>/(?:^|\/)attempts(?:\/|$)/iu.test(file);
 
-export function recoveryArtifactRows(execution) {
+export function requireFinalRecoveryPaths(version,files) {
+  if(!requiresFinalRecoveryEvidence(version)) return;
+  for(const file of files) {
+    if(isAttemptPath(file)) throw Error('RELEASE_ATTEMPTS_OUTSIDE_FINAL_DOSSIER:' + file);
+  }
+}
+
+export function recoveryArtifactRows(execution, {finalRelease = false} = {}) {
   if(execution.recovery===undefined) return [];
   const recovery=execution.recovery;
-  if(recovery?.schemaVersion!==1 || !hash.test(recovery.originalCheckpointSha256??'')
+  if(![1,2].includes(recovery?.schemaVersion) || !hash.test(recovery.originalCheckpointSha256??'')
       || !Array.isArray(recovery.artifacts) || !recovery.artifacts.length
       || !Array.isArray(recovery.reusedInvocationIds) || !Array.isArray(recovery.executedInvocationIds)) throw Error('COMPONENT_RECOVERY_SCHEMA');
+  const retained=recovery.schemaVersion===2;
+  if(finalRelease && !retained) throw Error('COMPONENT_RECOVERY_FINAL_SCHEMA');
   const ids=[...recovery.reusedInvocationIds,...recovery.executedInvocationIds];
   if(new Set(ids).size!==ids.length || ids.length!==execution.invocations?.length
       || execution.invocations.some(row=>!ids.includes(row.id))) throw Error('COMPONENT_RECOVERY_POPULATION');
+  if(retained) {
+    const attempts=recovery.attempts;
+    if(!attempts || typeof attempts!=='object' || Array.isArray(attempts)
+        || Object.entries(attempts).some(([field,value])=>!diagnosticDigests.has(field) || typeof value!=='string' || !hash.test(value))
+        || (recovery.reusedInvocationIds.length && !attempts.originalReportSha256)
+        || (recovery.executedInvocationIds.length && !attempts.retryReportSha256))
+      throw Error('COMPONENT_RECOVERY_DIAGNOSTIC_DIGESTS');
+  }
+  const allowed=retained ? retainedArtifacts : legacyArtifacts;
+  const checkpoint=(retained ? 'recovery/' : 'attempts/')+'original-checkpoint.json';
   const seen=new Set();
   for(const artifact of recovery.artifacts) {
     if(!artifact || !allowed.has(artifact.path) || seen.has(artifact.path) || !hash.test(artifact.sha256??'')) throw Error('COMPONENT_RECOVERY_ARTIFACT');
     seen.add(artifact.path);
-    if(artifact.path==='attempts/original-checkpoint.json' && artifact.sha256!==recovery.originalCheckpointSha256) throw Error('COMPONENT_RECOVERY_CHECKPOINT');
+    if(artifact.path===checkpoint && artifact.sha256!==recovery.originalCheckpointSha256) throw Error('COMPONENT_RECOVERY_CHECKPOINT');
   }
-  if(!seen.has('README.md') || !seen.has('attempts/original-checkpoint.json')
-      || recovery.executedInvocationIds.length && !seen.has('attempts/retry-report.html')) throw Error('COMPONENT_RECOVERY_ARTIFACT_MISSING');
+  if(!seen.has('README.md') || !seen.has(checkpoint)
+      || (!retained && recovery.executedInvocationIds.length && !seen.has('attempts/retry-report.html'))) throw Error('COMPONENT_RECOVERY_ARTIFACT_MISSING');
   return recovery.artifacts;
 }
 
-export async function readRecoveryArtifacts(execution,read,source) {
+export async function readRecoveryArtifacts(execution,read,source,options) {
   const result=[];
-  for(const artifact of recoveryArtifactRows(execution)) {
+  for(const artifact of recoveryArtifactRows(execution,options)) {
     const bytes=await read(artifact.path);
     if(digest(bytes)!==artifact.sha256) throw Error('COMPONENT_RECOVERY_ARTIFACT_HASH');
     result.push({...artifact,bytes});
   }
-  const repair=result.find(row=>row.path==='attempts/source-repair.json');
-  if(repair) verifyRepair(execution,result,repair,source);
+  const retained=execution.recovery?.schemaVersion===2;
+  const directory=retained ? 'recovery/' : 'attempts/';
+  const repair=result.find(row=>row.path===directory+'source-repair.json');
+  const checkpoint=result.find(row=>row.path===directory+'original-checkpoint.json');
+  const original=retained || repair ? JSON.parse(checkpoint.bytes) : null;
+  if(retained) {
+    if(!Array.isArray(original?.invocations) || original.invocations.some(row=>typeof row?.id!=='string' || !row.id))
+      throw Error('COMPONENT_RECOVERY_CHECKPOINT_POPULATION');
+    const outcomes=new Map(original.invocations.map(row=>[row.id,row.outcome]));
+    if(outcomes.size!==original.invocations.length || execution.recovery.reusedInvocationIds.some(id=>outcomes.get(id)!=='PASS'))
+      throw Error('COMPONENT_RECOVERY_CHECKPOINT_POPULATION');
+  }
+  if(repair) {
+    const reportSha256=retained ? execution.recovery.attempts.originalReportSha256
+      : result.find(row=>row.path==='attempts/original-report.html')?.sha256;
+    verifyRepair(execution,checkpoint,original,repair,reportSha256,source);
+  }
   return result;
 }
 
-function verifyRepair(execution,artifacts,repair,source) {
+function verifyRepair(execution,checkpoint,original,repair,reportSha256,source) {
   const receipt=JSON.parse(repair.bytes);
-  const checkpoint=artifacts.find(row=>row.path==='attempts/original-checkpoint.json');
-  const original=JSON.parse(checkpoint.bytes);
   const decisions=receipt.decisions;
   let catalogProfile;
   if (receipt.kind==='COMPONENT_CATALOG_NAVIGATION_REPAIR') {
     catalogProfile=verifyCatalogRepair(receipt,original,source);
   } else if (receipt.kind==='COMPONENT_PUBLISHED_DOCUMENTATION_REUSE' || receipt.kind==='COMPONENT_PUBLISHED_GROUP_REUSE') {
-    const report=artifacts.find(row=>row.path==='attempts/original-report.html');
     const publishedGroup=receipt.kind==='COMPONENT_PUBLISHED_GROUP_REUSE' ? receipt.group : undefined;
     if(receipt.schemaVersion!==1 || receipt.checkpointSha256!==checkpoint.sha256
-        || !report || receipt.reportSha256!==report.sha256
+        || !reportSha256 || receipt.reportSha256!==reportSha256
         || (receipt.kind==='COMPONENT_PUBLISHED_GROUP_REUSE' && typeof publishedGroup!=='string'))
       throw Error('COMPONENT_PUBLISHED_DOCUMENTATION_BINDING');
     catalogProfile=readPublishedRotation(Buffer.from(receipt.profileBase64,'base64'),original,source,
-      checkpoint.sha256,report.sha256,Buffer.from(receipt.publishedSealBase64,'base64'),publishedGroup);
+      checkpoint.sha256,reportSha256,Buffer.from(receipt.publishedSealBase64,'base64'),publishedGroup);
   } else {
     if (!['COMPONENT_SOURCE_REPAIR','COMPONENT_DRAFT_DOCUMENTATION_REUSE'].includes(receipt.kind)
         || receipt.schemaVersion!==1 || receipt.previousSourceSha256!==original.sourceContext?.sourceFingerprint
@@ -66,9 +102,8 @@ function verifyRepair(execution,artifacts,repair,source) {
           || !['JAVA_BLANK_LINES','REVIEWED_GOVERNANCE_INPUT'].includes(row.scope)))
       throw Error('COMPONENT_SOURCE_REPAIR_BINDING');
     if (receipt.kind==='COMPONENT_DRAFT_DOCUMENTATION_REUSE') {
-      const report=artifacts.find(row=>row.path==='attempts/original-report.html');
-      if (!report) throw Error('COMPONENT_DRAFT_CORRECTION_REPORT');
-      catalogProfile=readDraftCorrection(Buffer.from(receipt.profileBase64,'base64'),original,source,checkpoint.sha256,report.sha256,
+      if (!reportSha256) throw Error('COMPONENT_DRAFT_CORRECTION_REPORT');
+      catalogProfile=readDraftCorrection(Buffer.from(receipt.profileBase64,'base64'),original,source,checkpoint.sha256,reportSha256,
         Buffer.from(receipt.previousInventoryBase64,'base64'),receipt.changes,receipt.group);
     }
   }

@@ -100,6 +100,27 @@ To export the optional Extent companion, pass `-Datf.game.report.presentation=co
 
 For sealed candidate storage, the compact handoff shares one text body per SHA-256 across the Extent reports in the dossier. RAG restores the canonical HTML before admission. [Compact candidate handoff](../../../release-tools/scripts/README.md#compact-candidate-handoff)
 
+<a id="component-release-recovery"></a>
+
+## Component release recovery
+
+```mermaid
+flowchart LR
+    ATTEMPTS["Original run and retry in staging"] -->|select accepted invocations| MERGE["Final component report"]
+    ATTEMPTS -->|seal checkpoint and digests| RECEIPT["Recovery receipt"]
+    MERGE -->|verify exact result| RAG["Release dossier"]
+    RECEIPT -->|bind source and decisions| RAG
+```
+
+<details>
+<summary><strong>Legend — recovery evidence and diagnostics</strong></summary>
+
+- The accepted Extent report and execution receipt identify the complete final result.
+- The recovery checkpoint and any source-repair receipt bind the decision for each invocation. The execution receipt records the hashes of any original and retry HTML kept in staging.
+- Publish the files declared by the recovery receipt. Keep the working <code>attempts/</code> directory in external staging. [Release retention](../../platform/ATF_ReleaseRetention.md#compact-published-evidence)
+
+</details>
+
 ## Reading the recorded results
 
 | Archive | Verified scope | Where to check |

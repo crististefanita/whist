@@ -211,6 +211,10 @@ class InvocationRecoveryComponentTest {
         Files.writeString(file,text);
     }
 
+    private static String readHash(Path file) throws Exception {
+        return atf.android.evidence.component.snapshot.ComponentCaptureJournal.sha256(Files.readAllBytes(file));
+    }
+
     private static String checksum(String value) {
         return atf.android.evidence.component.snapshot.ComponentCaptureJournal.sha256(value.getBytes(StandardCharsets.UTF_8));
     }
@@ -263,8 +267,24 @@ class InvocationRecoveryComponentTest {
         var lineage=JSON.readTree(capturedBodies(html,"Recovery report lineage").getFirst());
         assertEquals(java.util.Set.of("Original attempt (immutable)","Retry execution (immutable)"),
                 new java.util.HashSet<>(lineage.findValuesAsText("label")),"Both immutable attempts survive ordered text fragmentation");
-        String index=Files.readString(temporary.resolve("retry/group/README.md"));
-        assertTrue(index.contains("](attempts/original-report.html)") && index.contains("](attempts/retry-report.html)"),"The accompanying index links both reports with relative paths");
+        Path run = temporary.resolve("retry/group");
+        var recovery = result.required("recovery");
+        assertEquals(2, recovery.required("schemaVersion").asInt());
+        assertEquals(Set.of("README.md", "recovery/original-checkpoint.json"),
+                new HashSet<>(recovery.required("artifacts").findValuesAsText("path")),
+                "Only the recovery index and admitted checkpoint accompany the final report and execution");
+        for (var artifact : recovery.required("artifacts")) {
+            assertEquals(artifact.required("sha256").asText(),
+                    readHash(run.resolve(artifact.required("path").asText())));
+        }
+        assertEquals(readHash(initial.resolve("invocation-checkpoint.json")), readHash(run.resolve("recovery/original-checkpoint.json")));
+        assertEquals(readHash(initial.resolve("component-report.html")), recovery.at("/attempts/originalReportSha256").asText());
+        assertEquals(recovery.at("/attempts/originalReportSha256").asText(), readHash(run.resolve("attempts/original-report.html")));
+        assertEquals(recovery.at("/attempts/retryReportSha256").asText(), readHash(run.resolve("attempts/retry-report.html")));
+        assertEquals(readHash(run.resolve("component-report.html")), result.required("reportSha256").asText());
+        String index = Files.readString(run.resolve("README.md"));
+        assertTrue(index.contains("](recovery/original-checkpoint.json)"));
+        assertFalse(index.contains("](attempts/"), "Published navigation has no links to temporary attempt files");
         inputs.add("Reconciled invocation outcomes and lineage",JSON.writerWithDefaultPrettyPrinter().writeValueAsString(result));
     }
 

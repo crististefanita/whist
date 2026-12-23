@@ -2,6 +2,7 @@ import {digest} from './source-input-identity.mjs';
 import {artifactCatalogPath, assertAncestor, catalogPrefix, gitBlob, legacyCatalogPath, trackedEntries} from './git-snapshot-blobs.mjs';
 import {isPublishedReportStore} from './compact-report-store.mjs';
 import {openReleaseGitPayload} from './release-git-payload.mjs';
+import {requireFinalRecoveryPaths} from './component-recovery-artifacts.mjs';
 
 /** Read-only admission, before journal creation or any GitHub mutation. */
 export function verifyPublicationAudit(repository, {identity, manifest, notes}) {
@@ -28,8 +29,10 @@ export function verifyPublicationAudit(repository, {identity, manifest, notes}) 
     throw Error('GITHUB_AUDIT_SOURCE');
   assertAncestor(repository, identity.commit, commit);
   let read = raw;
-  const reportEntries = trackedEntries(repository, commit, prefix + 'reports/');
-  if (isPublishedReportStore([...reportEntries.keys()].map(name => name.slice(prefix.length)))) {
+  const names = [...trackedEntries(repository, commit, prefix).keys()].map(name => name.slice(prefix.length));
+  requireFinalRecoveryPaths(version, names);
+  requireFinalRecoveryPaths(version, (pinned.integrity?.files ?? []).map(row => row.path));
+  if (isPublishedReportStore(names)) {
     try { read = openReleaseGitPayload(repository, commit, prefix, pinned.integrity?.files, 'GITHUB_AUDIT_PAYLOAD').read; }
     catch (cause) { throw new Error('GITHUB_AUDIT_PAYLOAD: ' + cause.message, {cause}); }
   }

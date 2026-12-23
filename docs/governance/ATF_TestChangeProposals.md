@@ -2669,3 +2669,56 @@ testChanges:
 ```
 
 </details>
+
+## Final component recovery evidence
+
+The accepted report and its recovery receipts form the component evidence of a new edition. [Handoff contract](../testing/reporting/ATF_Handoff.md#component-release-recovery)
+
+<details>
+<summary><strong>Test declarations bound to reviewed baselines</strong></summary>
+
+```yaml
+testChanges:
+  - id: WHIST-FINAL-RECOVERY-EVIDENCE-EN
+    status: ACTIVE
+    base: 3643840fc6e3bd0800ef25f89e3ae29500758c78
+    expires: 2027-01-20
+    reason: Seal final component evidence and reject intermediate attempts from new Android release dossiers.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=InvocationRecoveryComponentTest#retryRunsOnlyFailedAndAbortedIdsAndRepublishesOriginalComparisons+interruptedStaticPopulationResumesTheMissingBodiesFromDurableCaptures+aFailedRetryStaysFailedUntilOnlyItsRemainingIdentitiesPass+partialDiscoveryKeepsSevenPassingBodiesAndRunsOnlyUnresolvedCases+interruptedDiscoveryKeepsAllThreePassesFromTheCompletedTemplate+changedSourcesUnknownPopulationsAndTamperedEvidenceAreRefused,ComponentEvidenceScopeComponentTest#githubPublicationResumesByIdAndVerifiesDownloadsBeforeRotation -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.execution.recovery.InvocationRecoveryComponentTest#retryRunsOnlyFailedAndAbortedIdsAndRepublishesOriginalComparisons
+        - atf.tests.governance.documentation.release.rag.scope.ComponentEvidenceScopeComponentTest#githubPublicationResumesByIdAndVerifiesDownloadsBeforeRotation
+      negative:
+        - atf.tests.execution.recovery.InvocationRecoveryComponentTest#changedSourcesUnknownPopulationsAndTamperedEvidenceAreRefused
+    paths:
+      - atf-tests/src/test/java/atf/tests/execution/components/ComponentSuiteExecution.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryPublication.java
+      - atf-tests/tools/compact-publication.test.mjs
+      - atf-tests/tools/evaluate-release-rag.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+  - id: WHIST-FINAL-RECOVERY-EVIDENCE-RO
+    status: ACTIVE
+    base: aa49b3c2d6872c2e067a1a1299d2b22bfda1363c
+    expires: 2027-01-20
+    reason: Seal final component evidence and reject intermediate attempts from new Android release dossiers.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=InvocationRecoveryComponentTest#retryRunsOnlyFailedAndAbortedIdsAndRepublishesOriginalComparisons+interruptedStaticPopulationResumesTheMissingBodiesFromDurableCaptures+aFailedRetryStaysFailedUntilOnlyItsRemainingIdentitiesPass+partialDiscoveryKeepsSevenPassingBodiesAndRunsOnlyUnresolvedCases+interruptedDiscoveryKeepsAllThreePassesFromTheCompletedTemplate+changedSourcesUnknownPopulationsAndTamperedEvidenceAreRefused,ComponentEvidenceScopeComponentTest#githubPublicationResumesByIdAndVerifiesDownloadsBeforeRotation -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.execution.recovery.InvocationRecoveryComponentTest#retryRunsOnlyFailedAndAbortedIdsAndRepublishesOriginalComparisons
+        - atf.tests.governance.documentation.release.rag.scope.ComponentEvidenceScopeComponentTest#githubPublicationResumesByIdAndVerifiesDownloadsBeforeRotation
+      negative:
+        - atf.tests.execution.recovery.InvocationRecoveryComponentTest#changedSourcesUnknownPopulationsAndTamperedEvidenceAreRefused
+    paths:
+      - atf-tests/src/test/java/atf/tests/execution/components/ComponentSuiteExecution.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryPublication.java
+      - atf-tests/tools/compact-publication.test.mjs
+      - atf-tests/tools/evaluate-release-rag.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+```
+
+</details>
