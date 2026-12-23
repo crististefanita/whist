@@ -57,7 +57,7 @@ function run(t, mode) {
   const adapter=path.join(root,'whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/observation/AndroidSurfaceObservation.java');
   const binding=path.join(root,'whist-lab-app/app/src/main/java/ro/whistlab/app/observation/WhistSurfaceObservation.java');
   const screen=fs.readFileSync(path.join(root,'whist-lab-app/app/src/main/java/ro/whistlab/app/screens/GameScreen.java'),'utf8');
-  assert.equal(screen.match(/observe\(page, state\);/g)?.length,2,'Bidding and play install the mounted page owner');
+  assert.equal(screen.match(/observe\(page\.observationRoot\(\), state\);/g)?.length,2,'Bidding and play install the mounted observation root');
   assert.match(screen,/observation\.dispose\(\)/,'Replacing or leaving the table invalidates the observation owner');
   for(const tag of ['game-progress','game-bid-summary'])assert.ok(screen.includes('setTag("'+tag+'")'));
   const trump=fs.readFileSync(path.join(root,'whist-lab-app/app/src/main/java/ro/whistlab/app/table/TrumpIndicatorView.java'),'utf8');

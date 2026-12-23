@@ -513,7 +513,7 @@
     "atf-ui-browser/tests/trump-text-fit.mjs": "961ee78064c615804877b4a576feee1960c0565967810df014dcd9b3bf1075f0",
     "atf-ui-browser/tests/turn-continuity.mjs": "be61ee93ee8eaa2114b46925eae4b6d575df8aa579601fa1e53df313baf547fc",
     "atf-ui-browser/tests/viewport-contract.mjs": "31568d54ae8bc8012fc0a8bab1ae28b161195ca15868d786ef2b1c5b312b8e79",
-    "atf-ui-browser/tests/whist-native-bindings.test.mjs": "18454c0ce9110ecd30e4dd40d99377bc691ff589cea280206cb2097b4aea5548",
+    "atf-ui-browser/tests/whist-native-bindings.test.mjs": "7c74d5ff68afcd8d056d6f544a2a83bd50533bc2300c411bc17bea79b6f39690",
     "atf-ui-browser/tests/whist-surface-contract.test.mjs": "ef03232080ffbc2a307186ae203a4e04c40f6d766436f60b2110caf3c4575501",
     "atf-ui-browser/whist/src/main/java/ro/whistlab/browser/WhistBrowser.java": "3deefe1ddcc5254e9378cc139f408dfcfb04aba8e8515810f11fc2b36c60d34c",
     "atf-ui-browser/whist/src/main/java/ro/whistlab/browser/WhistBrowserProfile.java": "7542cf814a3a4769a385384b3e6a7f02c48446aed0200e3c6bf2cbc37fa0fa40",
