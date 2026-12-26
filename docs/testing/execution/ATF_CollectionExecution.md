@@ -22,6 +22,7 @@ The [Maven suite catalog](../../../config/atf-test-suites.json) binds each prima
 
 - `run-component-suites.ps1 -Groups` accepts these group IDs independently of their shared Maven module. Each executable class has exactly one primary owner. Focused suites remain diagnostic views of declared primary parents; they never add coverage or replace a failed primary receipt.
 
+- The reporting owner runs the evidence-body cases as JUnit unit tests. Its component gate confirms the expected cases ran successfully and records one compact observation. Keep file, rendering and publication checks at component level.
 - `component-evidence-scope.mjs` compares source inventories. With the same owner descriptor, Markdown-only changes select the documentation owner; bilingual game-rule guides also select the rules collection.
 - Library-guide changes retain their source-integrity dependency. A changed release inventory invalidates the documentation owner. Shared framework code, selector changes and unknown paths conservatively invalidate their required consumers.
 

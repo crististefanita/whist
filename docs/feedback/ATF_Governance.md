@@ -17,10 +17,9 @@ Track open work on distribution and release evidence. See the [governance guides
 
 <a id="release-evidence-footprint"></a>
 
-- Measure the tracked catalog and the Git pack separately. Record the payload difference for the same release scope.
-- Keep the signed APK, checksum, release and source receipts, admitted component results and required native proof. Link retired qualification evidence to its immutable commit and keep intermediate reports in the external RAG workspace.
-- Record the exact comparison as a compact result when testing mutations of synthetic reports. Keep original Android captures with their admitted scenarios.
-- Move pure checks to the unit suite once normal qualification executes the same assertions and keeps their results. Retain component evidence for Android, files and publication boundaries.
-- Close after RAG rebuilds a signed APK with a smaller retained payload that passes offline restoration.
+- **Shift left first.** Move deterministic checks on in-memory values into the unit suite. Run the same assertions in normal qualification and retain the selection, its pass/fail outcomes and a source-bound receipt.
+- **Keep boundary evidence.** Component reports capture representative interactions with Android, the file system, the renderer and publication. Keep the original Android captures with their admitted scenarios. Record exact comparisons for synthetic report mutations without serializing the full fixture.
+- **Compare equivalent runs.** Use the same qualification scope and count unit and component invocations separately. Measure the canonical and published reports for each rebuilt APK. Report the two-release catalog and the Git pack separately.
+- Close when the reduced signed dossier restores and verifies offline and the moved assertions still gate qualification.
 
 [Retention contract](../platform/ATF_ReleaseRetention.md) · [Test strategy](../testing/README.md)

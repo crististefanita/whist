@@ -20,8 +20,8 @@ The table tracks remaining acceptance in score order. The iOS criteria are defer
 
 | ID | Priority | Score | Closure criterion |
 |---|---:|---:|---|
+| RPT-04 | P1 | 96 | Run pure reporting checks as unit tests in normal qualification. Keep component evidence for Android, files and publication, then measure the reduction on a rebuilt signed APK. [Register](ATF_Governance.md#release-evidence-footprint) |
 | WEB-07 | P1 | 92 | Extend settings, Achievements, Play again and reopening checks to enlarged text in RO/EN on the same APK–Chrome device. [Register](ATF_Platform.md#qualification-on-the-same-device) |
-| RPT-04 | P1 | 91 | Reduce the published report payload and verify equivalent coverage and offline restoration on a rebuilt signed APK. [Register](ATF_Governance.md#release-evidence-footprint) |
 | WEB-16 | P1 | 90 | Extend the same-device APK–Chrome comparison and its widget diagnostics to compact and enlarged-text profiles. [Register](ATF_Platform.md#web-16-responsive-game-surface-and-menu-typography) |
 | AND-03 | P1 | 89 | Qualify API 37 system navigation, resumption, enlarged text and memory on an identified device. [Register](ATF_Android.md#native-acceptance-on-android-17) |
 | UI-01 | P1 | 86 | Qualify the remaining standard layouts of the shared card interface in Whist, including anchors, rounding and card readability. [Register](ATF_Platform.md#shared-card-interface) |
