@@ -2906,3 +2906,48 @@ testChanges:
 ```
 
 </details>
+
+## Poarta unitară pentru corpurile rapoartelor
+
+Colecția de raportare execută testele unitare și înregistrează o singură observație pentru calificare.
+
+<details>
+<summary><strong>Revizia corpurilor rapoartelor</strong></summary>
+
+```yaml
+testChanges:
+  - id: WHIST-REPORT-BODY-UNIT-GATE-EN
+    status: ACTIVE
+    base: f509e3cd72d2aeffb8bec43df4c08250e22d6594
+    expires: 2027-01-15
+    reason: Execute the report-body unit tests in ordinary reporting qualification and retain a compact receipt that verifies the complete population.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=GameEvidenceBodiesUnitTest,GameEvidenceBodiesContractTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.reporting.GameEvidenceBodiesUnitTest#mergedArrayRetainsOrderAndDetachesNestedInputValues
+      negative:
+        - atf.tests.reporting.GameEvidenceBodiesUnitTest#anIndivisibleJsonValueIsRefusedInsteadOfPublishingHalfJsonOrAnExternalEscape
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesUnitTest.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+  - id: WHIST-REPORT-BODY-UNIT-GATE-RO
+    status: ACTIVE
+    base: 29e31268b2ebb28490c68ba30665ec3f98035916
+    expires: 2027-01-15
+    reason: Execute the report-body unit tests in ordinary reporting qualification and retain a compact receipt that verifies the complete population.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=GameEvidenceBodiesUnitTest,GameEvidenceBodiesContractTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.reporting.GameEvidenceBodiesUnitTest#mergedArrayRetainsOrderAndDetachesNestedInputValues
+      negative:
+        - atf.tests.reporting.GameEvidenceBodiesUnitTest#anIndivisibleJsonValueIsRefusedInsteadOfPublishingHalfJsonOrAnExternalEscape
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesUnitTest.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+```
+
+</details>
