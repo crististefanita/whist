@@ -2922,11 +2922,6 @@ testChanges:
     expires: 2027-01-15
     reason: Execute the report-body unit tests in ordinary reporting qualification and retain a compact receipt that verifies the complete population.
     proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=GameEvidenceBodiesUnitTest,GameEvidenceBodiesContractTest -Dsurefire.failIfNoSpecifiedTests=false test'
-    checks:
-      positive:
-        - atf.tests.reporting.GameEvidenceBodiesUnitTest#mergedArrayRetainsOrderAndDetachesNestedInputValues
-      negative:
-        - atf.tests.reporting.GameEvidenceBodiesUnitTest#anIndivisibleJsonValueIsRefusedInsteadOfPublishingHalfJsonOrAnExternalEscape
     paths:
       - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
       - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesUnitTest.java
@@ -2938,11 +2933,6 @@ testChanges:
     expires: 2027-01-15
     reason: Execute the report-body unit tests in ordinary reporting qualification and retain a compact receipt that verifies the complete population.
     proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=GameEvidenceBodiesUnitTest,GameEvidenceBodiesContractTest -Dsurefire.failIfNoSpecifiedTests=false test'
-    checks:
-      positive:
-        - atf.tests.reporting.GameEvidenceBodiesUnitTest#mergedArrayRetainsOrderAndDetachesNestedInputValues
-      negative:
-        - atf.tests.reporting.GameEvidenceBodiesUnitTest#anIndivisibleJsonValueIsRefusedInsteadOfPublishingHalfJsonOrAnExternalEscape
     paths:
       - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
       - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesUnitTest.java
