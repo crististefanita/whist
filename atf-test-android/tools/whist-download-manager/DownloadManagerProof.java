@@ -228,7 +228,9 @@ public final class DownloadManagerProof extends Instrumentation {
 
     @SuppressWarnings("deprecation")
     private static JSONObject verifyPackage(PackageManager packages, File apk, JSONObject expected, String pin) throws Exception {
-        PackageInfo modern = packages.getPackageArchiveInfo(apk.getAbsolutePath(), PackageManager.GET_SIGNING_CERTIFICATES);
+        // Android 9 collects archive certificates only when GET_SIGNATURES is set.
+        PackageInfo modern = packages.getPackageArchiveInfo(apk.getAbsolutePath(),
+                PackageManager.GET_SIGNING_CERTIFICATES | PackageManager.GET_SIGNATURES);
         PackageInfo legacy = packages.getPackageArchiveInfo(apk.getAbsolutePath(), PackageManager.GET_SIGNATURES);
         require(modern != null && legacy != null && modern.signingInfo != null, "PACKAGE_MANAGER_ARCHIVE_UNAVAILABLE");
         for (PackageInfo observed : new PackageInfo[]{modern, legacy}) {

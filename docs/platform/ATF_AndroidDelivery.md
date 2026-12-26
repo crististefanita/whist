@@ -203,7 +203,7 @@ APK-ul publicat Whist 0.34.0 din canalul Test a trecut un transfer pe server loc
 
 ### Transferul nativ al APK-ului Whist prin DownloadManager
 
-Proba la cerere a verificat pe Android API 28 fișierul SHA-256 al APK-ului publicat Whist 0.34.0 Test. A folosit permisiunea Android proprie și directorul de descărcări al probei.
+Pe Android API 28, proba explicită a descărcat integral APK-ul Whist 0.35.0 din canalul Test și fișierul său de control într-un director propriu aplicației.
 
 ```mermaid
 flowchart LR
@@ -223,13 +223,15 @@ flowchart LR
 
 | Verificare | Observație |
 |---|---|
-| Acces | URL-urile canonice GitHub pentru APK și fișierul SHA-256 au fost accesibile anonim. |
-| Fișierul SHA-256 | DownloadManager a primit toți cei 86 de octeți. SHA-256 a coincis, iar fișierul a indicat APK-ul așteptat. |
-| APK | DownloadManager a primit 154.624 din 2.267.133 de octeți. La expirarea limitei, Android aștepta să reîncerce. Transferul complet, integritatea arhivei și semnatarul rămân de verificat pe Android. |
-| Reluare | Versiunea curentă a probei s-a compilat. Emulatorul a devenit indisponibil prin ADB înainte de pregătirea profilului de test. |
-| Curățare | Proba și-a eliminat intrările DownloadManager și fișierele descărcate. Lansatorul a șters utilizatorul temporar, a restaurat starea Owner și a eliberat rezervarea. |
+| Sumă de verificare | DownloadManager a primit toți cei 86 de octeți. SHA-256 a corespuns, iar fișierul de control a indicat APK-ul așteptat. |
+| APK | DownloadManager a primit toți cei 2.269.349 de octeți. SHA-256 și CRC-ul celor 42 de intrări ZIP au corespuns. |
+| Semnatar | Android 9 nu a furnizat informațiile despre semnatar la citirea inițială a arhivei. Proba corectată cere ambele marcaje de certificat. Verificarea semnatarului rămâne deschisă. |
+| Reluări cu proba corectată | Prima încercare a expirat la pornirea utilizatorului temporar. La următoarea, suma de verificare a corespuns, iar DownloadManager a primit 145.605 din cei 2.269.349 de octeți ai APK-ului până la limita de 240 de secunde. PackageManager nu a inspectat acel fișier. |
+| Curățare | Proba a eliminat înregistrările și fișierele descărcate. Utilizatorii temporari au fost eliminați, iar inventarul utilizatorului original și eliberarea rezervării au fost verificate. |
 
-[Lansatorul versionat](../../atf-test-android/tools/README.md#whist-native-distribution) · [Dovada parțială](../../artifacts/qualification/android-distribution/evidence/downloadmanager-qualification.json) · [Controalele rămase](../feedback/ATF_Governance.md#acceptanța-nativă-a-distribuției)
+[Lansatorul versionat](../../atf-test-android/tools/README.md#whist-native-distribution) · [Recipisa transferului nativ](../../artifacts/qualification/android-distribution/evidence/downloadmanager-qualification.json) · [Controalele rămase](../feedback/ATF_Governance.md#acceptanța-nativă-a-distribuției)
+
+[Citirea arhivei în Android 9](https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-9.0.0_r47/core/java/android/content/pm/PackageManager.java#4809)
 
 ## Procesul unei versiuni
 

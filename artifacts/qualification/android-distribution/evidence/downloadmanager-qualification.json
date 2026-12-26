@@ -1,142 +1,113 @@
 {
   "schemaVersion": 1,
   "status": "PARTIAL",
-  "feedbackRefs": {
-    "main": "cfe2a87cd3b478de62bb35da55a24de9dde49d01",
-    "main_RO": "76e07dec6521040bbaf3b6d03c37f8621645022c"
-  },
-  "criterion": "Whist native Android DownloadManager transfer and disposable launcher",
-  "candidate": {
-    "applicationId": "ro.whistlab.app",
-    "versionName": "0.34.0",
-    "versionCode": 88,
-    "apkUrl": "https://github.com/crististefanita/whist/releases/download/v0.34.0/WhistLab-0.34.0.apk",
-    "apkBytes": 2267133,
-    "apkSha256": "aa31dae3b22e5887a70b22b1ea8edd919862b512a8bd119630246f2e1e223aae",
-    "certificateSha256": "b80c45a9b52ef0c83dcb929ba4aeb8775c836e5e6d587324d7ec725c079fb4c3",
-    "checksumUrl": "https://github.com/crististefanita/whist/releases/download/v0.34.0/WhistLab-0.34.0.apk.sha256",
-    "checksumBytes": 86,
-    "checksumSha256": "8039f9bd9320e67628ded465cbe88e0a97e8541b2106eb316ded32061564f09a"
-  },
-  "publicAccess": {
-    "status": "PASS",
-    "observedUtc": "2026-12-22T21:21:42.517Z",
-    "results": [
-      {
-        "kind": "apk",
-        "canonicalUrl": "https://github.com/crististefanita/whist/releases/download/v0.34.0/WhistLab-0.34.0.apk",
-        "steps": [
-          {
-            "host": "github.com",
-            "status": 302
-          },
-          {
-            "host": "release-assets.githubusercontent.com",
-            "status": 200
-          }
-        ],
-        "received": {
-          "bytes": 2267133,
-          "sha256": "aa31dae3b22e5887a70b22b1ea8edd919862b512a8bd119630246f2e1e223aae"
-        },
-        "matched": true
-      },
-      {
-        "kind": "checksum",
-        "canonicalUrl": "https://github.com/crististefanita/whist/releases/download/v0.34.0/WhistLab-0.34.0.apk.sha256",
-        "steps": [
-          {
-            "host": "github.com",
-            "status": 302
-          },
-          {
-            "host": "release-assets.githubusercontent.com",
-            "status": 200
-          }
-        ],
-        "received": {
-          "bytes": 86,
-          "sha256": "8039f9bd9320e67628ded465cbe88e0a97e8541b2106eb316ded32061564f09a"
-        },
-        "matched": true
-      }
-    ]
-  },
-  "executed": {
+  "criterion": "Android DownloadManager transfer and downloaded APK archive verification",
+  "launcher": "scripts/run-whist-native-distribution.ps1",
+  "launcherCommit": "f509e3cd72d2aeffb8bec43df4c08250e22d6594",
+  "android": {
     "api": 28,
-    "displayProfile": "1080x1920@440",
-    "ownedForegroundProfile": true,
-    "actualTransport": "Android DownloadManager",
-    "destination": "App-specific external files",
-    "permission": "android.permission.INTERNET",
-    "targetApkInstalledOrStagedByAdapter": false,
-    "inputSha256": {
-      "index": "dc063467d66afb73f6703acbf49b3182fb8ad49ae20a6cbcdb7e9f739bb7433a",
-      "manifest": "2cd80eb7d4eb1cb86f83901f4eecf1575a5725e5f59895b4fa2802b1d107f295",
-      "distribution": "5e6056d4ba5901d88abfa720364fc967ad089f88fba52b5b145a8157eca5de44",
-      "publicPin": "05a61c4811f8c88ec9996f08ea1c404ad71715a80c1b47ef24ca5e89b571329e",
-      "xml": "19362f35ac271b994da2f5be6f1a69528910a8ef7168ef6082fe6652f15eea98",
-      "java": "f2bf0ba726be96ba575d3b50cc1e221ccdb5fcfb2bb13bfd3f8c2012f7372ebf",
-      "launcher": "0313b0f587cd36767f62eaa0043803b1d31dfd9efcbf766e5267a254d1bf0faa"
+    "display": "1080x1920@440"
+  },
+  "identity": {
+    "applicationId": "ro.whistlab.app",
+    "versionName": "0.35.0",
+    "versionCode": 89,
+    "apkUrl": "https://github.com/crististefanita/whist/releases/download/v0.35.0/WhistLab-0.35.0.apk",
+    "apkBytes": 2269349,
+    "apkSha256": "304739739933033d0d58f21f4242f5263f9fe676d68c3757fae6323d8ca448d6",
+    "certificateSha256": "b80c45a9b52ef0c83dcb929ba4aeb8775c836e5e6d587324d7ec725c079fb4c3",
+    "checksumUrl": "https://github.com/crististefanita/whist/releases/download/v0.35.0/WhistLab-0.35.0.apk.sha256",
+    "checksumBytes": 86,
+    "checksumSha256": "7fc996ae305d75b3275de81aa34cb64013460be0194319f38371154b4bac7083"
+  },
+  "criteria": {
+    "apkTransfer": {
+      "status": "PASS",
+      "bytes": 2269349,
+      "sha256": "304739739933033d0d58f21f4242f5263f9fe676d68c3757fae6323d8ca448d6"
     },
-    "helperSha256": "bb49a56d10f2c59f4459f495afe29950598bd1f64b9ef6d7f776b520e14581c3",
-    "checksum": {
+    "checksumTransfer": {
       "status": "PASS",
       "bytes": 86,
-      "sha256": "8039f9bd9320e67628ded465cbe88e0a97e8541b2106eb316ded32061564f09a",
-      "systemStatus": 8,
-      "systemReason": 0,
-      "durationMs": 32440,
+      "sha256": "7fc996ae305d75b3275de81aa34cb64013460be0194319f38371154b4bac7083",
       "namesExpectedApk": true
     },
-    "apk": {
-      "status": "INCOMPLETE",
-      "systemStatus": 4,
-      "systemReason": 1,
-      "reportedBytes": 154624,
-      "declaredBytes": 2267133,
-      "durationMs": 90205,
-      "reason": "PAUSED_WAITING_TO_RETRY",
-      "watchdogSeconds": 90,
-      "fullDigestChecked": false,
-      "zipCrcChecked": false,
-      "packageManagerSignerChecked": false
+    "zipCrc": {
+      "status": "PASS",
+      "entries": 42
+    },
+    "packageManagerSigner": {
+      "status": "OPEN",
+      "observed": "PACKAGE_MANAGER_ARCHIVE_UNAVAILABLE"
+    },
+    "controlledNegativeCases": {
+      "status": "OPEN"
     },
     "cleanup": {
       "status": "PASS",
-      "ownedRowsRemoved": 2,
-      "ownedDestinationsAbsent": 2,
-      "ownedUserRemoved": true,
-      "baselineUsersRestored": true,
-      "probeGloballyAbsent": true,
-      "originalPackageInventorySha256": "2ca22f8743818badec392ebd2fdd922801f83961d850343b2887f3ef50d0cc27",
-      "leaseReleased": true,
-      "leaseReceiptSha256": "c7001758ab3f8e20e4fda385519ff9a61a6c6cd676d338cf900ef715a5cd7ef4"
+      "downloadsAbsent": true,
+      "originalPackageInventoryPreserved": true,
+      "deviceLeaseReleased": true
     }
   },
-  "prepared": {
-    "inputSha256": {
-      "index": "dc063467d66afb73f6703acbf49b3182fb8ad49ae20a6cbcdb7e9f739bb7433a",
-      "manifest": "2cd80eb7d4eb1cb86f83901f4eecf1575a5725e5f59895b4fa2802b1d107f295",
-      "distribution": "5e6056d4ba5901d88abfa720364fc967ad089f88fba52b5b145a8157eca5de44",
-      "publicPin": "05a61c4811f8c88ec9996f08ea1c404ad71715a80c1b47ef24ca5e89b571329e",
-      "xml": "19362f35ac271b994da2f5be6f1a69528910a8ef7168ef6082fe6652f15eea98",
-      "java": "69ab436318bec3dd2ce51a881fc203d7c452d6a94fc93fa9f9a322943f8bcc54",
-      "launcher": "509448aa6154b0a3f2adec4277c98e5368e72c64d78c8de42a4f21a7536c46dc"
+  "evidenceSha256": {
+    "prepare.json": "004b7d3eb21215c5245ec6b67968e2bd9c7d0d15e7fea67f4ab4d68f26e445a2",
+    "android-preflight.json": "57d376437dde8af0826ae9c46586909e79492110ab86d47e6847b8ec0910bda4",
+    "device-admission.json": "b86ffebce502106a61b4810f26700170c6bbef4c22e7440ca0f989f865afd131",
+    "device-transfer.json": "bf2a8a01764b73a4c25146fb2b4edd543d2df513ee9af0fb07137a0421766f43",
+    "device-failure.json": "d7c278a8199edd4acedff72ac8a17a771063d6f36d592841da257dbf13949d3c",
+    "device-cleanup.json": "3b1d3cd1f504ca338e499b39b495545af3481d56d2d43d2ab20b821cb47e8966",
+    "device-lease-release.json": "27bb3d8045d8a88a0d9b63f3b5e77a4a0747bb9ec1a5a126bc662a17dc01604e"
+  },
+  "archiveParser": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-9.0.0_r47/core/java/android/content/pm/PackageManager.java#4809",
+  "correctedHelper": {
+    "status": "READY",
+    "sourceSha256": "3ec86e73908ec08ad9d930a41aa64e347bcb34dfbf27d5e38aaba0c3a49f0266",
+    "helperSha256": "a8a52cd4789f20a77c96453989fb1b21780e2a02719fda7f7a470f68f45863a3",
+    "ownedUserCleanup": "PASS",
+    "firstAttempt": {
+      "status": "BLOCKED_BEFORE_TRANSFER",
+      "operation": "owned user startup and foreground",
+      "cause": "ADB command timed out after 25s: -s 127.0.0.1:5555 shell am start-user 10",
+      "cleanup": "PASS",
+      "leaseReleased": true,
+      "evidenceSha256": {
+        "launcher-result.json": "4198c2d7401fba9a27e564dafe6c86a1838a822d0af4f51c4c6d1313d0d9f54a",
+        "device-cleanup.json": "5aa503f609694ee2b0d95fbac5cabbff603ff75fc6850ddc5ce02434e9b1ac11",
+        "device-lease-release.json": "19b529d7c82b0b6ea6e076ba4d4315b95ffa767c39a35e67f13154384e1803a0"
+      }
     },
-    "helperSha256": "a044588e8c0207bcd9efd8c185df5c2e3ee670e9e85ef2c22b262c973f5eb12f",
-    "perAssetWatchdogSeconds": 240,
-    "hostWatchdogSeconds": 510,
-    "androidAdmission": false,
-    "leaseReleased": true,
-    "blocker": "Existing emulator transport offline; single-target reconnect could not find the serial and single-target connect was refused."
-  },
-  "evidence": {
-    "extentSha256": "81eb300fdf8d4c0bf75e5a0335679d8d41c5f4391454b51f2b7df51c91d978d6",
-    "extentReportedDeviceStatus": "FAIL",
-    "directReportingJarCache": true,
-    "verifiedInlineOriginals": 12,
-    "inlineVerificationSha256": "9ceb87ed8cab3ff9e5b469de9450d017158340c2e69473f80677221927383b41"
-  },
-  "open": "Complete APK transfer, native digest/CRC and PackageManager signer verification, and the controlled Android fault matrix."
+    "latestRetry": {
+      "status": "BLOCKED_BEFORE_SIGNER",
+      "failure": "DOWNLOAD_MANAGER_DEADLINE",
+      "helperSha256": "bee32775b0a41fb3f754f73ddfa1f9e200ed63d4f321f0e0df67eacc2cea9467",
+      "checksum": {
+        "status": "PASS",
+        "bytes": 86,
+        "sha256": "7fc996ae305d75b3275de81aa34cb64013460be0194319f38371154b4bac7083",
+        "namesExpectedApk": true
+      },
+      "apk": {
+        "status": 4,
+        "reason": 1,
+        "bytesDownloaded": 145605,
+        "totalBytes": 2269349,
+        "watchdogMs": 240000,
+        "durationMs": 240003
+      },
+      "packageManagerSigner": "NOT_RUN",
+      "cleanup": "PASS",
+      "originalPackageInventoryPreserved": true,
+      "leaseReleased": true,
+      "evidenceSha256": {
+        "prepare.json": "ea3acab89f1010e0e23cc85613a6b1602c60a93b517a2c9174144ec70a671bd6",
+        "android-preflight.json": "a72b3a97abf8be955bd73a506a963170936a1aa76e78f15b80500de1d346c8ce",
+        "device-admission.json": "8cfda0be40e9fea7ec018dd3224f1cb6241246645c5d4baef3b80a2ffd265863",
+        "device-transfer.json": "bd6d464cde39ada78226758e9b0352ca6796e502c2968acb4037aa3e6b216b2f",
+        "device-failure.json": "d7c278a8199edd4acedff72ac8a17a771063d6f36d592841da257dbf13949d3c",
+        "device-cleanup.json": "c227e2fcb822f0729552c3b51ddbbd55c96a72043f493049a7a163dec2673123",
+        "device-lease-release.json": "3c3d7f86cdd38797fe495a85585ab657805cdb559f79e6802107734c4b386978"
+      }
+    }
+  }
 }
