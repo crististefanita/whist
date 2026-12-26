@@ -6,7 +6,7 @@ Califică istoricul și schimbările de interfață pe APK-ul instalat, cu preco
 
 ## Acceptanța nativă a proporțiilor și ordinii
 
-**AND-02 · Amânat.** Sunt verificate poziția locurilor și blocarea jocului manual în AutoGame în probele la cinci locuri. Dosarul păstrează combinațiile compacte rămase, vizibilitatea la text mărit și schimbările de actor pe profilul înalt. [Dosar și dovezi](../../artifacts/qualification/and-02/README.md)
+**AND-02 · Amânat.** Sunt verificate poziția locurilor și blocarea jocului manual în AutoGame în probele la cinci locuri. Dosarul păstrează combinațiile compacte rămase, vizibilitatea la text mărit și schimbările de actor pe profilul înalt. [Dosar și dovezi arhivate (EN)](https://github.com/crististefanita/whist/blob/24e33de5772b9ce221df4ead4a2f6346e7abfef7/artifacts/qualification/and-02/README.md) · [RO](https://github.com/crististefanita/whist/blob/3d14ea4f5818f0c4f64fea9b20923344ce944c1b/artifacts/qualification/and-02/README.md)
 
 ## Compatibilitatea istoricului
 

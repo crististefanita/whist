@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "kind": "ATF_SIGNED_APK_BUILD",
+  "status": "PASS",
+  "version": "0.35.0",
+  "versionCode": 89,
+  "apk": "C:\\work\\3\\whist\\rag-final-evidence-0350\\recheck-binding-final\\apk-final\\WhistLab-0.35.0.apk",
+  "bytes": 2269349,
+  "sha256": "304739739933033d0d58f21f4242f5263f9fe676d68c3757fae6323d8ca448d6",
+  "certificateSha256": "b80c45a9b52ef0c83dcb929ba4aeb8775c836e5e6d587324d7ec725c079fb4c3",
+  "androidBuildFileSha256": "cf7babc68b16a2b5aba358af1a06a59e47004cf4bee1ae4072b3a2385eef34f4",
+  "sourceCommit": "24e33de5772b9ce221df4ead4a2f6346e7abfef7",
+  "sourceFingerprint": "3657902c02603eda73851427d03164937e5a2752fefdf468c81daeda698e7bd9",
+  "sourceManifestSha256": "f47fe923cd17451f2e0759b72be344129f9efbbea1b3c213bf0d8205b59738de",
+  "sourceInputsVerified": 1778,
+  "cache": "C:/work/3/whist-jars/maven-repository"
+}

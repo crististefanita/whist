@@ -1,0 +1,10 @@
+{
+  "version": "0.35.0",
+  "mode": "changes",
+  "previousVersion": "0.34.0",
+  "points": [
+    "Keep seat positions stable from bidding through play and keep the player's full hand visible.",
+    "Return control to the player when AutoGame is turned off mid-hand, without applying pending automated moves."
+  ],
+  "evidenceUrl": "https://github.com/crististefanita/whist/blob/9e23631ac09028618e9959cecfdab76911fc89f9/artifacts/0.35.0/reports/README.md"
+}

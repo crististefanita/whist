@@ -16,5 +16,5 @@ Dosarele păstrează observații punctuale despre Android, Web, joc și RAG, de-
 
 ## Căi istorice
 
-- Dosarele se află în `artifacts/qualification/<dosar>/`. Recipisele, capturile și amprentele originale sunt intacte.
+- Dosarele active folosesc `artifacts/qualification/<dosar>/`. Registrul care urmărește acceptanța trimite la commitul care păstrează recipisele și capturile dosarului arhivat.
 - Deschideți o cale originală `release/<dosar>/` din commitul indicat de recipisă. Inventarele versiunilor semnate păstrează căile sursă înregistrate.

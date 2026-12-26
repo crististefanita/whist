@@ -10,7 +10,7 @@ Priorități deschise și criterii de închidere. [Dosarul versiunii curente](..
 |---|---|
 | [Jucători AI](ATF_Ai.md) | Inferența Hard, calibrarea pe date observate, progresul strategic și transferul la al doilea adaptor. |
 | [Platforme și interfață comună](ATF_Platform.md) | Calificare pe Android și în browser, cu criterii pentru componentele comune. |
-| [Guvernanță](ATF_Governance.md) | Verificarea prin browser și distribuția nativă. |
+| [Guvernanță](ATF_Governance.md) | Dovezile de publicare, verificarea prin browser și distribuția nativă. |
 
 ## ToDo-uri prioritizate
 
@@ -21,6 +21,7 @@ Tabelul ordonează criteriile de acceptanță după scor. Criteriile iOS sunt am
 | ID | Prioritate | Scor | Criteriu de închidere |
 |---|---:|---:|---|
 | WEB-07 | P1 | 92 | Extinde la text mărit în RO/EN verificarea setărilor, Realizărilor, a acțiunii „Joacă din nou” și a redeschiderii pe același dispozitiv APK–Chrome. [Registru](ATF_Platform.md#calificarea-pe-același-dispozitiv) |
+| RPT-04 | P1 | 91 | Redu volumul rapoartelor publicate și verifică aceeași acoperire și restaurarea offline pe un APK semnat reconstruit. [Registru](ATF_Governance.md#release-evidence-footprint) |
 | WEB-16 | P1 | 90 | Extinde comparația APK–Chrome pe același Android și diagnosticele widgeturilor la profilurile compacte și cu text mărit. [Registru](ATF_Platform.md#web-16-suprafața-de-joc-responsivă-și-tipografia-meniurilor) |
 | AND-03 | P1 | 89 | Califică navigarea sistemului API 37, reluarea, textul mărit și memoria pe un dispozitiv identificat. [Registru](ATF_Android.md#acceptanță-nativă-android-17) |
 | UI-01 | P1 | 86 | Califică în Whist configurațiile standard rămase pentru interfața comună, cu verificări de ancore, rotunjiri și lizibilitate a cărților. [Registru](ATF_Platform.md#shared-card-interface) |

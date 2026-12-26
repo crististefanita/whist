@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "scope": "ANDROID_SECONDARY_USER",
+  "applicationId": "ro.whistlab.app",
+  "originalUserId": 0,
+  "removedUserId": 10,
+  "removedByRun": true,
+  "originalPackageWasInstalledBefore": false,
+  "originalPackageRetained": false,
+  "originalPackageStatePreserved": true,
+  "readyReceiptSha256": "663c8e8185f9e09c308473ffdb39984bf51f930d1a54ae826153b795b0542439",
+  "leaseId": "93bbfb210a8a4808828a0a690c112cf4",
+  "serial": "127.0.0.1:5555",
+  "observedUtc": "2026-12-26T08:15:43.0705233Z"
+}

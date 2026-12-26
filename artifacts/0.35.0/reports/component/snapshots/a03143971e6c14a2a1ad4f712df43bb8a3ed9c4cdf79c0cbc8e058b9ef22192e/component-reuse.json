@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 3,
+  "attempt": {
+    "id": "2ed88f4d-b261-4ced-868b-d4bcec3b8beb",
+    "provenanceSha256": "a03143971e6c14a2a1ad4f712df43bb8a3ed9c4cdf79c0cbc8e058b9ef22192e"
+  },
+  "comparison": {
+    "baselineRelease": null,
+    "androidVersionMetadataOnly": false
+  },
+  "decisions": [
+    {
+      "group": "atf-validation",
+      "decision": "INVALID",
+      "reason": "The provenance receipt or root run does not match the input manifest."
+    },
+    {
+      "group": "atf-test-android",
+      "decision": "INVALID",
+      "reason": "The provenance receipt or root run does not match the input manifest."
+    },
+    {
+      "group": "release-tools",
+      "decision": "INVALID",
+      "reason": "The provenance receipt or root run does not match the input manifest."
+    },
+    {
+      "group": "atf-tests",
+      "decision": "INVALID",
+      "reason": "The provenance receipt or root run does not match the input manifest."
+    },
+    {
+      "group": "atf-tests-documentation",
+      "decision": "INVALID",
+      "reason": "The provenance receipt or root run does not match the input manifest."
+    },
+    {
+      "group": "atf-tests-provenance",
+      "decision": "INVALID",
+      "reason": "The provenance receipt or root run does not match the input manifest."
+    },
+    {
+      "group": "atf-tests-android",
+      "decision": "INVALID",
+      "reason": "The provenance receipt or root run does not match the input manifest."
+    },
+    {
+      "group": "atf-tests-github",
+      "decision": "INVALID",
+      "reason": "The provenance receipt or root run does not match the input manifest."
+    },
+    {
+      "group": "atf-tests-orchestration",
+      "decision": "INVALID",
+      "reason": "The provenance receipt or root run does not match the input manifest."
+    },
+    {
+      "group": "atf-tests-reporting",
+      "decision": "INVALID",
+      "reason": "The provenance receipt or root run does not match the input manifest."
+    },
+    {
+      "group": "whist-lab-app-achievements",
+      "decision": "INVALID",
+      "reason": "The provenance receipt or root run does not match the input manifest."
+    },
+    {
+      "group": "whist-lab-app-bidding",
+      "decision": "INVALID",
+      "reason": "The provenance receipt or root run does not match the input manifest."
+    },
+    {
+      "group": "whist-lab-app-commands",
+      "decision": "INVALID",
+      "reason": "The provenance receipt or root run does not match the input manifest."
+    },
+    {
+      "group": "whist-lab-app-display",
+      "decision": "INVALID",
+      "reason": "The provenance receipt or root run does not match the input manifest."
+    },
+    {
+      "group": "whist-lab-app-history",
+      "decision": "INVALID",
+      "reason": "The provenance receipt or root run does not match the input manifest."
+    },
+    {
+      "group": "whist-lab-app-atf-card-table-ui",
+      "decision": "INVALID",
+      "reason": "The provenance receipt or root run does not match the input manifest."
+    },
+    {
+      "group": "whist-lab-app-card-table-core",
+      "decision": "INVALID",
+      "reason": "The provenance receipt or root run does not match the input manifest."
+    },
+    {
+      "group": "whist-lab-app-rules",
+      "decision": "INVALID",
+      "reason": "The provenance receipt or root run does not match the input manifest."
+    },
+    {
+      "group": "whist-lab-app-ai",
+      "decision": "INVALID",
+      "reason": "The provenance receipt or root run does not match the input manifest."
+    }
+  ]
+}

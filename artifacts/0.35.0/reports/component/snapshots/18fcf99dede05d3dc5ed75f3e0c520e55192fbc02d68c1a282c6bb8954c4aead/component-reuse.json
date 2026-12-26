@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 3,
+  "attempt": {
+    "id": "8c6d49bb-f97a-462f-b9ea-97e249cf0ba9",
+    "provenanceSha256": "18fcf99dede05d3dc5ed75f3e0c520e55192fbc02d68c1a282c6bb8954c4aead"
+  },
+  "comparison": {
+    "baselineRelease": null,
+    "androidVersionMetadataOnly": false
+  },
+  "decisions": [
+    {
+      "group": "atf-validation",
+      "decision": "MATCH",
+      "reason": "IDENTICAL_INPUTS",
+      "affectedGroups": [],
+      "changedInputs": [],
+      "affectedInputs": [],
+      "alwaysEvaluatedRagChecks": [],
+      "qualificationContext": {
+        "schemaVersion": 1,
+        "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+        "sourceSha256": "79cb0e80a372b13bee971e060b10cfdda5cf4b7ee0d3c699d5f0f5e4dbfb4c40",
+        "releaseSha256": "39b85a8cb9c4aaa93a59b296309524f6f1b7927a4120b1c3fe5021e42b6dc092",
+        "catalogSha256": "3a5a8a94e2a4b45ba2ef06f5afef4fd0deceeaded2369ed697aa870a60400003",
+        "identitySha256": "026c9ad37973bbec37374d0473a93e8d6727bb42adcaa66bfae8899d01022865"
+      },
+      "componentEvidenceOrigin": "a03143971e6c14a2a1ad4f712df43bb8a3ed9c4cdf79c0cbc8e058b9ef22192e",
+      "tests": 19,
+      "reportSha256": "b0b6083d7139738d90f8202b8675970725ba3cf5e510d894322e36c26c32d033",
+      "executionSha256": "c75761a38759ea96a4a52714e9d1371356ef1348b7b394fd5335801028472a22"
+    },
+    {
+      "group": "atf-test-android",
+      "decision": "MATCH",
+      "reason": "IDENTICAL_INPUTS",
+      "affectedGroups": [],
+      "changedInputs": [],
+      "affectedInputs": [],
+      "alwaysEvaluatedRagChecks": [],
+      "qualificationContext": {
+        "schemaVersion": 1,
+        "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+        "sourceSha256": "79cb0e80a372b13bee971e060b10cfdda5cf4b7ee0d3c699d5f0f5e4dbfb4c40",
+        "releaseSha256": "39b85a8cb9c4aaa93a59b296309524f6f1b7927a4120b1c3fe5021e42b6dc092",
+        "catalogSha256": "3a5a8a94e2a4b45ba2ef06f5afef4fd0deceeaded2369ed697aa870a60400003",
+        "identitySha256": "026c9ad37973bbec37374d0473a93e8d6727bb42adcaa66bfae8899d01022865"
+      },
+      "componentEvidenceOrigin": "a03143971e6c14a2a1ad4f712df43bb8a3ed9c4cdf79c0cbc8e058b9ef22192e",
+      "tests": 323,
+      "reportSha256": "e07d7cbf4ef77ef32b7ce7efce52f9e370e03f6cf5e0ba982a7d140a313e69ac",
+      "executionSha256": "8928b5aef90c41ac6e44a5b4c4bc3852f8de3eba8ea776885e8ce3fef721e583"
+    },
+    {
+      "group": "release-tools",
+      "decision": "MATCH",
+      "reason": "IDENTICAL_INPUTS",
+      "affectedGroups": [],
+      "changedInputs": [],
+      "affectedInputs": [],
+      "alwaysEvaluatedRagChecks": [],
+      "qualificationContext": {
+        "schemaVersion": 1,
+        "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+        "sourceSha256": "79cb0e80a372b13bee971e060b10cfdda5cf4b7ee0d3c699d5f0f5e4dbfb4c40",
+        "releaseSha256": "39b85a8cb9c4aaa93a59b296309524f6f1b7927a4120b1c3fe5021e42b6dc092",
+        "catalogSha256": "3a5a8a94e2a4b45ba2ef06f5afef4fd0deceeaded2369ed697aa870a60400003",
+        "identitySha256": "026c9ad37973bbec37374d0473a93e8d6727bb42adcaa66bfae8899d01022865"
+      },
+      "componentEvidenceOrigin": "a03143971e6c14a2a1ad4f712df43bb8a3ed9c4cdf79c0cbc8e058b9ef22192e",
+      "tests": 24,
+      "reportSha256": "3b26bbd1d99351dd75098a3cf65e85e594b7ed2f14d6ad2f16accce97daa7f4f",
+      "executionSha256": "3f83862066461c1e7c85b7de14b1bcccf861f5a55f933e0871fcc72c1c73bc36"
+    },
+    {
+      "group": "atf-tests",
+      "decision": "INVALID",
+      "reason": "The provenance receipt or root run does not match the input manifest."
+    },
+    {
+      "group": "atf-tests-documentation",
+      "decision": "INVALID",
+      "reason": "The provenance receipt or root run does not match the input manifest."
+    },
+    {
+      "group": "atf-tests-provenance",
+      "decision": "MATCH",
+      "reason": "IDENTICAL_INPUTS",
+      "affectedGroups": [],
+      "changedInputs": [],
+      "affectedInputs": [],
+      "alwaysEvaluatedRagChecks": [],
+      "qualificationContext": {
+        "schemaVersion": 1,
+        "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+        "sourceSha256": "79cb0e80a372b13bee971e060b10cfdda5cf4b7ee0d3c699d5f0f5e4dbfb4c40",
+        "releaseSha256": "39b85a8cb9c4aaa93a59b296309524f6f1b7927a4120b1c3fe5021e42b6dc092",
+        "catalogSha256": "3a5a8a94e2a4b45ba2ef06f5afef4fd0deceeaded2369ed697aa870a60400003",
+        "identitySha256": "026c9ad37973bbec37374d0473a93e8d6727bb42adcaa66bfae8899d01022865"
+      },
+      "componentEvidenceOrigin": "a03143971e6c14a2a1ad4f712df43bb8a3ed9c4cdf79c0cbc8e058b9ef22192e",
+      "tests": 127,
+      "reportSha256": "7c766714392065beea459809adaf5b14a0e8c5c58e55cf919b6e7085e182c17c",
+      "executionSha256": "b011124960a4cbfb98e51b5b183239e823f4d52df9ac9b26350b821f7fd40082"
+    },
+    {
+      "group": "atf-tests-android",
+      "decision": "INVALID",
+      "reason": "The provenance receipt or root run does not match the input manifest."
+    },
+    {
+      "group": "atf-tests-github",
+      "decision": "INVALID",
+      "reason": "The provenance receipt or root run does not match the input manifest."
+    },
+    {
+      "group": "atf-tests-orchestration",
+      "decision": "INVALID",
+      "reason": "The provenance receipt or root run does not match the input manifest."
+    },
+    {
+      "group": "atf-tests-reporting",
+      "decision": "INVALID",
+      "reason": "The provenance receipt or root run does not match the input manifest."
+    },
+    {
+      "group": "whist-lab-app-achievements",
+      "decision": "INVALID",
+      "reason": "The provenance receipt or root run does not match the input manifest."
+    },
+    {
+      "group": "whist-lab-app-bidding",
+      "decision": "INVALID",
+      "reason": "The provenance receipt or root run does not match the input manifest."
+    },
+    {
+      "group": "whist-lab-app-commands",
+      "decision": "INVALID",
+      "reason": "The provenance receipt or root run does not match the input manifest."
+    },
+    {
+      "group": "whist-lab-app-display",
+      "decision": "INVALID",
+      "reason": "The provenance receipt or root run does not match the input manifest."
+    },
+    {
+      "group": "whist-lab-app-history",
+      "decision": "INVALID",
+      "reason": "The provenance receipt or root run does not match the input manifest."
+    },
+    {
+      "group": "whist-lab-app-atf-card-table-ui",
+      "decision": "INVALID",
+      "reason": "The provenance receipt or root run does not match the input manifest."
+    },
+    {
+      "group": "whist-lab-app-card-table-core",
+      "decision": "INVALID",
+      "reason": "The provenance receipt or root run does not match the input manifest."
+    },
+    {
+      "group": "whist-lab-app-rules",
+      "decision": "INVALID",
+      "reason": "The provenance receipt or root run does not match the input manifest."
+    },
+    {
+      "group": "whist-lab-app-ai",
+      "decision": "INVALID",
+      "reason": "The provenance receipt or root run does not match the input manifest."
+    }
+  ]
+}
