@@ -6,5 +6,5 @@
     "Execute the pure report composition checks as JUnit unit tests and retain a compact qualification result.",
     "Verify the signed Android maintenance APK and keep the admitted reports available for offline audit."
   ],
-  "evidenceUrlTemplate": "https://github.com/crististefanita/whist/blob/{evidenceCommit}/artifacts/0.35.1/reports/README.md"
+  "evidenceUrl": "https://github.com/crististefanita/whist/blob/ec51601557cae869b0367fe36c843f4b9a1de889/artifacts/0.35.1/reports/README.md"
 }
