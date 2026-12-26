@@ -2989,3 +2989,25 @@ testChanges:
       - atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/PublishedReleasePayload.java
       - atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidence.java
 ```
+
+## Integrity of restored release artifacts
+
+```yaml
+testChanges:
+  - id: WHIST-RESTORED-APK-INTEGRITY-EN
+    status: ACTIVE
+    base: f509e3cd72d2aeffb8bec43df4c08250e22d6594
+    expires: 2027-01-15
+    reason: Check the restored APK inside the isolated artifacts root while preserving registered-path, archive, hash and payload inventory validation.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ReleaseIntegrityGovernanceTest#registeredReleasesKeepTheirActualApkManifestPayloadAndSuccessfulJunitPopulation -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseIntegrityGovernanceTest.java
+  - id: WHIST-RESTORED-APK-INTEGRITY-RO
+    status: ACTIVE
+    base: 29e31268b2ebb28490c68ba30665ec3f98035916
+    expires: 2027-01-15
+    reason: Check the restored APK inside the isolated artifacts root while preserving registered-path, archive, hash and payload inventory validation.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ReleaseIntegrityGovernanceTest#registeredReleasesKeepTheirActualApkManifestPayloadAndSuccessfulJunitPopulation -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseIntegrityGovernanceTest.java
+```
