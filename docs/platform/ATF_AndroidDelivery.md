@@ -203,7 +203,7 @@ The published Whist 0.34.0 Test APK passed a loopback transfer through the relea
 
 ### Native DownloadManager transfer of the Whist APK
 
-The opt-in probe on Android API 28 verified the checksum file for the published Whist 0.34.0 Test APK. It used its own permission and app-specific download directory.
+On Android API 28, the opt-in probe downloaded the complete published Whist 0.35.0 Test APK and its checksum file into an app-specific directory.
 
 ```mermaid
 flowchart LR
@@ -223,13 +223,15 @@ flowchart LR
 
 | Check | Observation |
 |---|---|
-| Access | The canonical GitHub URLs for the APK and checksum were accessible anonymously. |
-| Checksum | DownloadManager received all 86 bytes. They matched the expected SHA-256 and the checksum named the expected APK. |
-| APK | DownloadManager received 154,624 of 2,267,133 bytes before the watchdog expired while Android was waiting to retry. Full transfer, archive integrity and signer verification remain open on Android. |
-| Retry | The current helper built successfully. The emulator was unavailable through its ADB server before device admission. |
-| Cleanup | The probe removed its DownloadManager entries and downloaded files. The launcher removed the disposable user, restored the Owner baseline and released the lease. |
+| Checksum | DownloadManager received all 86 bytes. The SHA-256 matched and the checksum named the expected APK. |
+| APK | DownloadManager received all 2,269,349 bytes. SHA-256 and the ZIP CRC of all 42 entries matched. |
+| Signer | Android 9 did not return signing information for the original archive lookup. The corrected helper requests both certificate flags. Signer verification is open. |
+| Corrected attempts | The first attempt timed out at disposable-user startup. In the later attempt the checksum matched, and DownloadManager received 145,605 of 2,269,349 APK bytes by the 240-second deadline. PackageManager did not inspect that download. |
+| Cleanup | The probe removed its download rows and files. The temporary users were removed and the original user inventory and device lease were verified. |
 
-[Versioned launcher](../../atf-test-android/tools/README.md#whist-native-distribution) · [Partial receipt](../../artifacts/qualification/android-distribution/evidence/downloadmanager-qualification.json) · [Remaining controls](../feedback/ATF_Governance.md#native-acceptance-of-distribution)
+[Versioned launcher](../../atf-test-android/tools/README.md#whist-native-distribution) · [Native transfer receipt](../../artifacts/qualification/android-distribution/evidence/downloadmanager-qualification.json) · [Remaining controls](../feedback/ATF_Governance.md#native-acceptance-of-distribution)
+
+[Android 9 archive parsing](https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-9.0.0_r47/core/java/android/content/pm/PackageManager.java#4809)
 
 ## Process of a version
 

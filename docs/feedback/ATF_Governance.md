@@ -9,7 +9,7 @@ Track open work on distribution and release evidence. See the [governance guides
 | Boundary | Priority | Closure criterion | Owner and evidence |
 | --- | --- | --- | --- |
 | <a id="download-via-browser"></a>Browser download requiring sign-in | P2 | Open a release that requires sign-in. In an authenticated browser, download the APK and SHA-256 file, verify the bytes and open the audit at the commit linked in the release notes. Record anonymous responses and local browser restrictions separately. | [Browser qualification](../platform/ATF_AndroidDelivery.md#browser-download-qualification) · [Anonymous access](../platform/ATF_AndroidDelivery.md#anonymous-access-and-public-route) |
-| <a id="native-acceptance-of-distribution"></a>Native transfer qualification | P2 | Complete the Android APK transfer and verify its SHA-256, CRC and pinned signer. Exercise HTTP 404, truncation, bad integrity, signer failure and timeout, with the original causes, durations and sources retained in Extent. | [Native transfer receipt](../platform/ATF_AndroidDelivery.md#whist-distribution-native-evidence) · [Host controls](../platform/ATF_AndroidDelivery.md#whist-distribution-host-evidence) |
+| <a id="native-acceptance-of-distribution"></a>Native signer and rejection checks | P2 | Verify the pinned signer through PackageManager on Android. Exercise HTTP 404, truncation, integrity mismatch, signer failure and timeout, with the original causes retained in Extent. | [Native transfer receipt](../platform/ATF_AndroidDelivery.md#whist-distribution-native-evidence) · [Host controls](../platform/ATF_AndroidDelivery.md#whist-distribution-host-evidence) |
 
 [Distribution checks](../platform/ATF_AndroidDelivery.md#automatic-distribution-checks) · [Active release dossier](../../artifacts/README.md)
 
@@ -17,9 +17,9 @@ Track open work on distribution and release evidence. See the [governance guides
 
 <a id="release-evidence-footprint"></a>
 
-- **Shift left first.** Move deterministic checks on in-memory values into the unit suite. Run the same assertions in normal qualification and retain the selection, its pass/fail outcomes and a source-bound receipt.
-- **Keep boundary evidence.** Component reports capture representative interactions with Android, the file system, the renderer and publication. Keep the original Android captures with their admitted scenarios. Record exact comparisons for synthetic report mutations without serializing the full fixture.
-- **Compare equivalent runs.** Use the same qualification scope and count unit and component invocations separately. Measure the canonical and published reports for each rebuilt APK. Report the two-release catalog and the Git pack separately.
-- Close when the reduced signed dossier restores and verifies offline and the moved assertions still gate qualification.
+- **Completed in 0.35.1.** Normal qualification passed all eight `GameEvidenceBodies` unit cases, including seven moved from the component suite. 86 → 80 component invocations. The canonical HTML report is 93,930 bytes smaller and the component execution receipt is 1,828 bytes smaller. [Published measurement](../../artifacts/0.35.1/reports/rpt04-measurement.json)
+- **Next.** Move the deterministic `ReportTextValueMatcher` cases for complete values, JSON whitespace, HTML entities and rejected partial matches into the unit suite. Keep the same assertions in normal qualification and compare equivalent runs.
+- **Component coverage.** Keep cases that exercise file I/O, processes, publication and Android in their component suites. Keep admitted Android captures with their scenarios. Record precise comparisons for synthetic report mutations without retaining full fixtures.
+- Close the next slice once normal qualification executes the moved assertions and the compact signed dossier restores and verifies offline. Measure the retained catalog and the Git pack separately.
 
 [Retention contract](../platform/ATF_ReleaseRetention.md) · [Test strategy](../testing/README.md)
