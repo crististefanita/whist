@@ -2963,3 +2963,29 @@ testChanges:
     paths:
       - whist-lab-app/app/build.gradle
 ```
+
+## Portable release retention checks
+
+```yaml
+testChanges:
+  - id: WHIST-REPORT-RETENTION-PORTABILITY-EN
+    status: ACTIVE
+    base: f509e3cd72d2aeffb8bec43df4c08250e22d6594
+    expires: 2027-01-15
+    reason: Verify the full retained artifact population through Git standard input and allow the same byte-exact archive restoration to finish on Windows.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ReleaseEvidenceRetentionGovernanceTest,ReleaseSuiteReportingGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseEvidenceRetentionGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/PublishedReleasePayload.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidence.java
+  - id: WHIST-REPORT-RETENTION-PORTABILITY-RO
+    status: ACTIVE
+    base: 29e31268b2ebb28490c68ba30665ec3f98035916
+    expires: 2027-01-15
+    reason: Verify the full retained artifact population through Git standard input and allow the same byte-exact archive restoration to finish on Windows.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ReleaseEvidenceRetentionGovernanceTest,ReleaseSuiteReportingGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseEvidenceRetentionGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/PublishedReleasePayload.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidence.java
+```
