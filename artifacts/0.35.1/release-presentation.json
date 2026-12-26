@@ -1,0 +1,10 @@
+{
+  "version": "0.35.1",
+  "mode": "changes",
+  "previousVersion": "0.35.0",
+  "points": [
+    "Execute the pure report composition checks as JUnit unit tests and retain a compact qualification result.",
+    "Verify the signed Android maintenance APK and keep the admitted reports available for offline audit."
+  ],
+  "evidenceUrlTemplate": "https://github.com/crististefanita/whist/blob/{evidenceCommit}/artifacts/0.35.1/reports/README.md"
+}
