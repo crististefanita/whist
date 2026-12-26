@@ -5,6 +5,7 @@ import atf.testkit.assertions.AuditedAssertions;
 import atf.testkit.AtfComponentTest;
 import atf.tests.governance.documentation.release.handoff.PublishedReleasePayload;
 import atf.tests.governance.support.GovernanceProject;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.security.MessageDigest;
@@ -101,13 +102,19 @@ class ReleaseEvidenceRetentionGovernanceTest {
     private List<String> textConversions(Path root, List<String> paths) throws Exception {
         if (attributeRepository == null) {
             attributeRepository = Files.createDirectory(temporary.resolve("attribute inspection"));
-            git(attributeRepository, List.of("init", "--quiet"));
+            git(attributeRepository, List.of("init", "--quiet"), null);
         }
-        var arguments = new ArrayList<>(List.of("--git-dir=" + attributeRepository.resolve(".git"),
+        Path input = Files.createTempFile(temporary, "git-attribute-paths-", ".nul");
+        try (var writer = Files.newBufferedWriter(input, StandardCharsets.UTF_8)) {
+            for (String path : paths) {
+                writer.write(path);
+                writer.write(0);
+            }
+        }
+        var arguments = List.of("--git-dir=" + attributeRepository.resolve(".git"),
                 "--work-tree=" + root, "-c", "core.autocrlf=true", "-c", "core.longpaths=true",
-                "check-attr", "-z", "text", "--"));
-        arguments.addAll(paths);
-        String[] records = git(attributeRepository, arguments).split("\\x00");
+                "check-attr", "-z", "--stdin", "text");
+        String[] records = git(attributeRepository, arguments, input).split("\\x00");
         if (records.length != paths.size() * 3) throw new IllegalStateException("RELEASE-GIT-ATTR: incomplete Git output");
         var errors = new ArrayList<String>();
         for (int index = 0; index < paths.size(); index++) {
@@ -118,14 +125,18 @@ class ReleaseEvidenceRetentionGovernanceTest {
         return List.copyOf(errors);
     }
 
-    private String git(Path root, List<String> arguments) throws Exception {
+    private String git(Path root, List<String> arguments, Path input) throws Exception {
         Path output = Files.createTempFile(temporary, "git-attributes-", ".out");
         var command = new ArrayList<>(List.of("git", "-C", root.toString()));
         command.addAll(arguments);
-        var process = new ProcessBuilder(command).redirectErrorStream(true).redirectOutput(output.toFile()).start();
-        if (!process.waitFor(30, TimeUnit.SECONDS)) {
-            process.destroyForcibly();
-            throw new IllegalStateException("RELEASE-GIT-ATTR: Git did not finish within 30 seconds");
+        var builder = new ProcessBuilder(command).redirectErrorStream(true).redirectOutput(output.toFile());
+        if (input != null) builder.redirectInput(input.toFile());
+        var process = builder.start();
+        try {
+            if (!process.waitFor(30, TimeUnit.SECONDS))
+                throw new IllegalStateException("RELEASE-GIT-ATTR: Git did not finish within 30 seconds");
+        } finally {
+            if (process.isAlive()) process.destroyForcibly();
         }
         String result = Files.readString(output);
         if (process.exitValue() != 0) throw new IllegalStateException("RELEASE-GIT-ATTR: " + result);

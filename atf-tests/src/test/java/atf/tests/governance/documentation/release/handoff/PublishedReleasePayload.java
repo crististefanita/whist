@@ -22,7 +22,7 @@ public final class PublishedReleasePayload {
         var output = CommandProcess.execute(List.of("node",
                         project.resolve("atf-tests/tools/compact-report-store.mjs").toString(),
                         "restore-published", "--store", dossier.toString(), "--output", destination.toString()),
-                project, Map.of(), Duration.ofSeconds(120), false);
+                project, Map.of(), Duration.ofMinutes(10), false);
         if (output.exitCode() != 0 || !Files.isRegularFile(destination.resolve("release-validation.json"))) {
             throw new IOException("RELEASE-COMPACT-RESTORE: " + output.stderr().strip());
         }

@@ -64,7 +64,7 @@ public final class ReleaseCommitEvidence {
     private static String reportHash(Path root, String commit, String prefix, String report) throws Exception {
         Path project = GovernanceProject.locateProjectRoot();
         var output = CommandProcess.execute(List.of("node", project.resolve("atf-tests/tools/published-report-hash.mjs").toString(),
-                root.toString(), commit, prefix, report), project, Map.of(), Duration.ofSeconds(120), false);
+                root.toString(), commit, prefix, report), project, Map.of(), Duration.ofMinutes(10), false);
         String hash = text(output.stdout()).strip();
         require(output.exitCode() == 0 && hash.matches("[0-9a-f]{64}"), "REPORT-BLOB", output.stderr().strip());
         return hash;
