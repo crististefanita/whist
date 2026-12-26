@@ -2834,3 +2834,75 @@ testChanges:
 ```
 
 </details>
+
+## Dovezi compacte pentru publicarea rapoartelor Android
+
+Testele de componentă compară integral șirurile HTML. Dovezile rețin verdictul, punctele de control, capturile și verificările de respingere.
+
+<details>
+<summary><strong>Revizuirea dovezilor de publicare</strong></summary>
+
+```yaml
+testChanges:
+  - id: WHIST-COMPACT-PUBLISHER-WITNESSES-EN
+    status: ACTIVE
+    base: 24e33de5772b9ce221df4ead4a2f6346e7abfef7
+    expires: 2027-01-20
+    reason: Record exact Android publisher markup comparisons as boolean witnesses while preserving component evidence and rejection checks.
+    proof: 'mvn -o -B -ntp -pl atf-test-android -am -Dtest=AndroidUiFlowReportPublisherTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.android.e2e.support.AndroidUiFlowReportPublisherTest#publishesEachAndroidCheckpointWithStandardUiTablesAndInlineScreenshot
+      negative:
+        - atf.android.e2e.support.AndroidUiFlowReportPublisherTest#refusesFalseDriverTitleWithIdenticalRowsComparisonsAndPng
+    paths:
+      - atf-test-android/src/test/java/atf/android/e2e/support/AndroidUiFlowReportPublisherTest.java
+      - config/atf-component-reader-seals.json
+  - id: WHIST-COMPACT-PUBLISHER-WITNESSES-RO
+    status: ACTIVE
+    base: 3d14ea4f5818f0c4f64fea9b20923344ce944c1b
+    expires: 2027-01-20
+    reason: Record exact Android publisher markup comparisons as boolean witnesses while preserving component evidence and rejection checks.
+    proof: 'mvn -o -B -ntp -pl atf-test-android -am -Dtest=AndroidUiFlowReportPublisherTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.android.e2e.support.AndroidUiFlowReportPublisherTest#publishesEachAndroidCheckpointWithStandardUiTablesAndInlineScreenshot
+      negative:
+        - atf.android.e2e.support.AndroidUiFlowReportPublisherTest#refusesFalseDriverTitleWithIdenticalRowsComparisonsAndPng
+    paths:
+      - atf-test-android/src/test/java/atf/android/e2e/support/AndroidUiFlowReportPublisherTest.java
+      - config/atf-component-reader-seals.json
+```
+
+</details>
+
+## Restaurarea compactă RAG pe versiuni
+
+Rapoartele compacte de lucru și cele publicate se restaurează într-un director denumit după versiune. Testele verifică identitatea octeților și resping denumirile de versiune nesigure.
+
+<details>
+<summary><strong>Revizuirea căii de restaurare</strong></summary>
+
+```yaml
+testChanges:
+  - id: WHIST-VERSIONED-COMPACT-RAG-RESTORE-EN
+    status: ACTIVE
+    base: 24e33de5772b9ce221df4ead4a2f6346e7abfef7
+    expires: 2027-01-20
+    reason: Restore both compact report layouts in an isolated versioned leaf and reject unsafe versions before any RAG gate.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=QualificationLauncherComponentTest#compactCandidateRestoresBeforeRagAdmission -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - release-tools/scripts/Invoke-ReleaseRag.ps1
+      - atf-tests/tools/compact-report-rag-launcher.test.mjs
+  - id: WHIST-VERSIONED-COMPACT-RAG-RESTORE-RO
+    status: ACTIVE
+    base: 3d14ea4f5818f0c4f64fea9b20923344ce944c1b
+    expires: 2027-01-20
+    reason: Restore both compact report layouts in an isolated versioned leaf and reject unsafe versions before any RAG gate.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=QualificationLauncherComponentTest#compactCandidateRestoresBeforeRagAdmission -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - release-tools/scripts/Invoke-ReleaseRag.ps1
+      - atf-tests/tools/compact-report-rag-launcher.test.mjs
+```
+
+</details>

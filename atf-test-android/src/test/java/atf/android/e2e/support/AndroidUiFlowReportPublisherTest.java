@@ -194,7 +194,7 @@ class AndroidUiFlowReportPublisherTest {
                         "<th data-format-fixture=\"true\">EXPECTED</th>\n<th>ACTUAL</th>")
                 .replace("<td>CHECKPOINT COUNT</td><td>1</td>",
                         "<td>CHECKPOINT COUNT</td>\n<td>1</td>");
-        assertNotEquals(html, spacedMarkup, "The reader control must exercise different markup");
+        assertFalse(html.equals(spacedMarkup), "The reader control must exercise different markup");
         for (String markup : List.of(html, spacedMarkup)) {
             var document = Jsoup.parse(markup);
             assertTrue(document.select("span").stream().anyMatch(span -> span.wholeText()
@@ -231,7 +231,7 @@ class AndroidUiFlowReportPublisherTest {
             assertEquals(completeObservation, fullObservation.wholeText());
         }
         String changedComparison = html.replace("<td>6</td><td>6</td>", "<td>6</td><td>7</td>");
-        assertNotEquals(html, changedComparison);
+        assertFalse(html.equals(changedComparison), "The comparison control must change the evaluated markup");
         Files.writeString(report, changedComparison);
         var rejected = assertThrows(IllegalStateException.class, () -> AndroidUiFlowReportPublisher.auditPublishedReport(
                 report, trace, AtfReportConfigurationLoader.load().reportingSettings()));
@@ -284,7 +284,7 @@ class AndroidUiFlowReportPublisherTest {
                         "<span data-format-fixture=\"action\">WHEN Open the bidding screen</span>")
                 .replace("<span>THEN Visible bid options match the rule domain</span>",
                         "<span data-format-fixture=\"observation\">THEN Visible bid options match the rule domain</span>");
-        assertNotEquals(html, spacedMarkup, "The owner control must exercise different markup");
+        assertFalse(html.equals(spacedMarkup), "The owner control must exercise different markup");
         assertObservationCheckpoint(spacedMarkup, actionPng, observationPng, identicalCapture);
 
         var opening = observationLink.sourceRange();

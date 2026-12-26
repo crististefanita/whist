@@ -28,28 +28,55 @@ if ($RestoreRoot) {
     if (-not (Test-Path -LiteralPath $restoreParent -PathType Container)) { throw 'RAG_RESTORE_ROOT_MISSING' }
     . (Join-Path $root 'scripts/AtfSigningSourcePolicy.ps1')
     Assert-AtfDirectSourcePath $restoreParent
-    $restored = Join-Path $restoreParent ('rag-candidate-' + [guid]::NewGuid().ToString('N'))
-    $node = Get-Command node -ErrorAction Stop
-    $codec = Join-Path $root 'atf-tests/tools/compact-report-store.mjs'
-    $restoreMode = if ($publishedReports) { 'restore-published' } else { 'restore' }
-    $result = & $node.Source $codec $restoreMode --store $candidate --output $restored
-    if ($LASTEXITCODE -ne 0) { throw "RAG_REPORT_RESTORE_FAILED:$LASTEXITCODE" }
-    $json = $result -join "`n"
-    $receipt = $json | ConvertFrom-Json
-    if ($receipt.schemaVersion -ne 1 -or $receipt.kind -cne 'ATF_COMPACT_REPORT_RESTORE' -or
-        $receipt.status -cne 'PASS' -or $receipt.output -ne $restored -or
-        $receipt.manifestSha256 -cnotmatch '^[a-f0-9]{64}$') {
-        throw 'RAG_REPORT_RESTORE_RECEIPT_INVALID'
+    $storedManifestPath = Join-Path $candidate 'release-validation.json'
+    Assert-AtfDirectSourcePath $storedManifestPath
+    $storedManifestBytes = [IO.File]::ReadAllBytes($storedManifestPath)
+    $storedManifestSha256 = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($storedManifestBytes)).ToLowerInvariant()
+    $manifestJson = [Text.UTF8Encoding]::new($false, $true).GetString($storedManifestBytes)
+    $manifest = ConvertFrom-Json -InputObject $manifestJson -AsHashtable -NoEnumerate
+    $version = $null
+    if ($manifest -is [Collections.IDictionary] -and $manifest['release'] -is [Collections.IDictionary]) {
+        $version = $manifest['release']['versionName']
     }
-    foreach ($directory in @($candidate, $restored)) {
-        $manifest = Join-Path $directory 'release-validation.json'
-        if ((Get-FileHash -LiteralPath $manifest -Algorithm SHA256).Hash.ToLowerInvariant() -cne $receipt.manifestSha256) {
+    if ($version -isnot [string] -or $version -cnotmatch '\A(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)(?:\.(?:0|[1-9][0-9]*))?(?:-[0-9A-Za-z.-]*[0-9A-Za-z-])?\z') {
+        throw 'RAG_REPORT_RESTORE_VERSION_INVALID'
+    }
+
+    $restoreRun = Join-Path $restoreParent ('rag-candidate-' + [guid]::NewGuid().ToString('N'))
+    New-Item -ItemType Directory -Path $restoreRun | Out-Null
+    $restored = Join-Path $restoreRun $version
+    try {
+        $node = Get-Command node -ErrorAction Stop
+        $codec = Join-Path $root 'atf-tests/tools/compact-report-store.mjs'
+        $restoreMode = if ($publishedReports) { 'restore-published' } else { 'restore' }
+        $result = & $node.Source $codec $restoreMode --store $candidate --output $restored
+        if ($LASTEXITCODE -ne 0) { throw "RAG_REPORT_RESTORE_FAILED:$LASTEXITCODE" }
+        $json = $result -join "`n"
+        $receipt = $json | ConvertFrom-Json
+        if ($receipt.schemaVersion -ne 1 -or $receipt.kind -cne 'ATF_COMPACT_REPORT_RESTORE' -or
+            $receipt.status -cne 'PASS' -or $receipt.output -ne $restored -or
+            $receipt.manifestSha256 -cnotmatch '^[a-f0-9]{64}$') {
+            throw 'RAG_REPORT_RESTORE_RECEIPT_INVALID'
+        }
+        if ($receipt.manifestSha256 -cne $storedManifestSha256) {
             throw 'RAG_REPORT_RESTORE_MANIFEST_MISMATCH'
         }
+        foreach ($directory in @($candidate, $restored)) {
+            $manifestPath = Join-Path $directory 'release-validation.json'
+            if ((Get-FileHash -LiteralPath $manifestPath -Algorithm SHA256).Hash.ToLowerInvariant() -cne $receipt.manifestSha256) {
+                throw 'RAG_REPORT_RESTORE_MANIFEST_MISMATCH'
+            }
+        }
+        [IO.File]::WriteAllText($restored + '.restore.json', $json + "`n")
+        Write-Output $json
+        $candidate = $restored
+    } finally {
+        if (Test-Path -LiteralPath $restoreRun -PathType Container) {
+            if (@(Get-ChildItem -LiteralPath $restoreRun -Force).Count -eq 0) {
+                [IO.Directory]::Delete($restoreRun)
+            }
+        }
     }
-    [IO.File]::WriteAllText($restored + '.restore.json', $json + "`n")
-    Write-Output $json
-    $candidate = $restored
 }
 if ($Stage -in @('all','admit-evidence')) {
     Invoke-ReleaseToolsJavaGate $root @('verify-evidence', $candidate, 'release-validation.json') $Maven

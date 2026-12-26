@@ -12,7 +12,7 @@ const codec = path.join(repository, 'atf-tests/tools/compact-report-store.mjs');
 const reportPath = 'reports/component/fixture/component-report.html';
 const digest = value => createHash('sha256').update(value).digest('hex');
 
-async function fixture(t) {
+async function fixture(t, version = '0.34.0') {
   const parent = await fs.realpath(os.tmpdir());
   const root = await fs.mkdtemp(path.join(parent, 'compact-rag-launcher-'));
   t.after(async () => {
@@ -69,7 +69,7 @@ async function fixture(t) {
   const body = JSON.stringify({result: 'verified original bytes '.repeat(20)});
   const occurrence = '<pre class="json-code atf-observation-body" tabindex="0">' + body + '</pre>';
   const report = Buffer.from('<html><body>\r\n' + occurrence.repeat(3) + '\r\n</body></html>\r\n');
-  const manifest = Buffer.from(JSON.stringify({release: {versionName: '0.34.0'}, integrity: {
+  const manifest = Buffer.from(JSON.stringify({release: {versionName: version}, integrity: {
     schemaVersion: 1, kind: 'OBSERVED_PAYLOAD_HASHES', files: [{path: reportPath, bytes: report.length, sha256: digest(report)}]
   }}) + '\r\n');
   await fs.mkdir(path.dirname(path.join(candidate, reportPath)), {recursive: true});
@@ -79,9 +79,9 @@ async function fixture(t) {
   await fs.writeFile(plan, '{}\n');
   const launcher = path.join(project, 'release-tools/scripts/Invoke-ReleaseRag.ps1');
   return {
-    project, candidate, store, restore, verdict, report, manifest,
-    pack() {
-      runFixtureProcess(process.execPath, [codec, 'pack', '--candidate', candidate, '--output', store], {fixture: 'compact-rag-launcher-pack'});
+    project, candidate, store, restore, verdict, report, manifest, version,
+    pack(mode = 'pack') {
+      runFixtureProcess(process.execPath, [codec, mode, '--candidate', candidate, '--output', store], {fixture: 'compact-rag-launcher-pack'});
     },
     run(input, flags = []) {
       return runFixtureProcess('pwsh', ['-NoProfile', '-File', launcher, '-ProjectRoot', project,
@@ -103,18 +103,33 @@ function expectedGates(candidate, report, manifest) {
     ({gate, candidate, manifest: digest(manifest), report: digest(report)}));
 }
 
-test('the normal RAG launcher uses one verified restored candidate for all three gates', async t => {
-  const data = await fixture(t);
+for (const mode of ['pack', 'pack-published']) {
+  test('the RAG launcher restores the same versioned candidate for all gates (' + mode + ')', async t => {
+    const data = await fixture(t);
+    data.pack(mode);
+    const result = JSON.parse(data.run(data.store, ['-RestoreRoot', data.restore]));
+    assert.equal(result.kind, 'ATF_COMPACT_REPORT_RESTORE');
+    assert.equal(path.basename(result.output), data.version);
+    const run = path.dirname(result.output);
+    assert.equal(path.dirname(run), data.restore);
+    assert.match(path.basename(run), /^rag-candidate-[a-f0-9]{32}$/u);
+    assert.notEqual(result.output, data.store);
+    assert.equal(result.manifestSha256, digest(data.manifest));
+    assert.deepEqual(JSON.parse(await fs.readFile(result.output + '.restore.json', 'utf8')), result);
+    assert.deepEqual(await fs.readFile(path.join(result.output, 'release-validation.json')), data.manifest);
+    assert.deepEqual(await fs.readFile(path.join(result.output, reportPath)), data.report);
+    assert.deepEqual(await data.observed(), expectedGates(result.output, data.report, data.manifest));
+  });
+}
+
+test('an unsafe manifest version cannot become a restore path', async t => {
+  const data = await fixture(t, '../outside');
   data.pack();
-  const result = JSON.parse(data.run(data.store, ['-RestoreRoot', data.restore]));
-  assert.equal(result.kind, 'ATF_COMPACT_REPORT_RESTORE');
-  assert.equal(path.dirname(result.output), data.restore);
-  assert.notEqual(result.output, data.store);
-  assert.equal(result.manifestSha256, digest(data.manifest));
-  assert.deepEqual(JSON.parse(await fs.readFile(result.output + '.restore.json', 'utf8')), result);
-  assert.deepEqual(await fs.readFile(path.join(result.output, 'release-validation.json')), data.manifest);
-  assert.deepEqual(await fs.readFile(path.join(result.output, reportPath)), data.report);
-  assert.deepEqual(await data.observed(), expectedGates(result.output, data.report, data.manifest));
+  assert.throws(() => data.run(data.store, ['-RestoreRoot', data.restore]),
+    error => /RAG_REPORT_RESTORE_VERSION_INVALID/.test(error.stderr));
+  assert.deepEqual(await data.observed(), []);
+  assert.deepEqual(await fs.readdir(data.restore), []);
+  await assert.rejects(fs.stat(data.verdict), {code: 'ENOENT'});
 });
 
 test('the legacy RAG flow passes the original candidate to all gates', async t => {
