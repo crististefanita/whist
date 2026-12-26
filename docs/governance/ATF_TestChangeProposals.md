@@ -2951,3 +2951,25 @@ testChanges:
 ```
 
 </details>
+
+## Versiunea Whist 0.35.1
+
+```yaml
+testChanges:
+  - id: WHIST-0351-RELEASE-VERSION-EN
+    status: ACTIVE
+    base: f509e3cd72d2aeffb8bec43df4c08250e22d6594
+    expires: 2027-01-15
+    reason: Bind the 0.35.1 versionName and versionCode to the signed candidate and verify exact reconstruction of the previous Gradle input.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - whist-lab-app/app/build.gradle
+  - id: WHIST-0351-RELEASE-VERSION-RO
+    status: ACTIVE
+    base: 29e31268b2ebb28490c68ba30665ec3f98035916
+    expires: 2027-01-15
+    reason: Bind the 0.35.1 versionName and versionCode to the signed candidate and verify exact reconstruction of the previous Gradle input.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - whist-lab-app/app/build.gradle
+```
