@@ -16,5 +16,5 @@ These dossiers retain scoped Android, Web, game and RAG observations across vers
 
 ## Historical paths
 
-- The dossiers live at `artifacts/qualification/<dossier>/`. Original receipts, captures and hashes remain intact.
+- Active dossiers use `artifacts/qualification/<dossier>/`. An archived dossier is linked from its owning acceptance record at the commit that preserves its receipts and captures.
 - Resolve an original `release/<dossier>/` path from the commit named by its receipt. Signed release inventories retain their recorded source paths.

@@ -6,7 +6,7 @@ Qualify history and interface changes on the installed APK with a declared setup
 
 ## Native acceptance of proportions and order
 
-**AND-02 · Deferred.** The five-seat checks verified fixed seats and locked manual play during AutoGame. The dossier tracks the remaining compact combinations, enlarged-text visibility and tall-profile actor transitions. [Dossier and evidence](../../artifacts/qualification/and-02/README.md)
+**AND-02 · Deferred.** The five-seat checks verified fixed seats and locked manual play during AutoGame. The dossier tracks the remaining compact combinations, enlarged-text visibility and tall-profile actor transitions. [Archived dossier and evidence (EN)](https://github.com/crististefanita/whist/blob/24e33de5772b9ce221df4ead4a2f6346e7abfef7/artifacts/qualification/and-02/README.md) · [RO](https://github.com/crististefanita/whist/blob/3d14ea4f5818f0c4f64fea9b20923344ce944c1b/artifacts/qualification/and-02/README.md)
 
 ## The compatibility of history
 

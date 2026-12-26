@@ -1,6 +1,0 @@
-{
-  "status" : "PASS",
-  "diagnostics" : [ ],
-  "schemaVersion" : 1,
-  "files" : [ "docs/feedback/ATF_Governance.md", "docs/feedback/README.md", "docs/feedback/platform/ATF_Android.md", "docs/governance/ATF_TestChangesBaseline.md", "docs/testing/execution/ATF_QualificationExecution.md" ]
-}

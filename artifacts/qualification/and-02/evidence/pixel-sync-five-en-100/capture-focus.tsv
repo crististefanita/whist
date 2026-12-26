@@ -1,9 +1,0 @@
-focusOrdinal	observedMs	nativePath	class	text	contentDescription	enabled	clickable	bounds	checked
-1	42694146	0/0/0/0/2	android.widget.CheckBox	Auto play	Stop auto-play	true	true	500 59 693 167	true
-2	42694146	0/0/0/1/0/1/0/0/0	android.widget.LinearLayout		Iris. Bid 0. Tricks won 0. Score 0 pts	true	false	45 259 203 393	false
-3	42694147	0/0/0/1/0/1/0/1/0	android.widget.LinearLayout		Vlad. Bid 1. Tricks won 0. Score 0 pts. DEALER	true	false	517 259 675 393	false
-4	42694148	0/0/0/1/0/1/0/3/0	android.widget.LinearLayout		Lia. Bid 0. Tricks won 0. Score 0 pts	true	false	45 772 203 906	false
-5	42694148	0/0/0/1/0/1/0/4/0	android.widget.TextView	PLAY NOW		true	false	281 739 439 765	false
-6	42694148	0/0/0/1/0/1/0/4/1	android.widget.LinearLayout		You. Bid 0. Tricks won 0. Score 0 pts. Current turn. PLAY NOW	true	false	281 772 439 906	false
-7	42694148	0/0/0/1/0/1/0/5/0	android.widget.LinearLayout		Emil. Bid 1. Tricks won 0. Score 0 pts	true	false	517 772 675 906	false
-8	42694149	0/0/0/1/0/1/1/0/0	android.widget.FrameLayout		6 of hearts. Waiting for your turn	true	false	289 906 431 1167	false
