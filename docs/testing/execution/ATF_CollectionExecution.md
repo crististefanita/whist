@@ -38,8 +38,7 @@ Runnerul colecțiilor deține pregătirea izolată a surselor, admiterea depende
 - Versiunea 0.35.1 a calificat 80 de invocări de raportare. Colecția curentă declară 67 de invocări de componentă.
   Compară rapoartele HTML canonice și recipisele execuției separat de catalogul păstrat și de pachetul Git.
   Păstrează capturile Android admise lângă scenarii și folosește comparații exacte pentru mutațiile rapoartelor sintetice.
-  [Măsurătoarea 0.35.1](https://github.com/crististefanita/whist/blob/7f33ffe315f1dce4866db4bcc6929457f91abee7/artifacts/0.35.1/reports/rpt04-measurement.json)
-  · [Contractul de retenție](../../platform/ATF_ReleaseRetention.md)
+  [Contractul de retenție](../../platform/ATF_ReleaseRetention.md)
 
 | Comparație focalizată | Reducere Extent | Reducere raport compact |
 | --- | ---: | ---: |
