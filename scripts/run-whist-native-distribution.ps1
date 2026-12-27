@@ -8,7 +8,9 @@ param(
     [string]$Serial,
     [string]$AdbServerSocket,
     [string]$LeasePath,
-    [string]$ExpectedDisplayProfile = '1080x1920@440'
+    [string]$ExpectedDisplayProfile = '1080x1920@440',
+    [switch]$ControlledRejections,
+    [string]$FixtureApk
 )
 
 $ErrorActionPreference = 'Stop'
@@ -21,8 +23,15 @@ if ($run.Equals($project,[StringComparison]::OrdinalIgnoreCase) -or $run.StartsW
 . (Join-Path $PSScriptRoot 'AtfAndroidUserOwnership.ps1')
 Assert-AtfUserOwnershipPath $run
 $sources = Join-Path $project 'atf-test-android/tools/whist-download-manager'
-$manifestSource = Join-Path $sources 'AndroidManifest.xml'
+$manifestName = if ($ControlledRejections) { 'FixtureAndroidManifest.xml' } else { 'AndroidManifest.xml' }
+$manifestSource = Join-Path $sources $manifestName
 $javaSource = Join-Path $sources 'DownloadManagerProof.java'
+$fixtureSource = Join-Path $sources 'ControlledDownloadMatrix.java'
+$fixtureResources = Join-Path $sources 'fixture-res'
+$mode = if ($ControlledRejections) { 'CONTROLLED_REJECTIONS' } else { 'PUBLISHED_TRANSFER' }
+if ($FixtureApk -and (!$ControlledRejections -or $Phase -cne 'Prepare')) {
+    throw 'FixtureApk is only accepted by Prepare with ControlledRejections.'
+}
 $probe = 'ro.atf.whist.downloadproof'
 $helper = Join-Path $run 'whist-download-proof.apk'
 $java = Join-Path $JavaHome 'bin/java.exe'
@@ -70,17 +79,46 @@ $identity = [ordered]@{
 $inputs = [ordered]@{ index=Get-Sha $indexFile; manifest=Get-Sha $releaseFile; distribution=Get-Sha $receiptFile
     publicPin=Get-Sha $pinFile; xml=Get-Sha $manifestSource; java=Get-Sha $javaSource; launcher=Get-Sha $PSCommandPath }
 
+if ($ControlledRejections) {
+    $inputs.fixtureJava = Get-Sha $fixtureSource
+    $inputs.fixtureNetwork = Get-Sha (Join-Path $fixtureResources 'xml/loopback_network.xml')
+}
+
 if ($Phase -ceq 'Prepare') {
+    if ($ControlledRejections -and (!$FixtureApk -or !(Test-Path -LiteralPath $FixtureApk -PathType Leaf) -or
+        (Get-Item -LiteralPath $FixtureApk).Length -ne $identity.apkBytes -or (Get-Sha $FixtureApk) -cne $identity.apkSha256)) {
+        throw 'Controlled fixtures require the exact verified published APK as input.'
+    }
     if (Test-Path -LiteralPath $run) { throw 'Prepare requires a fresh external RunRoot.' }
     $null = New-Item -ItemType Directory -Path "$run/build/classes","$run/build/dex"
     $androidJar = Join-Path $AndroidSdk 'platforms/android-36/android.jar'
     $classes = Join-Path $run 'build/classes'; $dex = Join-Path $run 'build/dex'
     $unsigned = Join-Path $run 'build/unsigned.apk'; $aligned = Join-Path $run 'build/aligned.apk'
     $key = Join-Path $run 'build/probe-only.jks'
-    Invoke-Tool (Join-Path $JavaHome 'bin/javac.exe') @('--release','11','-encoding','UTF-8','-cp',$androidJar,'-d',$classes,$javaSource) 'javac.log'
-    $class = Join-Path $classes 'ro/atf/whist/downloadproof/DownloadManagerProof.class'
-    Invoke-Tool $java @('-cp',(Join-Path $sdkTools 'lib/d8.jar'),'com.android.tools.r8.D8','--min-api','28','--lib',$androidJar,'--output',$dex,$class) 'd8.log'
-    Invoke-Tool (Join-Path $sdkTools 'aapt2.exe') @('link','-I',$androidJar,'--manifest',$manifestSource,'-o',$unsigned) 'aapt.log'
+    $jar = Join-Path $JavaHome 'bin/jar.exe'
+    $aapt = Join-Path $sdkTools 'aapt2.exe'
+    $javaSources = @($javaSource)
+    if ($ControlledRejections) { $javaSources += $fixtureSource }
+    Invoke-Tool (Join-Path $JavaHome 'bin/javac.exe') (@('--release','11','-encoding','UTF-8','-cp',$androidJar,'-d',$classes) + $javaSources) 'javac.log'
+    $bytecode = Join-Path $run 'build/helper-classes.jar'
+    Invoke-Tool $jar @('cf',$bytecode,'-C',$classes,'.') 'classes-jar.log'
+    Invoke-Tool $java @('-cp',(Join-Path $sdkTools 'lib/d8.jar'),'com.android.tools.r8.D8','--min-api','28','--lib',$androidJar,'--output',$dex,$bytecode) 'd8.log'
+    $link = @('link','-I',$androidJar,'--manifest',$manifestSource,'-o',$unsigned)
+    if ($ControlledRejections) {
+        $compiled = Join-Path $run 'build/fixture-res.zip'
+        Invoke-Tool $aapt @('compile','--dir',$fixtureResources,'-o',$compiled) 'fixture-aapt.log'
+        Invoke-Tool $aapt ($link + @($compiled)) 'aapt.log'
+        $archive = [IO.Compression.ZipFile]::Open($unsigned,[IO.Compression.ZipArchiveMode]::Update)
+        try {
+            $entry = $archive.CreateEntry('assets/fixture/WhistLab.apk').Open()
+            try {
+                $fixture = [IO.File]::OpenRead((Resolve-Path -LiteralPath $FixtureApk).ProviderPath)
+                try { $fixture.CopyTo($entry) } finally { $fixture.Dispose() }
+            } finally { $entry.Dispose() }
+        } finally { $archive.Dispose() }
+    } else {
+        Invoke-Tool $aapt $link 'aapt.log'
+    }
     Invoke-Tool (Join-Path $JavaHome 'bin/jar.exe') @('uf',$unsigned,'-C',$dex,'classes.dex') 'jar.log'
     Invoke-Tool (Join-Path $sdkTools 'zipalign.exe') @('-p','4',$unsigned,$aligned) 'zipalign.log'
     # This key is generated for the disposable probe and never signs Whist.
@@ -92,13 +130,25 @@ if ($Phase -ceq 'Prepare') {
             '--key-pass','pass:android','--v4-signing-enabled','false','--out',$helper,$aligned) 'probe-sign.log'
     } finally { Remove-Item -LiteralPath $key -ErrorAction SilentlyContinue }
     Invoke-Tool $java @('-jar',$apksigner,'verify','--verbose','--print-certs',$helper) 'probe-signature.log'
-    Save-Proof 'prepare.json' ([ordered]@{status='READY';identity=$identity;inputSha256=$inputs;helperSha256=Get-Sha $helper})
+    if ($ControlledRejections) {
+        $archive = [IO.Compression.ZipFile]::OpenRead($helper)
+        try {
+            $entry = $archive.GetEntry('assets/fixture/WhistLab.apk')
+            if (!$entry -or $entry.Length -ne $identity.apkBytes) { throw 'Embedded fixture APK size or path differs.' }
+            $asset = $entry.Open()
+            try {
+                $sha256 = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($asset)).ToLowerInvariant()
+                if ($sha256 -cne $identity.apkSha256) { throw 'Embedded fixture APK digest differs.' }
+            } finally { $asset.Dispose() }
+        } finally { $archive.Dispose() }
+    }
+    Save-Proof 'prepare.json' ([ordered]@{status='READY';mode=$mode;identity=$identity;inputSha256=$inputs;helperSha256=Get-Sha $helper})
     return
 }
 
 if (!$Serial -or !$AdbServerSocket -or !$LeasePath) { throw 'Run requires an existing explicit serial, ADB server and device lease path.' }
 $prepared = Read-Json (Join-Path $run 'prepare.json')
-if ($prepared.status -cne 'READY' -or ($prepared.identity | ConvertTo-Json -Compress) -cne ($identity | ConvertTo-Json -Compress) -or
+if ($prepared.status -cne 'READY' -or $prepared.mode -cne $mode -or ($prepared.identity | ConvertTo-Json -Compress) -cne ($identity | ConvertTo-Json -Compress) -or
     ($prepared.inputSha256 | ConvertTo-Json -Compress) -cne ($inputs | ConvertTo-Json -Compress) -or $prepared.helperSha256 -cne (Get-Sha $helper)) {
     throw 'Prepared distribution inputs changed.'
 }
@@ -167,7 +217,7 @@ try {
     $operation = 'owned user startup and foreground'
     Device-Shell @('locksettings','set-disabled','--user',[string]$user,'true') | Out-Null
     Device-Shell @('settings','--user',[string]$user,'put','secure','user_setup_complete','1') | Out-Null
-    Device-Shell @('am','start-user',[string]$user) | Out-Null
+    Device-Shell @('am','start-user',[string]$user) 90 | Out-Null
     $readiness = Wait-AtfAndroidUserReady -Read { Device-Shell @('am','get-started-user-state',[string]$user) } -Unlock {
         if ((Device-Shell @('am','unlock-user',[string]$user,'!','!')) -notmatch 'Success: user unlocked') { throw 'Cannot unlock the owned test user.' }
     }
@@ -182,13 +232,29 @@ try {
         originalPackageInventorySha256=$baselinePackages;userReadiness=$readiness})
     $operation = 'Android DownloadManager transfer'
     $encoded = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes(($identity | ConvertTo-Json -Compress)))
-    $instrumentation = Device-Shell @('am','instrument','--user',[string]$user,'-w','-e','identity',$encoded,"$probe/.DownloadManagerProof") 510
-    $match = [regex]::Match($instrumentation,'(?m)^INSTRUMENTATION_RESULT: atfDownloadProof64=([A-Za-z0-9+/=]+)\s*$')
-    if (!$match.Success) { throw 'Android instrumentation returned no probe receipt.' }
+    $instrumentationClass = if ($ControlledRejections) { 'ControlledDownloadMatrix' } else { 'DownloadManagerProof' }
+    $receiptKey = if ($ControlledRejections) { 'atfDownloadMatrix64' } else { 'atfDownloadProof64' }
+    Get-AtfActiveDeviceLease $LeasePath $lease $Serial | Out-Null
+    $raw = Invoke-AtfAdbCommand -AdbExecutable $adb -Arguments @('-s',$Serial,'shell','am','instrument','--user',
+        [string]$user,'-w','-e','identity',$encoded,"$probe/.$instrumentationClass") -ServerSocket $AdbServerSocket -TimeoutSeconds 510
+    Save-Proof 'instrumentation-return.json' $raw
+    $match = [regex]::Match($raw.Output,"(?m)^INSTRUMENTATION_RESULT: $receiptKey=([A-Za-z0-9+/=]+)\s*$")
+    if (!$match.Success) { throw 'Android instrumentation returned no probe receipt. See instrumentation-return.json.' }
     $proof = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($match.Groups[1].Value)) | ConvertFrom-Json
-    Save-Proof 'device-transfer.json' $proof
-    if ($proof.status -cne 'PASS' -or $instrumentation -notmatch '(?m)^INSTRUMENTATION_CODE: -1\s*$' -or
-        $proof.apkTransfer.receivedSha256 -cne $identity.apkSha256 -or $proof.checksumTransfer.receivedSha256 -cne $identity.checksumSha256) {
+    $receiptName = if ($ControlledRejections) { 'device-controlled-rejections.json' } else { 'device-transfer.json' }
+    Save-Proof $receiptName $proof
+    if ($raw.ExitCode -ne 0 -or $proof.status -cne 'PASS' -or $raw.Output -notmatch '(?m)^INSTRUMENTATION_CODE: -1\s*$') {
+        throw "Android instrumentation was not qualified. See $receiptName."
+    }
+    if ($ControlledRejections) {
+        $cases = @('EXACT_APK','HTTP_404','TRUNCATION','INTEGRITY_MISMATCH','SIGNER_REJECTION','CONTROLLED_TIMEOUT')
+        if ($proof.kind -cne 'ANDROID_DOWNLOAD_MANAGER_CONTROLLED_MATRIX' -or $proof.api -ne 28 -or
+            ($proof.cases.case -join ',') -cne ($cases -join ',') -or @($proof.cases | Where-Object status -CNE PASS).Count -or
+            $proof.identity.apkSha256 -cne $identity.apkSha256 -or $proof.identity.certificateSha256 -cne $identity.certificateSha256) {
+            throw "Controlled rejection matrix is incomplete. See $receiptName."
+        }
+    } elseif ($proof.apkTransfer.receivedSha256 -cne $identity.apkSha256 -or
+        $proof.checksumTransfer.receivedSha256 -cne $identity.checksumSha256) {
         throw 'Android transfer was not qualified. See device-transfer.json.'
     }
 } catch {

@@ -208,6 +208,7 @@ On Android API 28, DownloadManager transferred the Whist 0.35.0 Test APK and its
 ```mermaid
 flowchart LR
     A["Public APK and checksum"] -->|requests via Android| B["DownloadManager"]
+    F["Android loopback fixtures"] -->|serves controls| B
     B -->|opens owned downloads| C["Size, SHA-256 and ZIP CRC"]
     C -->|reads verified archive| D["PackageManager identity and signer"]
     D -->|records result| E["Receipt and cleanup"]
@@ -226,12 +227,28 @@ flowchart LR
 | DownloadManager · 0.35.0 | The APK (2,269,349 bytes) and its checksum (86 bytes) matched their pinned SHA-256 values. All 42 ZIP entries passed the CRC check. |
 | PackageManager · 0.35.1 | The modern signer, certificate history and legacy signer returned the pinned fingerprint for `ro.whistlab.app`, version code 90. |
 | Archive integrity · 0.35.1 | The local published asset matched its pinned size (2,269,345 bytes) and SHA-256. All 42 ZIP entries passed the CRC check. |
-| DownloadManager · 0.35.1 | The standard probe admitted a disposable user. The run stopped at instrumentation before a transfer receipt was available. |
+| DownloadManager · 0.35.1 | The SHA-256 of the 86 bytes received for the checksum matched the zero-filled buffer fingerprint. The probe refused the checksum before requesting the APK. |
 | Cleanup | The signer probe removed its APK copy. Recovery of the standard probe restored the original package inventory and released the lease. |
 
 [Versioned launcher](../../atf-test-android/tools/README.md#whist-native-distribution) · [Native transfer receipt](../../artifacts/qualification/android-distribution/evidence/downloadmanager-qualification.json) · [Remaining controls](../feedback/ATF_Governance.md#native-acceptance-of-distribution)
 
 [Android 9 archive parsing](https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-9.0.0_r47/core/java/android/content/pm/PackageManager.java#4809)
+
+### Controlled DownloadManager responses
+
+The loopback fixture serves a copy of the exact published APK to the same Android receive and archive checks.
+The matrix records each case. Qualification requires the exact-APK control and all five expected rejections.
+
+| Fixture | Original cause expected in Extent |
+| --- | --- |
+| HTTP 404 | `DOWNLOAD_MANAGER_FAILED_404` |
+| Well-framed short APK | `APK_RESPONSE_LENGTH` |
+| Changed bytes at the expected length | `APK_RESPONSE_SHA256` |
+| Exact APK with a different expected certificate | `PACKAGE_MANAGER_CERTIFICATE_MISMATCH` |
+| Accepted request with no response body | `DOWNLOAD_MANAGER_DEADLINE` |
+
+- DownloadManager made the positive loopback request. The server wrote 1,998,848 of 2,269,345 bytes before a socket failure.
+- DownloadManager recorded zero bytes and waited to retry. A later run stopped with Android instrumentation aborting before it returned the case results.
 
 ## Process of a version
 

@@ -34,7 +34,31 @@ $probe = @{
     -Serial $serial -AdbServerSocket $adbServerSocket -LeasePath $leasePath
 ```
 
-Retain `prepare.json`, `device-transfer.json`, `device-cleanup.json` and `device-lease-release.json` from the external run. [Transfer contract and evidence](../../docs/platform/ATF_AndroidDelivery.md#whist-distribution-native-evidence)
+### Controlled refusals
+
+The [control matrix](whist-download-manager/ControlledDownloadMatrix.java) serves responses over loopback on the leased device.
+`Prepare` verifies the exact published APK supplied to `-FixtureApk`. Use a fresh run directory for the matrix.
+
+```powershell
+$matrix = $probe.Clone()
+$matrix.RunRoot = $matrixRunRoot
+./scripts/run-whist-native-distribution.ps1 -Phase Prepare -ControlledRejections -FixtureApk $publishedApk @matrix
+./scripts/run-whist-native-distribution.ps1 -Phase Run -ControlledRejections @matrix `
+    -Serial $serial -AdbServerSocket $adbServerSocket -LeasePath $leasePath
+```
+
+### Extent audit
+
+Publish `downloadmanager-extent.html` from the external run directory. For the matrix, pass `$matrixRunRoot`.
+The report retains the original device outcome and receipt digest.
+
+```powershell
+./atf-test-android/tools/whist-download-manager/Publish-NativeDistributionExtent.ps1 `
+    -RunRoot $runRoot -JavaHome $javaHome -MavenCache $mavenCache
+```
+
+Keep `prepare.json`, the observed device receipt, `device-cleanup.json` and `device-lease-release.json` from the external run.
+[Transfer contract and evidence](../../docs/platform/ATF_AndroidDelivery.md#whist-distribution-native-evidence)
 
 ## Verification
 

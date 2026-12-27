@@ -10,7 +10,7 @@ Open priorities and closure criteria. [Current release dossier](../../artifacts/
 |---|---|
 | [AI players](ATF_Ai.md) | Hard inference, empirical calibration, playing strength and transfer to a second adapter. |
 | [Platforms and shared interface](ATF_Platform.md) | Android and browser qualification, with criteria for shared components. |
-| [Governance](ATF_Governance.md) | Browser verification and native distribution. |
+| [Governance](ATF_Governance.md) | Browser verification and [native transfer acceptance](ATF_Governance.md#native-acceptance-of-distribution). |
 
 ## Prioritized ToDos
 
