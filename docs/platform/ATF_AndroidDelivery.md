@@ -203,7 +203,7 @@ APK-ul publicat Whist 0.34.0 din canalul Test a trecut un transfer pe server loc
 
 ### Transferul nativ al APK-ului Whist prin DownloadManager
 
-Pe Android API 28, proba explicită a descărcat integral APK-ul Whist 0.35.0 din canalul Test și fișierul său de control într-un director propriu aplicației.
+Pe Android API 28, DownloadManager a transferat APK-ul Whist 0.35.0 din canalul Test și fișierul SHA-256. PackageManager a verificat semnatarul APK-ului Whist 0.35.1 folosind fișierul publicat, disponibil local.
 
 ```mermaid
 flowchart LR
@@ -223,11 +223,11 @@ flowchart LR
 
 | Verificare | Observație |
 |---|---|
-| Sumă de verificare | DownloadManager a primit toți cei 86 de octeți. SHA-256 a corespuns, iar fișierul de control a indicat APK-ul așteptat. |
-| APK | DownloadManager a primit toți cei 2.269.349 de octeți. SHA-256 și CRC-ul celor 42 de intrări ZIP au corespuns. |
-| Semnatar | Android 9 nu a furnizat informațiile despre semnatar la citirea inițială a arhivei. Proba corectată cere ambele marcaje de certificat. Verificarea semnatarului rămâne deschisă. |
-| Reluări cu proba corectată | Prima încercare a expirat la pornirea utilizatorului temporar. La următoarea, suma de verificare a corespuns, iar DownloadManager a primit 145.605 din cei 2.269.349 de octeți ai APK-ului până la limita de 240 de secunde. PackageManager nu a inspectat acel fișier. |
-| Curățare | Proba a eliminat înregistrările și fișierele descărcate. Utilizatorii temporari au fost eliminați, iar inventarul utilizatorului original și eliberarea rezervării au fost verificate. |
+| DownloadManager · 0.35.0 | APK-ul (2.269.349 B) și fișierul SHA-256 (86 B) au corespuns valorilor fixate. Verificarea CRC a trecut pentru toate cele 42 de intrări ZIP. |
+| PackageManager · 0.35.1 | Interfața de semnare modernă, istoricul certificatelor și interfața veche au returnat amprenta fixată pentru `ro.whistlab.app`, codul de versiune 90. |
+| Integritatea arhivei · 0.35.1 | Fișierul publicat disponibil local a corespuns dimensiunii fixate (2.269.345 B) și valorii SHA-256. Verificarea CRC a trecut pentru toate cele 42 de intrări ZIP. |
+| DownloadManager · 0.35.1 | Proba standard a admis un utilizator temporar. Rularea s-a oprit la instrumentare, înainte de emiterea recipisei de transfer. |
+| Curățare | Proba semnatarului a eliminat copia APK-ului. Recuperarea probei standard a restaurat inventarul inițial de pachete și a eliberat rezervarea. |
 
 [Lansatorul versionat](../../atf-test-android/tools/README.md#whist-native-distribution) · [Recipisa transferului nativ](../../artifacts/qualification/android-distribution/evidence/downloadmanager-qualification.json) · [Controalele rămase](../feedback/ATF_Governance.md#acceptanța-nativă-a-distribuției)
 
