@@ -38,6 +38,32 @@ flowchart LR
 
 [Native replacement receipt](evidence/native-table-replacement.json)
 
+<a id="native-overlapping-dialogs"></a>
+
+## Overlapping score dialogs during collection
+
+The signed Whist 0.35.2 APK was tested at four seats in standard portrait on Android API 28. The probe opened the current score and then score history while the completed trick was visible.
+
+```mermaid
+flowchart LR
+    TABLE["Four visible cards"] -->|opens scores| LIVE["Current scores"]
+    LIVE -->|opens history| STACK["Two open dialogs"]
+    STACK -->|closes history| LIVE
+    LIVE -->|closes scores| RESUME["Same four cards"]
+    RESUME -->|remaining interval elapses| SCORE["Final score"]
+```
+
+<details>
+<summary><strong>Legend — dialog and table evidence</strong></summary>
+
+- The remaining visible interval stayed frozen beyond the full 1,500 ms collection window. Closing history left the score dialog open and the interval paused.
+- Closing the score dialog resumed the same four cards with the exact remaining time. The checkpoint matched the score oracle and settled once.
+- Original Android PNGs show the table and both dialogs. Active accessibility XML binds each dialog capture to its window.
+
+</details>
+
+[Native overlapping-dialog receipt](evidence/native-overlapping-dialogs.json)
+
 <a id="native-home-resume"></a>
 
 ## Home and return during collection
