@@ -34,7 +34,31 @@ $probe = @{
     -Serial $serial -AdbServerSocket $adbServerSocket -LeasePath $leasePath
 ```
 
-Păstrați `prepare.json`, `device-transfer.json`, `device-cleanup.json` și `device-lease-release.json` din rularea externă. [Contractul și dovezile transferului](../../docs/platform/ATF_AndroidDelivery.md#whist-distribution-native-evidence)
+### Refuzuri controlate
+
+[Matricea de control](whist-download-manager/ControlledDownloadMatrix.java) servește răspunsuri pe loopback, pe dispozitivul rezervat.
+`Prepare` verifică APK-ul publicat exact transmis prin `-FixtureApk`. Folosiți un director nou pentru matrice.
+
+```powershell
+$matrix = $probe.Clone()
+$matrix.RunRoot = $matrixRunRoot
+./scripts/run-whist-native-distribution.ps1 -Phase Prepare -ControlledRejections -FixtureApk $publishedApk @matrix
+./scripts/run-whist-native-distribution.ps1 -Phase Run -ControlledRejections @matrix `
+    -Serial $serial -AdbServerSocket $adbServerSocket -LeasePath $leasePath
+```
+
+### Audit Extent
+
+Publicați `downloadmanager-extent.html` din directorul extern al rulării. Pentru matrice, folosiți `$matrixRunRoot`.
+Raportul păstrează rezultatul original al dispozitivului și amprenta recipisei.
+
+```powershell
+./atf-test-android/tools/whist-download-manager/Publish-NativeDistributionExtent.ps1 `
+    -RunRoot $runRoot -JavaHome $javaHome -MavenCache $mavenCache
+```
+
+Păstrați `prepare.json`, recipisa observată a dispozitivului, `device-cleanup.json` și `device-lease-release.json` din rularea externă.
+[Contractul și dovezile transferului](../../docs/platform/ATF_AndroidDelivery.md#whist-distribution-native-evidence)
 
 ## Verificare
 

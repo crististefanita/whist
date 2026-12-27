@@ -76,7 +76,7 @@ public final class DownloadManagerProof extends Instrumentation {
 
             var checksumReceipt = new JSONObject();
             proof.put("checksumTransfer", checksumReceipt);
-            File checksum = receive(context, manager, releaseUrl + ".sha256", checksumSize, checksumSha, ".sha256", downloads, files, checksumReceipt);
+            File checksum = receive(context, manager, releaseUrl + ".sha256", checksumSize, checksumSha, ".sha256", downloads, files, checksumReceipt, DEADLINE_MS);
             byte[] line = new byte[(int) checksumSize];
             try (var file = new DataInputStream(new FileInputStream(checksum))) {
                 file.readFully(line);
@@ -88,34 +88,17 @@ public final class DownloadManagerProof extends Instrumentation {
 
             var apkReceipt = new JSONObject();
             proof.put("apkTransfer", apkReceipt);
-            File apk = receive(context, manager, releaseUrl, apkSize, expectedSha, ".apk", downloads, files, apkReceipt);
+            File apk = receive(context, manager, releaseUrl, apkSize, expectedSha, ".apk", downloads, files, apkReceipt, DEADLINE_MS);
             proof.put("zip", verifyArchive(apk));
-            proof.put("packageManager", verifyPackage(context.getPackageManager(), apk, expected, expectedSigner));
+            var packageReceipt = new JSONObject();
+            proof.put("packageManager", packageReceipt);
+            verifyPackage(context.getPackageManager(), apk, expected, expectedSigner, packageReceipt);
         } catch (Exception exception) {
             failure = safeFailure(exception);
         } finally {
             try {
-                for (long download : downloads) {
-                    try {
-                        int removed = manager.remove(download);
-                        boolean stillVisible = snapshot(manager, download) != null;
-                        cleanup.put(new JSONObject().put("kind", "ownedDownload").put("id", download)
-                                .put("removedRows", removed).put("stillVisible", stillVisible));
-                        if ((removed != 1 || stillVisible) && failure == null) failure = "DOWNLOAD_CLEANUP_FAILED";
-                    } catch (Exception exception) {
-                        cleanup.put(new JSONObject().put("kind", "ownedDownload").put("id", download)
-                                .put("error", safeFailure(exception)));
-                        if (failure == null) failure = "DOWNLOAD_CLEANUP_FAILED";
-                    }
-                }
-                for (File file : files) {
-                    boolean absentAfterManagerCleanup = !file.exists();
-                    if (!absentAfterManagerCleanup) file.delete();
-                    boolean absent = !file.exists();
-                    cleanup.put(new JSONObject().put("kind", "ownedDownloadDestination")
-                            .put("removedByManagerOrAbsent", absentAfterManagerCleanup).put("absent", absent));
-                    if (!absent && failure == null) failure = "DESTINATION_CLEANUP_FAILED";
-                }
+                String cleanupFailure = cleanupDownloads(manager, downloads, files, cleanup);
+                if (failure == null) failure = cleanupFailure;
                 proof.put("cleanup", cleanup).put("status", failure == null ? "PASS" : "FAIL");
                 if (failure != null) proof.put("failure", failure);
                 result.putString("atfDownloadProof64", Base64.encodeToString(proof.toString().getBytes(StandardCharsets.UTF_8), Base64.NO_WRAP));
@@ -127,8 +110,35 @@ public final class DownloadManagerProof extends Instrumentation {
         }
     }
 
-    private static File receive(Context context, DownloadManager manager, String url, long size, String expectedSha, String suffix,
-                                List<Long> downloads, List<File> files, JSONObject receipt) throws Exception {
+    static String cleanupDownloads(DownloadManager manager, List<Long> downloads, List<File> files,
+                                   JSONArray cleanup) throws Exception {
+        String failure = null;
+        for (long download : downloads) {
+            try {
+                int removed = manager.remove(download);
+                boolean stillVisible = snapshot(manager, download) != null;
+                cleanup.put(new JSONObject().put("kind", "ownedDownload").put("id", download)
+                        .put("removedRows", removed).put("stillVisible", stillVisible));
+                if ((removed != 1 || stillVisible) && failure == null) failure = "DOWNLOAD_CLEANUP_FAILED";
+            } catch (Exception exception) {
+                cleanup.put(new JSONObject().put("kind", "ownedDownload").put("id", download)
+                        .put("error", safeFailure(exception)));
+                if (failure == null) failure = "DOWNLOAD_CLEANUP_FAILED";
+            }
+        }
+        for (File file : files) {
+            boolean absentAfterManagerCleanup = !file.exists();
+            if (!absentAfterManagerCleanup) file.delete();
+            boolean absent = !file.exists();
+            cleanup.put(new JSONObject().put("kind", "ownedDownloadDestination")
+                    .put("removedByManagerOrAbsent", absentAfterManagerCleanup).put("absent", absent));
+            if (!absent && failure == null) failure = "DESTINATION_CLEANUP_FAILED";
+        }
+        return failure;
+    }
+
+    static File receive(Context context, DownloadManager manager, String url, long size, String expectedSha, String suffix,
+                                List<Long> downloads, List<File> files, JSONObject receipt, long deadlineMs) throws Exception {
         long start = SystemClock.elapsedRealtime();
         File area = context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
         require(area != null && area.isDirectory(), "APP_DOWNLOAD_DIRECTORY_UNAVAILABLE");
@@ -143,7 +153,7 @@ public final class DownloadManagerProof extends Instrumentation {
         var observations = new JSONArray();
         receipt.put("id", id).put("expectedBytes", size).put("expectedSha256", expectedSha).put("statusTransitions", observations)
                 .put("destinationInitiallyAbsent", true).put("input", "DownloadManager app-specific destination")
-                .put("watchdogMs", DEADLINE_MS);
+                .put("watchdogMs", deadlineMs);
         int previousStatus = -1;
         int previousReason = -1;
         while (true) {
@@ -160,7 +170,7 @@ public final class DownloadManagerProof extends Instrumentation {
             receipt.put("downloadManager", state).put("durationMs", elapsed);
             if (status == DownloadManager.STATUS_SUCCESSFUL) break;
             require(status != DownloadManager.STATUS_FAILED, "DOWNLOAD_MANAGER_FAILED_" + reason);
-            require(elapsed < DEADLINE_MS, "DOWNLOAD_MANAGER_DEADLINE");
+            require(elapsed < deadlineMs, "DOWNLOAD_MANAGER_DEADLINE");
             SystemClock.sleep(250);
         }
         long visibility = SystemClock.elapsedRealtime();
@@ -199,7 +209,7 @@ public final class DownloadManagerProof extends Instrumentation {
 
     private static long column(Cursor cursor, String name) { return cursor.getLong(cursor.getColumnIndexOrThrow(name)); }
 
-    private static JSONObject verifyArchive(File apk) throws Exception {
+    static JSONObject verifyArchive(File apk) throws Exception {
         var names = new HashSet<String>();
         int checked = 0;
         try (var zip = new ZipFile(apk)) {
@@ -227,7 +237,8 @@ public final class DownloadManagerProof extends Instrumentation {
     }
 
     @SuppressWarnings("deprecation")
-    private static JSONObject verifyPackage(PackageManager packages, File apk, JSONObject expected, String pin) throws Exception {
+    static void verifyPackage(PackageManager packages, File apk, JSONObject expected, String pin,
+                              JSONObject observedSigners) throws Exception {
         // Android 9 collects archive certificates only when GET_SIGNATURES is set.
         PackageInfo modern = packages.getPackageArchiveInfo(apk.getAbsolutePath(),
                 PackageManager.GET_SIGNING_CERTIFICATES | PackageManager.GET_SIGNATURES);
@@ -243,10 +254,10 @@ public final class DownloadManagerProof extends Instrumentation {
         String current = onlyCertificate(modern.signingInfo.getApkContentsSigners());
         String history = onlyCertificate(modern.signingInfo.getSigningCertificateHistory());
         String oldApi = onlyCertificate(legacySigners);
-        require(pin.equals(current) && pin.equals(history) && pin.equals(oldApi), "PACKAGE_MANAGER_CERTIFICATE_MISMATCH");
-        return new JSONObject().put("applicationId", modern.packageName).put("versionName", modern.versionName)
+        observedSigners.put("applicationId", modern.packageName).put("versionName", modern.versionName)
                 .put("versionCode", modern.getLongVersionCode()).put("GET_SIGNING_CERTIFICATES", current)
                 .put("signingCertificateHistory", history).put("GET_SIGNATURES", oldApi);
+        require(pin.equals(current) && pin.equals(history) && pin.equals(oldApi), "PACKAGE_MANAGER_CERTIFICATE_MISMATCH");
     }
 
     private static String onlyCertificate(Signature[] signatures) throws Exception {
@@ -266,7 +277,7 @@ public final class DownloadManagerProof extends Instrumentation {
         return text.toString();
     }
 
-    private static String safeFailure(Exception exception) {
+    static String safeFailure(Exception exception) {
         String message = exception.getMessage();
         return message != null && message.matches("[a-zA-Z0-9_]+") ? message : exception.getClass().getSimpleName();
     }

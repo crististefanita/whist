@@ -3077,3 +3077,27 @@ testChanges:
       - config/atf-component-dependencies.json
       - config/atf-component-reader-seals.json
 ```
+
+## Cititorii probei native și ai raportării Extent
+
+```yaml
+testChanges:
+  - id: WHIST-NATIVE-DOWNLOAD-READERS-EN
+    status: ACTIVE
+    base: be32c602a5ebd796fbb1e9ac29e1927380c5458c
+    expires: 2027-01-15
+    reason: Bind the native DownloadManager launcher and the Extent evidence publisher to the reviewed reader policy.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfCollectionOwnershipComponentTest#topologyMissingSealsAndUnknownReaderScopesCannotNarrowQualification -Dsurefire.failIfNoSpecifiedTests=false test; node --test atf-tests/tools/atf-reader-seals.test.mjs'
+    paths:
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+  - id: WHIST-NATIVE-DOWNLOAD-READERS-RO
+    status: ACTIVE
+    base: d9354ea91169c2397378881051397de38b08fcf6
+    expires: 2027-01-15
+    reason: Bind the native DownloadManager launcher and the Extent evidence publisher to the reviewed reader policy.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfCollectionOwnershipComponentTest#topologyMissingSealsAndUnknownReaderScopesCannotNarrowQualification -Dsurefire.failIfNoSpecifiedTests=false test; node --test atf-tests/tools/atf-reader-seals.test.mjs'
+    paths:
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+```

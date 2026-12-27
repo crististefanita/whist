@@ -208,6 +208,7 @@ Pe Android API 28, DownloadManager a transferat APK-ul Whist 0.35.0 din canalul 
 ```mermaid
 flowchart LR
     A["APK public și fișier SHA-256"] -->|cere prin Android| B["DownloadManager"]
+    F["Fixture-uri Android pe loopback"] -->|servește controalele| B
     B -->|deschide descărcările proprii| C["Dimensiune, SHA-256 și CRC ZIP"]
     C -->|citește arhiva verificată| D["Identitate și semnatar prin PackageManager"]
     D -->|înregistrează rezultatul| E["Dovadă și curățare"]
@@ -226,12 +227,28 @@ flowchart LR
 | DownloadManager · 0.35.0 | APK-ul (2.269.349 B) și fișierul SHA-256 (86 B) au corespuns valorilor fixate. Verificarea CRC a trecut pentru toate cele 42 de intrări ZIP. |
 | PackageManager · 0.35.1 | Interfața de semnare modernă, istoricul certificatelor și interfața veche au returnat amprenta fixată pentru `ro.whistlab.app`, codul de versiune 90. |
 | Integritatea arhivei · 0.35.1 | Fișierul publicat disponibil local a corespuns dimensiunii fixate (2.269.345 B) și valorii SHA-256. Verificarea CRC a trecut pentru toate cele 42 de intrări ZIP. |
-| DownloadManager · 0.35.1 | Proba standard a admis un utilizator temporar. Rularea s-a oprit la instrumentare, înainte de emiterea recipisei de transfer. |
+| DownloadManager · 0.35.1 | SHA-256 pentru cei 86 B primiți în fișierul de control a corespuns șirului de octeți zero. Proba a respins fișierul înainte de a cere APK-ul. |
 | Curățare | Proba semnatarului a eliminat copia APK-ului. Recuperarea probei standard a restaurat inventarul inițial de pachete și a eliberat rezervarea. |
 
 [Lansatorul versionat](../../atf-test-android/tools/README.md#whist-native-distribution) · [Recipisa transferului nativ](../../artifacts/qualification/android-distribution/evidence/downloadmanager-qualification.json) · [Controalele rămase](../feedback/ATF_Governance.md#acceptanța-nativă-a-distribuției)
 
 [Citirea arhivei în Android 9](https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-9.0.0_r47/core/java/android/content/pm/PackageManager.java#4809)
+
+### Răspunsuri controlate prin DownloadManager
+
+Fixture-ul loopback livrează o copie a APK-ului publicat exact prin aceleași verificări Android de primire și arhivă.
+Matricea înregistrează fiecare caz. Calificarea cere controlul cu APK-ul exact și toate cele cinci refuzuri așteptate.
+
+| Răspuns controlat | Cauza originală așteptată în Extent |
+| --- | --- |
+| HTTP 404 | `DOWNLOAD_MANAGER_FAILED_404` |
+| APK scurt, cu lungimea HTTP declarată corect | `APK_RESPONSE_LENGTH` |
+| Octeți modificați la lungimea așteptată | `APK_RESPONSE_SHA256` |
+| APK exact cu alt certificat așteptat | `PACKAGE_MANAGER_CERTIFICATE_MISMATCH` |
+| Cerere acceptată fără corp de răspuns | `DOWNLOAD_MANAGER_DEADLINE` |
+
+- DownloadManager a trimis cererea pozitivă pe loopback. Serverul a scris 1.998.848 din 2.269.345 B înainte de eroarea de socket.
+- DownloadManager a înregistrat zero octeți și a intrat în așteptarea reluării. O rulare ulterioară s-a oprit când Android a întrerupt instrumentarea înainte de emiterea rezultatelor.
 
 ## Procesul unei versiuni
 
