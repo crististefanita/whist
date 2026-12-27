@@ -72,13 +72,6 @@ class LearningRunReportContractTest {
         var source=input("immutable","PASS");Files.writeString(source.source(),"{}");AuditedAssertions.assertThrows(IllegalArgumentException.class,()->LearningRunReport.publish(folder.resolve("changed.html"),List.of(source),FIXTURE_REPORT));
     }
 
-    @Test void localInterningPreservesDifferentLongValuesWithoutUsingTheirVerdict(){
-        var cp=JSON.createObjectNode();cp.putObject("context").put("scores","a".repeat(500));var rows=cp.putArray("comparisons");rows.addObject().put("name","Different after preview").put("expected","a".repeat(500)).put("actual",
-            "a".repeat(499)+"b").put("passed",false);rows.addObject().put("name","Same payload").put("expected","a".repeat(500)).put("actual","a".repeat(500)).put("passed",true);
-        var encoded=InlineComparisonValues.encode(cp);AuditedAssertions.assertEquals(1,encoded.path("values").size());AuditedAssertions.assertEquals(rows,InlineComparisonValues.decode(encoded,cp.path("context")));
-            ((ObjectNode)encoded.path("rows").get(0).path("actual")).put("valueRef","missing");AuditedAssertions.assertThrows(IllegalArgumentException.class,()->InlineComparisonValues.decode(encoded,cp.path("context")));
-    }
-
     @Test void missingSelectedReceiptCannotBeTurnedIntoASmallerAcceptedSuite()throws Exception{
         var inputs=List.of(input("selected-a","PASS"),input("selected-b","PASS"));var manifest=JSON.createObjectNode();manifest.put("schemaVersion",1);manifest.put("capturedGameplayInvocations",2);manifest.put(
             "capturedQualityInvocations",0);var

@@ -25,11 +25,6 @@ class GameReportPolicyContractTest {
             assertThrows(IllegalArgumentException.class, () -> GameReportConfiguration.load(file,
                     new atf.reporting.configuration.ReportingSettings(240, 512)), extension);
         }
-        var evidence = new EvidencePolicy(EvidencePolicy.DetailLevel.AUTO, 2, 2, 100, 1, 100);
-        assertThrows(IllegalArgumentException.class, () -> GameReportConfiguration.from(evidence,
-                new atf.reporting.configuration.ReportingSettings(240, 0)));
-        assertThrows(IllegalArgumentException.class, () -> GameReportConfiguration.from(evidence,
-                new atf.reporting.configuration.ReportingSettings(239, 100)));
     }
 
     @Test void loadedPolicyDoesNotChangeAfterYamlMutation() throws Exception {
@@ -41,25 +36,5 @@ class GameReportPolicyContractTest {
         assertEquals(7, captured.policy().rowsPerGroup());
         assertEquals(512, captured.settings().bodyMaxDisplayCharacters());
         assertEquals(240, captured.settings().assertionMaxDisplayCharacters());
-    }
-
-    @Test void optionalBudgetHasExactBoundaryAndNeverUsesRawSensitiveValues() {
-        for (var mode : EvidencePolicy.DetailLevel.values()) for (int length : new int[] { 7, 8, 9 }) {
-            var p = new GameReportPresentation(new GameReportPolicy(mode, 2, 2, 512, 1, 8));
-            var evidence = observation("x".repeat(length));
-            if (mode == EvidencePolicy.DetailLevel.FULL && length > 8)
-                assertThrows(IllegalArgumentException.class, () -> p.retainOptional(evidence));
-            else assertEquals(mode != EvidencePolicy.DetailLevel.SUMMARY && length <= 8, p.retainOptional(evidence));
-            assertEquals(length, p.originalCharacters);
-        }
-        var p = new GameReportPresentation(new GameReportPolicy(EvidencePolicy.DetailLevel.AUTO, 2, 2, 512, 1, 14));
-        assertTrue(p.retainOptional(new atf.reporting.model.ReportObservation("secret", java.util.List.of(
-                new atf.reporting.model.ReportField("password", "sensitive-value-that-must-never-be-counted-as-retained")), java.util.List.of(), java.util.List.of())));
-        assertEquals(14, p.retainedCharacters);
-    }
-
-    private static atf.reporting.model.ReportObservation observation(String value) {
-        return new atf.reporting.model.ReportObservation("optional", java.util.List.of(new atf.reporting.model.ReportField("note", value)),
-                java.util.List.of(), java.util.List.of());
     }
 }

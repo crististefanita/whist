@@ -3,6 +3,7 @@ package atf.tests.reporting;
 import atf.android.evidence.component.ComponentInputs;
 import atf.testkit.AtfComponentTest;
 import atf.tests.learning.EvidenceSelectionPolicyUnitTest;
+import atf.tests.learning.InlineComparisonValuesUnitTest;
 import atf.tests.reporting.text.ReportTextValueMatcherTest;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
@@ -22,7 +23,7 @@ import static java.util.stream.Collectors.counting;
 import static java.util.stream.Collectors.groupingBy;
 import static org.junit.platform.engine.discovery.DiscoverySelectors.selectClass;
 
-/** Reporting qualification requires independent Jupiter results for pure report values and evidence selection. */
+/** Reporting qualification requires independent Jupiter results for pure report values, presentation and selection. */
 @AtfComponentTest
 class GameEvidenceBodiesContractTest {
     @RegisterExtension static final GameReportAudit AUDIT = new GameReportAudit();
@@ -32,9 +33,11 @@ class GameEvidenceBodiesContractTest {
         var matcherUnits = ReportTextValueMatcherTest.class;
         var textAuditUnits = GameReportTextAuditContractTest.class;
         var selectionUnits = EvidenceSelectionPolicyUnitTest.class;
+        var presentationUnits = GameReportPresentationUnitTest.class;
+        var interningUnits = InlineComparisonValuesUnitTest.class;
         var request = LauncherDiscoveryRequestBuilder.request()
                 .selectors(selectClass(bodyUnits), selectClass(matcherUnits), selectClass(textAuditUnits),
-                        selectClass(selectionUnits))
+                        selectClass(selectionUnits), selectClass(presentationUnits), selectClass(interningUnits))
                 .filters(EngineFilter.includeEngines("junit-jupiter"), TagFilter.includeTags("unit"))
                 .configurationParameter("junit.jupiter.extensions.autodetection.enabled", "false")
                 .configurationParameter("junit.jupiter.execution.parallel.enabled", "false")
@@ -64,7 +67,8 @@ class GameEvidenceBodiesContractTest {
             throw failure;
         }
         assertEquals(Map.of(bodyUnits.getName(), 8L, matcherUnits.getName(), 3L, textAuditUnits.getName(), 3L,
-                selectionUnits.getName(), 4L), counts, "Discover every report unit case");
+                selectionUnits.getName(), 4L, presentationUnits.getName(), 2L, interningUnits.getName(), 1L),
+                counts, "Discover every report unit case");
         long discovered = identities.size();
         assertEquals(discovered, summary.getTestsFoundCount(), "Execute the discovered report unit population");
         assertEquals(discovered, summary.getTestsSucceededCount(), "Every report unit case must succeed");

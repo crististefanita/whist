@@ -3133,3 +3133,37 @@ testChanges:
       - config/atf-component-dependencies.json
       - config/atf-component-reader-seals.json
 ```
+
+## Valorile raportului la nivel unitar
+
+```yaml
+testChanges:
+  - id: WHIST-REPORT-VALUES-UNIT-EN
+    status: ACTIVE
+    base: dd8d68ac607eb662324bb6b31217e888762a7072
+    expires: 2027-01-15
+    reason: Verifică formatarea valorilor, setările tipizate și reutilizarea valorilor inline prin poarta unitară comună. Păstrează verificările YAML, recipisele capturate și publicarea arhivei la nivel de componentă.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=GameReportPolicyContractTest,LearningRunReportContractTest,GameReportPresentationUnitTest,InlineComparisonValuesUnitTest,GameEvidenceBodiesContractTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/learning/InlineComparisonValuesUnitTest.java
+      - atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameReportPolicyContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+  - id: WHIST-REPORT-VALUES-UNIT-RO
+    status: ACTIVE
+    base: 31498ff9affb280dd118e8b7fd4de984389e6e47
+    expires: 2027-01-15
+    reason: Verifică formatarea valorilor, setările tipizate și reutilizarea valorilor inline prin poarta unitară comună. Păstrează verificările YAML, recipisele capturate și publicarea arhivei la nivel de componentă.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=GameReportPolicyContractTest,LearningRunReportContractTest,GameReportPresentationUnitTest,InlineComparisonValuesUnitTest,GameEvidenceBodiesContractTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/learning/InlineComparisonValuesUnitTest.java
+      - atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameReportPolicyContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+```
