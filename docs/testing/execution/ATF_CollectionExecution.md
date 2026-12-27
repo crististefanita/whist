@@ -31,12 +31,12 @@ Runnerul colecțiilor deține pregătirea izolată a surselor, admiterea depende
 
 | Contract exercitat | Nivel | Dovadă de calificare |
 | --- | --- | --- |
-| Valori din memorie, text tipizat, entități și ordinea fragmentelor | Unitar | Păstrează fiecare caz JUnit pozitiv și negativ. |
+| Valori din memorie, text tipizat, entități, ordinea fragmentelor și reguli de selecție | Unitar | Păstrează fiecare caz JUnit pozitiv și negativ. |
 | Fișiere, randare efectivă, procese, publicare sau Android | Componentă | Păstrează observațiile care permit auditarea contractului exercitat. |
 
-- Poarta de raportare execută opt cazuri `GameEvidenceBodiesUnitTest`, trei `ReportTextValueMatcherTest` și trei `GameReportTextAuditContractTest`.
-  Invocarea de componentă existentă verifică toate cele 14 rezultate și le înregistrează o singură dată.
-- Colecția de raportare a trecut de la 86 la 80 de invocări de componentă în 0.35.1, apoi la 77 și 74 prin mutarea verificărilor de text la nivel unitar.
+- Poarta de raportare execută opt cazuri `GameEvidenceBodiesUnitTest`, trei `ReportTextValueMatcherTest`, trei `GameReportTextAuditContractTest` și patru `EvidenceSelectionPolicyUnitTest`.
+  Invocarea de componentă existentă verifică toate cele 18 rezultate și le înregistrează o singură dată.
+- Versiunea 0.35.1 a calificat 80 de invocări de raportare. Colecția curentă declară 70 după mutarea cazurilor pure de text și de selecție la nivel unitar.
   Compară rapoartele HTML canonice și recipisele execuției separat de catalogul păstrat și de pachetul Git.
   Păstrează capturile Android admise lângă scenarii și folosește comparații exacte pentru mutațiile rapoartelor sintetice.
   [Măsurătoarea 0.35.1](https://github.com/crististefanita/whist/blob/7f33ffe315f1dce4866db4bcc6929457f91abee7/artifacts/0.35.1/reports/rpt04-measurement.json)

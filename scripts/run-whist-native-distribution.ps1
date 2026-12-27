@@ -214,21 +214,17 @@ try {
     if (!$installed.Success -or (Device-Shell @('sha256sum',$installed.Groups[1].Value)) -notmatch ('^' + $prepared.helperSha256 + '\s')) {
         throw 'Installed helper bytes do not match the prepared helper.'
     }
-    $operation = 'owned user startup and foreground'
+    $operation = 'owned background user startup'
     Device-Shell @('locksettings','set-disabled','--user',[string]$user,'true') | Out-Null
     Device-Shell @('settings','--user',[string]$user,'put','secure','user_setup_complete','1') | Out-Null
     Device-Shell @('am','start-user',[string]$user) 90 | Out-Null
     $readiness = Wait-AtfAndroidUserReady -Read { Device-Shell @('am','get-started-user-state',[string]$user) } -Unlock {
         if ((Device-Shell @('am','unlock-user',[string]$user,'!','!')) -notmatch 'Success: user unlocked') { throw 'Cannot unlock the owned test user.' }
     }
-    Device-Shell @('am','switch-user',[string]$user) | Out-Null
-    Wait-AtfAndroidCondition -Observe {
-        $current=Get-CurrentUser
-        if ($current -notin @($original,$user)) { throw 'Unexpected foreground Android user.' }
-        $current -eq $user
-    } -MaximumObservations 120 -Failure 'Owned user did not become active.'
+    $foregroundUser=Get-CurrentUser
+    if ($foregroundUser -ne $original) { throw 'Original Android user must remain in the foreground.' }
     Save-Proof 'device-admission.json' ([ordered]@{testUserId=$user;originalUserId=$original;helperSha256=$prepared.helperSha256
-        whistInstalledForTestUser=$false;probeAbsentForBaselineUsers=$true;foregroundUser=$user
+        whistInstalledForTestUser=$false;probeAbsentForBaselineUsers=$true;foregroundUser=$foregroundUser
         originalPackageInventorySha256=$baselinePackages;userReadiness=$readiness})
     $operation = 'Android DownloadManager transfer'
     $encoded = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes(($identity | ConvertTo-Json -Compress)))
@@ -243,6 +239,7 @@ try {
     $proof = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($match.Groups[1].Value)) | ConvertFrom-Json
     $receiptName = if ($ControlledRejections) { 'device-controlled-rejections.json' } else { 'device-transfer.json' }
     Save-Proof $receiptName $proof
+    if ((Get-CurrentUser) -ne $original) { throw 'Original Android user is not in the foreground after instrumentation.' }
     if ($raw.ExitCode -ne 0 -or $proof.status -cne 'PASS' -or $raw.Output -notmatch '(?m)^INSTRUMENTATION_CODE: -1\s*$') {
         throw "Android instrumentation was not qualified. See $receiptName."
     }
