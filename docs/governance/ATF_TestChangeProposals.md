@@ -3167,3 +3167,41 @@ testChanges:
       - config/atf-component-dependencies.json
       - config/atf-component-reader-seals.json
 ```
+
+## Verificarea recipiselor și a profilurilor de memorie la nivel unitar
+
+```yaml
+testChanges:
+  - id: WHIST-REPORT-ADMISSION-UNIT-EN
+    status: ACTIVE
+    base: 4e879872e31c7a765b51503077b1078bb2ec3bf9
+    expires: 2027-01-15
+    reason: Verifică admiterea recipiselor și independența axelor de memorie în poarta unitară. Componentele exercită profilul real și resping publicarea după modificarea unei surse închise.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=LearningReceiptAdmissionUnitTest,LearningRunReportContractTest,ReportHeapProfileUnitTest,ReportHeapComponentTest,GameEvidenceBodiesContractTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/learning/LearningReceiptAdmissionUnitTest.java
+      - atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractFixture.java
+      - atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/acceptance/heap/ReportHeapComponentTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/acceptance/heap/ReportHeapProfileAssertions.java
+      - atf-tests/src/test/java/atf/tests/reporting/acceptance/heap/ReportHeapProfileUnitTest.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+  - id: WHIST-REPORT-ADMISSION-UNIT-RO
+    status: ACTIVE
+    base: baf44429559647943d6a501234500aabf8c86a7c
+    expires: 2027-01-15
+    reason: Verifică admiterea recipiselor și independența axelor de memorie în poarta unitară. Componentele exercită profilul real și resping publicarea după modificarea unei surse închise.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=LearningReceiptAdmissionUnitTest,LearningRunReportContractTest,ReportHeapProfileUnitTest,ReportHeapComponentTest,GameEvidenceBodiesContractTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/learning/LearningReceiptAdmissionUnitTest.java
+      - atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractFixture.java
+      - atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/acceptance/heap/ReportHeapComponentTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/acceptance/heap/ReportHeapProfileAssertions.java
+      - atf-tests/src/test/java/atf/tests/reporting/acceptance/heap/ReportHeapProfileUnitTest.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+```

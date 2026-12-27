@@ -4,6 +4,8 @@ import atf.android.evidence.component.ComponentInputs;
 import atf.testkit.AtfComponentTest;
 import atf.tests.learning.EvidenceSelectionPolicyUnitTest;
 import atf.tests.learning.InlineComparisonValuesUnitTest;
+import atf.tests.learning.LearningReceiptAdmissionUnitTest;
+import atf.tests.reporting.acceptance.heap.ReportHeapProfileUnitTest;
 import atf.tests.reporting.text.ReportTextValueMatcherTest;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
@@ -35,9 +37,12 @@ class GameEvidenceBodiesContractTest {
         var selectionUnits = EvidenceSelectionPolicyUnitTest.class;
         var presentationUnits = GameReportPresentationUnitTest.class;
         var interningUnits = InlineComparisonValuesUnitTest.class;
+        var receiptUnits = LearningReceiptAdmissionUnitTest.class;
+        var heapProfileUnits = ReportHeapProfileUnitTest.class;
         var request = LauncherDiscoveryRequestBuilder.request()
                 .selectors(selectClass(bodyUnits), selectClass(matcherUnits), selectClass(textAuditUnits),
-                        selectClass(selectionUnits), selectClass(presentationUnits), selectClass(interningUnits))
+                        selectClass(selectionUnits), selectClass(presentationUnits), selectClass(interningUnits),
+                        selectClass(receiptUnits), selectClass(heapProfileUnits))
                 .filters(EngineFilter.includeEngines("junit-jupiter"), TagFilter.includeTags("unit"))
                 .configurationParameter("junit.jupiter.extensions.autodetection.enabled", "false")
                 .configurationParameter("junit.jupiter.execution.parallel.enabled", "false")
@@ -67,7 +72,8 @@ class GameEvidenceBodiesContractTest {
             throw failure;
         }
         assertEquals(Map.of(bodyUnits.getName(), 8L, matcherUnits.getName(), 3L, textAuditUnits.getName(), 3L,
-                selectionUnits.getName(), 4L, presentationUnits.getName(), 2L, interningUnits.getName(), 1L),
+                selectionUnits.getName(), 4L, presentationUnits.getName(), 2L, interningUnits.getName(), 1L,
+                receiptUnits.getName(), 2L, heapProfileUnits.getName(), 1L),
                 counts, "Discover every report unit case");
         long discovered = identities.size();
         assertEquals(discovered, summary.getTestsFoundCount(), "Execute the discovered report unit population");

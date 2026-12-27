@@ -7,7 +7,7 @@ import atf.tests.reporting.GameReportPolicy;
 
 import atf.testkit.AtfComponentTest;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static atf.tests.learning.LearningRunReportContractFixture.fixture;
 import atf.tests.reporting.*;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
@@ -16,6 +16,7 @@ import com.fasterxml.jackson.databind.node.*;
 import java.nio.file.*;
 import java.util.*;
 import org.jsoup.Jsoup;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.TestInfo;
@@ -64,12 +65,12 @@ class LearningRunReportContractTest {
             List.of(input("only-skip","SKIP")),FIXTURE_REPORT));
     }
 
-    @Test void zeroDetailContradictoryPassAndChangedClosedSourceAreRefused()throws Exception{
-        var pass=fixture("nominal","PASS");((ArrayNode)pass.path("checkpoints")).removeAll();AuditedAssertions.assertThrows(IllegalArgumentException.class,()->LearningRunReport.validate(pass));
-        var contradiction=fixture("contradiction","FAIL");contradiction.put("status","PASS");AuditedAssertions.assertThrows(IllegalArgumentException.class,()->LearningRunReport.validate(contradiction));
-        var missingParameters=fixture("missing-parameters","PASS");missingParameters.remove("parameters");AuditedAssertions.assertThrows(IllegalArgumentException.class,()->LearningRunReport.validate(missingParameters));var
-            unknownSchema=fixture("unknown-schema","PASS");unknownSchema.put("schemaVersion",99);AuditedAssertions.assertThrows(IllegalArgumentException.class,()->LearningRunReport.validate(unknownSchema));
-        var source=input("immutable","PASS");Files.writeString(source.source(),"{}");AuditedAssertions.assertThrows(IllegalArgumentException.class,()->LearningRunReport.publish(folder.resolve("changed.html"),List.of(source),FIXTURE_REPORT));
+    @Test @DisplayName("Changed closed source is refused during report publication")
+    void zeroDetailContradictoryPassAndChangedClosedSourceAreRefused() throws Exception {
+        var source = input("immutable", "PASS");
+        Files.writeString(source.source(), "{}");
+        AuditedAssertions.assertThrows(IllegalArgumentException.class,
+                () -> LearningRunReport.publish(folder.resolve("changed.html"), List.of(source), FIXTURE_REPORT));
     }
 
     @Test void missingSelectedReceiptCannotBeTurnedIntoASmallerAcceptedSuite()throws Exception{
@@ -107,12 +108,4 @@ class LearningRunReportContractTest {
     private LearningRunReport.Input input(String id,String status)throws Exception{var receipt=fixture(id,status);Path file=folder.resolve(id+".json");byte[] data=JSON.writeValueAsBytes(receipt);Files.write(file,data);return new
         LearningRunReport.Input(file,receipt,LearningRunReport.hash(data));}
 
-    private static ObjectNode fixture(String id,String status){
-        var r=JSON.createObjectNode();r.put("schemaVersion",1);r.put("runId","controlled-report-contract");r.put("invocationId",id);r.put("className","controlled.Component");r.put("methodName","sameName");
-            r.putObject("parameters").put("caseId",id);r.put("startedAt","2026-11-02T17:00:00Z");r.put("endedAt","2026-11-02T17:00:00.013Z");r.put("durationNanos",13_000_001);r.put("status",status);
-            if(!status.equals("PASS"))r.put("failure","CONTROLLED "+status+"; no business/device failure claimed");var cps=r.putArray("checkpoints");
-        if(status.equals("PASS")||status.equals("FAIL")){var cp=cps.addObject();cp.put("owner",id+"/checkpoint-1");cp.put("title","Controlled component state");cp.putObject("context").put("seed","9223372036854775807").put("literal",
-            "first\r\nlast & &#13; <x>");var assertions=cp.putArray("comparisons");assertions.addObject().put("name","Exact integer text").put("expected","9223372036854775807").put("actual","9223372036854775807").put("passed",true);
-            assertions.addObject().put("name","Final comparison").put("expected",41).put("actual",status.equals("PASS")?41:42).put("passed",status.equals("PASS"));}return r;
-    }
 }
