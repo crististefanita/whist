@@ -34,8 +34,8 @@ The [Maven suite catalog](../../../config/atf-test-suites.json) binds each prima
 | Pure in-memory values, typed text, entities, fragment order and selection policies | Unit | Preserve each positive and negative JUnit case. |
 | Files, real rendering, processes, publication or Android | Component | Keep observations that let a reader audit the exercised boundary. |
 
-- The [reporting gate](../../../atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java) runs 21 unit cases for report values, text, settings and selection and records their results in one component invocation.
-- The 0.35.1 release qualified 80 reporting invocations. The current owner declares 68 component invocations after moving pure text, evidence selection and value presentation checks to unit scope.
+- The [reporting gate](../../../atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java) runs 24 unit cases for report values, settings, selection and admission rules. It records their results in one component invocation.
+- The 0.35.1 release qualified 80 reporting invocations. The current owner declares 67 component invocations.
   Compare canonical HTML and execution receipts separately from the retained catalog and the Git pack.
   Keep admitted Android captures with their scenarios and use exact comparisons for synthetic report mutations.
   [0.35.1 measurement](https://github.com/crististefanita/whist/blob/7f33ffe315f1dce4866db4bcc6929457f91abee7/artifacts/0.35.1/reports/rpt04-measurement.json)
@@ -45,8 +45,9 @@ The [Maven suite catalog](../../../config/atf-test-suites.json) binds each prima
 | --- | ---: | ---: |
 | Evidence selection | 62,180 B | 64,743 B |
 | Report presentation and value interning | 35,811 B | 34,681 B |
+| Receipt admission and heap profiles | 21,341 B | 22,411 B |
 
-Both comparisons restored the canonical HTML byte for byte. [Report value measurement receipt](../../../artifacts/qualification/reporting-unit-shift.json)
+Each comparison restored its canonical HTML byte for byte. [Report values](../../../artifacts/qualification/reporting-unit-shift.json) · [Receipt admission and heap profiles](../../../artifacts/qualification/reporting-admission-unit-shift.json)
 
 ### Executable dependency selection
 
