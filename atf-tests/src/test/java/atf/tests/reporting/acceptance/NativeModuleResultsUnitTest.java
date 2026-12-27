@@ -11,7 +11,7 @@ import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 
 @AtfUnitTest
-class NativeModuleResultsUnitTest {
+public class NativeModuleResultsUnitTest {
     @Test
     void nativeTotalsPreserveFailuresErrorsSkipsAndFractionalSeconds() throws Exception {
         var document = DocumentBuilderFactory.newInstance().newDocumentBuilder().newDocument();
