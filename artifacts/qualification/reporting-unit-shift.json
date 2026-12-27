@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "kind": "WHIST_REPORT_VALUES_UNIT_QUALIFICATION",
+  "status": "PASS",
+  "source": {
+    "main": "3a0a57a2d8ec01b2a204fad7dda7a69efc1be449",
+    "main_RO": "944a9597a5f5a4dc77a81ae8a76885875392d0d4",
+    "testedBlobs": [
+      {
+        "path": "atf-tests/src/test/java/atf/tests/reporting/GameReportPolicyContractTest.java",
+        "gitBlob": "96923b6d0ef435fd4260e93f71431791c86565f8"
+      },
+      {
+        "path": "atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java",
+        "gitBlob": "8aba390cc440f19704e422e10e74df69bb258bd0"
+      },
+      {
+        "path": "atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractTest.java",
+        "gitBlob": "fc16e354562d983b96561186102eb16dd88c29be"
+      },
+      {
+        "path": "atf-tests/src/test/java/atf/tests/learning/InlineComparisonValuesUnitTest.java",
+        "gitBlob": "46e52767a9f5d68714968484282082fac5cb3cee"
+      },
+      {
+        "path": "atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java",
+        "gitBlob": "2d0be14ce0413a2019729a07ca046cf7b898d122"
+      }
+    ]
+  },
+  "verification": {
+    "mavenTests": 33,
+    "unitGate": {
+      "before": {
+        "expected": 18,
+        "sha256": "1105a301d63b5b5e5590487910d7056bf5e83d6877da6ea755b51e6ad2d3d968"
+      },
+      "after": {
+        "expected": 21,
+        "sha256": "e864419e359f540fa46359265a9201b865da0047ecb48eedbefa63c2a79110f8"
+      }
+    },
+    "componentInvocations": {
+      "before": 70,
+      "after": 68,
+      "retainedIdentitySha256": "1532940c124eb43b20b0b2b8fef089161bf5bd0b5ebb85104236b9430a4d820b"
+    },
+    "movedComponentInvocations": [
+      "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfReportingComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.learning.LearningRunReportContractTest]/[method:localInterningPreservesDifferentLongValuesWithoutUsingTheirVerdict()]",
+      "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfReportingComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.reporting.GameReportPolicyContractTest]/[method:optionalBudgetHasExactBoundaryAndNeverUsesRawSensitiveValues()]"
+    ],
+    "unitInvocations": [
+      "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfUnitSuite]/[engine:junit-jupiter]/[class:atf.tests.reporting.GameReportPresentationUnitTest]/[method:optionalBudgetHasExactBoundaryAndNeverUsesRawSensitiveValues()]",
+      "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfUnitSuite]/[engine:junit-jupiter]/[class:atf.tests.learning.InlineComparisonValuesUnitTest]/[method:localInterningPreservesDifferentLongValuesWithoutUsingTheirVerdict()]",
+      "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfUnitSuite]/[engine:junit-jupiter]/[class:atf.tests.reporting.GameReportPresentationUnitTest]/[method:typedSettingsRejectUnlimitedBodyOrBelowMinimumAssertionWidth()]"
+    ]
+  },
+  "focusedReport": {
+    "scope": "same report gate and YAML policy component, plus two moved component invocations in the baseline",
+    "extentBytesSaved": 35811,
+    "compactBytesSaved": 34681,
+    "before": {
+      "extentBytes": 2488484,
+      "restoredSha256": "1105a301d63b5b5e5590487910d7056bf5e83d6877da6ea755b51e6ad2d3d968",
+      "publishedFiles": 5,
+      "publishedBytes": 2490520,
+      "uniqueBodies": 14,
+      "references": 15
+    },
+    "after": {
+      "extentBytes": 2452673,
+      "restoredSha256": "e864419e359f540fa46359265a9201b865da0047ecb48eedbefa63c2a79110f8",
+      "publishedFiles": 5,
+      "publishedBytes": 2455839,
+      "uniqueBodies": 9,
+      "references": 9
+    }
+  },
+  "proofSha256": {
+    "maven": "094b7bc5167ac12b7794ca6af71abc68e0684c3f374b319c8a78c32dd81b0431",
+    "jupiter": "c2ea008868c0e7443e355ccfdf7d7fc551e43a8d46d8b394279f793f66dbd7a0",
+    "publication": "b7919750c42e1e8855a362f0df4b846144d5975df09fafd73d66927bc7837201"
+  }
+}

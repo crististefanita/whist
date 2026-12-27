@@ -34,15 +34,19 @@ The [Maven suite catalog](../../../config/atf-test-suites.json) binds each prima
 | Pure in-memory values, typed text, entities, fragment order and selection policies | Unit | Preserve each positive and negative JUnit case. |
 | Files, real rendering, processes, publication or Android | Component | Keep observations that let a reader audit the exercised boundary. |
 
-- The reporting gate executes eight `GameEvidenceBodiesUnitTest`, three `ReportTextValueMatcherTest`, three `GameReportTextAuditContractTest` and four `EvidenceSelectionPolicyUnitTest` cases.
-  The existing component invocation checks all 18 outcomes and records them once.
-- The 0.35.1 release qualified 80 reporting invocations. The current owner declares 70 after the pure text and evidence-selection cases moved to unit scope.
+- The [reporting gate](../../../atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java) runs 21 unit cases for report values, text, settings and selection and records their results in one component invocation.
+- The 0.35.1 release qualified 80 reporting invocations. The current owner declares 68 component invocations after moving pure text, evidence selection and value presentation checks to unit scope.
   Compare canonical HTML and execution receipts separately from the retained catalog and the Git pack.
   Keep admitted Android captures with their scenarios and use exact comparisons for synthetic report mutations.
   [0.35.1 measurement](https://github.com/crististefanita/whist/blob/7f33ffe315f1dce4866db4bcc6929457f91abee7/artifacts/0.35.1/reports/rpt04-measurement.json)
   · [Retention contract](../../platform/ATF_ReleaseRetention.md)
 
-- Moving the four selection cases reduced the focused compact report by 64,743 bytes. Both samples restored to their original HTML digest.
+| Focused comparison | Extent reduction | Compact reduction |
+| --- | ---: | ---: |
+| Evidence selection | 62,180 B | 64,743 B |
+| Report presentation and value interning | 35,811 B | 34,681 B |
+
+Both comparisons restored the canonical HTML byte for byte. [Report value measurement receipt](../../../artifacts/qualification/reporting-unit-shift.json)
 
 ### Executable dependency selection
 
