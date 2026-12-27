@@ -203,7 +203,7 @@ The published Whist 0.34.0 Test APK passed a loopback transfer through the relea
 
 ### Native DownloadManager transfer of the Whist APK
 
-On Android API 28, DownloadManager transferred the Whist 0.35.0 Test APK and its checksum. PackageManager verified the signer of the published Whist 0.35.1 APK using the local asset.
+On Android API 28, DownloadManager transferred the two retained public Whist APKs and their checksums.
 
 ```mermaid
 flowchart LR
@@ -218,7 +218,7 @@ flowchart LR
 <summary><strong>Legend — access and transfer</strong></summary>
 
 - Public access identifies the release endpoint. DownloadManager supplies the bytes for archive verification.
-- PackageManager reads the signature from the downloaded archive.
+- The probe opens the completed download through DownloadManager and verifies the closed private copy. PackageManager reads the signature from that copy.
 
 </details>
 
@@ -226,9 +226,8 @@ flowchart LR
 |---|---|
 | DownloadManager · 0.35.0 | The APK (2,269,349 bytes) and its checksum (86 bytes) matched their pinned SHA-256 values. All 42 ZIP entries passed the CRC check. |
 | PackageManager · 0.35.1 | The modern signer, certificate history and legacy signer returned the pinned fingerprint for `ro.whistlab.app`, version code 90. |
-| Archive integrity · 0.35.1 | The local published asset matched its pinned size (2,269,345 bytes) and SHA-256. All 42 ZIP entries passed the CRC check. |
-| DownloadManager · 0.35.1 | The checksum matched all 86 bytes and named the expected APK. The APK request reached its deadline after retries at 0 of 2,269,345 bytes. |
-| Cleanup | The signer probe removed its APK copy. The stock and matrix runs restored the original package inventory and released their leases. |
+| DownloadManager · 0.35.1 | The APK (2,269,345 bytes) and its checksum (86 bytes) matched their pinned SHA-256 values. All 42 ZIP entries passed the CRC check. |
+| Cleanup | The launcher removed the disposable users and probe registrations, verified the original package inventory and released the leases. |
 
 The Android 9 watchdog stopped `system_server` when `installd.prepareAppProfile` blocked during user unlock. That stall also occurred with the original user in the foreground.
 

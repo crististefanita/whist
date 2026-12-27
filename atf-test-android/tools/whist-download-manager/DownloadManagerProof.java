@@ -11,13 +11,14 @@ import android.database.Cursor;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
-import android.os.Environment;
+import android.os.ParcelFileDescriptor;
 import android.os.SystemClock;
 import android.util.Base64;
 
 import java.io.File;
 import java.io.DataInputStream;
 import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
@@ -127,11 +128,11 @@ public final class DownloadManagerProof extends Instrumentation {
             }
         }
         for (File file : files) {
-            boolean absentAfterManagerCleanup = !file.exists();
-            if (!absentAfterManagerCleanup) file.delete();
+            boolean existed = file.exists();
+            if (existed) file.delete();
             boolean absent = !file.exists();
-            cleanup.put(new JSONObject().put("kind", "ownedDownloadDestination")
-                    .put("removedByManagerOrAbsent", absentAfterManagerCleanup).put("absent", absent));
+            cleanup.put(new JSONObject().put("kind", "ownedPrivateArchiveCopy")
+                    .put("existedBeforeCleanup", existed).put("absent", absent));
             if (!absent && failure == null) failure = "DESTINATION_CLEANUP_FAILED";
         }
         return failure;
@@ -140,19 +141,21 @@ public final class DownloadManagerProof extends Instrumentation {
     static File receive(Context context, DownloadManager manager, String url, long size, String expectedSha, String suffix,
                                 List<Long> downloads, List<File> files, JSONObject receipt, long deadlineMs) throws Exception {
         long start = SystemClock.elapsedRealtime();
-        File area = context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
-        require(area != null && area.isDirectory(), "APP_DOWNLOAD_DIRECTORY_UNAVAILABLE");
+        File area = context.getCacheDir();
+        require(area != null && area.isDirectory(), "APP_PRIVATE_DOWNLOAD_CACHE_UNAVAILABLE");
         String name = "whist-proof-" + UUID.randomUUID() + suffix;
         File destination = new File(area, name);
         require(!destination.exists(), "DOWNLOAD_DESTINATION_ALREADY_EXISTS");
         files.add(destination);
         var request = new DownloadManager.Request(Uri.parse(url)).setTitle("Whist distribution proof")
-                .setVisibleInDownloadsUi(false).setDestinationInExternalFilesDir(context, Environment.DIRECTORY_DOWNLOADS, name);
+                .setVisibleInDownloadsUi(false);
         long id = manager.enqueue(request);
         downloads.add(id);
         var observations = new JSONArray();
         receipt.put("id", id).put("expectedBytes", size).put("expectedSha256", expectedSha).put("statusTransitions", observations)
-                .put("destinationInitiallyAbsent", true).put("input", "DownloadManager app-specific destination")
+                .put("destinationInitiallyAbsent", true)
+                .put("input", "DownloadManager provider-managed destination via openDownloadedFile")
+                .put("staging", "app-private cache")
                 .put("watchdogMs", deadlineMs);
         int previousStatus = -1;
         int previousReason = -1;
@@ -173,26 +176,45 @@ public final class DownloadManagerProof extends Instrumentation {
             require(elapsed < deadlineMs, "DOWNLOAD_MANAGER_DEADLINE");
             SystemClock.sleep(250);
         }
-        long visibility = SystemClock.elapsedRealtime();
-        while ((!destination.isFile() || destination.length() == 0) && SystemClock.elapsedRealtime() - visibility < 5000) {
-            SystemClock.sleep(250);
-        }
-        receipt.put("destinationBytes", destination.length()).put("destinationVisibilityMs", SystemClock.elapsedRealtime() - visibility);
-        require(destination.isFile() && destination.length() == size, "APK_RESPONSE_LENGTH");
-        var digest = MessageDigest.getInstance("SHA-256");
+        ParcelFileDescriptor descriptor = manager.openDownloadedFile(id);
+        require(descriptor != null, "DOWNLOAD_MANAGER_DESCRIPTOR_UNAVAILABLE");
         long count = 0;
-        try (var input = new FileInputStream(destination)) {
+        long descriptorSize;
+        try (var input = new ParcelFileDescriptor.AutoCloseInputStream(descriptor);
+                var output = new FileOutputStream(destination)) {
+            descriptorSize = descriptor.getStatSize();
+            receipt.put("descriptorDeclaredBytes", descriptorSize);
             byte[] buffer = new byte[16384];
             int length;
             while ((length = input.read(buffer)) != -1) {
                 count += length;
+                if (count > size) receipt.put("receivedBytes", count);
                 require(count <= size, "APK_RESPONSE_TOO_LARGE");
+                output.write(buffer, 0, length);
+            }
+        }
+        JSONObject terminal = receipt.getJSONObject("downloadManager");
+        long declaredSize = terminal.getLong("totalBytes");
+        long stagedBytes = destination.length();
+        receipt.put("destinationBytes", stagedBytes).put("receivedBytes", count);
+        require(destination.isFile() && stagedBytes == size && count == size
+                && terminal.getLong("bytesDownloaded") == size && (declaredSize < 0 || declaredSize == size)
+                && (descriptorSize < 0 || descriptorSize == size), "APK_RESPONSE_LENGTH");
+
+        var digest = MessageDigest.getInstance("SHA-256");
+        long inspectedBytes = 0;
+        try (var input = new FileInputStream(destination)) {
+            byte[] buffer = new byte[16384];
+            int length;
+            while ((length = input.read(buffer)) != -1) {
+                inspectedBytes += length;
+                require(inspectedBytes <= size, "APK_RESPONSE_TOO_LARGE");
                 digest.update(buffer, 0, length);
             }
         }
         String actualSha = hex(digest.digest());
-        receipt.put("receivedBytes", count).put("receivedSha256", actualSha);
-        require(count == size && receipt.getJSONObject("downloadManager").getLong("bytesDownloaded") == size, "APK_RESPONSE_LENGTH");
+        receipt.put("verifiedFileBytes", inspectedBytes).put("receivedSha256", actualSha);
+        require(inspectedBytes == size, "APK_RESPONSE_LENGTH");
         require(actualSha.equals(expectedSha), "APK_RESPONSE_SHA256");
         return destination;
     }
