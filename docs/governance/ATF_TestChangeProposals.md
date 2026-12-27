@@ -3205,3 +3205,25 @@ testChanges:
       - config/atf-component-dependencies.json
       - config/atf-component-reader-seals.json
 ```
+
+## Whist 0.35.2 release version
+
+```yaml
+testChanges:
+  - id: WHIST-0352-RELEASE-VERSION-EN
+    status: ACTIVE
+    base: a1406843478c8f58e7527c26473ca7af1ce9aafe
+    expires: 2027-01-15
+    reason: Bind the signed Android release to Whist 0.35.2 and verify that version-only changes preserve the component reuse boundary.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - whist-lab-app/app/build.gradle
+  - id: WHIST-0352-RELEASE-VERSION-RO
+    status: ACTIVE
+    base: 9a69734bf60e682d63b13924b882000c0a7fb088
+    expires: 2027-01-15
+    reason: Bind the signed Android release to Whist 0.35.2 and verify that version-only changes preserve the component reuse boundary.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - whist-lab-app/app/build.gradle
+```
