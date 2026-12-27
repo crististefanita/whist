@@ -81,3 +81,19 @@ APK-ul Whist 0.34.0 semnat din canalul Test a reluat o salvare legală la șase 
 - Patru capturi PNG originale cu XML pereche acoperă ambele poziții orizontale la fiecare deschidere. Recipisa leagă 42 de măsurători raster de APK, salvarea de test și edițiile sursei.
 
 [Dovada marcajelor la șase locuri](evidence/six-seat-history-marks.json)
+
+<a id="romanian-standard-history-marks"></a>
+
+## Marcajele istoricului în română la text standard
+
+APK-ul semnat Whist 0.35.1 Test a redeschis ambele checkpoint-uri în română, pe Android API 28 în portret, la text standard.
+
+| Locuri | Mână | Contururi de serie în rând | Celule `P` vecine fără contur |
+| ---: | ---: | ---: | ---: |
+| 5 | 10 | 5 | 10 |
+| 6 | 11 | 6 | 12 |
+
+- La ambele deschideri, licitațiile de zero ratate au păstrat tăietura vizibilă, iar cele îndeplinite au rămas fără marcaj.
+- La fiecare deschidere s-au capturat ambele poziții orizontale. XML-ul dinaintea și de după fiecare PNG confirmă celulele afișate, iar checkpoint-ul citit din aplicație corespunde celui admis.
+
+[Recipisa calificării istoricului în română](evidence/romanian-standard-history-marks.json)

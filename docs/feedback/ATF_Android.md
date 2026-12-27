@@ -19,8 +19,7 @@ Folosește [contractul istoricului de scor](../game/ATF_ScoreHistory.md#compatib
 | Două coloane | Compară licitatul și scorul cumulat pentru fiecare loc la prima și ultima mână. Include zero și valori negative în `P`, în RO/EN cu text normal și mărit. |
 | Dreptunghi de serie | Compară contururile de bonus și penalizare pentru ±5 și ±10, inclusiv o penalizare cu total pozitiv. Verifică apariția marcajului numai în celula `P` care primește ajustarea. |
 | Randare | Păstrează rasterul original de pe APK și verifică toate cele patru laturi, lizibilitatea cifrelor și a semnului, precum și spațiul până la contur fără suprapuneri, inclusiv la text mărit. |
-| Tăietură oblică | Pe profilurile rămase, compară licitațiile ratate cu cele îndeplinite, inclusiv la zero. Verifică tăietura și lizibilitatea cifrei în rasterul Android original. |
-| Integritatea marcajelor | Redeschide istoricul pe profilurile native rămase și verifică mâna și locul fiecărui marcaj afișat. |
+| Tăietura și marcajele de scor | Extinde [probele calificate](../game/ATF_ScoreHistory.md#verificarea-mecanismului) la text mărit și la numerele de locuri rămase. Compară licitațiile ratate și îndeplinite, inclusiv la zero, în rasterul Android original. Verifică cifra și tăietura, apoi asociază fiecare marcaj cu mâna și locul după redeschidere. |
 | Separatoare | Compară pixelii Android de la antet la rânduri cu [contractul de afișare](../testing/reporting/ATF_Display.md#antet-și-afișarea-scorului) pentru aliniere și o singură rotunjire la pixeli. |
 
 ## Calificarea modificărilor vizuale
