@@ -22,16 +22,25 @@ Runnerul colecțiilor deține pregătirea izolată a surselor, admiterea depende
 
 - `run-component-suites.ps1 -Groups` acceptă acești identificatori de grup independent de modulul Maven comun. Fiecare clasă executabilă are exact un responsabil primar. Suitele focalizate rămân perspective de diagnostic ale părinților primari declarați; nu adaugă acoperire și nu înlocuiesc un receipt primar eșuat.
 
-- Colecția de raportare execută în JUnit opt cazuri `GameEvidenceBodiesUnitTest` și trei cazuri `ReportTextValueMatcherTest`.
-  Poarta de componentă verifică ambele seturi și înregistrează o singură observație compactă. Operațiile pe fișiere,
-  randarea, procesele, Android și publicarea rămân la nivel de componentă.
-- Colecția de raportare a trecut de la 86 la 80 de invocări de componentă în 0.35.1 și la 77 după mutarea potrivirilor
-  de text la nivel unitar. Compară raportul HTML canonic și recipisa execuției separat de catalogul păstrat și de pachetul Git.
+- `component-evidence-scope.mjs` compară inventarele sursei. Cu același descriptor de responsabilitate, schimbările numai în Markdown selectează responsabilul documentației; ghidurile bilingve ale regulilor selectează și colecția regulilor.
+- Schimbările ghidurilor bibliotecilor păstrează dependența de integritatea sursei. Inventarul release-ului schimbat invalidează responsabilul documentației. Codul ATF comun, selectorii schimbați și căile necunoscute invalidează conservator consumatorii necesari.
+
+<a id="reporting-qualification"></a>
+
+### Calificarea raportării
+
+| Contract exercitat | Nivel | Dovadă de calificare |
+| --- | --- | --- |
+| Valori din memorie, text tipizat, entități și ordinea fragmentelor | Unitar | Păstrează fiecare caz JUnit pozitiv și negativ. |
+| Fișiere, randare efectivă, procese, publicare sau Android | Componentă | Păstrează observațiile care permit auditarea contractului exercitat. |
+
+- Poarta de raportare execută opt cazuri `GameEvidenceBodiesUnitTest`, trei `ReportTextValueMatcherTest` și trei `GameReportTextAuditContractTest`.
+  Invocarea de componentă existentă verifică toate cele 14 rezultate și le înregistrează o singură dată.
+- Colecția de raportare a trecut de la 86 la 80 de invocări de componentă în 0.35.1, apoi la 77 și 74 prin mutarea verificărilor de text la nivel unitar.
+  Compară rapoartele HTML canonice și recipisele execuției separat de catalogul păstrat și de pachetul Git.
   Păstrează capturile Android admise lângă scenarii și folosește comparații exacte pentru mutațiile rapoartelor sintetice.
   [Măsurătoarea 0.35.1](https://github.com/crististefanita/whist/blob/7f33ffe315f1dce4866db4bcc6929457f91abee7/artifacts/0.35.1/reports/rpt04-measurement.json)
   · [Contractul de retenție](../../platform/ATF_ReleaseRetention.md)
-- `component-evidence-scope.mjs` compară inventarele sursei. Cu același descriptor de responsabilitate, schimbările numai în Markdown selectează responsabilul documentației; ghidurile bilingve ale regulilor selectează și colecția regulilor.
-- Schimbările ghidurilor bibliotecilor păstrează dependența de integritatea sursei. Inventarul release-ului schimbat invalidează responsabilul documentației. Codul ATF comun, selectorii schimbați și căile necunoscute invalidează conservator consumatorii necesari.
 
 ### Selecția după dependențe executabile
 

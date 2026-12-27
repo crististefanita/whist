@@ -3043,3 +3043,37 @@ testChanges:
       - config/atf-component-dependencies.json
       - config/atf-component-reader-seals.json
 ```
+
+## Auditul textului din rapoarte în suita unitară
+
+```yaml
+testChanges:
+  - id: WHIST-REPORT-AUDIT-UNIT-GATE-EN
+    status: ACTIVE
+    base: bfb2072c3d05c893b4854c05553add3be895c88d
+    expires: 2027-01-15
+    reason: Move the three pure report text audit cases into unit scope and keep complete outcomes in the existing reporting gate.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=GameEvidenceBodiesUnitTest,ReportTextValueMatcherTest,GameReportTextAuditContractTest,GameEvidenceBodiesContractTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameReportComponentSuite.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameReportTextAuditContractTest.java
+      - atf-tests/src/test/java/atf/tests/suites/components/AtfReportingComponentSuite.java
+      - config/atf-component-collections.json
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+  - id: WHIST-REPORT-AUDIT-UNIT-GATE-RO
+    status: ACTIVE
+    base: 833df74d85e088171a42ecae76e13067a2cb27a4
+    expires: 2027-01-15
+    reason: Move the three pure report text audit cases into unit scope and keep complete outcomes in the existing reporting gate.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=GameEvidenceBodiesUnitTest,ReportTextValueMatcherTest,GameReportTextAuditContractTest,GameEvidenceBodiesContractTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameReportComponentSuite.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameReportTextAuditContractTest.java
+      - atf-tests/src/test/java/atf/tests/suites/components/AtfReportingComponentSuite.java
+      - config/atf-component-collections.json
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+```

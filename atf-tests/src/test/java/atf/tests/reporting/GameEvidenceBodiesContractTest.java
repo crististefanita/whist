@@ -21,7 +21,7 @@ import static java.util.stream.Collectors.counting;
 import static java.util.stream.Collectors.groupingBy;
 import static org.junit.platform.engine.discovery.DiscoverySelectors.selectClass;
 
-/** Reporting qualification requires independent Jupiter results for report bodies and text matching. */
+/** Reporting qualification requires independent Jupiter results for report bodies, text matching and text reconciliation. */
 @AtfComponentTest
 class GameEvidenceBodiesContractTest {
     @RegisterExtension static final GameReportAudit AUDIT = new GameReportAudit();
@@ -29,7 +29,9 @@ class GameEvidenceBodiesContractTest {
     @Test void reportBodyUnitsPass(ComponentInputs inputs) {
         var bodyUnits = GameEvidenceBodiesUnitTest.class;
         var matcherUnits = ReportTextValueMatcherTest.class;
-        var request = LauncherDiscoveryRequestBuilder.request().selectors(selectClass(bodyUnits), selectClass(matcherUnits))
+        var textAuditUnits = GameReportTextAuditContractTest.class;
+        var request = LauncherDiscoveryRequestBuilder.request()
+                .selectors(selectClass(bodyUnits), selectClass(matcherUnits), selectClass(textAuditUnits))
                 .filters(EngineFilter.includeEngines("junit-jupiter"), TagFilter.includeTags("unit"))
                 .configurationParameter("junit.jupiter.extensions.autodetection.enabled", "false")
                 .configurationParameter("junit.jupiter.execution.parallel.enabled", "false")
@@ -58,8 +60,8 @@ class GameEvidenceBodiesContractTest {
             for (var result : summary.getFailures()) failure.addSuppressed(result.getException());
             throw failure;
         }
-        assertEquals(Map.of(bodyUnits.getName(), 8L, matcherUnits.getName(), 3L), counts,
-                "Discover every report body and text matching unit case");
+        assertEquals(Map.of(bodyUnits.getName(), 8L, matcherUnits.getName(), 3L, textAuditUnits.getName(), 3L), counts,
+                "Discover every report body, text matching and text reconciliation unit case");
         long discovered = identities.size();
         assertEquals(discovered, summary.getTestsFoundCount(), "Execute the discovered report unit population");
         assertEquals(discovered, summary.getTestsSucceededCount(), "Every report unit case must succeed");
