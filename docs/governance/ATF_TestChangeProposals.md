@@ -3227,3 +3227,29 @@ testChanges:
     paths:
       - whist-lab-app/app/build.gradle
 ```
+
+## Native distribution probe selection
+
+```yaml
+testChanges:
+  - id: WHIST-0352-NATIVE-DISTRIBUTION-SCOPE-EN
+    status: ACTIVE
+    base: a1406843478c8f58e7527c26473ca7af1ce9aafe
+    expires: 2027-01-15
+    reason: Route the DownloadManager proof launcher to component qualification and retain the Android fallback for unknown runtime paths.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/release-test-scope.mjs
+      - atf-tests/tools/release-test-scope.test.mjs
+      - config/atf-component-reader-seals.json
+  - id: WHIST-0352-NATIVE-DISTRIBUTION-SCOPE-RO
+    status: ACTIVE
+    base: 9a69734bf60e682d63b13924b882000c0a7fb088
+    expires: 2027-01-15
+    reason: Route the DownloadManager proof launcher to component qualification and retain the Android fallback for unknown runtime paths.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/release-test-scope.mjs
+      - atf-tests/tools/release-test-scope.test.mjs
+      - config/atf-component-reader-seals.json
+```

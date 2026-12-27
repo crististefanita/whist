@@ -24,6 +24,15 @@ test('launcher capability probes stay in component qualification while unknown s
   assert.deepEqual(unknown.requiredE2eGroups, [...allFlows].sort());
 });
 
+test('native distribution probe selects its component without requiring product journeys', () => {
+  const probe = 'scripts/run-whist-native-distribution.ps1';
+  const selected = deriveReleaseTestScope(new Map([[probe, 'before']]), new Map([[probe, 'after']]), groups);
+  assert.equal(selected.changes[0].rule, 'non-runtime');
+  assert.deepEqual(selected.requiredE2eGroups, []);
+  assert.equal(selected.userFlowChanged, false);
+  assert.ok(selected.runComponentGroups.includes('atf-tests'));
+});
+
 test('browser-only input changes preserve native journeys while shared game changes select their native consumers', () => {
   const browser = 'atf-ui-browser/src/main/java/ro/cardtable/browser/BrowserGeometry.java';
   const probe = 'atf-ui-browser/tests/responsive-game.mjs';
