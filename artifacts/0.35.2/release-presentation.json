@@ -7,5 +7,5 @@
     "Record the four-seat Android pause and return evidence captured on 0.35.1.",
     "Deliver a new signed APK with compact release evidence that can be restored and audited offline."
   ],
-  "evidenceUrlTemplate": "https://github.com/crististefanita/whist/blob/{evidenceCommit}/artifacts/0.35.2/reports/README.md"
+  "evidenceUrl": "https://github.com/crististefanita/whist/blob/6feb88f87a594dbcd4ca50324ab00a9b0d20cd53/artifacts/0.35.2/reports/README.md"
 }
