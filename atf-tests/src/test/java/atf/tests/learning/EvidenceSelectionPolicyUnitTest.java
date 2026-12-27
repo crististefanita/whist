@@ -81,6 +81,17 @@ public class EvidenceSelectionPolicyUnitTest {
         assertThrows(UnsupportedOperationException.class, () -> selected.policy().alwaysIncludeCollections().clear());
     }
 
+    @Test void callerCannotChangeCapturedReceiptOrSelectedInputs() throws Exception {
+        var original = input("a", "PASS", "expert");
+        ((ObjectNode) original.receipt()).put("status", "FAIL");
+        assertEquals("PASS", original.receipt().path("status").asText());
+
+        var selection = EvidenceSelection.choose(List.of(original),
+                policy(EvidencePolicy.DetailLevel.FULL, 2, 3, 40, 100));
+        assertEquals("PASS", selection.inputs().getFirst().receipt().path("status").asText());
+        assertThrows(UnsupportedOperationException.class, () -> selection.inputs().clear());
+    }
+
     private static EvidencePolicy policy(EvidencePolicy.DetailLevel level, int invocations, int rows, int context, int optional) {
         return new EvidencePolicy(level, invocations, rows, context, 1, optional);
     }
