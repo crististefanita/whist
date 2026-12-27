@@ -42,6 +42,8 @@ The [Maven suite catalog](../../../config/atf-test-suites.json) binds each prima
   [0.35.1 measurement](https://github.com/crististefanita/whist/blob/7f33ffe315f1dce4866db4bcc6929457f91abee7/artifacts/0.35.1/reports/rpt04-measurement.json)
   · [Retention contract](../../platform/ATF_ReleaseRetention.md)
 
+- Moving the four selection cases reduced the focused compact report by 64,743 bytes. Both samples restored to their original HTML digest.
+
 ### Executable dependency selection
 
 The candidate graph selects owners to run and identifies original evidence that can be admitted for reuse.

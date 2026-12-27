@@ -21,7 +21,7 @@ Tools belong to Android infrastructure. PowerShell module checks ADB transport, 
 
 - On Windows, use PowerShell 7, a JDK, Android SDK Platform 36 and Build Tools 36.0.0. The build reuses the SDK files in place.
 - Choose a fresh result directory outside the checkout and the shared lease path for the intended Android API 28 device.
-- `Prepare` binds the current [published release](../../artifacts/README.md) to the helper sources and builds the disposable probe. `Run` starts and unlocks the owned user in the background. The original user stays in the foreground while the helper verifies the APK and checksum through DownloadManager.
+- `Prepare` binds the current [published release](../../artifacts/README.md) to the helper sources and builds the disposable probe. `Run` starts and unlocks the owned user in the background before installing the helper. The original user stays in the foreground while the helper verifies the APK and checksum through DownloadManager.
 
 ```powershell
 $probe = @{
