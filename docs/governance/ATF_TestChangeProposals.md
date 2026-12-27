@@ -3253,3 +3253,41 @@ testChanges:
       - atf-tests/tools/release-test-scope.test.mjs
       - config/atf-component-reader-seals.json
 ```
+
+## Unit qualification of report inputs
+
+```yaml
+testChanges:
+  - id: WHIST-REPORT-INPUTS-UNIT-EN
+    status: ACTIVE
+    base: 6ac644359e484fc321d7956c7dea9b07d40e22c0
+    expires: 2027-01-15
+    reason: Check YAML policy and native totals in memory; keep file loading, result inventory and XML rejection at the component boundary.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=EvidencePolicyYamlUnitTest,NativeModuleResultsUnitTest,GameReportPolicyContractTest,NativeModuleResultsComponentTest,GameEvidenceBodiesContractTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/main/java/atf/tests/learning/EvidencePolicyYaml.java
+      - atf-tests/src/test/java/atf/tests/learning/EvidencePolicyYamlUnitTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/acceptance/NativeModuleResults.java
+      - atf-tests/src/test/java/atf/tests/reporting/acceptance/NativeModuleResultsComponentTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/acceptance/NativeModuleResultsUnitTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameReportPolicyContractTest.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+  - id: WHIST-REPORT-INPUTS-UNIT-RO
+    status: ACTIVE
+    base: 5c4cdeac53373e44b503ee836099f5ae25973bee
+    expires: 2027-01-15
+    reason: Check YAML policy and native totals in memory; keep file loading, result inventory and XML rejection at the component boundary.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=EvidencePolicyYamlUnitTest,NativeModuleResultsUnitTest,GameReportPolicyContractTest,NativeModuleResultsComponentTest,GameEvidenceBodiesContractTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/main/java/atf/tests/learning/EvidencePolicyYaml.java
+      - atf-tests/src/test/java/atf/tests/learning/EvidencePolicyYamlUnitTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/acceptance/NativeModuleResults.java
+      - atf-tests/src/test/java/atf/tests/reporting/acceptance/NativeModuleResultsComponentTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/acceptance/NativeModuleResultsUnitTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameReportPolicyContractTest.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+```
