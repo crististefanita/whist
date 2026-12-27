@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "kind": "WHIST_REPORT_INPUT_UNIT_QUALIFICATION",
+  "status": "PASS",
+  "source": {
+    "main": "2ed985452ff3737bf8c9406a7f0e2403c4a6feae",
+    "main_RO": "9d057fd4b2e81084a470e180657068a0d79861be",
+    "reportingBaseline": "6ac644359e484fc321d7956c7dea9b07d40e22c0",
+    "baselineExecutionSource": "c96d82c74601ce97b56988d6a2f0e00c03de257c",
+    "testedBlobs": [
+      {
+        "path": "atf-tests/src/main/java/atf/tests/learning/EvidencePolicyYaml.java",
+        "gitBlob": "bf8cf1a3e7252dba7c6d12600ca311f772adc80a"
+      },
+      {
+        "path": "atf-tests/src/test/java/atf/tests/learning/EvidencePolicyYamlUnitTest.java",
+        "gitBlob": "801a9ebff3e64ad88be4c1586c153022b97c9c5c"
+      },
+      {
+        "path": "atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java",
+        "gitBlob": "550bded188d8641ae48e55bdc4c7be1fa873ca4c"
+      },
+      {
+        "path": "atf-tests/src/test/java/atf/tests/reporting/GameReportPolicyContractTest.java",
+        "gitBlob": "7e819d3d02d181f6636e744e55cc6a721e133abb"
+      },
+      {
+        "path": "atf-tests/src/test/java/atf/tests/reporting/acceptance/NativeModuleResults.java",
+        "gitBlob": "72368b905e33a7461f22b91d7d607f3d37c8e7a0"
+      },
+      {
+        "path": "atf-tests/src/test/java/atf/tests/reporting/acceptance/NativeModuleResultsComponentTest.java",
+        "gitBlob": "fa7bd3a1725b63d3458f2216f8e315134e53e56b"
+      },
+      {
+        "path": "atf-tests/src/test/java/atf/tests/reporting/acceptance/NativeModuleResultsUnitTest.java",
+        "gitBlob": "8c0e54f509478c9a642f7e5731a4ac69744a6135"
+      }
+    ]
+  },
+  "verification": {
+    "mavenTests": 33.0,
+    "unitGate": {
+      "before": 24,
+      "after": 29
+    },
+    "componentInvocations": {
+      "before": 67,
+      "after": 66,
+      "olderQualifiedCount": 80,
+      "retainedIdentitySha256": "ceed6844b46e0b3500466e5ced782ad279b01c7bb01af8360c062bc7e54e75f3"
+    },
+    "movedComponentInvocation": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfReportingComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.reporting.GameReportPolicyContractTest]/[method:strictPresentationExtensionsRejectWrongTypesOverflowAndUnlimitedSettings()]",
+    "unitInvocations": [
+      "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfUnitSuite]/[engine:junit-jupiter]/[class:atf.tests.learning.EvidencePolicyYamlUnitTest]/[method:configuredPresentationLimitsAreCapturedTogether()]",
+      "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfUnitSuite]/[engine:junit-jupiter]/[class:atf.tests.learning.EvidencePolicyYamlUnitTest]/[method:fractionalAndOverflowingItemLimitsAreRejected()]",
+      "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfUnitSuite]/[engine:junit-jupiter]/[class:atf.tests.learning.EvidencePolicyYamlUnitTest]/[method:unknownAndRepeatedSettingsAreRejected()]",
+      "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfUnitSuite]/[engine:junit-jupiter]/[class:atf.tests.learning.EvidencePolicyYamlUnitTest]/[method:zeroAndNegativePresentationLimitsAreRejected()]",
+      "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfUnitSuite]/[engine:junit-jupiter]/[class:atf.tests.reporting.acceptance.NativeModuleResultsUnitTest]/[method:nativeTotalsPreserveFailuresErrorsSkipsAndFractionalSeconds()]"
+    ],
+    "retainedFileBoundaries": [
+      "YAML loading and captured policy after a file mutation",
+      "Surefire XML and diagnostic file inventory",
+      "Absent native results and external entity refusal"
+    ]
+  },
+  "focusedReport": {
+    "scope": "focused reporting unit gate, captured filesystem YAML policy and both native summary components. Baseline additionally runs the strict YAML rejection component.",
+    "invocations": {
+      "before": 5,
+      "after": 4
+    },
+    "extentBytesSaved": 13725,
+    "compactBytesSaved": 14366,
+    "before": {
+      "extentBytes": 2495656,
+      "restoredSha256": "be8cfffbe6da0b65a91111569d28fab90f76040a0abe21cbde58571469bd145a",
+      "publishedFiles": 5,
+      "publishedBytes": 2500749,
+      "uniqueBodies": 18,
+      "references": 18
+    },
+    "after": {
+      "extentBytes": 2481931,
+      "restoredSha256": "03d76d4acf547cfb6103771548e2b09d0280ac07ab6c42dc6fc70dd5853cba9e",
+      "publishedFiles": 5,
+      "publishedBytes": 2486383,
+      "uniqueBodies": 15,
+      "references": 15
+    }
+  },
+  "proofSha256": {
+    "maven": "f39e9220e763db19f7d945f732d65a0eb288f696c5e06fa6aac555289c8f1a8b",
+    "population": "1addffce9a2f3db6397c7a39f9eacafbf8e362342e204ff885fb270ea74c17f6",
+    "publication": "e2b4d969cf18c4c1c75cf16f32f409709de1efabb70f1f6200fdd367aad64f5b",
+    "baselineCheckpoint": "a9da43a9146907a1078b0442c340760ca0ab1218ff9bc556bc83d6a8eb46781d"
+  }
+}

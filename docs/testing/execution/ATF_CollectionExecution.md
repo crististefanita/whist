@@ -34,17 +34,16 @@ Runnerul colecțiilor deține pregătirea izolată a surselor, admiterea depende
 | Valori din memorie, text tipizat, entități, ordinea fragmentelor și reguli de selecție | Unitar | Păstrează fiecare caz JUnit pozitiv și negativ. |
 | Fișiere, randare efectivă, procese, publicare sau Android | Componentă | Păstrează observațiile care permit auditarea contractului exercitat. |
 
-- [Poarta de raportare](../../../atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java) execută 24 de cazuri unitare pentru valori, setări, selecție și reguli de admitere. Înregistrează rezultatele într-o singură invocare de componentă.
-- Versiunea 0.35.1 a calificat 80 de invocări de raportare. Colecția curentă declară 67 de invocări de componentă.
-  Compară rapoartele HTML canonice și recipisele execuției separat de catalogul păstrat și de pachetul Git.
-  Păstrează capturile Android admise lângă scenarii și folosește comparații exacte pentru mutațiile rapoartelor sintetice.
-  [Contractul de retenție](../../platform/ATF_ReleaseRetention.md)
+- [Poarta de raportare](../../../atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java) execută 29 de cazuri unitare și înregistrează identitățile JUnit într-o singură invocare de componentă.
+- Limitele YAML și totalurile Surefire se verifică în memorie. Cele 66 de invocări de componentă acoperă încărcarea și fixarea politicii din fișier, identificarea fișierelor XML și de diagnostic, precum și verificarea parserului XML.
+- Compară HTML-ul canonic și recipisele execuției conform [contractului de retenție](../../platform/ATF_ReleaseRetention.md). Păstrează capturile Android lângă scenarii și verifică exact mutațiile rapoartelor sintetice.
 
 | Comparație focalizată | Reducere Extent | Reducere raport compact |
 | --- | ---: | ---: |
 | Selecția dovezilor | 62.180 B | 64.743 B |
 | Prezentarea și reutilizarea valorilor | 35.811 B | 34.681 B |
 | Admiterea recipiselor și profilurile de memorie | 21.341 B | 22.411 B |
+| [Politica YAML și totalurile native](../../../artifacts/qualification/reporting-input-unit-shift.json) | 13.725 B | 14.366 B |
 
 În fiecare comparație, raportul HTML canonic s-a restaurat octet cu octet. [Valorile raportului](../../../artifacts/qualification/reporting-unit-shift.json) · [Admiterea recipiselor și profilurile de memorie](../../../artifacts/qualification/reporting-admission-unit-shift.json)
 
