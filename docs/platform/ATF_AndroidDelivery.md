@@ -203,7 +203,7 @@ APK-ul publicat Whist 0.34.0 din canalul Test a trecut un transfer pe server loc
 
 ### Transferul nativ al APK-ului Whist prin DownloadManager
 
-Pe Android API 28, DownloadManager a transferat APK-ul Whist 0.35.0 din canalul Test și fișierul SHA-256. PackageManager a verificat semnatarul APK-ului Whist 0.35.1 folosind fișierul publicat, disponibil local.
+Pe Android API 28, DownloadManager a transferat cele două APK-uri publice Whist păstrate și fișierele lor SHA-256.
 
 ```mermaid
 flowchart LR
@@ -218,7 +218,7 @@ flowchart LR
 <summary><strong>Legendă — acces și transfer</strong></summary>
 
 - Accesul public identifică ruta de distribuție. DownloadManager furnizează octeții pentru verificarea arhivei.
-- PackageManager citește semnătura din arhiva descărcată.
+- Proba deschide descărcarea finalizată prin DownloadManager și verifică copia închisă din cache-ul privat. PackageManager citește semnătura din acea copie.
 
 </details>
 
@@ -226,9 +226,8 @@ flowchart LR
 |---|---|
 | DownloadManager · 0.35.0 | APK-ul (2.269.349 B) și fișierul SHA-256 (86 B) au corespuns valorilor fixate. Verificarea CRC a trecut pentru toate cele 42 de intrări ZIP. |
 | PackageManager · 0.35.1 | Interfața de semnare modernă, istoricul certificatelor și interfața veche au returnat amprenta fixată pentru `ro.whistlab.app`, codul de versiune 90. |
-| Integritatea arhivei · 0.35.1 | Fișierul publicat disponibil local a corespuns dimensiunii fixate (2.269.345 B) și valorii SHA-256. Verificarea CRC a trecut pentru toate cele 42 de intrări ZIP. |
-| DownloadManager · 0.35.1 | Fișierul de control a corespuns valorii SHA-256 pentru toți cei 86 B și a indicat APK-ul așteptat. Cererea pentru APK a expirat după reluări la 0 din 2.269.345 B. |
-| Curățare | Proba semnatarului a eliminat copia APK-ului. Rularea standard și matricea au restaurat inventarul inițial de pachete și au eliberat rezervările. |
+| DownloadManager · 0.35.1 | APK-ul (2.269.345 B) și fișierul de control (86 B) au corespuns valorilor SHA-256 fixate. Verificarea CRC a trecut pentru toate cele 42 de intrări ZIP. |
+| Curățare | Lansatorul a eliminat utilizatorii temporari și înregistrările probei, a verificat inventarul inițial de pachete și a eliberat rezervările. |
 
 Watchdog-ul Android 9 a oprit `system_server` după blocarea apelului `installd.prepareAppProfile` la deblocarea utilizatorului. Blocajul a apărut și cu utilizatorul inițial în prim-plan.
 

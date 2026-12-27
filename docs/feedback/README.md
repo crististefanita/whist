@@ -10,7 +10,7 @@ Priorități deschise și criterii de închidere. [Dosarul versiunii curente](..
 |---|---|
 | [Jucători AI](ATF_Ai.md) | Inferența Hard, calibrarea pe date observate, progresul strategic și transferul la al doilea adaptor. |
 | [Platforme și interfață comună](ATF_Platform.md) | Calificare pe Android și în browser, cu criterii pentru componentele comune. |
-| [Guvernanță](ATF_Governance.md) | Verificarea prin browser autentificat și [transferul APK și refuzurile pe Android](ATF_Governance.md#acceptanța-nativă-a-distribuției). |
+| [Guvernanță](ATF_Governance.md) | Verificarea prin browser autentificat și [refuzurile controlate la descărcarea pe Android](ATF_Governance.md#acceptanța-nativă-a-distribuției). |
 
 ## ToDo-uri prioritizate
 

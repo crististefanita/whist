@@ -21,7 +21,8 @@ Uneltele aparțin infrastructurii Android. Modulul PowerShell verifică transpor
 
 - Pe Windows, folosiți PowerShell 7, un JDK, Android SDK Platform 36 și Build Tools 36.0.0. Compilarea folosește fișierele SDK direct din instalare.
 - Alegeți un director nou de rezultate în afara checkout-ului și calea rezervării comune pentru dispozitivul Android API 28.
-- `Prepare` leagă [versiunea publicată](../../artifacts/README.md) de sursele probei și construiește pachetul temporar. `Run` pornește și deblochează utilizatorul de test în fundal înainte de instalarea probei. Utilizatorul inițial rămâne în prim-plan, iar proba verifică APK-ul și fișierul SHA-256 prin DownloadManager.
+- `Prepare` leagă [versiunea publicată](../../artifacts/README.md) de sursele probei și construiește pachetul temporar.
+- `Run` pornește și deblochează utilizatorul de test în fundal înainte de instalarea probei. Utilizatorul inițial rămâne în prim-plan. Proba deschide descărcările finalizate prin DownloadManager și verifică fiecare copie după închiderea fișierului din cache-ul privat.
 
 ```powershell
 $probe = @{
