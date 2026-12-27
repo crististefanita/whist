@@ -3011,3 +3011,35 @@ testChanges:
     paths:
       - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseIntegrityGovernanceTest.java
 ```
+
+## Potrivirea textului rapoartelor în suita unitară
+
+```yaml
+testChanges:
+  - id: WHIST-REPORT-TEXT-UNIT-GATE-EN
+    status: ACTIVE
+    base: 7f33ffe315f1dce4866db4bcc6929457f91abee7
+    expires: 2027-01-15
+    reason: Move the three deterministic report text cases into unit scope and verify every case under the existing reporting component gate.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=GameEvidenceBodiesUnitTest,ReportTextValueMatcherTest,GameEvidenceBodiesContractTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/text/ReportTextValueMatcherTest.java
+      - atf-tests/src/test/java/atf/tests/suites/components/AtfReportingComponentSuite.java
+      - config/atf-component-collections.json
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+  - id: WHIST-REPORT-TEXT-UNIT-GATE-RO
+    status: ACTIVE
+    base: a2cde17a279917c31489203c02a15eb2b2b5cd8f
+    expires: 2027-01-15
+    reason: Move the three deterministic report text cases into unit scope and verify every case under the existing reporting component gate.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=GameEvidenceBodiesUnitTest,ReportTextValueMatcherTest,GameEvidenceBodiesContractTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/text/ReportTextValueMatcherTest.java
+      - atf-tests/src/test/java/atf/tests/suites/components/AtfReportingComponentSuite.java
+      - config/atf-component-collections.json
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+```

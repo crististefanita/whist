@@ -22,9 +22,14 @@ Runnerul colecțiilor deține pregătirea izolată a surselor, admiterea depende
 
 - `run-component-suites.ps1 -Groups` acceptă acești identificatori de grup independent de modulul Maven comun. Fiecare clasă executabilă are exact un responsabil primar. Suitele focalizate rămân perspective de diagnostic ale părinților primari declarați; nu adaugă acoperire și nu înlocuiesc un receipt primar eșuat.
 
-- Colecția de raportare execută verificările corpurilor de dovezi ca teste unitare JUnit. Poarta de componentă confirmă că testele așteptate au trecut și înregistrează o singură observație compactă. Verificările de fișiere, randare și publicare rămân la nivel de componentă.
-- `component-evidence-scope.mjs` compară inventarele sursei. Cu același descriptor de responsabilitate, schimbările numai în Markdown selectează responsabilul documentației; ghidurile bilingve ale regulilor selectează și colecția regulilor.
-- Schimbările ghidurilor bibliotecilor păstrează dependența de integritatea sursei. Inventarul release-ului schimbat invalidează responsabilul documentației. Codul ATF comun, selectorii schimbați și căile necunoscute invalidează conservator consumatorii necesari.
+- Colecția de raportare execută în JUnit opt cazuri `GameEvidenceBodiesUnitTest` și trei cazuri `ReportTextValueMatcherTest`.
+  Poarta de componentă verifică ambele seturi și înregistrează o singură observație compactă. Operațiile pe fișiere,
+  randarea, procesele, Android și publicarea rămân la nivel de componentă.
+- Colecția de raportare a trecut de la 86 la 80 de invocări de componentă în 0.35.1 și la 77 după mutarea potrivirilor
+  de text la nivel unitar. Compară raportul HTML canonic și recipisa execuției separat de catalogul păstrat și de pachetul Git.
+  Păstrează capturile Android admise lângă scenarii și folosește comparații exacte pentru mutațiile rapoartelor sintetice.
+  [Măsurătoarea 0.35.1](https://github.com/crististefanita/whist/blob/7f33ffe315f1dce4866db4bcc6929457f91abee7/artifacts/0.35.1/reports/rpt04-measurement.json)
+  · [Contractul de retenție](../../platform/ATF_ReleaseRetention.md)
 
 ### Selecția după dependențe executabile
 
