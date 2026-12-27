@@ -3291,3 +3291,35 @@ testChanges:
       - config/atf-component-dependencies.json
       - config/atf-component-reader-seals.json
 ```
+
+## Calificarea unitară a politicii de selecție a dovezilor
+
+```yaml
+testChanges:
+  - id: WHIST-REPORT-SELECTION-UNIT-EN
+    status: ACTIVE
+    base: c5bc49b7470a1af4b1cc3e8c9a630a8613691d76
+    expires: 2027-01-15
+    reason: Verifică în memorie regulile YAML și independența selecției față de mutații. Păstrează capturarea politicii din fișier, raportul randat, auditul omisiunilor și refuzul publicării parțiale la nivel de componentă.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=EvidencePolicyYamlUnitTest,EvidenceSelectionPolicyUnitTest,EvidenceSelectionContractTest,GameReportPolicyContractTest,GameEvidenceBodiesContractTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/learning/EvidencePolicyYamlUnitTest.java
+      - atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionContractTest.java
+      - atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionPolicyUnitTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+  - id: WHIST-REPORT-SELECTION-UNIT-RO
+    status: ACTIVE
+    base: be2e2cb6a266ec85dc1dfb6d5d71f77e3bdcd778
+    expires: 2027-01-15
+    reason: Verifică în memorie regulile YAML și independența selecției față de mutații. Păstrează capturarea politicii din fișier, raportul randat, auditul omisiunilor și refuzul publicării parțiale la nivel de componentă.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=EvidencePolicyYamlUnitTest,EvidenceSelectionPolicyUnitTest,EvidenceSelectionContractTest,GameReportPolicyContractTest,GameEvidenceBodiesContractTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/learning/EvidencePolicyYamlUnitTest.java
+      - atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionContractTest.java
+      - atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionPolicyUnitTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+```
