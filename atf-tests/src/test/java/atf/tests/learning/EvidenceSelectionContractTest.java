@@ -5,6 +5,7 @@ import atf.testkit.assertions.AuditedAssertions;
 import atf.testkit.AtfComponentTest;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.nio.file.*;
 import java.util.*;
 import org.junit.jupiter.api.Test;
