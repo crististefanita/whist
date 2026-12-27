@@ -37,8 +37,8 @@ $probe = @{
 
 ### Controlled refusals
 
-The [control matrix](whist-download-manager/ControlledDownloadMatrix.java) serves responses over loopback on the leased device. It records request admission before timing the fixture response.
-`Prepare` verifies the exact published APK supplied to `-FixtureApk`. Use a fresh run directory for the matrix.
+- The [control matrix](whist-download-manager/ControlledDownloadMatrix.java) serves responses over loopback on the leased device. It records request admission before timing the fixture response.
+- `Prepare` verifies the exact published APK supplied to `-FixtureApk`. Use a fresh run directory for the matrix.
 
 ```powershell
 $matrix = $probe.Clone()

@@ -247,7 +247,7 @@ flowchart LR
 
 </details>
 
-[Versioned launcher](../../atf-test-android/tools/README.md#whist-native-distribution) · [Native transfer receipt](../../artifacts/qualification/android-distribution/evidence/downloadmanager-qualification.json) · [Remaining controls](../feedback/ATF_Governance.md#native-acceptance-of-distribution)
+[Versioned launcher](../../atf-test-android/tools/README.md#whist-native-distribution) · [Native transfer receipt](../../artifacts/qualification/android-distribution/evidence/downloadmanager-qualification.json)
 
 [Android 9 archive parsing](https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-9.0.0_r47/core/java/android/content/pm/PackageManager.java#4809)
 
@@ -256,7 +256,7 @@ flowchart LR
 The loopback fixture serves a copy of the exact published APK to the same Android receive and archive checks.
 The matrix records each case. Qualification requires the exact-APK control and all five expected rejections.
 
-| Fixture | Original cause expected in Extent |
+| Fixture | Original cause observed in Extent |
 | --- | --- |
 | HTTP 404 | `DOWNLOAD_MANAGER_FAILED_404` |
 | Well-framed short APK | `APK_RESPONSE_LENGTH` |
@@ -264,8 +264,8 @@ The matrix records each case. Qualification requires the exact-APK control and a
 | Exact APK with a different expected certificate | `PACKAGE_MANAGER_CERTIFICATE_MISMATCH` |
 | Accepted request with no response body | `DOWNLOAD_MANAGER_DEADLINE` |
 
-- The exact-APK control and the signer rejection passed. The original user, `system_server` and package inventory stayed stable through the run.
-- HTTP 404, the short APK, the digest mismatch and the controlled timeout reached their deadlines before the fixture accepted a request. Extent retains the native states and observed causes.
+- The exact APK matched its SHA-256, all 42 ZIP CRCs and the pinned signer. Extent retained all five original rejection causes.
+- The fixture accepted a request in every case. The controlled timeout started after the first valid request, with the response held and zero bytes transferred.
 
 ## Process of a version
 
