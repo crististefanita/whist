@@ -10,10 +10,33 @@ Cazurile controlate la cinci locuri detașează masa înaintea primei desenări 
 
 - Colecția Gradle Display completă, rulată offline, a reconciliat 112 cazuri JUnit trecute cu un singur HTML de audit. Controlul a păstrat eliminarea ascultătorilor și a suprimat doar notificarea de refacere. Verificarea detașării a eșuat în acel caz.
 - Pe emulatorul Android API 28 în portret, instrumentarea a îndepărtat masa reală înainte de prima desenare. Intervalul de 1.500 ms s-a păstrat cu animațiile sistemului activate și dezactivate. Colectarea a pornit doar pe masa nouă, iar ecranul scorului a eliberat ascultătorii.
-- Suprapunerile sistemului și o imagine goală limitează PNG-urile de la detașare la diagnostic. [Feedbackul Android](../../../docs/feedback/ATF_Android.md#calificarea-modificărilor-vizuale) urmărește verificările rămase pentru raster și ritmul cadrelor.
+- Suprapunerile sistemului și un cadru gol au limitat primele capturi de detașare la diagnostic. [Feedbackul Android](../../../docs/feedback/ATF_Android.md#calificarea-modificărilor-vizuale) urmărește verificările rămase pentru raster și ritmul cadrelor.
 
 - [Recipisa de calificare](evidence/qualification.json)
 - [Contractul componentelor de afișaj](../../../docs/testing/components/ATF_DisplayComponents.md)
+
+<a id="native-table-replacement"></a>
+
+## Înlocuirea mesei după detașare
+
+APK-ul semnat Whist 0.35.2 a fost verificat la patru locuri, în portret standard, cu Android API 28. Proba a detașat masa activă cât timp cele patru cărți jucate erau vizibile.
+
+```mermaid
+flowchart LR
+    OLD["Patru cărți jucate"] -->|detașează masa| WAIT["842 ms păstrate"]
+    WAIT -->|prima desenare| NEW["Masa nouă"]
+    NEW -->|încheie o singură dată| SCORE["Scorul final"]
+```
+
+<details>
+<summary><strong>Legendă — dovezile înlocuirii</strong></summary>
+
+- Masa veche a eliberat legătura de desenare și animația. Masa nouă a reluat același punct de salvare și același interval rămas.
+- PNG-urile originale ale ferestrei înainte de detașare și după înlocuire sunt identice octet cu octet. Scorul a apărut o singură dată.
+
+</details>
+
+[Recipisa înlocuirii mesei](evidence/native-table-replacement.json)
 
 <a id="native-home-resume"></a>
 

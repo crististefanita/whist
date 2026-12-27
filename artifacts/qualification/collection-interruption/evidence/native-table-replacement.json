@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "kind": "NATIVE_ANDROID_COLLECTION_REPLACEMENT",
+  "status": "PASS_SCOPED",
+  "criterion": "The active Whist collection table is replaced after detachment and presents the same played cards before settling exactly once.",
+  "sourceCommit": "bb91d89db01ca3b3e6708f496912703de0c53a11",
+  "apk": {
+    "version": "0.35.2",
+    "name": "WhistLab-0.35.2.apk",
+    "bytes": 2269353,
+    "sha256": "ed33496838e7656e2310c58ad29885573a51dd0baf752a04ef378166dd9e8dca",
+    "certificateSha256": "b80c45a9b52ef0c83dcb929ba4aeb8775c836e5e6d587324d7ec725c079fb4c3"
+  },
+  "profile": {
+    "androidApi": 28,
+    "displayProfile": "1080x1920@440",
+    "fontScale": 1,
+    "animatorScale": 1,
+    "orientation": "portrait"
+  },
+  "scenario": {
+    "mode": "ROMANIAN_WHIST",
+    "language": "EN",
+    "seats": 4,
+    "handNumber": 1,
+    "trigger": "Remove the attached production GameTablePanel during its active display interval after first draw."
+  },
+  "observations": {
+    "originalTableDetached": true,
+    "originalDrawBindingCancelled": true,
+    "originalAnimatorReleased": true,
+    "queuedReplacementRenders": 1,
+    "firstDrawOnDifferentTable": true,
+    "sameActivityAndProcess": true,
+    "remainingAtDetachMillis": 842,
+    "remainingOnReplacementFirstDrawMillis": 842,
+    "remainingAtReplacementPngMillis": 539,
+    "sameRenderedProjection": true,
+    "sameCheckpoint": true,
+    "scoreTransitions": 1,
+    "winnerSeat": 2,
+    "cumulativeScores": [
+      5,
+      5,
+      -1,
+      5
+    ],
+    "boundary": "One replacement at the default portrait profile, with system animations enabled."
+  },
+  "capture": {
+    "method": "Original Android Window PixelCopy buffers bracketed by matching native observations.",
+    "frames": {
+      "before-detach": {
+        "sha256": "4881f968de1457edb44eb54a999ad2e0143cdd0f4d2fc0b1999e58a3ac633a1d",
+        "bytes": 89533,
+        "width": 1080,
+        "height": 1920
+      },
+      "replacement": {
+        "sha256": "4881f968de1457edb44eb54a999ad2e0143cdd0f4d2fc0b1999e58a3ac633a1d",
+        "bytes": 89533,
+        "width": 1080,
+        "height": 1920
+      },
+      "settled-score": {
+        "sha256": "d639a3eb395ee245cbd98c76116aaf77d8feb46d7adcaa05307cef60c73e99da",
+        "bytes": 90294,
+        "width": 1080,
+        "height": 1920
+      }
+    },
+    "samples": 3,
+    "uniquePngBodies": 2,
+    "beforeAndReplacementByteIdentical": true,
+    "cards": [
+      {
+        "seat": 0,
+        "index": "8\n♣︎",
+        "box": {
+          "x": 471,
+          "y": 900,
+          "width": 138,
+          "height": 193
+        },
+        "rgbaSha256": "47522efb87aa45fe91a7d751f23beb62e8a9e294911f66e92b988e733bf3c1e6"
+      },
+      {
+        "seat": 1,
+        "index": "10\n♣︎",
+        "box": {
+          "x": 150,
+          "y": 798,
+          "width": 138,
+          "height": 193
+        },
+        "rgbaSha256": "1d02467b97421db7878d7748b55e5a36e8124003924b393b46efbc10c00b209c"
+      },
+      {
+        "seat": 2,
+        "index": "J\n♦︎",
+        "box": {
+          "x": 471,
+          "y": 696,
+          "width": 138,
+          "height": 193
+        },
+        "rgbaSha256": "532a65dbf886b481b4f91b8814547671f419092136d62c762fc68a82bd3a7a94"
+      },
+      {
+        "seat": 3,
+        "index": "J\n♠︎",
+        "box": {
+          "x": 793,
+          "y": 798,
+          "width": 138,
+          "height": 193
+        },
+        "rgbaSha256": "b0ca56720836e60dea168ba53a7235ba4506afdc7739caf49ec636c1227044b3"
+      }
+    ]
+  },
+  "cleanup": {
+    "status": "PASS",
+    "originalUser": 0,
+    "temporaryUserRemoved": true,
+    "ownerRuntimeAndInventoryIdentical": true,
+    "leaseReleased": true
+  },
+  "proofSha256": {
+    "fixtureSha256": "61ad484aebc55af116343180ed6aee09abf21c31820f030fb9538e7caaf54b77",
+    "oracleSha256": "18ce0d04cba4c3838246c5c8143aa6a174832499d7346a5006f6bd48c1fb7420",
+    "expectedSettledSha256": "7cd9a313636b566ae552b7982b6a198f9846674790b623cf2cf6fb2ef78dd2ff",
+    "nativeAdmissionSha256": "2ed8cd532854222f46799d731cfae2ddcc1ebb6b44fff8b8916241dcbd75ab49",
+    "nativeRunSha256": "4857690b67fc41a478ab754d55cc4aabfbddd86245b8bbb986760568d81d93c2",
+    "rawInstrumentationSha256": "08c0d1253ed34c441d6e16be1f1ed7255fccea64a36db2d7d25f984fa4d48273",
+    "independentAudit": "8bb107736f9448369230c565bddae74c37ffaba69dd067005aec6cc73855fe94",
+    "installedIdentities": "824480396bda64e79f0aedc97e9225a56808cc5295f3d2084fd8ffcf8d3e7cfa",
+    "pngIndex": "b01e153c930a7fc0f371f840e0de3708d9e0c9f968256097ff3e5a8a6515d0a5",
+    "scopeCleanup": "9aa3d63e610c0f6e6822ea16a6820a664f9a4d0af56bd28fea17d7a66b2c87ff",
+    "officialCleanup": "3bf3e8572b3240868402555ca363b64596c296684d0120262115d3bb5016367e",
+    "ownerBaseline": "64aae7421348904d1eaad7799d194fce39c6584b9bc697aa66342aac74a3314e",
+    "ownerAfter": "64aae7421348904d1eaad7799d194fce39c6584b9bc697aa66342aac74a3314e",
+    "probeSource": "4d9aad41edac54cc2f237995d928f74434d0c9fd664368f671821ee1aebeda8f",
+    "probeApk": "2aa5ad7b6eecc76362b888c7f59d9103f0c42c74bf24f2feb72c09adf9dab5b5"
+  }
+}

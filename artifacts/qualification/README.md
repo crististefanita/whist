@@ -8,7 +8,7 @@ Dosarele păstrează observații punctuale despre Android, Web, joc și RAG, de-
 
 | Arie | Puncte de acces |
 |---|---|
-| Interacțiune Android | [Istoricul punctajului](android-full-history-resume/README.md) · [Recuperarea stocării](android-storage-recovery/README.md) |
+| Interacțiune Android | [Istoricul punctajului](android-full-history-resume/README.md) · [Colectarea levatei](collection-interruption/README.md) · [Recuperarea stocării](android-storage-recovery/README.md) |
 | Reguli și strategie Whist | [Regresia motorului](whist-engine-regression/README.md) · [Calibrarea nivelului Greu](hard-four-card-calibration/README.md) |
 | Web și prezentare comună | [Acceptanța Whist Web](whist-web-acceptance/README.md) · [Consumatorii bibliotecii mesei](card-table-consumer-adoption/README.md) |
 | Fluxul de publicare și raportare | [Recuperarea publicării](whist-release-recovery/README.md) · [Recuperarea consumatorului de rapoarte](report-consumer-recovery/README.md) |

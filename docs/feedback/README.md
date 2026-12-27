@@ -9,7 +9,7 @@ Priorități deschise și criterii de închidere. [Dosarul versiunii curente](..
 | Arie | Responsabilitate și criterii |
 |---|---|
 | [Jucători AI](ATF_Ai.md) | Inferența Hard, calibrarea pe date observate, progresul strategic și transferul la al doilea adaptor. |
-| [Android](ATF_Android.md) | Jocul nativ, istoricul scorului și navigarea de sistem. |
+| [Android](ATF_Android.md) | Istoricul scorului, colectarea levatei și navigarea de sistem. |
 | [Web și interfață comună](ATF_Platform.md) | Comparații APK–Chrome și calificarea interfeței comune de cărți. |
 | [Guvernanță](ATF_Governance.md) | Verificarea descărcării în browser autentificat. |
 
