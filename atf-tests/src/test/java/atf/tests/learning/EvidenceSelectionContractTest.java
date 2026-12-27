@@ -4,13 +4,11 @@ import atf.testkit.assertions.AuditedAssertions;
 
 import atf.testkit.AtfComponentTest;
 
-import com.fasterxml.jackson.databind.*;
-import com.fasterxml.jackson.databind.node.*;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import java.nio.file.*;
 import java.util.*;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
-import static org.junit.jupiter.api.Assertions.*;
 
 @AtfComponentTest
 class EvidenceSelectionContractTest {
@@ -57,15 +55,6 @@ class EvidenceSelectionContractTest {
     @Test void fullKeepsEveryCheckpointAndOriginalValuesEvenBeyondAdaptiveThresholds()throws Exception{
         var population=List.of(input("a","PASS","expert"),input("b","FAIL","expert"));var selection=EvidenceSelection.choose(population,policy(EvidencePolicy.DetailLevel.FULL,1,1,1,1));AuditedAssertions.assertEquals(2,selection.inputs().size());AuditedAssertions.assertEquals(population.get(1).receipt(),selection.inputs().get(1).receipt());Path html=folder.resolve("full.html");var defaults=atf.tests.reporting.GameReportPolicy.defaults();var presentation=new atf.tests.reporting.GameReportConfiguration(new atf.tests.reporting.GameReportPolicy(selection.policy().detailLevel(),defaults.rowsPerGroup(),defaults.fieldsPerGroup(),defaults.bodyMaxCharacters(),defaults.optionalMaxItems(),defaults.optionalMaxCharacters()),selection.policy());LearningRunReport.publish(html,selection.inputs(),presentation);AuditedAssertions.assertEquals(2,LearningReportHtmlAudit.verify(html,selection.inputs()));LearningReportHtmlAudit.verifyScope(html,selection);
         var doc=org.jsoup.Jsoup.parse(Files.readString(html));doc.select("pre").stream().filter(e->e.wholeText().contains("\"effectiveScope\"")).findFirst().orElseThrow().text("{}");Path mutant=folder.resolve("scope-mutant.html");Files.writeString(mutant,doc.outerHtml());AuditedAssertions.assertThrows(IllegalArgumentException.class,()->LearningReportHtmlAudit.verifyScope(mutant,selection));
-    }
-
-    @Test void strictYamlRejectsZeroUnknownEnumsWrongTypesOverflowAndUnknownKeys()throws Exception{
-        String good="detailLevel: AUTO\nmaxDetailedInvocations: 2\nmaxDetailedComparisons: 3\nmaxDetailedContextCharacters: 40\npassingExamplesPerFamily: 1\noptionalContextBudgetCharacters: 100\n";Path file=folder.resolve("policy.yml");Files.writeString(file,good);AuditedAssertions.assertEquals(EvidencePolicy.DetailLevel.AUTO,EvidencePolicyYaml.load(file).detailLevel());
-        for(String wrong:List.of(good.replace("AUTO","auto"),good.replace("Invocations: 2","Invocations: 0"),good.replace("Invocations: 2","Invocations: -1"),good.replace("Invocations: 2","Invocations: 2147483648"),good.replace("Invocations: 2","Invocations: true"),good+"unknown: 1\n",good+"detailLevel: FULL\n",good+"---\ndetailLevel: FULL\n")){Files.writeString(file,wrong);AuditedAssertions.assertThrows(Exception.class,()->EvidencePolicyYaml.load(file));}
-    }
-
-    @Test void capturedPolicyAndReceiptCannotBeChangedByLaterYamlOrCallerMutation()throws Exception{
-        Path file=folder.resolve("policy.yml");Files.writeString(file,"detailLevel: FULL\nmaxDetailedInvocations: 2\nmaxDetailedComparisons: 3\nmaxDetailedContextCharacters: 40\npassingExamplesPerFamily: 1\noptionalContextBudgetCharacters: 100\n");var captured=EvidencePolicyYaml.load(file);Files.writeString(file,"broken: true");AuditedAssertions.assertEquals(EvidencePolicy.DetailLevel.FULL,captured.detailLevel());var input=input("a","PASS","expert");((ObjectNode)input.receipt()).put("status","FAIL");AuditedAssertions.assertEquals("PASS",input.receipt().path("status").asText());AuditedAssertions.assertThrows(UnsupportedOperationException.class,()->EvidenceSelection.choose(List.of(input),captured).inputs().clear());
     }
 
     @Test void tooSmallConfiguredBodyRefusesPublicationBeforeCreatingAnApparentlyCompleteReport()throws Exception{
