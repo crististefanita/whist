@@ -8,7 +8,7 @@ These dossiers retain scoped Android, Web, game and RAG observations across vers
 
 | Area | Entry points |
 |---|---|
-| Android interaction | [Score history](android-full-history-resume/README.md) · [Storage recovery](android-storage-recovery/README.md) |
+| Android interaction | [Score history](android-full-history-resume/README.md) · [Trick collection](collection-interruption/README.md) · [Storage recovery](android-storage-recovery/README.md) |
 | Whist rules and strategy | [Engine regression](whist-engine-regression/README.md) · [Hard calibration](hard-four-card-calibration/README.md) |
 | Web and shared presentation | [Whist Web acceptance](whist-web-acceptance/README.md) · [Card table consumers](card-table-consumer-adoption/README.md) |
 | Release and reporting workflow | [Release recovery](whist-release-recovery/README.md) · [Report consumer recovery](report-consumer-recovery/README.md) |
