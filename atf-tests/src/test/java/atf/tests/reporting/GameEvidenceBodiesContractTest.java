@@ -2,14 +2,17 @@ package atf.tests.reporting;
 
 import atf.android.evidence.component.ComponentInputs;
 import atf.testkit.AtfComponentTest;
+import atf.tests.learning.EvidencePolicyYamlUnitTest;
 import atf.tests.learning.EvidenceSelectionPolicyUnitTest;
 import atf.tests.learning.InlineComparisonValuesUnitTest;
 import atf.tests.learning.LearningReceiptAdmissionUnitTest;
+import atf.tests.reporting.acceptance.NativeModuleResultsUnitTest;
 import atf.tests.reporting.acceptance.heap.ReportHeapProfileUnitTest;
 import atf.tests.reporting.text.ReportTextValueMatcherTest;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
+import org.junit.platform.engine.discovery.DiscoverySelectors;
 import org.junit.platform.engine.support.descriptor.MethodSource;
 import org.junit.platform.launcher.EngineFilter;
 import org.junit.platform.launcher.TagFilter;
@@ -21,9 +24,10 @@ import org.junit.platform.launcher.core.LauncherFactory;
 import org.junit.platform.launcher.listeners.SummaryGeneratingListener;
 
 import static atf.testkit.assertions.AuditedAssertions.assertEquals;
+import static java.util.Map.entry;
 import static java.util.stream.Collectors.counting;
 import static java.util.stream.Collectors.groupingBy;
-import static org.junit.platform.engine.discovery.DiscoverySelectors.selectClass;
+import static java.util.stream.Collectors.toMap;
 
 /** Reporting qualification requires independent Jupiter results for pure report values, presentation and selection. */
 @AtfComponentTest
@@ -31,18 +35,20 @@ class GameEvidenceBodiesContractTest {
     @RegisterExtension static final GameReportAudit AUDIT = new GameReportAudit();
 
     @Test void reportBodyUnitsPass(ComponentInputs inputs) {
-        var bodyUnits = GameEvidenceBodiesUnitTest.class;
-        var matcherUnits = ReportTextValueMatcherTest.class;
-        var textAuditUnits = GameReportTextAuditContractTest.class;
-        var selectionUnits = EvidenceSelectionPolicyUnitTest.class;
-        var presentationUnits = GameReportPresentationUnitTest.class;
-        var interningUnits = InlineComparisonValuesUnitTest.class;
-        var receiptUnits = LearningReceiptAdmissionUnitTest.class;
-        var heapProfileUnits = ReportHeapProfileUnitTest.class;
+        Map<Class<?>, Long> unitPopulation = Map.ofEntries(
+                entry(GameEvidenceBodiesUnitTest.class, 8L),
+                entry(ReportTextValueMatcherTest.class, 3L),
+                entry(GameReportTextAuditContractTest.class, 3L),
+                entry(EvidenceSelectionPolicyUnitTest.class, 4L),
+                entry(GameReportPresentationUnitTest.class, 2L),
+                entry(InlineComparisonValuesUnitTest.class, 1L),
+                entry(LearningReceiptAdmissionUnitTest.class, 2L),
+                entry(ReportHeapProfileUnitTest.class, 1L),
+                entry(EvidencePolicyYamlUnitTest.class, 4L),
+                entry(NativeModuleResultsUnitTest.class, 1L));
         var request = LauncherDiscoveryRequestBuilder.request()
-                .selectors(selectClass(bodyUnits), selectClass(matcherUnits), selectClass(textAuditUnits),
-                        selectClass(selectionUnits), selectClass(presentationUnits), selectClass(interningUnits),
-                        selectClass(receiptUnits), selectClass(heapProfileUnits))
+                .selectors(unitPopulation.keySet().stream().map(Class::getName).sorted()
+                        .map(DiscoverySelectors::selectClass).toList())
                 .filters(EngineFilter.includeEngines("junit-jupiter"), TagFilter.includeTags("unit"))
                 .configurationParameter("junit.jupiter.extensions.autodetection.enabled", "false")
                 .configurationParameter("junit.jupiter.execution.parallel.enabled", "false")
@@ -71,10 +77,10 @@ class GameEvidenceBodiesContractTest {
             for (var result : summary.getFailures()) failure.addSuppressed(result.getException());
             throw failure;
         }
-        assertEquals(Map.of(bodyUnits.getName(), 8L, matcherUnits.getName(), 3L, textAuditUnits.getName(), 3L,
-                selectionUnits.getName(), 4L, presentationUnits.getName(), 2L, interningUnits.getName(), 1L,
-                receiptUnits.getName(), 2L, heapProfileUnits.getName(), 1L),
-                counts, "Discover every report unit case");
+        var expectedCounts = unitPopulation.entrySet().stream().collect(
+                toMap(row -> row.getKey().getName(), Map.Entry::getValue));
+        assertEquals(expectedCounts, counts, "Discover every report unit case");
+
         long discovered = identities.size();
         assertEquals(discovered, summary.getTestsFoundCount(), "Execute the discovered report unit population");
         assertEquals(discovered, summary.getTestsSucceededCount(), "Every report unit case must succeed");

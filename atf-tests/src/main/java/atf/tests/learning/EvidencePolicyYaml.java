@@ -2,6 +2,7 @@ package atf.tests.learning;
 
 import com.fasterxml.jackson.databind.*;
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
+import java.io.IOException;
 import java.nio.file.*;
 import java.util.*;
 
@@ -12,7 +13,12 @@ public final class EvidencePolicyYaml {
     private EvidencePolicyYaml() { }
 
     public static EvidencePolicy load(Path path)throws Exception {
-        var root=new ObjectMapper(new YAMLFactory().enable(com.fasterxml.jackson.core.JsonParser.Feature.STRICT_DUPLICATE_DETECTION)).enable(DeserializationFeature.FAIL_ON_TRAILING_TOKENS).readTree(Files.readAllBytes(path));
+        return parse(Files.readAllBytes(path));
+    }
+
+    static EvidencePolicy parse(byte[] document) throws IOException {
+        var parser = new YAMLFactory().enable(com.fasterxml.jackson.core.JsonParser.Feature.STRICT_DUPLICATE_DETECTION);
+        var root = new ObjectMapper(parser).enable(DeserializationFeature.FAIL_ON_TRAILING_TOKENS).readTree(document);
         if(root==null||!root.isObject())throw new IllegalArgumentException("Evidence policy must be a mapping");
         var keys=new HashSet<String>();root.fieldNames().forEachRemaining(keys::add);if(!keys.containsAll(KEYS)||keys.stream().anyMatch(key->!KEYS.contains(key)&&!PRESENTATION.contains(key)))throw new IllegalArgumentException(
             "Missing or unknown evidence policy settings: "+keys);
