@@ -26,7 +26,7 @@ Folosește [contractul istoricului de scor](../game/ATF_ScoreHistory.md#compatib
 
 | Prioritate | Suprafață | Verificare necesară înainte de acceptare |
 |---|---|---|
-| P2 | Întreruperi native ale colectării | Verificați pixelii la pauză/reluare, dialoguri suprapuse, schimbări de configurație și înlocuirea mesei după detașare, pe APK-ul instalat în portret. Verificați ritmul cadrelor cu animațiile activate. |
+| P2 | Întreruperi native ale colectării | Verifică rasterul în portret la suprapunerea dialogurilor, la schimbări de configurație și la înlocuirea mesei după detașare. Verifică ritmul cadrelor cu animațiile activate. [Dovada ieșirii prin Home și a revenirii](../../artifacts/qualification/collection-interruption/README.md#native-home-resume) |
 | P1 | Masă, carte și atu | Declarați profilurile și verificați textul mărit, intersecțiile reale și maparea coordonatelor logice pe rasterul original. |
 | P1 | Accesibilitate și localizare | Verificați ordinea navigării asistate, etichetele valorilor necunoscute/negative și primul și ultimul element derulabil în ambele limbi. Verificați titlul complet al dialogului și numele din prima și ultima coloană înainte și după derulare la text mărit. Verificați separat legenda. |
 | P2 | Nume configurat și insignă de tură | Verificați nume de lungime maximă în fiecare loc cu insigna activă. Cereți identitate lizibilă, o regulă explicită de prescurtare și acces la numele complet. |
