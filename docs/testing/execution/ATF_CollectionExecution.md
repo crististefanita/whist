@@ -34,15 +34,19 @@ Runnerul colecțiilor deține pregătirea izolată a surselor, admiterea depende
 | Valori din memorie, text tipizat, entități, ordinea fragmentelor și reguli de selecție | Unitar | Păstrează fiecare caz JUnit pozitiv și negativ. |
 | Fișiere, randare efectivă, procese, publicare sau Android | Componentă | Păstrează observațiile care permit auditarea contractului exercitat. |
 
-- Poarta de raportare execută opt cazuri `GameEvidenceBodiesUnitTest`, trei `ReportTextValueMatcherTest`, trei `GameReportTextAuditContractTest` și patru `EvidenceSelectionPolicyUnitTest`.
-  Invocarea de componentă existentă verifică toate cele 18 rezultate și le înregistrează o singură dată.
-- Versiunea 0.35.1 a calificat 80 de invocări de raportare. Colecția curentă declară 70 după mutarea cazurilor pure de text și de selecție la nivel unitar.
+- [Poarta de raportare](../../../atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java) execută 21 de cazuri unitare pentru valori, text, setări și selecție și le înregistrează rezultatele într-o singură invocare de componentă.
+- Versiunea 0.35.1 a calificat 80 de invocări de raportare. Colecția curentă declară 68 de invocări de componentă după mutarea la nivel unitar a verificărilor pure de text, selecție a dovezilor și prezentare a valorilor.
   Compară rapoartele HTML canonice și recipisele execuției separat de catalogul păstrat și de pachetul Git.
   Păstrează capturile Android admise lângă scenarii și folosește comparații exacte pentru mutațiile rapoartelor sintetice.
   [Măsurătoarea 0.35.1](https://github.com/crististefanita/whist/blob/7f33ffe315f1dce4866db4bcc6929457f91abee7/artifacts/0.35.1/reports/rpt04-measurement.json)
   · [Contractul de retenție](../../platform/ATF_ReleaseRetention.md)
 
-- Mutarea celor patru cazuri de selecție a redus raportul compact măsurat cu 64.743 B. Ambele versiuni ale raportului s-au restaurat cu amprenta HTML originală.
+| Comparație focalizată | Reducere Extent | Reducere raport compact |
+| --- | ---: | ---: |
+| Selecția dovezilor | 62.180 B | 64.743 B |
+| Prezentarea și reutilizarea valorilor | 35.811 B | 34.681 B |
+
+În ambele comparații, fiecare raport HTML canonic s-a restaurat octet cu octet. [Recipisa măsurătorii pentru valorile din rapoarte](../../../artifacts/qualification/reporting-unit-shift.json)
 
 ### Selecția după dependențe executabile
 
