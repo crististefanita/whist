@@ -38,8 +38,7 @@ The [Maven suite catalog](../../../config/atf-test-suites.json) binds each prima
 - The 0.35.1 release qualified 80 reporting invocations. The current owner declares 67 component invocations.
   Compare canonical HTML and execution receipts separately from the retained catalog and the Git pack.
   Keep admitted Android captures with their scenarios and use exact comparisons for synthetic report mutations.
-  [0.35.1 measurement](https://github.com/crististefanita/whist/blob/7f33ffe315f1dce4866db4bcc6929457f91abee7/artifacts/0.35.1/reports/rpt04-measurement.json)
-  · [Retention contract](../../platform/ATF_ReleaseRetention.md)
+  [Retention contract](../../platform/ATF_ReleaseRetention.md)
 
 | Focused comparison | Extent reduction | Compact reduction |
 | --- | ---: | ---: |
