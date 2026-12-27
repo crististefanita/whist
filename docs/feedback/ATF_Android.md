@@ -23,8 +23,6 @@ Folosește [contractul istoricului de scor](../game/ATF_ScoreHistory.md#compatib
 | Integritatea marcajelor | Redeschide istoricul pe profilurile native rămase și verifică mâna și locul fiecărui marcaj afișat. |
 | Separatoare | Compară pixelii Android de la antet la rânduri cu [contractul de afișare](../testing/reporting/ATF_Display.md#antet-și-afișarea-scorului) pentru aliniere și o singură rotunjire la pixeli. |
 
-După redeschidere, istoricul nativ păstrează licitațiile de zero ratate și îndeplinite și marcajele de serie ale mâinii, în engleză, cu text la scara standard. [Cinci locuri](../../artifacts/qualification/android-full-history-resume/README.md#five-seat-native-history-marks) · [Șase locuri](../../artifacts/qualification/android-full-history-resume/README.md#six-seat-native-history-marks)
-
 ## Calificarea modificărilor vizuale
 
 | Prioritate | Suprafață | Verificare necesară înainte de acceptare |
