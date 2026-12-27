@@ -2,6 +2,7 @@ package atf.tests.reporting;
 
 import atf.android.evidence.component.ComponentInputs;
 import atf.testkit.AtfComponentTest;
+import atf.tests.learning.EvidenceSelectionPolicyUnitTest;
 import atf.tests.reporting.text.ReportTextValueMatcherTest;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
@@ -21,7 +22,7 @@ import static java.util.stream.Collectors.counting;
 import static java.util.stream.Collectors.groupingBy;
 import static org.junit.platform.engine.discovery.DiscoverySelectors.selectClass;
 
-/** Reporting qualification requires independent Jupiter results for report bodies, text matching and text reconciliation. */
+/** Reporting qualification requires independent Jupiter results for pure report values and evidence selection. */
 @AtfComponentTest
 class GameEvidenceBodiesContractTest {
     @RegisterExtension static final GameReportAudit AUDIT = new GameReportAudit();
@@ -30,8 +31,10 @@ class GameEvidenceBodiesContractTest {
         var bodyUnits = GameEvidenceBodiesUnitTest.class;
         var matcherUnits = ReportTextValueMatcherTest.class;
         var textAuditUnits = GameReportTextAuditContractTest.class;
+        var selectionUnits = EvidenceSelectionPolicyUnitTest.class;
         var request = LauncherDiscoveryRequestBuilder.request()
-                .selectors(selectClass(bodyUnits), selectClass(matcherUnits), selectClass(textAuditUnits))
+                .selectors(selectClass(bodyUnits), selectClass(matcherUnits), selectClass(textAuditUnits),
+                        selectClass(selectionUnits))
                 .filters(EngineFilter.includeEngines("junit-jupiter"), TagFilter.includeTags("unit"))
                 .configurationParameter("junit.jupiter.extensions.autodetection.enabled", "false")
                 .configurationParameter("junit.jupiter.execution.parallel.enabled", "false")
@@ -53,15 +56,15 @@ class GameEvidenceBodiesContractTest {
         var outcomes = "found=%d passed=%d failed=%d skipped=%d aborted=%d".formatted(
                 summary.getTestsFoundCount(), summary.getTestsSucceededCount(), summary.getTestsFailedCount(),
                 summary.getTestsSkippedCount(), summary.getTestsAbortedCount());
-        inputs.add("Report body and text unit gate", outcomes + "\n" + String.join("\n", identities));
+        inputs.add("Report unit gate", outcomes + "\n" + String.join("\n", identities));
 
         if (!summary.getFailures().isEmpty()) {
             var failure = new IllegalStateException("Report unit qualification failed");
             for (var result : summary.getFailures()) failure.addSuppressed(result.getException());
             throw failure;
         }
-        assertEquals(Map.of(bodyUnits.getName(), 8L, matcherUnits.getName(), 3L, textAuditUnits.getName(), 3L), counts,
-                "Discover every report body, text matching and text reconciliation unit case");
+        assertEquals(Map.of(bodyUnits.getName(), 8L, matcherUnits.getName(), 3L, textAuditUnits.getName(), 3L,
+                selectionUnits.getName(), 4L), counts, "Discover every report unit case");
         long discovered = identities.size();
         assertEquals(discovered, summary.getTestsFoundCount(), "Execute the discovered report unit population");
         assertEquals(discovered, summary.getTestsSucceededCount(), "Every report unit case must succeed");

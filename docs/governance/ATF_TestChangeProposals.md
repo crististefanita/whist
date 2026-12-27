@@ -3101,3 +3101,35 @@ testChanges:
       - config/atf-component-dependencies.json
       - config/atf-component-reader-seals.json
 ```
+
+## Evidence selection units and the Android launcher reader
+
+```yaml
+testChanges:
+  - id: WHIST-SELECTION-UNIT-NATIVE-READER-EN
+    status: ACTIVE
+    base: d05fc9c587d8a71b627187e16914f55127a55741
+    expires: 2027-01-15
+    reason: Execute pure evidence-selection cases under the reporting unit gate and admit the revised Android launcher reader.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=GameEvidenceBodiesUnitTest,ReportTextValueMatcherTest,GameReportTextAuditContractTest,EvidenceSelectionPolicyUnitTest,GameEvidenceBodiesContractTest -Dsurefire.failIfNoSpecifiedTests=false test; node --test atf-tests/tools/android-user-ownership.test.mjs atf-tests/tools/atf-reader-seals.test.mjs'
+    paths:
+      - atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionContractFixture.java
+      - atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionContractTest.java
+      - atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionPolicyUnitTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+  - id: WHIST-SELECTION-UNIT-NATIVE-READER-RO
+    status: ACTIVE
+    base: 991e7ac4c40a21628782347664d18114f4fb7625
+    expires: 2027-01-15
+    reason: Execute pure evidence-selection cases under the reporting unit gate and admit the revised Android launcher reader.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=GameEvidenceBodiesUnitTest,ReportTextValueMatcherTest,GameReportTextAuditContractTest,EvidenceSelectionPolicyUnitTest,GameEvidenceBodiesContractTest -Dsurefire.failIfNoSpecifiedTests=false test; node --test atf-tests/tools/android-user-ownership.test.mjs atf-tests/tools/atf-reader-seals.test.mjs'
+    paths:
+      - atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionContractFixture.java
+      - atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionContractTest.java
+      - atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionPolicyUnitTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+```

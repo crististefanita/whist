@@ -31,12 +31,12 @@ The [Maven suite catalog](../../../config/atf-test-suites.json) binds each prima
 
 | Exercised boundary | Level | Qualification evidence |
 | --- | --- | --- |
-| Pure in-memory values, typed text, entities and fragment order | Unit | Preserve each positive and negative JUnit case. |
+| Pure in-memory values, typed text, entities, fragment order and selection policies | Unit | Preserve each positive and negative JUnit case. |
 | Files, real rendering, processes, publication or Android | Component | Keep observations that let a reader audit the exercised boundary. |
 
-- The reporting gate executes eight `GameEvidenceBodiesUnitTest`, three `ReportTextValueMatcherTest` and three `GameReportTextAuditContractTest` cases.
-  The existing component invocation checks all 14 outcomes and records them once.
-- The reporting owner went from 86 to 80 component invocations in 0.35.1, then to 77 and 74 as the pure text checks moved to unit scope.
+- The reporting gate executes eight `GameEvidenceBodiesUnitTest`, three `ReportTextValueMatcherTest`, three `GameReportTextAuditContractTest` and four `EvidenceSelectionPolicyUnitTest` cases.
+  The existing component invocation checks all 18 outcomes and records them once.
+- The 0.35.1 release qualified 80 reporting invocations. The current owner declares 70 after the pure text and evidence-selection cases moved to unit scope.
   Compare canonical HTML and execution receipts separately from the retained catalog and the Git pack.
   Keep admitted Android captures with their scenarios and use exact comparisons for synthetic report mutations.
   [0.35.1 measurement](https://github.com/crististefanita/whist/blob/7f33ffe315f1dce4866db4bcc6929457f91abee7/artifacts/0.35.1/reports/rpt04-measurement.json)
