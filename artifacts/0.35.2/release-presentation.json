@@ -1,0 +1,11 @@
+{
+  "version": "0.35.2",
+  "mode": "changes",
+  "previousVersion": "0.35.1",
+  "points": [
+    "Run pure report admission as JUnit unit tests and retain the component checks that exercise real processes and publication.",
+    "Record the four-seat Android pause and return evidence captured on 0.35.1.",
+    "Deliver a new signed APK with compact release evidence that can be restored and audited offline."
+  ],
+  "evidenceUrlTemplate": "https://github.com/crististefanita/whist/blob/{evidenceCommit}/artifacts/0.35.2/reports/README.md"
+}
