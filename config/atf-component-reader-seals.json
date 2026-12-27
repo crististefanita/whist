@@ -590,7 +590,7 @@
     "scripts/run-offline-strategy-profiles.ps1": "ffe22838d85f6be2368b51ef132e3d9faef86250ed030ddd5072e8f53ca8c67a",
     "scripts/run-whist-ai-validation.ps1": "74367fa1a849205069d833ab34272b944a38c37ab38dd1c6ac1e6ac3440f82fb",
     "scripts/run-whist-collection.ps1": "097cbd932a63216da16527292fd1b9d80e082930d8ec616d458a24a02ec7d524",
-    "scripts/run-whist-native-distribution.ps1": "b2219ff72dbdfe57d9bdba455f46db4b9a8f335c2692bb0f6933a1780658e1f0",
+    "scripts/run-whist-native-distribution.ps1": "fa05c148d2d6bf69a8597a589e4c7ceaf879d9485d7a133e6cd627f7b3318909",
     "scripts/run-whist-responsive-sanity.ps1": "ff29ba0dad889a32daad9de6e101b63e6babfd46db3b5162a464ddd3c4955db5",
     "scripts/run-whist-signed-e2e.ps1": "4b31107297361b128490a72c38f52024d11afb7a2d8810703a21a1f1289c0f5b",
     "scripts/summarize-offline-strategy-profiles.ps1": "23381e29958f76317a1b6d27b644844d06ee53ddff78a1d4bcac34e3bfe52094",

@@ -37,7 +37,7 @@ $probe = @{
 
 ### Refuzuri controlate
 
-[Matricea de control](whist-download-manager/ControlledDownloadMatrix.java) servește răspunsuri pe loopback, pe dispozitivul rezervat.
+[Matricea de control](whist-download-manager/ControlledDownloadMatrix.java) servește răspunsuri pe loopback, pe dispozitivul rezervat. Înregistrează primirea cererii înainte să măsoare răspunsul fixture-ului.
 `Prepare` verifică APK-ul publicat exact transmis prin `-FixtureApk`. Folosiți un director nou pentru matrice.
 
 ```powershell

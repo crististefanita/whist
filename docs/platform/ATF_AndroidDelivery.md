@@ -264,8 +264,8 @@ Matricea înregistrează fiecare caz. Calificarea cere controlul cu APK-ul exact
 | APK exact cu alt certificat așteptat | `PACKAGE_MANAGER_CERTIFICATE_MISMATCH` |
 | Cerere acceptată fără corp de răspuns | `DOWNLOAD_MANAGER_DEADLINE` |
 
-- DownloadManager a trimis cererea pozitivă pe loopback. Serverul a scris 1.998.848 din 2.269.345 B înainte de eroarea de socket.
-- DownloadManager a înregistrat zero octeți și a intrat în așteptarea reluării. Matricea cu utilizator în fundal a reprodus întreruperea de către watchdog înainte de emiterea vreunui rezultat.
+- Controlul cu APK-ul exact și refuzul semnatarului au trecut. Utilizatorul inițial, procesul `system_server` și inventarul de pachete au rămas stabile pe durata probei.
+- Pentru HTTP 404, APK-ul scurt, amprenta greșită și expirarea controlată, limita a fost atinsă înainte ca fixture-ul să accepte cererea. Extent păstrează stările native și cauzele observate.
 
 ## Procesul unei versiuni
 

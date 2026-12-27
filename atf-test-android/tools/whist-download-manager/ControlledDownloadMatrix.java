@@ -6,6 +6,7 @@ import android.app.Instrumentation;
 import android.content.Context;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.SystemClock;
 import android.util.Base64;
 
 import java.io.BufferedReader;
@@ -20,6 +21,7 @@ import java.util.ArrayList;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
 
 import org.json.JSONArray;
@@ -28,6 +30,7 @@ import org.json.JSONObject;
 /** Fixture-only instrumentation. The public release probe does not include this class. */
 public final class ControlledDownloadMatrix extends Instrumentation {
     private static final String APK_ASSET = "fixture/WhistLab.apk";
+    private static final long REQUEST_ADMISSION_MS = 240_000;
     private static final long WATCHDOG_MS = 60_000;
     private static final long HOLD_WATCHDOG_MS = 30_000;
     private Bundle input;
@@ -126,7 +129,7 @@ public final class ControlledDownloadMatrix extends Instrumentation {
             try {
                 long deadline = test == Case.CONTROLLED_TIMEOUT ? HOLD_WATCHDOG_MS : WATCHDOG_MS;
                 File apk = DownloadManagerProof.receive(context, manager, endpoint.url(), size, sha, ".apk",
-                        downloads, files, transfer, deadline);
+                        downloads, files, transfer, deadline, REQUEST_ADMISSION_MS, endpoint.requestAt::get);
                 row.put("zip", DownloadManagerProof.verifyArchive(apk));
                 row.put("packageManager", signer.put("expectedCertificateSha256", pin));
                 DownloadManagerProof.verifyPackage(context.getPackageManager(), apk, expected, pin, signer);
@@ -167,7 +170,7 @@ public final class ControlledDownloadMatrix extends Instrumentation {
             case CONTROLLED_TIMEOUT:
                 return (status == DownloadManager.STATUS_PENDING || status == DownloadManager.STATUS_RUNNING
                         || status == DownloadManager.STATUS_PAUSED) && count == 0
-                        && transfer.optLong("durationMs", -1) >= HOLD_WATCHDOG_MS;
+                        && transfer.optLong("fixtureResponseDurationMs", -1) >= HOLD_WATCHDOG_MS;
             case SIGNER_REJECTION:
             case EXACT_APK:
                 return status == DownloadManager.STATUS_SUCCESSFUL && count == size
@@ -194,6 +197,7 @@ public final class ControlledDownloadMatrix extends Instrumentation {
         private final Thread worker;
         private final CountDownLatch shutdown = new CountDownLatch(1);
         private final AtomicInteger requests = new AtomicInteger();
+        private final AtomicLong requestAt = new AtomicLong(-1);
         private final AtomicReference<String> failure = new AtomicReference<>();
         private final Case test;
         private final long assetSize;
@@ -226,6 +230,7 @@ public final class ControlledDownloadMatrix extends Instrumentation {
                     require(i < 64 && header != null && header.length() < 8192, "INVALID_FIXTURE_REQUEST_HEADERS");
                     if (header.isEmpty()) break;
                 }
+                requestAt.set(SystemClock.elapsedRealtime());
                 requests.incrementAndGet();
                 if (test == Case.CONTROLLED_TIMEOUT) {
                     require(shutdown.await(WATCHDOG_MS, TimeUnit.MILLISECONDS), "FIXTURE_HOLD_FAILED");

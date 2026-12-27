@@ -67,15 +67,53 @@
         "HTTP_404",
         "TRUNCATION",
         "INTEGRITY_MISMATCH",
-        "SIGNER_REJECTION",
         "CONTROLLED_TIMEOUT"
       ],
       "positiveControl": {
-        "status": "BLOCKED",
         "case": "EXACT_APK",
-        "cause": "INSTRUMENTATION_ABORTED: System has crashed."
+        "status": "PASS",
+        "cause": "PASS",
+        "acceptedRequests": 1,
+        "downloadManagerStatus": 8
       },
-      "nativeCaseResults": 0
+      "nativeCaseResults": 6,
+      "outcomes": [
+        {
+          "case": "HTTP_404",
+          "status": "FAIL",
+          "cause": "DOWNLOAD_MANAGER_DEADLINE",
+          "acceptedRequests": 0,
+          "downloadManagerStatus": 1
+        },
+        {
+          "case": "TRUNCATION",
+          "status": "FAIL",
+          "cause": "DOWNLOAD_MANAGER_DEADLINE",
+          "acceptedRequests": 0,
+          "downloadManagerStatus": 1
+        },
+        {
+          "case": "INTEGRITY_MISMATCH",
+          "status": "FAIL",
+          "cause": "DOWNLOAD_MANAGER_DEADLINE",
+          "acceptedRequests": 0,
+          "downloadManagerStatus": 2
+        },
+        {
+          "case": "SIGNER_REJECTION",
+          "status": "PASS",
+          "cause": "PACKAGE_MANAGER_CERTIFICATE_MISMATCH",
+          "acceptedRequests": 1,
+          "downloadManagerStatus": 8
+        },
+        {
+          "case": "CONTROLLED_TIMEOUT",
+          "status": "FAIL",
+          "cause": "DOWNLOAD_MANAGER_DEADLINE",
+          "acceptedRequests": 0,
+          "downloadManagerStatus": 1
+        }
+      ]
     }
   },
   "evidence": {
@@ -102,18 +140,32 @@
       }
     },
     "controlledMatrix": {
-      "status": "BLOCKED",
-      "cause": "INSTRUMENTATION_ABORTED: System has crashed.",
+      "status": "FAIL",
+      "helperSha256": "bfd2ab7172288ac3959b8ccfc1137852034de4b06813857da7d024e1ec1297ca",
+      "sourceSeal": {
+        "index": "9eb48c5e1e3ae61f80bf05e945b763d4cd8c3649ed25334d38129b7973924772",
+        "manifest": "40077b73c60f1ab06f54859692bc4a02645c0fb36c7df68bcd63b423b29402a1",
+        "distribution": "190e489a8b1ea8b839ede84cbe15c45d47d58ac42add195c68bee6097180d124",
+        "publicPin": "05a61c4811f8c88ec9996f08ea1c404ad71715a80c1b47ef24ca5e89b571329e",
+        "xml": "cb1cecc907bc3e0ea16e1c297696d86bf7741d007dc3e5d21d912b7adaba2075",
+        "java": "51356f463be37a2ca3718cb43a89ce30dbec3512b61fa5402ee4b9c1bec6984f",
+        "launcher": "20157362cc0157959669ce5465344163f5ffa55b724c0059e77c07fee619f481",
+        "fixtureJava": "1bdf8e8d8a0c5fe91b3dfec62f9f56aa649938a4fc83490f372fb116176ac810",
+        "fixtureNetwork": "d3f7e2cb21246e9ab0e592e2826f7906bc8a6ae86c43df8357290ff8a443d6ea"
+      },
+      "hostFixtureSha256": "c782e08bb030237f530e16b5a35f5d8c47ea44b120d1e44249f988f305650498",
       "sha256": {
-        "matrix-audit.json": "e3646a1e84d94d464963ef0e424d736450db9610fc3289d9c83d51b7b9efdcda",
-        "instrumentation-return.json": "59a4ca0501a546d0b7e5a675ab24cf28ee3f017b9ef8b7c11ad2f20ba858d5b6",
-        "device-cleanup.json": "bd821edff2c886da6f8db02030fb294c5c11544c0f94c43388de7a38eba21b2e",
-        "device-lease-release.json": "ed35d5a7e99f1f76920e8a945c80d33eb06eca082c8bd135e45b268fd74f0aac",
-        "downloadmanager-extent.html": "e0cb86c4db681bf4d8f2f96e35241a454c20495800b25e8e9ac33bfda0e63378"
+        "matrix-audit.json": "987dd2df239fe859e7fcce864d4cbc884f970023c6f4eb5573d1c252c3f839bf",
+        "prepare.json": "5e3cc3b3141224618c01c4cfbc1da270d78662fe88d1a93f6bf87cfea5c8486a",
+        "device-controlled-rejections.json": "efbc46d6eef61230838ff1dea867e31f7e9e5467662908fa0194b3709013c71f",
+        "instrumentation-return.json": "87ba83bf150f58a19933d2bc30e2883d5b7d94496adcb663186c215e7a97c665",
+        "device-cleanup.json": "5aa503f609694ee2b0d95fbac5cabbff603ff75fc6850ddc5ce02434e9b1ac11",
+        "device-lease-release.json": "41c2c04c0042e1f73bebe8ba1e72a1667ee7573515a8564bcee27897bd989151",
+        "downloadmanager-extent.html": "ca97b40a2b4deec648d941e5a4dcbbcee8949c158c33deb435235ebfe2d31938"
       }
     },
     "androidRuntime": {
-      "status": "HEALTHY_PUBLIC_REPLAY_AFTER_WATCHDOG",
+      "status": "HEALTHY_RUNTIME_WITH_PARTIAL_CONTROLLED_REPLAY",
       "blockedThread": "system_server android.fg",
       "stack": [
         "UserManagerService.onBeforeUnlockUser",
@@ -155,7 +207,22 @@
         "matrixAbort": {
           "cause": "INSTRUMENTATION_ABORTED: System has crashed.",
           "reportSha256": "e0cb86c4db681bf4d8f2f96e35241a454c20495800b25e8e9ac33bfda0e63378"
+        },
+        "matrixInstallAbort": {
+          "stage": "helper installation for the owned user",
+          "beforeSystemServerPid": 1839,
+          "recoveredSystemServerPid": 9130,
+          "sha256": {
+            "install-timeout-watchdog.json": "9a7d8a5e670af54d62306ac3fa5ae54fe2255661bdd8e6fede38c6f5bf8910da",
+            "device-cleanup.json": "f430fca302fba974f0f62ffeadfe08ef33e62580efcb07bf7731af06d93c0277",
+            "device-lease-release.json": "e3f0c0b5428c3ba3e67879c35784c04d6bcaa8549bdf01f3f62a68a6a5d5033f"
+          }
         }
+      },
+      "matrixReplay": {
+        "bootId": "6a86f01d-7e8e-44ce-ab64-08ce1646610c",
+        "systemServerPid": 1892,
+        "foregroundUser": 0
       }
     }
   },
