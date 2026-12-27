@@ -22,16 +22,25 @@ The [Maven suite catalog](../../../config/atf-test-suites.json) binds each prima
 
 - `run-component-suites.ps1 -Groups` accepts these group IDs independently of their shared Maven module. Each executable class has exactly one primary owner. Focused suites remain diagnostic views of declared primary parents; they never add coverage or replace a failed primary receipt.
 
-- The reporting owner runs eight `GameEvidenceBodiesUnitTest` cases and three `ReportTextValueMatcherTest` cases in JUnit.
-  The component gate checks both sets and records one compact observation. Keep file operations, rendering, process
-  execution, Android and publication checks at component level.
-- The reporting owner went from 86 to 80 component invocations in 0.35.1 and to 77 after the matcher moved to unit scope.
-  Compare the canonical HTML and execution receipt separately from the retained catalog and the Git pack.
+- `component-evidence-scope.mjs` compares source inventories. With the same owner descriptor, Markdown-only changes select the documentation owner; bilingual game-rule guides also select the rules collection.
+- Library-guide changes retain their source-integrity dependency. A changed release inventory invalidates the documentation owner. Shared framework code, selector changes and unknown paths conservatively invalidate their required consumers.
+
+<a id="reporting-qualification"></a>
+
+### Reporting qualification
+
+| Exercised boundary | Level | Qualification evidence |
+| --- | --- | --- |
+| Pure in-memory values, typed text, entities and fragment order | Unit | Preserve each positive and negative JUnit case. |
+| Files, real rendering, processes, publication or Android | Component | Keep observations that let a reader audit the exercised boundary. |
+
+- The reporting gate executes eight `GameEvidenceBodiesUnitTest`, three `ReportTextValueMatcherTest` and three `GameReportTextAuditContractTest` cases.
+  The existing component invocation checks all 14 outcomes and records them once.
+- The reporting owner went from 86 to 80 component invocations in 0.35.1, then to 77 and 74 as the pure text checks moved to unit scope.
+  Compare canonical HTML and execution receipts separately from the retained catalog and the Git pack.
   Keep admitted Android captures with their scenarios and use exact comparisons for synthetic report mutations.
   [0.35.1 measurement](https://github.com/crististefanita/whist/blob/7f33ffe315f1dce4866db4bcc6929457f91abee7/artifacts/0.35.1/reports/rpt04-measurement.json)
   · [Retention contract](../../platform/ATF_ReleaseRetention.md)
-- `component-evidence-scope.mjs` compares source inventories. With the same owner descriptor, Markdown-only changes select the documentation owner; bilingual game-rule guides also select the rules collection.
-- Library-guide changes retain their source-integrity dependency. A changed release inventory invalidates the documentation owner. Shared framework code, selector changes and unknown paths conservatively invalidate their required consumers.
 
 ### Executable dependency selection
 
