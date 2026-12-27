@@ -320,7 +320,7 @@
     "atf-tests/src/test/java/atf/tests/governance/support/SourceInventoryContractTest.java": "ab703e5dc756ff46133ea1d979d16abd799ef8bfcd6b17d213b9cf719104f955",
     "atf-tests/src/test/java/atf/tests/governance/uiadapter/SharedMenuHistoryComponentTest.java": "d9261139befc3527cce40fd85a32608c85145d5192b42392a9fbe23cc85e4dc2",
     "atf-tests/src/test/java/atf/tests/learning/EvidencePolicyYamlUnitTest.java": "5e6651f87c6a3131f74c550ca824ce3e7b37f67e58946fd168a455204b960461",
-    "atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionContractTest.java": "743638332b9df227324e0d1436b793cdba8e83f02173165bae856eccb2c8b23e",
+    "atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionContractTest.java": "35d11d89bc4757555b4882f1e914cb68b61dae83a8e156a97c5df09a818935d1",
     "atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionPolicyUnitTest.java": "4db55d773c5e2074931c04c12163499a564e7768042a969458a6af88bda56059",
     "atf-tests/src/test/java/atf/tests/learning/InlineComparisonValuesUnitTest.java": "978174ea20c9f8ee49cf7d4c14e6cf49d132a9f1ebfc6f2369da44d343cf85a2",
     "atf-tests/src/test/java/atf/tests/learning/LearningReceiptAdmissionUnitTest.java": "160600c4abf084425aea5eb189eee7304d3f07cfdce6ddedd277ce77c5945339",
