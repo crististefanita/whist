@@ -247,7 +247,7 @@ flowchart LR
 
 </details>
 
-[Lansatorul versionat](../../atf-test-android/tools/README.md#whist-native-distribution) · [Recipisa transferului nativ](../../artifacts/qualification/android-distribution/evidence/downloadmanager-qualification.json) · [Controalele rămase](../feedback/ATF_Governance.md#acceptanța-nativă-a-distribuției)
+[Lansatorul versionat](../../atf-test-android/tools/README.md#whist-native-distribution) · [Recipisa transferului nativ](../../artifacts/qualification/android-distribution/evidence/downloadmanager-qualification.json)
 
 [Citirea arhivei în Android 9](https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-9.0.0_r47/core/java/android/content/pm/PackageManager.java#4809)
 
@@ -256,7 +256,7 @@ flowchart LR
 Fixture-ul loopback livrează o copie a APK-ului publicat exact prin aceleași verificări Android de primire și arhivă.
 Matricea înregistrează fiecare caz. Calificarea cere controlul cu APK-ul exact și toate cele cinci refuzuri așteptate.
 
-| Răspuns controlat | Cauza originală așteptată în Extent |
+| Răspuns controlat | Cauza originală observată în Extent |
 | --- | --- |
 | HTTP 404 | `DOWNLOAD_MANAGER_FAILED_404` |
 | APK scurt, cu lungimea HTTP declarată corect | `APK_RESPONSE_LENGTH` |
@@ -264,8 +264,8 @@ Matricea înregistrează fiecare caz. Calificarea cere controlul cu APK-ul exact
 | APK exact cu alt certificat așteptat | `PACKAGE_MANAGER_CERTIFICATE_MISMATCH` |
 | Cerere acceptată fără corp de răspuns | `DOWNLOAD_MANAGER_DEADLINE` |
 
-- Controlul cu APK-ul exact și refuzul semnatarului au trecut. Utilizatorul inițial, procesul `system_server` și inventarul de pachete au rămas stabile pe durata probei.
-- Pentru HTTP 404, APK-ul scurt, amprenta greșită și expirarea controlată, limita a fost atinsă înainte ca fixture-ul să accepte cererea. Extent păstrează stările native și cauzele observate.
+- APK-ul exact a corespuns valorii SHA-256, celor 42 de verificări CRC din ZIP și certificatului fixat. Extent a păstrat toate cele cinci cauze originale ale refuzurilor.
+- Fixture-ul a acceptat câte o cerere în fiecare caz. Termenul pentru expirarea controlată a început după prima cerere validă, cu răspunsul reținut și zero octeți transferați.
 
 ## Procesul unei versiuni
 
