@@ -81,3 +81,19 @@ The signed Whist 0.34.0 Test APK resumed a legal six-seat checkpoint in English 
 - Four original PNGs with paired XML cover both horizontal positions at both openings. The receipt binds 42 raster measurements to the APK, the controlled checkpoint and the source editions.
 
 [Six-seat marker qualification receipt](evidence/six-seat-history-marks.json)
+
+<a id="romanian-standard-history-marks"></a>
+
+## History marks in Romanian at standard text size
+
+The signed Whist 0.35.1 Test APK reopened both fixtures in Romanian on Android API 28 in portrait at standard text size.
+
+| Seats | Hand | Series outlines on that row | Clear neighboring `P` cells |
+| ---: | ---: | ---: | ---: |
+| 5 | 10 | 5 | 10 |
+| 6 | 11 | 6 | 12 |
+
+- At both openings, missed zero bids kept the visible strike and fulfilled zeros stayed clear.
+- Both horizontal positions were captured at each opening. XML before and after each PNG confirms the displayed cells, and the checkpoint read from the app matches the admitted fixture.
+
+[Romanian history qualification receipt](evidence/romanian-standard-history-marks.json)

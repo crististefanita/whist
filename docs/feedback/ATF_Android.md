@@ -19,8 +19,7 @@ Use the [score history contract](../game/ATF_ScoreHistory.md#compatibility-and-u
 | Two columns | Compare the bid and cumulative score for every seat in the first and last hands. Include zero and negative values in `P`, in RO/EN at normal and enlarged text. |
 | Streak rectangle | Compare bonus and penalty outlines for ±5 and ±10, including a penalty with a positive total. Verify the marker appears only in the triggering `P` cell. |
 | Rendering | Keep the original APK raster and check all four outline sides, legible digits and sign, and clearance without overlap, including at enlarged text. |
-| Missed-contract slash | On the remaining profiles, compare missed and fulfilled bids, including zero. Check the visible stroke and digit in the original Android raster. |
-| Marker integrity | On the remaining native profiles, reopen history and reconcile each visible mark against its hand and seat. |
+| Bid slash and score markers | Extend the [qualified samples](../game/ATF_ScoreHistory.md#verification-of-mechanism) to enlarged text and remaining seat counts. Compare missed and fulfilled bids, including zero, in the original Android raster. Check the digit and strike, then match every mark to its hand and seat after reopening. |
 | Separators | Compare Android pixels from the headings through the rows against the [display contract](../testing/reporting/ATF_Display.md#header-and-score-displays) for alignment and one rounding to device pixels. |
 
 ## Qualification of visual changes

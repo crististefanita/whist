@@ -1,0 +1,284 @@
+{
+  "schemaVersion": 1,
+  "kind": "WHIST_ANDROID_HISTORY_MARKER_REOPEN_QUALIFICATION",
+  "status": "PASS_SCOPED",
+  "criterion": "Romanian standard-profile five- and six-seat native Whist history: distinguish missed from fulfilled zero bids and verify series marker isolation and identity across dialog reopening",
+  "sourceCommit": "e2249b74a9cde05323d7bfd5be9005a77225cad8",
+  "apk": {
+    "applicationId": "ro.whistlab.app",
+    "versionName": "0.35.1",
+    "versionCode": 90,
+    "bytes": 2269345,
+    "sha256": "d645e99f3735a63a3a3962fdca38cc954049a90fdfe72e9a3f5ad35721795397",
+    "certificateSha256": "b80c45a9b52ef0c83dcb929ba4aeb8775c836e5e6d587324d7ec725c079fb4c3"
+  },
+  "profile": {
+    "androidApi": 28,
+    "display": "1080x1920@440",
+    "orientation": "PORTRAIT",
+    "fontScale": 1,
+    "systemFontScaleOverride": null,
+    "language": "RO"
+  },
+  "cases": [
+    {
+      "seats": 5,
+      "hand": 10,
+      "audit": {
+        "file": "raster-audit.json",
+        "bytes": 39713,
+        "sha256": "c45d050f05c0229386ea125ed6b3f7c4bddc401573a84cc9c6cac6fcac3138c7"
+      },
+      "coverage": {
+        "reopened": {
+          "adjacentClearPCells": 10,
+          "uniqueScopedGroups": 15,
+          "triggerPOutlines": 5,
+          "horizontalOffsetPx": 121
+        },
+        "initial": {
+          "adjacentClearPCells": 10,
+          "uniqueScopedGroups": 15,
+          "triggerPOutlines": 5,
+          "horizontalOffsetPx": 121
+        }
+      },
+      "fixture": {
+        "generated": {
+          "file": "whist-ro-5-seat-checkpoint.json",
+          "bytes": 2840,
+          "sha256": "79e2a6fd637c8554fac5e95244151a07b10ac54eca1cafa3687e86ca0f0ad192"
+        },
+        "admitted": {
+          "file": "admitted-input.json",
+          "bytes": 2864,
+          "sha256": "0411bb0cab44daed721a9a36ce3a8ad0de3da8c3fc0dc16f2364edb376b97204"
+        },
+        "nativeAfterReopen": {
+          "file": "native-after-reopen.json",
+          "bytes": 2864,
+          "sha256": "c43ec9c596265c8653e171a17dab3f42076a541e44513571709e8202481268ce"
+        },
+        "rankingEligible": false,
+        "deepEqualAfterReopen": true,
+        "identicalSerializedBytes": false
+      },
+      "sameAppProcessAcrossOpenings": true,
+      "frames": [
+        {
+          "view": "initial-left",
+          "png": {
+            "file": "initial-left.png",
+            "bytes": 142312,
+            "sha256": "78f5d7f7471879b1390dc023670d0ce1e8bddfdaaf5505059e691eac48f3ff76"
+          },
+          "before": {
+            "file": "initial-left.before.xml",
+            "bytes": 116932,
+            "sha256": "e6ab989d94df31f2848d4c31e612de24d6a19ccd6fbadea97ba9f4064777ab0c"
+          },
+          "after": {
+            "file": "initial-left.after.xml",
+            "bytes": 116932,
+            "sha256": "e6ab989d94df31f2848d4c31e612de24d6a19ccd6fbadea97ba9f4064777ab0c"
+          }
+        },
+        {
+          "view": "initial-right",
+          "png": {
+            "file": "initial-right.png",
+            "bytes": 141511,
+            "sha256": "d6083e286448f09ee7e578d84aed47a3a82681fedfff9f8a1c2af3279b762249"
+          },
+          "before": {
+            "file": "initial-right.before.xml",
+            "bytes": 107141,
+            "sha256": "4ee16cea6aac09b415e85c247f1f55e0948c3bdd22f0461ff0391ec1ec308931"
+          },
+          "after": {
+            "file": "initial-right.after.xml",
+            "bytes": 107141,
+            "sha256": "4ee16cea6aac09b415e85c247f1f55e0948c3bdd22f0461ff0391ec1ec308931"
+          }
+        },
+        {
+          "view": "reopened-left",
+          "png": {
+            "file": "reopened-left.png",
+            "bytes": 140129,
+            "sha256": "493500de61044d7619fc106db91a969a7a37e9ab25025e9bee89e0df5e751b4b"
+          },
+          "before": {
+            "file": "reopened-left.before.xml",
+            "bytes": 117074,
+            "sha256": "cfcef3cb1611130078d2f4e7eddc9d4b847ba3b6b307a4974250afdf9aeb0131"
+          },
+          "after": {
+            "file": "reopened-left.after.xml",
+            "bytes": 117074,
+            "sha256": "cfcef3cb1611130078d2f4e7eddc9d4b847ba3b6b307a4974250afdf9aeb0131"
+          }
+        },
+        {
+          "view": "reopened-right",
+          "png": {
+            "file": "reopened-right.png",
+            "bytes": 137915,
+            "sha256": "1005768191e3164b789dfb2d4c3bace5450c5a7fd33c303ca87615d93618a997"
+          },
+          "before": {
+            "file": "reopened-right.before.xml",
+            "bytes": 107283,
+            "sha256": "e03613672e82c489c09d44709646a584c9056eb8842d86233daa0c314f2e0a5b"
+          },
+          "after": {
+            "file": "reopened-right.after.xml",
+            "bytes": 107283,
+            "sha256": "e03613672e82c489c09d44709646a584c9056eb8842d86233daa0c314f2e0a5b"
+          }
+        }
+      ],
+      "cleanup": {
+        "file": "cleanup-integrity.json",
+        "bytes": 967,
+        "sha256": "ead6662c4711e930a5563c9ebeceebdd1112fea8ca3bde19e02238d3cfdc649b"
+      }
+    },
+    {
+      "seats": 6,
+      "hand": 11,
+      "audit": {
+        "file": "raster-audit.json",
+        "bytes": 39682,
+        "sha256": "77a65f0829568790030c155f784162fb63efaf810cbed8c8debf3c151ab7f226"
+      },
+      "coverage": {
+        "reopened": {
+          "adjacentClearPCells": 12,
+          "uniqueScopedGroups": 18,
+          "triggerPOutlines": 6,
+          "horizontalOffsetPx": 308
+        },
+        "initial": {
+          "adjacentClearPCells": 12,
+          "uniqueScopedGroups": 18,
+          "triggerPOutlines": 6,
+          "horizontalOffsetPx": 308
+        }
+      },
+      "fixture": {
+        "generated": {
+          "file": "whist-ro-6-seat-checkpoint.json",
+          "bytes": 3322,
+          "sha256": "2f07da576105bfe6e4375cde4b5ed35bb93fd25794814a6792cd411cbf2be4e3"
+        },
+        "admitted": {
+          "file": "admitted-input.json",
+          "bytes": 3346,
+          "sha256": "8547dc237298bba87d613033aa58cf484ca25e8340acb9986f616eee38df39ff"
+        },
+        "nativeAfterReopen": {
+          "file": "native-after-reopen.json",
+          "bytes": 3346,
+          "sha256": "db7f333483df766c71c3dda779ede150dc6031e2416b973c7507d817ed0721d7"
+        },
+        "rankingEligible": false,
+        "deepEqualAfterReopen": true,
+        "identicalSerializedBytes": false
+      },
+      "sameAppProcessAcrossOpenings": true,
+      "frames": [
+        {
+          "view": "initial-left",
+          "png": {
+            "file": "initial-left.png",
+            "bytes": 133625,
+            "sha256": "0fa1dad15d2b7862749d8ea6badd9f86a31db8a88218b12d52c312644a76d15c"
+          },
+          "before": {
+            "file": "initial-left.before.xml",
+            "bytes": 117203,
+            "sha256": "633522b47502fb3816c6fb7444e0c898298457c3ffea9f0514d4af7c05ba0705"
+          },
+          "after": {
+            "file": "initial-left.after.xml",
+            "bytes": 117203,
+            "sha256": "633522b47502fb3816c6fb7444e0c898298457c3ffea9f0514d4af7c05ba0705"
+          }
+        },
+        {
+          "view": "initial-right",
+          "png": {
+            "file": "initial-right.png",
+            "bytes": 114735,
+            "sha256": "c2ca381cbc868a8b8b0843c2b100aa287959e0cf63dc64f08da56b490a4db08c"
+          },
+          "before": {
+            "file": "initial-right.before.xml",
+            "bytes": 107406,
+            "sha256": "5436d78eb12770c996c08016148251565d9b7479d7e27322322e9abc25d8c95f"
+          },
+          "after": {
+            "file": "initial-right.after.xml",
+            "bytes": 107406,
+            "sha256": "5436d78eb12770c996c08016148251565d9b7479d7e27322322e9abc25d8c95f"
+          }
+        },
+        {
+          "view": "reopened-left",
+          "png": {
+            "file": "reopened-left.png",
+            "bytes": 137029,
+            "sha256": "15122356872ae9f5c5194efe86c6bc456b09f493ea2c5307a25349d0a8ff3b8a"
+          },
+          "before": {
+            "file": "reopened-left.before.xml",
+            "bytes": 117113,
+            "sha256": "9ed20daf4c50d579c5590ca56de3676ca5982203458c0f49ce5bacbe73588149"
+          },
+          "after": {
+            "file": "reopened-left.after.xml",
+            "bytes": 117113,
+            "sha256": "9ed20daf4c50d579c5590ca56de3676ca5982203458c0f49ce5bacbe73588149"
+          }
+        },
+        {
+          "view": "reopened-right",
+          "png": {
+            "file": "reopened-right.png",
+            "bytes": 119314,
+            "sha256": "4a8fe98d82fc9b89ce892cfd4f1276bd645d3b40144cd7717416fb63b1f29eb2"
+          },
+          "before": {
+            "file": "reopened-right.before.xml",
+            "bytes": 107315,
+            "sha256": "671d440d1e3a4b4c9380320b2ca99ccd6ea431f524a6f9c9c355751961e64926"
+          },
+          "after": {
+            "file": "reopened-right.after.xml",
+            "bytes": 107315,
+            "sha256": "671d440d1e3a4b4c9380320b2ca99ccd6ea431f524a6f9c9c355751961e64926"
+          }
+        }
+      ],
+      "cleanup": {
+        "file": "cleanup-integrity.json",
+        "bytes": 967,
+        "sha256": "fdba95c64bb9a28c564c0220aa5e2e4c04c38a1118f6c81bcd439f964c6e3896"
+      }
+    }
+  ],
+  "admission": {
+    "method": "Seeded and read back with a scoped same-signer companion. Both history openings and horizontal movements used the signed Whist UI."
+  },
+  "cleanup": {
+    "ownerBaselinePreserved": true,
+    "temporaryUsersAndPackagesRemoved": true,
+    "leasesReleased": true
+  },
+  "originalRunReceipt": {
+    "file": "qualification.json",
+    "bytes": 15716,
+    "sha256": "174e94c7ef8b78608262561d568026106b0c2ba9fbbafe827a7b47b976eae861"
+  }
+}
