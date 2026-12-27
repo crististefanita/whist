@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "kind": "WHIST_REPORT_ADMISSION_UNIT_QUALIFICATION",
+  "status": "PASS",
+  "source": {
+    "main": "ccab46d8a1e73642f595953c3d1b8e2d3fed4793",
+    "main_RO": "8303da469164b25cb29b8cc951889d7ad5873ad8",
+    "testedBlobs": [
+      {
+        "path": "atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractTest.java",
+        "gitBlob": "939e1595288b377120c328f3d9eb6eb26415d3d8"
+      },
+      {
+        "path": "atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractFixture.java",
+        "gitBlob": "3d350f07480fb4b91f6109bb94f538704a5ee066"
+      },
+      {
+        "path": "atf-tests/src/test/java/atf/tests/learning/LearningReceiptAdmissionUnitTest.java",
+        "gitBlob": "7540ff9fd2dd91f41d82c725778114a54b724f91"
+      },
+      {
+        "path": "atf-tests/src/test/java/atf/tests/reporting/acceptance/heap/ReportHeapComponentTest.java",
+        "gitBlob": "834ceb93044992a0b3ffd6630350af2f19aa27bc"
+      },
+      {
+        "path": "atf-tests/src/test/java/atf/tests/reporting/acceptance/heap/ReportHeapProfileAssertions.java",
+        "gitBlob": "20b91c0481a18e5eb9bebaec25d4fb8bdc73d46a"
+      },
+      {
+        "path": "atf-tests/src/test/java/atf/tests/reporting/acceptance/heap/ReportHeapProfileUnitTest.java",
+        "gitBlob": "b48ee430580e799b06b2e9c17d863ce99373086e"
+      },
+      {
+        "path": "atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java",
+        "gitBlob": "a46b502b23b081a2a04dd29f41cce0ef6c512cd4"
+      }
+    ]
+  },
+  "verification": {
+    "mavenTests": 35,
+    "unitGate": {
+      "before": {
+        "expected": 21,
+        "sha256": "4cec9e5b4c6a91b7a6228dda4ed5c19c9e049ccb0ef25e4a53f22c2815a30a84"
+      },
+      "after": {
+        "expected": 24,
+        "sha256": "dd0f0265c0bd068c232be40db9fe428c40556995a0af5c5ad0670e3c3db1989c"
+      }
+    },
+    "componentInvocations": {
+      "before": 68,
+      "after": 67,
+      "retainedIdentitySha256": "3985fcc58215c6ee163333fd8d2c2eb4bbc954e72563bbcd0fce3705811a6740"
+    },
+    "movedComponentInvocations": [
+      "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfReportingComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.reporting.acceptance.heap.ReportHeapComponentTest]/[method:invalidProfileCouplingIsRejectedBeforeAnyChildStarts(atf.android.evidence.component.ComponentInputs)]"
+    ],
+    "unitInvocations": [
+      "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfUnitSuite]/[engine:junit-jupiter]/[class:atf.tests.learning.LearningReceiptAdmissionUnitTest]/[method:missingComparisonsAndContradictoryPassCannotEnterTheReport()]",
+      "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfUnitSuite]/[engine:junit-jupiter]/[class:atf.tests.learning.LearningReceiptAdmissionUnitTest]/[method:missingParametersAndUnknownSchemaCannotEnterTheReport()]",
+      "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfUnitSuite]/[engine:junit-jupiter]/[class:atf.tests.reporting.acceptance.heap.ReportHeapProfileUnitTest]/[method:invalidProfileCouplingIsRejectedBeforeAnyChildStarts()]"
+    ],
+    "retainedPublicationInvocation": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfReportingComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.learning.LearningRunReportContractTest]/[method:zeroDetailContradictoryPassAndChangedClosedSourceAreRefused()]",
+    "unchangedFixtureProofs": 8
+  },
+  "focusedReport": {
+    "scope": "focused existing report gate and retained source-publication component, plus the old heap-profile refusal in the baseline",
+    "extentBytesSaved": 21341,
+    "compactBytesSaved": 22411,
+    "before": {
+      "extentBytes": 2475180,
+      "restoredSha256": "4cec9e5b4c6a91b7a6228dda4ed5c19c9e049ccb0ef25e4a53f22c2815a30a84",
+      "publishedFiles": 5,
+      "publishedBytes": 2479420,
+      "uniqueBodies": 14,
+      "references": 14
+    },
+    "after": {
+      "extentBytes": 2453839,
+      "restoredSha256": "dd0f0265c0bd068c232be40db9fe428c40556995a0af5c5ad0670e3c3db1989c",
+      "publishedFiles": 5,
+      "publishedBytes": 2457009,
+      "uniqueBodies": 9,
+      "references": 9
+    }
+  },
+  "proofSha256": {
+    "maven": "06a5abc031ef302801b5aa47d4f9adce47dded3ca28469796fa1195fd84a4791",
+    "jupiter": "1dd703fc05ec25d7af837cd7308199492601dca242158c8f0717306066a71839",
+    "publication": "80e25abdb0a46af69010c879ef9b7df9f112bda46836d1f96924ca35ca40e6a9"
+  }
+}
