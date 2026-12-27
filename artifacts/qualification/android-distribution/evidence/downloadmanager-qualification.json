@@ -1,32 +1,113 @@
 {
   "schemaVersion": 1,
+  "kind": "WHIST_ANDROID_DISTRIBUTION_ADOPTION",
   "status": "PARTIAL",
-  "criterion": "Android DownloadManager transfer and downloaded APK archive verification",
   "launcher": "scripts/run-whist-native-distribution.ps1",
-  "launcherCommit": "f509e3cd72d2aeffb8bec43df4c08250e22d6594",
+  "publishedCatalogCommit": "7f33ffe315f1dce4866db4bcc6929457f91abee7",
+  "qualifiedSourceCommit": "e2249b74a9cde05323d7bfd5be9005a77225cad8",
   "android": {
     "api": 28,
-    "display": "1080x1920@440"
+    "displayProfile": "1080x1920@440"
   },
   "identity": {
     "applicationId": "ro.whistlab.app",
-    "versionName": "0.35.0",
-    "versionCode": 89,
-    "apkUrl": "https://github.com/crististefanita/whist/releases/download/v0.35.0/WhistLab-0.35.0.apk",
-    "apkBytes": 2269349,
-    "apkSha256": "304739739933033d0d58f21f4242f5263f9fe676d68c3757fae6323d8ca448d6",
+    "versionName": "0.35.1",
+    "versionCode": 90,
+    "apkUrl": "https://github.com/crististefanita/whist/releases/download/v0.35.1/WhistLab-0.35.1.apk",
+    "apkBytes": 2269345,
+    "apkSha256": "d645e99f3735a63a3a3962fdca38cc954049a90fdfe72e9a3f5ad35721795397",
     "certificateSha256": "b80c45a9b52ef0c83dcb929ba4aeb8775c836e5e6d587324d7ec725c079fb4c3",
-    "checksumUrl": "https://github.com/crististefanita/whist/releases/download/v0.35.0/WhistLab-0.35.0.apk.sha256",
+    "checksumUrl": "https://github.com/crististefanita/whist/releases/download/v0.35.1/WhistLab-0.35.1.apk.sha256",
     "checksumBytes": 86,
-    "checksumSha256": "7fc996ae305d75b3275de81aa34cb64013460be0194319f38371154b4bac7083"
+    "checksumSha256": "ee2e705d690620f3e7bad41edea5e734d0d383789cfc0e914d1b760e10b54ac1"
   },
   "criteria": {
+    "sidecar": {
+      "status": "OPEN",
+      "bytes": null,
+      "sha256": null
+    },
     "apkTransfer": {
+      "status": "OPEN",
+      "bytes": null,
+      "sha256": null,
+      "reason": "Android instrumentation returned no probe receipt.",
+      "downloadManagerStatus": null
+    },
+    "zipCrc": {
+      "status": "PASS",
+      "origin": "OFFLINE_EXACT_PUBLISHED_APK",
+      "checkedEntries": 42
+    },
+    "nativePinnedSigner": {
+      "status": "PASS",
+      "origin": "OFFLINE_EXACT_PUBLISHED_APK",
+      "variants": {
+        "modern": "b80c45a9b52ef0c83dcb929ba4aeb8775c836e5e6d587324d7ec725c079fb4c3",
+        "history": "b80c45a9b52ef0c83dcb929ba4aeb8775c836e5e6d587324d7ec725c079fb4c3",
+        "legacy": "b80c45a9b52ef0c83dcb929ba4aeb8775c836e5e6d587324d7ec725c079fb4c3"
+      }
+    },
+    "cleanup": {
+      "status": "PASS",
+      "leasesReleased": true,
+      "removedSignerProbeUser": 10,
+      "originalUser": 0,
+      "signerProbeRemoved": true,
+      "originalPackageInventoryPreserved": true
+    },
+    "controlledNegativeCases": {
+      "status": "OPEN",
+      "remaining": [
+        "HTTP_404",
+        "TRUNCATION",
+        "INTEGRITY_MISMATCH",
+        "SIGNER_REJECTION",
+        "CONTROLLED_TIMEOUT"
+      ]
+    }
+  },
+  "evidence": {
+    "stockDownloadManager": {
+      "status": "BLOCKED",
+      "cause": "Android instrumentation returned no probe receipt.",
+      "sha256": {
+        "prepare.json": "b471662e2823c4fd64d23c5d17878adda1f711481b36f430e50224eb4bd9f75a",
+        "android-preflight.json": "b9452aac1ffa5ab9cceaa75aedbdd90b8e71791940362aab11e3c25aca0cfa73",
+        "device-admission.json": "1f2ea5d14630d76b3006fc8b8605bcc3e621d5ea649cc854c910a358f6d8c5d7",
+        "device-failure.json": "7b3ce2a28b9aaf4062f99f2286ed3f95c78df9a2b06cea36fae87f06eff19b54",
+        "device-cleanup.json": "5ab76abf6ee5b9bf50f9f149d95687499d46361ea2853fc06d6de8891ab7c5ad",
+        "device-lease-release.json": "eed45076c370750ccda57cc6b68d7399d3731511e405ba5f356e2895baf293c5"
+      }
+    },
+    "nativeArchiveSigner": {
+      "status": "PASS",
+      "sha256": {
+        "prepare.json": "c77bf96b32a6af8f1fb490b018c6fe6811f3ec5ed9a427a05ac92b53ec853bb9",
+        "android-preflight.json": "b6b928f44effda7df1705973e06a722d3428b7ee8689592922afef673fea877c",
+        "device-admission.json": "ef16f1899987abb4617eb0e28ceee4e6487309aaede77f2b47464f03ea658de2",
+        "device-archive-signer.json": "6a6dd2c41888ab090f59845d3278bbbd67da73c4b5d97884d248804186e6770a",
+        "device-cleanup.json": "5aa503f609694ee2b0d95fbac5cabbff603ff75fc6850ddc5ce02434e9b1ac11",
+        "device-lease-release.json": "7db60f645f4088cb6730d7ced4be0d1d3b8f0e049fed0fb97e4a6fdcb79f3148",
+        "launcher-result.json": "30025936935985774b514f2ff17355bf9c4cb260176d956571f5e23b7a1d2088",
+        "instrumentation-return.json": "4e7075dcb78cafd6da567cd70f81c8702fe7ae233e01b10329f233dea87cba16",
+        "prepare-derivation.json": "bf5ca2856f681c24b54d80482243fc2ef869de49424a0241d3a97b6eefde479b"
+      },
+      "inputs": {
+        "apkSha256": "d645e99f3735a63a3a3962fdca38cc954049a90fdfe72e9a3f5ad35721795397",
+        "hostApksignerSha256": "03131ea329b33f2cb4202a31b8546d18bd8383a904f25daff72cea5040b55291",
+        "unchangedArchiveSignerMethod": true
+      }
+    }
+  },
+  "retainedPreviousTransfer": {
+    "versionName": "0.35.0",
+    "apk": {
       "status": "PASS",
       "bytes": 2269349,
       "sha256": "304739739933033d0d58f21f4242f5263f9fe676d68c3757fae6323d8ca448d6"
     },
-    "checksumTransfer": {
+    "sidecar": {
       "status": "PASS",
       "bytes": 86,
       "sha256": "7fc996ae305d75b3275de81aa34cb64013460be0194319f38371154b4bac7083",
@@ -36,78 +117,6 @@
       "status": "PASS",
       "entries": 42
     },
-    "packageManagerSigner": {
-      "status": "OPEN",
-      "observed": "PACKAGE_MANAGER_ARCHIVE_UNAVAILABLE"
-    },
-    "controlledNegativeCases": {
-      "status": "OPEN"
-    },
-    "cleanup": {
-      "status": "PASS",
-      "downloadsAbsent": true,
-      "originalPackageInventoryPreserved": true,
-      "deviceLeaseReleased": true
-    }
-  },
-  "evidenceSha256": {
-    "prepare.json": "004b7d3eb21215c5245ec6b67968e2bd9c7d0d15e7fea67f4ab4d68f26e445a2",
-    "android-preflight.json": "57d376437dde8af0826ae9c46586909e79492110ab86d47e6847b8ec0910bda4",
-    "device-admission.json": "b86ffebce502106a61b4810f26700170c6bbef4c22e7440ca0f989f865afd131",
-    "device-transfer.json": "bf2a8a01764b73a4c25146fb2b4edd543d2df513ee9af0fb07137a0421766f43",
-    "device-failure.json": "d7c278a8199edd4acedff72ac8a17a771063d6f36d592841da257dbf13949d3c",
-    "device-cleanup.json": "3b1d3cd1f504ca338e499b39b495545af3481d56d2d43d2ab20b821cb47e8966",
-    "device-lease-release.json": "27bb3d8045d8a88a0d9b63f3b5e77a4a0747bb9ec1a5a126bc662a17dc01604e"
-  },
-  "archiveParser": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-9.0.0_r47/core/java/android/content/pm/PackageManager.java#4809",
-  "correctedHelper": {
-    "status": "READY",
-    "sourceSha256": "3ec86e73908ec08ad9d930a41aa64e347bcb34dfbf27d5e38aaba0c3a49f0266",
-    "helperSha256": "a8a52cd4789f20a77c96453989fb1b21780e2a02719fda7f7a470f68f45863a3",
-    "ownedUserCleanup": "PASS",
-    "firstAttempt": {
-      "status": "BLOCKED_BEFORE_TRANSFER",
-      "operation": "owned user startup and foreground",
-      "cause": "ADB command timed out after 25s: -s 127.0.0.1:5555 shell am start-user 10",
-      "cleanup": "PASS",
-      "leaseReleased": true,
-      "evidenceSha256": {
-        "launcher-result.json": "4198c2d7401fba9a27e564dafe6c86a1838a822d0af4f51c4c6d1313d0d9f54a",
-        "device-cleanup.json": "5aa503f609694ee2b0d95fbac5cabbff603ff75fc6850ddc5ce02434e9b1ac11",
-        "device-lease-release.json": "19b529d7c82b0b6ea6e076ba4d4315b95ffa767c39a35e67f13154384e1803a0"
-      }
-    },
-    "latestRetry": {
-      "status": "BLOCKED_BEFORE_SIGNER",
-      "failure": "DOWNLOAD_MANAGER_DEADLINE",
-      "helperSha256": "bee32775b0a41fb3f754f73ddfa1f9e200ed63d4f321f0e0df67eacc2cea9467",
-      "checksum": {
-        "status": "PASS",
-        "bytes": 86,
-        "sha256": "7fc996ae305d75b3275de81aa34cb64013460be0194319f38371154b4bac7083",
-        "namesExpectedApk": true
-      },
-      "apk": {
-        "status": 4,
-        "reason": 1,
-        "bytesDownloaded": 145605,
-        "totalBytes": 2269349,
-        "watchdogMs": 240000,
-        "durationMs": 240003
-      },
-      "packageManagerSigner": "NOT_RUN",
-      "cleanup": "PASS",
-      "originalPackageInventoryPreserved": true,
-      "leaseReleased": true,
-      "evidenceSha256": {
-        "prepare.json": "ea3acab89f1010e0e23cc85613a6b1602c60a93b517a2c9174144ec70a671bd6",
-        "android-preflight.json": "a72b3a97abf8be955bd73a506a963170936a1aa76e78f15b80500de1d346c8ce",
-        "device-admission.json": "8cfda0be40e9fea7ec018dd3224f1cb6241246645c5d4baef3b80a2ffd265863",
-        "device-transfer.json": "bd6d464cde39ada78226758e9b0352ca6796e502c2968acb4037aa3e6b216b2f",
-        "device-failure.json": "d7c278a8199edd4acedff72ac8a17a771063d6f36d592841da257dbf13949d3c",
-        "device-cleanup.json": "c227e2fcb822f0729552c3b51ddbbd55c96a72043f493049a7a163dec2673123",
-        "device-lease-release.json": "3c3d7f86cdd38797fe495a85585ab657805cdb559f79e6802107734c4b386978"
-      }
-    }
+    "observedAtCommit": "7f33ffe315f1dce4866db4bcc6929457f91abee7"
   }
 }

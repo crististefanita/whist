@@ -203,7 +203,7 @@ The published Whist 0.34.0 Test APK passed a loopback transfer through the relea
 
 ### Native DownloadManager transfer of the Whist APK
 
-On Android API 28, the opt-in probe downloaded the complete published Whist 0.35.0 Test APK and its checksum file into an app-specific directory.
+On Android API 28, DownloadManager transferred the Whist 0.35.0 Test APK and its checksum. PackageManager verified the signer of the published Whist 0.35.1 APK using the local asset.
 
 ```mermaid
 flowchart LR
@@ -223,11 +223,11 @@ flowchart LR
 
 | Check | Observation |
 |---|---|
-| Checksum | DownloadManager received all 86 bytes. The SHA-256 matched and the checksum named the expected APK. |
-| APK | DownloadManager received all 2,269,349 bytes. SHA-256 and the ZIP CRC of all 42 entries matched. |
-| Signer | Android 9 did not return signing information for the original archive lookup. The corrected helper requests both certificate flags. Signer verification is open. |
-| Corrected attempts | The first attempt timed out at disposable-user startup. In the later attempt the checksum matched, and DownloadManager received 145,605 of 2,269,349 APK bytes by the 240-second deadline. PackageManager did not inspect that download. |
-| Cleanup | The probe removed its download rows and files. The temporary users were removed and the original user inventory and device lease were verified. |
+| DownloadManager · 0.35.0 | The APK (2,269,349 bytes) and its checksum (86 bytes) matched their pinned SHA-256 values. All 42 ZIP entries passed the CRC check. |
+| PackageManager · 0.35.1 | The modern signer, certificate history and legacy signer returned the pinned fingerprint for `ro.whistlab.app`, version code 90. |
+| Archive integrity · 0.35.1 | The local published asset matched its pinned size (2,269,345 bytes) and SHA-256. All 42 ZIP entries passed the CRC check. |
+| DownloadManager · 0.35.1 | The standard probe admitted a disposable user. The run stopped at instrumentation before a transfer receipt was available. |
+| Cleanup | The signer probe removed its APK copy. Recovery of the standard probe restored the original package inventory and released the lease. |
 
 [Versioned launcher](../../atf-test-android/tools/README.md#whist-native-distribution) · [Native transfer receipt](../../artifacts/qualification/android-distribution/evidence/downloadmanager-qualification.json) · [Remaining controls](../feedback/ATF_Governance.md#native-acceptance-of-distribution)
 
