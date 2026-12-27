@@ -34,17 +34,16 @@ The [Maven suite catalog](../../../config/atf-test-suites.json) binds each prima
 | Pure in-memory values, typed text, entities, fragment order and selection policies | Unit | Preserve each positive and negative JUnit case. |
 | Files, real rendering, processes, publication or Android | Component | Keep observations that let a reader audit the exercised boundary. |
 
-- The [reporting gate](../../../atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java) runs 24 unit cases for report values, settings, selection and admission rules. It records their results in one component invocation.
-- The 0.35.1 release qualified 80 reporting invocations. The current owner declares 67 component invocations.
-  Compare canonical HTML and execution receipts separately from the retained catalog and the Git pack.
-  Keep admitted Android captures with their scenarios and use exact comparisons for synthetic report mutations.
-  [Retention contract](../../platform/ATF_ReleaseRetention.md)
+- The [reporting gate](../../../atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java) runs 29 unit cases and records their JUnit identities in one component invocation.
+- YAML limits and Surefire totals run in memory. The 66 component invocations cover boundaries such as loading and freezing YAML files, locating XML and diagnostics, and exercising the XML parser.
+- Compare canonical HTML and execution receipts using the [retention contract](../../platform/ATF_ReleaseRetention.md). Keep admitted Android captures with their scenarios and compare synthetic report mutations exactly.
 
 | Focused comparison | Extent reduction | Compact reduction |
 | --- | ---: | ---: |
 | Evidence selection | 62,180 B | 64,743 B |
 | Report presentation and value interning | 35,811 B | 34,681 B |
 | Receipt admission and heap profiles | 21,341 B | 22,411 B |
+| [YAML policy and native totals](../../../artifacts/qualification/reporting-input-unit-shift.json) | 13,725 B | 14,366 B |
 
 Each comparison restored its canonical HTML byte for byte. [Report values](../../../artifacts/qualification/reporting-unit-shift.json) · [Receipt admission and heap profiles](../../../artifacts/qualification/reporting-admission-unit-shift.json)
 
