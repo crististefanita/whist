@@ -48,6 +48,27 @@ public final class NativeModuleResults {
             List<Path> xmlFiles,
             List<Path> resultFiles) {}
 
+    record Totals(long tests, long failures, long errors, long skipped, double seconds) {
+        static final Totals EMPTY = new Totals(0, 0, 0, 0, 0);
+
+        Totals include(Element suite) {
+            return new Totals(
+                    tests + number(suite, "tests"),
+                    failures + number(suite, "failures"),
+                    errors + number(suite, "errors"),
+                    skipped + number(suite, "skipped"),
+                    seconds + decimal(suite, "time"));
+        }
+
+        Duration duration() {
+            return Duration.ofMillis((long) (seconds * 1_000));
+        }
+
+        AtfReportStatus status() {
+            return failures + errors == 0 ? AtfReportStatus.PASS : AtfReportStatus.FAIL;
+        }
+    }
+
     public static List<ModuleStats> readAll(Path componentResults, List<String> moduleNames)
             throws Exception {
         List<ModuleStats> modules = new ArrayList<>();
@@ -73,27 +94,19 @@ public final class NativeModuleResults {
                         paths.filter(file -> file.getFileName().toString().endsWith(".txt"))
                                 .toList());
             }
-            long tests = 0, failures = 0, errors = 0, skipped = 0;
-            double seconds = 0;
+            var totals = Totals.EMPTY;
             for (Path xml : xmlFiles) {
-                var suite = parse(xml).getDocumentElement();
-                tests += number(suite, "tests");
-                failures += number(suite, "failures");
-                errors += number(suite, "errors");
-                skipped += number(suite, "skipped");
-                seconds += decimal(suite, "time");
+                totals = totals.include(parse(xml).getDocumentElement());
             }
-            AtfReportStatus status =
-                    failures + errors == 0 ? AtfReportStatus.PASS : AtfReportStatus.FAIL;
             modules.add(
                     new ModuleStats(
                             module,
-                            tests,
-                            failures,
-                            errors,
-                            skipped,
-                            Duration.ofMillis((long) (seconds * 1_000)),
-                            status,
+                            totals.tests(),
+                            totals.failures(),
+                            totals.errors(),
+                            totals.skipped(),
+                            totals.duration(),
+                            totals.status(),
                             xmlFiles,
                             resultFiles));
         }
