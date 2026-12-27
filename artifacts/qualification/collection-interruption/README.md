@@ -38,6 +38,32 @@ flowchart LR
 
 [Recipisa înlocuirii mesei](evidence/native-table-replacement.json)
 
+<a id="native-overlapping-dialogs"></a>
+
+## Dialoguri suprapuse în timpul colectării levatei
+
+APK-ul semnat Whist 0.35.2 a fost verificat la patru locuri, în portret standard, cu Android API 28. Proba a deschis dialogul de scor curent și apoi istoricul scorului cât timp levata încheiată era vizibilă.
+
+```mermaid
+flowchart LR
+    TABLE["Patru cărți vizibile"] -->|deschide scorul| LIVE["Scorul curent"]
+    LIVE -->|deschide istoricul| STACK["Două dialoguri deschise"]
+    STACK -->|închide istoricul| LIVE
+    LIVE -->|închide scorul| RESUME["Aceleași patru cărți"]
+    RESUME -->|expiră intervalul rămas| SCORE["Scorul final"]
+```
+
+<details>
+<summary><strong>Legendă — dovezile dialogurilor și ale mesei</strong></summary>
+
+- Intervalul vizibil rămas a stat suspendat mai mult decât cele 1.500 ms ale colectării. Închiderea istoricului a lăsat deschis dialogul de scor, iar intervalul a rămas suspendat.
+- Închiderea scorului a reluat aceleași patru cărți cu timpul rămas exact. Punctul de salvare a corespuns valorilor de referință, iar scorul a apărut o singură dată.
+- PNG-urile originale Android arată masa și dialogurile. XML-ul de accesibilitate asociază fiecare captură de dialog cu fereastra activă.
+
+</details>
+
+[Recipisa dialogurilor suprapuse](evidence/native-overlapping-dialogs.json)
+
 <a id="native-home-resume"></a>
 
 ## Home și revenire în timpul colectării

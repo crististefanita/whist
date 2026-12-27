@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "kind": "NATIVE_ANDROID_COLLECTION_OVERLAPPING_DIALOGS",
+  "status": "PASS_SCOPED",
+  "criterion": "Collection stays suspended until the last overlapping game dialog closes and resumes the same visible trick before one score transition.",
+  "sourceCommit": "bb91d89db01ca3b3e6708f496912703de0c53a11",
+  "catalogCommit": "6ac644359e484fc321d7956c7dea9b07d40e22c0",
+  "apk": {
+    "name": "WhistLab-0.35.2.apk",
+    "version": "0.35.2",
+    "bytes": 2269353,
+    "sha256": "ed33496838e7656e2310c58ad29885573a51dd0baf752a04ef378166dd9e8dca",
+    "certificateSha256": "b80c45a9b52ef0c83dcb929ba4aeb8775c836e5e6d587324d7ec725c079fb4c3"
+  },
+  "profile": {
+    "androidApi": 28,
+    "displayProfile": "1080x1920@440",
+    "orientation": "portrait",
+    "fontScale": 1,
+    "animatorScale": 1
+  },
+  "scenario": {
+    "mode": "ROMANIAN_WHIST",
+    "language": "EN",
+    "seats": 4,
+    "handNumber": 1,
+    "fixtureSha256": "61ad484aebc55af116343180ed6aee09abf21c31820f030fb9538e7caaf54b77",
+    "path": [
+      "Game menu",
+      "Score sheet",
+      "Score history",
+      "Close history",
+      "Close scores"
+    ]
+  },
+  "observations": {
+    "dialogDepth": [
+      1,
+      2,
+      1,
+      0
+    ],
+    "heldBeyondNaturalDeadlineMillis": 18268,
+    "remainingVisibleMillis": 777,
+    "remainingOnFirstResumeDrawMillis": 777,
+    "sameCards": true,
+    "sameCheckpoint": true,
+    "scoreTransitions": 1,
+    "winnerSeat": 2,
+    "cumulativeScores": [
+      5,
+      5,
+      -1,
+      5
+    ]
+  },
+  "capture": {
+    "gameplay": "Original Android Window PixelCopy samples bracketed by native state observations.",
+    "dialogs": "Original Android display PNGs and active-window accessibility XML.",
+    "beforeAndResumedByteIdentical": true,
+    "frames": {
+      "before-dialogs": {
+        "bytes": 89533,
+        "sha256": "4881f968de1457edb44eb54a999ad2e0143cdd0f4d2fc0b1999e58a3ac633a1d",
+        "width": 1080,
+        "height": 1920
+      },
+      "live-score": {
+        "bytes": 145174,
+        "sha256": "e9710ceacd2a2c45d5effeed237bc27fe3040f8aa73f6d747d3e55ff5977c520",
+        "width": 1080,
+        "height": 1920
+      },
+      "overlaid-history": {
+        "bytes": 93254,
+        "sha256": "1c0dc182bb7b90b02e738fc24873972a50f3ee4e81fd1250bdda05e8d8fc6277",
+        "width": 1080,
+        "height": 1920
+      },
+      "history-closed": {
+        "bytes": 134311,
+        "sha256": "2a94f2816e7aa1b283344a0c59c675263adcbd1a4cf8b095d6f8f84b34a464b2",
+        "width": 1080,
+        "height": 1920
+      },
+      "resumed": {
+        "bytes": 89533,
+        "sha256": "4881f968de1457edb44eb54a999ad2e0143cdd0f4d2fc0b1999e58a3ac633a1d",
+        "width": 1080,
+        "height": 1920
+      },
+      "settled-score": {
+        "bytes": 90294,
+        "sha256": "d639a3eb395ee245cbd98c76116aaf77d8feb46d7adcaa05307cef60c73e99da",
+        "width": 1080,
+        "height": 1920
+      }
+    },
+    "hierarchies": {
+      "live-score": {
+        "file": "live-score.xml",
+        "sha256": "9b824b461bcce1ff1645460d5e40e700fbd8fcb72cfab66bdff031006c4f5c3b",
+        "bytes": 5983,
+        "windowId": 1181
+      },
+      "overlaid-history": {
+        "file": "overlaid-history.xml",
+        "sha256": "019a991e4d6be2f8b85acdb905bb30dafb9f23bb070e43b580bc6d9cd6550f1b",
+        "bytes": 60112,
+        "windowId": 1182
+      },
+      "history-closed": {
+        "file": "history-closed.xml",
+        "sha256": "9b824b461bcce1ff1645460d5e40e700fbd8fcb72cfab66bdff031006c4f5c3b",
+        "bytes": 5983,
+        "windowId": 1181
+      }
+    }
+  },
+  "execution": {
+    "runner": "scripts/Invoke-AtfAndroidDisposableUser.ps1",
+    "probe": "ro.atf.whist.collectionprobe/.NativeDialogCollection",
+    "probeSha256": "ca0ba69bb813c8f26a543fbcabcc6bbd174c4d42500a4cf11afef303f909bad2",
+    "disposableUserCleanup": "PASS",
+    "cleanupSha256": "c6778b9d87b2bb69e25eb73b55aa80d24a678fcd5bbcdd03c1a44a134f31ec76"
+  },
+  "evidence": {
+    "independentAuditSha256": "8b257e5f9e80d2ddad40a3349475178b1058079c0178fcf6c77f3acb8059c675",
+    "nativeRunSha256": "5018f7af1fa5977ac91d78d7d71ab838266f02422be7036fcc1c4f7a16a346fc",
+    "instrumentationTranscriptSha256": "c28a40892d8ce6e25037229e946b97e2b1d1ab9e0acb3ac365cb412026178474",
+    "oracleSha256": "18ce0d04cba4c3838246c5c8143aa6a174832499d7346a5006f6bd48c1fb7420",
+    "expectedSettledSha256": "7cd9a313636b566ae552b7982b6a198f9846674790b623cf2cf6fb2ef78dd2ff",
+    "retainedExternally": true
+  },
+  "boundary": "One overlapping score and history pair in the standard portrait profile. Configuration-change raster and frame pacing remain open."
+}
