@@ -26,6 +26,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.UUID;
+import java.util.function.LongSupplier;
 import java.util.zip.CRC32;
 import java.util.zip.ZipFile;
 
@@ -140,6 +141,12 @@ public final class DownloadManagerProof extends Instrumentation {
 
     static File receive(Context context, DownloadManager manager, String url, long size, String expectedSha, String suffix,
                                 List<Long> downloads, List<File> files, JSONObject receipt, long deadlineMs) throws Exception {
+        return receive(context, manager, url, size, expectedSha, suffix, downloads, files, receipt, deadlineMs, 0, null);
+    }
+
+    static File receive(Context context, DownloadManager manager, String url, long size, String expectedSha, String suffix,
+                                List<Long> downloads, List<File> files, JSONObject receipt, long deadlineMs,
+                                long requestAdmissionMs, LongSupplier fixtureRequestAt) throws Exception {
         long start = SystemClock.elapsedRealtime();
         File area = context.getCacheDir();
         require(area != null && area.isDirectory(), "APP_PRIVATE_DOWNLOAD_CACHE_UNAVAILABLE");
@@ -157,6 +164,7 @@ public final class DownloadManagerProof extends Instrumentation {
                 .put("input", "DownloadManager provider-managed destination via openDownloadedFile")
                 .put("staging", "app-private cache")
                 .put("watchdogMs", deadlineMs);
+        if (fixtureRequestAt != null) receipt.put("requestAdmissionWatchdogMs", requestAdmissionMs);
         int previousStatus = -1;
         int previousReason = -1;
         while (true) {
@@ -171,9 +179,17 @@ public final class DownloadManagerProof extends Instrumentation {
                 previousReason = reason;
             }
             receipt.put("downloadManager", state).put("durationMs", elapsed);
+            long responseElapsed = elapsed;
+            if (fixtureRequestAt != null) {
+                long requestAt = fixtureRequestAt.getAsLong();
+                if (requestAt >= 0) receipt.put("fixtureRequestAdmissionMs", requestAt - start);
+                responseElapsed = fixtureResponseElapsed(start, SystemClock.elapsedRealtime(), requestAt, requestAdmissionMs,
+                        status == DownloadManager.STATUS_SUCCESSFUL || status == DownloadManager.STATUS_FAILED);
+                if (responseElapsed >= 0) receipt.put("fixtureResponseDurationMs", responseElapsed);
+            }
             if (status == DownloadManager.STATUS_SUCCESSFUL) break;
             require(status != DownloadManager.STATUS_FAILED, "DOWNLOAD_MANAGER_FAILED_" + reason);
-            require(elapsed < deadlineMs, "DOWNLOAD_MANAGER_DEADLINE");
+            require(responseElapsed < deadlineMs, "DOWNLOAD_MANAGER_DEADLINE");
             SystemClock.sleep(250);
         }
         ParcelFileDescriptor descriptor = manager.openDownloadedFile(id);
@@ -217,6 +233,17 @@ public final class DownloadManagerProof extends Instrumentation {
         require(inspectedBytes == size, "APK_RESPONSE_LENGTH");
         require(actualSha.equals(expectedSha), "APK_RESPONSE_SHA256");
         return destination;
+    }
+
+    static long fixtureResponseElapsed(long start, long now, long requestAt, long admissionMs, boolean terminal)
+            throws IOException {
+        if (requestAt < 0) {
+            require(!terminal, "DOWNLOAD_MANAGER_TERMINAL_BEFORE_FIXTURE_REQUEST");
+            require(now - start < admissionMs, "DOWNLOAD_MANAGER_REQUEST_ADMISSION_DEADLINE");
+            return -1;
+        }
+        require(requestAt - start < admissionMs, "DOWNLOAD_MANAGER_REQUEST_ADMISSION_DEADLINE");
+        return Math.max(0, now - requestAt);
     }
 
     private static JSONObject snapshot(DownloadManager manager, long id) throws Exception {

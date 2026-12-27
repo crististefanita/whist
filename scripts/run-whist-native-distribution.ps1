@@ -230,9 +230,11 @@ try {
     $encoded = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes(($identity | ConvertTo-Json -Compress)))
     $instrumentationClass = if ($ControlledRejections) { 'ControlledDownloadMatrix' } else { 'DownloadManagerProof' }
     $receiptKey = if ($ControlledRejections) { 'atfDownloadMatrix64' } else { 'atfDownloadProof64' }
+    # Six sequential fixtures can each use a 240s admission budget, before 5 x 60s and 1 x 30s response budgets.
+    $instrumentationTimeout = if ($ControlledRejections) { 1920 } else { 510 }
     Get-AtfActiveDeviceLease $LeasePath $lease $Serial | Out-Null
     $raw = Invoke-AtfAdbCommand -AdbExecutable $adb -Arguments @('-s',$Serial,'shell','am','instrument','--user',
-        [string]$user,'-w','-e','identity',$encoded,"$probe/.$instrumentationClass") -ServerSocket $AdbServerSocket -TimeoutSeconds 510
+        [string]$user,'-w','-e','identity',$encoded,"$probe/.$instrumentationClass") -ServerSocket $AdbServerSocket -TimeoutSeconds $instrumentationTimeout
     Save-Proof 'instrumentation-return.json' $raw
     $match = [regex]::Match($raw.Output,"(?m)^INSTRUMENTATION_RESULT: $receiptKey=([A-Za-z0-9+/=]+)\s*$")
     if (!$match.Success) { throw 'Android instrumentation returned no probe receipt. See instrumentation-return.json.' }

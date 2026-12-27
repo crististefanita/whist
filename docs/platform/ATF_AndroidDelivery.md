@@ -264,8 +264,8 @@ The matrix records each case. Qualification requires the exact-APK control and a
 | Exact APK with a different expected certificate | `PACKAGE_MANAGER_CERTIFICATE_MISMATCH` |
 | Accepted request with no response body | `DOWNLOAD_MANAGER_DEADLINE` |
 
-- DownloadManager made the positive loopback request. The server wrote 1,998,848 of 2,269,345 bytes before a socket failure.
-- DownloadManager recorded zero bytes and waited to retry. The background-user matrix reproduced the watchdog abort before any case returned.
+- The exact-APK control and the signer rejection passed. The original user, `system_server` and package inventory stayed stable through the run.
+- HTTP 404, the short APK, the digest mismatch and the controlled timeout reached their deadlines before the fixture accepted a request. Extent retains the native states and observed causes.
 
 ## Process of a version
 
