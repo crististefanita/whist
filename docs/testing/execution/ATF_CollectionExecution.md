@@ -42,6 +42,8 @@ Runnerul colecțiilor deține pregătirea izolată a surselor, admiterea depende
   [Măsurătoarea 0.35.1](https://github.com/crististefanita/whist/blob/7f33ffe315f1dce4866db4bcc6929457f91abee7/artifacts/0.35.1/reports/rpt04-measurement.json)
   · [Contractul de retenție](../../platform/ATF_ReleaseRetention.md)
 
+- Mutarea celor patru cazuri de selecție a redus raportul compact măsurat cu 64.743 B. Ambele versiuni ale raportului s-au restaurat cu amprenta HTML originală.
+
 ### Selecția după dependențe executabile
 
 Graful candidatului selectează responsabilii care rulează și identifică dovezile originale care pot fi reutilizate.

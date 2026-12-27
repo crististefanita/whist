@@ -204,6 +204,13 @@ try {
     $createdIdentity = @(Get-Users | Where-Object id -EQ $user)
     if ($createdIdentity.Count -ne 1 -or $createdIdentity[0].name -cne $ownership.userName -or
         (Test-Registered $user 'ro.whistlab.app') -or (Test-Registered $user $probe)) { throw 'Disposable user identity or package baseline differs.' }
+    $operation = 'owned background user startup'
+    Device-Shell @('locksettings','set-disabled','--user',[string]$user,'true') | Out-Null
+    Device-Shell @('settings','--user',[string]$user,'put','secure','user_setup_complete','1') | Out-Null
+    Device-Shell @('am','start-user',[string]$user) 90 | Out-Null
+    $readiness = Wait-AtfAndroidUserReady -Read { Device-Shell @('am','get-started-user-state',[string]$user) } -Unlock {
+        if ((Device-Shell @('am','unlock-user',[string]$user,'!','!')) -notmatch 'Success: user unlocked') { throw 'Cannot unlock the owned test user.' }
+    }
     $operation = 'helper installation for the owned user'
     $pushed = $true
     Invoke-LeasedDevice @('push',$helper,$remoteProbe) 45 | Out-Null
@@ -213,13 +220,6 @@ try {
     $installed = [regex]::Match((Device-Shell @('cmd','package','path','--user',[string]$user,$probe)),'(?m)^package:(/\S+\.apk)\s*$')
     if (!$installed.Success -or (Device-Shell @('sha256sum',$installed.Groups[1].Value)) -notmatch ('^' + $prepared.helperSha256 + '\s')) {
         throw 'Installed helper bytes do not match the prepared helper.'
-    }
-    $operation = 'owned background user startup'
-    Device-Shell @('locksettings','set-disabled','--user',[string]$user,'true') | Out-Null
-    Device-Shell @('settings','--user',[string]$user,'put','secure','user_setup_complete','1') | Out-Null
-    Device-Shell @('am','start-user',[string]$user) 90 | Out-Null
-    $readiness = Wait-AtfAndroidUserReady -Read { Device-Shell @('am','get-started-user-state',[string]$user) } -Unlock {
-        if ((Device-Shell @('am','unlock-user',[string]$user,'!','!')) -notmatch 'Success: user unlocked') { throw 'Cannot unlock the owned test user.' }
     }
     $foregroundUser=Get-CurrentUser
     if ($foregroundUser -ne $original) { throw 'Original Android user must remain in the foreground.' }

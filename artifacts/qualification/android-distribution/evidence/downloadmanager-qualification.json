@@ -23,18 +23,19 @@
   },
   "criteria": {
     "sidecar": {
-      "status": "FAIL",
+      "status": "PASS",
+      "origin": "ANDROID_DOWNLOAD_MANAGER",
       "bytes": 86,
-      "sha256": "36e85b8ca5cc07b01ad98462a7f8afd1794a65455dc33ea47adcb9f50dfe5207",
-      "pinnedSha256": "ee2e705d690620f3e7bad41edea5e734d0d383789cfc0e914d1b760e10b54ac1",
-      "cause": "APK_RESPONSE_SHA256"
+      "sha256": "ee2e705d690620f3e7bad41edea5e734d0d383789cfc0e914d1b760e10b54ac1",
+      "namesExpectedApk": true
     },
     "apkTransfer": {
       "status": "OPEN",
-      "bytes": null,
+      "bytes": 0,
       "sha256": null,
-      "reason": "The public checksum was rejected before the APK request.",
-      "downloadManagerStatus": null
+      "cause": "DOWNLOAD_MANAGER_DEADLINE",
+      "downloadManagerStatus": 4,
+      "downloadManagerReason": 1
     },
     "zipCrc": {
       "status": "PASS",
@@ -52,10 +53,12 @@
     },
     "cleanup": {
       "status": "PASS",
-      "leasesReleased": true,
-      "removedSignerProbeUser": 10,
       "originalUser": 0,
-      "signerProbeRemoved": true,
+      "removedTestUsers": [
+        11,
+        12
+      ],
+      "leasesReleased": true,
       "originalPackageInventoryPreserved": true
     },
     "controlledNegativeCases": {
@@ -68,31 +71,25 @@
         "CONTROLLED_TIMEOUT"
       ],
       "positiveControl": {
-        "status": "FAIL",
+        "status": "BLOCKED",
         "case": "EXACT_APK",
-        "cause": "DOWNLOAD_MANAGER_DEADLINE",
-        "httpStatus": "200 OK",
-        "receivedBytes": 0,
-        "expectedBytes": 2269345,
-        "nativeStatus": 4,
-        "nativeReason": 1,
-        "fixtureBytesWritten": 1998848,
-        "fixtureError": "SocketException"
-      }
+        "cause": "INSTRUMENTATION_ABORTED: System has crashed."
+      },
+      "nativeCaseResults": 0
     }
   },
   "evidence": {
     "stockDownloadManager": {
-      "status": "FAIL",
-      "cause": "APK_RESPONSE_SHA256",
+      "status": "PARTIAL",
+      "cause": "DOWNLOAD_MANAGER_DEADLINE",
+      "launcherPatchSha256": "8ced22144b3663d4cd1ceba84a78a2d434453bb176e694b1a4763f5aeff768e0",
       "sha256": {
-        "device-transfer.json": "0e4b67855e12033f1b2bea32c5c50c36cde769cfaa45cde9e97894f9ca01142d",
-        "instrumentation-return.json": "d821af858e1598d0d13226b45fafe38ebab778ff26c18430ad08ac1d7d7a5c2d",
-        "device-cleanup.json": "bd821edff2c886da6f8db02030fb294c5c11544c0f94c43388de7a38eba21b2e",
-        "device-lease-release.json": "54408aa814a16985630a006c3a2039c7c97eda9b1700b0cf25b6ff231c5915ba",
-        "downloadmanager-extent.html": "684f283e7978901254a21244636971714667268316859ac453edc926d078999c",
-        "prepare.json": "fd9537a9184313bdafed34a22a9fe8b4b7b5f030eacd504a2e2696d10fd554b0",
-        "prepare-derivation.json": "48ea3758ba8fe1e6dcc42eb579b5eb9ccd27f9e562497ac9b89d4e89a76de2c0"
+        "verification.json": "b349f3d4fa1a73e9a06a83f402d6500dd4f7f01696fa82a91683a641d3f2a9a3",
+        "device-transfer.json": "9c2bfd52b0ffaf4030b848ada82eaa2dc96fa71275d69892575aac0cbdb56d0d",
+        "instrumentation-return.json": "f9dc67c2c7e34588b65caea04e77df60c3540bd20c014cc9d5d622aaf8488ed1",
+        "device-cleanup.json": "cdd1b97c6b2f94260a325fb934633eabef23d4bdf266e57fbe6594f2a883bc99",
+        "device-lease-release.json": "63cadb73cd4ed9f01c3a237a38e27b5071ae5a7f7f66804641538e82155e07e1",
+        "downloadmanager-extent.html": "c55eb0c70a8e3100bf79bbf799d4525c71f566db276cb3b774aec4c21dd3793f"
       }
     },
     "nativeArchiveSigner": {
@@ -115,31 +112,45 @@
       }
     },
     "controlledMatrix": {
-      "status": "FAIL",
-      "cause": "LOOPBACK_POSITIVE_CONTROL_FAILED",
+      "status": "BLOCKED",
+      "cause": "INSTRUMENTATION_ABORTED: System has crashed.",
       "sha256": {
-        "device-controlled-rejections.json": "9e929e3b3788f612c228c509a5e61ffeaa4e0d3ff9f459df7f05e043e2a81674",
-        "instrumentation-return.json": "adefd690a0dab6011e21a5a830ec50daad7cd89443e67e92b939c8171bbc8f6b",
-        "device-cleanup.json": "f93cb197f6020648f84be04c25cacefa89bfa10d97a44bf2fef7ebd73a4b3eef",
-        "device-lease-release.json": "966556ff7463e67477614f37a0a84086c09a85075f4ce2ab035adb75fc245ba1",
-        "downloadmanager-extent.html": "c4329a2ed39d6adb18661bfb85fd582c335b1fb4dbabfffcca51c43e84346f37",
-        "prepare.json": "3aa611cd51476cad59caf3f634efaab131c27fc5d9d6daa51df62052b4658cd8"
+        "matrix-audit.json": "e3646a1e84d94d464963ef0e424d736450db9610fc3289d9c83d51b7b9efdcda",
+        "instrumentation-return.json": "59a4ca0501a546d0b7e5a675ab24cf28ee3f017b9ef8b7c11ad2f20ba858d5b6",
+        "device-cleanup.json": "bd821edff2c886da6f8db02030fb294c5c11544c0f94c43388de7a38eba21b2e",
+        "device-lease-release.json": "ed35d5a7e99f1f76920e8a945c80d33eb06eca082c8bd135e45b268fd74f0aac",
+        "downloadmanager-extent.html": "e0cb86c4db681bf4d8f2f96e35241a454c20495800b25e8e9ac33bfda0e63378"
       }
     },
-    "instrumentationAbort": {
-      "status": "BLOCKED",
-      "originalCause": "INSTRUMENTATION_ABORTED: System has crashed.",
-      "sharedTranscriptSha256": "59a4ca0501a546d0b7e5a675ab24cf28ee3f017b9ef8b7c11ad2f20ba858d5b6",
-      "controlledMatrix": {
-        "prepareSha256": "b0f1b171cd1b11cfebd7ce143026bb4be31ae0e1b76e9684977ccb086ed11f60",
-        "extentSha256": "8a7ad488ecdbdf39bab94537f4bd88199c6f0d6cbd3df8cf135c51e6179219c4",
-        "cleanupSha256": "5aa503f609694ee2b0d95fbac5cabbff603ff75fc6850ddc5ce02434e9b1ac11",
-        "leaseReleaseSha256": "cc8a2a31c3ca204487d2fed020a320001d5804624948372208f5f3b3ea102c47"
+    "androidRuntime": {
+      "status": "WATCHDOG_CONFIRMED",
+      "blockedThread": "system_server android.fg",
+      "stack": [
+        "UserManagerService.onBeforeUnlockUser",
+        "PackageManagerService.reconcileAppsData",
+        "ArtManagerService.prepareAppProfiles",
+        "IInstalld.prepareAppProfile"
+      ],
+      "stock": {
+        "bootId": "ddfd71c4-8bff-4262-8716-0186ac564c08",
+        "systemServerPid": 23737,
+        "foregroundUser": 0
       },
-      "providerDiagnostic": {
-        "prepareSha256": "9d189dd0f79498d20e4eb9dc3ce73dc7aa4f15767f3656cb3b212cca49cceafb",
-        "cleanupSha256": "bd821edff2c886da6f8db02030fb294c5c11544c0f94c43388de7a38eba21b2e",
-        "leaseReleaseSha256": "68c44f21c5efb71dcf35f2ea8da621db5310044755960e951f294cbe5916574d"
+      "matrix": {
+        "bootId": "ddfd71c4-8bff-4262-8716-0186ac564c08",
+        "beforeSystemServerPid": 23737,
+        "recoveredSystemServerPid": 32039,
+        "foregroundUser": 0
+      },
+      "reboot": {
+        "bootId": "948fcf59-0e04-4d93-92ba-2e3cb5c0119e",
+        "systemServerPid": 1839,
+        "foregroundUser": 0
+      },
+      "sha256": {
+        "system-watchdog-diagnosis.json": "9baa1462974ef575c44d17d83f9159ad6a5b6f33095bea353f673a7d2de789b7",
+        "latest-watchdog.json": "642c18e6aa7e9b4c4faf61052eb6062ebccde322bd1229868db314ff8ce7ff9f",
+        "guest-reboot-verification.json": "ddec0492b8c5d96acdbe40b80bb896129477ac30047a90f4535a0a0b02436692"
       }
     }
   },

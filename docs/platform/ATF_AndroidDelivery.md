@@ -227,8 +227,26 @@ flowchart LR
 | DownloadManager · 0.35.0 | APK-ul (2.269.349 B) și fișierul SHA-256 (86 B) au corespuns valorilor fixate. Verificarea CRC a trecut pentru toate cele 42 de intrări ZIP. |
 | PackageManager · 0.35.1 | Interfața de semnare modernă, istoricul certificatelor și interfața veche au returnat amprenta fixată pentru `ro.whistlab.app`, codul de versiune 90. |
 | Integritatea arhivei · 0.35.1 | Fișierul publicat disponibil local a corespuns dimensiunii fixate (2.269.345 B) și valorii SHA-256. Verificarea CRC a trecut pentru toate cele 42 de intrări ZIP. |
-| DownloadManager · 0.35.1 | SHA-256 pentru cei 86 B primiți în fișierul de control a corespuns șirului de octeți zero. Proba a respins fișierul înainte de a cere APK-ul. |
-| Curățare | Proba semnatarului a eliminat copia APK-ului. Recuperarea probei standard a restaurat inventarul inițial de pachete și a eliberat rezervarea. |
+| DownloadManager · 0.35.1 | Fișierul de control a corespuns valorii SHA-256 pentru toți cei 86 B și a indicat APK-ul așteptat. Cererea pentru APK a expirat după reluări la 0 din 2.269.345 B. |
+| Curățare | Proba semnatarului a eliminat copia APK-ului. Rularea standard și matricea au restaurat inventarul inițial de pachete și au eliberat rezervările. |
+
+Watchdog-ul Android 9 a oprit `system_server` după blocarea apelului `installd.prepareAppProfile` la deblocarea utilizatorului. Blocajul a apărut și cu utilizatorul inițial în prim-plan.
+
+```mermaid
+flowchart LR
+    A["Creează utilizatorul de test"] -->|pornește| B["Utilizator în fundal"]
+    B -->|deblochează| C["Instalare probă semnată"]
+    C -->|admite| D["Instrumentare cu utilizatorul de test"]
+    D -->|eliberează| E["Utilizator de test și rezervare"]
+```
+
+<details>
+<summary><strong>Legendă — ciclul utilizatorului de test</strong></summary>
+
+- Lansatorul păstrează utilizatorul inițial în prim-plan pe toată durata probei.
+- Înregistrează ID-ul pornirii și PID-ul `system_server` pentru continuitate. Verifică inventarul inițial de pachete la curățare.
+
+</details>
 
 [Lansatorul versionat](../../atf-test-android/tools/README.md#whist-native-distribution) · [Recipisa transferului nativ](../../artifacts/qualification/android-distribution/evidence/downloadmanager-qualification.json) · [Controalele rămase](../feedback/ATF_Governance.md#acceptanța-nativă-a-distribuției)
 
@@ -248,7 +266,7 @@ Matricea înregistrează fiecare caz. Calificarea cere controlul cu APK-ul exact
 | Cerere acceptată fără corp de răspuns | `DOWNLOAD_MANAGER_DEADLINE` |
 
 - DownloadManager a trimis cererea pozitivă pe loopback. Serverul a scris 1.998.848 din 2.269.345 B înainte de eroarea de socket.
-- DownloadManager a înregistrat zero octeți și a intrat în așteptarea reluării. O rulare ulterioară s-a oprit când Android a întrerupt instrumentarea înainte de emiterea rezultatelor.
+- DownloadManager a înregistrat zero octeți și a intrat în așteptarea reluării. Matricea cu utilizator în fundal a reprodus întreruperea de către watchdog înainte de emiterea vreunui rezultat.
 
 ## Procesul unei versiuni
 
