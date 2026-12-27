@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "kind": "WHIST_NATIVE_COLLECTION_HOME_RESUME_QUALIFICATION",
+  "status": "PASS_SCOPED",
+  "criterion": "Native visible trick survives Android Home and real return; the score display settles once.",
+  "sourceCommit": "e2249b74a9cde05323d7bfd5be9005a77225cad8",
+  "apk": {
+    "applicationId": "ro.whistlab.app",
+    "versionName": "0.35.1",
+    "bytes": 2269345,
+    "sha256": "d645e99f3735a63a3a3962fdca38cc954049a90fdfe72e9a3f5ad35721795397"
+  },
+  "profile": {
+    "androidApi": 28,
+    "display": "1080x1920@440",
+    "orientation": "PORTRAIT",
+    "fontScale": 1,
+    "language": "EN"
+  },
+  "scenario": {
+    "rules": "ROMANIAN_WHIST",
+    "seats": 4,
+    "hand": 1,
+    "fixtureSha256": "61ad484aebc55af116343180ed6aee09abf21c31820f030fb9538e7caaf54b77",
+    "oracleSha256": "18ce0d04cba4c3838246c5c8143aa6a174832499d7346a5006f6bd48c1fb7420",
+    "finalCard": "8♣",
+    "winnerSeat": 2
+  },
+  "observations": {
+    "sameActivityAndProcess": true,
+    "foregroundLauncherObserved": true,
+    "faceCountBeforeAndAfterReturn": 4,
+    "byteIdenticalBeforeAndAfterReturn": true,
+    "displayedScoreTransitions": 1,
+    "scoreTotals": [
+      5,
+      5,
+      -1,
+      5
+    ],
+    "backgroundMillis": 2518,
+    "preservedCollectionMillis": 1076
+  },
+  "capture": {
+    "source": "Android Window PixelCopy, actual compositor buffer",
+    "uniquePngBodies": 2,
+    "frames": {
+      "before-home": {
+        "sha256": "4881f968de1457edb44eb54a999ad2e0143cdd0f4d2fc0b1999e58a3ac633a1d",
+        "bytes": 89533,
+        "width": 1080,
+        "height": 1920,
+        "projectionSha256": "a1d68adbf2011fb80cedc58602bd8e2d371b3359544cfa8fbadaeb711f8401b0",
+        "gameStateSha256": "f49f94fb3b21a9910ce7bdd38670c8ef286983247b62841fba221bdb37e67d0b"
+      },
+      "after-return": {
+        "sha256": "4881f968de1457edb44eb54a999ad2e0143cdd0f4d2fc0b1999e58a3ac633a1d",
+        "bytes": 89533,
+        "width": 1080,
+        "height": 1920,
+        "projectionSha256": "a1d68adbf2011fb80cedc58602bd8e2d371b3359544cfa8fbadaeb711f8401b0",
+        "gameStateSha256": "f49f94fb3b21a9910ce7bdd38670c8ef286983247b62841fba221bdb37e67d0b"
+      },
+      "settled-score": {
+        "sha256": "d639a3eb395ee245cbd98c76116aaf77d8feb46d7adcaa05307cef60c73e99da",
+        "bytes": 90294,
+        "width": 1080,
+        "height": 1920,
+        "projectionSha256": "01f7bac23e6d6bc1bcb13f71bd85ae8ac4fbfc7de97217871863d8e1abff6dd4",
+        "gameStateSha256": "f49f94fb3b21a9910ce7bdd38670c8ef286983247b62841fba221bdb37e67d0b"
+      }
+    }
+  },
+  "cleanup": {
+    "ownerBaselinePreserved": true,
+    "ownedUserAndBothPackagesRemoved": true,
+    "leaseReleased": true
+  },
+  "proofSha256": {
+    "qualification": "efc331ece6027c5225e7c3a2ace97f8f8aa8b2115e15ce849b45dd09255b7c58",
+    "independentAudit": "43d3ebdb8d8627d048aabea7fdb2fd7cae55931f6f64fd4f33801e4dde44c0be",
+    "fixture": "f368533777ec954ba2be111c1a1cb37eae00b7f132592c05b71734530367fa54",
+    "nativeRun": "c62d457cb8c190b450961e98c1550322dfd925c5514fca224c01515abd899731",
+    "nativeInstrumentation": "6db98e091af2c3612c16f4a4a0644b519eda1768e6babe086aa373bd176e5b73",
+    "launcherReturn": "61cae1d2b98dc100a3105c2460613db09a3fab8a1aa986122993ec53d42c6965",
+    "pngIndex": "add05b71f4be048176e7c1c5a46072caf7050f9cec07e4570b551f209f869eea",
+    "cleanup": "3eaadaf34db759df6980566bf43b9e11eb816433cb7566ce60801026b950668b"
+  }
+}

@@ -1,4 +1,4 @@
-# Android trick collection after table detachment
+# Trick collection interruptions on Android
 
 ## Overview
 
@@ -10,7 +10,30 @@ The controlled five-seat cases detach before the first draw and after 400 ms of 
 
 - The full offline Gradle Display suite reconciled 112 passing JUnit cases with one audit HTML. A control that kept listener cleanup and removed only the refresh notification failed at the detach assertion.
 - On the Android API 28 portrait emulator, an instrumented removal of the actual table before pre-draw preserved the 1,500 ms interval with system animations enabled and disabled. Only the replacement started the collection, and the score screen released the collection listeners.
-- System overlays and a blank capture limit the retained PNGs to diagnostics. Native pixel and frame-pacing acceptance stays in [Android feedback](../../../docs/feedback/ATF_Android.md#qualification-of-visual-changes).
+- System overlays and a blank capture limit the detachment PNGs to diagnostics. [Android feedback](../../../docs/feedback/ATF_Android.md#qualification-of-visual-changes) tracks the remaining native raster and frame-pacing checks.
 
 - [Qualification receipt](evidence/qualification.json)
 - [Display component contract](../../../docs/testing/components/ATF_DisplayComponents.md)
+
+<a id="native-home-resume"></a>
+
+## Home and return during collection
+
+The signed Whist 0.35.1 Test APK completed a legal four-seat trick with English labels at the standard portrait profile on Android API 28. The probe opened Home while the four cards were visible and returned to the same game.
+
+```mermaid
+flowchart LR
+    TABLE["Four cards on the table"] -->|opens Home| LAUNCHER["Whist in background"]
+    LAUNCHER -->|returns to Whist| RESUME["Same four played cards"]
+    RESUME -->|settles once| NEXT["Final score"]
+```
+
+<details>
+<summary><strong>Legend — captured states</strong></summary>
+
+- The window PNGs before Home and after return are byte-identical. Their state observations match the four visible cards.
+- The visible interval stayed suspended in the background. After return, a single transition displayed the scores expected by the fixture.
+
+</details>
+
+[Native Home and return receipt](evidence/native-home-resume.json)
