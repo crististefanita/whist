@@ -33,3 +33,13 @@ flowchart LR
 - [Dovada acceptanței Whist Web](evidence/qualification.json)
 - [Traseele de execuție Web](../../../atf-ui-browser/README.md#traseele-de-execuție-web)
 - [Istoricul scorului pe desktop](../web-score-history-desktop/README.md)
+
+<a id="standard-shared-card-layout"></a>
+
+## Dispunerea standard a interfeței comune de cărți
+
+| Profil | Scenarii | Rezultat |
+| --- | --- | --- |
+| Lansator JVM · Edge · 1920 × 1080 · DPR 1 · 100% | 3, 4, 5 și 6 locuri, în EN și RO. Licitație și joc în prima mână cu o carte. | Geometria comună a corespuns locurilor afișate. Ancorele au rămas fixe în ambele faze. Valoarea și suita cărții sunt vizibile integral în toate cele 16 capturi. |
+
+[Dovada calificării dispunerii](evidence/standard-card-layout.json) · [Configurații rămase](../../../docs/feedback/ATF_Platform.md#shared-card-interface)

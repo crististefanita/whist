@@ -13,7 +13,7 @@ Aici sunt criteriile de acceptanță Android și Web rămase deschise. [Ghiduril
 
 ## Interfața comună pentru jocuri de cărți
 
-- **UIX01 · UIX02.** În Whist, compară ancorele, rotunjirile și lizibilitatea cărților pentru configurațiile standard rămase. [Verificările afișajului comun](../../docs/testing/components/ATF_DisplayComponents.md)
+- **UIX01 · UIX02.** În Whist, compară ancorele, rotunjirile și lizibilitatea cărților pentru configurațiile native și Web rămase. Pe Web, la profil desktop, sunt calificate licitația și jocul din prima mână cu o carte, la 3–6 locuri, în EN și RO. [Dovada calificării](../../artifacts/qualification/whist-web-acceptance/README.md#standard-shared-card-layout) · [Verificările afișajului comun](../testing/components/ATF_DisplayComponents.md)
 - **Controlul comun „Automat”.** În Whist, verifică zonele de atingere și spațiul controlului pe APK compact și cu text mărit în ambele limbi. [Contractul antetului](../../whist-lab-app/atf-card-table-ui/README.md#antetul-mesei)
 
 [Contractul bibliotecii](../../whist-lab-app/atf-card-table-ui/README.md) · [Matricea afișajului](../testing/components/ATF_DisplayComponents.md) · [Calificarea pachetului Web](../../atf-ui-browser/README.md#package-for-adapters)
