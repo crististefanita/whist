@@ -354,7 +354,7 @@
     "atf-tests/src/test/java/atf/tests/reporting/acceptance/heap/ReportHeapComponentTest.java": "248b1a72228e53cf5642958ecb289d62915e32749a98a09286e4c708dcc7b9c9",
     "atf-tests/src/test/java/atf/tests/reporting/acceptance/heap/ReportHeapProfileAssertions.java": "4c670cfdb38acb5020908b3b5470e4c50bc7331931bb9ce1abf174d876d60c07",
     "atf-tests/src/test/java/atf/tests/reporting/acceptance/heap/ReportHeapProfileUnitTest.java": "09fa42921ec1aeb6592ec7cdc42a30925504c945896299fd9fc727380493114f",
-    "atf-tests/src/test/java/atf/tests/reporting/acceptance/heap/ReportHeapUnitTest.java": "ba975f0d22ed7a59326e9064b1ea2f3680dd76bda82d40ccfa5f3e1247df3bbd",
+    "atf-tests/src/test/java/atf/tests/reporting/acceptance/heap/ReportHeapUnitTest.java": "b7ec8b7e3808674e8771628547d23d75fff545d682710e7d96542140165807e7",
     "atf-tests/src/test/java/atf/tests/reporting/autonomy/DetachedReviewComponentTest.java": "5a1ac9a7baa9e58e49a840c688ff04d1185dbe87c8b46b8f6b1fababb3ad03ee",
     "atf-tests/src/test/java/atf/tests/reporting/autonomy/StandaloneReportContractComponentTest.java": "ef7ed232f96b8c1fbf8b73d02608e9f85c66100fb60e39d0da8fb78102dbb479",
     "atf-tests/src/test/java/atf/tests/reporting/browser/BrowserExtentPublicationComponentTest.java": "c71119221ec38f32180f01ae2f749d455c64ed6f3de51671dcc6b1ba8646b7dd",
