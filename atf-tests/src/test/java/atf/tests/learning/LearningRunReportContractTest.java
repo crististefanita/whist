@@ -32,13 +32,26 @@ class LearningRunReportContractTest {
 
     @Test void standaloneInvocationsPreserveFullTypedContextOutcomeAndTiming() throws Exception {
         var inputs = List.of(input("owner-a", "PASS"), input("owner-b", "FAIL"),
-                input("skip", "SKIP"), input("error", "ERROR"));
+                input("skip", "SKIP"), input("error", "ERROR"), input("owner-c", "PASS"));
+        var policy = new EvidencePolicy(EvidencePolicy.DetailLevel.FULL, 1, 1, 1, 1, 1);
+        var selection = EvidenceSelection.choose(inputs, policy);
+        var configuration = GameReportConfiguration.from(policy, FIXTURE_REPORT.settings());
         Path html = folder.resolve("standalone.html");
-        var result = LearningRunReport.publish(html, inputs, FIXTURE_REPORT);
-        AuditedAssertions.assertEquals(4, result.invocations());
-        AuditedAssertions.assertEquals(4, result.comparisons());
-        AuditedAssertions.assertEquals(52_000_004, result.executionNanos());
-        AuditedAssertions.assertEquals(4, LearningReportHtmlAudit.verify(html, inputs));
+        var result = LearningRunReport.publish(html, inputs, configuration);
+        AuditedAssertions.assertEquals(5, result.invocations());
+        AuditedAssertions.assertEquals(6, result.comparisons());
+        AuditedAssertions.assertEquals(65_000_005, result.executionNanos());
+        AuditedAssertions.assertEquals(6, LearningReportHtmlAudit.verify(html, inputs));
+        LearningReportHtmlAudit.verifyScope(html, selection);
+
+        var altered = Jsoup.parse(Files.readString(html));
+        altered.select("pre").stream().filter(pre -> pre.wholeText().contains("\"effectiveScope\""))
+                .findFirst().orElseThrow().text("{}");
+        Path mutant = folder.resolve("scope-mutant.html");
+        Files.writeString(mutant, altered.outerHtml());
+        var refusal = AuditedAssertions.assertThrows(IllegalArgumentException.class,
+                () -> LearningReportHtmlAudit.verifyScope(mutant, selection));
+        AuditedAssertions.assertEquals("Selection policy or omissions inventory changed", refusal.getMessage());
     }
 
     @Test void missingLastRowCrossOwnerFailedVerdictAndTimingMutantsAreRefused()throws Exception{

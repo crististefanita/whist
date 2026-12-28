@@ -50,6 +50,18 @@ public class EvidenceSelectionPolicyUnitTest {
         assertTrue(selection.scope().get("effectiveScope").toString().contains("NOT individually audited"));
     }
 
+    @Test void fullKeepsEveryOriginalReceiptInOrderBeyondAdaptiveThresholds() throws Exception {
+        var population = List.of(input("a", "PASS", "expert"), input("b", "FAIL", "expert"),
+                input("c", "PASS", "expert"));
+        var full = EvidenceSelection.choose(population, policy(EvidencePolicy.DetailLevel.FULL, 1, 1, 1, 1));
+        var automatic = EvidenceSelection.choose(population, policy(EvidencePolicy.DetailLevel.AUTO, 1, 1, 1, 1));
+
+        assertEquals(population, full.inputs());
+        assertEquals(List.of("a", "b", "c"), full.scope().get("includedIds"));
+        assertEquals(List.of(), full.scope().get("omittedIds"));
+        assertEquals(List.of("c"), automatic.scope().get("omittedIds"));
+    }
+
     @Test void optionalBudgetKeepsWholeDeduplicatedRecordsAtBoundary() throws Exception {
         var population = List.of(input("a", "PASS", "expert"), input("b", "PASS", "player"));
         int size = population.get(0).receipt().path("sourceHashes").toString().length();
