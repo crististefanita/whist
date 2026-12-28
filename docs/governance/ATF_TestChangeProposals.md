@@ -3337,8 +3337,6 @@ testChanges:
     paths:
       - atf-tests/src/test/java/atf/tests/reporting/acceptance/heap/CapturedTextProbe.java
       - atf-tests/src/test/java/atf/tests/reporting/acceptance/heap/ReportHeapUnitTest.java
-      - config/atf-component-dependencies.json
-      - config/atf-component-reader-seals.json
   - id: WHIST-REPORT-HEAP-RECOVERY-RO
     status: ACTIVE
     base: e5b31cae6ae314de6ff0de5142494c811f2f11b7
@@ -3348,8 +3346,6 @@ testChanges:
     paths:
       - atf-tests/src/test/java/atf/tests/reporting/acceptance/heap/CapturedTextProbe.java
       - atf-tests/src/test/java/atf/tests/reporting/acceptance/heap/ReportHeapUnitTest.java
-      - config/atf-component-dependencies.json
-      - config/atf-component-reader-seals.json
 ```
 
 ## Calificarea unitară a câmpurilor de timp
@@ -3360,7 +3356,7 @@ testChanges:
     status: ACTIVE
     base: c02877c0cfe5ab8eb4e96f88748d4e9b016647dc
     expires: 2027-01-31
-    reason: Verifică în codec câmpurile lipsă și identificatorii independenți ai timpilor. Păstrează redarea intervalelor originale și refuzul fazei greșite prin Extent și rendererul HTML de rezervă.
+    reason: Verifică în codec câmpurile lipsă și identificatorii independenți ai timpilor. Păstrează redarea intervalelor originale și refuzul fazei greșite prin Extent și rendererul HTML de rezervă. Sigiliile finale ale cititorilor leagă ambele schimbări de raportare.
     proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AndroidPhaseTimingCodecTest,AndroidPhaseTraceReplayContractTest -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
       - atf-test-android/src/test/java/atf/android/evidence/timing/AndroidPhaseTimingCodecTest.java
@@ -3370,7 +3366,7 @@ testChanges:
     status: ACTIVE
     base: e5b31cae6ae314de6ff0de5142494c811f2f11b7
     expires: 2027-01-31
-    reason: Verifică în codec câmpurile lipsă și identificatorii independenți ai timpilor. Păstrează redarea intervalelor originale și refuzul fazei greșite prin Extent și rendererul HTML de rezervă.
+    reason: Verifică în codec câmpurile lipsă și identificatorii independenți ai timpilor. Păstrează redarea intervalelor originale și refuzul fazei greșite prin Extent și rendererul HTML de rezervă. Sigiliile finale ale cititorilor leagă ambele schimbări de raportare.
     proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AndroidPhaseTimingCodecTest,AndroidPhaseTraceReplayContractTest -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
       - atf-test-android/src/test/java/atf/android/evidence/timing/AndroidPhaseTimingCodecTest.java
