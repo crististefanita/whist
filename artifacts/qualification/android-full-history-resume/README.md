@@ -127,3 +127,18 @@ The signed Whist 0.35.2 APK reused the legal four-seat schedule in Romanian at s
 | Reopen and finish | Reopening preserved the checkpoint. Playing the last card appended row 24 once and the history showed all four final totals. |
 
 [Compact Romanian receipt with PNG and XML identities](evidence/four-seat-native-history-ro-0.35.2.json)
+
+<a id="four-seat-standard-history-matrix"></a>
+
+### Four-seat language and series matrix at standard text size
+
+The signed Whist 0.35.2 APK ran on Android API 28 in portrait at 1080×1920, 440 dpi and 100% text size.
+
+| Language | ±5 series | ±10 series |
+| --- | --- | --- |
+| EN (B and P) | [EN ±5](#four-seat-current-native-history) | [EN ±10](evidence/four-seat-native-history-matrix-0.35.2.json) |
+| RO (L and P) | [RO ±5](evidence/four-seat-native-history-matrix-0.35.2.json) | [RO ±10](#four-seat-romanian-native-history) |
+
+- The two new runs verified bids and totals for 104 seat cell groups in 14 synchronized PNG and XML pairs.
+- Hand 9 kept all four frame sides and the visible strike on the missed zero. The cumulative total stayed positive after the penalty, at 10 in RO ±5 and 5 in EN ±10.
+- Both runs preserved the 23 recorded hands on reopening and appended Hand 24 once.
