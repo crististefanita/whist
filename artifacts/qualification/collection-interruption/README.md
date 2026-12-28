@@ -10,7 +10,7 @@ The controlled five-seat cases detach before the first draw and after 400 ms of 
 
 - The full offline Gradle Display suite reconciled 112 passing JUnit cases with one audit HTML. A control that kept listener cleanup and removed only the refresh notification failed at the detach assertion.
 - On the Android API 28 portrait emulator, an instrumented removal of the actual table before pre-draw preserved the 1,500 ms interval with system animations enabled and disabled. Only the replacement started the collection, and the score screen released the collection listeners.
-- System overlays and a blank frame limited the original detachment captures to diagnostics. [Android feedback](../../../docs/feedback/ATF_Android.md#qualification-of-visual-changes) tracks the remaining native raster and frame-pacing checks.
+- System overlays and a blank frame limited the original detachment captures to diagnostics. [Android feedback](../../../docs/feedback/ATF_Android.md#qualification-of-visual-changes) tracks the remaining raster checks and the follow-up on measured frame gaps.
 
 - [Qualification receipt](evidence/qualification.json)
 - [Display component contract](../../../docs/testing/components/ATF_DisplayComponents.md)
@@ -63,6 +63,24 @@ flowchart LR
 </details>
 
 [Native overlapping-dialog receipt](evidence/native-overlapping-dialogs.json)
+
+<a id="native-collection-frame-pacing"></a>
+
+## Frame pacing during native collection
+
+Measured on the signed Whist 0.35.2 APK with four seats, standard portrait and animations enabled on the Android API 28 emulator.
+
+| Metric | Observation |
+| --- | ---: |
+| Display | 60 Hz |
+| Matched moving frames | 4/4 |
+| Render duration (p50 / p95 / max) | 589.174 / 832.839 / 832.839 ms |
+| Longest gap between matched VSync times | 300.953 ms |
+| Undelivered metric callbacks | 0 |
+
+- A score transition settled the same legal hand once. The PNG and accessibility XML captures bracket the animation.
+- [Android window frame metrics](https://developer.android.com/reference/android/view/FrameMetrics) match pre-draw movement by actual VSync. The longest observed VSync gap was over one nominal display interval. The feedback tracks whether those gaps recur.
+- [Native frame-pacing receipt](evidence/native-collection-frame-pacing.json)
 
 <a id="native-home-resume"></a>
 
