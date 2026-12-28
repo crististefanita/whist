@@ -48,6 +48,7 @@ LIB -->|produce| HTML["HTML autonom"]
 |---|---|
 | Selecție, grupare și navigare | [Politica prezentării](ATF_Presentation.md) · [Calificarea resurselor](ATF_Presentation.md#consumer-resource-envelope) |
 | Acțiuni, comparații și imagini | [Contractul Android](ATF_Android.md) |
+| Afișarea și istoricul scorului | [Contractul afișării](ATF_Display.md) · [Istoricul scorului](../../game/ATF_ScoreHistory.md) |
 | Execuție originală și republicare | [Măsurarea timpilor](ATF_PhaseTiming.md) |
 | Înregistrare și acceptare pe scop | [Predarea rezultatelor](ATF_Handoff.md) |
 | Integritate și acces la conținut | [Auditul publicării](ATF_Audit.md) |
@@ -64,5 +65,3 @@ Defectele de date de intrare se corectează în consumator; cerințele generice 
 | Se poate publica pentru alt joc? | [Admiterea domeniului](../../learning/ATF_GameTransfer.md) cere adaptor semantic; existența API-ului generic nu stabilește sensul unui eveniment nou. |
 
 [Verificarea focalizată](../../../atf-tests/README.md#verificare-focalizată) deține comanda de pornire. Contractele de date, structura HTML și interacțiunea în browser au calificări distincte; un rezultat static nu certifică navigarea interactivă.
-
-- [Contractele afișării](ATF_Display.md)
