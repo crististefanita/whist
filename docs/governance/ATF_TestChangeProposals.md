@@ -147,7 +147,7 @@ testChanges:
 
 ## Release and orchestration
 
-[Release and orchestration feedback](../feedback/ATF_Governance.md)
+[Project feedback](../feedback/README.md)
 
 <details>
 <summary><strong>Test-change declarations bound to reviewed baselines</strong></summary>

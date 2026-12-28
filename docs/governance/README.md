@@ -157,7 +157,7 @@ mvn -B '-Dmaven.repo.local=<depozit-Maven-propriu>' -pl atf-tests -am '-Dtest=At
 - [Single Strategy](../../atf-tests/src/test/java/atf/tests/governance/documentation/strategy/TestingStrategyGovernanceTest.java) keeps a regulatory owner, generic guides without results and an explanatory catalogue for each of the declared test roots.
 - Documentary verification does not certify the game algorithm, Android rendering or compatibility of all libraries.
 - The [library integration workflow](../platform/README.md#library-integration) owns binary qualification.
-- Semantic deficiencies and separation debt remain visible in [feedback](../feedback/ATF_Governance.md).
+- Semantic deficiencies and separation debt remain visible in [feedback](../feedback/README.md).
 - [Retention of the evidence of the release](../../atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseEvidenceRetentionGovernanceTest.java) refuses identical PNGs already incorporated. The presence of bytes does not certify the viewer, the autonomy of Android bodies or the integrity of APK; they have separate controls.
 - [Delivery integrity](../../atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseIntegrityGovernanceTest.java) checks the APK, checksum, CRC, file hash inventory and recorded JUnit cases. Negative fixtures also alter files and recompute their checksums to test validation of their contents. [Contract and limits](../platform/ATF_AndroidDelivery.md#integrity-of-files-and-results) explains the separate checks for file integrity, test execution, signing and provenance.
 
@@ -169,7 +169,6 @@ Structural checks must be completed by checks on factual claims that have been e
 
 - [Package responsibilities](source/ATF_Packages.md) calls for the status, dependencies and invariance of each mechanism; moving a file alone does not demonstrate cohesion.
 - [Good documentation practices](ATF_Documentation.md) holds the editorial grid and the separation of the external result from the contract.
-- The [governance backlog](../feedback/ATF_Governance.md) lists the evidence still required for acceptance.
 
 [Implementation language](source/ATF_SourceLanguage.md) governs English source explanations independently of localized game data and documentation editions.
 

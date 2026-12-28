@@ -5749,7 +5749,7 @@ testChanges:
 
 ## GOV-QUALITY-DECODER-20261203 — shared native-report decoding
 
-The original proof executed the declared selection. The [project feedback](../feedback/ATF_Governance.md) records the source and report identities.
+The original proof executed the declared selection. The [Archived project feedback](https://github.com/crististefanita/whist/blob/5adf5b6d0cb79957833d9f105d159c824b49ed01/docs/feedback/ATF_Governance.md) records the source and report identities.
 
 <details>
 <summary><strong>Technical control — main</strong></summary>
