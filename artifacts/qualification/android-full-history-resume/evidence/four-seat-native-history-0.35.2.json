@@ -1,0 +1,320 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "verifiedLocalCatalogCommit": "ba0329bc993d7165af28864d35cf3f81fd78a045",
+  "apkReleaseSourceCommit": "bb91d89db01ca3b3e6708f496912703de0c53a11",
+  "display": {
+    "locale": "en",
+    "androidApi": 28,
+    "width": 1080,
+    "height": 1920,
+    "densityDpi": 440,
+    "fontScale": 1,
+    "seats": 4
+  },
+  "apkVersion": "0.35.2",
+  "apkSha256": "ed33496838e7656e2310c58ad29885573a51dd0baf752a04ef378166dd9e8dca",
+  "fixtureSeed": 1557571963001597,
+  "fixtureMethod": "Engine plays a legal non-ranked match; independent arithmetic checks all 24 rows before Android admission.",
+  "contract": "Actual signed APK history via Resume game, Score history, Close, reopen, play the final card and open settled Score history.",
+  "rowPair": "[bid, cumulative total], in seat order; null is an unsettled total",
+  "evidence": "Each named PNG+XML pair was bracketed on the same window and unchanged checkpoint. Original captures are stored in the local RAG evidence under the indicated case root.",
+  "fixtureGenerationReceiptSha256": "5cb73c5d5d011d6a1b9f65de45d4a6d8c83db86cac42262b26cf6ddfcaae4cad",
+  "runs": [
+    {
+      "stake": 5,
+      "matchId": "native-history-r9-5-1557571963001597",
+      "proofReference": "case-exact-five",
+      "reopenedLedgerMatches": true,
+      "ownerRestored": true,
+      "isolatedUserRemoved": true,
+      "settlement": {
+        "rowsBefore": 23,
+        "rowsAfter": 24,
+        "earlierRowsEqual": true,
+        "matchesIndependentOracle": true
+      },
+      "receiptSha256": "7f7ff4bd4996806ad91a38080acc656ad17011452377d72121c162f0334d9e9e",
+      "apkInstallReceiptSha256": "5fc57677f6b025fc9abcfb4187645231c6a81bc1c883e930a0d019cef6136b56",
+      "probeSha256": "8c10ae2e4ef50e2154e05bed5e0c36d31911a1da0858ee74970d5128b7a061f1",
+      "cleanupSha256": "69ee4caff74299c77743546f422fa505d396708814c11901134113d2fc764816",
+      "activeFixtureSha256": "8b3c96120a23f9e2f1e91c504ed5b3ea4dc2f1b86dc7338cd908c3d264b07408",
+      "oracleSha256": "028cf68ce1d6d97ed109548e977e170f37fff80363c2dace04fdf5a91bfd834d",
+      "seats": [
+        "Probe",
+        "Teo",
+        "Vlad",
+        "Eva"
+      ],
+      "firstHand": [
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          -1
+        ]
+      ],
+      "liveLastHand": [
+        [
+          0,
+          null
+        ],
+        [
+          1,
+          null
+        ],
+        [
+          0,
+          null
+        ],
+        [
+          1,
+          null
+        ]
+      ],
+      "settledLastHand": [
+        [
+          0,
+          109
+        ],
+        [
+          1,
+          159
+        ],
+        [
+          0,
+          161
+        ],
+        [
+          1,
+          -15
+        ]
+      ],
+      "cumulativeZero": {
+        "hand": 14,
+        "seat": 3,
+        "bid": 3,
+        "total": 0,
+        "series": -5,
+        "missed": true
+      },
+      "negativeTotal": {
+        "hand": 1,
+        "seat": 3,
+        "bid": 1,
+        "total": -1,
+        "series": 0,
+        "missed": true
+      },
+      "positiveTotalPenalty": {
+        "hand": 9,
+        "seat": 0,
+        "bid": 0,
+        "total": 10,
+        "series": -5,
+        "missed": true
+      },
+      "zeroBidsAtSeriesHand": [
+        {
+          "hand": 9,
+          "seat": 0,
+          "bid": 0,
+          "total": 10,
+          "series": -5,
+          "missed": true
+        },
+        {
+          "hand": 9,
+          "seat": 2,
+          "bid": 0,
+          "total": 53,
+          "series": 5,
+          "missed": false
+        }
+      ],
+      "seriesAtHandNine": [
+        {
+          "hand": 9,
+          "seat": 0,
+          "bid": 0,
+          "total": 10,
+          "series": -5,
+          "missed": true
+        },
+        {
+          "hand": 9,
+          "seat": 1,
+          "bid": 2,
+          "total": 58,
+          "series": 5,
+          "missed": false
+        },
+        {
+          "hand": 9,
+          "seat": 2,
+          "bid": 0,
+          "total": 53,
+          "series": 5,
+          "missed": false
+        },
+        {
+          "hand": 9,
+          "seat": 3,
+          "bid": 3,
+          "total": 32,
+          "series": 5,
+          "missed": false
+        }
+      ],
+      "separatorsWidthPx": 6,
+      "raster": {
+        "matchedSeatCells": 52,
+        "handNineFrames": [
+          {
+            "seat": 0,
+            "horizontalInkRows": 6,
+            "verticalSidePixels": [
+              70,
+              70
+            ]
+          },
+          {
+            "seat": 1,
+            "horizontalInkRows": 6,
+            "verticalSidePixels": [
+              70,
+              70
+            ]
+          },
+          {
+            "seat": 2,
+            "horizontalInkRows": 6,
+            "verticalSidePixels": [
+              70,
+              70
+            ]
+          },
+          {
+            "seat": 3,
+            "horizontalInkRows": 6,
+            "verticalSidePixels": [
+              70,
+              70
+            ]
+          }
+        ],
+        "scrolledRightEdge": [
+          [
+            {
+              "hand": 14,
+              "seat": 3,
+              "rightEdgeInkPixels": 70,
+              "scrollbarTint": {
+                "fromX": 977,
+                "multiplier": 0.7582740980209511
+              }
+            }
+          ],
+          [
+            {
+              "hand": 14,
+              "seat": 3,
+              "rightEdgeInkPixels": 70,
+              "scrollbarTint": {
+                "fromX": 977,
+                "multiplier": 0.7265208157951978
+              }
+            }
+          ]
+        ]
+      },
+      "originalCaptures": {
+        "first": [
+          {
+            "hands": [
+              1,
+              8,
+              9,
+              10
+            ],
+            "pngSha256": "0f08ffe126fac62d071548700c0580822303a823cec87bc9f02b93301dedc7f5",
+            "xmlSha256": "b80db57e80352d8c629c7a56309c13191803dc96029b2af617489041c3c307a2",
+            "windowId": 1280,
+            "checkpointSha256": "479cd9c554eedf0edbd81710b8077832c1f21fb54c8b57e2f68618e80c0f06c5"
+          },
+          {
+            "hands": [
+              14
+            ],
+            "pngSha256": "6b9e160c96956653ca8aecbcdea44e904b9046df07cf6acaee96683df5ea76ff",
+            "xmlSha256": "6d291c220285ee22802ad8951b4c6a0e0efb65cac5494bab4e104c45695abcc3",
+            "windowId": 1280,
+            "checkpointSha256": "479cd9c554eedf0edbd81710b8077832c1f21fb54c8b57e2f68618e80c0f06c5"
+          },
+          {
+            "hands": [
+              24
+            ],
+            "pngSha256": "3f686eb2105a024886e29c1383c5c45d487f3844ef7d86b7701b746e165df609",
+            "xmlSha256": "55cd2da75c0a2c1b6f3a01beed41a4f581cd82cbd6a350eaa4d518078cf90a69",
+            "windowId": 1280,
+            "checkpointSha256": "479cd9c554eedf0edbd81710b8077832c1f21fb54c8b57e2f68618e80c0f06c5"
+          }
+        ],
+        "reopened": [
+          {
+            "hands": [
+              1,
+              8,
+              9,
+              10
+            ],
+            "pngSha256": "0ccff227eb4501ff04e13b54f4c8d32bde7925cb84e869fadcc0c5c317084973",
+            "xmlSha256": "df27b654ff01987c911bbce828421d0754d3c72e5a675d79b301ef8d29db59c4",
+            "windowId": 1282,
+            "checkpointSha256": "479cd9c554eedf0edbd81710b8077832c1f21fb54c8b57e2f68618e80c0f06c5"
+          },
+          {
+            "hands": [
+              14
+            ],
+            "pngSha256": "63d233ce23423242bae2b06aaad9be86c6af927aa89ac9af6423b5fe12ad5384",
+            "xmlSha256": "fbe0399ad494a5897e35181fbe8ab2942feb102de7f8f9e72ebda92ba6f9e381",
+            "windowId": 1282,
+            "checkpointSha256": "479cd9c554eedf0edbd81710b8077832c1f21fb54c8b57e2f68618e80c0f06c5"
+          },
+          {
+            "hands": [
+              24
+            ],
+            "pngSha256": "a3dcaa6d144bcba14df853d9d177b3b2f7d892fde8bf666c1303cd5e596b1df4",
+            "xmlSha256": "b24f4ff4f8ebba878f887589f4716be17015140454a1fad36ab64db16e489648",
+            "windowId": 1282,
+            "checkpointSha256": "479cd9c554eedf0edbd81710b8077832c1f21fb54c8b57e2f68618e80c0f06c5"
+          }
+        ],
+        "settled": [
+          {
+            "hands": [
+              24
+            ],
+            "pngSha256": "a49591ca0f733479ad7ee70e5168160475058113a8f51c38edbebdea8aab671d",
+            "xmlSha256": "0d290eb6788a017f041419e280ef9f8cc4f7cc5883629239d6668374db65ca27",
+            "windowId": 1283,
+            "checkpointSha256": "0a34ea06fcb49b3af9a0b0af4b7729432afd0270662552f29299dc47479613c6"
+          }
+        ]
+      }
+    }
+  ]
+}

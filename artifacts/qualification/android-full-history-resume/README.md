@@ -97,3 +97,18 @@ APK-ul semnat Whist 0.35.1 Test a redeschis ambele checkpoint-uri în română, 
 - La fiecare deschidere s-au capturat ambele poziții orizontale. XML-ul dinaintea și de după fiecare PNG confirmă celulele afișate, iar checkpoint-ul citit din aplicație corespunde celui admis.
 
 [Recipisa calificării istoricului în română](evidence/romanian-standard-history-marks.json)
+
+<a id="four-seat-current-native-history"></a>
+
+## Istoricul scorului la patru locuri pe Whist 0.35.2
+
+APK-ul semnat Whist 0.35.2 a reluat o partidă legală la patru locuri, în engleză și cu text normal, pe Android API 28. Un calcul separat a verificat toate cele 24 de mâini înainte de admiterea salvării.
+
+| Observație nativă | Rezultat verificat |
+| --- | --- |
+| Prima și ultima mână | Licitația și totalul fiecărui loc au coincis cu valorile așteptate. Mâna 24 a afișat licitațiile și totalurile în așteptare până la jocul ultimei cărți. |
+| Licitații de zero ratate și îndeplinite | Ambele licitații din mâna 9 au rămas lizibile. Licitația ratată a păstrat tăietura și după redeschidere. |
+| Serii și separatoare | Cele patru laturi ale fiecărui contur ±5 au rămas în celula de puncte care a primit ajustarea. Penalizarea a lăsat un total pozitiv de 10. Separatoarele au măsurat șase pixeli în antete și în rândurile capturate. În mâna 14, conturul din dreapta a rămas continuu sub tenta barei de derulare. |
+| Redeschidere și încheiere | Redeschiderea a păstrat salvarea. Jocul ultimei cărți a adăugat un rând, iar istoricul a afișat cele patru totaluri finale. |
+
+[Recipisă compactă cu identitățile PNG și XML](evidence/four-seat-native-history-0.35.2.json) · [Contractul istoricului scorului](../../../docs/game/ATF_ScoreHistory.md)

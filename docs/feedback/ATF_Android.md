@@ -14,10 +14,12 @@ Califică istoricul și schimbările de interfață pe APK-ul instalat, cu preco
 
 Folosește [contractul istoricului de scor](../game/ATF_ScoreHistory.md#compatibilitate-și-ui) pentru a stabili valorile și marcajele așteptate. Califică observațiile următoare pe APK-ul instalat. [Dovezile de istoric păstrate](../game/ATF_ScoreHistory.md#verificarea-mecanismului)
 
+Proba [la patru locuri, EN și text normal](../../artifacts/qualification/android-full-history-resume/README.md#four-seat-current-native-history) califică licitațiile și totalurile primei și ultimei mâini, licitațiile de zero ratate și îndeplinite, marcajele ±5 și separatoarele de șase pixeli pe Whist 0.35.2.
+
 | Suprafață | Criteriu de închidere |
 |---|---|
 | Două coloane | Compară licitatul și scorul cumulat pentru fiecare loc la prima și ultima mână. Include zero și valori negative în `P`, în RO/EN cu text normal și mărit. |
-| Dreptunghi de serie | Compară contururile de bonus și penalizare pentru ±5 și ±10, inclusiv o penalizare cu total pozitiv. Verifică apariția marcajului numai în celula `P` care primește ajustarea. |
+| Dreptunghi de serie | Compară contururile de bonus și penalizare de ±10, inclusiv o penalizare cu total pozitiv. Extinde proba ±5 la profilurile rămase. Verifică dacă marcajul rămâne în celula de puncte care primește ajustarea. |
 | Randare | Păstrează rasterul original de pe APK și verifică toate cele patru laturi, lizibilitatea cifrelor și a semnului, precum și spațiul până la contur fără suprapuneri, inclusiv la text mărit. |
 | Tăietura și marcajele de scor | Extinde [probele calificate](../game/ATF_ScoreHistory.md#verificarea-mecanismului) la text mărit și la numerele de locuri rămase. Compară licitațiile ratate și îndeplinite, inclusiv la zero, în rasterul Android original. Verifică cifra și tăietura, apoi asociază fiecare marcaj cu mâna și locul după redeschidere. |
 | Separatoare | Compară pixelii Android de la antet la rânduri cu [contractul de afișare](../testing/reporting/ATF_Display.md#antet-și-afișarea-scorului) pentru aliniere și o singură rotunjire la pixeli. |
