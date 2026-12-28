@@ -35,7 +35,8 @@ Runnerul colecțiilor deține pregătirea izolată a surselor, admiterea depende
 | Fișiere, randare efectivă, procese, publicare sau Android | Componentă | Păstrează observațiile care permit auditarea contractului exercitat. |
 
 - [Poarta de raportare](../../../atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java) execută 32 de cazuri unitare și înregistrează identitățile JUnit într-o singură invocare de componentă.
-- Verifică în memorie regulile YAML, datele capturate pentru selecție și totalurile Surefire. Cele 64 de invocări de componentă acoperă încărcarea fișierelor, XML-ul și diagnosticele, randarea HTML și refuzul publicării parțiale.
+- Codecul de timp Android respinge în memorie câmpurile lipsă și identificatorii de flux, fază sau poziție care nu corespund. Extent și rendererul HTML de rezervă redau intervalele originale și resping prin publicatorul real o fază străină.
+- Fixul izolat al probei de memorie a trecut [64/64 de invocări](../../../artifacts/qualification/reporting-heap-qualification.json). Mutarea a patru verificări de redare la codec reduce suita primară de raportare la 60 de invocări.
 - Compară HTML-ul canonic și recipisele execuției conform [contractului de retenție](../../platform/ATF_ReleaseRetention.md). Păstrează capturile Android lângă scenarii și verifică exact mutațiile rapoartelor sintetice.
 
 | Comparație focalizată | Reducere Extent | Reducere raport compact |
@@ -45,6 +46,7 @@ Runnerul colecțiilor deține pregătirea izolată a surselor, admiterea depende
 | Admiterea recipiselor și profilurile de memorie | 21.341 B | 22.411 B |
 | [Politica YAML și totalurile native](../../../artifacts/qualification/reporting-input-unit-shift.json) | 13.725 B | 14.366 B |
 | [Regulile YAML și datele capturate pentru selecție](../../../artifacts/qualification/reporting-selection-unit-shift.json) | 30.811 B | 32.785 B |
+| [Codecul de timp Android și redarea intervalelor](../../../artifacts/qualification/reporting-timing-unit-shift.json) | 53.315 B | 55.892 B |
 
 În fiecare comparație, raportul HTML canonic s-a restaurat octet cu octet. [Valorile raportului](../../../artifacts/qualification/reporting-unit-shift.json) · [Admiterea recipiselor și profilurile de memorie](../../../artifacts/qualification/reporting-admission-unit-shift.json)
 

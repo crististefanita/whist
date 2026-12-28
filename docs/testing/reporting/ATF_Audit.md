@@ -237,7 +237,8 @@ flowchart LR
 | `VERIFY` | Verifică dimensiunea artefactului, inventarul declarat și octeții neschimbați. Sigiliile consumatorului citesc incremental fișierul; nu materializează încă un șir HTML complet. |
 | `PROMOTE` | Folosește coordonatorul comun de publicare atomică după verificare. |
 
-- [Profilul de memorie](../../../config/report-heap-profile.json) declară profilul de bază și variante independente pentru volumul comparațiilor, volumul corpurilor și densitatea eșecurilor, sub același heap al procesului copil, timeout și limită de artefact. Procese izolate verifică fiecare comparație eșuată, valorile complete între părțile corpurilor și payload-uri PNG inline repetate. Fixture-urile nu se numără ca invocări JUnit suplimentare sau poze ale produsului.
+- [Profilul de memorie](../../../config/report-heap-profile.json) declară profilul de bază și variante independente pentru volumul comparațiilor, volumul corpurilor, densitatea eșecurilor și volumul capturilor, sub același heap al procesului copil, timeout și limită de artefact. Procese izolate verifică fiecare comparație eșuată, valorile complete între părțile corpurilor și payload-uri PNG inline repetate. Fixture-urile nu se numără ca invocări JUnit suplimentare sau poze ale produsului.
+- Verificatorul citește în flux textul decodat din elementele PRE, inclusiv valorile împărțite între secțiuni. Plafonul de memorie și termenul procesului copil se aplică tuturor celor șase profiluri de randare. [Recipisa calificării](../../../artifacts/qualification/reporting-heap-qualification.json)
 
 - Producătorul împarte textul obligatoriu folosind aceeași limită transmisă rendererului. Etichetele fragmentelor nu dovedesc valorile complete: un oracol incremental independent verifică fiecare proprietar și sufix original între fragmente și respinge trunchierea la preview chiar dacă inventarul încă se potrivește.
 
