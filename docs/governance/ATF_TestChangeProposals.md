@@ -3463,3 +3463,33 @@ testChanges:
       - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
       - config/atf-component-reader-seals.json
 ```
+
+## Admiterea rapoartelor de învățare la nivel unitar
+
+```yaml
+testChanges:
+  - id: WHIST-REPORT-UNIT-TEN-EN
+    status: ACTIVE
+    base: 39f507f2d4a76d1da5e1eb80663d71de73c158ce
+    expires: 2027-01-31
+    reason: Mută admiterea deterministă a recipiselor de învățare în unitare și păstrează rezultatele și timpii în HTML-ul real.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=LearningReceiptAdmissionUnitTest,LearningRunReportContractTest,GameEvidenceBodiesContractTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/learning/LearningReceiptAdmissionUnitTest.java
+      - atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+  - id: WHIST-REPORT-UNIT-TEN-RO
+    status: ACTIVE
+    base: c28bba3cb55fd428aabca6b1800b5e48a534bdd3
+    expires: 2027-01-31
+    reason: Mută admiterea deterministă a recipiselor de învățare în unitare și păstrează rezultatele și timpii în HTML-ul real.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=LearningReceiptAdmissionUnitTest,LearningRunReportContractTest,GameEvidenceBodiesContractTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/learning/LearningReceiptAdmissionUnitTest.java
+      - atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+```
