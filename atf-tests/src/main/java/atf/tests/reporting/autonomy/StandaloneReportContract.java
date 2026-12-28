@@ -14,8 +14,13 @@ public final class StandaloneReportContract {
     private static final Pattern CSS_URL = Pattern.compile("(?is)url\\(\\s*['\"]?([^'\"\\s)]+)");
     private StandaloneReportContract() { }
     public record Verified(String sha256, long bytes, int inlineReferences) { }
+    private record VerifiedDocument(Verified receipt, Document document) { }
 
     public static Verified verify(Path report, String originalSha256) throws IOException {
+        return readVerifiedDocument(report, originalSha256).receipt();
+    }
+
+    private static VerifiedDocument readVerifiedDocument(Path report, String originalSha256) throws IOException {
         if (originalSha256 == null || !originalSha256.matches("[a-f0-9]{64}")) throw new IOException("REPORT_ORIGINAL_SEAL_REQUIRED");
         if (!Files.isRegularFile(report) || Files.isSymbolicLink(report)) throw new IOException("REPORT_DETACHED_FILE_REQUIRED");
         byte[] bytes = Files.readAllBytes(report);
@@ -25,7 +30,8 @@ public final class StandaloneReportContract {
         if (!actual.equals(originalSha256)) throw new IOException("REPORT_BYTES_CHANGED");
         var document = Jsoup.parse(new String(bytes, java.nio.charset.StandardCharsets.UTF_8));
         verifyReferences(document);
-        return new Verified(actual, bytes.length, document.select("a[data-atf-screenshot-ref],a[data-atf-screenshot=base64]").size());
+        int inlineReferences = document.select("a[data-atf-screenshot-ref],a[data-atf-screenshot=base64]").size();
+        return new VerifiedDocument(new Verified(actual, bytes.length, inlineReferences), document);
     }
 
     public static void verifyReferences(Document document) throws IOException {
@@ -63,8 +69,9 @@ public final class StandaloneReportContract {
     /** Browser review reads the already-qualified original DOM before executing any report scripts. */
     public static void main(String[] arguments) throws Exception {
         if (arguments.length != 2) throw new IllegalArgumentException("Use <detached-html> <qualified-original-sha256>");
-        Path file = Path.of(arguments[0]); var verified = verify(file, arguments[1]);
-        var doc = Jsoup.parse(file.toFile(), "UTF-8");
+        var admitted = readVerifiedDocument(Path.of(arguments[0]), arguments[1]);
+        var verified = admitted.receipt();
+        var doc = admitted.document();
         var owner = doc.select("li.test-item[test-id]").last();
         if (owner == null) throw new IOException("REPORT_EXTENT_OWNER_REQUIRED");
         var row = owner.select("table.helm-validation-table tbody tr").last();
