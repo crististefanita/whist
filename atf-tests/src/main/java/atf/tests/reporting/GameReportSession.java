@@ -14,7 +14,7 @@ public final class GameReportSession implements AtfReportPorts.Session {
     private final AtfReportPorts.Session delegate;
     private final GameReportPresentation presentation;
     private final boolean compactPresentation;
-    private boolean closed, started, optionalReserved, compactScenarioStarted;
+    private boolean closed, started, compactScenarioStarted;
     public record OptionalContext(long originalItems,long retainedItems,long originalCharacters,long retainedCharacters) {
         public OptionalContext {
             if(originalItems<0||retainedItems<0||retainedItems>originalItems||originalCharacters<0||retainedCharacters<0||retainedCharacters>originalCharacters)
@@ -22,12 +22,9 @@ public final class GameReportSession implements AtfReportPorts.Session {
         }
     }
     public void reserveOptionalContext(OptionalContext inventory) {
-        if(started||closed||optionalReserved)throw new IllegalStateException("Optional context is captured before scenarios");
-        if(inventory.retainedItems()>presentation.policy.optionalMaxItems()||inventory.retainedCharacters()>presentation.policy.optionalMaxCharacters())
-            throw new IllegalArgumentException("Captured optional context exceeds the shared run budget");
-        optionalReserved=true;
-        presentation.originalItems=inventory.originalItems();presentation.retainedItems=inventory.retainedItems();
-        presentation.originalCharacters=inventory.originalCharacters();presentation.retainedCharacters=inventory.retainedCharacters();
+        if (started || closed) throw new IllegalStateException("Optional context is captured before scenarios");
+        presentation.reserveOptionalContext(inventory.originalItems(), inventory.retainedItems(),
+                inventory.originalCharacters(), inventory.retainedCharacters());
     }
 
     public GameReportSession(AtfReportPorts.Session delegate, GameReportConfiguration configuration) {
