@@ -5750,7 +5750,7 @@ testChanges:
 
 ## GOV-QUALITY-DECODER-20261203 — decodarea comună a rapoartelor native
 
-Proba originală a executat selecția declarată. [Feedbackul proiectului](../feedback/ATF_Governance.md) păstrează identitatea sursei și a raportului.
+Proba originală a executat selecția declarată. [Feedbackul arhivat al proiectului](https://github.com/crististefanita/whist/blob/1e00b69633a02934beb8ea54714599ef68752e67/docs/feedback/ATF_Governance.md) păstrează identitatea sursei și a raportului.
 
 <details>
 <summary><strong>Control tehnic — main</strong></summary>

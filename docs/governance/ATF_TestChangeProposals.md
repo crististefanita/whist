@@ -147,7 +147,7 @@ testChanges:
 
 ## Publicare și orchestrare
 
-[Feedback pentru publicare și orchestrare](../feedback/ATF_Governance.md)
+[Feedbackul proiectului](../feedback/README.md)
 
 <details>
 <summary><strong>Declarații de test legate de bazele revizuite</strong></summary>
