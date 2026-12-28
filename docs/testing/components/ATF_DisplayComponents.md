@@ -123,16 +123,15 @@ A temporary copy of the application with prepared dependencies:
 .\gradlew.bat :app:testDebugUnitTest -Pwhist.displayComponents=true --offline --no-daemon
 ```
 
-For historical component images, optional property shall indicate an external directory; tests shall also be carried out without export in their own temporary guidelines:
+Set `whist.historyRasterOutput` to an external directory to keep the score-history PNGs. With the property omitted, the tests use their own temporary directories.
 
 ```powershell
 $historyRasterOutput = Join-Path ([IO.Path]::GetTempPath()) 'whist-history-raster'
 .\gradlew.bat :app:historyRasterTest "-Pwhist.historyRasterOutput=$historyRasterOutput" --offline --no-daemon
 ```
 
-The exported PNG is a component-controlled rendering, not an Android capture. Labels and values come from the application projection and fonts and graphical adapter belong to the test JVM.
-
-The sources in `src/rasterTest/java` use the JDK completely through a separate compilation task; the compilation of Android units keeps the SDK surface. `historyRasterTest` consumes the same application classes and legal fixtures already compiled; the check `check` includes both collections.
+- `historyRasterTest` renders the application projection with JVM fonts and legal fixtures. It compiles `src/rasterTest/java` on the JDK, and `check` runs both the raster collection and the Android JVM tests.
+- The [score history contract](../../game/ATF_ScoreHistory.md) links the separate proofs from the installed APK.
 
 ## Reporting of historical components
 
