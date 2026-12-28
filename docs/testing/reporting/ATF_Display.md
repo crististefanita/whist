@@ -72,7 +72,9 @@ Cerința folosește geometria și setările Android, separat de configurația co
 | Text | Scale 1,0/1,15/1,3/1,5 în componente; sanity-ul nativ selectează normal și mărit după risc. |
 | Identitate | Numele scenariilor și cerințele folosesc geometria; observațiile brute păstrează dispozitivul și setările efectiv capturate. |
 
-Acțiunea integrală, mâna și toate locurile se confruntă în aceeași stare. [Istoricul](../../game/ATF_ScoreHistory.md) deține semantica coloanelor; [feedback-ul Android](../../feedback/ATF_Android.md) păstrează numai calificările încă necesare.
+Acțiunea integrală, mâna și toate locurile se confruntă în aceeași stare. [Istoricul](../../game/ATF_ScoreHistory.md) deține semantica coloanelor; [feedback-ul Android](../../feedback/ATF_Platform.md#android-native-qualification) păstrează numai calificările încă necesare.
+
+[Dovezile arhivate AND-02 (EN)](https://github.com/crististefanita/whist/blob/24e33de5772b9ce221df4ead4a2f6346e7abfef7/artifacts/qualification/and-02/README.md) consemnează poziția fixă a locurilor și blocarea jocului manual în AutoGame, la cinci locuri. [Arhiva RO](https://github.com/crististefanita/whist/blob/3d14ea4f5818f0c4f64fea9b20923344ce944c1b/artifacts/qualification/and-02/README.md)
 
 ## Matricea minimă după risc
 

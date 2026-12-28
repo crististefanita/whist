@@ -10,7 +10,7 @@ Cazurile controlate la cinci locuri detașează masa înaintea primei desenări 
 
 - Colecția Gradle Display completă, rulată offline, a reconciliat 112 cazuri JUnit trecute cu un singur HTML de audit. Controlul a păstrat eliminarea ascultătorilor și a suprimat doar notificarea de refacere. Verificarea detașării a eșuat în acel caz.
 - Pe emulatorul Android API 28 în portret, instrumentarea a îndepărtat masa reală înainte de prima desenare. Intervalul de 1.500 ms s-a păstrat cu animațiile sistemului activate și dezactivate. Colectarea a pornit doar pe masa nouă, iar ecranul scorului a eliberat ascultătorii.
-- Suprapunerile sistemului și un cadru gol au limitat primele capturi de detașare la diagnostic. [Feedbackul Android](../../../docs/feedback/ATF_Android.md#calificarea-modificărilor-vizuale) urmărește criteriile deschise. [Proba nativă în portret](#native-portrait-configuration) documentează schimbarea de configurație.
+- Suprapunerile sistemului și un cadru gol au limitat primele capturi de detașare la diagnostic. [Feedbackul Android](../../../docs/feedback/ATF_Platform.md#calificarea-modificărilor-vizuale) urmărește criteriile deschise. [Proba nativă în portret](#native-portrait-configuration) documentează schimbarea de configurație.
 
 - [Recipisa de calificare](evidence/qualification.json)
 - [Contractul componentelor de afișaj](../../../docs/testing/components/ATF_DisplayComponents.md)
