@@ -48,16 +48,17 @@ public class AndroidPhaseTraceReplayContractTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"extent,owner", "fallback,owner", "extent,scalar", "fallback,scalar", "extent,flow", "fallback,flow"})
-    void mutatedTimingCannotAcquireAnotherPhaseOrSilentlyBecomeLegacy(String renderer, String mutation, @TempDir Path output) throws Exception {
-        Path manifest = fixture(output); var properties = load(manifest);
-        String key = "phase.1.timing.";
-        if (mutation.equals("owner")) properties.setProperty(key + "phaseName", "SETUP");
-        else if (mutation.equals("flow")) properties.setProperty(key + "flowId", "unrelated-flow");
-        else properties.remove(key + "interval.0.endedNanos");
+    @CsvSource({"extent,SETUP", "fallback,SETUP"})
+    void mutatedTimingCannotAcquireAnotherPhaseOrSilentlyBecomeLegacy(
+            String renderer, String foreignPhaseName, @TempDir Path output) throws Exception {
+        Path manifest = fixture(output);
+        var properties = load(manifest);
+        properties.setProperty("phase.1.timing.phaseName", foreignPhaseName);
         store(properties, manifest);
         try (var session = session(renderer, output.resolve("refused.html"))) {
-            assertThrows(IllegalArgumentException.class, () -> DeepSuiteExtentReportTest.publishUiFlow(session, manifest, output));
+            var refusal = assertThrows(IllegalArgumentException.class,
+                    () -> DeepSuiteExtentReportTest.publishUiFlow(session, manifest, output));
+            assertEquals("Android phase timing owner/schema mismatch: phase.1.timing", refusal.getMessage());
         }
     }
 

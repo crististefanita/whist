@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Properties;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
 @AtfUnitTest
@@ -24,14 +25,22 @@ class AndroidPhaseTimingCodecTest {
     @ParameterizedTest
     @ValueSource(strings = {"flowId", "phaseName", "ordinal", "schema", "state", "intervalCount", "interval.0.endedNanos", "interval.0.captureNanos"})
     void missingDeclaredScalarIsNeverTreatedAsLegacyTiming(String field) {
-        var properties = recorded(); properties.remove("phase.0.timing." + field);
-        assertThrows(IllegalArgumentException.class, () -> AndroidPhaseTimingCodec.read(properties, "phase.0.timing", "flow", "SETUP", 0));
+        var properties = recorded();
+        String key = "phase.0.timing." + field;
+        properties.remove(key);
+        var refusal = assertThrows(IllegalArgumentException.class,
+                () -> AndroidPhaseTimingCodec.read(properties, "phase.0.timing", "flow", "SETUP", 0));
+        assertEquals("Missing Android timing field: " + key, refusal.getMessage());
     }
 
-    @Test void aWholeIntervalMovedToItsSiblingIsRejectedEvenWithIdenticalCheckpointTitles() {
+    @ParameterizedTest
+    @CsvSource({"flowId,unrelated-flow", "phaseName,TEST BODY", "ordinal,1"})
+    void timingIdentityMustMatchEachDeclaredOwnerField(String field, String foreignValue) {
         var properties = recorded();
-        assertThrows(IllegalArgumentException.class, () -> AndroidPhaseTimingCodec.read(properties, "phase.0.timing", "flow", "TEST BODY", 1));
-        assertThrows(IllegalArgumentException.class, () -> AndroidPhaseTimingCodec.read(properties, "phase.0.timing", "other-flow", "SETUP", 0));
+        properties.setProperty("phase.0.timing." + field, foreignValue);
+        var refusal = assertThrows(IllegalArgumentException.class,
+                () -> AndroidPhaseTimingCodec.read(properties, "phase.0.timing", "flow", "SETUP", 0));
+        assertEquals("Android phase timing owner/schema mismatch: phase.0.timing", refusal.getMessage());
     }
 
     @Test void impossibleIntervalsAndOverBudgetEvidenceAreRejected() {
