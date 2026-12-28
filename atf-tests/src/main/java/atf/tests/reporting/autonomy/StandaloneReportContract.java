@@ -24,14 +24,19 @@ public final class StandaloneReportContract {
         if (originalSha256 == null || !originalSha256.matches("[a-f0-9]{64}")) throw new IOException("REPORT_ORIGINAL_SEAL_REQUIRED");
         if (!Files.isRegularFile(report) || Files.isSymbolicLink(report)) throw new IOException("REPORT_DETACHED_FILE_REQUIRED");
         byte[] bytes = Files.readAllBytes(report);
+        var document = readSealedDocument(bytes, originalSha256);
+        int inlineReferences = document.select("a[data-atf-screenshot-ref],a[data-atf-screenshot=base64]").size();
+        return new VerifiedDocument(new Verified(originalSha256, bytes.length, inlineReferences), document);
+    }
+
+    static Document readSealedDocument(byte[] bytes, String originalSha256) throws IOException {
         final String actual;
         try { actual = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes)); }
         catch (java.security.NoSuchAlgorithmException impossible) { throw new IllegalStateException(impossible); }
         if (!actual.equals(originalSha256)) throw new IOException("REPORT_BYTES_CHANGED");
         var document = Jsoup.parse(new String(bytes, java.nio.charset.StandardCharsets.UTF_8));
         verifyReferences(document);
-        int inlineReferences = document.select("a[data-atf-screenshot-ref],a[data-atf-screenshot=base64]").size();
-        return new VerifiedDocument(new Verified(actual, bytes.length, inlineReferences), document);
+        return document;
     }
 
     public static void verifyReferences(Document document) throws IOException {

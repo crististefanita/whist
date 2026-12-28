@@ -2,9 +2,11 @@ package atf.tests.reporting.autonomy;
 
 import atf.testkit.AtfUnitTest;
 import java.io.IOException;
+import java.util.List;
 import org.jsoup.Jsoup;
 import org.junit.jupiter.api.Test;
 
+import static java.nio.charset.StandardCharsets.UTF_8;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -33,6 +35,26 @@ public class StandaloneReportReferencesUnitTest {
 
     @Test void frameContentCannotIntroduceAnIndirectResource() {
         assertRefusal("<iframe srcdoc='remote content'></iframe>", "REPORT_INDIRECT_RESOURCE");
+    }
+
+    @Test void sealedBytesRejectChangedValuesOwnersAndFreshExternalLinks() throws IOException {
+        String original = "<p>Original comparison: actual 42</p>";
+        String originalSeal = "23095f38db2011679a2aa84874a610bcbb4aec72bddafade89130eb1c4e8cfe9";
+        assertEquals("Original comparison: actual 42",
+                StandaloneReportContract.readSealedDocument(original.getBytes(UTF_8), originalSeal).text());
+
+        for (String changed : List.of(original.replace("actual 42", "actual 41"),
+                original.replace("Original comparison", "Another invocation's comparison"))) {
+            var refusal = assertThrows(IOException.class,
+                    () -> StandaloneReportContract.readSealedDocument(changed.getBytes(UTF_8), originalSeal));
+            assertEquals("REPORT_BYTES_CHANGED", refusal.getMessage());
+        }
+
+        String linked = original + "<a href=\"details.xml\">Original input</a>";
+        String freshSeal = "1a63ce35d435c8afa6759e50cd0d9d88766f3390049c7114787bd33d24d36f82";
+        var refusal = assertThrows(IOException.class,
+                () -> StandaloneReportContract.readSealedDocument(linked.getBytes(UTF_8), freshSeal));
+        assertEquals("REPORT_EXTERNAL_EVIDENCE_LINK: details.xml", refusal.getMessage());
     }
 
     private static void assertRefusal(String html, String diagnostic) {
