@@ -1,5 +1,6 @@
 package atf.tests.reporting.acceptance.heap;
 
+import atf.android.evidence.component.publication.ComponentReportPublication;
 import atf.testkit.AtfUnitTest;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -32,5 +33,11 @@ class ReportHeapUnitTest {
             var file = Files.writeString(root.resolve("fixture.html"), "<html>" + markup + "</html>");
             assertThrows(IOException.class, () -> CapturedTextProbe.verify(file, 1, 4));
         }
+    }
+
+    @Test void invalidByteLimitsCannotBeginPublication() {
+        for(long limit:new long[]{0,-1,Long.MIN_VALUE})
+            assertThrows(IllegalArgumentException.class,()->ComponentReportPublication.publish(root.resolve("output.html"),limit,
+                    file->{throw new AssertionError("Renderer must not be called");},file->{throw new AssertionError("Verifier must not be called");}));
     }
 }
