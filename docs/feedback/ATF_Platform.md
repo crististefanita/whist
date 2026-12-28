@@ -41,12 +41,13 @@ Referința Web desktop acoperă rolurile opțiunilor din configurare, regulile d
 APK-ul semnat Whist 0.35.2 și Chrome 101 afișează aceeași foaie de scor la patru locuri, în EN și RO, pe același Android la profil normal. Ambele deschid istoricul scorului, iar datele mâinii 24 au aceleași licitații și totaluri. După corecția de înălțime, derularea tactilă afișează ultimul rând în Chrome 101, iar Închide revine la aceeași foaie de scor. [Calificare APK–Chrome](../../artifacts/qualification/web-android-normal-diagnostics/README.md#foaia-de-scor-și-istoricul-pe-același-android)
 
 - Același profil acoperă mâna 11 cu opt cărți, licitația 0 și depunerea unică a cărții 7♣ în ambele limbi. [Retestare cu opt cărți](../../artifacts/qualification/web-eight-card-android/README.md#eight-card-0352-retest)
+- Pe Android compact (720 × 1280 la 360 dpi), APK-ul și Chrome afișează foaia finală de scor. Derularea tactilă verticală ajunge la mâna 24, iar Închide revine la același scor în EN și RO. [Calificare compactă](../../artifacts/qualification/web-compact-android/README.md)
 
 | Suprafață | Observație cerută |
 |---|---|
 | Geometrie și text | Înregistrați limitele vizibile și intervalele de derulare pe profiluri compacte și desktop. Includeți etichetele la trei locuri și mâinile dense. Comparați dimensiunea intrinsecă a chenarelor și spațiul rezervat de APK pentru titlu și chenare. Extindeți verificarea tipografiei opțiunilor, a scării textului în dialoguri și a valorilor distincte din scor la suprafețele și profilurile pereche rămase. |
-| Paginare și desenare | Calificați închiderea cititoarelor pe profiluri compacte, în ambele limbi. Verificați conturul compact și contrastul. La 3–6 locuri comparați antetele, atuul, rândurile jucătorilor, textul randat, nodurile mâinii, poziția de derulare și fețele depuse la trecerile AI–om. |
-| Comparație pe același dispozitiv | Extindeți comparația pe același Android la profilurile compacte și cu text mărit și păstrați o referință desktop pentru suprafețele rămase. Includeți în Extent viewport-ul, densitatea, identitatea APK-ului și browserului, observațiile widgeturilor și capturile inline. |
+| Paginare și desenare | Calificați închiderea cititoarelor rămase pe profiluri compacte, în ambele limbi. În istoricul scorului din Chrome, verificați dacă derularea orizontală prin atingere face vizibil ultimul total. Verificați conturul compact și contrastul. La 3–6 locuri comparați antetele, atuul, rândurile jucătorilor, textul randat, nodurile mâinii, poziția de derulare și fețele depuse la trecerile AI–om. |
+| Comparație pe același dispozitiv | Extindeți comparația pe același Android la suprafețele compacte rămase și la profilul cu text mărit. Păstrați o referință desktop pentru aceste suprafețe. Includeți în Extent viewport-ul, densitatea, identitatea APK-ului și browserului, observațiile widgeturilor și capturile inline. |
 | Verdict | Acceptanța nativă rămâne deschisă cât comparația pereche lipsește sau orice widget raportează eroare, chiar cu zero aserțiuni eșuate. Înregistrați identitatea APK-ului și a artefactului testului înainte de interpretare. |
 
 [Indexul părinte](README.md).
