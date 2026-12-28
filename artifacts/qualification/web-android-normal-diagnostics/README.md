@@ -23,19 +23,24 @@ One Android API 28 device, portrait 1080 × 1920 at 440 dpi, default text scale.
 
 ```mermaid
 flowchart LR
-    A["Hand 24 · final legal card"] --> B["Signed Whist APK"]
-    A --> C["Chrome 101 · Whist Web"]
-    B --> D["Score sheet → score history"]
-    C --> D
+    A["Hand 24 · final legal card"] -->|feeds| B["Signed Whist APK"]
+    A -->|feeds| C["Chrome 101 · Whist Web"]
+    B -->|renders| D["Score sheet and history"]
+    C -->|renders| D
 ```
+
+<details>
+<summary><strong>Legend for inputs and checks</strong></summary>
+
+- The checkpoint fixes the legal last card and the scoring inputs in both clients.
+- The APK and Chrome render their own views. PNG and XML captures preserve the same score and history in each client.
+- Chrome uses the local JVM with the shared JAR through ADB.
+
+</details>
 
 | Surface | Agreement in EN and RO |
 | --- | --- |
 | Score sheet | All five columns fit. Each player’s bid, tricks, hand points and total match the oracle. |
 | Score history | Both histories contain 24 hands. The APK shows the final row. Chrome reports the same bids and totals in the DOM. |
-
-In Chrome, the final row was at 591–619 CSS px and Close at 684–724 CSS px in a 571 CSS px viewport. No ancestor offered vertical scrolling. Escape returned to the score sheet in both languages and preserved the final checkpoint.
-
-With the viewport fix, touch scrolling reached hand 24 and Close returned to the same score in EN and RO. Chrome 101 used the measured frame height to keep the reader inside the viewport. [Touch retest](evidence/score-history-chrome101-fix.json)
-
-The PNG and XML captures are bracketed by stable game or render observations. Chrome used the local JVM with the shared JAR through the ADB route. The receipt pins the inputs, builds and capture hashes. [Score and history receipt](evidence/score-history.json)
+| Chrome 101 before the fix | The final row was at 591–619 CSS px and Close was at 684–724 CSS px in a 571 CSS px viewport. No container offered vertical scrolling. Escape preserved the score. [Reference receipt](evidence/score-history.json) |
+| Chrome 101 after the fix | The measured frame height kept the reader inside the viewport. Touch scrolling reached hand 24 and Close returned to the same score. [Touch retest](evidence/score-history-chrome101-fix.json) |
