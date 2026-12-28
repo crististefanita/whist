@@ -43,6 +43,7 @@ Lansator JVM în Edge, 1920 × 1080, DPR 1 și 100%, la 3–6 locuri în EN și 
 | Mână | Faze | Rezultat |
 | --- | --- | --- |
 | Prima mână cu o carte | Licitație și joc | Geometrie comună, locuri fixe și carte lizibilă în 16 capturi. [Dovadă](evidence/standard-card-layout.json) |
+| Prima mână cu patru cărți, la patru locuri | Licitație și joc de la tastatură, colectarea unei levate | Focus vizibil și comenzi cu denumiri accesibile. Locurile și indicii cărților urmează geometria comună. Motorul confirmă licitația, cartea jucată și levata colectată, în EN și RO. [Dovadă](evidence/four-card-keyboard-desktop.json) |
 | Prima mână cu opt cărți | Licitație, joc și colectarea unei levate | Ancore fixe și 128 de indici lizibili în 16 capturi. Alte 8 capturi arată cărțile colectate, confirmate și de motor. [Dovadă](evidence/eight-card-layout-desktop.json) |
 
 [Configurații rămase](../../../docs/feedback/ATF_Platform.md#shared-card-interface)

@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SCOPED",
+  "criterion": "UI-01 / UIX01–UIX02 four-card desktop keyboard path",
+  "source": {
+    "commit": "57e9eef9ee2b3b8c33125069c5930ac5d6116174",
+    "tree": "7e694245d83b0ee4b97f5c76d49eb861a6094bca",
+    "productionChanges": false
+  },
+  "execution": {
+    "launcher": "atf-ui-browser/Start-WhistBrowser.ps1",
+    "transport": "local JVM",
+    "browser": "Edg/159.0.4402.78",
+    "builtAt": "39f507f2d4a76d1da5e1eb80663d71de73c158ce",
+    "identicalLauncherAndRuntimeSourceInputs": true,
+    "dependency": {
+      "coordinate": "org.json:json:20240205",
+      "sharedMavenCacheDirectClasspath": true,
+      "sha256": "e89df61466f0807f8a86db0e8805a837e59462c8ca47c67786e432133c490aca"
+    }
+  },
+  "profile": {
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1,
+    "mobile": false,
+    "rootTextScalePercent": 100,
+    "locales": [
+      "en",
+      "ro"
+    ],
+    "seats": 4,
+    "difficulty": "NORMAL",
+    "variant": "ROMANIAN_WHIST",
+    "handNumber": 7,
+    "cardsPerPlayer": 4
+  },
+  "coverage": {
+    "scenarios": 2,
+    "geometryCaptures": 4,
+    "keyboardFocusCaptures": 4,
+    "collectionCaptures": 2,
+    "seatFrames": 16,
+    "cardIndices": 16,
+    "maximumSeatBoxErrorCssPx": 0.67517,
+    "maximumBiddingToPlayAnchorDriftCssPx": 0,
+    "verified": [
+      "Tab reaches the bid option, bid submit button and a legal card",
+      "The selected bid and played card reach the live engine through standard keyboard activation",
+      "The bid option and legal card have a visible outline and a named focused accessibility node",
+      "Seat and card positions agree with the shared layout and the card indices are unobstructed",
+      "The collection matches the live engine cue and the played card is removed once"
+    ]
+  },
+  "remaining": [
+    "Further native and Web layouts, other hand sizes and collection cases"
+  ],
+  "servedAssets": {
+    "table.mjs": {
+      "sha256": "529925a38638c00560353b77bff4f86b2821d40117f7af9406dc3ee4fa197f88",
+      "bytes": 45832
+    },
+    "table.css": {
+      "sha256": "c53d7d57d7ddef68f5df040af571091627627defd1c56cb4f5334c4ccc899819",
+      "bytes": 36404
+    },
+    "seat-presentation.mjs": {
+      "sha256": "d83a3985b15849abbfd7a18ce728cc2cc68f8605732f83140668cac7666471a9",
+      "bytes": 9040
+    },
+    "card-suits.woff2": {
+      "sha256": "9d61ec200ed1ec29915f888b791d7a17673b9b3fa272571f7daaca41221ca7da",
+      "bytes": 992
+    },
+    "collection.mjs": {
+      "sha256": "4d866bddc9e9b71b790df916f2108a1185fe73373ae78dac2dc2110ca8645248",
+      "bytes": 2808
+    }
+  },
+  "proof": {
+    "relativeToQualificationTempRoot": "t12-todo/case-01",
+    "verdictSha256": "e0c8a5df80e2ce9b5043988359920b103670c662caa73548cc9f93da4ae6443b",
+    "observationsSha256": "949c53e8c6b25e10d76c09f226d2d3bd28c9f14c22f56b8feecd1cd5f0d303bb",
+    "legalReplaySha256": "0044e9b3ca0bfdc3f643658eef01e02d2ca224647b713865296f1387b9132c73",
+    "keyboardSha256": "9cbe2776524aeeac9fa03160f0fef980709963329b1449713efaf1ba79b05009",
+    "collectionsSha256": "18c5584b4b1a8255d209a3dc96f029e68615af49fc79af707ee57bc73619bd78",
+    "probeSha256": "465659f6a8d0f51f6736f82a7ab301afb522bd18acf674dd4c4b063b39128690",
+    "bidActions": {
+      "en": "a7ad3442081fc17586a18d2fa527d0cf482c6070ce7cff6b865cb178c2acedef",
+      "ro": "fe2a3ee312914672a2e8c84628cb3d5e23cd8277e90791ac84fe2d7d6cb24b60"
+    },
+    "samples": [
+      {
+        "id": "en-4-bidding",
+        "pngSha256": "a974c333572b2a91758083fde8a1e9f74e55aaeedfc3c18266cbde4b69f74bc4",
+        "layoutSha256": "5dd09c8c6f2ddc140314e33779a40020bb0b763b33afe8cadbdf54d064a32cfe"
+      },
+      {
+        "id": "en-4-play",
+        "pngSha256": "bd6680da93e05b08fbd1f57ff1715a33279ef7221387bd4e030816d17a7c6192",
+        "layoutSha256": "e1c3c1d63b13437fef6d109e1223977d89eb03a7985b69d800ef64b0658177db"
+      },
+      {
+        "id": "ro-4-bidding",
+        "pngSha256": "6d09a89415a04b14dbb5cc2c556e7e1f86ca739b029123caf5e631e6e88c7bfa",
+        "layoutSha256": "5dd09c8c6f2ddc140314e33779a40020bb0b763b33afe8cadbdf54d064a32cfe"
+      },
+      {
+        "id": "ro-4-play",
+        "pngSha256": "9d3142eb80fe91bfed31794eecd4aab5bbdeb0bf158b56b70429b54aad819144",
+        "layoutSha256": "e1c3c1d63b13437fef6d109e1223977d89eb03a7985b69d800ef64b0658177db"
+      },
+      {
+        "id": "en-bid-focus",
+        "pngSha256": "5674fe0d49a2d7939571c60514a000d32c344a818dacf36ed27ee078f180d06d",
+        "accessibilitySha256": "7e57000338aeb568941b0b9ab78a056a2498c9edd97f1cf94ecfd16d613f645a",
+        "outlineCssPx": 3
+      },
+      {
+        "id": "en-card-focus",
+        "pngSha256": "4a7ae666c2e8f332775e3a7a62f0d225888ae0a4ac993c3fe78648335865280b",
+        "accessibilitySha256": "043284e4751bc37930c8190e6e532736f39fcd72074878063052a1beaf3c6c20",
+        "outlineCssPx": 3
+      },
+      {
+        "id": "ro-bid-focus",
+        "pngSha256": "6c6764dfe526c09ca9999323a784663747af8fce6d9c33447cb697fe348cfbd3",
+        "accessibilitySha256": "0049bc58f019828c6ed32d41b7830527754bc85cebb0a35b7a3e6eacecc7caec",
+        "outlineCssPx": 3
+      },
+      {
+        "id": "ro-card-focus",
+        "pngSha256": "15475d64efde580b94d17372c8cab78b4ce0f46b97f3a88bc86a468a6ccf4fd1",
+        "accessibilitySha256": "66c0eba294ed1769f3aebaa6d0b3a4da1f8a36340424436cfed984530b9a7d86",
+        "outlineCssPx": 3
+      },
+      {
+        "id": "en-4-collection",
+        "pngSha256": "26cd645fb5f04f06ec4ec110e29fbcb9ca2340c4a4f47301be58a35f0e437170",
+        "collectionActionSha256": "959d7b6455997988508343a5da86665cdd3d8152c3093917cbaa8f772638e303"
+      },
+      {
+        "id": "ro-4-collection",
+        "pngSha256": "63a5bc16b302035a386a05174c4b08948e434633160d2b21ffb02b1bd7bb505d",
+        "collectionActionSha256": "c803f0d4e07bcc6e493a465b274da70cf3a1dfa49b48b48e1cb365cacef4ec71"
+      }
+    ]
+  }
+}
