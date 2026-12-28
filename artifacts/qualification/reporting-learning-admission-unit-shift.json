@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "kind": "WHIST_LEARNING_REPORT_ADMISSION_UNIT_QUALIFICATION",
+  "status": "PASS",
+  "source": {
+    "main": "2e5be1a4af575c01d60e4b87200913321f61eecd",
+    "main_RO": "3ed0ea2ed61ab045596bfe4f0ba8cfb1a2665495",
+    "testedCode": "f690b546e12d186a16f8bc23322948fec758f7c5",
+    "testedBlobs": [
+      {
+        "path": "atf-tests/src/test/java/atf/tests/learning/LearningReceiptAdmissionUnitTest.java",
+        "gitBlob": "24fd18d83e7408c3614c80d473be5a03552f694f"
+      },
+      {
+        "path": "atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractTest.java",
+        "gitBlob": "ff3f833f6914bf4d394df4b5fd4d124bf82ca1f2"
+      },
+      {
+        "path": "atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java",
+        "gitBlob": "2420f2bf45d51a095f2d487c2fa3e39c7d53c76c"
+      }
+    ]
+  },
+  "baseline": {
+    "source": "39f507f2d4a76d1da5e1eb80663d71de73c158ce",
+    "scope": {
+      "suite": "atf.tests.suites.components.AtfReportingComponentSuite",
+      "population": 57,
+      "passed": 57
+    },
+    "extent": {
+      "file": "component-whist-extent-af6c5820-536d-4967-9971-c5d0f88a3104.html",
+      "sha256": "71bc137802ee704f76eb2f7a72fef234ff08bce117435fcc464e037d09459469",
+      "bytes": 3377099,
+      "publicationReceiptSha256": "944f4c8dd2d6527c5f0e58cd5b35bf6b62cf966e5cc2ed702b85b32582e7fda0",
+      "heapProfiles": [
+        "baseline",
+        "comparison-volume",
+        "body-volume",
+        "failure-density",
+        "capture-volume",
+        "combined-envelope"
+      ]
+    },
+    "firstAttempt": {
+      "status": "FAIL",
+      "passed": 56,
+      "failure": "Fresh report publisher exceeded the 30-second process timeout",
+      "receiptSha256": "a72e1a254f4725139124fbde1554fb4382cfc25ef0370047ec03c9cdd00d32fd",
+      "logSha256": "ef19ab843006827fbcf9446ba6ba7f53b32e416798bc310121fdfe570ea92e1a"
+    }
+  },
+  "reportingSuitePopulation": {
+    "before": 57,
+    "after": 56,
+    "removed": [
+      "atf.tests.learning.LearningRunReportContractTest#skipAndErrorKeepTheirOriginalOutcomeAndEmptySelectionsCannotPass"
+    ]
+  },
+  "focusedMaven": {
+    "passed": 13
+  },
+  "nestedUnitGate": {
+    "before": 41,
+    "after": 43,
+    "added": [
+      "[engine:junit-jupiter]/[class:atf.tests.learning.LearningReceiptAdmissionUnitTest]/[method:capturedErrorFailsTheSummaryAndOnlyEvaluatedRowsAreCounted()]",
+      "[engine:junit-jupiter]/[class:atf.tests.learning.LearningReceiptAdmissionUnitTest]/[method:emptyAndAllSkippedSelectionsAreRefusedBeforePublication()]"
+    ]
+  },
+  "comparison": {
+    "status": "PASS",
+    "scope": "Learning outcome and admission plus the nested reporting unit gate",
+    "beforeInvocations": [
+      "[engine:junit-jupiter]/[class:atf.tests.learning.LearningRunReportContractTest]/[method:skipAndErrorKeepTheirOriginalOutcomeAndEmptySelectionsCannotPass()]",
+      "[engine:junit-jupiter]/[class:atf.tests.learning.LearningRunReportContractTest]/[method:standaloneInvocationsPreserveFullTypedContextOutcomeAndTiming()]",
+      "[engine:junit-jupiter]/[class:atf.tests.reporting.GameEvidenceBodiesContractTest]/[method:reportBodyUnitsPass(atf.android.evidence.component.ComponentInputs)]"
+    ],
+    "afterInvocations": [
+      "[engine:junit-jupiter]/[class:atf.tests.learning.LearningRunReportContractTest]/[method:standaloneInvocationsPreserveFullTypedContextOutcomeAndTiming()]",
+      "[engine:junit-jupiter]/[class:atf.tests.reporting.GameEvidenceBodiesContractTest]/[method:reportBodyUnitsPass(atf.android.evidence.component.ComponentInputs)]"
+    ],
+    "shiftedInvocations": [
+      "[engine:junit-jupiter]/[class:atf.tests.learning.LearningRunReportContractTest]/[method:skipAndErrorKeepTheirOriginalOutcomeAndEmptySelectionsCannotPass()]"
+    ],
+    "before": {
+      "extentBytes": 2472381,
+      "restoredSha256": "ff360e360376bf2f6173006aee00b17d133b4f744aa22358f4ea18d5973bcaeb",
+      "publishedFiles": 5,
+      "publishedBytes": 2476194,
+      "uniqueBodies": 12,
+      "references": 12
+    },
+    "after": {
+      "extentBytes": 2457309,
+      "restoredSha256": "c2ec61c9dfd9c3869a499df1294b651dd9d7f1c4667c246531127316e4d22dc4",
+      "publishedFiles": 5,
+      "publishedBytes": 2460479,
+      "uniqueBodies": 9,
+      "references": 9
+    },
+    "savedExtentBytes": 15072,
+    "savedPublishedBytes": 15715
+  },
+  "fullSuiteExtent": {
+    "file": "component-whist-extent-19764448-526d-4a31-8560-88686e986046.html",
+    "sha256": "d8a50404af6abf9a61ff8522dc4f87f8018249686beb04d921f3b269793d776b",
+    "bytes": 3377600,
+    "publicationReceiptSha256": "18ef81a9215ac35bfed96c64ee8b111480249e817770cefe67a4e57ef01c74a4",
+    "heapProfiles": [
+      "baseline",
+      "comparison-volume",
+      "body-volume",
+      "failure-density",
+      "capture-volume",
+      "combined-envelope"
+    ]
+  },
+  "retainedBoundary": "The HTML component preserves the real SKIP and ERROR outcome evidence alongside typed values and timing.",
+  "evidenceSha256": {
+    "baselineMaven": "0882d2ed6e6e34d42714297223d77113b8eb2f076b6d003296d320a0313071a4",
+    "baselineIdentity": "082dfe3565e439d64928993f7a6e1bae94ed4f668abd16686f79ce6dd8ed0fa0",
+    "candidateMaven": "4ea1c1e19ab5d1e884e613840214458491beba2b2dee92788dedc072f4f193b9",
+    "candidateIdentity": "a25ae466f58be5cf0a9345e77954ca8f4bbdb1fe6d0d4c0421736f4651a30780",
+    "focusedMaven": "0eae423732f93e09d9fac00d984410c3ad777e1a5653a84674b494ca5610de6b",
+    "focusedJars": "4f60b0282e8d404f90db3f9cb822e70216cf5292318a788fecaaf1b84b05dfff",
+    "unitGate": "c0cb84f99e270bca387ad2f7acd4a87ba16208a26befac1fa424f6b66543898e",
+    "footprint": "5ff2833f2fd8998edf5611335638a976c982ed03ebad7651b273728f56b3a0ac"
+  }
+}
