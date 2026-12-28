@@ -1,0 +1,557 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SCOPED",
+  "criterion": "WEB-16 compact Chrome horizontal touch exposes the final total on hand 24 in both languages",
+  "sourceCommit": "ca231319d3e23ccc6f7aace68fad8140153f7115",
+  "profile": {
+    "api": 28,
+    "densityDpi": 360,
+    "textScale": 1,
+    "displayOverridePx": [
+      720,
+      1280
+    ],
+    "emulatorBootId": "7f77ed14-657a-4a30-ab84-749ae8c410a2",
+    "systemServerPid": 30744,
+    "testUser": 15,
+    "compactDisplaySha256": "cdb67d1f7ec7cc7bcfbd6d5d50a7dd9aaca0fb8e27faf8ae581c317f796e6d2a"
+  },
+  "inputs": {
+    "hand": 24,
+    "playerCount": 4,
+    "playingCheckpointSha256": "8a72adc5c3a51bdb3d07437c7718bd7d4de3e5c10d8667c70dac5bff18291464",
+    "settledCheckpointSha256": "f0ff4e9b75143ae58b4025bbf7d64b018b113a1cf9be3f2d1360ea52cefef4e3",
+    "normalReferenceSha256": "073cb759f8d1a54b36599eca4c2a73b7f6ccfd71dd9d122f3831938d2667e77a"
+  },
+  "apk": {
+    "version": "0.35.2",
+    "sha256": "ed33496838e7656e2310c58ad29885573a51dd0baf752a04ef378166dd9e8dca",
+    "probeSha256": "06a44b34fed9d71850916bcb0a468d650f6bdc2b03c6f3cb5bdae0582e7a3466"
+  },
+  "chrome": {
+    "version": "Chrome/101.0.4951.61",
+    "packageSha256": "619decf444afdd20804deff95c60af8928e1ce0c62523ca04bd2a76756958a7f",
+    "cssSha256": "ac4b00bbc9935fd84c2788952c2c8a6eeb5136bca6e7ed18ee143a10a45fe2f4",
+    "transport": "Chrome DevTools HTTP forwarding to the same JVM host"
+  },
+  "sharedJar": {
+    "file": "json-20240205.jar",
+    "sha256": "e89df61466f0807f8a86db0e8805a837e59462c8ca47c67786e432133c490aca"
+  },
+  "score": [
+    [
+      "Probe",
+      0,
+      0,
+      5,
+      114
+    ],
+    [
+      "Teo",
+      1,
+      1,
+      6,
+      174
+    ],
+    [
+      "Vlad",
+      0,
+      0,
+      5,
+      176
+    ],
+    [
+      "Eva",
+      1,
+      0,
+      -1,
+      -20
+    ]
+  ],
+  "observations": {
+    "en": {
+      "apk": {
+        "testUser": 15,
+        "scoreViewportPx": [
+          0,
+          54,
+          720,
+          1172
+        ],
+        "historyViewportPx": [
+          70,
+          371,
+          650,
+          850
+        ],
+        "closePx": [
+          489,
+          996,
+          639,
+          1104
+        ],
+        "settledSha256": "d095580c4767dc5cb59c4c1311b08dcfbee25bf544fe117bfbc4fad71b3a51c0",
+        "scoreNavigation": {
+          "toHistorySwipes": 1,
+          "backToTitleSwipes": 0,
+          "historyActionBounds": [
+            50,
+            924,
+            670,
+            1032
+          ]
+        },
+        "scoreTextSp": {
+          "title": 25,
+          "headers": 11,
+          "values": 13
+        }
+      },
+      "chrome": {
+        "scoreViewportCss": {
+          "width": 320,
+          "height": 441,
+          "dpr": 2.25,
+          "scale": 1,
+          "widthCss": 320,
+          "heightCss": 441.3333435058594
+        },
+        "historyViewportCss": {
+          "width": 320,
+          "height": 441
+        },
+        "closeCss": {
+          "x": 196.23611450195312,
+          "y": 391.46527099609375,
+          "width": 59.92361068725586,
+          "height": 40,
+          "top": 391.46527099609375,
+          "right": 256.159725189209,
+          "bottom": 431.46527099609375,
+          "left": 196.23611450195312
+        },
+        "settledSha256": "25dfec8e92f3b14437347e706e6bcfd2af337b72dd357822a73e5a70e0d67ff0",
+        "lastRowCss": {
+          "x": 40.72222137451172,
+          "y": 317.0138854980469,
+          "width": 215.3333282470703,
+          "height": 21.68055534362793,
+          "top": 317.0138854980469,
+          "right": 256.05554962158203,
+          "bottom": 338.6944408416748,
+          "left": 40.72222137451172
+        },
+        "scrollCss": {
+          "before": 0,
+          "after": 270.6666564941406,
+          "maximum": 271
+        },
+        "historyPaneCss": {
+          "left": 63.83333206176758,
+          "top": 37.58333206176758,
+          "right": 256.15971755981445,
+          "bottom": 338.72221755981445
+        },
+        "historyDomValues": [
+          0,
+          114,
+          1,
+          174,
+          0,
+          176,
+          1,
+          -20
+        ],
+        "horizontal": {
+          "before": {
+            "left": 0,
+            "maximum": 23,
+            "clip": {
+              "left": 63.83333206176758,
+              "top": 37.58333206176758,
+              "right": 255.83333206176758,
+              "bottom": 338.5833320617676
+            },
+            "finalCell": {
+              "text": "-20",
+              "description": "Eva, Hand 24, Bid 1, Missed contract, Points -1, Total -20",
+              "bounds": {
+                "x": 256.3958435058594,
+                "y": 317.0138854980469,
+                "width": 22.77083396911621,
+                "height": 21.68055534362793,
+                "top": 317.0138854980469,
+                "right": 279.1666774749756,
+                "bottom": 338.6944408416748,
+                "left": 256.3958435058594
+              },
+              "ink": {
+                "x": 259.8819580078125,
+                "y": 321.1875,
+                "width": 15.798614501953125,
+                "height": 13.333343505859375,
+                "top": 321.1875,
+                "right": 275.6805725097656,
+                "bottom": 334.5208435058594,
+                "left": 259.8819580078125
+              },
+              "wholeInkVisible": false
+            }
+          },
+          "after": {
+            "left": 23.11111068725586,
+            "maximum": 23,
+            "clip": {
+              "left": 63.83333206176758,
+              "top": 37.58333206176758,
+              "right": 255.83333206176758,
+              "bottom": 338.5833320617676
+            },
+            "finalCell": {
+              "text": "-20",
+              "description": "Eva, Hand 24, Bid 1, Missed contract, Points -1, Total -20",
+              "bounds": {
+                "x": 233.28472900390625,
+                "y": 317.0138854980469,
+                "width": 22.77083396911621,
+                "height": 21.68055534362793,
+                "top": 317.0138854980469,
+                "right": 256.05556297302246,
+                "bottom": 338.6944408416748,
+                "left": 233.28472900390625
+              },
+              "ink": {
+                "x": 236.7708282470703,
+                "y": 321.1875,
+                "width": 15.798614501953125,
+                "height": 13.333343505859375,
+                "top": 321.1875,
+                "right": 252.56944274902344,
+                "bottom": 334.5208435058594,
+                "left": 236.7708282470703
+              },
+              "wholeInkVisible": true
+            }
+          },
+          "onlyTouch": true,
+          "gestures": [
+            {
+              "x": 234,
+              "y": 328,
+              "xDistance": -59,
+              "yDistance": 0,
+              "gestureSourceType": "touch",
+              "speed": 650,
+              "preventFling": true,
+              "before": 0,
+              "after": 23.11111068725586
+            }
+          ]
+        },
+        "scoreTextCssPx": {
+          "title": 25,
+          "headers": 11,
+          "values": 13
+        }
+      },
+      "visibleScoreRows": 4,
+      "visibleFinalHistoryRow": 24,
+      "closedByTouch": true,
+      "scoreUnchanged": true,
+      "captures": {
+        "apk": {
+          "score": {
+            "screenshotPx": [
+              720,
+              1280
+            ],
+            "pngSha256": "b590e4d46de97ffa8edb19c1f3c257263fe62fa91fd1e5d844fd9094d8a7a25f",
+            "xmlSha256": "b982fca9c369ccc523123d43ad24c9c885532bcea70db84205cdb2d854c32225"
+          },
+          "history": {
+            "screenshotPx": [
+              720,
+              1280
+            ],
+            "pngSha256": "b4cb7a7a3e65744e701395071aa736aff57540272770b35d450b13e981eaa985",
+            "xmlSha256": "6f135a74aeca2b7132119871488a447eb959b199c995abfc7585d6933b6b6965"
+          }
+        },
+        "chrome": {
+          "score": {
+            "screenshotPx": [
+              1080,
+              1920
+            ],
+            "pngSha256": "bb51b0994820c238ab796cb9785b4b6945e2bfa1edc4195e2c24f18c24641192",
+            "xmlSha256": "26dd725ea221f40e7339226d75f5e23ec53fc8d9acf8657fb79d1a8873f5579b"
+          },
+          "history": {
+            "screenshotPx": [
+              1080,
+              1920
+            ],
+            "pngSha256": "801e696571725645bfe52c86384b452a78130bd22f24f79d22fc2b57aee3c531",
+            "xmlSha256": "855b5bce3b2c7c7068a659c41f436eaeb1f14bc5018206e4f781dfe5a2200b63"
+          },
+          "historyBeforeHorizontal": {
+            "screenshotPx": [
+              1080,
+              1920
+            ],
+            "pngSha256": "45e515c254478e35357dea99c0146c6fe5da3867fd725af71e47c32ac9084911",
+            "xmlSha256": "855b5bce3b2c7c7068a659c41f436eaeb1f14bc5018206e4f781dfe5a2200b63"
+          }
+        }
+      }
+    },
+    "ro": {
+      "apk": {
+        "testUser": 15,
+        "scoreViewportPx": [
+          0,
+          54,
+          720,
+          1172
+        ],
+        "historyViewportPx": [
+          70,
+          371,
+          650,
+          850
+        ],
+        "closePx": [
+          461,
+          996,
+          639,
+          1104
+        ],
+        "settledSha256": "d095580c4767dc5cb59c4c1311b08dcfbee25bf544fe117bfbc4fad71b3a51c0",
+        "scoreNavigation": {
+          "toHistorySwipes": 1,
+          "backToTitleSwipes": 0,
+          "historyActionBounds": [
+            50,
+            924,
+            670,
+            1032
+          ]
+        },
+        "scoreTextSp": {
+          "title": 25,
+          "headers": 11,
+          "values": 13
+        }
+      },
+      "chrome": {
+        "scoreViewportCss": {
+          "width": 320,
+          "height": 441,
+          "dpr": 2.25,
+          "scale": 1,
+          "widthCss": 320,
+          "heightCss": 441.3333435058594
+        },
+        "historyViewportCss": {
+          "width": 320,
+          "height": 441
+        },
+        "closeCss": {
+          "x": 186.7777862548828,
+          "y": 391.46527099609375,
+          "width": 69.38194274902344,
+          "height": 40,
+          "top": 391.46527099609375,
+          "right": 256.15972900390625,
+          "bottom": 431.46527099609375,
+          "left": 186.7777862548828
+        },
+        "settledSha256": "25dfec8e92f3b14437347e706e6bcfd2af337b72dd357822a73e5a70e0d67ff0",
+        "lastRowCss": {
+          "x": 46.05555725097656,
+          "y": 317.0138854980469,
+          "width": 210.07638549804688,
+          "height": 21.68055534362793,
+          "top": 317.0138854980469,
+          "right": 256.13194274902344,
+          "bottom": 338.6944408416748,
+          "left": 46.05555725097656
+        },
+        "scrollCss": {
+          "before": 0,
+          "after": 270.6666564941406,
+          "maximum": 271
+        },
+        "historyPaneCss": {
+          "left": 63.83333206176758,
+          "top": 37.58333206176758,
+          "right": 256.15971755981445,
+          "bottom": 338.72221755981445
+        },
+        "historyDomValues": [
+          0,
+          114,
+          1,
+          174,
+          0,
+          176,
+          1,
+          -20
+        ],
+        "horizontal": {
+          "before": {
+            "left": 0,
+            "maximum": 18,
+            "clip": {
+              "left": 63.83333206176758,
+              "top": 37.58333206176758,
+              "right": 255.83333206176758,
+              "bottom": 338.5833320617676
+            },
+            "finalCell": {
+              "text": "-20",
+              "description": "Eva, Mână 24, Licitat 1, Contract ratat, Puncte -1, Total -20",
+              "bounds": {
+                "x": 251.13888549804688,
+                "y": 317.0138854980469,
+                "width": 22.77083396911621,
+                "height": 21.68055534362793,
+                "top": 317.0138854980469,
+                "right": 273.9097194671631,
+                "bottom": 338.6944408416748,
+                "left": 251.13888549804688
+              },
+              "ink": {
+                "x": 254.625,
+                "y": 321.1875,
+                "width": 15.798614501953125,
+                "height": 13.333343505859375,
+                "top": 321.1875,
+                "right": 270.4236145019531,
+                "bottom": 334.5208435058594,
+                "left": 254.625
+              },
+              "wholeInkVisible": false
+            }
+          },
+          "after": {
+            "left": 17.77777862548828,
+            "maximum": 18,
+            "clip": {
+              "left": 63.83333206176758,
+              "top": 37.58333206176758,
+              "right": 255.83333206176758,
+              "bottom": 338.5833320617676
+            },
+            "finalCell": {
+              "text": "-20",
+              "description": "Eva, Mână 24, Licitat 1, Contract ratat, Puncte -1, Total -20",
+              "bounds": {
+                "x": 233.36111450195312,
+                "y": 317.0138854980469,
+                "width": 22.77083396911621,
+                "height": 21.68055534362793,
+                "top": 317.0138854980469,
+                "right": 256.13194847106934,
+                "bottom": 338.6944408416748,
+                "left": 233.36111450195312
+              },
+              "ink": {
+                "x": 236.84722900390625,
+                "y": 321.1875,
+                "width": 15.798599243164062,
+                "height": 13.333343505859375,
+                "top": 321.1875,
+                "right": 252.6458282470703,
+                "bottom": 334.5208435058594,
+                "left": 236.84722900390625
+              },
+              "wholeInkVisible": true
+            }
+          },
+          "onlyTouch": true,
+          "gestures": [
+            {
+              "x": 234,
+              "y": 328,
+              "xDistance": -54,
+              "yDistance": 0,
+              "gestureSourceType": "touch",
+              "speed": 650,
+              "preventFling": true,
+              "before": 0,
+              "after": 17.77777862548828
+            }
+          ]
+        },
+        "scoreTextCssPx": {
+          "title": 25,
+          "headers": 11,
+          "values": 13
+        }
+      },
+      "visibleScoreRows": 4,
+      "visibleFinalHistoryRow": 24,
+      "closedByTouch": true,
+      "scoreUnchanged": true,
+      "captures": {
+        "apk": {
+          "score": {
+            "screenshotPx": [
+              720,
+              1280
+            ],
+            "pngSha256": "5c544b9eaff34251b1e595677c954671ebb7136b0c7a4cda61bf1579d90e2929",
+            "xmlSha256": "247002f068fc251808dd22414aa54d7817652370715faedd3e9cdc11270cd0b8"
+          },
+          "history": {
+            "screenshotPx": [
+              720,
+              1280
+            ],
+            "pngSha256": "b1623ab9f5009e8ab228452d2bb928a9e7f21e06e1b862c0df48b7303dacb1d9",
+            "xmlSha256": "0c92657dd4fa99938ddc10437e3dbb47eeb1d086474dde7d52bd3d8133139068"
+          }
+        },
+        "chrome": {
+          "score": {
+            "screenshotPx": [
+              1080,
+              1920
+            ],
+            "pngSha256": "0a219e862800008f063ac022230a4249767600f587562cbf10a9e5a385796207",
+            "xmlSha256": "b48ef1215343a58d2ab84af8e9d1de155615d253787fa589a4879759c459f4a4"
+          },
+          "history": {
+            "screenshotPx": [
+              1080,
+              1920
+            ],
+            "pngSha256": "d72b0c93572db992ae8e5af75dd1afa83f0a54f74835248048e94d4b4df376af",
+            "xmlSha256": "8e82ab86ecd2fc0ce4c7b4cb02deacd33fda3980095928c595221f4d7fc9115b"
+          },
+          "historyBeforeHorizontal": {
+            "screenshotPx": [
+              1080,
+              1920
+            ],
+            "pngSha256": "2950f3adff57d354750307a2810a36d617369b5d09bb6bb6ce1aefdc95857510",
+            "xmlSha256": "8e82ab86ecd2fc0ce4c7b4cb02deacd33fda3980095928c595221f4d7fc9115b"
+          }
+        }
+      }
+    }
+  },
+  "cleanup": {
+    "ownerRestored": true,
+    "displayRestored": true,
+    "leaseReleased": true,
+    "sha256": "558ed9cff3b07607237a045efb5b824dfba9043079d5b3307fd621045f01ee1c"
+  },
+  "report": {
+    "file": "extent-browser.html",
+    "bytes": 5445404,
+    "sha256": "5de396d40446a365e5e4fdbe7a753c1a9545c808b94067fa39f55cd334247dbf",
+    "originalInlinePngs": 10
+  }
+}
