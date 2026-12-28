@@ -3351,3 +3351,29 @@ testChanges:
       - config/atf-component-dependencies.json
       - config/atf-component-reader-seals.json
 ```
+
+## Unit qualification of replay timing fields
+
+```yaml
+testChanges:
+  - id: WHIST-REPORT-UNIT-SIX-EN
+    status: ACTIVE
+    base: c02877c0cfe5ab8eb4e96f88748d4e9b016647dc
+    expires: 2027-01-31
+    reason: Verify missing scalars and independent timing owner fields in the codec. Retain original interval replay and foreign-phase refusal through Extent and fallback.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AndroidPhaseTimingCodecTest,AndroidPhaseTraceReplayContractTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-test-android/src/test/java/atf/android/evidence/timing/AndroidPhaseTimingCodecTest.java
+      - atf-tests/src/test/java/atf/tests/contracts/AndroidPhaseTraceReplayContractTest.java
+      - config/atf-component-reader-seals.json
+  - id: WHIST-REPORT-UNIT-SIX-RO
+    status: ACTIVE
+    base: e5b31cae6ae314de6ff0de5142494c811f2f11b7
+    expires: 2027-01-31
+    reason: Verify missing scalars and independent timing owner fields in the codec. Retain original interval replay and foreign-phase refusal through Extent and fallback.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AndroidPhaseTimingCodecTest,AndroidPhaseTraceReplayContractTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-test-android/src/test/java/atf/android/evidence/timing/AndroidPhaseTimingCodecTest.java
+      - atf-tests/src/test/java/atf/tests/contracts/AndroidPhaseTraceReplayContractTest.java
+      - config/atf-component-reader-seals.json
+```
