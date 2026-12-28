@@ -13,7 +13,7 @@ Open Android and Web acceptance lives here. [Platform guides](../platform/README
 
 ## Shared card interface
 
-- **UIX01 · UIX02.** Compare anchors, rounding and card readability on the remaining native and Web layouts in Whist. The desktop Web launcher is qualified for bidding and play in the opening one-card hand and the first eight-card hand, plus one collected trick per eight-card scenario. The sample covers 3–6 seats in EN and RO. [Qualification](../../artifacts/qualification/whist-web-acceptance/README.md#standard-shared-card-layout) · [Shared display checks](../testing/components/ATF_DisplayComponents.md)
+- **UIX01 · UIX02.** Compare anchors, rounding and card readability on the remaining native and Web layouts in Whist. Desktop Web covers bidding and play in the opening one-card hand and the first eight-card hand at 3–6 seats, plus one collected trick per eight-card scenario. At four seats, it also covers keyboard bidding and play through one collected trick in the first four-card hand. The samples cover EN and RO. [Qualification](../../artifacts/qualification/whist-web-acceptance/README.md#standard-shared-card-layout) · [Shared display checks](../testing/components/ATF_DisplayComponents.md)
 - **Shared AutoGame control.** In Whist, check touch targets and spacing on compact APKs and with enlarged text in both languages. [Header contract](../../whist-lab-app/atf-card-table-ui/README.md#table-header)
 
 [Library contract](../../whist-lab-app/atf-card-table-ui/README.md) · [Display matrix](../testing/components/ATF_DisplayComponents.md) · [Web package qualification](../../atf-ui-browser/README.md#package-for-adapters)
