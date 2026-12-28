@@ -127,3 +127,18 @@ APK-ul semnat Whist 0.35.2 a reluat aceeași succesiune de mâini jucate legal l
 | Redeschidere și încheiere | Redeschiderea a păstrat salvarea. Jucarea ultimei cărți a adăugat o singură dată rândul 24, iar istoricul a afișat toate cele patru totaluri finale. |
 
 [Recipisa compactă a probei în română cu identitățile PNG și XML](evidence/four-seat-native-history-ro-0.35.2.json)
+
+<a id="four-seat-standard-history-matrix"></a>
+
+### Matricea limbilor și a seriilor la patru locuri, cu text normal
+
+APK-ul semnat Whist 0.35.2 a rulat pe Android API 28, în portret, la 1080×1920, 440 dpi și text 100%.
+
+| Limbă | Serii ±5 | Serii ±10 |
+| --- | --- | --- |
+| EN (B și P) | [EN ±5](#four-seat-current-native-history) | [EN ±10](evidence/four-seat-native-history-matrix-0.35.2.json) |
+| RO (L și P) | [RO ±5](evidence/four-seat-native-history-matrix-0.35.2.json) | [RO ±10](#four-seat-romanian-native-history) |
+
+- Cele două probe noi au verificat licitațiile și totalurile pentru 104 grupuri de celule în 14 perechi PNG și XML sincronizate.
+- Mâna 9 a păstrat toate cele patru laturi ale contururilor și tăietura vizibilă pe licitația de zero ratată. După penalizare, totalul a rămas pozitiv, 10 la RO ±5 și 5 la EN ±10.
+- În ambele probe, redeschiderea a păstrat cele 23 de mâini încheiate, iar mâna 24 a fost adăugată o singură dată.

@@ -1,0 +1,638 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "verifiedLocalCatalogCommit": "b391098a96bcd942ea433d2e8fb563f673f652b9",
+  "apkReleaseSourceCommit": "bb91d89db01ca3b3e6708f496912703de0c53a11",
+  "display": {
+    "androidApi": 28,
+    "width": 1080,
+    "height": 1920,
+    "densityDpi": 440,
+    "fontScale": 1,
+    "seats": 4,
+    "locales": [
+      "en",
+      "ro"
+    ]
+  },
+  "apkVersion": "0.35.2",
+  "apkSha256": "ed33496838e7656e2310c58ad29885573a51dd0baf752a04ef378166dd9e8dca",
+  "fixtureSeed": 1557571963001597,
+  "fixtureMethod": "Engine plays a legal non-ranked match; independent arithmetic checks all 24 rows before Android admission.",
+  "contract": "Actual signed APK history via resume, the localized game menu and history dialog, reopening, the final card and the settled history.",
+  "rowPair": "[B or L bid, P cumulative total], in seat order; null is an unsettled total",
+  "evidence": "Each named PNG+XML pair was bracketed on the same window and unchanged checkpoint. Original captures are stored in the local RAG evidence under the indicated case root.",
+  "fixtureGenerationReceiptSha256": "65010e3009d32fa463feee26442ceb5d5114e8b193a5042f5966c9e81cd0a175",
+  "runs": [
+    {
+      "locale": "ro",
+      "stake": 5,
+      "captions": {
+        "title": "Istoricul scorului",
+        "close": "Închide",
+        "cards": "Cărți",
+        "bid": "L",
+        "points": "P"
+      },
+      "matchId": "native-history-r9-5-1557571963001597",
+      "proofReference": "case-ro-five",
+      "reopenedLedgerMatches": true,
+      "ownerRestored": true,
+      "isolatedUserRemoved": true,
+      "settlement": {
+        "rowsBefore": 23,
+        "rowsAfter": 24,
+        "earlierRowsEqual": true,
+        "matchesIndependentOracle": true
+      },
+      "receiptSha256": "339190811092fd1994c9266d2f1652ed9e2e39a7c00f71224452350c596fa23f",
+      "apkInstallReceiptSha256": "8ffea04a7e6668e2ed363ea80e5eec153b9bdbad4f0fb6b2a191cd36e5ab4140",
+      "probeSha256": "3dac37fce12331e762801279fd205d7ea45b4461eb019a64bfd3d17fa5c67db1",
+      "cleanupSha256": "30ba7e1dc170aa909af453d35cb2fdfe0af39eec6b0988c42ef0addbbb43e92f",
+      "scenarioSha256": "748815c6f17f75b29442808fe371c1f992f8a46ff4704b4fd00139a3d7fe2950",
+      "dataResetSha256": "150071ec4097cabb02c81f8d6271ccc67eb60700241a6007cbba77088244df4b",
+      "activeFixtureSha256": "8b3c96120a23f9e2f1e91c504ed5b3ea4dc2f1b86dc7338cd908c3d264b07408",
+      "oracleSha256": "028cf68ce1d6d97ed109548e977e170f37fff80363c2dace04fdf5a91bfd834d",
+      "seats": [
+        "Probe",
+        "Teo",
+        "Vlad",
+        "Eva"
+      ],
+      "firstHand": [
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          -1
+        ]
+      ],
+      "liveLastHand": [
+        [
+          0,
+          null
+        ],
+        [
+          1,
+          null
+        ],
+        [
+          0,
+          null
+        ],
+        [
+          1,
+          null
+        ]
+      ],
+      "settledLastHand": [
+        [
+          0,
+          109
+        ],
+        [
+          1,
+          159
+        ],
+        [
+          0,
+          161
+        ],
+        [
+          1,
+          -15
+        ]
+      ],
+      "cumulativeZero": {
+        "hand": 14,
+        "seat": 3,
+        "bid": 3,
+        "total": 0,
+        "series": -5,
+        "missed": true
+      },
+      "negativeTotal": {
+        "hand": 1,
+        "seat": 3,
+        "bid": 1,
+        "total": -1,
+        "series": 0,
+        "missed": true
+      },
+      "positiveTotalPenalty": {
+        "hand": 9,
+        "seat": 0,
+        "bid": 0,
+        "total": 10,
+        "series": -5,
+        "missed": true
+      },
+      "zeroBidsAtSeriesHand": [
+        {
+          "hand": 9,
+          "seat": 0,
+          "bid": 0,
+          "total": 10,
+          "series": -5,
+          "missed": true
+        },
+        {
+          "hand": 9,
+          "seat": 2,
+          "bid": 0,
+          "total": 53,
+          "series": 5,
+          "missed": false
+        }
+      ],
+      "seriesAtHandNine": [
+        {
+          "hand": 9,
+          "seat": 0,
+          "bid": 0,
+          "total": 10,
+          "series": -5,
+          "missed": true
+        },
+        {
+          "hand": 9,
+          "seat": 1,
+          "bid": 2,
+          "total": 58,
+          "series": 5,
+          "missed": false
+        },
+        {
+          "hand": 9,
+          "seat": 2,
+          "bid": 0,
+          "total": 53,
+          "series": 5,
+          "missed": false
+        },
+        {
+          "hand": 9,
+          "seat": 3,
+          "bid": 3,
+          "total": 32,
+          "series": 5,
+          "missed": false
+        }
+      ],
+      "separatorsWidthPx": 6,
+      "raster": {
+        "matchedSeatCells": 52,
+        "handNineFrames": [
+          {
+            "seat": 0,
+            "horizontalInkRows": 6,
+            "verticalSidePixels": [
+              70,
+              70
+            ]
+          },
+          {
+            "seat": 1,
+            "horizontalInkRows": 6,
+            "verticalSidePixels": [
+              70,
+              70
+            ]
+          },
+          {
+            "seat": 2,
+            "horizontalInkRows": 6,
+            "verticalSidePixels": [
+              70,
+              70
+            ]
+          },
+          {
+            "seat": 3,
+            "horizontalInkRows": 6,
+            "verticalSidePixels": [
+              70,
+              70
+            ]
+          }
+        ],
+        "scrolledRightEdge": [
+          [
+            {
+              "hand": 14,
+              "seat": 3,
+              "rightEdgeInkPixels": 70,
+              "scrollbarTint": {
+                "fromX": 977,
+                "multiplier": 0.7306650461014281
+              }
+            }
+          ],
+          [
+            {
+              "hand": 14,
+              "seat": 3,
+              "rightEdgeInkPixels": 70,
+              "scrollbarTint": {
+                "fromX": 977,
+                "multiplier": 0.7430977370201193
+              }
+            }
+          ]
+        ]
+      },
+      "originalCaptures": {
+        "first": [
+          {
+            "hands": [
+              1,
+              8,
+              9,
+              10
+            ],
+            "pngSha256": "4d238b270ba18927f1c1f56c3fac5e0116412d62dabddba26792f38930da26f6",
+            "xmlSha256": "833fe194f33064bc8476b554c3bce03ac9d43cc1d16b64838df0ed79337967c9",
+            "windowId": 1317,
+            "checkpointSha256": "479cd9c554eedf0edbd81710b8077832c1f21fb54c8b57e2f68618e80c0f06c5"
+          },
+          {
+            "hands": [
+              14
+            ],
+            "pngSha256": "e820d2e88d589d93769c6b9b71a8d3160acd96aec56100f1c8ddeb21c9be66be",
+            "xmlSha256": "239011b9d377a4419fdddabd5d4ae1dca150dd110aea3f5488e2509577ad8d4a",
+            "windowId": 1317,
+            "checkpointSha256": "479cd9c554eedf0edbd81710b8077832c1f21fb54c8b57e2f68618e80c0f06c5"
+          },
+          {
+            "hands": [
+              24
+            ],
+            "pngSha256": "5c2470af5fa1e5cc743fd9e831a2a444727a0bd045448c273c0d53736571cda9",
+            "xmlSha256": "3eb42c50ce53cfa4395985df229519b564071447574dbb0d674f7f394f9f65aa",
+            "windowId": 1317,
+            "checkpointSha256": "479cd9c554eedf0edbd81710b8077832c1f21fb54c8b57e2f68618e80c0f06c5"
+          }
+        ],
+        "reopened": [
+          {
+            "hands": [
+              1,
+              8,
+              9,
+              10
+            ],
+            "pngSha256": "29459c8a735dd0a6e5ec2ff51a24f44060d8f1f33283db7edfde829e61b4003f",
+            "xmlSha256": "f4ed9ff8c30e482f20452df7b6873ff6f276552bd1c03bff56ac68d3dc75d472",
+            "windowId": 1319,
+            "checkpointSha256": "479cd9c554eedf0edbd81710b8077832c1f21fb54c8b57e2f68618e80c0f06c5"
+          },
+          {
+            "hands": [
+              14
+            ],
+            "pngSha256": "d37e7906358dff98f2ba5b63aa8a4b723d8bb5628c3047cc857164716ededf6e",
+            "xmlSha256": "dabe5d7f22bd6d01fedcb6525ff413afdc63480b62e7985887bb000141a900b2",
+            "windowId": 1319,
+            "checkpointSha256": "479cd9c554eedf0edbd81710b8077832c1f21fb54c8b57e2f68618e80c0f06c5"
+          },
+          {
+            "hands": [
+              24
+            ],
+            "pngSha256": "24d49da164416e4794077cc273f67da718ccf9484ee06d669bdcee8b71cef640",
+            "xmlSha256": "d17b6d1412b6e2d9ab68b36f702b74ab710f276e916e11f0aa86f84c36f0859a",
+            "windowId": 1319,
+            "checkpointSha256": "479cd9c554eedf0edbd81710b8077832c1f21fb54c8b57e2f68618e80c0f06c5"
+          }
+        ],
+        "settled": [
+          {
+            "hands": [
+              24
+            ],
+            "pngSha256": "eb204c1e05e0570d27049494a2cf8d968ad6cb5193b30d9bb9145f40d0ec49d1",
+            "xmlSha256": "691f10b4bdfbe3fb909901f40b446e1eaf801f089cf0b44ce187a3371ccbd219",
+            "windowId": 1320,
+            "checkpointSha256": "0a34ea06fcb49b3af9a0b0af4b7729432afd0270662552f29299dc47479613c6"
+          }
+        ]
+      }
+    },
+    {
+      "locale": "en",
+      "stake": 10,
+      "captions": {
+        "title": "Score history",
+        "close": "Close",
+        "cards": "Cards",
+        "bid": "B",
+        "points": "P"
+      },
+      "matchId": "native-history-r9-10-1557571963001597",
+      "proofReference": "case-en-ten",
+      "reopenedLedgerMatches": true,
+      "ownerRestored": true,
+      "isolatedUserRemoved": true,
+      "settlement": {
+        "rowsBefore": 23,
+        "rowsAfter": 24,
+        "earlierRowsEqual": true,
+        "matchesIndependentOracle": true
+      },
+      "receiptSha256": "97e0c1b01638193f73a0c639c8e23a24aa6905e296347e66e7fd95ab0ac330d9",
+      "apkInstallReceiptSha256": "8ffea04a7e6668e2ed363ea80e5eec153b9bdbad4f0fb6b2a191cd36e5ab4140",
+      "probeSha256": "3dac37fce12331e762801279fd205d7ea45b4461eb019a64bfd3d17fa5c67db1",
+      "cleanupSha256": "30ba7e1dc170aa909af453d35cb2fdfe0af39eec6b0988c42ef0addbbb43e92f",
+      "scenarioSha256": "a00b23c2f69da9cca0d289d569697e1fec72f0178ec81c81200bc231065d47b1",
+      "dataResetSha256": "150071ec4097cabb02c81f8d6271ccc67eb60700241a6007cbba77088244df4b",
+      "activeFixtureSha256": "8a72adc5c3a51bdb3d07437c7718bd7d4de3e5c10d8667c70dac5bff18291464",
+      "oracleSha256": "523adae3ae826e474a629b0988148bef550ef7c397ee0aa39925bb8301904fe1",
+      "seats": [
+        "Probe",
+        "Teo",
+        "Vlad",
+        "Eva"
+      ],
+      "firstHand": [
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          -1
+        ]
+      ],
+      "liveLastHand": [
+        [
+          0,
+          null
+        ],
+        [
+          1,
+          null
+        ],
+        [
+          0,
+          null
+        ],
+        [
+          1,
+          null
+        ]
+      ],
+      "settledLastHand": [
+        [
+          0,
+          114
+        ],
+        [
+          1,
+          174
+        ],
+        [
+          0,
+          176
+        ],
+        [
+          1,
+          -20
+        ]
+      ],
+      "cumulativeZero": {
+        "hand": 14,
+        "seat": 3,
+        "bid": 3,
+        "total": 0,
+        "series": -10,
+        "missed": true
+      },
+      "negativeTotal": {
+        "hand": 1,
+        "seat": 3,
+        "bid": 1,
+        "total": -1,
+        "series": 0,
+        "missed": true
+      },
+      "positiveTotalPenalty": {
+        "hand": 9,
+        "seat": 0,
+        "bid": 0,
+        "total": 5,
+        "series": -10,
+        "missed": true
+      },
+      "zeroBidsAtSeriesHand": [
+        {
+          "hand": 9,
+          "seat": 0,
+          "bid": 0,
+          "total": 5,
+          "series": -10,
+          "missed": true
+        },
+        {
+          "hand": 9,
+          "seat": 2,
+          "bid": 0,
+          "total": 58,
+          "series": 10,
+          "missed": false
+        }
+      ],
+      "seriesAtHandNine": [
+        {
+          "hand": 9,
+          "seat": 0,
+          "bid": 0,
+          "total": 5,
+          "series": -10,
+          "missed": true
+        },
+        {
+          "hand": 9,
+          "seat": 1,
+          "bid": 2,
+          "total": 63,
+          "series": 10,
+          "missed": false
+        },
+        {
+          "hand": 9,
+          "seat": 2,
+          "bid": 0,
+          "total": 58,
+          "series": 10,
+          "missed": false
+        },
+        {
+          "hand": 9,
+          "seat": 3,
+          "bid": 3,
+          "total": 37,
+          "series": 10,
+          "missed": false
+        }
+      ],
+      "separatorsWidthPx": 6,
+      "raster": {
+        "matchedSeatCells": 52,
+        "handNineFrames": [
+          {
+            "seat": 0,
+            "horizontalInkRows": 6,
+            "verticalSidePixels": [
+              70,
+              70
+            ]
+          },
+          {
+            "seat": 1,
+            "horizontalInkRows": 6,
+            "verticalSidePixels": [
+              70,
+              70
+            ]
+          },
+          {
+            "seat": 2,
+            "horizontalInkRows": 6,
+            "verticalSidePixels": [
+              70,
+              70
+            ]
+          },
+          {
+            "seat": 3,
+            "horizontalInkRows": 6,
+            "verticalSidePixels": [
+              70,
+              70
+            ]
+          }
+        ],
+        "scrolledRightEdge": [
+          [
+            {
+              "hand": 14,
+              "seat": 3,
+              "rightEdgeInkPixels": 70,
+              "scrollbarTint": {
+                "fromX": 977,
+                "multiplier": 0.7320481719658818
+              }
+            }
+          ],
+          [
+            {
+              "hand": 14,
+              "seat": 3,
+              "rightEdgeInkPixels": 70,
+              "scrollbarTint": {
+                "fromX": 977,
+                "multiplier": 0.7279039416596514
+              }
+            }
+          ]
+        ]
+      },
+      "originalCaptures": {
+        "first": [
+          {
+            "hands": [
+              1,
+              8,
+              9,
+              10
+            ],
+            "pngSha256": "fbe6962c408a91b6bbb91f05f52ee7173a3d923736baab597572e133b8383532",
+            "xmlSha256": "8a416f7494da51c7779ae35300e3f63c03aabd6cc25d12a5fc0fdd9abade574f",
+            "windowId": 1331,
+            "checkpointSha256": "892483fdb5e15b5845e4767fad9e0f74e3902418e022c8d6c8d4ecb943da0b66"
+          },
+          {
+            "hands": [
+              14
+            ],
+            "pngSha256": "8946e1f017f0d42fdab29d829fa36c51e90275f57b97d412b2847e36600cef52",
+            "xmlSha256": "94a8ff314e93e0a81fd97c1eedd17e4de4b3fad52a4058e6c6e3e93fa14ca4fa",
+            "windowId": 1331,
+            "checkpointSha256": "892483fdb5e15b5845e4767fad9e0f74e3902418e022c8d6c8d4ecb943da0b66"
+          },
+          {
+            "hands": [
+              24
+            ],
+            "pngSha256": "8651d3cb44674d5d7b46f05c0ad9ff002e6bd1e58f956afcc71daef9073e9d0d",
+            "xmlSha256": "80dd820de4ba5accccd4c552655d59aee796dc55d97f8ca3d2ea20f41e4731f3",
+            "windowId": 1331,
+            "checkpointSha256": "892483fdb5e15b5845e4767fad9e0f74e3902418e022c8d6c8d4ecb943da0b66"
+          }
+        ],
+        "reopened": [
+          {
+            "hands": [
+              1,
+              8,
+              9,
+              10
+            ],
+            "pngSha256": "d113ed86b5c217c71859e780f6263b19ac3c71b1609aa5037435e82bf9c41787",
+            "xmlSha256": "238149482e9950ab864f2f2aa02f6d5146c7d89ea5eac75bef5939d2969a1e4a",
+            "windowId": 1333,
+            "checkpointSha256": "892483fdb5e15b5845e4767fad9e0f74e3902418e022c8d6c8d4ecb943da0b66"
+          },
+          {
+            "hands": [
+              14
+            ],
+            "pngSha256": "ad34efa5a454be0022871d7ab952f3321bae55e48af24fc2d3cb89d94e4f676a",
+            "xmlSha256": "8902f78c752e516768c62c681655650639296066292ceabcd95d614c20ccb92f",
+            "windowId": 1333,
+            "checkpointSha256": "892483fdb5e15b5845e4767fad9e0f74e3902418e022c8d6c8d4ecb943da0b66"
+          },
+          {
+            "hands": [
+              24
+            ],
+            "pngSha256": "5df38b4e3156c64848f2c3e06c52efdab1ea5dafdaa74fe1aa33a0601ce2c7b7",
+            "xmlSha256": "db67c8c2127e0c34148b9a2b08d00f45dc1111479e9c5064d63d3a547d80b5b5",
+            "windowId": 1333,
+            "checkpointSha256": "892483fdb5e15b5845e4767fad9e0f74e3902418e022c8d6c8d4ecb943da0b66"
+          }
+        ],
+        "settled": [
+          {
+            "hands": [
+              24
+            ],
+            "pngSha256": "528d3b1b534aabaedf0a9fde1e5f6f048fc412f7666fb17056caa4d6c4a2bca7",
+            "xmlSha256": "fd2aa01f625cba8a27e1b16e2e172231a47b525651eb80e3d2c4b52eaaae25ec",
+            "windowId": 1334,
+            "checkpointSha256": "d095580c4767dc5cb59c4c1311b08dcfbee25bf544fe117bfbc4fad71b3a51c0"
+          }
+        ]
+      }
+    }
+  ]
+}

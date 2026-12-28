@@ -14,12 +14,12 @@ Califică istoricul și schimbările de interfață pe APK-ul instalat, cu preco
 
 Folosește [contractul istoricului de scor](../game/ATF_ScoreHistory.md#compatibilitate-și-ui) pentru a stabili valorile și marcajele așteptate. Califică observațiile următoare pe APK-ul instalat. [Dovezile de istoric păstrate](../game/ATF_ScoreHistory.md#verificarea-mecanismului)
 
-Pe Whist 0.35.2 sunt calificate la patru locuri și text normal [proba EN cu serii ±5](../../artifacts/qualification/android-full-history-resume/README.md#four-seat-current-native-history) și [proba RO cu serii ±10](../../artifacts/qualification/android-full-history-resume/README.md#four-seat-romanian-native-history). Ambele acoperă licitațiile și totalurile primei și ultimei mâini, licitațiile de zero ratate și îndeplinite și separatoarele de șase pixeli.
+Pe Whist 0.35.2, [matricea la patru locuri](../../artifacts/qualification/android-full-history-resume/README.md#four-seat-standard-history-matrix) acoperă EN și RO la text normal, cu serii ±5 și ±10. Fiecare probă verifică licitațiile și totalurile primei și ultimei mâini, licitațiile de zero ratate și îndeplinite și separatoarele de șase pixeli.
 
 | Suprafață | Criteriu de închidere |
 |---|---|
 | Două coloane | Compară licitațiile și totalurile primei și ultimei mâini la celelalte numere de locuri și la text mărit. Include punctaje cumulate zero și negative. |
-| Dreptunghi de serie | Verifică la patru locuri RO ±5 și EN ±10, apoi celelalte profiluri vizate. Include o penalizare cu total pozitiv și verifică dacă fiecare contur rămâne în celula de puncte care primește ajustarea. |
+| Dreptunghi de serie | Verifică contururile de bonus și penalizare la celelalte numere de locuri și la text mărit. Include o penalizare cu total pozitiv și verifică dacă fiecare contur rămâne în celula de puncte care primește ajustarea. |
 | Randare | Păstrează rasterul original de pe APK și verifică toate cele patru laturi, lizibilitatea cifrelor și a semnului, precum și spațiul până la contur fără suprapuneri, inclusiv la text mărit. |
 | Tăietura și marcajele de scor | Extinde [probele calificate](../game/ATF_ScoreHistory.md#verificarea-mecanismului) la text mărit și la numerele de locuri rămase. Compară licitațiile ratate și îndeplinite, inclusiv la zero, în rasterul Android original. Verifică cifra și tăietura, apoi asociază fiecare marcaj cu mâna și locul după redeschidere. |
 | Separatoare | Compară pixelii Android de la antet la rânduri cu [contractul de afișare](../testing/reporting/ATF_Display.md#antet-și-afișarea-scorului) pentru aliniere și o singură rotunjire la pixeli. |
