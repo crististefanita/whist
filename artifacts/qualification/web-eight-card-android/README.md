@@ -17,3 +17,17 @@ Viewport-ul util a măsurat 392,73 × 626,18 dp în APK și 393,09 × 571,27 px 
 
 - [Recipisa de calificare](evidence/qualification.json)
 - [Prezentarea Browser](../../../docs/platform/ATF_BrowserPresentation.md)
+
+<a id="eight-card-0352-retest"></a>
+
+## Retestare cu Whist 0.35.2
+
+APK-ul semnat și Chrome 101 au deschis aceeași stare de joc la patru locuri pe un singur Android la profil normal. Cele opt cărți au fost vizibile la licitare și la joc în EN și RO.
+
+| Pas | Rezultat în ambii clienți |
+| --- | --- |
+| Deschiderea mâinii 11 | Clienții au restaurat aceleași opt cărți și același istoric al scorului. |
+| Confirmarea licitației 0 | Locul 0 a înregistrat licitația și a păstrat cele opt cărți. |
+| Jocul cărții 7♣ | Cartea a fost depusă o singură dată. Următorul tur al jucătorului a afișat șapte cărți și aceeași stare de joc. |
+
+- [Recipisa retestării](evidence/eight-card-0352.json) identifică APK-ul, browserul, JAR-ul și capturile originale PNG și XML. Auditul păstrează în Extent toate cele 12 capturi originale inline.
