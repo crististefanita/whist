@@ -38,7 +38,7 @@ Open Android and Web acceptance lives here. [Platform guides](../platform/README
 
 The standard desktop Web reference covers setup selection roles, scoring rules and score values at four seats in EN and RO. [Desktop qualification](../../artifacts/qualification/whist-web-acceptance/README.md#desktop-score-text-roles)
 
-The signed Whist 0.35.2 APK and Chrome 101 agree on the score sheet at four seats in EN and RO on the same standard Android profile. Both open score history and report the same bids and totals for hand 24. In Chrome 101, make the final row and Close reachable by touch at the standard profile. [Paired qualification](../../artifacts/qualification/web-android-normal-diagnostics/README.md#paired-score-sheet-and-history)
+The signed Whist 0.35.2 APK and Chrome 101 agree on the score sheet at four seats in EN and RO on the same standard Android profile. Both open score history and report the same bids and totals for hand 24. After the viewport fix, touch scrolling reveals the final row in Chrome 101 and Close returns to the same score sheet. [Paired qualification](../../artifacts/qualification/web-android-normal-diagnostics/README.md#paired-score-sheet-and-history)
 
 | Surface | Required observation |
 |---|---|

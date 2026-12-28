@@ -36,4 +36,6 @@ flowchart LR
 
 In Chrome, the final row was at 591–619 CSS px and Close at 684–724 CSS px in a 571 CSS px viewport. No ancestor offered vertical scrolling. Escape returned to the score sheet in both languages and preserved the final checkpoint.
 
+With the viewport fix, touch scrolling reached hand 24 and Close returned to the same score in EN and RO. Chrome 101 used the measured frame height to keep the reader inside the viewport. [Touch retest](evidence/score-history-chrome101-fix.json)
+
 The PNG and XML captures are bracketed by stable game or render observations. Chrome used the local JVM with the shared JAR through the ADB route. The receipt pins the inputs, builds and capture hashes. [Score and history receipt](evidence/score-history.json)
