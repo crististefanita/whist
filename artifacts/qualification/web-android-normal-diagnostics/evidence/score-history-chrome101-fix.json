@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "baselineReceiptSha256": "073cb759f8d1a54b36599eca4c2a73b7f6ccfd71dd9d122f3831938d2667e77a",
+  "scope": "WEB-16, normal portrait, Chrome 101 touch scrolling to hand 24 and dismissal",
+  "environment": {
+    "androidApi": 28,
+    "display": "1080x1920@440",
+    "fontScale": 1,
+    "bootId": "7f77ed14-657a-4a30-ab84-749ae8c410a2",
+    "chromeBaseApkSha256": "619decf444afdd20804deff95c60af8928e1ce0c62523ca04bd2a76756958a7f",
+    "sharedJar": {
+      "name": "json-20240205.jar",
+      "sha256": "e89df61466f0807f8a86db0e8805a837e59462c8ca47c67786e432133c490aca"
+    },
+    "transport": "Chrome DevTools HTTP forwarding to the same JVM host"
+  },
+  "candidate": {
+    "candidateCommit": "d2ae757c861b690b0bd59890183ea2d5b4b5c693",
+    "cssPath": "atf-ui-browser/src/main/web/table.css",
+    "cssBlob": "3d43f47740cf38499b596feefaecdcefbe869320",
+    "cssSha256": "d565a1bfbc3336088d62828d746b59de38db0f77df5fe1f7502651c56bffc3a1"
+  },
+  "fixtureSha256": "8a72adc5c3a51bdb3d07437c7718bd7d4de3e5c10d8667c70dac5bff18291464",
+  "scoreTotals": [
+    114,
+    174,
+    176,
+    -20
+  ],
+  "cleanup": {
+    "ownerRuntimeAndInventoryIdentical": true,
+    "leaseReleased": true,
+    "receiptSha256": "8b31bc73737f088331cad5e9c4125dd3d36f09dee11b116d285ec22928d1ff03"
+  },
+  "cases": {
+    "en": {
+      "viewportCss": {
+        "width": 393,
+        "height": 571
+      },
+      "dialogMaxHeightCss": "571.273px",
+      "scrollTopCss": {
+        "before": 0,
+        "after": 331.2727355957031,
+        "maximum": 332
+      },
+      "lastRowCss": {
+        "top": 425.2102355957031,
+        "bottom": 453.0965995788574
+      },
+      "closeCss": {
+        "top": 518.5,
+        "bottom": 558.5
+      },
+      "closedByTouch": true,
+      "scoreUnchanged": true,
+      "scorePngSha256": "501f6387952709c478bd826ee12b327e22e1b510f34f1ff93b76c9f8e07cf27c",
+      "scoreXmlSha256": "ba58eeda07409eb37a570ba5a2e5c22c485000d5d20c98a3d56fdd38f096f0f5",
+      "historyPngSha256": "2684803dd4a5c582b108f649ceb20907966924f38a98da3a9272528fb870bafa",
+      "historyXmlSha256": "8bb6cba8b697df5122439189e057f4a91006a1d60bc85b067ef5373d41cd3abe",
+      "cssResponseSha256": "d565a1bfbc3336088d62828d746b59de38db0f77df5fe1f7502651c56bffc3a1"
+    },
+    "ro": {
+      "viewportCss": {
+        "width": 393,
+        "height": 571
+      },
+      "dialogMaxHeightCss": "571.273px",
+      "scrollTopCss": {
+        "before": 0,
+        "after": 331.2727355957031,
+        "maximum": 332
+      },
+      "lastRowCss": {
+        "top": 425.2102355957031,
+        "bottom": 453.0965995788574
+      },
+      "closeCss": {
+        "top": 518.5,
+        "bottom": 558.5
+      },
+      "closedByTouch": true,
+      "scoreUnchanged": true,
+      "scorePngSha256": "5e9b97db8d44eb8aff85906499c33bbca72e189f824fd912a1f3bd933e2593e1",
+      "scoreXmlSha256": "b3efeebb71375a78c9dd84125c7d97b7362069d7adf160ab2c59345b0c35d5f5",
+      "historyPngSha256": "47cf33ca3375a5299936224e60f01d9a1b24987f58d278936df0a3fdbaf4c70b",
+      "historyXmlSha256": "16db2c794b9f8bb77ab70bdfa62c6f5b0ed0401544c926ca006de47a4b1f327d",
+      "cssResponseSha256": "d565a1bfbc3336088d62828d746b59de38db0f77df5fe1f7502651c56bffc3a1"
+    }
+  }
+}

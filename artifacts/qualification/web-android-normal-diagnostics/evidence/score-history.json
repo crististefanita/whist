@@ -1,0 +1,263 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SCOPED",
+  "scope": "WEB-16, normal portrait, four-seat score sheet and entry to hand-24 score history",
+  "profile": {
+    "androidApi": 28,
+    "display": "1080x1920@440",
+    "fontScale": 1,
+    "bootId": "7f77ed14-657a-4a30-ab84-749ae8c410a2",
+    "isolatedTestUser": 32
+  },
+  "apk": {
+    "version": "0.35.2",
+    "sha256": "ed33496838e7656e2310c58ad29885573a51dd0baf752a04ef378166dd9e8dca",
+    "releaseSourceCommit": "bb91d89db01ca3b3e6708f496912703de0c53a11",
+    "probeSha256": "25e07c05c881f78e9b3cead64601dcd068a75bcb03c80272193977f260b21c5d"
+  },
+  "chrome": {
+    "version": "Chrome/101.0.4951.61",
+    "baseApkSha256": "619decf444afdd20804deff95c60af8928e1ce0c62523ca04bd2a76756958a7f",
+    "packageInventorySha256": "2aa497eca1d5b107d044f0bc17ab671b69caff8f1199d87ed2b92897916bd94c",
+    "transport": "Chrome DevTools HTTP forwarding to the same JVM host"
+  },
+  "runtime": {
+    "evaluatedSourceCommit": "57e9eef9ee2b3b8c33125069c5930ac5d6116174",
+    "compiledAt": "39f507f2d4a76d1da5e1eb80663d71de73c158ce",
+    "identicalRuntimeSourceInputs": true,
+    "classManifestSha256": "f5ba9a34bbb316842bb83ef1f434196e323c032eb87838df5621cf5ab4a491d1",
+    "sharedJar": {
+      "name": "json-20240205.jar",
+      "sha256": "e89df61466f0807f8a86db0e8805a837e59462c8ca47c67786e432133c490aca"
+    }
+  },
+  "input": {
+    "playingSha256": "8a72adc5c3a51bdb3d07437c7718bd7d4de3e5c10d8667c70dac5bff18291464",
+    "scoredSha256": "f0ff4e9b75143ae58b4025bbf7d64b018b113a1cf9be3f2d1360ea52cefef4e3",
+    "oracleSha256": "523adae3ae826e474a629b0988148bef550ef7c397ee0aa39925bb8301904fe1",
+    "matchId": "native-history-r9-10-1557571963001597",
+    "hand": 24,
+    "lastCard": {
+      "rank": 9,
+      "suit": "HEARTS"
+    }
+  },
+  "scoreColumns": [
+    "player",
+    "bid",
+    "tricks",
+    "handPoints",
+    "total"
+  ],
+  "rows": [
+    [
+      "Probe",
+      0,
+      0,
+      5,
+      114
+    ],
+    [
+      "Teo",
+      1,
+      1,
+      6,
+      174
+    ],
+    [
+      "Vlad",
+      0,
+      0,
+      5,
+      176
+    ],
+    [
+      "Eva",
+      1,
+      0,
+      -1,
+      -20
+    ]
+  ],
+  "history": {
+    "ledgerRows": 24,
+    "outcome": "both renderers preserved the final checkpoint"
+  },
+  "cleanup": {
+    "ownerRuntimeAndInventoryIdentical": true,
+    "leaseReleased": true,
+    "receiptSha256": "a24205e897cc1d87a9d82f9117aca3b639deeec686eaf9b0e3ae279b0a0d71c1"
+  },
+  "cases": {
+    "en": {
+      "apk": {
+        "viewportPx": [
+          0,
+          66,
+          1080,
+          1788
+        ],
+        "scoreHeaders": [
+          "Player",
+          "Bid",
+          "Won",
+          "Hand",
+          "Total"
+        ],
+        "scoreTextSp": {
+          "title": 25,
+          "headers": 11,
+          "values": 13
+        },
+        "scoreColumnsFullyVisible": true,
+        "lastHistoryValuesFullyVisible": true,
+        "score": {
+          "pngSha256": "07e2106bfcaa13cc2027569668a7b9085221933e1ba0626e0ffee76ed9b12f12",
+          "xmlSha256": "3fd26afaa29c757e19266fe5bb168584aa1d7ab60360bd0a350908d6a924eb45",
+          "bracketMs": 1091
+        },
+        "history": {
+          "pngSha256": "36bfe64ec0ff99befc2328880f062b179fbbb9e22107d514dd552c3acc96d6a6",
+          "xmlSha256": "47e71c9c6c52f3588cff8184cb59e478939e28032b1475d7f0bab28bc54e4570",
+          "bracketMs": 256
+        }
+      },
+      "chrome": {
+        "viewportCss": {
+          "width": 393,
+          "height": 571,
+          "dpr": 2.75,
+          "scale": 1,
+          "widthCss": 393.0909118652344,
+          "heightCss": 571.272705078125
+        },
+        "scoreHeaders": [
+          "Player",
+          "Bid",
+          "Won",
+          "Hand",
+          "Total"
+        ],
+        "scoreTextCssPx": {
+          "title": 25,
+          "headers": 11,
+          "values": 13
+        },
+        "scoreColumnsFullyVisible": true,
+        "lastHistoryValuesFullyVisible": false,
+        "historyOpened": true,
+        "historyTouchDismissed": false,
+        "scoreRestoredAfterHistory": true,
+        "lastHistoryRowCss": {
+          "top": 590.89208984375,
+          "bottom": 618.7784538269043,
+          "viewportHeight": 571
+        },
+        "historyScrollAfterMovingToEnd": [],
+        "historyCloseControlCss": {
+          "x": 282.42047119140625,
+          "y": 684.0966186523438,
+          "width": 69.90909576416016,
+          "height": 40,
+          "top": 684.0966186523438,
+          "right": 352.3295669555664,
+          "bottom": 724.0966186523438,
+          "left": 282.42047119140625
+        },
+        "score": {
+          "physicalPngSha256": "955fdf8df0da82f822ae3da5de84b797998a69e2351b42c949f094a43d602829",
+          "domXmlSha256": "7de5cd4adb5830312f92b6c81e60e15a064aab7b6096873a3d19864095aef13a"
+        },
+        "history": {
+          "physicalPngSha256": "8d0b905138a384637d9a992b539821ec1d72d86fb22531561dbbf6127a9419c0",
+          "domXmlSha256": "67beb3276d6259cedb2f04505e859aa3835421ab7ddb4fec3e7fa846108e7c8e"
+        }
+      }
+    },
+    "ro": {
+      "apk": {
+        "viewportPx": [
+          0,
+          66,
+          1080,
+          1788
+        ],
+        "scoreHeaders": [
+          "Jucător",
+          "Lic.",
+          "Lev.",
+          "Pct.",
+          "Total"
+        ],
+        "scoreTextSp": {
+          "title": 25,
+          "headers": 11,
+          "values": 13
+        },
+        "scoreColumnsFullyVisible": true,
+        "lastHistoryValuesFullyVisible": true,
+        "score": {
+          "pngSha256": "ba15437508afacabbe423e232e33e32afa67fc3e1f6fada67911c5235feed69d",
+          "xmlSha256": "e26603eae8407c50c0ef9057c64ed161d02bc345b008474ba3f7e63b34acb149",
+          "bracketMs": 1873
+        },
+        "history": {
+          "pngSha256": "ec5fbacfca8c208e54e20d3c0fa060710d7eaeb3ec9eecc5c65d34a2207a06a6",
+          "xmlSha256": "6ffc042c60031261a6b9a754fc90a72190747b0d382ee5edab561bbfc02103b0",
+          "bracketMs": 361
+        }
+      },
+      "chrome": {
+        "viewportCss": {
+          "width": 393,
+          "height": 571,
+          "dpr": 2.75,
+          "scale": 1,
+          "widthCss": 393.0909118652344,
+          "heightCss": 571.272705078125
+        },
+        "scoreHeaders": [
+          "Jucător",
+          "Lic.",
+          "Lev.",
+          "Pct.",
+          "Total"
+        ],
+        "scoreTextCssPx": {
+          "title": 25,
+          "headers": 11,
+          "values": 13
+        },
+        "scoreColumnsFullyVisible": true,
+        "lastHistoryValuesFullyVisible": false,
+        "historyOpened": true,
+        "historyTouchDismissed": false,
+        "scoreRestoredAfterHistory": true,
+        "lastHistoryRowCss": {
+          "top": 590.89208984375,
+          "bottom": 618.7784538269043,
+          "viewportHeight": 571
+        },
+        "historyScrollAfterMovingToEnd": [],
+        "historyCloseControlCss": {
+          "x": 270.1875,
+          "y": 684.0966186523438,
+          "width": 82.14205169677734,
+          "height": 40,
+          "top": 684.0966186523438,
+          "right": 352.32955169677734,
+          "bottom": 724.0966186523438,
+          "left": 270.1875
+        },
+        "score": {
+          "physicalPngSha256": "0e4534b73dc25145d3703b7186e83a71bcf28afb8a4c0628badd9bc4c034fcdd",
+          "domXmlSha256": "81617ded17bce5cf0db749cd3b0b7b4493fb4a4fae8b3477c2f17f62765b8792"
+        },
+        "history": {
+          "physicalPngSha256": "80a436b8c8f3dd2e8f05e7da3dc43e63f7c5bb6f76be08aaa900fa9d4f882368",
+          "domXmlSha256": "3ab06001bfb98e9108c2dd1bf614ad3b80d4e3cb90aec1a9ec6d2e7a5aaf15ab"
+        }
+      }
+    }
+  }
+}

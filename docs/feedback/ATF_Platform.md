@@ -38,6 +38,8 @@ Aici sunt criteriile de acceptanță Android și Web rămase deschise. [Ghiduril
 
 Referința Web desktop acoperă rolurile opțiunilor din configurare, regulile de punctare și valorile scorului la patru locuri, în EN și RO. [Calificare desktop](../../artifacts/qualification/whist-web-acceptance/README.md#desktop-score-text-roles)
 
+APK-ul semnat Whist 0.35.2 și Chrome 101 afișează aceeași foaie de scor la patru locuri, în EN și RO, pe același Android la profil normal. Ambele deschid istoricul scorului, iar datele mâinii 24 au aceleași licitații și totaluri. După corecția de înălțime, derularea tactilă afișează ultimul rând în Chrome 101, iar Închide revine la aceeași foaie de scor. [Calificare APK–Chrome](../../artifacts/qualification/web-android-normal-diagnostics/README.md#foaia-de-scor-și-istoricul-pe-același-android)
+
 | Suprafață | Observație cerută |
 |---|---|
 | Geometrie și text | Înregistrați limitele vizibile și intervalele de derulare pe profiluri compacte și desktop. Includeți etichetele la trei locuri și mâinile dense. Comparați dimensiunea intrinsecă a chenarelor și spațiul rezervat de APK pentru titlu și chenare. Extindeți verificarea tipografiei opțiunilor, a scării textului în dialoguri și a valorilor distincte din scor la suprafețele și profilurile pereche rămase. |
