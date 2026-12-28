@@ -3373,3 +3373,31 @@ testChanges:
       - atf-tests/src/test/java/atf/tests/contracts/AndroidPhaseTraceReplayContractTest.java
       - config/atf-component-reader-seals.json
 ```
+
+## Unit qualification of required report field groups
+
+```yaml
+testChanges:
+  - id: WHIST-REPORT-UNIT-SEVEN-EN
+    status: ACTIVE
+    base: eac489b35ede95cca6d6a3bbe37f423a2d706002
+    expires: 2027-01-31
+    reason: Exercise required field grouping and optional-budget independence in memory. Keep exact row order and the full last value in the real Extent publication with shared optional-budget counters.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=GameReportPresentationUnitTest,GameEvidenceBodiesContractTest,GameReportPublicationContractTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameReportPublicationContractTest.java
+      - config/atf-component-reader-seals.json
+  - id: WHIST-REPORT-UNIT-SEVEN-RO
+    status: ACTIVE
+    base: 93e78b72ab7047eb7aa4317be734fac517bb29c6
+    expires: 2027-01-31
+    reason: Exercise required field grouping and optional-budget independence in memory. Keep exact row order and the full last value in the real Extent publication with shared optional-budget counters.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=GameReportPresentationUnitTest,GameEvidenceBodiesContractTest,GameReportPublicationContractTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameReportPublicationContractTest.java
+      - config/atf-component-reader-seals.json
+```
