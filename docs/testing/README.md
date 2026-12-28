@@ -36,30 +36,15 @@ Pornește de la riscul pentru un contract Whist. [Strategia de testare](ATF_Test
 | Ce pot verifica despre display fără emulator? | [Componente display](components/ATF_DisplayComponents.md) |
 | Cum verific jocul, geometria și gesturile în browser? | [Componentele adaptorului și Playwright](../platform/ATF_BrowserPresentation.md#verificare) |
 | Cum refolosesc APK și Web aserțiunile fazelor pentru fiecare loc? | [Continuitatea comună a mesei](components/ATF_TableContinuity.md) |
-| Cum verific istoricul de scor în Android și Web? | [Istoricul comun de scor și dovezile arhivate](../game/ATF_ScoreHistory.md) |
+| Cum verific istoricul de scor în Android și Web? | [Contractul istoricului de scor și dovezile de pe dispozitiv](../game/ATF_ScoreHistory.md) |
 | Unde aparțin verificările pure și dovezile de componentă ale raportării? | [Calificarea raportării](execution/ATF_CollectionExecution.md#reporting-qualification) |
 | Cum auditez componentele Gradle fără raportări paralele? | [Captură și colecții Gradle](components/ATF_GradleComponents.md) |
 
-## De la proprietate la rezultat
+## Deciziile de testare
 
-[De la proprietate la rezultat](ATF_TestingStrategy.md#de-la-proprietate-la-rezultat)
-
-## Strategia comună
-
-[Strategia comună](ATF_TestingStrategy.md#strategia-comună)
-
-### Transferul verificărilor
-
-[Transferul verificărilor](ATF_TestingStrategy.md#transferul-verificărilor)
-
-## Ce înseamnă verificat
-
-[Ce înseamnă verificat](ATF_TestingStrategy.md#ce-înseamnă-verificat)
-
-## Rezultate pe versiuni
-
-[Rezultate pe versiuni](ATF_TestingStrategy.md#rezultate-pe-versiuni)
-
-## Prezentarea comună și proprietatea testelor
-
-[Prezentarea comună și proprietatea testelor](ATF_TestingStrategy.md#prezentarea-comună-și-proprietatea-testelor)
+- <a id="de-la-proprietate-la-rezultat"></a>[De la proprietate la rezultat](ATF_TestingStrategy.md#de-la-proprietate-la-rezultat)
+- <a id="strategia-comună"></a>[Strategia comună](ATF_TestingStrategy.md#strategia-comună)
+- <a id="transferul-verificărilor"></a>[Transferul verificărilor](ATF_TestingStrategy.md#transferul-verificărilor)
+- <a id="ce-înseamnă-verificat"></a>[Ce înseamnă verificat](ATF_TestingStrategy.md#ce-înseamnă-verificat)
+- <a id="rezultate-pe-versiuni"></a>[Rezultate pe versiuni](ATF_TestingStrategy.md#rezultate-pe-versiuni)
+- <a id="prezentarea-comună-și-proprietatea-testelor"></a>[Prezentarea comună și proprietatea testelor](ATF_TestingStrategy.md#prezentarea-comună-și-proprietatea-testelor)
