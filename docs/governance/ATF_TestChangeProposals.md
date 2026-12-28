@@ -3493,3 +3493,35 @@ testChanges:
       - config/atf-component-dependencies.json
       - config/atf-component-reader-seals.json
 ```
+
+## Selecția completă a dovezilor la nivel unitar
+
+```yaml
+testChanges:
+  - id: WHIST-REPORT-UNIT-ELEVEN-EN
+    status: ACTIVE
+    base: b391098a96bcd942ea433d2e8fb563f673f652b9
+    expires: 2027-01-31
+    reason: Mută selecția deterministă FULL la unitare și păstrează în componenta HTML dovezile publicate și verificarea proprietarului.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=EvidenceSelectionPolicyUnitTest,EvidenceSelectionContractTest,LearningRunReportContractTest,GameEvidenceBodiesContractTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionContractTest.java
+      - atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionPolicyUnitTest.java
+      - atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+  - id: WHIST-REPORT-UNIT-ELEVEN-RO
+    status: ACTIVE
+    base: 84c5edaf542aa4bc28171ad4b0b92c59d6a4d213
+    expires: 2027-01-31
+    reason: Mută selecția deterministă FULL la unitare și păstrează în componenta HTML dovezile publicate și verificarea proprietarului.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=EvidenceSelectionPolicyUnitTest,EvidenceSelectionContractTest,LearningRunReportContractTest,GameEvidenceBodiesContractTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionContractTest.java
+      - atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionPolicyUnitTest.java
+      - atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+```
