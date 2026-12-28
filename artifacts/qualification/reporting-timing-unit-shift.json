@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "kind": "WHIST_ANDROID_TIMING_REPLAY_UNIT_QUALIFICATION",
+  "status": "PASS",
+  "source": {
+    "main": "eb066ba292539efbf5f05060bd48b2ba330d4084",
+    "main_RO": "19b0b31f19b24f8fd5fd9842ac4c139e0c76efc2",
+    "testedCode": "63e335b565d80f9cc60201e3118c3f20ceb2b9a7",
+    "testedBlobs": [
+      {
+        "path": "atf-test-android/src/test/java/atf/android/evidence/timing/AndroidPhaseTimingCodecTest.java",
+        "gitBlob": "33543313b43fa844718be60db47ed9042f98eba3"
+      },
+      {
+        "path": "atf-tests/src/test/java/atf/tests/contracts/AndroidPhaseTraceReplayContractTest.java",
+        "gitBlob": "e7d0dd23d6eb9c1d99ccfac2138b9eb2d945c6e5"
+      }
+    ]
+  },
+  "focusedMaven": {
+    "passed": 18,
+    "codecUnits": 14,
+    "realRendererCases": 4
+  },
+  "reportingSuitePopulation": {
+    "before": 64,
+    "after": 60,
+    "removedComponentInvocations": [
+      "[engine:junit-jupiter]/[class:atf.tests.contracts.AndroidPhaseTraceReplayContractTest]/[test-template:mutatedTimingCannotAcquireAnotherPhaseOrSilentlyBecomeLegacy(java.lang.String, java.lang.String, java.nio.file.Path)]/[test-template-invocation:#3]",
+      "[engine:junit-jupiter]/[class:atf.tests.contracts.AndroidPhaseTraceReplayContractTest]/[test-template:mutatedTimingCannotAcquireAnotherPhaseOrSilentlyBecomeLegacy(java.lang.String, java.lang.String, java.nio.file.Path)]/[test-template-invocation:#4]",
+      "[engine:junit-jupiter]/[class:atf.tests.contracts.AndroidPhaseTraceReplayContractTest]/[test-template:mutatedTimingCannotAcquireAnotherPhaseOrSilentlyBecomeLegacy(java.lang.String, java.lang.String, java.nio.file.Path)]/[test-template-invocation:#5]",
+      "[engine:junit-jupiter]/[class:atf.tests.contracts.AndroidPhaseTraceReplayContractTest]/[test-template:mutatedTimingCannotAcquireAnotherPhaseOrSilentlyBecomeLegacy(java.lang.String, java.lang.String, java.nio.file.Path)]/[test-template-invocation:#6]"
+    ]
+  },
+  "comparison": {
+    "status": "PASS",
+    "scope": "Captured Android timing replay and renderer admission",
+    "beforeInvocations": [
+      "[engine:junit-jupiter]/[class:atf.tests.contracts.AndroidPhaseTraceReplayContractTest]/[test-template:mutatedTimingCannotAcquireAnotherPhaseOrSilentlyBecomeLegacy(java.lang.String, java.lang.String, java.nio.file.Path)]/[test-template-invocation:#1]",
+      "[engine:junit-jupiter]/[class:atf.tests.contracts.AndroidPhaseTraceReplayContractTest]/[test-template:mutatedTimingCannotAcquireAnotherPhaseOrSilentlyBecomeLegacy(java.lang.String, java.lang.String, java.nio.file.Path)]/[test-template-invocation:#2]",
+      "[engine:junit-jupiter]/[class:atf.tests.contracts.AndroidPhaseTraceReplayContractTest]/[test-template:mutatedTimingCannotAcquireAnotherPhaseOrSilentlyBecomeLegacy(java.lang.String, java.lang.String, java.nio.file.Path)]/[test-template-invocation:#3]",
+      "[engine:junit-jupiter]/[class:atf.tests.contracts.AndroidPhaseTraceReplayContractTest]/[test-template:mutatedTimingCannotAcquireAnotherPhaseOrSilentlyBecomeLegacy(java.lang.String, java.lang.String, java.nio.file.Path)]/[test-template-invocation:#4]",
+      "[engine:junit-jupiter]/[class:atf.tests.contracts.AndroidPhaseTraceReplayContractTest]/[test-template:mutatedTimingCannotAcquireAnotherPhaseOrSilentlyBecomeLegacy(java.lang.String, java.lang.String, java.nio.file.Path)]/[test-template-invocation:#5]",
+      "[engine:junit-jupiter]/[class:atf.tests.contracts.AndroidPhaseTraceReplayContractTest]/[test-template:mutatedTimingCannotAcquireAnotherPhaseOrSilentlyBecomeLegacy(java.lang.String, java.lang.String, java.nio.file.Path)]/[test-template-invocation:#6]",
+      "[engine:junit-jupiter]/[class:atf.tests.contracts.AndroidPhaseTraceReplayContractTest]/[test-template:republicationKeepsOriginalIntervalsRatherThanDispatchOrPublication(java.lang.String, java.nio.file.Path)]/[test-template-invocation:#1]",
+      "[engine:junit-jupiter]/[class:atf.tests.contracts.AndroidPhaseTraceReplayContractTest]/[test-template:republicationKeepsOriginalIntervalsRatherThanDispatchOrPublication(java.lang.String, java.nio.file.Path)]/[test-template-invocation:#2]"
+    ],
+    "afterInvocations": [
+      "[engine:junit-jupiter]/[class:atf.tests.contracts.AndroidPhaseTraceReplayContractTest]/[test-template:mutatedTimingCannotAcquireAnotherPhaseOrSilentlyBecomeLegacy(java.lang.String, java.lang.String, java.nio.file.Path)]/[test-template-invocation:#1]",
+      "[engine:junit-jupiter]/[class:atf.tests.contracts.AndroidPhaseTraceReplayContractTest]/[test-template:mutatedTimingCannotAcquireAnotherPhaseOrSilentlyBecomeLegacy(java.lang.String, java.lang.String, java.nio.file.Path)]/[test-template-invocation:#2]",
+      "[engine:junit-jupiter]/[class:atf.tests.contracts.AndroidPhaseTraceReplayContractTest]/[test-template:republicationKeepsOriginalIntervalsRatherThanDispatchOrPublication(java.lang.String, java.nio.file.Path)]/[test-template-invocation:#1]",
+      "[engine:junit-jupiter]/[class:atf.tests.contracts.AndroidPhaseTraceReplayContractTest]/[test-template:republicationKeepsOriginalIntervalsRatherThanDispatchOrPublication(java.lang.String, java.nio.file.Path)]/[test-template-invocation:#2]"
+    ],
+    "shiftedInvocations": [
+      "[engine:junit-jupiter]/[class:atf.tests.contracts.AndroidPhaseTraceReplayContractTest]/[test-template:mutatedTimingCannotAcquireAnotherPhaseOrSilentlyBecomeLegacy(java.lang.String, java.lang.String, java.nio.file.Path)]/[test-template-invocation:#3]",
+      "[engine:junit-jupiter]/[class:atf.tests.contracts.AndroidPhaseTraceReplayContractTest]/[test-template:mutatedTimingCannotAcquireAnotherPhaseOrSilentlyBecomeLegacy(java.lang.String, java.lang.String, java.nio.file.Path)]/[test-template-invocation:#4]",
+      "[engine:junit-jupiter]/[class:atf.tests.contracts.AndroidPhaseTraceReplayContractTest]/[test-template:mutatedTimingCannotAcquireAnotherPhaseOrSilentlyBecomeLegacy(java.lang.String, java.lang.String, java.nio.file.Path)]/[test-template-invocation:#5]",
+      "[engine:junit-jupiter]/[class:atf.tests.contracts.AndroidPhaseTraceReplayContractTest]/[test-template:mutatedTimingCannotAcquireAnotherPhaseOrSilentlyBecomeLegacy(java.lang.String, java.lang.String, java.nio.file.Path)]/[test-template-invocation:#6]"
+    ],
+    "before": {
+      "extentBytes": 2570384,
+      "restoredSha256": "96caf42f368dc79bf8c897a46d1920997ff8f46aa2d0f54987885864d2ad2ccc",
+      "publishedFiles": 5,
+      "publishedBytes": 2557977,
+      "uniqueBodies": 26,
+      "references": 28
+    },
+    "after": {
+      "extentBytes": 2517069,
+      "restoredSha256": "f291f124b868eb164739adb53d8636170691891c05894fab2952f7f3c8059fb0",
+      "publishedFiles": 5,
+      "publishedBytes": 2502085,
+      "uniqueBodies": 14,
+      "references": 16
+    },
+    "savedExtentBytes": 53315,
+    "savedPublishedBytes": 55892
+  },
+  "retainedBoundaries": [
+    "Original execution intervals replay through Extent and fallback",
+    "Both real renderers refuse a foreign phase before admitting it"
+  ],
+  "evidenceSha256": {
+    "maven": "d8071e61ba26c1a7e5bcf7d0b994cf90e8d73eb7e35e55b0122c7819ea05db5d",
+    "jarOrigins": "b66db3f44527ee77ae3be1ae1d2f32c362b6b8929a58ecf4900468672901c865",
+    "comparison": "db191cd5ea8d2b2638a300f66667604381f32e791d6d1a103f27142c42330f2e"
+  }
+}

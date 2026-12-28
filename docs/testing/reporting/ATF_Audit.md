@@ -237,7 +237,8 @@ flowchart LR
 | `VERIFY` | Check artifact size, authored inventory and unchanged bytes. Consumer seals stream the file; they do not materialize another full HTML string. |
 | `PROMOTE` | Use the shared atomic publication coordinator after verification. |
 
-- The [heap profile](../../../config/report-heap-profile.json) declares a baseline and independent comparison-volume, body-volume and failure-density variants under the same child heap, timeout and artifact guard. Isolated children verify every failed comparison, complete values across body parts and repeated inline PNG payloads. These fixtures do not count as additional JUnit invocations or product screenshots.
+- The [heap profile](../../../config/report-heap-profile.json) declares a baseline and independent comparison-volume, body-volume, failure-density and capture-volume variants under the same child heap, timeout and artifact guard. Isolated children verify every failed comparison, complete values across body parts and repeated inline PNG payloads. These fixtures do not count as additional JUnit invocations or product screenshots.
+- The verifier reads decoded PRE text in a stream, including values split between disclosures. The child heap ceiling and deadline apply to all six rendering profiles. [Qualification receipt](../../../artifacts/qualification/reporting-heap-qualification.json)
 
 - The producer splits required text using the same body limit passed to the renderer. Fragment labels alone cannot prove complete values: an independent streaming oracle checks every original owner and suffix across fragments, and rejects preview truncation even when the inventory still matches.
 

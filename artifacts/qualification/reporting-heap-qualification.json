@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "kind": "WHIST_REPORT_HEAP_COMPONENT_QUALIFICATION",
+  "status": "PASS",
+  "source": {
+    "en": "19febe8ab67507cdd9d4c6b57763e00f32088ee1",
+    "ro": "bde811be4f977743d625d3c8143de279de07c650"
+  },
+  "testedBlobs": [
+    {
+      "path": "atf-tests/src/test/java/atf/tests/reporting/acceptance/heap/CapturedTextProbe.java",
+      "gitBlob": "f118c01c0bfc0370d895868cfde2ab7f712dd2bb"
+    },
+    {
+      "path": "atf-tests/src/test/java/atf/tests/reporting/acceptance/heap/ReportHeapUnitTest.java",
+      "gitBlob": "68d0debb525f9a8a0743950a5445360f0b4612f6"
+    }
+  ],
+  "scope": {
+    "suite": "atf.tests.suites.components.AtfReportingComponentSuite",
+    "tests": 64,
+    "passed": 64,
+    "retainedInvocationSha256": "e2723d0e30d66360e62006fc0c5af840770a516fb06555fe3d8769da8e12cc81",
+    "recoveredInvocation": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfReportingComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.reporting.acceptance.heap.ReportHeapComponentTest]/[method:orthogonalConsumerProfilesRetainEveryFailureAndValueUnderTheDeclaredHeap(atf.android.evidence.component.ComponentInputs)]"
+  },
+  "declaredLimits": {
+    "childHeapMiB": 384,
+    "timeoutSeconds": 180,
+    "maximumReportBytes": 67108864
+  },
+  "profiles": [
+    {
+      "profile": "baseline",
+      "completeValues": 256,
+      "failures": 1,
+      "pngs": 2,
+      "reportBytes": 2619894,
+      "maximumHeapBytes": 402653184,
+      "childReceiptSha256": "c5f1596bff37878770dfbe53ce81f87974a7dac289e6a2d8514e9699c2de7cd1"
+    },
+    {
+      "profile": "comparison-volume",
+      "completeValues": 2048,
+      "failures": 1,
+      "pngs": 2,
+      "reportBytes": 3924876,
+      "maximumHeapBytes": 402653184,
+      "childReceiptSha256": "04bcfbfb66c4ad762c045f745025bd9f7abf81846bb7d54f5dae5d2e3dc5d032"
+    },
+    {
+      "profile": "body-volume",
+      "completeValues": 256,
+      "failures": 1,
+      "pngs": 2,
+      "reportBytes": 3618867,
+      "maximumHeapBytes": 402653184,
+      "childReceiptSha256": "3ce18ffb8ba7bff6a87130e12b46c94e2150cfc5e8cf42eb12a69a5c55c38e6a"
+    },
+    {
+      "profile": "failure-density",
+      "completeValues": 256,
+      "failures": 64,
+      "pngs": 2,
+      "reportBytes": 2619893,
+      "maximumHeapBytes": 402653184,
+      "childReceiptSha256": "6526ffd92ea2c59a03199ac12661f0d2d7b4904fa08e0d6fa8946a47e7875d89"
+    },
+    {
+      "profile": "capture-volume",
+      "completeValues": 256,
+      "failures": 1,
+      "pngs": 16,
+      "reportBytes": 2661149,
+      "maximumHeapBytes": 402653184,
+      "childReceiptSha256": "5b2d52b11fac6cc382986d15ee4a9c4907b8cf01a4b491c1340924629d30d0c7"
+    },
+    {
+      "profile": "combined-envelope",
+      "completeValues": 1024,
+      "failures": 64,
+      "pngs": 16,
+      "reportBytes": 4931204,
+      "maximumHeapBytes": 402653184,
+      "childReceiptSha256": "0999d8572257c74ac56145de1a2eba2b72802c88677733f49f81dcf5a6461a55"
+    }
+  ],
+  "fullValueAllocations": {
+    "profile": "combined-envelope",
+    "beforeBytes": 19132152200,
+    "afterBytes": 26718016,
+    "reductionPercent": 99.8604,
+    "reportBytes": 4931205
+  },
+  "evidenceSha256": {
+    "normalMavenSuite": "0736cc8d3f71310e7f284d47ddb443ae44e82d0c935ddb49d7077aeed44ae58d",
+    "allocationDifferential": "fd7cca338af3acb552a70990d60620beaba6a8c2510c625f92b82e5e509551b8",
+    "canonicalExtent": "9e0b00ca8aae623819d0bf2dd78ddf7c6ca2d3c110867de807aa85dad584f291",
+    "aggregate": "273c21773165c2aedeba9c41d22ff8dcf15ab92ea1fe4b741bdf3b581ccc1db5",
+    "checkpoint": "4a645edf593f98d98e13334d7ac68bda7b7118f855acd761dec5eadec527b5d0",
+    "execution": "55714fdef1a16435e615d7991fc74f71e388bb9230d0abac19280ef79fed02b2",
+    "heapCapture": "ed27147c2c4c1839c73c297edb38038a44d738f73f3d8e58e73eba16c3aaa107"
+  }
+}

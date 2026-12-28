@@ -35,7 +35,8 @@ The [Maven suite catalog](../../../config/atf-test-suites.json) binds each prima
 | Files, real rendering, processes, publication or Android | Component | Keep observations that let a reader audit the exercised boundary. |
 
 - The [reporting gate](../../../atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java) runs 32 unit cases and records their JUnit identities in one component invocation.
-- Verify strict YAML, selection snapshots and Surefire totals in memory. The 64 component invocations cover file loading, XML and diagnostics, real HTML rendering and refusal to publish a partial report.
+- The Android timing codec rejects missing timing fields and mismatched flow, phase and ordinal in memory. Extent and fallback replay the original intervals and reject a foreign phase through the real publisher.
+- The isolated heap fix passed [64/64 invocations](../../../artifacts/qualification/reporting-heap-qualification.json). Moving four replay checks to the codec brings the primary reporting suite to 60 invocations.
 - Compare canonical HTML and execution receipts using the [retention contract](../../platform/ATF_ReleaseRetention.md). Keep admitted Android captures with their scenarios and compare synthetic report mutations exactly.
 
 | Focused comparison | Extent reduction | Compact reduction |
@@ -45,6 +46,7 @@ The [Maven suite catalog](../../../config/atf-test-suites.json) binds each prima
 | Receipt admission and heap profiles | 21,341 B | 22,411 B |
 | [YAML policy and native totals](../../../artifacts/qualification/reporting-input-unit-shift.json) | 13,725 B | 14,366 B |
 | [Strict YAML and selection snapshots](../../../artifacts/qualification/reporting-selection-unit-shift.json) | 30,811 B | 32,785 B |
+| [Android timing codec and replay](../../../artifacts/qualification/reporting-timing-unit-shift.json) | 53,315 B | 55,892 B |
 
 Each comparison restored its canonical HTML byte for byte. [Report values](../../../artifacts/qualification/reporting-unit-shift.json) · [Receipt admission and heap profiles](../../../artifacts/qualification/reporting-admission-unit-shift.json)
 
