@@ -335,7 +335,14 @@ html[data-surface="whist"] { font-family: WhistRoboto, Roboto, sans-serif; }
   display: flex; flex-direction: column; gap: 8px;
 }
 [data-surface="whist"] .player-dialog > button { margin-top: auto; align-self: end; flex: none; }
-[data-surface="whist"] #history[open] { display: flex; flex-direction: column; max-height: min(var(--dialog-height, 100dvh), 100dvh); }
+[data-surface="whist"] #history[open] {
+  display: flex;
+  flex-direction: column;
+  max-height: var(--dialog-height, 100vh);
+}
+@supports (height: 100dvh) {
+  [data-surface="whist"] #history[open] { max-height: min(var(--dialog-height, 100dvh), 100dvh); }
+}
 [data-surface="whist"] #history > :not(.history-data) { flex: none; }
 [data-surface="whist"] #history .history-data { min-height: 0; max-height: none; flex: 1 1 auto; }
 .whist-match { background: var(--whist-felt); color: var(--whist-seat-text); }
