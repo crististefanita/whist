@@ -47,7 +47,7 @@ class GameEvidenceBodiesContractTest {
                 entry(LearningReceiptAdmissionUnitTest.class, 2L),
                 entry(ReportHeapProfileUnitTest.class, 1L),
                 entry(EvidencePolicyYamlUnitTest.class, 6L),
-                entry(NativeModuleResultsUnitTest.class, 1L));
+                entry(NativeModuleResultsUnitTest.class, 3L));
         var request = LauncherDiscoveryRequestBuilder.request()
                 .selectors(unitPopulation.keySet().stream().map(Class::getName).sorted()
                         .map(DiscoverySelectors::selectClass).toList())

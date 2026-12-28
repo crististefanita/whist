@@ -13,20 +13,26 @@ import java.util.ArrayList;
 import java.util.List;
 
 import javax.xml.XMLConstants;
+import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.parsers.ParserConfigurationException;
 
 /** Reads native results without losing failures, omissions or source files. */
 public final class NativeModuleResults {
     private NativeModuleResults() {}
 
     public static org.w3c.dom.Document parse(Path xml) throws Exception {
+        return newResultParser().parse(xml.toFile());
+    }
+
+    static DocumentBuilder newResultParser() throws ParserConfigurationException {
         var factory = DocumentBuilderFactory.newInstance();
         factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
         factory.setFeature("http://xml.org/sax/features/external-general-entities", false);
         factory.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
         factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_DTD, "");
         factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_SCHEMA, "");
-        return factory.newDocumentBuilder().parse(xml.toFile());
+        return factory.newDocumentBuilder();
     }
 
     public static long number(Element element, String attribute) {
