@@ -9,6 +9,7 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -37,6 +38,43 @@ class GameReportPresentationUnitTest {
                 List.of(), List.of());
         assertTrue(p.retainOptional(secret));
         assertEquals(14, p.retainedCharacters);
+    }
+
+    @Test void requiredFieldsAreGroupedInOrderAndKeepTheFullLastValue() {
+        var presentation = new GameReportPresentation(new GameReportPolicy(
+                EvidencePolicy.DetailLevel.AUTO, 2, 2, 512, 2, 8));
+        String last = "complete-".repeat(35) + "tail";
+        var fields = List.of(
+                new ReportField("North", "12"),
+                new ReportField("East", "7"),
+                new ReportField("South", "-2"),
+                new ReportField("West", "0"),
+                new ReportField("Hand details", last));
+        var groups = presentation.required(new ReportObservation("Captured table", fields, List.of(), List.of()));
+
+        assertEquals(List.of(2, 2, 1), groups.stream().map(group -> group.fields().size()).toList());
+        var projected = groups.stream().flatMap(group -> group.fields().stream()).toList();
+        assertEquals(List.of("North", "East", "South", "West", "Hand details"),
+                projected.stream().map(ReportField::name).toList());
+        assertEquals(List.of("12", "7", "-2", "0", last),
+                projected.stream().map(ReportField::value).toList());
+        var bodies = groups.stream().flatMap(group -> group.bodies().stream()).toList();
+        assertEquals(1, bodies.size());
+        assertEquals(last, bodies.getFirst().text());
+    }
+
+    @Test void mandatoryEvidenceDoesNotConsumeTheOptionalItemOrCharacterBudget() {
+        var presentation = new GameReportPresentation(new GameReportPolicy(
+                EvidencePolicy.DetailLevel.AUTO, 2, 2, 512, 2, 8));
+        assertTrue(presentation.retainOptional(observation("1234567")));
+        var required = new ReportObservation("Required table state",
+                List.of(new ReportField("Full state", "x".repeat(300))), List.of(), List.of());
+        presentation.required(required);
+        assertTrue(presentation.retainOptional(observation("8")));
+        assertFalse(presentation.retainOptional(observation("omitted")));
+
+        assertEquals(List.of("3 / 2 / 1", "15 / 8 / 7"),
+                presentation.inventory().fields().stream().limit(2).map(ReportField::value).toList());
     }
 
     private static ReportObservation observation(String value) {
