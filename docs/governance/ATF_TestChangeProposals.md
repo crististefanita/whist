@@ -3715,3 +3715,31 @@ testChanges:
       - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
       - config/atf-component-reader-seals.json
 ```
+
+### Depășirea bugetului obligatoriu al raportului
+
+```yaml
+testChanges:
+  - id: WHIST-REPORT-UNIT-SEVENTEEN-EN
+    status: ACTIVE
+    base: 533867a3c962053b1e7939b1dfcfaab13ab43a3e
+    expires: 2027-01-31
+    reason: Verifică limitele valorilor obligatorii și ale bugetului FULL la unit și păstrează proba publicării incomplete cu rândul de eșec original.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=atf.tests.suites.components.AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameReportPublicationContractTest.java
+      - config/atf-component-reader-seals.json
+  - id: WHIST-REPORT-UNIT-SEVENTEEN-RO
+    status: ACTIVE
+    base: 5aee9ee63a9abbebb2c35f06a2c87a99f403d405
+    expires: 2027-01-31
+    reason: Verifică limitele valorilor obligatorii și ale bugetului FULL la unit și păstrează proba publicării incomplete cu rândul de eșec original.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=atf.tests.suites.components.AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameReportPublicationContractTest.java
+      - config/atf-component-reader-seals.json
+```
