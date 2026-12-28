@@ -34,9 +34,9 @@ The [Maven suite catalog](../../../config/atf-test-suites.json) binds each prima
 | Pure in-memory values, typed text, entities, fragment order and selection policies | Unit | Preserve each positive and negative JUnit case. |
 | Files, real rendering, processes, publication or Android | Component | Keep observations that let a reader audit the exercised boundary. |
 
-- The [reporting gate](../../../atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java) runs 50 unit cases and records their JUnit identities in one component invocation.
+- The [reporting gate](../../../atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java) runs 51 unit cases and records their JUnit identities in one component invocation.
 - The Android timing codec rejects missing timing fields and mismatched flow, phase and ordinal in memory. Extent and fallback replay the original intervals and reject a foreign phase through the real publisher.
-- The [standalone report intake qualification](../../../artifacts/qualification/reporting-standalone-admission-unit-shift.json) passed 51/51 on the reference and 50/50 after the move. Unit tests check the original digest and reject changed bytes or external references. The component still admits the real detached file and exercises its refusal paths.
+- The [FULL overflow qualification](../../../artifacts/qualification/reporting-full-overflow-unit-shift.json) passed 50/50 on the reference and 49/49 after the move. Unit tests check the exact required-value boundary after optional overflow. The component retains incomplete HTML and the original failed comparison.
 - Compare canonical HTML and execution receipts using the [retention contract](../../platform/ATF_ReleaseRetention.md). Keep admitted Android captures with their scenarios and compare synthetic report mutations exactly.
 
 <details>
@@ -59,6 +59,7 @@ The [Maven suite catalog](../../../config/atf-test-suites.json) binds each prima
 | [Required evidence body budget](../../../artifacts/qualification/reporting-body-budget-unit-shift.json) | 14,734 B | 15,376 B |
 | [Shared optional budget](../../../artifacts/qualification/reporting-optional-budget-unit-shift.json) | 13,000 B | 13,641 B |
 | [Standalone report intake](../../../artifacts/qualification/reporting-standalone-admission-unit-shift.json) | 15,807 B | 16,666 B |
+| [Required values and FULL overflow](../../../artifacts/qualification/reporting-full-overflow-unit-shift.json) | 13,069 B | 12,950 B |
 | [Capture fingerprint](../../../artifacts/qualification/reporting-capture-integrity-unit-shift.json) | 13,156 B | 12,822 B |
 
 Each comparison restored its canonical HTML byte for byte. [Report values](../../../artifacts/qualification/reporting-unit-shift.json) · [Receipt admission and heap profiles](../../../artifacts/qualification/reporting-admission-unit-shift.json)
@@ -78,6 +79,8 @@ The [required evidence body qualification](../../../artifacts/qualification/repo
 The [capture integrity qualification](../../../artifacts/qualification/reporting-capture-integrity-unit-shift.json) passed 53/53 on the reference and 52/52 after the move. The unit test verifies that the published source matches the admitted fingerprint. The component composes eight real receipts and rejects a changed receipt during loading and publication.
 
 The [shared optional budget qualification](../../../artifacts/qualification/reporting-optional-budget-unit-shift.json) passed 52/52 on the reference and 51/51 after the move. Unit tests check reservation, refusal, and accounting for captured selection. The Extent component retains the published inventory, omission of an over-budget note, required field order, and the complete final value.
+
+The [standalone report intake qualification](../../../artifacts/qualification/reporting-standalone-admission-unit-shift.json) passed 51/51 on the reference and 50/50 after the move. Unit tests check the original digest and reject changed bytes or external references. The component still admits the real detached file and exercises its refusal paths.
 
 </details>
 

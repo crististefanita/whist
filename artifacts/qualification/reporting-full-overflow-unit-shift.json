@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "kind": "WHIST_REPORTING_FULL_OVERFLOW_UNIT_QUALIFICATION",
+  "status": "PASS",
+  "source": {
+    "testedCode": "7ed1184036e8433740f74fba7754ffab85413301",
+    "testedBlobs": [
+      {
+        "gitBlob": "af1fc2f49597cf5e670cb970b396699c1c39f76f",
+        "path": "atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java"
+      },
+      {
+        "gitBlob": "7bb42390dae42f68a5b0c9550c925ef4e44191b7",
+        "path": "atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java"
+      },
+      {
+        "gitBlob": "6543613b3b3567daf32288e2c937940c0b1944a1",
+        "path": "atf-tests/src/test/java/atf/tests/reporting/GameReportPublicationContractTest.java"
+      }
+    ]
+  },
+  "reportingSuite": {
+    "selector": "atf.tests.suites.components.AtfReportingComponentSuite",
+    "baselineSource": "533867a3c962053b1e7939b1dfcfaab13ab43a3e",
+    "baselinePassed": 50,
+    "candidatePassed": 49,
+    "removed": "atf.tests.reporting.GameReportPublicationContractTest#fullOverflowAndIndivisibleRequiredValuesDeclareIncompleteWithoutChangingCapturedFailure",
+    "baselineVerificationSha256": "f52253b1efafa1ea48ca983d13cc40b41a669fd5b01cbe7575fa526cd03665f1",
+    "baselineComparisonSha256": "b22dc7953972de39f4f9119089c8c4334519b6de71d2c09f952cf429c0efd9e3",
+    "interruptedAttemptSha256": "86e142a0065d4e17334aa9f654a2a6c972ae3a96bad94048c3f690f229fc91fb",
+    "candidateVerificationSha256": "944fd6015365a59b974216e56c0af1ff1b55b39724a17378a59db962d75bb3ea",
+    "candidateComparisonSha256": "04d03c26a247cdb9f3563a85872b784b3d19f65ed3298ac2a9367d1263c5855a"
+  },
+  "nestedUnitGate": {
+    "baseline": 50,
+    "candidate": 51,
+    "added": [
+      "[engine:junit-jupiter]/[class:atf.tests.reporting.GameReportPresentationUnitTest]/[method:fullRequiredJsonHasItsOwnBoundaryAfterOptionalOverflow()]"
+    ],
+    "receiptSha256": "c8892f76ee0d677a2912bea4da2c3981287f3fd9e1379ae4f793fb4edbe6080e"
+  },
+  "focusedMaven": {
+    "passed": 8,
+    "receiptSha256": "b328c44a59a8a55ef579e98bf6c2d129615ab2b7c12e7a3015112e2932a8c476"
+  },
+  "focusedComparison": {
+    "baseline": {
+      "extentBytes": 2470799,
+      "restoredSha256": "d3136916954c4f3b2895e5830f87bb6889cb6d2679bec8ba659aa7736fdfa66a",
+      "publishedFiles": 5,
+      "publishedBytes": 2473849,
+      "uniqueBodies": 11,
+      "references": 12
+    },
+    "candidate": {
+      "extentBytes": 2457730,
+      "restoredSha256": "a818fab9532674fa75b488af46b3f24e5908abf458a59b8042bbf2e373a06f1e",
+      "publishedFiles": 5,
+      "publishedBytes": 2460899,
+      "uniqueBodies": 9,
+      "references": 9
+    },
+    "savedExtentBytes": 13069,
+    "savedPublishedBytes": 12950,
+    "restoredByteIdentical": true,
+    "receiptSha256": "79bc952be2319f14cc0f66d5620a81eea2cf719cedd90e2debed8e01cb8a9083",
+    "overflowPublicationWitnessSha256": "ba91b561d89924efac82410f7baa9307653fb0943f4573b2d990e949656a3e35"
+  },
+  "fullExtent": {
+    "baseline": {
+      "file": "component-whist-extent-1013ec63-88a1-40f8-945a-69d27826e908.html",
+      "sha256": "daed31ca575fb96b8eaf63cbf5017a6d7b4ed0a86881d0f868edd5fd9f802fbb",
+      "bytes": 3352426,
+      "publicationReceiptSha256": "570979967d11873dce943c82cde383489bf37370636971c1d5c6586d87c05913",
+      "heapProfiles": [
+        "baseline",
+        "comparison-volume",
+        "body-volume",
+        "failure-density",
+        "capture-volume",
+        "combined-envelope"
+      ]
+    },
+    "candidate": {
+      "file": "component-whist-extent-de8a1f51-8394-451b-9e6a-903849d845ef.html",
+      "sha256": "5ce6f8fbb18dacedc167a54da35fa96ca5b49a9f58792c77f2b3e41d30d67f05",
+      "bytes": 3339311,
+      "publicationReceiptSha256": "7260e97b4f04b8552f33a4126b644a3cebd27886b71024d8ce98be98b7aa5945",
+      "heapProfiles": [
+        "baseline",
+        "comparison-volume",
+        "body-volume",
+        "failure-density",
+        "capture-volume",
+        "combined-envelope"
+      ]
+    },
+    "changeBytes": -13115
+  },
+  "heap": {
+    "profileBlob": "7951845e2619001536809dc6a264678f42522209",
+    "timeoutSeconds": 180,
+    "childHeapMiB": 384,
+    "profiles": [
+      "baseline",
+      "comparison-volume",
+      "body-volume",
+      "failure-density",
+      "capture-volume",
+      "combined-envelope"
+    ]
+  },
+  "jarOrigins": {
+    "baseline": {
+      "shared": 30,
+      "pinned": 6,
+      "attestationSha256": "e84487ce1491e2d03eeaccadc96fa10c8dc287b726d24ae18abba616e1bbe433"
+    },
+    "candidate": {
+      "shared": 30,
+      "pinned": 6,
+      "attestationSha256": "2fedd81df30fce0c679043e98f0cfbf1c4519eebd452a9d4d95b2ff2e0f63d4d"
+    }
+  }
+}
