@@ -14,10 +14,12 @@ Qualify history and interface changes on the installed APK with a declared setup
 
 Use the [score history contract](../game/ATF_ScoreHistory.md#compatibility-and-ui) to set the expected values and markers. Qualify the following observations on the installed APK. [Retained history evidence](../game/ATF_ScoreHistory.md#verification-of-mechanism)
 
+The [four-seat EN sample at standard text size](../../artifacts/qualification/android-full-history-resume/README.md#four-seat-current-native-history) qualifies the first and last bids and totals, missed and fulfilled zeros, ±5 series marks and six-pixel separators on Whist 0.35.2.
+
 | Surface | Closure criterion |
 |---|---|
 | Two columns | Compare the bid and cumulative score for every seat in the first and last hands. Include zero and negative values in `P`, in RO/EN at normal and enlarged text. |
-| Streak rectangle | Compare bonus and penalty outlines for ±5 and ±10, including a penalty with a positive total. Verify the marker appears only in the triggering `P` cell. |
+| Streak rectangle | Compare ±10 bonus and penalty outlines, including a penalty with a positive total. Extend ±5 coverage to the remaining profiles. Check that the mark stays in its triggering points cell. |
 | Rendering | Keep the original APK raster and check all four outline sides, legible digits and sign, and clearance without overlap, including at enlarged text. |
 | Bid slash and score markers | Extend the [qualified samples](../game/ATF_ScoreHistory.md#verification-of-mechanism) to enlarged text and remaining seat counts. Compare missed and fulfilled bids, including zero, in the original Android raster. Check the digit and strike, then match every mark to its hand and seat after reopening. |
 | Separators | Compare Android pixels from the headings through the rows against the [display contract](../testing/reporting/ATF_Display.md#header-and-score-displays) for alignment and one rounding to device pixels. |

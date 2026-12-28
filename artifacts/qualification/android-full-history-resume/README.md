@@ -97,3 +97,18 @@ The signed Whist 0.35.1 Test APK reopened both fixtures in Romanian on Android A
 - Both horizontal positions were captured at each opening. XML before and after each PNG confirms the displayed cells, and the checkpoint read from the app matches the admitted fixture.
 
 [Romanian history qualification receipt](evidence/romanian-standard-history-marks.json)
+
+<a id="four-seat-current-native-history"></a>
+
+## Four-seat score history on Whist 0.35.2
+
+The signed Whist 0.35.2 APK reopened a legal four-seat match in English at standard text size on Android API 28. A separate arithmetic check reconciled all 24 hands before the checkpoint was admitted.
+
+| Native observation | Verified result |
+| --- | --- |
+| First and last hands | The bid and cumulative total for every seat matched the expected values. Hand 24 showed its bids and pending totals until the final card was played. |
+| Missed and fulfilled zero | Both Hand 9 bids stayed legible. The missed bid kept its diagonal after reopening. |
+| Series and separators | All four sides of each ±5 frame stayed in the triggering points cell. The penalty left a positive total of 10. Divider bands measured six pixels through the headings and sampled rows. At the scrolled Hand 14 right edge, the frame remained continuous against the scrollbar-tinted background. |
+| Reopen and finish | Reopening preserved the checkpoint. Playing the final card appended one row and history displayed all four final totals. |
+
+[Compact receipt with PNG and XML identities](evidence/four-seat-native-history-0.35.2.json) · [Score history contract](../../../docs/game/ATF_ScoreHistory.md)
