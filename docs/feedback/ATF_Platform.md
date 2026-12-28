@@ -36,11 +36,13 @@ Aici sunt criteriile de acceptanță Android și Web rămase deschise. [Ghiduril
 
 **P1 · 90/100.** Compară randarea în APK și Chrome pornind de la aceeași stare de joc validă. [Prezentarea browserului](../platform/ATF_BrowserPresentation.md) · [Verificarea geometriei și a transportului](../platform/ATF_BrowserPresentation.md#transportul-de-layout-și-viewporturile-late)
 
+Referința Web desktop acoperă rolurile opțiunilor din configurare, regulile de punctare și valorile scorului la patru locuri, în EN și RO. [Calificare desktop](../../artifacts/qualification/whist-web-acceptance/README.md#desktop-score-text-roles)
+
 | Suprafață | Observație cerută |
 |---|---|
-| Geometrie și text | Înregistrați limitele vizibile și intervalele de derulare pe profiluri compacte și desktop. Includeți etichetele la trei locuri și mâinile dense. Comparați dimensiunea intrinsecă a chenarelor și spațiul rezervat de APK pentru titlu și chenare. Confirmați că opțiunile moștenesc tipografia valorii selectate, dialogurile aplică scara textului o singură dată, iar celulele separă licitatul, levatele, punctele mâinii și totalul. |
+| Geometrie și text | Înregistrați limitele vizibile și intervalele de derulare pe profiluri compacte și desktop. Includeți etichetele la trei locuri și mâinile dense. Comparați dimensiunea intrinsecă a chenarelor și spațiul rezervat de APK pentru titlu și chenare. Extindeți verificarea tipografiei opțiunilor, a scării textului în dialoguri și a valorilor distincte din scor la suprafețele și profilurile pereche rămase. |
 | Paginare și desenare | Calificați închiderea cititoarelor pe profiluri compacte, în ambele limbi. Verificați conturul compact și contrastul. La 3–6 locuri comparați antetele, atuul, rândurile jucătorilor, textul randat, nodurile mâinii, poziția de derulare și fețele depuse la trecerile AI–om. |
-| Comparație pe același dispozitiv | Extindeți comparația pe același Android la profilurile compacte și cu text mărit și păstrați o referință desktop. Includeți în Extent viewport-ul, densitatea, identitatea APK-ului și browserului, observațiile widgeturilor și capturile inline. |
+| Comparație pe același dispozitiv | Extindeți comparația pe același Android la profilurile compacte și cu text mărit și păstrați o referință desktop pentru suprafețele rămase. Includeți în Extent viewport-ul, densitatea, identitatea APK-ului și browserului, observațiile widgeturilor și capturile inline. |
 | Verdict | Acceptanța nativă rămâne deschisă cât comparația pereche lipsește sau orice widget raportează eroare, chiar cu zero aserțiuni eșuate. Înregistrați identitatea APK-ului și a artefactului testului înainte de interpretare. |
 
 [Indexul părinte](README.md).

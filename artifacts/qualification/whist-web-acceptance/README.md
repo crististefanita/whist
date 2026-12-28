@@ -46,3 +46,17 @@ Lansator JVM în Edge, 1920 × 1080, DPR 1 și 100%, la 3–6 locuri în EN și 
 | Prima mână cu opt cărți | Licitație, joc și colectarea unei levate | Ancore fixe și 128 de indici lizibili în 16 capturi. Alte 8 capturi arată cărțile colectate, confirmate și de motor. [Dovadă](evidence/eight-card-layout-desktop.json) |
 
 [Configurații rămase](../../../docs/feedback/ATF_Platform.md#shared-card-interface)
+
+<a id="desktop-score-text-roles"></a>
+
+## Rolurile textului în configurare și scor pe desktop
+
+Lansator JVM în Edge la 1920 × 1080, DPR 1 și 100%. Proba a încheiat primele două mâini de Whist românesc Normal la patru locuri, în fiecare limbă.
+
+| Suprafață | Verificat |
+| --- | --- |
+| Configurare | Cele cinci selectoare au denumiri accesibile. Opțiunile și valorile selectate folosesc aceeași tipografie. |
+| Scor | Browserul expune coloane distincte pentru licitat, levate, punctele mâinii și total. În toate cele 16 rânduri, valorile afișate corespund motorului. |
+| Reguli și istoric | Dialogul regulilor folosește dimensiunile implicite pentru text, titlu și comandă. Licitatul confirmat și totalurile din istoric corespund scorului, în ambele limbi. |
+
+[Dovada pentru text și scor pe desktop](evidence/desktop-score-text-roles.json) · [Verificări Web rămase](../../../docs/feedback/ATF_Platform.md#web-adapter-qualification)
