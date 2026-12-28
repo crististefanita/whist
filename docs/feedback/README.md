@@ -9,7 +9,7 @@ Priorități deschise și criterii de închidere. [Dosarul versiunii curente](..
 | Arie | Responsabilitate și criterii |
 |---|---|
 | [Jucători AI](ATF_Ai.md) | Inferența Hard, calibrarea pe date observate, progresul strategic și transferul la al doilea adaptor. |
-| [Android](ATF_Android.md) | Istoricul scorului pe profilurile rămase, afișarea mesei și navigarea de sistem. |
+| [Android](ATF_Android.md) | Istoricul scorului pentru alte configurații de locuri și text, afișarea mesei și navigarea de sistem. |
 | [Web și interfață comună](ATF_Platform.md) | Comparații APK–Chrome și calificarea interfeței comune de cărți. |
 | [Guvernanță](ATF_Governance.md) | Verificarea descărcării în browser autentificat. |
 
@@ -22,7 +22,7 @@ Tabelul ordonează criteriile de acceptanță după scor. Criteriile iOS sunt am
 | ID | Prioritate | Scor | Criteriu de închidere |
 |---|---:|---:|---|
 | WEB-07 | P1 | 92 | Extinde la text mărit în RO/EN verificarea setărilor, Realizărilor, a acțiunii „Joacă din nou” și a redeschiderii pe același dispozitiv APK–Chrome. [Registru](ATF_Platform.md#calificarea-pe-același-dispozitiv) |
-| WEB-16 | P1 | 90 | Extinde comparația APK–Chrome pe același Android și diagnosticele widgeturilor la profilurile compacte și cu text mărit. [Registru](ATF_Platform.md#web-16-suprafața-de-joc-responsivă-și-tipografia-meniurilor) |
+| WEB-16 | P1 | 90 | Compară APK-ul și Chrome pe același Android, cu diagnosticele widgeturilor pe profiluri compacte și cu text mărit. [Registru](ATF_Platform.md#web-16-suprafața-de-joc-responsivă-și-tipografia-meniurilor) |
 | AND-03 | P1 | 89 | Califică navigarea sistemului API 37, reluarea, textul mărit și memoria pe un dispozitiv identificat. [Registru](ATF_Android.md#acceptanță-nativă-android-17) |
 | UI-01 | P1 | 86 | Verifică ancorele, rotunjirea și lizibilitatea cărților pe configurațiile rămase pe APK și Web. [Registru](ATF_Platform.md#shared-card-interface) |
 | AI-01 | P1 | 50 | Calibrează Hard pe jocuri înregistrate independent și verifică politicile adverse rămase. Confirmă forța strategică pe distribuții independente rezervate, cu adversari reprezentativi. [Registru](ATF_Ai.md#lacune-și-limite-de-calificare) |
