@@ -17,6 +17,8 @@ import static org.junit.jupiter.api.Assertions.*;
 
 @AtfComponentTest
 class TestLayerGovernanceTest {
+    private static final String STRATEGY_PATH = "docs/testing/ATF_TestingStrategy.md";
+
     @Test void executableMavenClassesHaveOneLayerAndTheGuideMatchesTheirDeclarations() throws Exception {
         var root = GovernanceProject.locateProjectRoot();
         var annotations = TestLayerRules.annotationSources(root);
@@ -42,13 +44,13 @@ class TestLayerGovernanceTest {
         }
         AuditedAssertions.assertTrue(violations.isEmpty(), () -> String.join("\n", violations));
         AuditedAssertions.assertFalse(matrix.isEmpty());
-        AuditedAssertions.assertEquals(matrix, documentedMatrix(Files.readString(root.resolve("docs/testing/ATF_TestingGuide.md"))),
+        AuditedAssertions.assertEquals(matrix, documentedMatrix(Files.readString(root.resolve(STRATEGY_PATH))),
                 "Documented layers must be derived from live executable declarations");
     }
 
     @Test void releaseToolsIsIncludedAsAnExecutableMavenOwner() throws Exception {
         var root = GovernanceProject.locateProjectRoot();
-        var matrix = documentedMatrix(Files.readString(root.resolve("docs/testing/ATF_TestingGuide.md")));
+        var matrix = documentedMatrix(Files.readString(root.resolve(STRATEGY_PATH)));
         AuditedAssertions.assertTrue(matrix.containsKey("release-tools"),
                 "The module × test-level matrix includes every Maven owner, not only names beginning with atf-");
         AuditedAssertions.assertEquals(Set.of("@AtfComponentTest"), matrix.get("release-tools"));
@@ -56,7 +58,7 @@ class TestLayerGovernanceTest {
 
     @Test void theGuideCannotHideMissingDuplicateOrIncorrectLevels() throws Exception {
         var root = GovernanceProject.locateProjectRoot();
-        String guide = Files.readString(root.resolve("docs/testing/ATF_TestingGuide.md"));
+        String guide = Files.readString(root.resolve(STRATEGY_PATH));
         var original = documentedMatrix(guide);
         String row = guide.lines().filter(line -> line.startsWith("| `atf-validation`")).findFirst().orElseThrow();
         AuditedAssertions.assertNotEquals(original, documentedMatrix(guide.replace(row, "")), "A missing module changes the matrix");
@@ -83,7 +85,7 @@ class TestLayerGovernanceTest {
             expected.add("ios/");
         }
         var documented = new TreeSet<String>();
-        for (String row : Files.readAllLines(root.resolve("docs/testing/ATF_TestingGuide.md"))) {
+        for (String row : Files.readAllLines(root.resolve(STRATEGY_PATH))) {
             if (!row.startsWith("| `")) continue;
             String module = row.split("\\|", -1)[1].trim().replace("`", "");
             AuditedAssertions.assertTrue(documented.add(module), "Duplicate source-module owner: " + module);

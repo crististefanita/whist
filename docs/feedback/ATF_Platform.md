@@ -22,7 +22,7 @@ Aici sunt criteriile de acceptanță Android și Web rămase deschise. [Ghiduril
 
 ## Calificarea adaptorului Web
 
-[Procedura de comparație APK și Chrome](../platform/ATF_BrowserPresentation.md#paired-device-evidence) · [Documentația adaptorului](../../atf-ui-browser/README.md) · [Planul comun de afișaj](../testing/ATF_TestingGuide.md#ui-three-module-plan)
+[Procedura de comparație APK și Chrome](../platform/ATF_BrowserPresentation.md#paired-device-evidence) · [Documentația adaptorului](../../atf-ui-browser/README.md) · [Planul comun de afișaj](../testing/ATF_TestingStrategy.md#ui-three-module-plan)
 
 ### Calificarea pe același dispozitiv
 

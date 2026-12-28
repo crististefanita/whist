@@ -28,4 +28,4 @@ Această rădăcină de surse deține suportul reutilizabil al acceptanței în 
 - Izolați stocarea browserului și dețineți ciclul sesiunii și serverului; curățarea păstrează eroarea originală când eșuează și execuția, și închiderea.
 - Păstrați rezultatele generate în afara surselor și publicați numai dosarul calificat curent.
 
-[Modulul browser](../../README.md) · [Ghidul testării](../../../docs/testing/ATF_TestingGuide.md)
+[Modulul browser](../../README.md) · [Ghidul testării](../../../docs/testing/ATF_TestingStrategy.md)

@@ -4,7 +4,7 @@
 
 [Catalogul colecțiilor](../../../config/test-collections.json), [runnerul](../../../scripts/run-whist-collection.ps1) și [task-urile Gradle](../../../whist-lab-app/game-core/build.gradle) definesc execuția curentă. Numărul de cazuri se citește din rezultatele native ale fiecărei rulări, nu dintr-un inventar fixat în documentație.
 
-[Arhitectura testării](ATF_Architecture.md) definește nivelurile. Folosește [matricea modul × nivel de testare](../ATF_TestingGuide.md#matrice-detaliată-modul--nivel-de-testare) ca să găsești modulul responsabil, iar colecția ca să alegi cazurile și costul execuției.
+[Arhitectura testării](ATF_Architecture.md) definește nivelurile. Folosește [matricea modul × nivel de testare](../ATF_TestingStrategy.md#matrice-detaliată-modul--nivel-de-testare) ca să găsești modulul responsabil, iar colecția ca să alegi cazurile și costul execuției.
 
 ## Harta mecanismelor
 

@@ -4,7 +4,7 @@
 
 Whist Lab este un joc local de levate pentru 3–6 jucători și un laborator pentru verificarea regulilor, interfețelor și politicilor sale de joc. Edițiile Android și browser folosesc același motor Java; proiectul păstrează corectitudinea jocului, comportamentul randat și calificarea livrării ca responsabilități de verificare distincte.
 
-O mutare pornește de la mâna jucătorului și de la cărțile deja jucate public. Jucătorul urmează culoarea dacă poate. Motorul stabilește câștigătorul levatei și cine deschide următoarea levată. [Regulile jocului](docs/game/README.md) · [Dovezi pentru o levată](docs/testing/ATF_TestingGuide.md#one-trick-proof)
+O mutare pornește de la mâna jucătorului și de la cărțile deja jucate public. Jucătorul urmează culoarea dacă poate. Motorul stabilește câștigătorul levatei și cine deschide următoarea levată. [Regulile jocului](docs/game/README.md) · [Dovezi pentru o levată](docs/testing/ATF_TestingStrategy.md#one-trick-proof)
 
 ## Jocul
 
@@ -223,7 +223,7 @@ flowchart LR
 
 | Întrebare | Ghid |
 |---|---|
-| Ce verificări trebuie rulate? | [Strategia de testare](docs/testing/ATF_TestingStrategy.md) · [Matrice modul × nivel](docs/testing/ATF_TestingGuide.md#matrice-detaliată-modul--nivel-de-testare) · [Colecții](docs/testing/execution/ATF_Collections.md) · [Android](docs/testing/ATF_Android.md) |
+| Ce verificări trebuie rulate? | [Strategia de testare](docs/testing/ATF_TestingStrategy.md) · [Matrice modul × nivel](docs/testing/ATF_TestingStrategy.md#matrice-detaliată-modul--nivel-de-testare) · [Colecții](docs/testing/execution/ATF_Collections.md) · [Android](docs/testing/ATF_Android.md) |
 | Unde sunt dovezile ultimei livrări? | [Auditul release-ului Android](artifacts/README.md#parcurgerea-auditului) · [Dosarul testelor Web](artifacts/WEB/README.md) |
 | Ce protejează codul și documentația? | [Guvernanța calității](docs/governance/README.md) · [Standardul documentației](docs/governance/ATF_Documentation.md) |
 | Unde aparțin configurația și căile generate? | [Configurarea proiectului](config/README.md) · [Execuție și reutilizare](docs/testing/execution/ATF_CollectionExecution.md) |

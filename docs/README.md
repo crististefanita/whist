@@ -30,7 +30,7 @@ flowchart LR
 | [Joc](game/README.md) | Care sunt regulile, variantele, nivelurile și datele scorului? |
 | [Jucători AI](ai/README.md) | Cum se transformă informația permisă într-o decizie? |
 | [Învățare offline](learning/README.md) | Cum folosim corpusul, comparațiile și evaluarea rezervată? |
-| [Testare](testing/README.md) | Ce nivel, colecție și oracol verifică schimbarea? [Matrice modul × nivel](testing/ATF_TestingGuide.md#matrice-detaliată-modul--nivel-de-testare). |
+| [Testare](testing/README.md) | Ce nivel, colecție și oracol verifică schimbarea? [Matrice modul × nivel](testing/ATF_TestingStrategy.md#matrice-detaliată-modul--nivel-de-testare). |
 | [Raportare](testing/reporting/README.md) | Cum păstrăm rezultatele și verificăm publicarea lor? |
 | [Platformă](platform/README.md) | Cum integrăm bibliotecile binare, livrăm Android și verificăm adaptorul iOS local? |
 | [Guvernanță](governance/README.md) | Cum menținem calitatea codului, documentelor și schimbărilor? |
@@ -40,7 +40,7 @@ flowchart LR
 
 | Ce s-a schimbat | Începe cu | Ce verifici |
 |---|---|---|
-| O regulă de joc | [Reguli și variante](game/README.md) | Verifică profilul variantei, motorul, testul independent și ajutorul bilingv. [Dovezi pe funcții](testing/ATF_TestingGuide.md#capability-evidence) |
+| O regulă de joc | [Reguli și variante](game/README.md) | Verifică profilul variantei, motorul, testul independent și ajutorul bilingv. [Dovezi pe funcții](testing/ATF_TestingStrategy.md#capability-evidence) |
 | O politică AI | [Evoluția politicilor](learning/ATF_PolicyEvolution.md) | Verifică informația permisă, modelul deciziei, regresia locală și protocolul de evaluare. |
 | Un adaptor de joc | [Transferul către alt joc](learning/ATF_GameTransfer.md) | Verifică regulile domeniului, adaptorul și oracolul independent înainte de antrenare. |
 | Un flux Android | [Verificarea Android](testing/ATF_Android.md) | Identifică APK-ul și compară dovezile de componentă și de pe dispozitiv pentru aceeași stare de joc. |

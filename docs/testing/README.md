@@ -10,7 +10,7 @@ Pornește de la riscul pentru un contract Whist. [Strategia de testare](ATF_Test
 
 | Întrebare | Ghid |
 |---|---|
-| Ce modul deține testul și ce nivel este declarat? | [Ghid de testare și matrice detaliată](ATF_TestingGuide.md) |
+| Ce modul deține testul și ce nivel este declarat? | [Matricea modul × nivel de testare](ATF_TestingStrategy.md#matrice-detaliată-modul--nivel-de-testare) |
 | Ce graniță aparține nivelului unitar, de componentă, de integrare sau E2E? | [Arhitectura testelor](execution/ATF_Architecture.md) |
 | Ce selecție rulez pentru schimbarea mea? | [Colecții și comenzi](execution/ATF_Collections.md) |
 | Cum justific o decizie AI fără mâinile adverse reale? | [Componente și oracole](components/ATF_AiComponents.md) |
@@ -32,7 +32,7 @@ Pornește de la riscul pentru un contract Whist. [Strategia de testare](ATF_Test
 | Întrebare | Ghid |
 |---|---|
 | Cum verific geometria, derularea și capturile? | [Profiluri de ecran](reporting/ATF_Display.md) |
-| Unde aparțin testele prezentării comune și ale adaptoarelor? | [Core și matrice detaliată modul × nivel](ATF_TestingGuide.md#granițe-gradle-și-browser) |
+| Unde aparțin testele prezentării comune și ale adaptoarelor? | [Core și matrice detaliată modul × nivel](ATF_TestingStrategy.md#granițe-gradle-și-browser) |
 | Ce pot verifica despre display fără emulator? | [Componente display](components/ATF_DisplayComponents.md) |
 | Cum verific jocul, geometria și gesturile în browser? | [Componentele adaptorului și Playwright](../platform/ATF_BrowserPresentation.md#verificare) |
 | Cum refolosesc APK și Web aserțiunile fazelor pentru fiecare loc? | [Continuitatea comună a mesei](components/ATF_TableContinuity.md) |

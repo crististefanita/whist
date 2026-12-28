@@ -94,4 +94,4 @@ Pentru ținta completă de teste de referință, pregătiți distribuția J2ObjC
 
 Acceptanța Android–iOS rămasă este amânată. Reluarea pornește de la verificările pereche și dovezile consemnate în feedback. Geometria redată se verifică separat pe fiecare dispozitiv, inclusiv când pachetul este comun. [IOS-01 și IOS-02](../docs/feedback/ATF_iOS.md)
 
-[Scopul platformei](../docs/platform/ATF_iOSDelivery.md) · [Strategia comună de testare](../docs/testing/ATF_TestingGuide.md) · [WKWebView](https://developer.apple.com/documentation/webkit/wkwebview)
+[Scopul platformei](../docs/platform/ATF_iOSDelivery.md) · [Strategia comună de testare](../docs/testing/ATF_TestingStrategy.md) · [WKWebView](https://developer.apple.com/documentation/webkit/wkwebview)

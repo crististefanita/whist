@@ -137,4 +137,4 @@ Configurați Android SDK pentru platforma declarată, un director extern de util
 6. Refolosiți verificările anterioare pentru sursele, configurația și dependențele neafectate.
 7. Promovați regulile stabile în acest ghid și eliminați criteriile de feedback demonstrate ca încheiate.
 
-[Indexul guvernanței](../README.md) · [Responsabilitățile pachetelor](ATF_Packages.md) · [Strategia de testare](../../testing/ATF_TestingGuide.md)
+[Indexul guvernanței](../README.md) · [Responsabilitățile pachetelor](ATF_Packages.md) · [Strategia de testare](../../testing/ATF_TestingStrategy.md)

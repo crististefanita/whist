@@ -20,4 +20,4 @@ Proiectul Android deține testele de gazdă specifice rendererului și controale
 
 Geometria reală a widgeturilor, fonturile, focusul și atingerea cer instrumentare nativă separată. O componentă de gazdă sau un plan de politică egal nu califică pixelii desenați. Păstrați identitățile cazurilor când mutați aserțiunile între responsabili.
 
-[Strategia comună](../../../../docs/testing/README.md) · [Matrice modul × nivel](../../../../docs/testing/ATF_TestingGuide.md) · [Instrumentare nativă](../androidTest/README.md)
+[Strategia comună](../../../../docs/testing/README.md) · [Matrice modul × nivel](../../../../docs/testing/ATF_TestingStrategy.md#matrice-detaliată-modul--nivel-de-testare) · [Instrumentare nativă](../androidTest/README.md)

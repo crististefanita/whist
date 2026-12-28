@@ -74,6 +74,6 @@ Notele acoperă separat patru proprietari Maven, nouă proprietari Gradle și pr
 
 Chess arată într-o singură matrice traseul de la proprietarul sursei la selectorul exact. Condițiile de pornire și perimetrul raportului păstrat fac parte din același traseu. [Matricea executabilă Chess](https://github.com/crististefanita/chess/blob/b7e02dc7a32403ca54ce3980194127d761de176c/atf-tests/test-matrix.md)
 
-- Extindem verificările existente pentru nivelurile testelor și capabilități la comenzile executabile din README-urile proprietarilor. Ghidul Whist trimite deja fiecare proprietar la nivelul de probă potrivit. [Ghidul de testare Whist](../testing/ATF_TestingGuide.md)
+- Extindem verificările existente pentru nivelurile testelor și capabilități la comenzile executabile din README-urile proprietarilor. Ghidul Whist trimite deja fiecare proprietar la nivelul de probă potrivit. [Strategia de testare Whist](../testing/ATF_TestingStrategy.md)
 - Capturăm în paralel urme de sarcină la un proprietar de produs și la unul de regăsire. Comparăm intrările selectate și proba cu perimetrul declarat înainte de a extinde orchestrarea. [Execuție și recuperare în Whist](../testing/execution/ATF_QualificationExecution.md)
 - Această livrare a corectat numele de modul învechit din README-urile Android. Proiectul Gradle documentat este `:card-table-android`, iar directorul sursă este `atf-card-table-ui`. Verificarea offline Gradle a enumerat toate cele trei sarcini documentate sub `:card-table-android`. [Proprietarul Android](../../whist-lab-app/atf-card-table-ui/README.md)

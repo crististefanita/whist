@@ -177,7 +177,7 @@
     "atf.tests.governance.source.TestLayerGovernanceTest": {
       "theGuideCannotHideMissingDuplicateOrIncorrectLevels": [
         "atf-tests/src/test/java/atf/tests/governance/support/GovernanceProject.java",
-        "docs/testing/ATF_TestingGuide.md"
+        "docs/testing/ATF_TestingStrategy.md"
       ],
       "composedAnnotationsResolveCyclesAndIgnoreNestedFixtureLayers": [
         "atf-tests/src/test/java/atf/tests/governance/source/JavaTestDeclarations.java",
@@ -196,7 +196,7 @@
         "atf-validation/pom.xml",
         "atf-validation/src/**",
         "config/atf-governance-policy.json",
-        "docs/testing/ATF_TestingGuide.md",
+        "docs/testing/ATF_TestingStrategy.md",
         "lib/**",
         "pom.xml",
         "release-tools/pom.xml",
@@ -204,7 +204,7 @@
       ],
       "releaseToolsIsIncludedAsAnExecutableMavenOwner": [
         "atf-tests/src/test/java/atf/tests/governance/support/GovernanceProject.java",
-        "docs/testing/ATF_TestingGuide.md"
+        "docs/testing/ATF_TestingStrategy.md"
       ],
       "theGuideMapsEveryGovernedSourceModuleWithoutClaimingBinarySourceSuites": [
         "atf-test-android/pom.xml",
@@ -213,7 +213,7 @@
         "atf-tests/src/test/java/atf/tests/governance/support/GovernanceProject.java",
         "atf-validation/pom.xml",
         "config/atf-governance-policy.json",
-        "docs/testing/ATF_TestingGuide.md",
+        "docs/testing/ATF_TestingStrategy.md",
         "ios/project.yml",
         "pom.xml",
         "release-tools/pom.xml"
@@ -424,7 +424,7 @@
         "docs/feedback/README.md"
       ],
       "capabilityEvidenceFollowsNativeTestLevelsAndCollections": [
-        "docs/testing/ATF_TestingGuide.md",
+        "docs/testing/ATF_TestingStrategy.md",
         "config/test-collections.json"
       ]
     },
