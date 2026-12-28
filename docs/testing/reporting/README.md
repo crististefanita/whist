@@ -48,6 +48,7 @@ LIB -->|produces| HTML["Standalone HTML"]
 |---|---|
 | Selection, grouping and navigation | [Presentation policy](ATF_Presentation.md) · [Resource qualification](ATF_Presentation.md#consumer-resource-envelope) |
 | Actions, comparisons and images | [Android contract](ATF_Android.md) |
+| Screen layout and score history | [Display contract](ATF_Display.md) · [Score history](../../game/ATF_ScoreHistory.md) |
 | Original execution and republishing | [Time measurement](ATF_PhaseTiming.md) |
 | Recording and purpose-specific acceptance | [Result handoff](ATF_Handoff.md) |
 | Integrity and access to content | [Publication audit](ATF_Audit.md) |
@@ -64,5 +65,3 @@ Input defects are corrected by the consumer; generic library requirements go thr
 | Can it be published for another game? | [Admission of domain](../../learning/ATF_GameTransfer.md) requires a semantic adapter; a generic API does not define a new event’s domain meaning. |
 
 [Focused verification](../../../atf-tests/README.md#focused-verification) provides the starting command. Data contracts, HTML structure and browser interaction have distinct qualifications; a static result does not certify interactive navigation.
-
-- [Display contracts](ATF_Display.md)
