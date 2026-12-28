@@ -51,7 +51,7 @@ class LearningRunReportContractTest {
         Files.writeString(mutant, altered.outerHtml());
         var refusal = AuditedAssertions.assertThrows(IllegalArgumentException.class,
                 () -> LearningReportHtmlAudit.verifyScope(mutant, selection));
-        AuditedAssertions.assertEquals("Selection policy or omissions inventory changed", refusal.getMessage());
+        AuditedAssertions.assertEquals("Missing or repeated selection scope", refusal.getMessage());
     }
 
     @Test void missingLastRowCrossOwnerFailedVerdictAndTimingMutantsAreRefused()throws Exception{
