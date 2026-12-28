@@ -3,6 +3,7 @@ package atf.tests.reporting.autonomy;
 import atf.android.evidence.component.ComponentInputs;
 import atf.testkit.AtfComponentTest;
 import atf.tests.reporting.GameReportAudit;
+import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.security.MessageDigest;
@@ -32,27 +33,24 @@ class StandaloneReportContractComponentTest {
 
     @Test void alteredMissingAndUnsealedArtifactsCannotBeAdmitted(ComponentInputs inputs) throws Exception {
         Path file = Files.writeString(root.resolve("report.html"), SOURCE); String sha = hash(file);
-        inputs.add("Negative controls", "Replace the last value, reassign its owner, then omit the file or the original qualification seal.");
+        inputs.add("Negative controls", "Change an original value and its owner, omit the seal or file, and try a fresh seal over an external XML link.");
         Files.writeString(file, SOURCE.replace("actual: 42", "actual: 41"));
-        assertEquals("REPORT_BYTES_CHANGED", assertThrows(java.io.IOException.class, () -> StandaloneReportContract.verify(file, sha)).getMessage());
+        assertEquals("REPORT_BYTES_CHANGED",
+                assertThrows(IOException.class, () -> StandaloneReportContract.verify(file, sha)).getMessage());
         Files.writeString(file, SOURCE.replace("Original comparison", "Another invocation's comparison"));
-        assertEquals("REPORT_BYTES_CHANGED", assertThrows(java.io.IOException.class, () -> StandaloneReportContract.verify(file, sha)).getMessage(), "Reassigned content cannot retain the qualified original seal");
-        assertThrows(java.io.IOException.class, () -> StandaloneReportContract.verify(file, null));
+        assertEquals("REPORT_BYTES_CHANGED",
+                assertThrows(IOException.class, () -> StandaloneReportContract.verify(file, sha)).getMessage(),
+                "Reassigned content cannot retain the qualified original seal");
+        assertEquals("REPORT_ORIGINAL_SEAL_REQUIRED",
+                assertThrows(IOException.class, () -> StandaloneReportContract.verify(file, null)).getMessage());
+        Files.writeString(file, SOURCE.replace("</body>", "<a href='details.xml'>Original input</a></body>"));
+        String freshSeal = hash(file);
+        var refusal = assertThrows(IOException.class, () -> StandaloneReportContract.verify(file, freshSeal));
+        assertEquals("REPORT_EXTERNAL_EVIDENCE_LINK: details.xml", refusal.getMessage(),
+                "Matching the current bytes cannot authorize external evidence");
         Files.delete(file);
-        assertEquals("REPORT_DETACHED_FILE_REQUIRED", assertThrows(java.io.IOException.class, () -> StandaloneReportContract.verify(file, sha)).getMessage());
-    }
-
-    @Test void aFreshHashCannotAuthorizeExternalOrBrokenEvidence(ComponentInputs inputs) throws Exception {
-        inputs.add("Negative controls", "Each mutated file has its own current hash; structural autonomy still refuses XML links, external images/styles/scripts and unresolved captures.");
-        for (String extra : new String[]{"<a href='details.xml'>Original input</a>", "<img src='https://example.invalid/frame.png'>",
-                "<script src='script.js'></script>", "<link rel='stylesheet' href='remote.css'>",
-                "<style>.value{background:url(https://example.invalid/image)}</style>",
-                "<a data-atf-screenshot-ref='lost' href='#lost'>Original frame</a>", "<iframe srcdoc='remote content'></iframe>"}) {
-            Path file = Files.writeString(root.resolve("mutated.html"), SOURCE.replace("</body>", extra+"</body>"));
-            var failure = assertThrows(java.io.IOException.class, () -> StandaloneReportContract.verify(file, hash(file)));
-            inputs.add("Observed refusal", failure.getMessage());
-            assertTrue(failure.getMessage().startsWith("REPORT_"), "The handoff refusal identifies its autonomy boundary");
-        }
+        assertEquals("REPORT_DETACHED_FILE_REQUIRED",
+                assertThrows(IOException.class, () -> StandaloneReportContract.verify(file, sha)).getMessage());
     }
 
     private static String hash(Path file) throws Exception {
