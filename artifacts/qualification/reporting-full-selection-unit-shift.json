@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "kind": "WHIST_FULL_REPORT_SELECTION_UNIT_QUALIFICATION",
+  "status": "PASS",
+  "source": {
+    "main": "60f4b13dc241f088b433746435dbc28461e5e56d",
+    "main_RO": "3f0d46897dd923bb079bc9dc152bff57893a8426",
+    "testedCode": "c2ab7ff8737b02835bccc3fb324a82649ccaa200",
+    "testedBlobs": [
+      {
+        "path": "atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionContractTest.java",
+        "gitBlob": "7119b8793163ae952e91aa930bca8001e64ddd09"
+      },
+      {
+        "path": "atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionPolicyUnitTest.java",
+        "gitBlob": "cd56e8ca6fed40ae862d5dffc9697ef7a8d9929c"
+      },
+      {
+        "path": "atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractTest.java",
+        "gitBlob": "a67be3502039d8e486300f711429c6a1efb59e1b"
+      },
+      {
+        "path": "atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java",
+        "gitBlob": "5f0b770f0e3418495f4e2a384dda1eaa29176118"
+      }
+    ]
+  },
+  "baseline": {
+    "source": "b391098a96bcd942ea433d2e8fb563f673f652b9",
+    "scope": {
+      "suite": "atf.tests.suites.components.AtfReportingComponentSuite",
+      "population": 56,
+      "passed": 56
+    },
+    "extent": {
+      "file": "component-whist-extent-534bc2d5-f83f-4a04-af18-5f35aeb1fc2a.html",
+      "sha256": "d3c2627c44f40293ed6b7ac8904bf919c46d50c07e35d3d1a7746374f8ee29f7",
+      "bytes": 3377538,
+      "publicationReceiptSha256": "1f9198142a3506e217b1d9cb0903bef4d941cab5ac9f9a420e663783b0e203e4",
+      "heapProfiles": [
+        "baseline",
+        "comparison-volume",
+        "body-volume",
+        "failure-density",
+        "capture-volume",
+        "combined-envelope"
+      ]
+    },
+    "firstAttempt": {
+      "status": "FAIL",
+      "passed": 55,
+      "failure": "Report publication recovery exceeded the 30-second process timeout",
+      "receiptSha256": "47a68ea26d44c6c2de9ac8866cc4f10d6f985362cd85564bcde3ab6cfcdf7975",
+      "logSha256": "b12754bf20e1157dccabe3035b06e3adfe4feeae0ffb7b69f76fa3a96715aecf"
+    }
+  },
+  "reportingSuitePopulation": {
+    "before": 56,
+    "after": 55,
+    "removed": [
+      "atf.tests.learning.EvidenceSelectionContractTest#fullKeepsEveryCheckpointAndOriginalValuesEvenBeyondAdaptiveThresholds"
+    ]
+  },
+  "focusedMaven": {
+    "passed": 17
+  },
+  "nestedUnitGate": {
+    "before": 43,
+    "after": 44,
+    "added": [
+      "[engine:junit-jupiter]/[class:atf.tests.learning.EvidenceSelectionPolicyUnitTest]/[method:fullKeepsEveryOriginalReceiptInOrderBeyondAdaptiveThresholds()]"
+    ]
+  },
+  "comparison": {
+    "status": "PASS",
+    "scope": "Exact FULL receipt selection and the nested reporting unit gate",
+    "beforeInvocations": [
+      "[engine:junit-jupiter]/[class:atf.tests.learning.EvidenceSelectionContractTest]/[method:fullKeepsEveryCheckpointAndOriginalValuesEvenBeyondAdaptiveThresholds()]",
+      "[engine:junit-jupiter]/[class:atf.tests.learning.LearningRunReportContractTest]/[method:standaloneInvocationsPreserveFullTypedContextOutcomeAndTiming()]",
+      "[engine:junit-jupiter]/[class:atf.tests.reporting.GameEvidenceBodiesContractTest]/[method:reportBodyUnitsPass(atf.android.evidence.component.ComponentInputs)]"
+    ],
+    "afterInvocations": [
+      "[engine:junit-jupiter]/[class:atf.tests.learning.LearningRunReportContractTest]/[method:standaloneInvocationsPreserveFullTypedContextOutcomeAndTiming()]",
+      "[engine:junit-jupiter]/[class:atf.tests.reporting.GameEvidenceBodiesContractTest]/[method:reportBodyUnitsPass(atf.android.evidence.component.ComponentInputs)]"
+    ],
+    "shiftedInvocations": [
+      "[engine:junit-jupiter]/[class:atf.tests.learning.EvidenceSelectionContractTest]/[method:fullKeepsEveryCheckpointAndOriginalValuesEvenBeyondAdaptiveThresholds()]"
+    ],
+    "before": {
+      "extentBytes": 2482064,
+      "restoredSha256": "193eaf8d5c3d9353088fc9afb71e461f6ab3575150595187b2e41463abef2aa4",
+      "publishedFiles": 5,
+      "publishedBytes": 2484409,
+      "uniqueBodies": 12,
+      "references": 14
+    },
+    "after": {
+      "extentBytes": 2457798,
+      "restoredSha256": "0f0ed18a5f7c8bce996a897ac067e65564a8be99765a862529f87e66d1aae1e4",
+      "publishedFiles": 5,
+      "publishedBytes": 2460212,
+      "uniqueBodies": 8,
+      "references": 9
+    },
+    "savedExtentBytes": 24266,
+    "savedPublishedBytes": 24197
+  },
+  "fullSuiteExtent": {
+    "file": "component-whist-extent-c9f50e54-73ec-4628-9759-732ea8846a67.html",
+    "sha256": "e0d79fc379b4d6a12aebb89836d099ac26e562926d156e32709963d383da17f3",
+    "bytes": 3377844,
+    "publicationReceiptSha256": "5522d9130f15f1b93874a64b723d4e9c34f7045aba36f2c924638fcd44ec5c8a",
+    "heapProfiles": [
+      "baseline",
+      "comparison-volume",
+      "body-volume",
+      "failure-density",
+      "capture-volume",
+      "combined-envelope"
+    ]
+  },
+  "retainedBoundary": "The HTML component still publishes FULL evidence, verifies original values and refuses a modified selection scope.",
+  "evidenceSha256": {
+    "baselineMaven": "56c2734c772cd8ca7aba82fa6f86b968aee224b66d8eafd4f1c4e67ff056571e",
+    "baselineIdentity": "c7235a3ed9f599334d36f9ffac9c3be5e6cdd9970d5457c0f825885745b410b4",
+    "candidateMaven": "ab63b5bbb3421bfc02be190421bd232ab7d12b8b957ea39ad6250401b710ddaa",
+    "candidateIdentity": "8d4fb85642895b34b355d6a39af06954d367c9ab975cfd870a328c4d0b5afcd5",
+    "focusedMaven": "1fba9d59cf92e332a14675c9f03dfceaf3e52151875d9b462d7b3692c56cb287",
+    "focusedJars": "9a34faeccde1b98eac6766831fe0ba6ab3ca90e09608bff7be1ce99f57af682d",
+    "unitGate": "68229e759602e4d68ca12d72cecc97daaf8dffb9fe81bf90aa01736ef82a877a",
+    "footprint": "7ba1cc1518db40d15319ee8a3fe7e1bdbb5291a415f9bce84894d770b0d6e8d6"
+  }
+}

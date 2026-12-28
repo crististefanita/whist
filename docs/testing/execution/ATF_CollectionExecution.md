@@ -34,9 +34,9 @@ The [Maven suite catalog](../../../config/atf-test-suites.json) binds each prima
 | Pure in-memory values, typed text, entities, fragment order and selection policies | Unit | Preserve each positive and negative JUnit case. |
 | Files, real rendering, processes, publication or Android | Component | Keep observations that let a reader audit the exercised boundary. |
 
-- The [reporting gate](../../../atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java) runs 43 unit cases and records their JUnit identities in one component invocation.
+- The [reporting gate](../../../atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java) runs 44 unit cases and records their JUnit identities in one component invocation.
 - The Android timing codec rejects missing timing fields and mismatched flow, phase and ordinal in memory. Extent and fallback replay the original intervals and reject a foreign phase through the real publisher.
-- The [learning report admission qualification](../../../artifacts/qualification/reporting-learning-admission-unit-shift.json) passed 57/57 on the reference and 56/56 after the move. Unit tests check how captured outcomes are combined and reject empty or all-skipped selections. The HTML component preserves SKIP and ERROR evidence, typed values and timing.
+- The [FULL selection qualification](../../../artifacts/qualification/reporting-full-selection-unit-shift.json) passed 56/56 on the reference and 55/55 after the move. A unit test checks that FULL keeps the ordered receipt list beyond the adaptive thresholds. The HTML component checks the original evidence values and rejects a modified selection scope.
 - The [standalone report check](../../../artifacts/qualification/reporting-standalone-references-unit-shift.json) keeps one verified HTML document for audit metadata and rejects external references during file intake.
 - Units verify how required fields are grouped and how they interact with the optional budget. The real Extent report preserves row order and the full last value.
 - Compare canonical HTML and execution receipts using the [retention contract](../../platform/ATF_ReleaseRetention.md). Keep admitted Android captures with their scenarios and compare synthetic report mutations exactly.
@@ -56,12 +56,15 @@ The [Maven suite catalog](../../../config/atf-test-suites.json) binds each prima
 | [Standalone report references](../../../artifacts/qualification/reporting-standalone-references-unit-shift.json) | 33,070 B | 35,418 B |
 | [Native Surefire XML intake](../../../artifacts/qualification/reporting-native-xml-unit-shift.json) | 12,637 B | 13,276 B |
 | [Learning report admission](../../../artifacts/qualification/reporting-learning-admission-unit-shift.json) | 15,072 B | 15,715 B |
+| [FULL evidence selection](../../../artifacts/qualification/reporting-full-selection-unit-shift.json) | 24,266 B | 24,197 B |
 
 Each comparison restored its canonical HTML byte for byte. [Report values](../../../artifacts/qualification/reporting-unit-shift.json) · [Receipt admission and heap profiles](../../../artifacts/qualification/reporting-admission-unit-shift.json)
 
 The [heap qualification](../../../artifacts/qualification/reporting-heap-qualification.json) passed 64/64. After moving Android timing checks to the codec, the [primary suite and next unit move](../../../artifacts/qualification/reporting-field-groups-unit-shift.json) passed 60/60 and 59/59 respectively.
 
 The [native XML qualification](../../../artifacts/qualification/reporting-native-xml-unit-shift.json) passed 58/58 on the reference and 57/57 after the move. Unit tests check XML parsing and document-type refusal. The component reads real Surefire files and checks totals and diagnostics.
+
+The [learning report admission qualification](../../../artifacts/qualification/reporting-learning-admission-unit-shift.json) passed 57/57 on the reference and 56/56 after the move. Unit tests check how captured outcomes are combined and reject empty or all-skipped selections. The HTML component preserves SKIP and ERROR evidence, typed values and timing.
 
 </details>
 
