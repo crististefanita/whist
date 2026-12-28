@@ -3413,6 +3413,7 @@ testChanges:
     reason: Exercise the standalone reference checks in memory. Keep the real file handoff and a valid digest that still refuses an external evidence reference.
     proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=StandaloneReportContractComponentTest,StandaloneReportReferencesUnitTest,GameEvidenceBodiesContractTest -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
+      - atf-tests/src/main/java/atf/tests/reporting/autonomy/StandaloneReportContract.java
       - atf-tests/src/test/java/atf/tests/reporting/autonomy/StandaloneReportContractComponentTest.java
       - atf-tests/src/test/java/atf/tests/reporting/autonomy/StandaloneReportReferencesUnitTest.java
       - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
@@ -3425,6 +3426,7 @@ testChanges:
     reason: Exercise the standalone reference checks in memory. Keep the real file handoff and a valid digest that still refuses an external evidence reference.
     proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=StandaloneReportContractComponentTest,StandaloneReportReferencesUnitTest,GameEvidenceBodiesContractTest -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
+      - atf-tests/src/main/java/atf/tests/reporting/autonomy/StandaloneReportContract.java
       - atf-tests/src/test/java/atf/tests/reporting/autonomy/StandaloneReportContractComponentTest.java
       - atf-tests/src/test/java/atf/tests/reporting/autonomy/StandaloneReportReferencesUnitTest.java
       - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
