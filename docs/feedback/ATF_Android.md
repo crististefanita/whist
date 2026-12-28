@@ -14,12 +14,12 @@ Qualify history and interface changes on the installed APK with a declared setup
 
 Use the [score history contract](../game/ATF_ScoreHistory.md#compatibility-and-ui) to set the expected values and markers. Qualify the following observations on the installed APK. [Retained history evidence](../game/ATF_ScoreHistory.md#verification-of-mechanism)
 
-The [four-seat EN sample at standard text size](../../artifacts/qualification/android-full-history-resume/README.md#four-seat-current-native-history) qualifies the first and last bids and totals, missed and fulfilled zeros, ±5 series marks and six-pixel separators on Whist 0.35.2.
+Whist 0.35.2 has standard-text, four-seat evidence for [English with ±5 series adjustments](../../artifacts/qualification/android-full-history-resume/README.md#four-seat-current-native-history) and [Romanian with ±10 adjustments](../../artifacts/qualification/android-full-history-resume/README.md#four-seat-romanian-native-history). Both samples cover the first and last bids and totals, missed and fulfilled zero bids and six-pixel separators.
 
 | Surface | Closure criterion |
 |---|---|
-| Two columns | Compare the bid and cumulative score for every seat in the first and last hands. Include zero and negative values in `P`, in RO/EN at normal and enlarged text. |
-| Streak rectangle | Compare ±10 bonus and penalty outlines, including a penalty with a positive total. Extend ±5 coverage to the remaining profiles. Check that the mark stays in its triggering points cell. |
+| Two columns | Compare the first and last bids and cumulative points at the remaining seat counts and at enlarged text. Include zero and negative points. |
+| Streak rectangle | Verify RO ±5 and EN ±10 at four seats, then the other profiles in scope. Include a positive-total penalty and check that each frame stays in the points cell receiving the adjustment. |
 | Rendering | Keep the original APK raster and check all four outline sides, legible digits and sign, and clearance without overlap, including at enlarged text. |
 | Bid slash and score markers | Extend the [qualified samples](../game/ATF_ScoreHistory.md#verification-of-mechanism) to enlarged text and remaining seat counts. Compare missed and fulfilled bids, including zero, in the original Android raster. Check the digit and strike, then match every mark to its hand and seat after reopening. |
 | Separators | Compare Android pixels from the headings through the rows against the [display contract](../testing/reporting/ATF_Display.md#header-and-score-displays) for alignment and one rounding to device pixels. |
