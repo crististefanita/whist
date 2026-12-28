@@ -36,10 +36,25 @@ public final class LearningRunReport {
             var r=JSON.readTree(bytes);validate(r);if(!entry.path("invocationId").asText().equals(r.path("invocationId").asText())||!ids.add(r.path("invocationId").asText()))throw new IllegalArgumentException(
                 "Duplicate or reassigned invocation");inputs.add(new Input(file,r,digest));
         }
-        int declared;if(data.has("capturedInvocations")){if(!data.path("capturedInvocations").isIntegralNumber()||!data.path("capturedInvocations").canConvertToInt())throw new IllegalArgumentException("Invalid captured count");
-            declared=data.path("capturedInvocations").intValue();}else declared=Math.addExact(data.path("capturedGameplayInvocations").asInt(-1),data.path("capturedQualityInvocations").asInt(-1));
-        if(declared!=inputs.size())throw new IllegalArgumentException("Selected invocation inventory changed");
+        verifyManifestInventory(data, inputs.size());
         if(inputs.isEmpty()||inputs.stream().allMatch(i->i.receipt.path("status").asText().equals("SKIP")))throw new IllegalArgumentException("Empty/all-SKIP execution cannot be accepted");return List.copyOf(inputs);
+    }
+
+    static void verifyManifestInventory(JsonNode manifest, int observedInvocations) {
+        int declared;
+        if (manifest.has("capturedInvocations")) {
+            var count = manifest.path("capturedInvocations");
+            if (!count.isIntegralNumber() || !count.canConvertToInt()) {
+                throw new IllegalArgumentException("Invalid captured count");
+            }
+            declared = count.intValue();
+        } else {
+            declared = Math.addExact(manifest.path("capturedGameplayInvocations").asInt(-1),
+                    manifest.path("capturedQualityInvocations").asInt(-1));
+        }
+        if (declared != observedInvocations) {
+            throw new IllegalArgumentException("Selected invocation inventory changed");
+        }
     }
 
     public static void validate(JsonNode r){

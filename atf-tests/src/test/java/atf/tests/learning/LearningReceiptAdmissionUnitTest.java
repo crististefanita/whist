@@ -4,12 +4,14 @@ import atf.tests.reporting.GameReportConfiguration;
 import atf.tests.reporting.GameReportPolicy;
 import atf.testkit.AtfUnitTest;
 import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.JsonNodeFactory;
 import org.junit.jupiter.api.Test;
 
 import java.nio.file.Path;
 import java.util.List;
 
 import static atf.tests.learning.LearningRunReportContractFixture.fixture;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -54,6 +56,34 @@ public class LearningReceiptAdmissionUnitTest {
 
         assertEquals("Empty population", empty.getMessage());
         assertEquals("No active selected invocations", skipped.getMessage());
+    }
+
+    @Test void bothManifestFormatsRejectAChangedInvocationInventory() {
+        var current = JsonNodeFactory.instance.objectNode().put("capturedInvocations", 2);
+        var legacy = JsonNodeFactory.instance.objectNode()
+                .put("capturedGameplayInvocations", 1).put("capturedQualityInvocations", 1);
+
+        for (var manifest : List.of(current, legacy)) {
+            assertDoesNotThrow(() -> LearningRunReport.verifyManifestInventory(manifest, 2));
+            var refusal = assertThrows(IllegalArgumentException.class,
+                    () -> LearningRunReport.verifyManifestInventory(manifest, 1));
+            assertEquals("Selected invocation inventory changed", refusal.getMessage());
+        }
+    }
+
+    @Test void explicitManifestCountMustBeAnIntegerAndTakesPrecedenceOverLegacyCounts() {
+        var manifest = JsonNodeFactory.instance.objectNode()
+                .put("capturedGameplayInvocations", 3).put("capturedQualityInvocations", 1);
+        manifest.put("capturedInvocations", 2);
+        assertDoesNotThrow(() -> LearningRunReport.verifyManifestInventory(manifest, 2));
+
+        var json = JsonNodeFactory.instance;
+        for (var invalid : List.of(json.textNode("4"), json.numberNode(4.5), json.numberNode(Integer.MAX_VALUE + 1L))) {
+            manifest.set("capturedInvocations", invalid);
+            var refusal = assertThrows(IllegalArgumentException.class,
+                    () -> LearningRunReport.verifyManifestInventory(manifest, 4));
+            assertEquals("Invalid captured count", refusal.getMessage());
+        }
     }
 
     private static LearningRunReport.Input input(String id, String status) {

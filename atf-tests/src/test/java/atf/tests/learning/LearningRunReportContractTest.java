@@ -85,14 +85,6 @@ class LearningRunReportContractTest {
                 () -> LearningRunReport.publish(folder.resolve("changed.html"), List.of(source), FIXTURE_REPORT));
     }
 
-    @Test void missingSelectedReceiptCannotBeTurnedIntoASmallerAcceptedSuite()throws Exception{
-        var inputs=List.of(input("selected-a","PASS"),input("selected-b","PASS"));var manifest=JSON.createObjectNode();manifest.put("schemaVersion",1);manifest.put("capturedGameplayInvocations",2);manifest.put(
-            "capturedQualityInvocations",0);var
-            entries=manifest.putArray("receipts");for(var input:inputs)entries.addObject().put("file",input.source().getFileName().toString()).put("sha256",input.sha256()).put("invocationId",
-            input.receipt().path("invocationId").asText());Path file=folder.resolve("selection.json");Files.writeString(file,manifest.toString());AuditedAssertions.assertEquals(2,LearningRunReport.load(folder,file).size());entries.remove(1);
-            Files.writeString(file,manifest.toString());AuditedAssertions.assertThrows(IllegalArgumentException.class,()->LearningRunReport.load(folder,file));
-    }
-
     @ParameterizedTest @EnumSource(EvidencePolicy.DetailLevel.class)
     void everyModePreservesChunkedCheckpointAndIndependentLastFailure(EvidencePolicy.DetailLevel mode)throws Exception{
         var receipt=fixture("segmented-"+mode,"FAIL");

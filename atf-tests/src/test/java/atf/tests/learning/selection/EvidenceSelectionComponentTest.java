@@ -73,6 +73,16 @@ class EvidenceSelectionComponentTest {
         context.text(context.wholeText().replace("Ω <literal>", "CHANGED"));
         Path mutant = root.resolve("changed-report.html");Files.writeString(mutant, document.outerHtml());
         assertThrows(IllegalArgumentException.class, () -> LearningReportHtmlAudit.verify(mutant, loaded), "Changed mandatory context cannot pass the original-value oracle");
+
+        var truncated = manifest.deepCopy();
+        truncated.remove("capturedInvocations");
+        truncated.put("capturedGameplayInvocations", 7).put("capturedQualityInvocations", 1);
+        truncated.withArray("receipts").remove(7);
+        Path truncatedPath = root.resolve("truncated-manifest.json");
+        Files.write(truncatedPath, SelectionFixture.JSON.writeValueAsBytes(truncated));
+        var refusal = assertThrows(IllegalArgumentException.class, () -> LearningRunReport.load(root, truncatedPath));
+        assertEquals("Selected invocation inventory changed", refusal.getMessage());
+
         Files.writeString(root.resolve(rows.get(0).path("file").asText()), "changed capture");
         assertThrows(IllegalArgumentException.class, () -> LearningRunReport.load(root, manifestPath), "Changed source bytes are refused before composition");
         var duplicate = new ArrayList<>(loaded);duplicate.add(loaded.get(0));
