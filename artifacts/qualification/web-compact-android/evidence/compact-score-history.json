@@ -1,0 +1,379 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SCOPED",
+  "criterion": "WEB-16 compact score sheet, vertical scroll to the final history row and touch dismissal",
+  "sourceCommit": "4a4cf98cc9e68edb67eb043364d549d273e4bc0d",
+  "profile": {
+    "api": 28,
+    "densityDpi": 360,
+    "textScale": 1,
+    "displayOverridePx": [
+      720,
+      1280
+    ],
+    "emulatorBootId": "7f77ed14-657a-4a30-ab84-749ae8c410a2",
+    "systemServerPid": 30744,
+    "testUser": 11,
+    "compactDisplaySha256": "cdb67d1f7ec7cc7bcfbd6d5d50a7dd9aaca0fb8e27faf8ae581c317f796e6d2a"
+  },
+  "inputs": {
+    "hand": 24,
+    "playerCount": 4,
+    "playingCheckpointSha256": "8a72adc5c3a51bdb3d07437c7718bd7d4de3e5c10d8667c70dac5bff18291464",
+    "settledCheckpointSha256": "f0ff4e9b75143ae58b4025bbf7d64b018b113a1cf9be3f2d1360ea52cefef4e3",
+    "normalReferenceSha256": "073cb759f8d1a54b36599eca4c2a73b7f6ccfd71dd9d122f3831938d2667e77a"
+  },
+  "apk": {
+    "version": "0.35.2",
+    "sha256": "ed33496838e7656e2310c58ad29885573a51dd0baf752a04ef378166dd9e8dca",
+    "probeSha256": "eec6c84fc9c0aea6663fba2eecea4d2a1fb33d4cbc66abf166badbb03dc09fd6",
+    "englishProbeSha256": "06a44b34fed9d71850916bcb0a468d650f6bdc2b03c6f3cb5bdae0582e7a3466",
+    "romanianProbeSha256": "f6102b1a039fda0d06c514d452a70157576d552909c4c147df8be99e6ef54ede"
+  },
+  "chrome": {
+    "version": "Chrome/101.0.4951.61",
+    "packageSha256": "619decf444afdd20804deff95c60af8928e1ce0c62523ca04bd2a76756958a7f",
+    "cssSha256": "ac4b00bbc9935fd84c2788952c2c8a6eeb5136bca6e7ed18ee143a10a45fe2f4",
+    "transport": "Chrome DevTools HTTP forwarding to the same JVM host"
+  },
+  "sharedJar": {
+    "file": "json-20240205.jar",
+    "sha256": "e89df61466f0807f8a86db0e8805a837e59462c8ca47c67786e432133c490aca"
+  },
+  "score": [
+    [
+      "Probe",
+      0,
+      0,
+      5,
+      114
+    ],
+    [
+      "Teo",
+      1,
+      1,
+      6,
+      174
+    ],
+    [
+      "Vlad",
+      0,
+      0,
+      5,
+      176
+    ],
+    [
+      "Eva",
+      1,
+      0,
+      -1,
+      -20
+    ]
+  ],
+  "observations": {
+    "en": {
+      "apk": {
+        "testUser": 14,
+        "scoreViewportPx": [
+          0,
+          54,
+          720,
+          1172
+        ],
+        "historyViewportPx": [
+          70,
+          371,
+          650,
+          850
+        ],
+        "closePx": [
+          489,
+          996,
+          639,
+          1104
+        ],
+        "settledSha256": "d095580c4767dc5cb59c4c1311b08dcfbee25bf544fe117bfbc4fad71b3a51c0",
+        "scoreNavigation": {
+          "toHistorySwipes": 1,
+          "backToTitleSwipes": 0,
+          "historyActionBounds": [
+            50,
+            924,
+            670,
+            1032
+          ]
+        },
+        "scoreTextSp": {
+          "title": 25,
+          "headers": 11,
+          "values": 13
+        }
+      },
+      "chrome": {
+        "scoreViewportCss": {
+          "width": 320,
+          "height": 441,
+          "dpr": 2.25,
+          "scale": 1,
+          "widthCss": 320,
+          "heightCss": 441.3333435058594
+        },
+        "historyViewportCss": {
+          "width": 320,
+          "height": 441
+        },
+        "closeCss": {
+          "x": 196.23611450195312,
+          "y": 391.46527099609375,
+          "width": 59.92361068725586,
+          "height": 40,
+          "top": 391.46527099609375,
+          "right": 256.159725189209,
+          "bottom": 431.46527099609375,
+          "left": 196.23611450195312
+        },
+        "settledSha256": "25dfec8e92f3b14437347e706e6bcfd2af337b72dd357822a73e5a70e0d67ff0",
+        "lastRowCss": {
+          "x": 63.83333206176758,
+          "y": 317.0138854980469,
+          "width": 215.3333282470703,
+          "height": 21.68055534362793,
+          "top": 317.0138854980469,
+          "right": 279.1666603088379,
+          "bottom": 338.6944408416748,
+          "left": 63.83333206176758
+        },
+        "scrollCss": {
+          "before": 0,
+          "after": 270.6666564941406,
+          "maximum": 271
+        },
+        "historyPaneCss": {
+          "left": 63.83333206176758,
+          "top": 37.58333206176758,
+          "right": 256.15971755981445,
+          "bottom": 338.72221755981445
+        },
+        "historyDomValues": [
+          0,
+          114,
+          1,
+          174,
+          0,
+          176,
+          1,
+          -20
+        ],
+        "totalsOutsideCapturedPane": [
+          -20
+        ],
+        "scoreTextCssPx": {
+          "title": 25,
+          "headers": 11,
+          "values": 13
+        }
+      },
+      "visibleScoreRows": 4,
+      "visibleFinalHistoryRow": 24,
+      "closedByTouch": true,
+      "scoreUnchanged": true,
+      "captures": {
+        "apk": {
+          "score": {
+            "screenshotPx": [
+              720,
+              1280
+            ],
+            "pngSha256": "b590e4d46de97ffa8edb19c1f3c257263fe62fa91fd1e5d844fd9094d8a7a25f",
+            "xmlSha256": "21a3c32129febd7f409d8bf5930e7f439edde12c70fce9dc7143c897fa92f7bf"
+          },
+          "history": {
+            "screenshotPx": [
+              720,
+              1280
+            ],
+            "pngSha256": "db794af04e0fd30c1df195a38395c08485c24934b11457cfe6be3a1136ac29bb",
+            "xmlSha256": "7a01d3653f456eb6fa782ad0e523cb4c22b2a355adb1c023365d5c3b04f826e7"
+          }
+        },
+        "chrome": {
+          "score": {
+            "screenshotPx": [
+              1080,
+              1920
+            ],
+            "pngSha256": "e152f99086ea05ecddb1568285a828746d56c75e84e06138aee4e2609579fe68",
+            "xmlSha256": "0db784314dca9247ffab683d2d79da5e142be6b42ce395f5e6e415a6aadb8406"
+          },
+          "history": {
+            "screenshotPx": [
+              1080,
+              1920
+            ],
+            "pngSha256": "8d38e6d033a8eacf64833d0371d610ddd654e080f2f30b0bf38133fad2e1f45d",
+            "xmlSha256": "ff1e8ee259c856c3b9502bd1b3aeaf335951d3e0ae7716d6c85187a44573560f"
+          }
+        }
+      }
+    },
+    "ro": {
+      "apk": {
+        "testUser": 13,
+        "scoreViewportPx": [
+          0,
+          54,
+          720,
+          1172
+        ],
+        "historyViewportPx": [
+          70,
+          371,
+          650,
+          850
+        ],
+        "closePx": [
+          461,
+          996,
+          639,
+          1104
+        ],
+        "settledSha256": "d095580c4767dc5cb59c4c1311b08dcfbee25bf544fe117bfbc4fad71b3a51c0",
+        "scoreNavigation": {
+          "toHistorySwipes": 1,
+          "backToTitleSwipes": 0,
+          "historyActionBounds": [
+            50,
+            924,
+            670,
+            1032
+          ]
+        },
+        "scoreTextSp": {
+          "title": 25,
+          "headers": 11,
+          "values": 13
+        }
+      },
+      "chrome": {
+        "scoreViewportCss": {
+          "width": 320,
+          "height": 441,
+          "dpr": 2.25,
+          "scale": 1,
+          "widthCss": 320,
+          "heightCss": 441.3333435058594
+        },
+        "historyViewportCss": {
+          "width": 320,
+          "height": 441
+        },
+        "closeCss": {
+          "x": 186.7777862548828,
+          "y": 391.46527099609375,
+          "width": 69.38194274902344,
+          "height": 40,
+          "top": 391.46527099609375,
+          "right": 256.15972900390625,
+          "bottom": 431.46527099609375,
+          "left": 186.7777862548828
+        },
+        "settledSha256": "25dfec8e92f3b14437347e706e6bcfd2af337b72dd357822a73e5a70e0d67ff0",
+        "lastRowCss": {
+          "x": 63.83333206176758,
+          "y": 317.0138854980469,
+          "width": 210.07638549804688,
+          "height": 21.68055534362793,
+          "top": 317.0138854980469,
+          "right": 273.90971755981445,
+          "bottom": 338.6944408416748,
+          "left": 63.83333206176758
+        },
+        "scrollCss": {
+          "before": 0,
+          "after": 270.6666564941406,
+          "maximum": 271
+        },
+        "historyPaneCss": {
+          "left": 63.83333206176758,
+          "top": 37.58333206176758,
+          "right": 256.15971755981445,
+          "bottom": 338.72221755981445
+        },
+        "historyDomValues": [
+          0,
+          114,
+          1,
+          174,
+          0,
+          176,
+          1,
+          -20
+        ],
+        "totalsOutsideCapturedPane": [
+          -20
+        ],
+        "scoreTextCssPx": {
+          "title": 25,
+          "headers": 11,
+          "values": 13
+        }
+      },
+      "visibleScoreRows": 4,
+      "visibleFinalHistoryRow": 24,
+      "closedByTouch": true,
+      "scoreUnchanged": true,
+      "captures": {
+        "apk": {
+          "score": {
+            "screenshotPx": [
+              720,
+              1280
+            ],
+            "pngSha256": "a2f5c6148c947724d90883e2585e49a5ea2345011c42537dec35157d930dae43",
+            "xmlSha256": "297fa0813238db8e021a2c539aed7e65134888d042cad6c8d89886a37add266f"
+          },
+          "history": {
+            "screenshotPx": [
+              720,
+              1280
+            ],
+            "pngSha256": "ddab74ae444ef454498e113a9a29b5d7813067ae4be417cadf35a60bedcd18fb",
+            "xmlSha256": "0dcda745e75748be37f728034b5ac91521eb1dc2d121ee601721668088d31ca5"
+          }
+        },
+        "chrome": {
+          "score": {
+            "screenshotPx": [
+              1080,
+              1920
+            ],
+            "pngSha256": "0bdea3814f7cb3b85c6e772c035dd22353e5b3ad22b095ee6337d0c2852e74f1",
+            "xmlSha256": "9ba16254b0e4d5803bd0c2645f4754ffc524d9757123b4cb38958de653fa6a86"
+          },
+          "history": {
+            "screenshotPx": [
+              1080,
+              1920
+            ],
+            "pngSha256": "b4c3052177f9a6314783dbbdd13d30e346655d2a0f18ec2fcbf82ffcbf06f3cc",
+            "xmlSha256": "e5137bc5f4010d5b8e228aa05de52e46502e5b97d1b193e4495d9f59a030770c"
+          }
+        }
+      }
+    }
+  },
+  "cleanup": {
+    "ownerRestored": true,
+    "displayRestored": true,
+    "leaseReleased": true,
+    "sha256": "c720debea39bf6f97c7690bcdf68d15b57cef915f0b1325d8a5087f62da03304",
+    "englishRetryCleanupSha256": "aebc7867c156b895ed217c8e17df114da3c8beb3b219ccd205bf9a3c53ce8d19",
+    "romanianRetryCleanupSha256": "75b8399acb9f6cf97369333369ad82b4d7a92386952a6784d44b0e7e8b5b68bc"
+  },
+  "report": {
+    "file": "extent-browser.html",
+    "bytes": 4631617,
+    "sha256": "23591b53af259402efe099f1ffd4b69a56a6c3eecec95c7bc3a0b20f8a43a6ca",
+    "originalInlinePngs": 8
+  }
+}
