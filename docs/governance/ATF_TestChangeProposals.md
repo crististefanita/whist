@@ -3525,3 +3525,35 @@ testChanges:
       - config/atf-component-dependencies.json
       - config/atf-component-reader-seals.json
 ```
+
+## Numărul invocărilor capturate la nivel unitar
+
+```yaml
+testChanges:
+  - id: WHIST-REPORT-UNIT-TWELVE-EN
+    status: ACTIVE
+    base: 57e9eef9ee2b3b8c33125069c5930ac5d6116174
+    expires: 2027-01-31
+    reason: Mută verificarea numărului de invocări la unitare și păstrează refuzurile recipiselor reale lipsă sau modificate în publicare.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=LearningReceiptAdmissionUnitTest,LearningRunReportContractTest,EvidenceSelectionComponentTest#completeCompositionKeepsOriginalValuesAndRejectsChangedCaptures,GameEvidenceBodiesContractTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/main/java/atf/tests/learning/LearningRunReport.java
+      - atf-tests/src/test/java/atf/tests/learning/LearningReceiptAdmissionUnitTest.java
+      - atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractTest.java
+      - atf-tests/src/test/java/atf/tests/learning/selection/EvidenceSelectionComponentTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - config/atf-component-reader-seals.json
+  - id: WHIST-REPORT-UNIT-TWELVE-RO
+    status: ACTIVE
+    base: 7f446a16dd05adaffb49dcb03c851e1d04a53649
+    expires: 2027-01-31
+    reason: Mută verificarea numărului de invocări la unitare și păstrează refuzurile recipiselor reale lipsă sau modificate în publicare.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=LearningReceiptAdmissionUnitTest,LearningRunReportContractTest,EvidenceSelectionComponentTest#completeCompositionKeepsOriginalValuesAndRejectsChangedCaptures,GameEvidenceBodiesContractTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/main/java/atf/tests/learning/LearningRunReport.java
+      - atf-tests/src/test/java/atf/tests/learning/LearningReceiptAdmissionUnitTest.java
+      - atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractTest.java
+      - atf-tests/src/test/java/atf/tests/learning/selection/EvidenceSelectionComponentTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - config/atf-component-reader-seals.json
+```
