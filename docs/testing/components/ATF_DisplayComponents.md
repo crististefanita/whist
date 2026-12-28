@@ -123,16 +123,15 @@ Dintr-o copie temporară a aplicației, cu dependențele pregătite:
 .\gradlew.bat :app:testDebugUnitTest -Pwhist.displayComponents=true --offline --no-daemon
 ```
 
-Pentru imaginile de componentă ale istoricului, proprietatea opțională indică un director extern; testele funcționează și fără export, în directoare temporare proprii:
+Setează `whist.historyRasterOutput` la un director extern pentru a păstra imaginile PNG ale istoricului. Când proprietatea lipsește, testele folosesc directoarele lor temporare.
 
 ```powershell
 $historyRasterOutput = Join-Path ([IO.Path]::GetTempPath()) 'whist-history-raster'
 .\gradlew.bat :app:historyRasterTest "-Pwhist.historyRasterOutput=$historyRasterOutput" --offline --no-daemon
 ```
 
-PNG-ul exportat este o randare controlată de componentă, nu o captură Android. Etichetele și valorile provin din proiecția aplicației, iar fonturile și adaptorul grafic aparțin JVM-ului de test.
-
-Sursele din `src/rasterTest/java` folosesc JDK-ul complet printr-o sarcină de compilare separată; compilarea unităților Android păstrează suprafața SDK. `historyRasterTest` consumă aceleași clase ale aplicației și fixture-uri legale deja compilate; verificarea `check` include ambele colecții.
+- `historyRasterTest` redă proiecția aplicației cu fonturile JVM și fixture-uri legale. Compilează sursele din `src/rasterTest/java` pe JDK, iar `check` rulează atât colecția de raster, cât și testele JVM Android.
+- [Contractul istoricului scorului](../../game/ATF_ScoreHistory.md) trimite la dovezile separate de pe APK-ul instalat.
 
 ## Raportarea componentelor istoricului
 
