@@ -10,7 +10,7 @@ Cazurile controlate la cinci locuri detașează masa înaintea primei desenări 
 
 - Colecția Gradle Display completă, rulată offline, a reconciliat 112 cazuri JUnit trecute cu un singur HTML de audit. Controlul a păstrat eliminarea ascultătorilor și a suprimat doar notificarea de refacere. Verificarea detașării a eșuat în acel caz.
 - Pe emulatorul Android API 28 în portret, instrumentarea a îndepărtat masa reală înainte de prima desenare. Intervalul de 1.500 ms s-a păstrat cu animațiile sistemului activate și dezactivate. Colectarea a pornit doar pe masa nouă, iar ecranul scorului a eliberat ascultătorii.
-- Suprapunerile sistemului și un cadru gol au limitat primele capturi de detașare la diagnostic. [Feedbackul Android](../../../docs/feedback/ATF_Android.md#calificarea-modificărilor-vizuale) urmărește verificările rămase pentru raster și ritmul cadrelor.
+- Suprapunerile sistemului și un cadru gol au limitat primele capturi de detașare la diagnostic. [Feedbackul Android](../../../docs/feedback/ATF_Android.md#calificarea-modificărilor-vizuale) urmărește verificările rasterului și repetarea pauzelor măsurate între cadre.
 
 - [Recipisa de calificare](evidence/qualification.json)
 - [Contractul componentelor de afișaj](../../../docs/testing/components/ATF_DisplayComponents.md)
@@ -63,6 +63,24 @@ flowchart LR
 </details>
 
 [Recipisa dialogurilor suprapuse](evidence/native-overlapping-dialogs.json)
+
+<a id="native-collection-frame-pacing"></a>
+
+## Ritmul cadrelor la colectarea nativă
+
+Măsurare pe APK-ul semnat Whist 0.35.2 cu patru locuri, în portret standard, cu animațiile activate pe emulatorul Android API 28.
+
+| Indicator | Observație |
+| --- | ---: |
+| Rata afișajului | 60 Hz |
+| Cadre de mișcare corelate | 4/4 |
+| Durata randării (p50 / p95 / max) | 589,174 / 832,839 / 832,839 ms |
+| Cel mai lung interval între cadrele VSync corelate | 300,953 ms |
+| Notificări de măsurare nelivrate | 0 |
+
+- Scorul aceleiași mâini legale a apărut o singură dată. Capturile PNG și XML de accesibilitate încadrează animația.
+- [Metricile ferestrei Android](https://developer.android.com/reference/android/view/FrameMetrics) leagă mișcarea observată înainte de desenare de timestampul VSync efectiv. Cel mai lung interval VSync observat a depășit intervalul nominal al afișajului. În feedback rămâne verificarea repetării acestor pauze.
+- [Recipisa ritmului cadrelor native](evidence/native-collection-frame-pacing.json)
 
 <a id="native-home-resume"></a>
 

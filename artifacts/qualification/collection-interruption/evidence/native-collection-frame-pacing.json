@@ -1,0 +1,94 @@
+{
+  "status": "PASS_SCOPED",
+  "performanceVerdict": "NOT_EVALUATED",
+  "kind": "NATIVE_ANDROID_COLLECTION_FRAME_PACING",
+  "schemaVersion": 1,
+  "apk": {
+    "name": "WhistLab-0.35.2.apk",
+    "version": "0.35.2",
+    "sha256": "ed33496838e7656e2310c58ad29885573a51dd0baf752a04ef378166dd9e8dca",
+    "certificateSha256": "b80c45a9b52ef0c83dcb929ba4aeb8775c836e5e6d587324d7ec725c079fb4c3",
+    "sourceCommit": "bb91d89db01ca3b3e6708f496912703de0c53a11",
+    "catalogCommit": "6ac644359e484fc321d7956c7dea9b07d40e22c0"
+  },
+  "profile": {
+    "androidApi": 28,
+    "display": "1080x1920@440",
+    "orientation": "portrait",
+    "language": "EN",
+    "fontScale": 1,
+    "animatorsEnabled": true
+  },
+  "scenario": {
+    "game": "ROMANIAN_WHIST",
+    "seats": 4,
+    "hand": 1,
+    "fixtureSha256": "61ad484aebc55af116343180ed6aee09abf21c31820f030fb9538e7caaf54b77",
+    "scoreTransitions": 1,
+    "winnerSeat": 2,
+    "totals": [
+      5,
+      5,
+      -1,
+      5
+    ]
+  },
+  "pacing": {
+    "source": "Android Window FrameMetrics, matched to movement pre-draw by actual VSync timestamp",
+    "refreshHz": 60.000004,
+    "nominalDisplayIntervalMs": 16.667,
+    "rawWindowFrameMetrics": 9,
+    "observedMovingDraws": 4,
+    "matchedMovingFrames": 4,
+    "unmatchedMovingDraws": 0,
+    "undeliveredMetricReports": 0,
+    "motionDrawSpanMs": 601.38,
+    "renderDurationMs": {
+      "p50": 589.174,
+      "p95": 832.839,
+      "max": 832.839
+    },
+    "renderDurationsOverDisplayInterval": 4,
+    "maximumGapBetweenMatchedVsyncsMs": 300.953
+  },
+  "evidence": {
+    "traceSha256": "f25523c8f30cbea8dc8e74b9e85c5857c881ab2dce12e0c855bedbd3859c4c31",
+    "transcriptSha256": "9b079d3747581de960c5a2e6541be75986561a2652113876dfa3993e299a0046",
+    "probeSha256": "36f862d59cc04b3ac9ee0942278d8634fc89ba73502955998b980a1be1a399b7",
+    "probeSourceSha256": "bff211f1929a7c9008a246fb0be5df5b29b22eb5a9cddafdcf74b41fe5d100e5",
+    "cleanupSha256": "4599fea2c282624fce0d211c2d5a6cdcec79c4bb06a6056f3b42b2ae82503008",
+    "ownerRestored": true,
+    "ownerValidationRetried": true,
+    "frames": {
+      "before-play": {
+        "object": "objects/4aa8a737e382551d7b3ea09d6125f30a823959dfedcb0f99231fb99bcd66fcb5.png",
+        "bytes": 99777,
+        "sha256": "4aa8a737e382551d7b3ea09d6125f30a823959dfedcb0f99231fb99bcd66fcb5",
+        "width": 1080,
+        "height": 1920
+      },
+      "settled-score": {
+        "object": "objects/d639a3eb395ee245cbd98c76116aaf77d8feb46d7adcaa05307cef60c73e99da.png",
+        "bytes": 90294,
+        "sha256": "d639a3eb395ee245cbd98c76116aaf77d8feb46d7adcaa05307cef60c73e99da",
+        "width": 1080,
+        "height": 1920
+      }
+    },
+    "hierarchy": {
+      "before-play": {
+        "object": "objects/8854b46c9d257f18024e20fc156770ab92424ad60114679753daaf0546f56ef4.xml",
+        "sha256": "8854b46c9d257f18024e20fc156770ab92424ad60114679753daaf0546f56ef4",
+        "windowId": 1191,
+        "bytes": 7761
+      },
+      "settled-score": {
+        "object": "objects/5e12e47b5bf1446178374181ac22d1c3a075055381b013689a8d922fd7b89592.xml",
+        "sha256": "5e12e47b5bf1446178374181ac22d1c3a075055381b013689a8d922fd7b89592",
+        "windowId": 1191,
+        "bytes": 5856
+      }
+    }
+  },
+  "scope": "One standard-portrait emulator measurement. Render submission metrics and matched VSync gaps describe this sample. Follow-up includes a repeat check for the observed frame gaps and separate configuration-change coverage."
+}
