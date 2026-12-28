@@ -30,7 +30,7 @@ flowchart LR
 | [Game](game/README.md) | What are the rules, variants, difficulty levels and scoring data? |
 | [AI players](ai/README.md) | How do players turn the information they are allowed to see into a decision? |
 | [Offline learning](learning/README.md) | How do we use the corpus, comparisons and holdout evaluation? |
-| [Testing](testing/README.md) | Which test layer, collection and oracle verify the change? [Module × level matrix](testing/ATF_TestingGuide.md#detailed-module--test-level-matrix). |
+| [Testing](testing/README.md) | Which test layer, collection and oracle verify the change? [Module × level matrix](testing/ATF_TestingStrategy.md#detailed-module--test-level-matrix). |
 | [Reporting](testing/reporting/README.md) | How do we retain results and verify that they were published? |
 | [Platform](platform/README.md) | How do we integrate binary libraries, deliver Android and verify the local iOS adapter? |
 | [Governance](governance/README.md) | How do we maintain the quality of code, documentation and changes? |
@@ -40,7 +40,7 @@ flowchart LR
 
 | What changed | Start with | What to verify |
 |---|---|---|
-| A game rule | [Rules and variants](game/README.md) | Check the variant profile, engine, independent test and bilingual help. [Capability evidence](testing/ATF_TestingGuide.md#capability-evidence) |
+| A game rule | [Rules and variants](game/README.md) | Check the variant profile, engine, independent test and bilingual help. [Capability evidence](testing/ATF_TestingStrategy.md#capability-evidence) |
 | An AI policy | [Policy evolution](learning/ATF_PolicyEvolution.md) | Check the allowed observation, decision model, local regression and evaluation protocol. |
 | A game adapter | [Game transfer](learning/ATF_GameTransfer.md) | Verify the domain contract, adapter and independent oracle before training. |
 | An Android flow | [Android verification](testing/ATF_Android.md) | Identify the APK and compare component and device evidence on the same game state. |

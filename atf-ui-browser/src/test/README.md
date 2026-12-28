@@ -28,4 +28,4 @@ This source root owns reusable support for browser acceptance: session lifecycle
 - Isolate browser storage and own the session and host lifecycle; cleanup retains the original error when both execution and teardown fail.
 - Keep generated results outside the source tree and publish only the current qualified dossier.
 
-[Browser module](../../README.md) · [Testing guide](../../../docs/testing/ATF_TestingGuide.md)
+[Browser module](../../README.md) · [Testing strategy](../../../docs/testing/ATF_TestingStrategy.md)

@@ -25,14 +25,14 @@ import static atf.tests.documentation.policy.DocumentationContentPolicy.publicRe
 class DocumentationPolicyGovernanceTest {
     @Test void capabilityEvidenceFollowsNativeTestLevelsAndCollections() throws Exception {
         var root = GovernanceProject.locateProjectRoot();
-        String guide = Files.readString(root.resolve("docs/testing/ATF_TestingGuide.md"));
+        String guide = Files.readString(root.resolve("docs/testing/ATF_TestingStrategy.md"));
         AuditedAssertions.assertEquals(List.of(), CapabilityEvidenceRules.inspect(root, guide),
                 "Capability proofs match the native test owners and levels");
     }
 
     @Test void capabilityEvidenceDetectsLostLevelAndMisdirectedTask() throws Exception {
         var root = GovernanceProject.locateProjectRoot();
-        String guide = Files.readString(root.resolve("docs/testing/ATF_TestingGuide.md"));
+        String guide = Files.readString(root.resolve("docs/testing/ATF_TestingStrategy.md"));
         String tick = "`";
         String module = "| " + tick + "whist-lab-app/app" + tick + " | — | ";
         var missingLevel = CapabilityEvidenceRules.inspect(root, guide.replace(module + "✅ |", module + "— |"));

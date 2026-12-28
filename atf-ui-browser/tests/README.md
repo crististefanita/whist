@@ -24,7 +24,7 @@ Shared contract for components and E2E. The adapter owns the platform protocol; 
 - Cases cover mixed deployments, interrupted writes, corrupt-byte repair, project isolation, native-host exclusion, timeout cleanup and complete-cache eviction.
 - [Packaging units](offline-delivery.unit.test.mjs) cover deterministic build identities and invalid inventories without Extent.
 
-Core owns neutral observations and the continuity oracle; Whist supplies legal schedules and both adapters. Components verify all legal combinations, actors and winners without pictures, capturing preconditions and original comparisons in Extent. [Executable module × level matrix](../../docs/testing/ATF_TestingGuide.md)
+Core owns neutral observations and the continuity oracle; Whist supplies legal schedules and both adapters. Components verify all legal combinations, actors and winners without pictures, capturing preconditions and original comparisons in Extent. [Executable module × level matrix](../../docs/testing/ATF_TestingStrategy.md#detailed-module--test-level-matrix)
 
 The test-only [static host](../src/test/java/ro/cardtable/testing/browser/StaticSiteHost.java) admits a flat delivered-site snapshot before starting HTTP. It serves imported modules, styles and reference fonts with their original bytes and MIME types; missing local dependencies stop startup. Controlled [HTTP components](static-host.test.mjs) verify admission, rejected methods/paths and snapshot immutability without starting a browser or creating pictures.
 

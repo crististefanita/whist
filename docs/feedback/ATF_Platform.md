@@ -22,7 +22,7 @@ Open Android and Web acceptance lives here. [Platform guides](../platform/README
 
 ## Qualification of the Web Adapter
 
-[Paired APK and Chrome procedure](../platform/ATF_BrowserPresentation.md#paired-device-evidence) · [Adapter documentation](../../atf-ui-browser/README.md) · [Shared display plan](../testing/ATF_TestingGuide.md#ui-three-module-plan)
+[Paired APK and Chrome procedure](../platform/ATF_BrowserPresentation.md#paired-device-evidence) · [Adapter documentation](../../atf-ui-browser/README.md) · [Shared display plan](../testing/ATF_TestingStrategy.md#ui-three-module-plan)
 
 ### Qualification on the same device
 

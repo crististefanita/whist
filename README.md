@@ -4,7 +4,7 @@
 
 Whist Lab is a local trick-taking game for 3–6 players and a laboratory for verifying its rules, interfaces and playing policies. Android and browser editions use the same Java engine; the project keeps game correctness, rendered behavior and release qualification as distinct verification responsibilities.
 
-A turn begins with the player’s hand and public plays. The player follows suit when possible. The engine resolves the completed trick and identifies who leads next. [Game rules](docs/game/README.md) · [Proof for one trick](docs/testing/ATF_TestingGuide.md#one-trick-proof)
+A turn begins with the player’s hand and public plays. The player follows suit when possible. The engine resolves the completed trick and identifies who leads next. [Game rules](docs/game/README.md) · [Proof for one trick](docs/testing/ATF_TestingStrategy.md#one-trick-proof)
 
 ## Game
 
@@ -223,7 +223,7 @@ flowchart LR
 
 | Question | Guide |
 |---|---|
-| Which checks should run? | [Test strategy](docs/testing/ATF_TestingStrategy.md) · [Module × level matrix](docs/testing/ATF_TestingGuide.md#detailed-module--test-level-matrix) · [Collections](docs/testing/execution/ATF_Collections.md) · [Android](docs/testing/ATF_Android.md) |
+| Which checks should run? | [Test strategy](docs/testing/ATF_TestingStrategy.md) · [Module × level matrix](docs/testing/ATF_TestingStrategy.md#detailed-module--test-level-matrix) · [Collections](docs/testing/execution/ATF_Collections.md) · [Android](docs/testing/ATF_Android.md) |
 | Where is the evidence for the latest delivery? | [Android release audit](artifacts/README.md#reading-the-audit) · [Web test dossier](artifacts/WEB/README.md) |
 | What protects code and documentation? | [Quality governance](docs/governance/README.md) · [Documentation standard](docs/governance/ATF_Documentation.md) |
 | Where do configuration and generated paths belong? | [Project configuration](config/README.md) · [Execution and reuse](docs/testing/execution/ATF_CollectionExecution.md) |

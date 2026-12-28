@@ -74,6 +74,6 @@ Four Maven owners, nine Gradle owners and one launcher owner are scored separate
 
 Chess makes the path from the source owner to the exact selector visible in one matrix. The prerequisites and retained report scope are part of the same route. [Chess executable test matrix](https://github.com/crististefanita/chess/blob/b7e02dc7a32403ca54ce3980194127d761de176c/atf-tests/test-matrix.md)
 
-- Extend the existing test-layer and capability checks to runnable commands in the owner READMEs. The Whist testing guide already routes owners to the right layer. [Whist testing guide](../testing/ATF_TestingGuide.md)
+- Extend the existing test-layer and capability checks to runnable commands in the owner READMEs. The Whist testing strategy already routes owners to the right layer. [Whist testing strategy](../testing/ATF_TestingStrategy.md)
 - Capture real task traces in parallel across a product owner and a retrieval owner. Compare the selected inputs and proof with the declared scope before extending any orchestrator. [Whist execution and recovery](../testing/execution/ATF_QualificationExecution.md)
 - This delivery corrected the stale module name in the Android owner READMEs. The documented Gradle project is `:card-table-android` and the source directory is `atf-card-table-ui`. Offline Gradle discovery listed all three documented tasks under `:card-table-android`. [Android owner](../../whist-lab-app/atf-card-table-ui/README.md)

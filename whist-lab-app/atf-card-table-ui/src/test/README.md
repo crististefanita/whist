@@ -20,4 +20,4 @@ The Android project owns renderer-specific host tests and source-boundary checks
 
 Real widget geometry, fonts, focus and touch need separate native instrumentation. A host component or an equal policy plan does not qualify painted pixels. Preserve case identities when moving assertions between owners.
 
-[Common strategy](../../../../docs/testing/README.md) · [Module × level matrix](../../../../docs/testing/ATF_TestingGuide.md) · [Native instrumentation](../androidTest/README.md)
+[Common strategy](../../../../docs/testing/README.md) · [Module × level matrix](../../../../docs/testing/ATF_TestingStrategy.md#detailed-module--test-level-matrix) · [Native instrumentation](../androidTest/README.md)

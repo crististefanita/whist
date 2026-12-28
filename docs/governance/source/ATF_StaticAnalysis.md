@@ -137,4 +137,4 @@ Configure the Android SDK for the declared platform, an external Gradle user hom
 6. Reuse earlier checks for unaffected source, configuration and dependencies.
 7. Promote stable rules to this guide and remove demonstrated completed feedback criteria.
 
-[Governance index](../README.md) · [Package responsibilities](ATF_Packages.md) · [Testing strategy](../../testing/ATF_TestingGuide.md)
+[Governance index](../README.md) · [Package responsibilities](ATF_Packages.md) · [Testing strategy](../../testing/ATF_TestingStrategy.md)

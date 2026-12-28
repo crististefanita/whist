@@ -94,4 +94,4 @@ For the full reference test target, prepare the pinned J2ObjC distribution and r
 
 The remaining Android–iOS acceptance is deferred. Resume with the paired checks and evidence recorded in feedback. Painted geometry still requires device measurements when the builds use the same bundle. [IOS-01 and IOS-02](../docs/feedback/ATF_iOS.md)
 
-[Platform scope](../docs/platform/ATF_iOSDelivery.md) · [Shared test strategy](../docs/testing/ATF_TestingGuide.md) · [WKWebView](https://developer.apple.com/documentation/webkit/wkwebview)
+[Platform scope](../docs/platform/ATF_iOSDelivery.md) · [Shared test strategy](../docs/testing/ATF_TestingStrategy.md) · [WKWebView](https://developer.apple.com/documentation/webkit/wkwebview)

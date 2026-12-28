@@ -10,7 +10,7 @@ Start with the risk to a Whist contract. The [Testing strategy](ATF_TestingStrat
 
 | Question | Guide |
 |---|---|
-| Which module owns the test, and which level is declared? | [Testing guide and detailed matrix](ATF_TestingGuide.md) |
+| Which module owns the test, and which level is declared? | [Module × test level matrix](ATF_TestingStrategy.md#detailed-module--test-level-matrix) |
 | Which boundary belongs at unit, component, integration or E2E level? | [Test architecture](execution/ATF_Architecture.md) |
 | What selection do I run for my change? | [Collections and commands](execution/ATF_Collections.md) |
 | How do I justify an AI decision without opponents’ actual hands? | [Components and oracles](components/ATF_AiComponents.md) |
@@ -32,7 +32,7 @@ Start with the risk to a Whist contract. The [Testing strategy](ATF_TestingStrat
 | Question | Guide |
 |---|---|
 | How do I check geometry, scrolling and captures? | [Screen profiles](reporting/ATF_Display.md) |
-| Where do shared presentation and adapter tests belong? | [Core and detailed module × level matrix](ATF_TestingGuide.md#gradle-and-browser-boundaries) |
+| Where do shared presentation and adapter tests belong? | [Core and detailed module × level matrix](ATF_TestingStrategy.md#gradle-and-browser-boundaries) |
 | What can I check about the display without the emulator? | [Display components](components/ATF_DisplayComponents.md) |
 | How do I check the game, geometry and gestures in the browser? | [Adapter and Playwright Components](../platform/ATF_BrowserPresentation.md#verification) |
 | How do APK and Web reuse every-seat phase assertions? | [Shared table continuity](components/ATF_TableContinuity.md) |

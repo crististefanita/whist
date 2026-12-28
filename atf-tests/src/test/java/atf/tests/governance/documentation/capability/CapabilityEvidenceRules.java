@@ -41,7 +41,7 @@ public final class CapabilityEvidenceRules {
         var document = MarkdownSource.parse(markdown);
         var tables = document.tables().stream().filter(table -> HEADERS.contains(table.rows().getFirst()))
                 .filter(table -> document.lines().get(table.start() - 1).depth() == 0).toList();
-        if (tables.size() != 1) return List.of(hint("Keep one visible capability evidence table in the testing guide."));
+        if (tables.size() != 1) return List.of(hint("Keep one visible capability evidence table in the testing strategy."));
 
         var auditedLevels = properties(root.resolve("config/gradle-audit-collections.properties"));
         var appOwners = properties(root.resolve("config/gradle-app-collections.properties"));
@@ -154,6 +154,6 @@ public final class CapabilityEvidenceRules {
     }
 
     private static String hint(String task) {
-        return "DOC-CAPABILITY-EVIDENCE | Repair hint: " + task + " | Owner: docs/testing/ATF_TestingGuide.md";
+        return "DOC-CAPABILITY-EVIDENCE | Repair hint: " + task + " | Owner: docs/testing/ATF_TestingStrategy.md";
     }
 }
