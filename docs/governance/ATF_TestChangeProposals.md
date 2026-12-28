@@ -3653,3 +3653,35 @@ testChanges:
       - docs/testing/ATF_TestingGuide.md
     allowDelete: true
 ```
+
+### Bugetul opțional comun al raportului
+
+```yaml
+testChanges:
+  - id: WHIST-REPORT-UNIT-FIFTEEN-EN
+    status: ACTIVE
+    base: ca231319d3e23ccc6f7aace68fad8140153f7115
+    expires: 2027-01-31
+    reason: Verifică direct bugetul opțional comun și păstrează inventarul publicat și câmpurile obligatorii în matricea Extent existentă.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=atf.tests.suites.components.AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/main/java/atf/tests/reporting/GameReportPresentation.java
+      - atf-tests/src/main/java/atf/tests/reporting/GameReportSession.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameReportPublicationContractTest.java
+      - config/atf-component-reader-seals.json
+  - id: WHIST-REPORT-UNIT-FIFTEEN-RO
+    status: ACTIVE
+    base: 4df80fccdcfaa2835441736c8fcacb385144309c
+    expires: 2027-01-31
+    reason: Verifică direct bugetul opțional comun și păstrează inventarul publicat și câmpurile obligatorii în matricea Extent existentă.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=atf.tests.suites.components.AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/main/java/atf/tests/reporting/GameReportPresentation.java
+      - atf-tests/src/main/java/atf/tests/reporting/GameReportSession.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameReportPublicationContractTest.java
+      - config/atf-component-reader-seals.json
+```
