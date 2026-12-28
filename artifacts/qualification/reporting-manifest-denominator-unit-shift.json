@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "kind": "WHIST_CAPTURED_MANIFEST_UNIT_QUALIFICATION",
+  "status": "PASS",
+  "source": {
+    "main": "5836292634b786e74644088d89307cfaee8ab7a2",
+    "main_RO": "316c99d370c1cdb67ff954151c232c5e7974c929",
+    "testedCode": "cb3dbfaab37c4bcb975edeeb7fd671e5c2d370be",
+    "testedBlobs": [
+      {
+        "gitBlob": "c69a43317435533b0d8e79cec4d3e1df021d7110",
+        "path": "atf-tests/src/main/java/atf/tests/learning/LearningRunReport.java"
+      },
+      {
+        "gitBlob": "9f5bf64b6dff943d9daeb51931830540cbf41f5c",
+        "path": "atf-tests/src/test/java/atf/tests/learning/LearningReceiptAdmissionUnitTest.java"
+      },
+      {
+        "gitBlob": "ad4b5fac8edd7e67e04aec099a746d5847ac1702",
+        "path": "atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractTest.java"
+      },
+      {
+        "gitBlob": "daa91a458c3c2820529388ab0975a5fafeb3030e",
+        "path": "atf-tests/src/test/java/atf/tests/learning/selection/EvidenceSelectionComponentTest.java"
+      },
+      {
+        "gitBlob": "400fa1123f59615d81bb89208bcc39fe88ffc3ad",
+        "path": "atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java"
+      }
+    ]
+  },
+  "baseline": {
+    "source": "57e9eef9ee2b3b8c33125069c5930ac5d6116174",
+    "scope": {
+      "suite": "atf.tests.suites.components.AtfReportingComponentSuite",
+      "population": 55,
+      "passed": 55
+    },
+    "extent": {
+      "file": "component-whist-extent-f80762d5-1ba8-4485-bab8-b075da7b9e0a.html",
+      "sha256": "c8a571f0605f353a3ae28fa968c0acd5f2e88f8e08627198c15c8abd33ad72da",
+      "bytes": 3377798,
+      "publicationReceiptSha256": "a5cc0476a2c940c8be184aa7f22738fe1118bd6579e49c40f3d9d17dcf0f82f3",
+      "heapProfiles": [
+        "baseline",
+        "comparison-volume",
+        "body-volume",
+        "failure-density",
+        "capture-volume",
+        "combined-envelope"
+      ]
+    },
+    "interruptedAttempt": {
+      "status": "INTERRUPTED",
+      "logSha256": "d84a68fc28455bd5a864e7c48b02f16d14dc59875add67d26474c832e05df560",
+      "interruptionReceiptSha256": "549957dd2a53234dd87d8d02540c1bfc37e70bcc4781cbde597da6703123e346"
+    }
+  },
+  "reportingSuitePopulation": {
+    "before": 55,
+    "after": 54,
+    "removed": [
+      "atf.tests.learning.LearningRunReportContractTest#missingSelectedReceiptCannotBeTurnedIntoASmallerAcceptedSuite"
+    ]
+  },
+  "focusedMaven": {
+    "passed": 15
+  },
+  "nestedUnitGate": {
+    "before": 44,
+    "after": 46,
+    "added": [
+      "[engine:junit-jupiter]/[class:atf.tests.learning.LearningReceiptAdmissionUnitTest]/[method:bothManifestFormatsRejectAChangedInvocationInventory()]",
+      "[engine:junit-jupiter]/[class:atf.tests.learning.LearningReceiptAdmissionUnitTest]/[method:explicitManifestCountMustBeAnIntegerAndTakesPrecedenceOverLegacyCounts()]"
+    ]
+  },
+  "comparison": {
+    "status": "PASS",
+    "scope": "Captured manifest inventory and the nested reporting unit gate",
+    "beforeInvocations": [
+      "[engine:junit-jupiter]/[class:atf.tests.learning.LearningRunReportContractTest]/[method:missingSelectedReceiptCannotBeTurnedIntoASmallerAcceptedSuite()]",
+      "[engine:junit-jupiter]/[class:atf.tests.learning.selection.EvidenceSelectionComponentTest]/[method:completeCompositionKeepsOriginalValuesAndRejectsChangedCaptures(atf.android.evidence.component.ComponentInputs)]",
+      "[engine:junit-jupiter]/[class:atf.tests.reporting.GameEvidenceBodiesContractTest]/[method:reportBodyUnitsPass(atf.android.evidence.component.ComponentInputs)]"
+    ],
+    "afterInvocations": [
+      "[engine:junit-jupiter]/[class:atf.tests.learning.selection.EvidenceSelectionComponentTest]/[method:completeCompositionKeepsOriginalValuesAndRejectsChangedCaptures(atf.android.evidence.component.ComponentInputs)]",
+      "[engine:junit-jupiter]/[class:atf.tests.reporting.GameEvidenceBodiesContractTest]/[method:reportBodyUnitsPass(atf.android.evidence.component.ComponentInputs)]"
+    ],
+    "shiftedInvocations": [
+      "[engine:junit-jupiter]/[class:atf.tests.learning.LearningRunReportContractTest]/[method:missingSelectedReceiptCannotBeTurnedIntoASmallerAcceptedSuite()]"
+    ],
+    "before": {
+      "extentBytes": 2479506,
+      "restoredSha256": "86b3451ec6ba1bb1ea2e55278c71d6117808ecd75bd988d4c9cc1b6c2fd31be2",
+      "publishedFiles": 5,
+      "publishedBytes": 2483752,
+      "uniqueBodies": 14,
+      "references": 14
+    },
+    "after": {
+      "extentBytes": 2463744,
+      "restoredSha256": "a329ce3baf813f8f333def23fce5e9016ffdbaf8e67488c7da6593b78b8b7674",
+      "publishedFiles": 5,
+      "publishedBytes": 2466589,
+      "uniqueBodies": 10,
+      "references": 11
+    },
+    "savedExtentBytes": 15762,
+    "savedPublishedBytes": 17163
+  },
+  "fullSuiteExtent": {
+    "file": "component-whist-extent-d526a41f-4143-4505-a085-a68505cf453e.html",
+    "sha256": "600300b12abc36f9bdb33139625247664b3a7b783e9a361ca8a9c01b605288fa",
+    "bytes": 3378503,
+    "publicationReceiptSha256": "efb293b787205ba3a5398e176f7214cf564df591872c159580e608556b9bac2a",
+    "heapProfiles": [
+      "baseline",
+      "comparison-volume",
+      "body-volume",
+      "failure-density",
+      "capture-volume",
+      "combined-envelope"
+    ]
+  },
+  "retainedBoundary": "The component still reads and publishes a complete captured manifest from real files, and refuses a missing or changed receipt.",
+  "evidenceSha256": {
+    "baselineMaven": "7ba5006b5da960c569dbcaceae36e22e8122f7ea9e101ad29429249731e790be",
+    "baselineIdentity": "598f7f80ba66a5179f0e2715f7d2dc2f4be2b2a93c1adc1feb4f90bf149ab72e",
+    "candidateMaven": "4a97181298b1c975aa89a4d1f8878fcdced1f7bd132cbf1c13a1676909b761e1",
+    "candidateIdentity": "fb79f12c1a0f0e389cae393330b3e5ddf55fc6e5356160764ab1c49c189594fa",
+    "focusedMaven": "4c970a73e303db0bd6845d7a87969d260bf0a7f24fcb789d8b8422ce16f5c1ff",
+    "focusedJars": "dabe3394577151ed71dba053e60336d254433fc2b75927f73567420ac1f890d7",
+    "unitGate": "1794269a05c48ed9427d2859c8ab0c94a5b574381254c929b4d7b38ccdb2ee61",
+    "footprint": "39d4c24fc4b86771c3c19716c2cb56ed7a1e5f6592f5e3ab9bc838de9768b48b"
+  }
+}
