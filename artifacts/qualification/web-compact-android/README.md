@@ -65,6 +65,7 @@ flowchart LR
 | Table handoff · 6 seats | Qualified / Qualified |
 
 - Before play, the identical three-seat checkpoint shows the same readable player names in the APK and Chrome. The 17-card hand reveal and handoff still need a paired result.
+- At five seats in Down and Up, the APK header is entirely above the display before and after play in EN and RO. Chrome shows the header. The two clients played the same card and reached the same checkpoint. [Five-seat evidence](evidence/five-seat-header.json)
 - Signed APK 0.35.2 clips the upper 62 logical pixels of the hand details and trump tile when the six-seat Long Romanian title wraps. The evidence records EN and RO before and after the played card.
 - The receipt identifies both disposable users when a pair spans leases on the same Android boot, System Server and compact profile.
 

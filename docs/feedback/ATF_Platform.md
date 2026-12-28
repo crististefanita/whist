@@ -45,6 +45,7 @@ The signed Whist 0.35.2 APK and Chrome 101 agree on the score sheet at four seat
 - The compact retest qualifies touch dismissal in both languages for game rules, achievements, setup, rules and schedule. [Widget matrix](../../artifacts/qualification/web-compact-android/README.md#compact-widget-matrix)
 - The table samples use legal dense hands and one human card followed by the AI handoff. The receipt records the seat counts that qualified.
 - Before play, the identical three-seat checkpoint shows the same readable player names in the APK and Chrome. The 17-card hand reveal and handoff still need a paired result.
+- Fix the offscreen APK header at five seats in Down and Up. The before/after game states already agree. [Five-seat evidence](../../artifacts/qualification/web-compact-android/evidence/five-seat-header.json)
 - Signed APK 0.35.2 clips the upper 62 logical pixels of the hand details and trump tile when the six-seat Long Romanian title wraps. The evidence records EN and RO before and after the played card.
 - The receipt identifies both disposable users when a pair spans leases on the same Android boot, System Server and compact profile.
 
