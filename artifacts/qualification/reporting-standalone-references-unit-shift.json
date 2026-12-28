@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "kind": "WHIST_STANDALONE_REPORT_REFERENCE_UNIT_QUALIFICATION",
+  "status": "PASS",
+  "source": {
+    "main": "4b654fa616054d12c0bae62093b696ef57cc7457",
+    "main_RO": "99981670ed52c50a05c296b7941b0b5f88a5d49b",
+    "testedCode": "ff3844cf2888e08a6c62656436bef15066cfbf86",
+    "testedBlobs": [
+      {
+        "gitBlob": "3af39b871f634f72b4111aacc6a06ac432d0b5a6",
+        "path": "atf-tests/src/main/java/atf/tests/reporting/autonomy/StandaloneReportContract.java"
+      },
+      {
+        "gitBlob": "30f531cbd99a991831eb5e2a2c59acc6ce962a12",
+        "path": "atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java"
+      },
+      {
+        "gitBlob": "1d2ccde45c3d3075a721542722146de952130afb",
+        "path": "atf-tests/src/test/java/atf/tests/reporting/autonomy/StandaloneReportContractComponentTest.java"
+      },
+      {
+        "gitBlob": "a9895755310a6f3a67a08eccbcc840f1031b3640",
+        "path": "atf-tests/src/test/java/atf/tests/reporting/autonomy/StandaloneReportReferencesUnitTest.java"
+      }
+    ]
+  },
+  "baseline": {
+    "schemaVersion": 1,
+    "kind": "WHIST_PRIMARY_REPORTING_BASELINE",
+    "status": "PASS",
+    "source": "fdd5d946f9f885440d5b712893d48f1c307c7cfe",
+    "scope": {
+      "group": "atf-tests-reporting",
+      "suite": "atf.tests.suites.components.AtfReportingComponentSuite",
+      "population": 59,
+      "passed": 59,
+      "heap": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfReportingComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.reporting.acceptance.heap.ReportHeapComponentTest]/[method:orthogonalConsumerProfilesRetainEveryFailureAndValueUnderTheDeclaredHeap(atf.android.evidence.component.ComponentInputs)]",
+      "extentBytes": 3687382
+    },
+    "retainedIdentitySha256": "47f5cf2c9e97a57ab336b5006f4543ea62f4f2782db8add3cc491110733a745d",
+    "sourceFingerprint": "6e4ef3809d7ffb4891dda35c7421e782e6214d7c2d2b1778f9cd13b63d7d19a5",
+    "precedingIdentity": {
+      "source": "eac489b35ede95cca6d6a3bbe37f423a2d706002",
+      "sourceReceiptSha256": "daa3accd80e2f81f675b45f43dbb18b93efdf413ed53f9a2e620ba4d5b87dc56",
+      "population": 60,
+      "digest": "a6d814e3f0d2220903bcd0368b54763cab14e19200a5f265c9c7f49fc6c5ddc2",
+      "removed": "[engine:junit-jupiter]/[class:atf.tests.reporting.GameReportPublicationContractTest]/[method:fieldGroupsKeepEveryOriginalRowAndTheFullLastValue()]"
+    },
+    "evidenceSha256": {
+      "canonicalExtent": "323741bc58d020bdcbb4955895715ac26cfa844f9a8ecafb76f4beccd46b534a",
+      "checkpoint": "be8c22061462e55a670509dc483f255ab2d9a970c6c114958baf9b74115768f5",
+      "execution": "06c60ed4a93196409e5eea9d74c3dfae9bf88508e522b1afea73ff2cd8736dbd",
+      "aggregate": "24a4a40acda861b164f269fe5eb7654dd20e0efb9ca34a36fd10bf0747a30eca"
+    }
+  },
+  "reportingSuitePopulation": {
+    "before": 59,
+    "after": 58,
+    "removed": [
+      "atf.tests.reporting.autonomy.StandaloneReportContractComponentTest#aFreshHashCannotAuthorizeExternalOrBrokenEvidence(ComponentInputs)"
+    ]
+  },
+  "focusedMaven": {
+    "passed": 8
+  },
+  "nestedUnitGate": {
+    "before": 34,
+    "after": 39,
+    "added": [
+      "[engine:junit-jupiter]/[class:atf.tests.reporting.autonomy.StandaloneReportReferencesUnitTest]/[method:detachedXmlLinkCannotSubstituteForInlineEvidence()]",
+      "[engine:junit-jupiter]/[class:atf.tests.reporting.autonomy.StandaloneReportReferencesUnitTest]/[method:frameContentCannotIntroduceAnIndirectResource()]",
+      "[engine:junit-jupiter]/[class:atf.tests.reporting.autonomy.StandaloneReportReferencesUnitTest]/[method:inlineStylesCannotLoadAnExternalResource()]",
+      "[engine:junit-jupiter]/[class:atf.tests.reporting.autonomy.StandaloneReportReferencesUnitTest]/[method:resourceTagsCannotLoadExternalImagesScriptsOrStylesheets()]",
+      "[engine:junit-jupiter]/[class:atf.tests.reporting.autonomy.StandaloneReportReferencesUnitTest]/[method:screenshotReferenceNeedsABoundInlineCapture()]"
+    ]
+  },
+  "comparison": {
+    "status": "PASS",
+    "scope": "Detached-report admission and the nested reporting unit gate",
+    "beforeInvocations": [
+      "[engine:junit-jupiter]/[class:atf.tests.reporting.GameEvidenceBodiesContractTest]/[method:reportBodyUnitsPass(atf.android.evidence.component.ComponentInputs)]",
+      "[engine:junit-jupiter]/[class:atf.tests.reporting.autonomy.StandaloneReportContractComponentTest]/[method:aFreshHashCannotAuthorizeExternalOrBrokenEvidence(atf.android.evidence.component.ComponentInputs)]",
+      "[engine:junit-jupiter]/[class:atf.tests.reporting.autonomy.StandaloneReportContractComponentTest]/[method:alteredMissingAndUnsealedArtifactsCannotBeAdmitted(atf.android.evidence.component.ComponentInputs)]",
+      "[engine:junit-jupiter]/[class:atf.tests.reporting.autonomy.StandaloneReportContractComponentTest]/[method:detachedBytesRemainAuditableWithoutTheirFormerDirectory(atf.android.evidence.component.ComponentInputs)]"
+    ],
+    "afterInvocations": [
+      "[engine:junit-jupiter]/[class:atf.tests.reporting.GameEvidenceBodiesContractTest]/[method:reportBodyUnitsPass(atf.android.evidence.component.ComponentInputs)]",
+      "[engine:junit-jupiter]/[class:atf.tests.reporting.autonomy.StandaloneReportContractComponentTest]/[method:alteredMissingAndUnsealedArtifactsCannotBeAdmitted(atf.android.evidence.component.ComponentInputs)]",
+      "[engine:junit-jupiter]/[class:atf.tests.reporting.autonomy.StandaloneReportContractComponentTest]/[method:detachedBytesRemainAuditableWithoutTheirFormerDirectory(atf.android.evidence.component.ComponentInputs)]"
+    ],
+    "shiftedInvocations": [
+      "[engine:junit-jupiter]/[class:atf.tests.reporting.autonomy.StandaloneReportContractComponentTest]/[method:aFreshHashCannotAuthorizeExternalOrBrokenEvidence(atf.android.evidence.component.ComponentInputs)]"
+    ],
+    "before": {
+      "extentBytes": 2508212,
+      "restoredSha256": "dfcc6706e8d99d77a27e0d37bb8083e7e6e9d73f17509f802e6d49e4bc0abdaf",
+      "publishedFiles": 5,
+      "publishedBytes": 2514797,
+      "uniqueBodies": 25,
+      "references": 25
+    },
+    "after": {
+      "extentBytes": 2475142,
+      "restoredSha256": "78d1d35742e3be6eb7c02ad5ca51108f35d8f49e96a98d9e7dd09f767bda2610",
+      "publishedFiles": 5,
+      "publishedBytes": 2479379,
+      "uniqueBodies": 14,
+      "references": 14
+    },
+    "savedExtentBytes": 33070,
+    "savedPublishedBytes": 35418
+  },
+  "retainedBoundary": "The real file handoff keeps the original seal and refuses an external evidence reference despite a fresh digest.",
+  "cli": {
+    "scope": "Synthetic detached report CLI metadata from sealed bytes",
+    "accepted": {
+      "bytes": 1005,
+      "ownerId": "original-last",
+      "ownerName": "Last scenario",
+      "lastCaption": "Last comparison",
+      "bodyTail": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAComplete final state TAIL",
+      "inlineReferences": 1
+    },
+    "modifiedBytesRejected": "REPORT_BYTES_CHANGED"
+  },
+  "evidenceSha256": {
+    "canonicalBaseline": "1b972bd2206cd5b4c1c7994742453b8743333581c27607c194a18dc3218e1fbe",
+    "mavenBaseline": "888bd17dcc8708b5179a59d2389e526116f37bc77ce887328c6a4ee2717c769c",
+    "mavenCandidate": "55675e268be050c81f8405efb66ae8ea244c8c7c3e0872ed6da5051455562440",
+    "identityComparison": "2c188ec30ad97f3e27027847a70fc1a7c03e626e7dc9b739a40a46047eeaacf8",
+    "focusedMaven": "35cabc8ed2e0825f2c18d75accccbcfb24b54798a59450cc2440f728c6836c15",
+    "nestedUnitGate": "e538211a7300bfb66ac3d9da7e1820aa225b7e643aa108d4cfd30aef821ce48d",
+    "extentComparison": "2cd5f2e284d17c455fd8163a61a27923fad25728aa5235739726aa64470f11f5",
+    "jarOrigins": "3b1851ddb25f689990a19737e8556f843ffd78dd6e0a9f6575e759d570fcecd8",
+    "verifiedCliDocument": "41f2c859b0501898a7fe9dbb1a206f1829a65549129d67649a4fdee5c5491039"
+  }
+}
