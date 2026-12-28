@@ -59,7 +59,6 @@ public final class GameScreen {
     private ScrollView tableViewport;
     private int viewportHand;
     private boolean initialHandRevealed;
-    private boolean scrollTitleWithTable;
     private CollectionBinding collectionBinding;
     private ro.whistlab.app.observation.WhistSurfaceObservation observation;
 
@@ -79,8 +78,7 @@ public final class GameScreen {
     public record MenuActions(Runnable scoreboard, Runnable history, Runnable settings, Runnable scores, Runnable home,
                               Runnable autoGame, boolean autoGameActive,
                               java.util.function.Supplier<Runnable> opened) { }
-    private record TablePage(LinearLayout root, LinearLayout content, ScrollView viewport,
-                             GameTitleBar title, boolean compact) {
+    private record TablePage(LinearLayout root, LinearLayout content, ScrollView viewport, boolean compact) {
         View observationRoot() { return compact ? root : content; }
     }
 
@@ -132,7 +130,6 @@ public final class GameScreen {
         int scrollY = attached ? retainedScrollY(viewportHand, handNumber, tableViewport.getScrollY(), true) : 0;
         if (!attached || viewportHand != handNumber) {
             initialHandRevealed = false;
-            scrollTitleWithTable = false;
         }
         boolean compact = new TableViewportPolicy(WindowContent.heightDp(activity),
                 activity.getResources().getConfiguration().fontScale).isCompact();
@@ -142,9 +139,9 @@ public final class GameScreen {
         scroll.setOverScrollMode(View.OVER_SCROLL_IF_CONTENT_SCROLLS);
         var page = new LinearLayout(activity);
         page.setOrientation(LinearLayout.VERTICAL);
-        GameTitleBar title = gameTitleBar(state, copy, actions);
-        (compact && !scrollTitleWithTable ? root : page).addView(title, views.matchWrap());
-        addGameDetails(page, state, copy);
+        LinearLayout header = compact ? root : page;
+        header.addView(gameTitleBar(state, copy, actions), views.matchWrap());
+        addGameDetails(header, state, copy);
         scroll.addView(page, new ScrollView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT));
         root.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
@@ -159,7 +156,7 @@ public final class GameScreen {
                 }
             });
         }
-        return new TablePage(root, page, scroll, title, compact);
+        return new TablePage(root, page, scroll, compact);
     }
 
     static int retainedScrollY(int previousHand, int currentHand, int offset, boolean viewportAttached) {
@@ -177,13 +174,6 @@ public final class GameScreen {
                     int offset = initialManualHandOffset(viewport.getScrollY(), visibleHeight, handBottom);
                     if (page.compact()) {
                         int firstSeat = table.getTop() + table.firstSeatTop();
-                        // Keep the top badge inside the viewport if the full hand would hide it.
-                        if (offset > firstSeat && page.title().getParent() == page.root()) {
-                            scrollTitleWithTable = true;
-                            page.root().removeView(page.title());
-                            page.content().addView(page.title(), 0, views.matchWrap());
-                            return false;
-                        }
                         offset = Math.min(offset, firstSeat);
                     }
                     viewport.scrollTo(0, offset);
