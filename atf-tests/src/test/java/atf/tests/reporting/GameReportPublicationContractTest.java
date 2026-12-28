@@ -95,50 +95,42 @@ class GameReportPublicationContractTest {
         assertFalse(doc.select("details").stream().anyMatch(e -> e.hasAttr("open")), "Evidence defaults to collapsed");
     }
 
-    @Test void fullOverflowAndIndivisibleRequiredValuesDeclareIncompleteWithoutChangingCapturedFailure() throws Exception {
-        Path html = folder.resolve("incomplete.html");
-        var config = new GameReportConfiguration(new GameReportPolicy(EvidencePolicy.DetailLevel.FULL, 2, 20, 256, 1, 8));
-        assertThrows(IllegalStateException.class, () -> {
-        try (var session = GameReportSession.open(html, config)) {
-            var scenario = session.startScenario("Controlled failed invocation", "fixture", List.of("component"));
-            try (var phase = scenario.startPhase("TEST BODY")) {
-                try (var step = phase.startAssertionStep("Original failed comparison")) {
-                    step.assertions(List.of(new AtfAssertion("Independent constant", "41", "42", false))); step.complete(AtfReportStatus.FAIL);
-                }
-                assertThrows(IllegalArgumentException.class, () -> GameReportPhase.optional(phase,
-                        observation("Too much optional context", "x".repeat(9))));
-                assertThrows(IllegalArgumentException.class, () -> phase.observation(new ReportObservation("Required JSON", List.of(),
-                        List.of(new ReportObservation.Body("Required state", "{\"data\":\"" + "x".repeat(300) + "\"}", ReportObservation.Format.JSON)), List.of())));
-                phase.complete(AtfReportStatus.FAIL);
-            }
-            scenario.complete(AtfReportStatus.FAIL);
-        }
-        });
-        var doc = Jsoup.parse(Files.readString(html)); assertTrue(doc.text().contains("INCOMPLETE"));
-        assertEquals("fail", doc.select("#test-view .test-list-item > li.test-item").first().attr("status"));
-        assertEquals(1, doc.select("#test-view table.helm-validation-table > tbody > tr").size());
-    }
-
     @Test void interruptedCallerRetainsCapturedRowsAndOriginalException() throws Exception {
         Path report = folder.resolve("interrupted.html");
         var original = new IllegalStateException("Controlled original caller failure");
-        try (var session = GameReportSession.open(report)) {
-            var scenario = session.startScenario("Interrupted scope", "fixture", List.of("component"));
-            try (var phase = scenario.startPhase("TEST BODY")) {
-                var observed = assertThrows(IllegalStateException.class, () -> {
-                    try (var step = phase.startAssertionStep("Evaluated before caller failure")) {
-                        step.assertions(List.of(new AtfAssertion("Captured mismatch", "41", "42", false)));
-                        throw original;
-                    }
-                });
-                assertSame(original, observed);
-                phase.complete(AtfReportStatus.FAIL);
+        var config = new GameReportConfiguration(new GameReportPolicy(EvidencePolicy.DetailLevel.FULL, 2, 20, 256, 1, 8));
+        var incomplete = assertThrows(IllegalStateException.class, () -> {
+            try (var session = GameReportSession.open(report, config)) {
+                var scenario = session.startScenario("Interrupted scope", "fixture", List.of("component"));
+                try (var phase = scenario.startPhase("TEST BODY")) {
+                    var observed = assertThrows(IllegalStateException.class, () -> {
+                        try (var step = phase.startAssertionStep("Evaluated before caller failure")) {
+                            step.assertions(List.of(new AtfAssertion("Captured mismatch", "41", "42", false)));
+                            throw original;
+                        }
+                    });
+                    assertSame(original, observed);
+                    assertThrows(IllegalArgumentException.class, () -> GameReportPhase.optional(phase,
+                            observation("Too much optional context", "x".repeat(9))));
+                    assertThrows(IllegalArgumentException.class, () -> phase.observation(new ReportObservation("Required JSON", List.of(),
+                            List.of(new ReportObservation.Body("Required state", "{\"data\":\"" + "x".repeat(300) + "\"}", ReportObservation.Format.JSON)), List.of())));
+                    phase.complete(AtfReportStatus.FAIL);
+                }
+                scenario.complete(AtfReportStatus.FAIL);
             }
-            scenario.complete(AtfReportStatus.FAIL);
-        }
+        });
+        assertEquals("Game report audit INCOMPLETE", incomplete.getMessage());
         var doc = Jsoup.parse(Files.readString(report));
-        assertEquals(1, doc.select("#test-view table.helm-validation-table > tbody > tr").size());
-        assertTrue(doc.select("#test-view table.helm-validation-table").text().contains("42"));
+        var scenario = doc.select("#test-view .test-list-item > li.test-item").first();
+        var rows = scenario.select("table.helm-validation-table > tbody > tr");
+        assertEquals(1, rows.size());
+        assertEquals("Captured mismatch", rows.first().child(0).wholeText());
+        assertEquals("41", rows.first().child(1).wholeText());
+        assertEquals("42", rows.first().child(2).wholeText());
+        assertEquals("fail", scenario.attr("status"));
+        assertTrue(scenario.text().contains("FULL optional evidence exceeds the configured run budget"));
+        assertTrue(scenario.text().contains("Required JSON scalar exceeds body budget"));
+        assertTrue(scenario.text().contains("INCOMPLETE"));
     }
 
     private static void publish(GameReportSession session, int owner, byte[] png, boolean capturedSelection) {
