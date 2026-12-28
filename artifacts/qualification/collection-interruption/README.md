@@ -93,14 +93,14 @@ Pe APK-ul semnat Whist 0.35.2, la patru locuri și cu interfața în engleză, A
 flowchart LR
     STANDARD["Patru cărți în portret"] -->|reducere reală a înălțimii| SHORT["Aceeași levată la 1080×1872"]
     SHORT -->|restaurare Android| RESTORE["Aceleași decupaje ale cărților"]
-    RESTORE -->|închide scorul curent| SCORE["Un singur rezultat"]
+    RESTORE -->|închide scorul curent| SCORE["O singură actualizare a scorului"]
 ```
 
 <details>
 <summary><strong>Legendă — redimensionarea și colectarea</strong></summary>
 
 - Callback-urile Android au confirmat înălțimea în dp 626 → 608 → 626. Dialogul de scor curent a păstrat aceeași levată și 1185 ms din intervalul ei vizibil.
-- Capturile PixelCopy și XML verifică toate cele trei stări. Cele patru decupaje ale cărților au revenit identic la dimensiunea inițială, iar închiderea dialogului a produs o singură decontare.
+- Capturile PixelCopy și XML verifică toate cele trei stări. După revenirea la dimensiunea standard a ecranului, cele patru decupaje și PNG-ul ferestrei au fost identice cu cele inițiale. Închiderea dialogului a decontat levata o singură dată.
 
 </details>
 
