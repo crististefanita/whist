@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "kind": "WHIST_REPORTING_STANDALONE_ADMISSION_UNIT_QUALIFICATION",
+  "status": "PASS",
+  "source": {
+    "testedCode": "983196e1e41a65d8ba72c5b71ed1bb988db19c20",
+    "testedBlobs": [
+      {
+        "path": "atf-tests/src/main/java/atf/tests/reporting/autonomy/StandaloneReportContract.java",
+        "gitBlob": "53d8acb42c117c8878106f00c06a809f58ac8bb5"
+      },
+      {
+        "path": "atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java",
+        "gitBlob": "3b164562e4215676e35e4bebab2d6685fa26a33a"
+      },
+      {
+        "path": "atf-tests/src/test/java/atf/tests/reporting/autonomy/StandaloneReportContractComponentTest.java",
+        "gitBlob": "293300b37115af1785411dae93e1f1731d37ee6b"
+      },
+      {
+        "path": "atf-tests/src/test/java/atf/tests/reporting/autonomy/StandaloneReportReferencesUnitTest.java",
+        "gitBlob": "c4ffdfbd33be9e41f94a2fe1ff557dff4ef06278"
+      }
+    ]
+  },
+  "reportingSuite": {
+    "selector": "atf.tests.suites.components.AtfReportingComponentSuite",
+    "baselineSource": "e4d27afdbde45a410955b6d6d65c2875e414934c",
+    "baselinePassed": 51,
+    "candidatePassed": 50,
+    "removed": "atf.tests.reporting.autonomy.StandaloneReportContractComponentTest#alteredMissingAndUnsealedArtifactsCannotBeAdmitted(ComponentInputs)",
+    "baselineVerificationSha256": "f395880e19cdde7f98ddf55fefed1076baba0cceb8fc7fe8f30620cb0b04ab74",
+    "baselineComparisonSha256": "8f1e53e1a0960c91a006e0d7b5e2d8250819999c545a03a165076727adfcb72d",
+    "candidateVerificationSha256": "4cbfe57581f899c7a4a942841b969f92a72d0beaf10669c4cb7ba94532638e07",
+    "candidateComparisonSha256": "ca6eb869efe1fe747d15c77a51296f0edf00236f6e69771709978894571d3248"
+  },
+  "nestedUnitGate": {
+    "baseline": 49,
+    "candidate": 50,
+    "added": [
+      "[engine:junit-jupiter]/[class:atf.tests.reporting.autonomy.StandaloneReportReferencesUnitTest]/[method:sealedBytesRejectChangedValuesOwnersAndFreshExternalLinks()]"
+    ],
+    "receiptSha256": "558e7d78327bbb78e3d36627cb45fc176a9a510044daa6134ef6d58f6646c906"
+  },
+  "focusedMaven": {
+    "passed": 8,
+    "receiptSha256": "2f33adb5f7fa514678bb8c746eefd09c1b1afc644e29aaf2159aa6e57cc7eef4"
+  },
+  "focusedComparison": {
+    "baseline": {
+      "extentBytes": 2476653,
+      "restoredSha256": "06fd0ebada65731ace49f5d423a813a629322cb289adfd7dfb6c8f8de09fa598",
+      "publishedFiles": 5,
+      "publishedBytes": 2480894,
+      "uniqueBodies": 14,
+      "references": 14
+    },
+    "candidate": {
+      "extentBytes": 2460846,
+      "restoredSha256": "18cd111a5b6f507075b13cc7fe4b4950f8864eba0fe4738f3089b4f9d3ba87ab",
+      "publishedFiles": 5,
+      "publishedBytes": 2464228,
+      "uniqueBodies": 10,
+      "references": 10
+    },
+    "savedExtentBytes": 15807,
+    "savedPublishedBytes": 16666,
+    "restoredByteIdentical": true,
+    "receiptSha256": "d8ccc675ad08a43faf0049994eafdd2d54750eec41c30dc69759d2a5399b87c1",
+    "standaloneAdmissionWitnessSha256": "59216b2ac4896c7159c8fa3159c70f3db530f1364c18b89d43b78163d52a5f86"
+  },
+  "fullExtent": {
+    "baseline": {
+      "file": "component-whist-extent-1dd37930-fe66-4980-a30f-148a26f6180c.html",
+      "sha256": "2e4ab5336d0f87e27deca0f62b0dcff8a00bf464a03c4865d6d261c0e1e35877",
+      "bytes": 3368367,
+      "publicationReceiptSha256": "3ff00b5fc6ee0260ff5c662b621ed9ef322b6e59a79271020bd2847b9a16202c",
+      "heapProfiles": [
+        "baseline",
+        "comparison-volume",
+        "body-volume",
+        "failure-density",
+        "capture-volume",
+        "combined-envelope"
+      ]
+    },
+    "candidate": {
+      "file": "component-whist-extent-00610c8b-30ad-4b22-8471-10c830fca950.html",
+      "sha256": "e043fcc8012a4ed3c20bcfba021be8d45f8ce1e144d726d6ffc64491ddbd45f6",
+      "bytes": 3352602,
+      "publicationReceiptSha256": "e995bcd397772792152c6bffbb0fcbcd87eafe319f1d84bdc5c4f5833e03fc99",
+      "heapProfiles": [
+        "baseline",
+        "comparison-volume",
+        "body-volume",
+        "failure-density",
+        "capture-volume",
+        "combined-envelope"
+      ]
+    },
+    "changeBytes": -15765
+  },
+  "heap": {
+    "profileBlob": "7951845e2619001536809dc6a264678f42522209",
+    "timeoutSeconds": 180,
+    "childHeapMiB": 384,
+    "profiles": [
+      "baseline",
+      "comparison-volume",
+      "body-volume",
+      "failure-density",
+      "capture-volume",
+      "combined-envelope"
+    ]
+  },
+  "jarOrigins": {
+    "baseline": {
+      "shared": 30,
+      "pinned": 6,
+      "attestationSha256": "0ea5ff3b884011b9ff3f10d0d902c75564ab22c8c07c746ee7df7b505cef320f"
+    },
+    "candidate": {
+      "shared": 30,
+      "pinned": 6,
+      "attestationSha256": "2153f569181c658c876e1adef1bab0f0a2d0a2716a6db4112d5d9aa77f5a0a08"
+    }
+  }
+}
