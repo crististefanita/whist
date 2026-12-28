@@ -10,7 +10,7 @@ The controlled five-seat cases detach before the first draw and after 400 ms of 
 
 - The full offline Gradle Display suite reconciled 112 passing JUnit cases with one audit HTML. A control that kept listener cleanup and removed only the refresh notification failed at the detach assertion.
 - On the Android API 28 portrait emulator, an instrumented removal of the actual table before pre-draw preserved the 1,500 ms interval with system animations enabled and disabled. Only the replacement started the collection, and the score screen released the collection listeners.
-- System overlays and a blank frame limited the original detachment captures to diagnostics. [Android feedback](../../../docs/feedback/ATF_Android.md#qualification-of-visual-changes) tracks the remaining raster checks during configuration changes.
+- System overlays and a blank frame limited the original detachment captures to diagnostics. [Android feedback](../../../docs/feedback/ATF_Android.md#qualification-of-visual-changes) tracks open criteria. The [native portrait configuration evidence](#native-portrait-configuration) documents the display change.
 
 - [Qualification receipt](evidence/qualification.json)
 - [Display component contract](../../../docs/testing/components/ATF_DisplayComponents.md)
@@ -82,6 +82,24 @@ All trials used the signed Whist 0.35.2 APK on the same 60 Hz Android API 28 emu
 - [Android window frame metrics](https://developer.android.com/reference/android/view/FrameMetrics) match movement to actual VSync. These values describe this emulator sample. Configuration-change raster verification remains in feedback.
 
 [Baseline receipt](evidence/native-collection-frame-pacing.json) · [Repeat-trial receipt](evidence/native-collection-frame-pacing-repeat.json)
+
+<a id="native-portrait-configuration"></a>
+
+## Portrait configuration changes
+
+On the signed Whist 0.35.2 APK with four seats and English labels, Android API 28 changed the portrait display from 1080×1920 to 1080×1872 and back to 1080×1920. Density stayed at 440 dpi and font scale at 100%.
+
+```mermaid
+flowchart LR
+    STANDARD["Four cards in portrait"] -->|real height change| SHORT["Same trick at 1080×1872"]
+    SHORT -->|Android size reset| RESTORE["Identical card crops"]
+    RESTORE -->|close current scores| SCORE["One score transition"]
+```
+
+- Android callbacks confirmed the height in dp 626 → 608 → 626. The current-score dialog preserved the same completed trick and 1185 ms of its visible interval.
+- PixelCopy and accessibility XML cover all three states. The four card crops were identical after restoring the standard size, and closing the score dialog led to one settlement.
+
+[Native portrait configuration receipt](evidence/native-collection-portrait-configuration.json)
 
 <a id="native-home-resume"></a>
 
