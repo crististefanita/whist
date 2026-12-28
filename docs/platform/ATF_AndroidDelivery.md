@@ -421,7 +421,7 @@ try {
 
 #### Calificarea descărcării prin browser
 
-Verificările din 22 decembrie 2026 au acoperit APK-ul publicat și fișierul SHA-256. [Versiunea Whist 0.34.0](https://github.com/crististefanita/whist/releases/tag/v0.34.0)
+Verificările din 22 decembrie 2026 au acoperit APK-ul publicat și fișierul SHA-256. [Dosarul arhivat Whist 0.34.0](https://github.com/crististefanita/whist/blob/f509e3cd72d2aeffb8bec43df4c08250e22d6594/artifacts/0.34.0/README.md)
 
 | Rută | Rezultat observat |
 |---|---|

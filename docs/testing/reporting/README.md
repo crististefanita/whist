@@ -10,8 +10,8 @@ Consumatorul Whist Lab deține selecția testelor, semantica jocului și datele 
 |---|---|---|
 | Versiunea Android curentă | [Catalogul livrărilor](../../../artifacts/README.md) · [Versiunea curentă](../../../artifacts/index.json) | Pornește de la indexul rapoartelor versiunii active. Hash-ul APK-ului, recipisele componentelor și profilurile Android native identifică domeniul calificat. |
 | Publicare și randare Web | [Dosarul Web](../../../artifacts/WEB/README.md) · [Inventarul rapoartelor](../../../artifacts/WEB/index.json) | Recipisa publicării identifică buildul distribuit. Fiecare raport identifică revizia validatorului, mediul de execuție și viewportul propriu. |
-| Ultima publicare Pages consemnată | [Acțiunea Pages #110](https://github.com/crististefanita/whist/actions/runs/48184274016) | Înregistrează pachetul publicat și verificările de împachetare pe commitul fluxului. Dosarul Web păstrează traseele originale din browser. |
-| Paritatea APK și Web pe același Android | [Limitele dosarului Web](../../../artifacts/WEB/README.md) | Comparația deschisă se urmărește separat de emularea mobilă în browserul desktop, verificările componentelor portabile și fluxurile APK-ului semnat. |
+| Împachetarea Pages consemnată | [Acțiunea Pages #110](https://github.com/crististefanita/whist/actions/runs/48184274016) | Verificările de build și împachetare pentru acea publicare. |
+| Paritatea APK și Web pe același Android | [Criteriile rămase pentru comparație](../../feedback/ATF_Platform.md#calificarea-pe-același-dispozitiv) | Urmărește acceptanța pe același dispozitiv Android. |
 
 ## Fluxul publicării
 
@@ -40,7 +40,7 @@ LIB -->|produce| HTML["HTML autonom"]
 - Capturile Android originale sunt încorporate PNG Base64 și aparțin punctului de control care le-a produs.
 - Componentele, partidele simulate, reluarea și acțiunile Android au tipuri și limite distincte.
 - Republicarea păstrează identitatea execuției originale; lipsa unui interval temporal rămâne explicită.
-- Rezultatele și referințele lor sunt publicate în depozitul extern configurat.
+- Publică rezultatele și recipisele execuției în depozitul de dovezi configurat.
 
 ## Configurare și responsabilități
 
@@ -51,8 +51,6 @@ LIB -->|produce| HTML["HTML autonom"]
 | Execuție originală și republicare | [Măsurarea timpilor](ATF_PhaseTiming.md) |
 | Înregistrare și acceptare pe scop | [Predarea rezultatelor](ATF_Handoff.md) |
 | Integritate și acces la conținut | [Auditul publicării](ATF_Audit.md) |
-
-[Politica de prezentare](ATF_Presentation.md) definește volumul și selecția datelor de intrare. [Contractul Android](ATF_Android.md) definește relația acțiune–observație–comparație, iar [predarea rezultatelor](ATF_Handoff.md) definește publicarea atomică.
 
 Defectele de date de intrare se corectează în consumator; cerințele generice ale bibliotecii sunt direcționate prin [feedback](../../feedback/README.md). Identitatea binară se citește din configurația și proveniența livrării, fără versiuni sau rezultate copiate în acest ghid.
 
