@@ -10,7 +10,7 @@ Cazurile controlate la cinci locuri detașează masa înaintea primei desenări 
 
 - Colecția Gradle Display completă, rulată offline, a reconciliat 112 cazuri JUnit trecute cu un singur HTML de audit. Controlul a păstrat eliminarea ascultătorilor și a suprimat doar notificarea de refacere. Verificarea detașării a eșuat în acel caz.
 - Pe emulatorul Android API 28 în portret, instrumentarea a îndepărtat masa reală înainte de prima desenare. Intervalul de 1.500 ms s-a păstrat cu animațiile sistemului activate și dezactivate. Colectarea a pornit doar pe masa nouă, iar ecranul scorului a eliberat ascultătorii.
-- Suprapunerile sistemului și un cadru gol au limitat primele capturi de detașare la diagnostic. [Feedbackul Android](../../../docs/feedback/ATF_Android.md#calificarea-modificărilor-vizuale) urmărește verificările rasterului și repetarea pauzelor măsurate între cadre.
+- Suprapunerile sistemului și un cadru gol au limitat primele capturi de detașare la diagnostic. [Feedbackul Android](../../../docs/feedback/ATF_Android.md#calificarea-modificărilor-vizuale) urmărește verificarea rasterului la schimbări de configurație.
 
 - [Recipisa de calificare](evidence/qualification.json)
 - [Contractul componentelor de afișaj](../../../docs/testing/components/ATF_DisplayComponents.md)
@@ -68,19 +68,20 @@ flowchart LR
 
 ## Ritmul cadrelor la colectarea nativă
 
-Măsurare pe APK-ul semnat Whist 0.35.2 cu patru locuri, în portret standard, cu animațiile activate pe emulatorul Android API 28.
+Toate probele au folosit APK-ul semnat Whist 0.35.2 pe același emulator Android API 28 la 60 Hz, cu patru locuri, interfață în engleză, portret standard, font la 100% și animații activate. Fiecare reluare a folosit un utilizator temporar separat.
 
-| Indicator | Observație |
-| --- | ---: |
-| Rata afișajului | 60 Hz |
-| Cadre de mișcare corelate | 4/4 |
-| Durata randării (p50 / p95 / max) | 589,174 / 832,839 / 832,839 ms |
-| Cel mai lung interval între cadrele VSync corelate | 300,953 ms |
-| Notificări de măsurare nelivrate | 0 |
+| Eșantion | Cadre de mișcare corelate | Randare (p50 / p95 / max) | Interval VSync maxim |
+| --- | ---: | ---: | ---: |
+| Eșantion inițial | 4/4 | 589,174 / 832,839 / 832,839 ms | 300,953 ms |
+| Rulare 1 | 4/4 | 583,626 / 814,668 / 814,668 ms | 298,393 ms |
+| Rulare 2 | 4/4 | 483,545 / 741,751 / 741,751 ms | 240,376 ms |
+| Rulare 3 | 4/4 | 641,871 / 900,769 / 900,769 ms | 341,643 ms |
 
-- Scorul aceleiași mâini legale a apărut o singură dată. Capturile PNG și XML de accesibilitate încadrează animația.
-- [Metricile ferestrei Android](https://developer.android.com/reference/android/view/FrameMetrics) leagă mișcarea observată înainte de desenare de timestampul VSync efectiv. Cel mai lung interval VSync observat a depășit intervalul nominal al afișajului. În feedback rămâne verificarea repetării acestor pauze.
-- [Recipisa ritmului cadrelor native](evidence/native-collection-frame-pacing.json)
+- Intervalele VSync au depășit două perioade nominale ale afișajului în 3/3 rulări. În 1/3 rulări, intervalul maxim a ajuns la cel puțin valoarea inițială de 300,953 ms.
+- FrameMetrics a livrat toate notificările aferente cadrelor în mișcare. Capturile PNG și XML încadrează fiecare probă, iar aceeași levată s-a decontat o singură dată în fiecare rulare.
+- [Metricile ferestrei Android](https://developer.android.com/reference/android/view/FrameMetrics) leagă mișcarea de VSync. Valorile descriu această probă pe emulator. Verificarea rasterului la schimbări de configurație rămâne în feedback.
+
+[Recipisa inițială](evidence/native-collection-frame-pacing.json) · [Recipisa rulărilor repetate](evidence/native-collection-frame-pacing-repeat.json)
 
 <a id="native-home-resume"></a>
 

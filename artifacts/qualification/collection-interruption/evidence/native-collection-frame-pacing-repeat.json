@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "kind": "NATIVE_ANDROID_COLLECTION_FRAME_PACING_REPEAT",
+  "status": "PASS_SCOPED",
+  "performanceVerdict": "NOT_EVALUATED",
+  "apk": {
+    "name": "WhistLab-0.35.2.apk",
+    "version": "0.35.2",
+    "sha256": "ed33496838e7656e2310c58ad29885573a51dd0baf752a04ef378166dd9e8dca",
+    "certificateSha256": "b80c45a9b52ef0c83dcb929ba4aeb8775c836e5e6d587324d7ec725c079fb4c3",
+    "sourceCommit": "bb91d89db01ca3b3e6708f496912703de0c53a11",
+    "catalogCommit": "6ac644359e484fc321d7956c7dea9b07d40e22c0"
+  },
+  "profile": {
+    "androidApi": 28,
+    "display": "1080x1920@440",
+    "orientation": "portrait",
+    "language": "EN",
+    "fontScale": 1,
+    "animatorsEnabled": true
+  },
+  "scenario": {
+    "game": "ROMANIAN_WHIST",
+    "seats": 4,
+    "hand": 1,
+    "fixtureSha256": "61ad484aebc55af116343180ed6aee09abf21c31820f030fb9538e7caaf54b77",
+    "scoreTransitions": 1,
+    "winnerSeat": 2,
+    "totals": [
+      5,
+      5,
+      -1,
+      5
+    ]
+  },
+  "probeSha256": "36f862d59cc04b3ac9ee0942278d8634fc89ba73502955998b980a1be1a399b7",
+  "baselineReceiptSha256": "9ba8d5888aae02ce0d451f833a615a8ed9e98db738e8eddc741e4992da661761",
+  "baseline": {
+    "sample": "baseline",
+    "matchedMovingFrames": 4,
+    "observedMovingDraws": 4,
+    "undeliveredMetricReports": 0,
+    "renderDurationMs": {
+      "p50": 589.174,
+      "p95": 832.839,
+      "max": 832.839
+    },
+    "matchedVsyncGapsNs": [
+      17596483,
+      300953470,
+      282829667
+    ],
+    "maximumGapBetweenMatchedVsyncsMs": 300.953,
+    "maximumMatchedVsyncGapNs": 300953470,
+    "durationFromFirstFourFacesToScoreMs": 2201.482,
+    "traceSha256": "f25523c8f30cbea8dc8e74b9e85c5857c881ab2dce12e0c855bedbd3859c4c31",
+    "transcriptSha256": "9b079d3747581de960c5a2e6541be75986561a2652113876dfa3993e299a0046",
+    "cleanupSha256": "4599fea2c282624fce0d211c2d5a6cdcec79c4bb06a6056f3b42b2ae82503008",
+    "pngs": {
+      "before-play": "4aa8a737e382551d7b3ea09d6125f30a823959dfedcb0f99231fb99bcd66fcb5",
+      "settled-score": "d639a3eb395ee245cbd98c76116aaf77d8feb46d7adcaa05307cef60c73e99da"
+    },
+    "accessibilityXml": {
+      "before-play": "8854b46c9d257f18024e20fc156770ab92424ad60114679753daaf0546f56ef4",
+      "settled-score": "5e12e47b5bf1446178374181ac22d1c3a075055381b013689a8d922fd7b89592"
+    }
+  },
+  "trials": [
+    {
+      "sample": "trial-01",
+      "matchedMovingFrames": 4,
+      "observedMovingDraws": 4,
+      "undeliveredMetricReports": 0,
+      "renderDurationMs": {
+        "p50": 583.626,
+        "p95": 814.668,
+        "max": 814.668
+      },
+      "matchedVsyncGapsNs": [
+        17614030,
+        284281111,
+        298392772
+      ],
+      "maximumGapBetweenMatchedVsyncsMs": 298.393,
+      "maximumMatchedVsyncGapNs": 298392772,
+      "durationFromFirstFourFacesToScoreMs": 2186.35,
+      "traceSha256": "2f741cc0e85b5588806ceccc4e4dfd8b6a9b2b5912088d4ca35b2e73833f99e9",
+      "transcriptSha256": "d94c5a98c6e6d43dd3bd83a7beb4c990c7633997f9bbd4ad0672b2db6324524a",
+      "cleanupSha256": "5a49998a1e9fa9a818340a1cb2908815b55168aa484522382368dd6c0a170811",
+      "pngs": {
+        "before-play": "4aa8a737e382551d7b3ea09d6125f30a823959dfedcb0f99231fb99bcd66fcb5",
+        "settled-score": "d639a3eb395ee245cbd98c76116aaf77d8feb46d7adcaa05307cef60c73e99da"
+      },
+      "accessibilityXml": {
+        "before-play": "9755a0df6642d8b07324e3569cd2c735117620eaf3c6ebd138ba0db3e2980a80",
+        "settled-score": "34c2947bf85a6420d2d2c9b0138d16eea006322eb428f9d193b50b0cf3a9f45f"
+      },
+      "differenceFromBaselineMaximumGapMs": -2.561,
+      "trialReceiptSha256": "8f22175d0b54a25f229be0f8d12ec64f1e4a351a0a0e0d503143e72b228132f3",
+      "comparability": "EXACT_MOVEMENT_METRICS"
+    },
+    {
+      "sample": "trial-02",
+      "matchedMovingFrames": 4,
+      "observedMovingDraws": 4,
+      "undeliveredMetricReports": 0,
+      "renderDurationMs": {
+        "p50": 483.545,
+        "p95": 741.751,
+        "max": 741.751
+      },
+      "matchedVsyncGapsNs": [
+        17212656,
+        233878285,
+        240375699
+      ],
+      "maximumGapBetweenMatchedVsyncsMs": 240.376,
+      "maximumMatchedVsyncGapNs": 240375699,
+      "durationFromFirstFourFacesToScoreMs": 2123.176,
+      "traceSha256": "d6e29557df6e6f40ff2a58be374198b456e904afecfc17118b70aed99c80bbd9",
+      "transcriptSha256": "d9de43006696d7d8f053fe1357c0b8fbb09debd21ee0c2773884210f3b17119b",
+      "cleanupSha256": "d0fcb49bd8d6c98147fd296fcce2dd9fed15ef9a7c97bfef79966fbdfad92821",
+      "pngs": {
+        "before-play": "4aa8a737e382551d7b3ea09d6125f30a823959dfedcb0f99231fb99bcd66fcb5",
+        "settled-score": "d639a3eb395ee245cbd98c76116aaf77d8feb46d7adcaa05307cef60c73e99da"
+      },
+      "accessibilityXml": {
+        "before-play": "51dc3afc54cb920d6675cd4e17d3133ddbdfb18ecdb9dba22f3a3df487bfc276",
+        "settled-score": "28b16b66d3d6372d01543daf8e1cfe0e46a3ada776fde847914e28f693e03f20"
+      },
+      "differenceFromBaselineMaximumGapMs": -60.578,
+      "trialReceiptSha256": "8f0414563a40d440903a4f81642e04770c6eb501a93e57e474a6f1b8368a9480",
+      "comparability": "EXACT_MOVEMENT_METRICS"
+    },
+    {
+      "sample": "trial-03",
+      "matchedMovingFrames": 4,
+      "observedMovingDraws": 4,
+      "undeliveredMetricReports": 0,
+      "renderDurationMs": {
+        "p50": 641.871,
+        "p95": 900.769,
+        "max": 900.769
+      },
+      "matchedVsyncGapsNs": [
+        17136584,
+        300468378,
+        341642636
+      ],
+      "maximumGapBetweenMatchedVsyncsMs": 341.643,
+      "maximumMatchedVsyncGapNs": 341642636,
+      "durationFromFirstFourFacesToScoreMs": 2388.884,
+      "traceSha256": "3a50653e3932aab44b1a7f24b1bae59abb730d7f575466b6aa063bf61c90a0c6",
+      "transcriptSha256": "1c3c77d70d24bc607d490d49b2997ce0e10a61cd1d7969fd5dbbfe2849b12b1b",
+      "cleanupSha256": "627909823272846a77fdf2184647ec22c023b12969fb064d7ad628e85dd40d85",
+      "pngs": {
+        "before-play": "4aa8a737e382551d7b3ea09d6125f30a823959dfedcb0f99231fb99bcd66fcb5",
+        "settled-score": "d639a3eb395ee245cbd98c76116aaf77d8feb46d7adcaa05307cef60c73e99da"
+      },
+      "accessibilityXml": {
+        "before-play": "f6d20524c5bc944e3bf36fafd68c523513044c03f278728e33813441d5915203",
+        "settled-score": "e6433d9fc2ea2d54a66b572e2fe2354e3146ee774d2624061055d3fa248cd181"
+      },
+      "differenceFromBaselineMaximumGapMs": 40.689,
+      "trialReceiptSha256": "36b79fbe53e190cfd9a07c3db9a31d53ac8f2737d18a444d35fb2c9ab2ad8cd5",
+      "comparability": "EXACT_MOVEMENT_METRICS"
+    }
+  ],
+  "attemptedTrialCount": 3,
+  "rejectedAttemptIds": [],
+  "comparison": {
+    "baselineMaximumGapMs": 300.953,
+    "trialCount": 3,
+    "rangeOfTrialMaximumGapsMs": [
+      240.376,
+      341.643
+    ],
+    "trialsWithGapAtLeastAsLongAsBaseline": 1,
+    "trialsWithGapLongerThanTwoNominalDisplayIntervals": 3,
+    "nominalDisplayIntervalMs": 16.667
+  },
+  "evidence": {
+    "allTrialsUsedIndependentDisposableUsers": true,
+    "ownerAndLeaseRestoredAfterEachTrial": true,
+    "seriesCheckpointSha256": "a769a54e66e9e2f12739d54ad0d5cf80562dc812252d6d36039a7cedbead6c55",
+    "custodyStoredExternally": true
+  },
+  "scope": "The exact Android window VSync and frame-render samples describe this emulator and profile. Configuration-change raster and other device performance remain outside these observations."
+}
