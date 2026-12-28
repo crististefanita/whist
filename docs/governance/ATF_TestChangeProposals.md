@@ -3589,3 +3589,67 @@ testChanges:
       - config/atf-component-dependencies.json
       - config/atf-component-reader-seals.json
 ```
+
+### Learning capture fingerprint
+
+```yaml
+testChanges:
+  - id: WHIST-REPORT-UNIT-FOURTEEN-EN
+    status: ACTIVE
+    base: 4a4cf98cc9e68edb67eb043364d549d273e4bc0d
+    expires: 2027-01-31
+    reason: Move capture fingerprint validation to unit coverage and retain file-backed admission and publication refusal.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=atf.tests.learning.LearningReceiptAdmissionUnitTest,atf.tests.learning.LearningRunReportContractTest,atf.tests.learning.selection.EvidenceSelectionComponentTest,atf.tests.reporting.GameEvidenceBodiesContractTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/main/java/atf/tests/learning/LearningRunReport.java
+      - atf-tests/src/test/java/atf/tests/learning/LearningReceiptAdmissionUnitTest.java
+      - atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractTest.java
+      - atf-tests/src/test/java/atf/tests/learning/selection/EvidenceSelectionComponentTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - config/atf-component-reader-seals.json
+  - id: WHIST-REPORT-UNIT-FOURTEEN-RO
+    status: ACTIVE
+    base: 0b8b0dd29e08bf1de367009f8a65e7815afb5f6f
+    expires: 2027-01-31
+    reason: Move capture fingerprint validation to unit coverage and retain file-backed admission and publication refusal.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=atf.tests.learning.LearningReceiptAdmissionUnitTest,atf.tests.learning.LearningRunReportContractTest,atf.tests.learning.selection.EvidenceSelectionComponentTest,atf.tests.reporting.GameEvidenceBodiesContractTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/main/java/atf/tests/learning/LearningRunReport.java
+      - atf-tests/src/test/java/atf/tests/learning/LearningReceiptAdmissionUnitTest.java
+      - atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractTest.java
+      - atf-tests/src/test/java/atf/tests/learning/selection/EvidenceSelectionComponentTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - config/atf-component-reader-seals.json
+```
+
+### Consolidated testing strategy
+
+```yaml
+testChanges:
+  - id: WHIST-TEST-STRATEGY-OWNER-EN
+    status: ACTIVE
+    base: 4a4cf98cc9e68edb67eb043364d549d273e4bc0d
+    expires: 2027-01-31
+    reason: Move the test-level and capability readers to the canonical strategy and retire the duplicate guide.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=atf.tests.governance.source.TestLayerGovernanceTest,atf.tests.governance.documentation.DocumentationPolicyGovernanceTest,atf.tests.governance.documentation.strategy.TestingStrategyGovernanceTest,atf.tests.governance.documentation.links.DocumentationLinkGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/governance/documentation/capability/CapabilityEvidenceRules.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationPolicyGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/TestLayerGovernanceTest.java
+      - config/atf-catalog-repair-profile.json
+      - docs/testing/ATF_TestingGuide.md
+    allowDelete: true
+  - id: WHIST-TEST-STRATEGY-OWNER-RO
+    status: ACTIVE
+    base: 0b8b0dd29e08bf1de367009f8a65e7815afb5f6f
+    expires: 2027-01-31
+    reason: Move the test-level and capability readers to the canonical strategy and retire the duplicate guide.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=atf.tests.governance.source.TestLayerGovernanceTest,atf.tests.governance.documentation.DocumentationPolicyGovernanceTest,atf.tests.governance.documentation.strategy.TestingStrategyGovernanceTest,atf.tests.governance.documentation.links.DocumentationLinkGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/governance/documentation/capability/CapabilityEvidenceRules.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationPolicyGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/TestLayerGovernanceTest.java
+      - config/atf-catalog-repair-profile.json
+      - docs/testing/ATF_TestingGuide.md
+    allowDelete: true
+```
