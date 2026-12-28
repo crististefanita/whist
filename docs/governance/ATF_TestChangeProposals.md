@@ -3413,6 +3413,7 @@ testChanges:
     reason: Verifică în memorie referințele raportului autonom. Păstrează predarea reală din fișier și refuzul unei referințe externe chiar dacă sigiliul este valid.
     proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=StandaloneReportContractComponentTest,StandaloneReportReferencesUnitTest,GameEvidenceBodiesContractTest -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
+      - atf-tests/src/main/java/atf/tests/reporting/autonomy/StandaloneReportContract.java
       - atf-tests/src/test/java/atf/tests/reporting/autonomy/StandaloneReportContractComponentTest.java
       - atf-tests/src/test/java/atf/tests/reporting/autonomy/StandaloneReportReferencesUnitTest.java
       - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
@@ -3425,6 +3426,7 @@ testChanges:
     reason: Verifică în memorie referințele raportului autonom. Păstrează predarea reală din fișier și refuzul unei referințe externe chiar dacă sigiliul este valid.
     proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=StandaloneReportContractComponentTest,StandaloneReportReferencesUnitTest,GameEvidenceBodiesContractTest -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
+      - atf-tests/src/main/java/atf/tests/reporting/autonomy/StandaloneReportContract.java
       - atf-tests/src/test/java/atf/tests/reporting/autonomy/StandaloneReportContractComponentTest.java
       - atf-tests/src/test/java/atf/tests/reporting/autonomy/StandaloneReportReferencesUnitTest.java
       - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
