@@ -34,9 +34,9 @@ Runnerul colecțiilor deține pregătirea izolată a surselor, admiterea depende
 | Valori din memorie, text tipizat, entități, ordinea fragmentelor și reguli de selecție | Unitar | Păstrează fiecare caz JUnit pozitiv și negativ. |
 | Fișiere, randare efectivă, procese, publicare sau Android | Componentă | Păstrează observațiile care permit auditarea contractului exercitat. |
 
-- [Poarta de raportare](../../../atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java) execută 43 de cazuri unitare și înregistrează identitățile JUnit într-o singură invocare de componentă.
+- [Poarta de raportare](../../../atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java) execută 44 de cazuri unitare și înregistrează identitățile JUnit într-o singură invocare de componentă.
 - Codecul de timp Android respinge în memorie câmpurile lipsă și identificatorii de flux, fază sau poziție care nu corespund. Extent și rendererul HTML de rezervă redau intervalele originale și resping prin publicatorul real o fază străină.
-- [Calificarea admiterii rapoartelor de învățare](../../../artifacts/qualification/reporting-learning-admission-unit-shift.json) a trecut 57/57 pe referință și 56/56 după mutare. Testele unitare verifică reunirea rezultatelor capturate și refuză selecțiile goale sau compuse doar din cazuri sărite. Componenta HTML păstrează dovezile SKIP și ERROR, valorile tipizate și timpii.
+- [Calificarea selecției FULL](../../../artifacts/qualification/reporting-full-selection-unit-shift.json) a trecut 56/56 pe referință și 55/55 după mutare. Un test unitar verifică păstrarea listei ordonate de recipise peste pragurile adaptive. Componenta HTML verifică valorile originale și respinge modificarea domeniului selecției.
 - [Verificarea raportului autonom](../../../artifacts/qualification/reporting-standalone-references-unit-shift.json) ia metadatele de audit din HTML-ul deja verificat și respinge referințele externe la citirea fișierului.
 - Testele unitare verifică gruparea câmpurilor obligatorii și relația cu bugetul opțional. Raportul Extent păstrează ordinea rândurilor și ultima valoare integrală.
 - Compară HTML-ul canonic și recipisele execuției conform [contractului de retenție](../../platform/ATF_ReleaseRetention.md). Păstrează capturile Android lângă scenarii și verifică exact mutațiile rapoartelor sintetice.
@@ -56,12 +56,15 @@ Runnerul colecțiilor deține pregătirea izolată a surselor, admiterea depende
 | [Referințele rapoartelor autonome](../../../artifacts/qualification/reporting-standalone-references-unit-shift.json) | 33.070 B | 35.418 B |
 | [Citirea rapoartelor XML Surefire](../../../artifacts/qualification/reporting-native-xml-unit-shift.json) | 12.637 B | 13.276 B |
 | [Admiterea rapoartelor de învățare](../../../artifacts/qualification/reporting-learning-admission-unit-shift.json) | 15.072 B | 15.715 B |
+| [Selecția FULL a dovezilor](../../../artifacts/qualification/reporting-full-selection-unit-shift.json) | 24.266 B | 24.197 B |
 
 În fiecare comparație, raportul HTML canonic s-a restaurat octet cu octet. [Valorile raportului](../../../artifacts/qualification/reporting-unit-shift.json) · [Admiterea recipiselor și profilurile de memorie](../../../artifacts/qualification/reporting-admission-unit-shift.json)
 
 [Calificarea probei de memorie](../../../artifacts/qualification/reporting-heap-qualification.json) a trecut 64/64. După mutarea verificărilor de timp la codec, [suita primară și următoarea mutare la unitare](../../../artifacts/qualification/reporting-field-groups-unit-shift.json) au trecut 60/60, respectiv 59/59.
 
 [Calificarea XML-ului nativ](../../../artifacts/qualification/reporting-native-xml-unit-shift.json) a trecut 58/58 pe referință și 57/57 după mutare. Testele unitare verifică parsarea XML și refuzul declarației de tip de document. Componenta citește fișiere Surefire reale și verifică totalurile și diagnosticele.
+
+[Calificarea admiterii rapoartelor de învățare](../../../artifacts/qualification/reporting-learning-admission-unit-shift.json) a trecut 57/57 pe referință și 56/56 după mutare. Testele unitare verifică reunirea rezultatelor capturate și refuză selecțiile goale sau compuse doar din cazuri sărite. Componenta HTML păstrează dovezile SKIP și ERROR, valorile tipizate și timpii.
 
 </details>
 
