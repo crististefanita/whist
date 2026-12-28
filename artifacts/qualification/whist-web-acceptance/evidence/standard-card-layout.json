@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SCOPED",
+  "criterion": "UI-01 / UIX01–UIX02",
+  "source": {
+    "commit": "ba0329bc993d7165af28864d35cf3f81fd78a045",
+    "tree": "5052c18697cc8b7ff15afcaad8cc5ee5caa4b7f4",
+    "productionChanges": false
+  },
+  "execution": {
+    "launcher": "atf-ui-browser/Start-WhistBrowser.ps1",
+    "transport": "local JVM",
+    "browser": "Edg/159.0.4402.78",
+    "catalogue": ":whist-presentation:generateWhistAchievementCatalog (Gradle offline)",
+    "externalJar": {
+      "coordinate": "org.json:json:20240205",
+      "sha256": "e89df61466f0807f8a86db0e8805a837e59462c8ca47c67786e432133c490aca",
+      "delivery": "shared Maven cache directly on the classpath"
+    }
+  },
+  "profile": {
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1,
+    "mobile": false,
+    "rootTextScalePercent": 100,
+    "variant": "ROMANIAN_WHIST",
+    "languages": [
+      "en",
+      "ro"
+    ],
+    "seats": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "hand": 1,
+    "cardsPerPlayer": 1,
+    "phases": [
+      "bidding",
+      "play"
+    ]
+  },
+  "coverage": {
+    "scenarios": 8,
+    "captures": 16,
+    "seatFrames": 72,
+    "maximumSeatBoxErrorCssPx": 0.67517,
+    "maximumPhaseAnchorDriftCssPx": 0,
+    "minimumGlyphHeightCssPx": 41.41,
+    "minimumContrastingGlyphPixels": 161,
+    "minimumCardPaperPixels": 472,
+    "assertions": {
+      "exactSharedIntegerSeatAndHandGeometry": true,
+      "sameCardBetweenPhases": true,
+      "visibleRankSuitAndAccessibleLabel": true,
+      "platformFont": "Noto Sans Symbols 2",
+      "screenshotRaster": true
+    }
+  },
+  "remaining": [
+    "Native and paired APK–Chrome comparison",
+    "Other hand sizes and collection phases",
+    "Pages deployment"
+  ],
+  "servedAssets": {
+    "table.mjs": {
+      "sha256": "529925a38638c00560353b77bff4f86b2821d40117f7af9406dc3ee4fa197f88",
+      "bytes": 45832
+    },
+    "table.css": {
+      "sha256": "c53d7d57d7ddef68f5df040af571091627627defd1c56cb4f5334c4ccc899819",
+      "bytes": 36404
+    },
+    "seat-presentation.mjs": {
+      "sha256": "d83a3985b15849abbfd7a18ce728cc2cc68f8605732f83140668cac7666471a9",
+      "bytes": 9040
+    },
+    "card-suits.woff2": {
+      "sha256": "9d61ec200ed1ec29915f888b791d7a17673b9b3fa272571f7daaca41221ca7da",
+      "bytes": 992
+    }
+  },
+  "proof": {
+    "relativeToQualificationTempRoot": "t9-todo/case-01",
+    "observationsSha256": "d1e7afa68f0574a4b1acb29aacd9008989b22eee788b4070beff7493ac774d42",
+    "verdictSha256": "105fc4386be562c78525270124b133b62d61ae401b3e461709242805faa98b67",
+    "rasterSha256": "fa14dac574725f01ac81fe3d0febb13d6d91d01e2d470fb8983a8ebb4c6d3014",
+    "browserProbeSha256": "9b79f3854811d1f1e95ff545961fd68b7a1379dc1e528bb2650cc70e22df03bd",
+    "rasterProbeSha256": "266a094a41754b8b073064401418f2ec2c92186da607b95458eeda86d36785a1",
+    "samples": [
+      {
+        "id": "en-3-bidding",
+        "pngSha256": "142603a9cf31180979cd495474025793e82e31dee03529c354c98f3d3c73d384",
+        "sharedLayoutSha256": "b777fb24ceab9a83caa51cdcb3012c1080016886f2ad71327ad5a1bf0d5abd75"
+      },
+      {
+        "id": "en-3-play",
+        "pngSha256": "ef12dcf447a9c1e2f69e10497c280b91fc838293d71a8ba4f6486048f7672ba9",
+        "sharedLayoutSha256": "a43455ddad6efc7294ce91c8f7e4afa14994e7efa1d5bb1bdc883a404c4fada9"
+      },
+      {
+        "id": "en-4-bidding",
+        "pngSha256": "cbc1f887e5df01bd53e9d7414e25d7eee0cbcaa4953c89980ba6c7ccf81e81a6",
+        "sharedLayoutSha256": "ba467ae075a5fb3b7bf9f26a417a1e42607c3b0e53161e8ba35378cd8421d5cc"
+      },
+      {
+        "id": "en-4-play",
+        "pngSha256": "ffe7198f398e864bd22f43642ed90211ff56df02b54e85d999ef30ef44405e7a",
+        "sharedLayoutSha256": "ac9d1bba310a6cbdbda5272c6db9b002693bd7108e92d9a1a0205cadaac0f0cd"
+      },
+      {
+        "id": "en-5-bidding",
+        "pngSha256": "ff05529b972cbc1bc41bcc67e4ebaf12850edea9a02c270ad607eca82fd39583",
+        "sharedLayoutSha256": "bd8c29d742a0cfafa3e3b32382d73068a326c76d8ba58f1d5755675a1bfc9c6d"
+      },
+      {
+        "id": "en-5-play",
+        "pngSha256": "d771dbd31c59cc8c540d265cec44896dc90e26a0a3923a45248c12b307a877a9",
+        "sharedLayoutSha256": "3acdd18b622c7382f24174f2fd063d689c129a4165808e279f7f2050d16e59b3"
+      },
+      {
+        "id": "en-6-bidding",
+        "pngSha256": "5de33b7b433a66396bb2dc82830564959a40deda4186829c283fe15621a60e5c",
+        "sharedLayoutSha256": "0f5def6110a402138e7e701db42e43646de17767380212f5c2c8963ad1ef3811"
+      },
+      {
+        "id": "en-6-play",
+        "pngSha256": "6e755260350ed93df73f352924f8d17945ca2281566a9891ca6d0e61f828c565",
+        "sharedLayoutSha256": "d4be30260c02de02f0e6f0eda30ec56ddf947f7137f71f017d9905bdd66989b2"
+      },
+      {
+        "id": "ro-3-bidding",
+        "pngSha256": "eaa176d5304c4e467e305b4781f6b5d414bfa541a5c149166e4d0679761f51d4",
+        "sharedLayoutSha256": "b777fb24ceab9a83caa51cdcb3012c1080016886f2ad71327ad5a1bf0d5abd75"
+      },
+      {
+        "id": "ro-3-play",
+        "pngSha256": "70f030278350602c33dfade49b4eda430e00d2ad775f869254a5ddb61a2cabfd",
+        "sharedLayoutSha256": "a43455ddad6efc7294ce91c8f7e4afa14994e7efa1d5bb1bdc883a404c4fada9"
+      },
+      {
+        "id": "ro-4-bidding",
+        "pngSha256": "44b63380f985421f9bf587b56ccd130b58d340a087a46c573e18c9ca41413291",
+        "sharedLayoutSha256": "ba467ae075a5fb3b7bf9f26a417a1e42607c3b0e53161e8ba35378cd8421d5cc"
+      },
+      {
+        "id": "ro-4-play",
+        "pngSha256": "80257b0ec9c25986e1205f1d07aad135571c3ef3858e75981ce2e10c8e20f872",
+        "sharedLayoutSha256": "ac9d1bba310a6cbdbda5272c6db9b002693bd7108e92d9a1a0205cadaac0f0cd"
+      },
+      {
+        "id": "ro-5-bidding",
+        "pngSha256": "eab59fc41c6410c2a3299ecbc4b640a12f9e10d7a1249a0d2fe8ee31f89efa47",
+        "sharedLayoutSha256": "bd8c29d742a0cfafa3e3b32382d73068a326c76d8ba58f1d5755675a1bfc9c6d"
+      },
+      {
+        "id": "ro-5-play",
+        "pngSha256": "1c70b76bd2d9d3ee28d857115d9a4ddbdf421a787f8132790f7bf3fcaf2fc786",
+        "sharedLayoutSha256": "3acdd18b622c7382f24174f2fd063d689c129a4165808e279f7f2050d16e59b3"
+      },
+      {
+        "id": "ro-6-bidding",
+        "pngSha256": "98baa25c516fdd455b28552cd4f63a5ecd25b53a114013b5dcc7049b8b4aaa67",
+        "sharedLayoutSha256": "0f5def6110a402138e7e701db42e43646de17767380212f5c2c8963ad1ef3811"
+      },
+      {
+        "id": "ro-6-play",
+        "pngSha256": "763b2f6cfe2ace17c47767a0e9725eb9a6be6a4d66023bdd07011977b3ba0d1b",
+        "sharedLayoutSha256": "d4be30260c02de02f0e6f0eda30ec56ddf947f7137f71f017d9905bdd66989b2"
+      }
+    ]
+  }
+}

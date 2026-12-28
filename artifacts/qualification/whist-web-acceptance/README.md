@@ -33,3 +33,13 @@ flowchart LR
 - [Whist Web acceptance receipt](evidence/qualification.json)
 - [Browser execution paths](../../../atf-ui-browser/README.md#web-execution-paths)
 - [Existing desktop score history](../web-score-history-desktop/README.md)
+
+<a id="standard-shared-card-layout"></a>
+
+## Standard shared-card layout
+
+| Profile | Scenarios | Result |
+| --- | --- | --- |
+| JVM launcher · Edge · 1920 × 1080 · DPR 1 · 100% | 3, 4, 5 and 6 seats in EN and RO. Bidding and play in the opening one-card hand. | Shared geometry matched the displayed seats. Anchors remained fixed across both phases. The full rank and suit were visible in all 16 captures. |
+
+[Layout qualification receipt](evidence/standard-card-layout.json) · [Remaining shared-card layouts](../../../docs/feedback/ATF_Platform.md#shared-card-interface)
