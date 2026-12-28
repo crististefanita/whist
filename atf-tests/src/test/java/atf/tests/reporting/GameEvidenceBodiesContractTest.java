@@ -8,6 +8,7 @@ import atf.tests.learning.InlineComparisonValuesUnitTest;
 import atf.tests.learning.LearningReceiptAdmissionUnitTest;
 import atf.tests.reporting.acceptance.NativeModuleResultsUnitTest;
 import atf.tests.reporting.acceptance.heap.ReportHeapProfileUnitTest;
+import atf.tests.reporting.autonomy.StandaloneReportReferencesUnitTest;
 import atf.tests.reporting.text.ReportTextValueMatcherTest;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
@@ -41,6 +42,7 @@ class GameEvidenceBodiesContractTest {
                 entry(GameReportTextAuditContractTest.class, 3L),
                 entry(EvidenceSelectionPolicyUnitTest.class, 5L),
                 entry(GameReportPresentationUnitTest.class, 4L),
+                entry(StandaloneReportReferencesUnitTest.class, 5L),
                 entry(InlineComparisonValuesUnitTest.class, 1L),
                 entry(LearningReceiptAdmissionUnitTest.class, 2L),
                 entry(ReportHeapProfileUnitTest.class, 1L),
