@@ -182,7 +182,7 @@ node .\atf-ui-browser\pages\verify-card-adapter.mjs $Site $AdapterEvidence
 | Component | Check revisions, refusals, geometry, profile and settlement through HTTP contract or Pages engine with controlled storage and timing. |
 | UI Web | Check the Chromium index `10` and access to the last card in a hand of 17 cards, including text at 200%. Check the keyboard bid, rejected touch, AutoGame and post-reload profile. Write `browser-ui-checks.json` and the captures in the running directory. |
 | UI desktop | Check in Chrome and Edge with browser zoom 100% and 125%, frame at 1280 × 720, 1920 × 1080 and in a narrow window. Measure the useful viewport and frame position. Confirm visible focus and profile, bid and legal card path from the keyboard. |
-| Comparison on Android | Compare APK and Chrome at the same viewport during bidding and play. Check header and trump positions in EN and RO, with card, symbol and no-trump presentations, including enlarged text. Record viewport, density and APK SHA in `paired-android.json`. |
+| Comparison on Android | Compare APK and Chrome at the same viewport during bidding and play. Check header and trump positions in EN and RO, with card, symbol and no-trump presentations, including enlarged text. Record viewport, density and APK SHA in the paired receipt. |
 | Reporting | Extent reads the results of each level and attaches the captures of PNG inline. |
 
 The trump tile loads a local subset of Noto Sans Symbols 2 containing the four suit symbols. [OFL licence](../../atf-ui-browser/src/main/web/card-suits-OFL.txt)
@@ -195,8 +195,8 @@ The trump tile loads a local subset of Noto Sans Symbols 2 containing the four s
 |---|---|
 | Verify inputs | Record the signed APK and its manifest hash. Admit archived APK and browser evidence within their original scopes. [Artifact catalog](../../artifacts/README.md) · [Web dossier](../../artifacts/WEB/README.md) |
 | Admit the device | Confirm the server route from the runner, the expected serial in state `device`, boot completion and the API level required by the scenario. Record the display profile and use the same disposable user for both clients. [Android preflight](../../scripts/check-android-release-device.ps1) |
-| Compare the remaining paths | Load the same legal checkpoint into both clients. Reuse the ordered bidding, play, score and return-to-control roles. Measure the actual viewport and enlarged text in RO and EN. [Sanity plan](../../config/table-sanity-plan.json) · [Checkpoint fixtures](../../whist-lab-app/ios-bridge/src/test/resources/android-ios-parity.json) |
-| Publish the paired observation | Record the same checkpoint hash, device and display profile for both sides. Retain the APK digest, Chrome version, language, text scale, ordered comparisons and original captures in `paired-android.json` and Extent. [Publisher](../../atf-ui-browser/tests/Publish-BrowserExtent.ps1) |
+| Compare the remaining paths | Load the same legal checkpoint into both clients. Reuse the ordered bidding, play, score and return-to-control roles. Record the measured viewport and selected text scale in RO and EN. [Sanity plan](../../config/table-sanity-plan.json) |
+| Publish the paired observation | Record the same checkpoint hash, device and display profile for both sides. Bind the APK digest, Chrome version, language, text scale, ordered comparisons and original captures to the paired receipt and Extent. [Publisher](../../atf-ui-browser/tests/Publish-BrowserExtent.ps1) |
 
 The [display matrix](../testing/reporting/ATF_Display.md) defines profiles and normalization. The [paired sanity contract](../testing/components/ATF_TableContinuity.md#paired-sanity-roles) defines the ordered roles and capture budgets.
 
@@ -204,6 +204,8 @@ The [display matrix](../testing/reporting/ATF_Display.md) defines profiles and n
 - The standard Android qualification pairs the signed APK and Chrome on one emulator. It covers Home and Setup bounds, the eight-card checkpoint, and manual bidding and play in EN and RO. [Eight-card Android evidence](../../artifacts/qualification/web-eight-card-android/README.md)
 - The paired play probe used separate legal checkpoints for the final trick and the adjusted history. It observed all four faces moving before score and verified the signed history markers after reopening. [Paired final trick and adjusted history](../../artifacts/qualification/web-paired-play-history/README.md)
 - Reconciliation of the retained Android pair records the four moving faces and score in both languages with APK bounds in dp and Chrome bounds in CSS pixels. The POM-bound publisher carries the original captures inline in Extent. [Standard Android widget diagnostics](../../artifacts/qualification/web-android-normal-diagnostics/README.md)
+
+See [score history verification and device evidence](../game/ATF_ScoreHistory.md#score-history-verification) for the compact touch and adjusted-score results.
 
 ### Action-label clearance
 

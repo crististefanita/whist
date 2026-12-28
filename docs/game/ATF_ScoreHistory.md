@@ -61,6 +61,8 @@ flowchart LR
 | Height and scrolling | [HistoryViewport](../../whist-lab-app/app/src/main/java/ro/whistlab/app/score/layout/HistoryViewport.java) subtracts the measured headings and wrapped legend from the usable height. The legend stays outside horizontal scroll. Headers and rows move together horizontally. If a row cannot fit, [the scroll container](../../whist-lab-app/app/src/main/java/ro/whistlab/app/score/layout/HistoryContentScroll.java) exposes the full dialog vertically and can return to fixed headers after resizing. |
 | Readable marks | [Typography](../../whist-lab-app/app/src/main/java/ro/whistlab/app/score/layout/HistoryTypography.java) keeps scalable text. Preserve full names and digits with measured minima and horizontal scrolling. [Bid strike](../../whist-lab-app/app/src/main/java/ro/whistlab/app/score/layout/BidStrikeGeometry.java) preserves stroke thickness independently of text or series. The series frame measures width and height around the complete number and stays inside its cell. |
 
+<a id="score-history-verification"></a>
+
 ### Graphical components and samples
 
 | Evidence | What it checks |
@@ -75,6 +77,7 @@ flowchart LR
 | Four seats on Whist 0.35.2 | At standard text size, the installed APK preserved first and final bids and totals, zero bid outcomes and six-pixel dividers in both languages and both series configurations. Each reopened checkpoint settled the last hand once. [Native history matrix](../../artifacts/qualification/android-full-history-resume/README.md#four-seat-standard-history-matrix) |
 | Native bid and series marks | Signed Whist APKs reopened Hand 10 at five seats and Hand 11 at six seats in English and Romanian at standard text size. Missed zero bids kept their strike, fulfilled zeros stayed clear, and each series outline stayed on the assigned `P` cell. [Five seats in EN](../../artifacts/qualification/android-full-history-resume/README.md#five-seat-native-history-marks) · [Six seats in EN](../../artifacts/qualification/android-full-history-resume/README.md#six-seat-native-history-marks) · [Both capacities in RO](../../artifacts/qualification/android-full-history-resume/README.md#romanian-standard-history-marks) |
 | Paired Android and Chrome history | The signed APK and Android Chrome reopened the same adjusted score history in Romanian and English. Row 9 kept all four signed series marks, with the adjacent rows clear. [Paired history evidence](../../artifacts/qualification/web-paired-play-history/README.md) |
+| Compact Android and Chrome history | Touch reached hand 24 and exposed the last total in Chrome. The value matched the signed APK and game oracle in EN and RO. [Compact history evidence](../../artifacts/qualification/web-compact-android/README.md) |
 | Archived Web observation | The public Web dossier preserves the browser observations from its original publication. The later paired history check has its own receipt. [Web dossier](../../artifacts/WEB/README.md) |
 
 [Engine](../../whist-lab-app/game-core/README.md) · [Persistence and interface](../../whist-lab-app/app/src/main/java/ro/whistlab/app/README.md)
