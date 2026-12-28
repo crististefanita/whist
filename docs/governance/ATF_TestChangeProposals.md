@@ -3433,3 +3433,33 @@ testChanges:
       - config/atf-component-dependencies.json
       - config/atf-component-reader-seals.json
 ```
+
+## Native report XML at unit level
+
+```yaml
+testChanges:
+  - id: WHIST-REPORT-UNIT-NINE-EN
+    status: ACTIVE
+    base: ba0329bc993d7165af28864d35cf3f81fd78a045
+    expires: 2027-01-31
+    reason: Move deterministic XML parsing to units and retain the real native report intake in components.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=NativeModuleResultsUnitTest,NativeModuleResultsComponentTest,GameEvidenceBodiesContractTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/acceptance/NativeModuleResults.java
+      - atf-tests/src/test/java/atf/tests/reporting/acceptance/NativeModuleResultsComponentTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/acceptance/NativeModuleResultsUnitTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - config/atf-component-reader-seals.json
+  - id: WHIST-REPORT-UNIT-NINE-RO
+    status: ACTIVE
+    base: 89f672d06e00831fb57f9969513d8ef8377d6e29
+    expires: 2027-01-31
+    reason: Move deterministic XML parsing to units and retain the real native report intake in components.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=NativeModuleResultsUnitTest,NativeModuleResultsComponentTest,GameEvidenceBodiesContractTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/acceptance/NativeModuleResults.java
+      - atf-tests/src/test/java/atf/tests/reporting/acceptance/NativeModuleResultsComponentTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/acceptance/NativeModuleResultsUnitTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - config/atf-component-reader-seals.json
+```
