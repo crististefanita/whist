@@ -91,6 +91,30 @@ class GameReportPresentationUnitTest {
                 presentation.inventory().fields().stream().limit(2).map(ReportField::value).toList());
     }
 
+    @Test void fullRequiredJsonHasItsOwnBoundaryAfterOptionalOverflow() {
+        var presentation = new GameReportPresentation(new GameReportPolicy(
+                EvidencePolicy.DetailLevel.FULL, 2, 2, 256, 1, 8));
+        String template = "\"%s\"";
+        int payloadBudget = 256 - template.formatted("").length();
+        assertTrue(presentation.retainOptional(observation("x".repeat(8))));
+        var optional = assertThrows(IllegalArgumentException.class,
+                () -> presentation.retainOptional(observation("x")));
+        assertTrue(optional.getMessage().contains("FULL optional evidence exceeds the configured run budget"));
+
+        String exact = template.formatted("x".repeat(payloadBudget));
+        assertEquals(exact, presentation.required(requiredJson(exact)).getFirst().bodies().getFirst().text());
+        var required = assertThrows(IllegalArgumentException.class,
+                () -> presentation.required(requiredJson(template.formatted("x".repeat(payloadBudget + 1)))));
+        assertTrue(required.getMessage().contains("Required JSON scalar exceeds body budget"));
+        assertEquals(List.of("2 / 1 / 1", "9 / 8 / 1"),
+                presentation.inventory().fields().stream().limit(2).map(ReportField::value).toList());
+    }
+
+    private static ReportObservation requiredJson(String value) {
+        return new ReportObservation("Required state", List.of(),
+                List.of(new ReportObservation.Body("Required state", value, ReportObservation.Format.JSON)), List.of());
+    }
+
     private static ReportObservation observation(String value) {
         return new ReportObservation("optional", List.of(new ReportField("note", value)),
                 List.of(), List.of());
