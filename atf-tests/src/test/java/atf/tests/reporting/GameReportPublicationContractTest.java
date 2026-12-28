@@ -31,6 +31,7 @@ import org.junit.jupiter.params.provider.MethodSource;
 @AtfComponentTest
 class GameReportPublicationContractTest {
     @RegisterExtension static final GameReportAudit AUDIT = new GameReportAudit();
+    private static final String LAST_FIELD = "x".repeat(300) + "LAST-FIELD-TAIL";
     @TempDir Path folder;
     static Stream<Arguments> selections() {
         return Arrays.stream(EvidencePolicy.DetailLevel.values()).flatMap(mode -> Stream.of(true, false)
@@ -42,11 +43,14 @@ class GameReportPublicationContractTest {
         String retained = System.getProperty("atf.game.contractOutput", "");
         if (!retained.isBlank()) { folder = Path.of(retained); Files.createDirectories(folder); }
         Path report = folder.resolve(mode + "-" + extent + "-" + owners + ".html");
-        var policy = new GameReportPolicy(mode, 2, 20, 512, 10, mode == EvidencePolicy.DetailLevel.FULL ? 4096 : 32);
+        boolean capturedSelection = mode == EvidencePolicy.DetailLevel.AUTO && extent && owners == 1;
+        var policy = new GameReportPolicy(mode, 2, capturedSelection ? 2 : 20, 512, 10,
+                mode == EvidencePolicy.DetailLevel.FULL ? 4096 : 32);
         var config = new GameReportConfiguration(policy); byte[] png = png();
         AtfReportPorts.Session renderer = extent ? new ExtentReportSession(report, config.settings()) : new HtmlReportSession(report, config.settings());
         try (var session = new GameReportSession(renderer, config)) {
-            for (int owner = 0; owner < owners; owner++) publish(session, owner, png);
+            if (capturedSelection) session.reserveOptionalContext(new GameReportSession.OptionalContext(2, 1, 23, 19));
+            for (int owner = 0; owner < owners; owner++) publish(session, owner, png, capturedSelection);
         }
         var doc = Jsoup.parse(Files.readString(report));
         var scenarios = extent ? doc.select("#test-view .test-list-item > li.test-item") : doc.select("article.scenario");
@@ -71,9 +75,20 @@ class GameReportPublicationContractTest {
             assertTrue(complete.contains("expected-final-" + owner)); assertTrue(complete.contains("actual-final-" + owner));
             assertTrue(new GameReportTextAudit(scenario.outerHtml()).contains(multiline(owner)), "Complete TEXT across native disclosure wrappers");
             assertTrue(scenario.text().toUpperCase(Locale.ROOT).contains("ORIGINAL / RETAINED / OMITTED ITEMS"));
-            assertEquals(mode != EvidencePolicy.DetailLevel.SUMMARY, scenario.text().contains("SMALL-OPTIONAL"));
+            assertEquals(mode != EvidencePolicy.DetailLevel.SUMMARY && !capturedSelection, scenario.text().contains("SMALL-OPTIONAL"));
             assertEquals(mode == EvidencePolicy.DetailLevel.FULL, scenario.text().contains("LARGE-OPTIONAL"));
             assertFalse(scenario.outerHtml().contains("never-publish-this-secret"));
+        }
+        if (capturedSelection) {
+            var scenario = scenarios.first();
+            assertTrue(scenario.text().contains("4 / 1 / 3"), "Published item inventory includes captured selection");
+            assertTrue(scenario.text().contains("152 / 19 / 133"), "Published character inventory includes captured selection");
+            var fieldCells = scenario.select("table.helm-evidence-table > tbody > tr > td:first-child").stream()
+                    .filter(cell -> cell.text().startsWith("FIELD ")).toList();
+            assertEquals(List.of("FIELD 0", "FIELD 1", "FIELD 2", "FIELD 3", "FIELD 4"),
+                    fieldCells.stream().map(cell -> cell.text()).toList());
+            assertTrue(fieldCells.stream().allMatch(cell -> cell.closest("table").select("tbody > tr").size() <= 2));
+            assertTrue(new GameReportTextAudit(scenario.outerHtml()).contains(LAST_FIELD));
         }
         assertTrue(doc.select("a[href^=file:],script[src],link[rel=stylesheet][href]").isEmpty());
         assertTrue(Files.readString(report).contains(Base64.getEncoder().encodeToString(png)), "Original full-screen PNG bytes");
@@ -126,45 +141,7 @@ class GameReportPublicationContractTest {
         assertTrue(doc.select("#test-view table.helm-validation-table").text().contains("42"));
     }
 
-    @Test void selectionAndPresentationShareOneOptionalBudget() throws Exception {
-        Path report = folder.resolve("shared-budget.html");
-        String last = "x".repeat(300) + "LAST-FIELD-TAIL";
-        var fields = List.of(
-                new ReportField("Field 0", "Value 0"),
-                new ReportField("Field 1", "Value 1"),
-                new ReportField("Field 2", "Value 2"),
-                new ReportField("Field 3", "Value 3"),
-                new ReportField("Field 4", last));
-        var config = new GameReportConfiguration(new GameReportPolicy(EvidencePolicy.DetailLevel.AUTO, 2, 2, 512, 2, 8));
-        try (var session = GameReportSession.open(report, config)) {
-            var captured = new GameReportSession.OptionalContext(2, 1, 11, 7);
-            session.reserveOptionalContext(captured);
-            assertThrows(IllegalStateException.class, () -> session.reserveOptionalContext(captured));
-            var scenario = session.startScenario("Shared optional budget", "controlled", List.of("reporting-contract"));
-            try (var phase = scenario.startPhase("TEST BODY")) {
-                GameReportPhase.optional(phase, observation("First optional context", "A"));
-                phase.observation(new ReportObservation("Captured fixed fields", fields, List.of(), List.of()));
-                GameReportPhase.optional(phase, observation("Second optional context", "SHOULD-OMIT"));
-                phase.complete(AtfReportStatus.INFO);
-            }
-            scenario.complete(AtfReportStatus.INFO);
-        }
-        String html = Files.readString(report);
-        var doc = Jsoup.parse(html);
-        assertFalse(doc.text().contains("SHOULD-OMIT"));
-        assertTrue(doc.text().contains("4 / 2 / 2"));
-        assertTrue(doc.text().contains("23 / 8 / 15"));
-
-        var scenario = doc.select("#test-view .test-list-item > li.test-item").first();
-        var fieldCells = scenario.select("table.helm-evidence-table > tbody > tr > td:first-child").stream()
-                .filter(cell -> cell.text().startsWith("FIELD ")).toList();
-        assertEquals(List.of("FIELD 0", "FIELD 1", "FIELD 2", "FIELD 3", "FIELD 4"),
-                fieldCells.stream().map(cell -> cell.text()).toList());
-        assertTrue(fieldCells.stream().allMatch(cell -> cell.closest("table").select("tbody > tr").size() <= 2));
-        assertTrue(new GameReportTextAudit(html).contains(last));
-    }
-
-    private static void publish(GameReportSession session, int owner, byte[] png) {
+    private static void publish(GameReportSession session, int owner, byte[] png, boolean capturedSelection) {
         var scenario = session.startScenario("Controlled game " + owner, "controlled.GameComponentTest", "Offline fixture", List.of("component", "mock"));
         try (var phase = scenario.startPhase("TEST BODY")) {
             phase.observation(new ReportObservation("Setup and independent oracle", List.of(
@@ -174,6 +151,12 @@ class GameReportPublicationContractTest {
             phase.observation(new ReportObservation("Required multi-line trace",List.of(),List.of(
                     new ReportObservation.Body("Full ordered trace",multiline(owner),ReportObservation.Format.TEXT)),List.of()));
             GameReportPhase.optional(phase, observation("Small optional note", "SMALL-OPTIONAL"));
+            if (capturedSelection) {
+                var fields = List.of(new ReportField("Field 0", "Value 0"), new ReportField("Field 1", "Value 1"),
+                        new ReportField("Field 2", "Value 2"), new ReportField("Field 3", "Value 3"),
+                        new ReportField("Field 4", LAST_FIELD));
+                phase.observation(new ReportObservation("Captured fixed fields", fields, List.of(), List.of()));
+            }
             GameReportPhase.optional(phase, observation("Large optional note", "LARGE-OPTIONAL-" + "x".repeat(100)));
             var rows = new ArrayList<AtfAssertion>();
             for (int i = 0; i < 4; i++) rows.add(new AtfAssertion("Captured comparison " + i, "-" + i, "-" + i, true));

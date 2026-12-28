@@ -13,9 +13,21 @@ final class GameReportPresentation {
     final GameReportPolicy policy;
     final SensitiveDataRedactor redactor = new SensitiveDataRedactor();
     long originalItems, retainedItems, originalCharacters, retainedCharacters;
+    private boolean optionalReserved;
     boolean policyPublished;
     IllegalArgumentException refusal;
     GameReportPresentation(GameReportPolicy policy) { this.policy = policy; }
+
+    void reserveOptionalContext(long originalItems, long retainedItems, long originalCharacters, long retainedCharacters) {
+        if (optionalReserved) throw new IllegalStateException("Optional context is captured before scenarios");
+        if (retainedItems > policy.optionalMaxItems() || retainedCharacters > policy.optionalMaxCharacters())
+            throw new IllegalArgumentException("Captured optional context exceeds the shared run budget");
+        this.originalItems = originalItems;
+        this.retainedItems = retainedItems;
+        this.originalCharacters = originalCharacters;
+        this.retainedCharacters = retainedCharacters;
+        optionalReserved = true;
+    }
 
     List<ReportObservation> required(ReportObservation observation) {
         var fields = new ArrayList<>(observation.fields().stream()

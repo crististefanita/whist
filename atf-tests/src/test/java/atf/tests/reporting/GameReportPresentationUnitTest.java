@@ -77,6 +77,20 @@ class GameReportPresentationUnitTest {
                 presentation.inventory().fields().stream().limit(2).map(ReportField::value).toList());
     }
 
+    @Test void capturedSelectionAndPresentationShareOneOptionalBudget() {
+        var presentation = new GameReportPresentation(new GameReportPolicy(
+                EvidencePolicy.DetailLevel.AUTO, 2, 2, 512, 2, 8));
+        assertThrows(IllegalArgumentException.class, () -> presentation.reserveOptionalContext(2, 1, 11, 9));
+
+        presentation.reserveOptionalContext(2, 1, 11, 7);
+        assertThrows(IllegalStateException.class, () -> presentation.reserveOptionalContext(2, 1, 11, 7));
+        assertTrue(presentation.retainOptional(observation("A")));
+        assertFalse(presentation.retainOptional(observation("SHOULD-OMIT")));
+
+        assertEquals(List.of("4 / 2 / 2", "23 / 8 / 15"),
+                presentation.inventory().fields().stream().limit(2).map(ReportField::value).toList());
+    }
+
     private static ReportObservation observation(String value) {
         return new ReportObservation("optional", List.of(new ReportField("note", value)),
                 List.of(), List.of());
