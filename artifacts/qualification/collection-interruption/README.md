@@ -96,8 +96,13 @@ flowchart LR
     RESTORE -->|close current scores| SCORE["One score transition"]
 ```
 
+<details>
+<summary><strong>Legend — resize and collection</strong></summary>
+
 - Android callbacks confirmed the height in dp 626 → 608 → 626. The current-score dialog preserved the same completed trick and 1185 ms of its visible interval.
 - PixelCopy and accessibility XML cover all three states. The four card crops were identical after restoring the standard size, and closing the score dialog led to one settlement.
+
+</details>
 
 [Native portrait configuration receipt](evidence/native-collection-portrait-configuration.json)
 
