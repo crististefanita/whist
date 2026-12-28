@@ -34,9 +34,9 @@ The [Maven suite catalog](../../../config/atf-test-suites.json) binds each prima
 | Pure in-memory values, typed text, entities, fragment order and selection policies | Unit | Preserve each positive and negative JUnit case. |
 | Files, real rendering, processes, publication or Android | Component | Keep observations that let a reader audit the exercised boundary. |
 
-- The [reporting gate](../../../atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java) runs 47 unit cases and records their JUnit identities in one component invocation.
+- The [reporting gate](../../../atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java) runs 48 unit cases and records their JUnit identities in one component invocation.
 - The Android timing codec rejects missing timing fields and mismatched flow, phase and ordinal in memory. Extent and fallback replay the original intervals and reject a foreign phase through the real publisher.
-- The [required evidence body qualification](../../../artifacts/qualification/reporting-body-budget-unit-shift.json) passed 54/54 on the reference and 53/53 after the move. A unit test checks the exact budget boundary. The component verifies HTML from real receipts and refuses to publish when required evidence exceeds the limit.
+- The [capture integrity qualification](../../../artifacts/qualification/reporting-capture-integrity-unit-shift.json) passed 53/53 on the reference and 52/52 after the move. The unit test verifies that the published source matches the admitted fingerprint. The component composes eight real receipts and rejects a changed receipt during loading and publication.
 - The [standalone report check](../../../artifacts/qualification/reporting-standalone-references-unit-shift.json) keeps one verified HTML document for audit metadata and rejects external references during file intake.
 - Units verify how required fields are grouped and how they interact with the optional budget. The real Extent report preserves row order and the full last value.
 - Compare canonical HTML and execution receipts using the [retention contract](../../platform/ATF_ReleaseRetention.md). Keep admitted Android captures with their scenarios and compare synthetic report mutations exactly.
@@ -59,6 +59,7 @@ The [Maven suite catalog](../../../config/atf-test-suites.json) binds each prima
 | [FULL evidence selection](../../../artifacts/qualification/reporting-full-selection-unit-shift.json) | 24,266 B | 24,197 B |
 | [Captured manifest counts](../../../artifacts/qualification/reporting-manifest-denominator-unit-shift.json) | 15,762 B | 17,163 B |
 | [Required evidence body budget](../../../artifacts/qualification/reporting-body-budget-unit-shift.json) | 14,734 B | 15,376 B |
+| [Capture fingerprint](../../../artifacts/qualification/reporting-capture-integrity-unit-shift.json) | 13,156 B | 12,822 B |
 
 Each comparison restored its canonical HTML byte for byte. [Report values](../../../artifacts/qualification/reporting-unit-shift.json) · [Receipt admission and heap profiles](../../../artifacts/qualification/reporting-admission-unit-shift.json)
 
@@ -71,6 +72,8 @@ The [learning report admission qualification](../../../artifacts/qualification/r
 The [FULL selection qualification](../../../artifacts/qualification/reporting-full-selection-unit-shift.json) passed 56/56 on the reference and 55/55 after the move. A unit test checks that FULL keeps the ordered receipt list beyond the adaptive thresholds. The HTML component checks the original evidence values and rejects a modified selection scope.
 
 The [captured manifest qualification](../../../artifacts/qualification/reporting-manifest-denominator-unit-shift.json) passed 55/55 on the reference and 54/54 after the move. Unit tests check invocation counts in current and legacy manifests. The component reads real receipts, verifies a complete report and refuses a missing or changed receipt.
+
+The [required evidence body qualification](../../../artifacts/qualification/reporting-body-budget-unit-shift.json) passed 54/54 on the reference and 53/53 after the move. A unit test checks the exact budget boundary. The component verifies HTML from real receipts and refuses to publish when required evidence exceeds the limit.
 
 </details>
 

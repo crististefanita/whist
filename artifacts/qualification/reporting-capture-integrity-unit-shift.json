@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "kind": "WHIST_CAPTURE_SOURCE_UNIT_QUALIFICATION",
+  "status": "PASS",
+  "source": {
+    "main": "778a92aad9f72aa765e9cee3a51090c111ae559c",
+    "main_RO": "a5a7b8250179c37ba27876a8e98c12890d8c50b2",
+    "testedCode": "50bf1791f1d3cd9feef1befa1f4a3d5643037473",
+    "testedBlobs": [
+      {
+        "gitBlob": "a0b47f6049aac29965d4ce12d8bc0fd7738d1c56",
+        "path": "atf-tests/src/main/java/atf/tests/learning/LearningRunReport.java"
+      },
+      {
+        "gitBlob": "daf6e62a85af1f8cdb34ebc0e37114d3d6139c9f",
+        "path": "atf-tests/src/test/java/atf/tests/learning/LearningReceiptAdmissionUnitTest.java"
+      },
+      {
+        "gitBlob": "7aad130f5d540f2af21087a25bd81705d29d550e",
+        "path": "atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractTest.java"
+      },
+      {
+        "gitBlob": "18e7bd26a6ef609b3524ca1bea7f4ab0e5e69d6c",
+        "path": "atf-tests/src/test/java/atf/tests/learning/selection/EvidenceSelectionComponentTest.java"
+      },
+      {
+        "gitBlob": "29cde1c086e3eedd3f3eba3cab488f3ffa793b8d",
+        "path": "atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java"
+      }
+    ]
+  },
+  "baseline": {
+    "source": "4a4cf98cc9e68edb67eb043364d549d273e4bc0d",
+    "scope": {
+      "suite": "atf.tests.suites.components.AtfReportingComponentSuite",
+      "population": 53,
+      "passed": 53
+    },
+    "extent": {
+      "file": "component-whist-extent-5d9308ea-c39e-4c53-aa5c-513c8698f74b.html",
+      "sha256": "5cd85068cd58c9d93a77db70a8cb63d1c0ca84dca8356062d92b746574bff72c",
+      "bytes": 3378506,
+      "publicationReceiptSha256": "117752699c0b2d39b8fe3aa8bd404c7da0283ac03ffd8b3326e854e37dac5e72",
+      "heapProfiles": [
+        "baseline",
+        "comparison-volume",
+        "body-volume",
+        "failure-density",
+        "capture-volume",
+        "combined-envelope"
+      ]
+    },
+    "testJvmCollector": "SerialGC",
+    "previousAttempts": [
+      {
+        "number": 1,
+        "status": "FAIL",
+        "source": "4a4cf98cc9e68edb67eb043364d549d273e4bc0d",
+        "failedTest": "atf.tests.reporting.acceptance.heap.ReportHeapComponentTest",
+        "reason": "The reporting child exceeded the declared time budget in the first reference attempt.",
+        "testReceiptSha256": "241ac8dd2fa817196db7b5eea1049a3e8083bbb50f6b9317f7ebff31465afcab",
+        "mavenLogSha256": "ff5787075e5a6e8683d4345ef32835569dfb44c0876fbcaf9b1dbe8188375946",
+        "failedTests": [
+          "atf.tests.reporting.acceptance.heap.ReportHeapComponentTest"
+        ],
+        "receiptSha256": "edad45b56d71da5e8be8e355300fd83fd697302b412bb4a90736ea7536cc98fc"
+      },
+      {
+        "number": 2,
+        "status": "FAIL",
+        "source": "4a4cf98cc9e68edb67eb043364d549d273e4bc0d",
+        "failedTest": "atf.tests.reporting.acceptance.heap.PublicationFailureProcessComponentTest",
+        "attempt": 2,
+        "reason": "A reporting child exceeded the declared time budget.",
+        "testReceiptSha256": "a73fbc0e6973543803696b0dfc7b3e3354edda3a8d0bb576be4e85ad3e3df1f2",
+        "mavenLogSha256": "16eaaeb83a1f932f749788664b67916ec1247843520e1d998462be076a3c0044",
+        "failedTests": [
+          "atf.tests.reporting.acceptance.heap.PublicationFailureProcessComponentTest",
+          "atf.tests.reporting.acceptance.heap.ReportHeapComponentTest"
+        ],
+        "receiptSha256": "2be3b159a0b686e7fbb2a81209ce6ce1d8d06341b9857c2219d1c14e2c9e08e8"
+      },
+      {
+        "status": "INTERRUPTED",
+        "number": 3,
+        "source": "4a4cf98cc9e68edb67eb043364d549d273e4bc0d",
+        "logLastWriteUtc": "2026-12-28T16:15:14.2792091Z",
+        "hostBootTime": "2026-12-28T16:50:58.5000000Z",
+        "mavenLogSha256": "afdd09070895fab6b91f1f974feda49349504e4849de9edd0c480313e2b64400",
+        "receiptSha256": "23dd8b69f48ef149c41adb5af7aadd2ecea9820c081725b710c959119bc5bf2c"
+      }
+    ]
+  },
+  "reportingSuitePopulation": {
+    "before": 53,
+    "after": 52,
+    "removed": [
+      "atf.tests.learning.LearningRunReportContractTest#zeroDetailContradictoryPassAndChangedClosedSourceAreRefused"
+    ]
+  },
+  "focusedMaven": {
+    "passed": 17
+  },
+  "nestedUnitGate": {
+    "before": 47,
+    "after": 48,
+    "added": [
+      "[engine:junit-jupiter]/[class:atf.tests.learning.LearningReceiptAdmissionUnitTest]/[method:publicationRequiresTheCapturedSourceBytes()]"
+    ]
+  },
+  "comparison": {
+    "status": "PASS",
+    "scope": "Captured source integrity at publication and the nested reporting unit gate",
+    "beforeInvocations": [
+      "[engine:junit-jupiter]/[class:atf.tests.learning.LearningRunReportContractTest]/[method:zeroDetailContradictoryPassAndChangedClosedSourceAreRefused()]",
+      "[engine:junit-jupiter]/[class:atf.tests.learning.selection.EvidenceSelectionComponentTest]/[method:completeCompositionKeepsOriginalValuesAndRejectsChangedCaptures(atf.android.evidence.component.ComponentInputs)]",
+      "[engine:junit-jupiter]/[class:atf.tests.reporting.GameEvidenceBodiesContractTest]/[method:reportBodyUnitsPass(atf.android.evidence.component.ComponentInputs)]"
+    ],
+    "afterInvocations": [
+      "[engine:junit-jupiter]/[class:atf.tests.learning.selection.EvidenceSelectionComponentTest]/[method:completeCompositionKeepsOriginalValuesAndRejectsChangedCaptures(atf.android.evidence.component.ComponentInputs)]",
+      "[engine:junit-jupiter]/[class:atf.tests.reporting.GameEvidenceBodiesContractTest]/[method:reportBodyUnitsPass(atf.android.evidence.component.ComponentInputs)]"
+    ],
+    "shiftedInvocations": [
+      "[engine:junit-jupiter]/[class:atf.tests.learning.LearningRunReportContractTest]/[method:zeroDetailContradictoryPassAndChangedClosedSourceAreRefused()]"
+    ],
+    "before": {
+      "extentBytes": 2480182,
+      "restoredSha256": "bba5eb50567d3af500d660d629929b164fd3a5cfd84cac2709b38539b1b8ff37",
+      "publishedFiles": 5,
+      "publishedBytes": 2483667,
+      "uniqueBodies": 13,
+      "references": 14
+    },
+    "after": {
+      "extentBytes": 2467026,
+      "restoredSha256": "2da43fea929bce4c8b13b5d29dde8e0adb10623d92902ebe11245cabbea77384",
+      "publishedFiles": 5,
+      "publishedBytes": 2470845,
+      "uniqueBodies": 12,
+      "references": 12
+    },
+    "savedExtentBytes": 13156,
+    "savedPublishedBytes": 12822
+  },
+  "fullSuiteExtent": {
+    "file": "component-whist-extent-0f2f206f-145e-420b-87a6-d5a62417f0b7.html",
+    "sha256": "e372fd292323d42214096a9f5f7fa7551fa85eb523a7b1dcea5454b633fc3a00",
+    "bytes": 3381770,
+    "publicationReceiptSha256": "3ecd5dfa8fe70a94bf9b6cb318350b359c9a8cae1deddbb398ade729465a73d7",
+    "heapProfiles": [
+      "baseline",
+      "comparison-volume",
+      "body-volume",
+      "failure-density",
+      "capture-volume",
+      "combined-envelope"
+    ]
+  },
+  "captureRefusal": {
+    "path": "next/jt/junit-10792677167553780607/refused-changed-source.html",
+    "loadRejected": true,
+    "publishRejected": true,
+    "outputExists": false
+  },
+  "retainedBoundary": "The component composes eight physical receipts, preserves the original observations and refuses to load or publish a changed receipt without leaving HTML.",
+  "evidenceSha256": {
+    "baselineMaven": "7d5bce74923c05773b2c286a614b09c8431e3195afa2fb2d4f1ff30dcfa73d72",
+    "baselineIdentity": "1c0dc83ed3439c2a1dc0a0aae6c0797bc8449ffb5605540c4d889322380d5b15",
+    "candidateMaven": "7c453f7d88b51a734ea352d14b3eea12fbfb86e6cb1e9c2a0938128ac01d0626",
+    "candidateIdentity": "314e65a8bb580c8507fc5e61e1802150b7442aa077cf38111847e76c6b8b19a7",
+    "candidateJars": "b1f0991001aa32464ee55ac8919d337df4421adeb1c92a239f8d855baf5b3143",
+    "focusedMaven": "cae771a24f95c8ff106dbff242a650b7377de701a4e6731e9479016690ccf000",
+    "focusedJars": "fd7536cd2274e2aa57b4a6f25b0911725600556025a0a2c7165f6b8df1de4a09",
+    "unitGate": "cecb0a60bf57010ae7907f631cfd986bfe4fb983232e0c0d9fde4d8458d25eef",
+    "footprint": "451508320fdb00736b84467e2ef7e833ee7869ca5902ecd29bb30a53c46a2a30",
+    "captureIntegrityWitness": "cda0ec40254f7e98fb7de975e5ca2ce41ee5852f47b97757dd33f7875ee16d80"
+  }
+}
