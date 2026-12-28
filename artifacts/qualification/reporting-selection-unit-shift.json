@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "kind": "WHIST_EVIDENCE_SELECTION_UNIT_QUALIFICATION",
+  "status": "PASS",
+  "source": {
+    "main": "84e0683daa62b5a86bb1217b05be436a12f69929",
+    "main_RO": "58bb92a27b212eefca6a4ec03c84812940b16d5f",
+    "testedBlobs": [
+      {
+        "path": "atf-tests/src/test/java/atf/tests/learning/EvidencePolicyYamlUnitTest.java",
+        "gitBlob": "7ca7efec5edc45cae49867a5811b0c58fb2ca042"
+      },
+      {
+        "path": "atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionContractTest.java",
+        "gitBlob": "492a7eb195babc1ea2ee0ee1a17316b3e1420404"
+      },
+      {
+        "path": "atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionPolicyUnitTest.java",
+        "gitBlob": "2fef39491d831fa26ea42dd4d3f856dfb40f68d0"
+      },
+      {
+        "path": "atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java",
+        "gitBlob": "227b94116b8ae26653dd19252d975852ddcd39ea"
+      }
+    ],
+    "baseline": "c5bc49b7470a1af4b1cc3e8c9a630a8613691d76"
+  },
+  "unitGate": {
+    "before": 29,
+    "after": 32,
+    "addedCases": [
+      "strictYamlRejectsInvalidModesRangesTypesAndTrailingDocuments",
+      "capturedPolicyRetainsModeAfterParserInputIsOverwritten",
+      "callerCannotChangeCapturedReceiptOrSelectedInputs"
+    ]
+  },
+  "retainedComponentBoundaries": [
+    "Real YAML read and capture after later file mutation",
+    "Rendered sampled and full HTML and omission audit",
+    "Refusal to publish a partial report under the mandatory-body limit"
+  ],
+  "focusedComparison": {
+    "status": "PASS",
+    "scope": "Evidence selection components and the nested reporting unit gate",
+    "beforeInvocations": [
+      "[engine:junit-jupiter]/[class:atf.tests.learning.EvidenceSelectionContractTest]/[method:capturedPolicyAndReceiptCannotBeChangedByLaterYamlOrCallerMutation()]",
+      "[engine:junit-jupiter]/[class:atf.tests.learning.EvidenceSelectionContractTest]/[method:fullKeepsEveryCheckpointAndOriginalValuesEvenBeyondAdaptiveThresholds()]",
+      "[engine:junit-jupiter]/[class:atf.tests.learning.EvidenceSelectionContractTest]/[method:sampledHtmlKeepsTheOriginalFailureAndRejectsErasedOmissionInventory()]",
+      "[engine:junit-jupiter]/[class:atf.tests.learning.EvidenceSelectionContractTest]/[method:strictYamlRejectsZeroUnknownEnumsWrongTypesOverflowAndUnknownKeys()]",
+      "[engine:junit-jupiter]/[class:atf.tests.learning.EvidenceSelectionContractTest]/[method:tooSmallConfiguredBodyRefusesPublicationBeforeCreatingAnApparentlyCompleteReport()]",
+      "[engine:junit-jupiter]/[class:atf.tests.reporting.GameEvidenceBodiesContractTest]/[method:reportBodyUnitsPass(atf.android.evidence.component.ComponentInputs)]"
+    ],
+    "afterInvocations": [
+      "[engine:junit-jupiter]/[class:atf.tests.learning.EvidenceSelectionContractTest]/[method:fullKeepsEveryCheckpointAndOriginalValuesEvenBeyondAdaptiveThresholds()]",
+      "[engine:junit-jupiter]/[class:atf.tests.learning.EvidenceSelectionContractTest]/[method:sampledHtmlKeepsTheOriginalFailureAndRejectsErasedOmissionInventory()]",
+      "[engine:junit-jupiter]/[class:atf.tests.learning.EvidenceSelectionContractTest]/[method:tooSmallConfiguredBodyRefusesPublicationBeforeCreatingAnApparentlyCompleteReport()]",
+      "[engine:junit-jupiter]/[class:atf.tests.reporting.GameEvidenceBodiesContractTest]/[method:reportBodyUnitsPass(atf.android.evidence.component.ComponentInputs)]"
+    ],
+    "shiftedInvocations": [
+      "[engine:junit-jupiter]/[class:atf.tests.learning.EvidenceSelectionContractTest]/[method:capturedPolicyAndReceiptCannotBeChangedByLaterYamlOrCallerMutation()]",
+      "[engine:junit-jupiter]/[class:atf.tests.learning.EvidenceSelectionContractTest]/[method:strictYamlRejectsZeroUnknownEnumsWrongTypesOverflowAndUnknownKeys()]"
+    ],
+    "before": {
+      "extentBytes": 2525197,
+      "restoredSha256": "1507d9426b1fa091d295572b9bf4c557d2f25fb26c5d856e4346f2bfe27a7879",
+      "publishedFiles": 5,
+      "publishedBytes": 2530222,
+      "uniqueBodies": 22,
+      "references": 23
+    },
+    "after": {
+      "extentBytes": 2494386,
+      "restoredSha256": "c9c32050958c94f4ae1e3e6888a36b116905d60132dacfbbfdde106d65a2d327",
+      "publishedFiles": 5,
+      "publishedBytes": 2497437,
+      "uniqueBodies": 15,
+      "references": 17
+    },
+    "savedExtentBytes": 30811,
+    "savedPublishedBytes": 32785
+  },
+  "fullReportingAttempt": {
+    "status": "INCOMPLETE",
+    "scope": "atf-tests-reporting",
+    "reason": "The same pre-existing heap probe exceeded the declared 180 s child-process budget in both attempts.",
+    "before": {
+      "source": "c5bc49b7470a1af4b1cc3e8c9a630a8613691d76",
+      "tests": 66,
+      "passed": 65,
+      "failure": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfReportingComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.reporting.acceptance.heap.ReportHeapComponentTest]/[method:orthogonalConsumerProfilesRetainEveryFailureAndValueUnderTheDeclaredHeap(atf.android.evidence.component.ComponentInputs)]",
+      "failureEvidenceSha256": "50adfdf1e4605d3cd9514cc82f47a48470432422459d4d216b14772ace30dadf",
+      "reportSha256": "92e310e5da963ce841cf6296f03ccfefa4e7f29a6dda2e62ab7257fe1fa23f87",
+      "checkpointSha256": "c5150438f89a0ce59c3fc2c5acfa423bb2d2b1faf66110c430c6f1cd9b0729ab"
+    },
+    "after": {
+      "source": "84e0683daa62b5a86bb1217b05be436a12f69929",
+      "tests": 64,
+      "passed": 63,
+      "failure": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfReportingComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.reporting.acceptance.heap.ReportHeapComponentTest]/[method:orthogonalConsumerProfilesRetainEveryFailureAndValueUnderTheDeclaredHeap(atf.android.evidence.component.ComponentInputs)]",
+      "failureEvidenceSha256": "c78e0adab7b3c7ce5f7343e96a57d51563e11b04bb27b0b0cb4523c98baa3388",
+      "reportSha256": "a444534cd8c6010a9eb790e42976399bff1cd6347aadb071ff37392d5a7f2911",
+      "checkpointSha256": "98eeba6411233006e4312adacb7342e7fbffd3fd6bb6f6d558dcfc23952796b3"
+    },
+    "removed": [
+      "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfReportingComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.learning.EvidenceSelectionContractTest]/[method:strictYamlRejectsZeroUnknownEnumsWrongTypesOverflowAndUnknownKeys()]",
+      "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfReportingComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.learning.EvidenceSelectionContractTest]/[method:capturedPolicyAndReceiptCannotBeChangedByLaterYamlOrCallerMutation()]"
+    ],
+    "added": [],
+    "interruptedRecovery": {
+      "status": "INTERRUPTED",
+      "retainedPassingInvocations": 65,
+      "unresolved": [
+        "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfReportingComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.reporting.acceptance.heap.ReportHeapComponentTest]/[method:orthogonalConsumerProfilesRetainEveryFailureAndValueUnderTheDeclaredHeap(atf.android.evidence.component.ComponentInputs)]"
+      ],
+      "checkpointSha256": "54c65ab2c03c89cbd6d9e6a3383d4ecc9c90e7ff3be0039c5bb2d2b800d8a6c8"
+    }
+  },
+  "proofSha256": {
+    "focusedMaven": "e6e199d18049e1a4d70ff42c5b51f1d40ea5d270c1af80a89c8a072a6a324d80",
+    "fullReportingAttempt": "6ba350f8014b8c9f43e86eb316b6e6b1f8da86537132400e3cdd364bb7070f86",
+    "focusedComparison": "817de1bb8b22c9fcfa39d26fb5d996c2505d874ff014213d9e4a0d40991a944f"
+  }
+}
