@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "kind": "WHIST_NATIVE_REPORT_XML_UNIT_QUALIFICATION",
+  "status": "PASS",
+  "source": {
+    "main": "a4a0023e03fb5ae7096a9d7dba3f1c4878ebf9b5",
+    "main_RO": "4c010d81c59abf1152f0d9db4dc7166a55824a3c",
+    "testedCode": "e28b583b09802c0dbf4313fbb8e22382bca25e5d",
+    "testedBlobs": [
+      {
+        "path": "atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java",
+        "gitBlob": "4fdd2b992af5bf08fdaf2c4f843754b84418b21a"
+      },
+      {
+        "path": "atf-tests/src/test/java/atf/tests/reporting/acceptance/NativeModuleResults.java",
+        "gitBlob": "746913b88573e129dd847d53d6a79836253aaf36"
+      },
+      {
+        "path": "atf-tests/src/test/java/atf/tests/reporting/acceptance/NativeModuleResultsComponentTest.java",
+        "gitBlob": "cf5332f0ba9f8633e019a17293bf383ed210b13e"
+      },
+      {
+        "path": "atf-tests/src/test/java/atf/tests/reporting/acceptance/NativeModuleResultsUnitTest.java",
+        "gitBlob": "10b033a225b50a712a5f96210458bd3fd19dd119"
+      }
+    ]
+  },
+  "baseline": {
+    "source": "ba0329bc993d7165af28864d35cf3f81fd78a045",
+    "scope": {
+      "suite": "atf.tests.suites.components.AtfReportingComponentSuite",
+      "population": 58,
+      "passed": 58
+    },
+    "extent": {
+      "file": "component-whist-extent-1a4ff5ab-0deb-4020-804f-5889479aaee6.html",
+      "sha256": "1e72324d357c115a9b9a15a20099896036e77aaca6fa4145a15359eff051076b",
+      "bytes": 3376816,
+      "publicationReceiptSha256": "2180b1e78cdefaafa54155cfcbb5232863a0b84d83c22d415d72a89dd5676e38",
+      "heapProfiles": [
+        "baseline",
+        "comparison-volume",
+        "body-volume",
+        "failure-density",
+        "capture-volume",
+        "combined-envelope"
+      ]
+    }
+  },
+  "reportingSuitePopulation": {
+    "before": 58,
+    "after": 57,
+    "removed": [
+      "atf.tests.reporting.acceptance.NativeModuleResultsComponentTest#absenceOfNativeResultsAndExternalEntityDocumentsAreRefused(Path)"
+    ]
+  },
+  "focusedMaven": {
+    "passed": 5
+  },
+  "nestedUnitGate": {
+    "before": 39,
+    "after": 41,
+    "added": [
+      "[engine:junit-jupiter]/[class:atf.tests.reporting.acceptance.NativeModuleResultsUnitTest]/[method:nativeXmlParserPreservesDeclaredSurefireValues()]",
+      "[engine:junit-jupiter]/[class:atf.tests.reporting.acceptance.NativeModuleResultsUnitTest]/[method:nativeXmlParserRefusesAnExternalDoctypeBeforeResolution()]"
+    ]
+  },
+  "comparison": {
+    "status": "PASS",
+    "scope": "Native Surefire XML intake and the nested reporting unit gate",
+    "beforeInvocations": [
+      "[engine:junit-jupiter]/[class:atf.tests.reporting.GameEvidenceBodiesContractTest]/[method:reportBodyUnitsPass(atf.android.evidence.component.ComponentInputs)]",
+      "[engine:junit-jupiter]/[class:atf.tests.reporting.acceptance.NativeModuleResultsComponentTest]/[method:absenceOfNativeResultsAndExternalEntityDocumentsAreRefused(java.nio.file.Path)]",
+      "[engine:junit-jupiter]/[class:atf.tests.reporting.acceptance.NativeModuleResultsComponentTest]/[method:aggregationKeepsFailuresErrorsSkipsDurationsAndSourceFiles(java.nio.file.Path)]"
+    ],
+    "afterInvocations": [
+      "[engine:junit-jupiter]/[class:atf.tests.reporting.GameEvidenceBodiesContractTest]/[method:reportBodyUnitsPass(atf.android.evidence.component.ComponentInputs)]",
+      "[engine:junit-jupiter]/[class:atf.tests.reporting.acceptance.NativeModuleResultsComponentTest]/[method:aggregationKeepsFailuresErrorsSkipsDurationsAndSourceFiles(java.nio.file.Path)]"
+    ],
+    "shiftedInvocations": [
+      "[engine:junit-jupiter]/[class:atf.tests.reporting.acceptance.NativeModuleResultsComponentTest]/[method:absenceOfNativeResultsAndExternalEntityDocumentsAreRefused(java.nio.file.Path)]"
+    ],
+    "before": {
+      "extentBytes": 2468791,
+      "restoredSha256": "1887cd356fb9f51367df9cf7784d915feffab239254fb72db1c26583abdd1e13",
+      "publishedFiles": 5,
+      "publishedBytes": 2472602,
+      "uniqueBodies": 12,
+      "references": 12
+    },
+    "after": {
+      "extentBytes": 2456154,
+      "restoredSha256": "797164dbfd77e456267bfb5c91b0f2e50c1dd24b193d682fdc05bf7b01f02f1b",
+      "publishedFiles": 5,
+      "publishedBytes": 2459326,
+      "uniqueBodies": 9,
+      "references": 9
+    },
+    "savedExtentBytes": 12637,
+    "savedPublishedBytes": 13276
+  },
+  "fullSuiteExtent": {
+    "file": "component-whist-extent-b906c40d-bb97-49a8-8927-cec994f54cde.html",
+    "sha256": "3a3f7ae225c4c6763d3d6bed81503cd5a863db71ece18252bcf5780b45769f6c",
+    "bytes": 3377477,
+    "publicationReceiptSha256": "b15f2785d327f2292fb788acee5fff0e4fd037832ce671286c4dc72967cd9af9",
+    "heapProfiles": [
+      "baseline",
+      "comparison-volume",
+      "body-volume",
+      "failure-density",
+      "capture-volume",
+      "combined-envelope"
+    ]
+  },
+  "retainedBoundary": "The component reads actual Surefire files and checks totals, diagnostic inventory, empty intake and refusal of a declared document type.",
+  "evidenceSha256": {
+    "baselineMaven": "c0e3801e5338a165c07540d08945775da7ec6b39461099a613cb11e3e88e2f0a",
+    "baselineIdentity": "7e35348788b2fe0679cdab9bf4742807f540190ecc90b3977160d305f4975368",
+    "candidateMaven": "791e25cf61ef2557b9b186ede7ff2f19fa5642316837d23bb042294592735b14",
+    "candidateIdentity": "21120dda78ba5dd7c745476071bc3c0c4cadaca8d007e936d5dfae33ca691749",
+    "focusedMaven": "d88963cf885eeca7ff15b5d0d1a56e67624e33a9d781eb03bcb00d77c23bbc2f",
+    "focusedJars": "945104312e425937823abe31bd92862769c60f51b5ee7e3c497c5221b4681769",
+    "unitGate": "e4193054e5da7e0a5a174355e483b6ac93090be9cbcc48dba20f346b3fdad0b0",
+    "footprint": "e1400a8895d878c24532849038631521fa1bb0b9cead0ebbb6e4290705bf9777"
+  }
+}

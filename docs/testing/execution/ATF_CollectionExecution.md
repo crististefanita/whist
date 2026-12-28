@@ -34,9 +34,10 @@ Runnerul colecțiilor deține pregătirea izolată a surselor, admiterea depende
 | Valori din memorie, text tipizat, entități, ordinea fragmentelor și reguli de selecție | Unitar | Păstrează fiecare caz JUnit pozitiv și negativ. |
 | Fișiere, randare efectivă, procese, publicare sau Android | Componentă | Păstrează observațiile care permit auditarea contractului exercitat. |
 
-- [Poarta de raportare](../../../atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java) execută 39 de cazuri unitare și înregistrează identitățile JUnit într-o singură invocare de componentă.
+- [Poarta de raportare](../../../atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java) execută 41 de cazuri unitare și înregistrează identitățile JUnit într-o singură invocare de componentă.
 - Codecul de timp Android respinge în memorie câmpurile lipsă și identificatorii de flux, fază sau poziție care nu corespund. Extent și rendererul HTML de rezervă redau intervalele originale și resping prin publicatorul real o fază străină.
-- [Suita de raportare și calificarea referințelor autonome](../../../artifacts/qualification/reporting-standalone-references-unit-shift.json) au trecut 59/59 pe referință și 58/58 după mutare. Testele unitare verifică formele referințelor. Transferul din fișier respinge referințele externe și când sigiliul este valid. Comanda de audit citește metadatele din HTML-ul verificat.
+- [Calificarea XML-ului nativ](../../../artifacts/qualification/reporting-native-xml-unit-shift.json) a trecut 58/58 pe referință și 57/57 după mutare. Testele unitare verifică parsarea XML și refuzul declarației de tip de document. Componenta citește fișiere Surefire reale și verifică totalurile și diagnosticele.
+- [Verificarea raportului autonom](../../../artifacts/qualification/reporting-standalone-references-unit-shift.json) ia metadatele de audit din HTML-ul deja verificat și respinge referințele externe la citirea fișierului.
 - Testele unitare verifică gruparea câmpurilor obligatorii și relația cu bugetul opțional. Raportul Extent păstrează ordinea rândurilor și ultima valoare integrală.
 - Compară HTML-ul canonic și recipisele execuției conform [contractului de retenție](../../platform/ATF_ReleaseRetention.md). Păstrează capturile Android lângă scenarii și verifică exact mutațiile rapoartelor sintetice.
 
@@ -53,6 +54,7 @@ Runnerul colecțiilor deține pregătirea izolată a surselor, admiterea depende
 | [Codecul de timp Android și redarea intervalelor](../../../artifacts/qualification/reporting-timing-unit-shift.json) | 53.315 B | 55.892 B |
 | [Gruparea câmpurilor obligatorii din raport](../../../artifacts/qualification/reporting-field-groups-unit-shift.json) | 13.564 B | 14.200 B |
 | [Referințele rapoartelor autonome](../../../artifacts/qualification/reporting-standalone-references-unit-shift.json) | 33.070 B | 35.418 B |
+| [Citirea rapoartelor XML Surefire](../../../artifacts/qualification/reporting-native-xml-unit-shift.json) | 12.637 B | 13.276 B |
 
 În fiecare comparație, raportul HTML canonic s-a restaurat octet cu octet. [Valorile raportului](../../../artifacts/qualification/reporting-unit-shift.json) · [Admiterea recipiselor și profilurile de memorie](../../../artifacts/qualification/reporting-admission-unit-shift.json)
 
