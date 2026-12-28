@@ -46,3 +46,17 @@ JVM launcher in Edge at 1920 × 1080, DPR 1 and 100%, with 3–6 seats in EN and
 | First eight-card hand | Bidding, play and one trick collection | Fixed anchors and 128 readable card indices in 16 captures. Eight more captures show the collected faces confirmed by the engine. [Receipt](evidence/eight-card-layout-desktop.json) |
 
 [Remaining shared-card layouts](../../../docs/feedback/ATF_Platform.md#shared-card-interface)
+
+<a id="desktop-score-text-roles"></a>
+
+## Desktop setup and score text roles
+
+The JVM launcher ran in Edge at 1920 × 1080, DPR 1 and 100%. Four players settled the first two hands of Romanian Whist Normal in each language.
+
+| Surface | Verified |
+| --- | --- |
+| Setup | The five named selectors and their options use the same selected-value typography. |
+| Score | The browser exposes separate columns for bid, tricks, hand delta and cumulative total. Across 16 rows, the rendered values match the engine. |
+| Rules and history | The rules dialog uses the default body, heading and action sizes. Confirmed bids and totals agree with the score in both languages. |
+
+[Desktop text and score receipt](evidence/desktop-score-text-roles.json) · [Remaining Web checks](../../../docs/feedback/ATF_Platform.md#web-adapter-qualification)

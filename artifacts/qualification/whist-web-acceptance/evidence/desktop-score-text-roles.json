@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SCOPED",
+  "criterion": "WEB-16 desktop reference for setup selections and score roles",
+  "source": {
+    "commit": "b391098a96bcd942ea433d2e8fb563f673f652b9",
+    "tree": "c251c85dc6f8d8a40d62a7be6d4edff2d65b7d56",
+    "productionChanges": false
+  },
+  "execution": {
+    "launcher": "atf-ui-browser/Start-WhistBrowser.ps1",
+    "transport": "local JVM",
+    "browser": "Edg/159.0.4402.78",
+    "builtAt": "39f507f2d4a76d1da5e1eb80663d71de73c158ce",
+    "identicalLauncherAndRuntimeSourceInputs": true,
+    "dependency": {
+      "coordinate": "org.json:json:20240205",
+      "sharedMavenCacheDirectClasspath": true,
+      "sha256": "e89df61466f0807f8a86db0e8805a837e59462c8ca47c67786e432133c490aca"
+    }
+  },
+  "profile": {
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1,
+    "mobile": false,
+    "rootTextScalePercent": 100,
+    "locales": [
+      "en",
+      "ro"
+    ],
+    "seats": 4,
+    "difficulty": "NORMAL",
+    "variant": "ROMANIAN_WHIST",
+    "handsPerLocale": 2,
+    "cardsPerPlayer": 1
+  },
+  "coverage": {
+    "setupSurfaces": 2,
+    "handScores": 4,
+    "scoreRows": 16,
+    "scoreRuleDialogs": 2,
+    "historyDialogs": 2,
+    "setupComboBoxes": 10,
+    "setupOptions": 32,
+    "separateSecondHandDeltaAndTotal": 8,
+    "columns": {
+      "en": [
+        "Player",
+        "Bid",
+        "Won",
+        "Hand",
+        "Total"
+      ],
+      "ro": [
+        "Jucător",
+        "Lic.",
+        "Lev.",
+        "Pct.",
+        "Total"
+      ]
+    },
+    "defaultTypographyCssPx": {
+      "selection": 14,
+      "rulesBody": 16,
+      "rulesHeading": 20,
+      "rulesAction": 14,
+      "scoreColumn": 11,
+      "scoreValue": 13
+    },
+    "verified": [
+      "Named setup selectors and equal selected-value and option typography",
+      "Accessible bid, tricks, hand delta and total columns with exact live engine values",
+      "Previous cumulative total plus hand delta equals the new total for every seat",
+      "Named scoring and history dialogs, with matching confirmed bids and totals in history"
+    ]
+  },
+  "remaining": [
+    "APK–Chrome paired comparison, compact and enlarged-text profiles",
+    "Other WEB-16 layout and interaction observations",
+    "Pages deployment"
+  ],
+  "servedAssets": {
+    "table.mjs": "529925a38638c00560353b77bff4f86b2821d40117f7af9406dc3ee4fa197f88",
+    "table.css": "c53d7d57d7ddef68f5df040af571091627627defd1c56cb4f5334c4ccc899819",
+    "profile.mjs": "6f05f9876f9a36e4675e70908da30b9f2b18bb32c6d7ed932bf7d9fd1babf0eb",
+    "records.mjs": "6e73d3d875ed9ed4d86b36b656bf36af93b065ea7d5e8350f852378ffef43bd8",
+    "viewport.mjs": "c0e88672ca95de7291eb477689e2fab4af9b65bad1102c83abe34106a2191d8b"
+  },
+  "proof": {
+    "relativeToQualificationTempRoot": "t11-todo/case-04",
+    "verdictSha256": "19183578d1ae03c121dd54e62613e99cfeb679263451ddcfe0fb967dcc681b56",
+    "scenariosSha256": "c031c09c099220f9399134de7daa2a0e343b1adef762201c94f1eeb086b31aff",
+    "probeSha256": "8516634d6d77f074bb80efa8773432dbb6b8aff0159fae3231e56aa071f673d3",
+    "captures": [
+      {
+        "id": "en-setup",
+        "pngSha256": "aeb54ef7f4cdd3e58de60d8023578c6e6545207c61b32b65501966782e5d6656",
+        "domSha256": "9d391c3107dc827f856cb951fae99ab17a05cc0ac4ae06912cb878f38466e36d",
+        "accessibilitySha256": "3ad9a4828b2eb70be6105f56b1d78fb525689f571bcc7af97d33753e0368f219"
+      },
+      {
+        "id": "en-score-1",
+        "pngSha256": "bc5687a2f431c84c1ef1e91cbaa3e87ea1a8a63d9e44247055f66c14a279cde2",
+        "domSha256": "b74a11a43356ee7bfc22bafe703171650774a4fa06bee63d3f4c2c264657a937",
+        "accessibilitySha256": "cf7e6a3c04ae4955c491737fef357c9a92b9fcec983a1e4ce7612d91056bd1cb",
+        "engineStateSha256": "84907931d651009cf8090730c6f72dd23fad646f66cd0d97c77081205df1d57b"
+      },
+      {
+        "id": "en-score-2",
+        "pngSha256": "c6a3b9052dcb52faf0fc5f4655163a170601a3e2c70b48d2e27bb14b3d2d48e9",
+        "domSha256": "6f2cf6cf8b2f79b039a39910e27bc746773d9da37ce12b9a9e738862d7347071",
+        "accessibilitySha256": "15e3d59492467fd6b81c7210c8f64d609522fd80e3b14d4a4d5165355c0f08cf",
+        "engineStateSha256": "385ae1d79c154fcb0181904cd1806e220617f30a62dfc0542e0b278f2e767312"
+      },
+      {
+        "id": "en-rules",
+        "pngSha256": "deafa818f860e75a8e91e4dbe5fe973c27107d0894704dc67f6faad5b20a5bd9",
+        "domSha256": "f29baf2ae9a453a3d777b17efbd671c763b3f443048261d77853de224e283bc4",
+        "accessibilitySha256": "7e2e84c71dec27c4b40cc5f1e2573b6d03ec7d839bd103f6769282a6d21123de"
+      },
+      {
+        "id": "en-history",
+        "pngSha256": "456b9dc8037f7ed1b0ceb77eb799d98dee7f4df52b2fe6504f366c205e423f6b",
+        "domSha256": "62d62870c22cada9db2dbefee93bec34dc2a2cd605b2400fdb3d578f743d1382",
+        "accessibilitySha256": "77c82b8b6ba4a3757f7db37ea1d395b97135c7e5b233694f34ac471cb6277f62"
+      },
+      {
+        "id": "ro-setup",
+        "pngSha256": "7b6e36ad05a5b5834191300abe98b678f790b1525bad09a4eac487c1f391381f",
+        "domSha256": "31bc212c6993a7c8a96be4c5eb50a1141e6207977193e5da790bb765edcce462",
+        "accessibilitySha256": "cb0cd615f76bc10986c25db281de441cfebe3b457e9ac2c6b258a59640c6440a"
+      },
+      {
+        "id": "ro-score-1",
+        "pngSha256": "c27f6091c79ec73d1720b9d6366d95a611f1dc0a8b6b2deb0b62c5757a2acbfa",
+        "domSha256": "5adf2bd466565f4233c58833549bce509da4c28ad04da235afba53220c9c6d1c",
+        "accessibilitySha256": "9c8daa463720fd7daae23c4455169b086f163444ad005339e959998ecb909d57",
+        "engineStateSha256": "33a4a4f054e6f1d16724586340c47b1dbc25b2c64ff7f050c2ed16511143d61e"
+      },
+      {
+        "id": "ro-score-2",
+        "pngSha256": "b7dd3a0be9b44d495e581ed791414a3eac4c52a813f9fb4e582030f185d3818a",
+        "domSha256": "8ec5bd79e3e39918185515c05fe85d7aad48483587029b113da28ea9e2d66279",
+        "accessibilitySha256": "fb8b7abadca6499c2b667806967ffcb1523785f741582bb6dccdeed7d46698c0",
+        "engineStateSha256": "19fc0cee7749f79817e8c1d7dbd2d26b082cf3e53385046995f84ccc6eb9825e"
+      },
+      {
+        "id": "ro-rules",
+        "pngSha256": "56eddea55757408aa6c72a66774a4601649fb3654371dccb0bb7e49bb6c54ca1",
+        "domSha256": "4017eba1b38727a6df16f958eb51d1b6c449a82059e3a314e717637f41ee3d1c",
+        "accessibilitySha256": "9a52a55385af95041b8034a09588581945ed993430c7b7cd852cba8ab51b298e"
+      },
+      {
+        "id": "ro-history",
+        "pngSha256": "7a9d44164abee29b7c8d9246877f85e46b23102aabdb2e240e6ed4c4f0cbfda8",
+        "domSha256": "94acb5f50f59105abb19c2203467f28b3b07b3e5daba85b678e996a1b41ec8b2",
+        "accessibilitySha256": "df5f8d4504356ca999cdff0ceceb476f0549ffe099913c53c9d636a02774ef35"
+      }
+    ]
+  }
+}

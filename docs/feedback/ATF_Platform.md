@@ -36,11 +36,13 @@ Open Android and Web acceptance lives here. [Platform guides](../platform/README
 
 **P1 · 90/100.** Compare the actual APK and Chrome renderers from the same legal checkpoint. [Browser presentation](../platform/ATF_BrowserPresentation.md) · [Layout and transport verification](../platform/ATF_BrowserPresentation.md#layout-transport-and-wide-viewports)
 
+The standard desktop Web reference covers setup selection roles, scoring rules and score values at four seats in EN and RO. [Desktop qualification](../../artifacts/qualification/whist-web-acceptance/README.md#desktop-score-text-roles)
+
 | Surface | Required observation |
 |---|---|
-| Layout and text | Record visible bounds and scroll ranges on compact and desktop profiles. Include three-player labels and dense hands. Compare intrinsic seat sizes and native heading/frame reserves. Confirm that options inherit the selected-value text role, dialogs apply text scale once, and score cells distinguish bid, tricks, hand delta and total. |
+| Layout and text | Record visible bounds and scroll ranges on compact and desktop profiles. Include three-player labels and dense hands. Compare intrinsic seat sizes and native heading/frame reserves. Extend the option inheritance, dialog text scale and distinct score-value checks to the remaining surfaces and paired profiles. |
 | Paging and paint | Verify reader dismissal on compact profiles in both languages. Check compact outlines and contrast. At 3–6 seats compare headers, trump, seat rows, painted text, hand nodes, scroll and deposited faces across AI/human handoffs. |
-| Same-device comparison | Extend the same-device comparison to the compact and enlarged-text profiles and retain a desktop reference. Record the viewport, density, APK and browser identities, widget observations and inline Extent captures. |
+| Same-device comparison | Extend the same-device comparison to the compact and enlarged-text profiles and retain a desktop reference for the remaining surfaces. Record the viewport, density, APK and browser identities, widget observations and inline Extent captures. |
 | Verdict | Leave native acceptance open while the paired comparison is pending or any widget reports an error, even with zero assertion failures. Record the APK and test artifact identities before interpreting the result. |
 
 [Parent index](README.md).
