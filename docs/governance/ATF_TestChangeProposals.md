@@ -3685,3 +3685,33 @@ testChanges:
       - atf-tests/src/test/java/atf/tests/reporting/GameReportPublicationContractTest.java
       - config/atf-component-reader-seals.json
 ```
+
+### Standalone report admission
+
+```yaml
+testChanges:
+  - id: WHIST-REPORT-UNIT-SIXTEEN-EN
+    status: ACTIVE
+    base: e4d27afdbde45a410955b6d6d65c2875e414934c
+    expires: 2027-01-31
+    reason: Verify standalone report bytes at unit level and retain real detached-file admission and refusal.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=atf.tests.suites.components.AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/main/java/atf/tests/reporting/autonomy/StandaloneReportContract.java
+      - atf-tests/src/test/java/atf/tests/reporting/autonomy/StandaloneReportContractComponentTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/autonomy/StandaloneReportReferencesUnitTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - config/atf-component-reader-seals.json
+  - id: WHIST-REPORT-UNIT-SIXTEEN-RO
+    status: ACTIVE
+    base: 36115a66bfd02361a834fc1a9f30a329d78294d8
+    expires: 2027-01-31
+    reason: Verify standalone report bytes at unit level and retain real detached-file admission and refusal.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=atf.tests.suites.components.AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/main/java/atf/tests/reporting/autonomy/StandaloneReportContract.java
+      - atf-tests/src/test/java/atf/tests/reporting/autonomy/StandaloneReportContractComponentTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/autonomy/StandaloneReportReferencesUnitTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - config/atf-component-reader-seals.json
+```
