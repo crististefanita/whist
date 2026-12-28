@@ -3323,3 +3323,31 @@ testChanges:
       - config/atf-component-dependencies.json
       - config/atf-component-reader-seals.json
 ```
+
+## Bounded verification of captured report values
+
+```yaml
+testChanges:
+  - id: WHIST-REPORT-HEAP-RECOVERY-EN
+    status: ACTIVE
+    base: c02877c0cfe5ab8eb4e96f88748d4e9b016647dc
+    expires: 2027-01-31
+    reason: Stream the captured PRE elements to verify all original values with bounded allocation. Keep all six isolated renderer profiles, the heap ceiling and the existing process deadline.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ReportHeapUnitTest,ReportHeapComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/acceptance/heap/CapturedTextProbe.java
+      - atf-tests/src/test/java/atf/tests/reporting/acceptance/heap/ReportHeapUnitTest.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+  - id: WHIST-REPORT-HEAP-RECOVERY-RO
+    status: ACTIVE
+    base: e5b31cae6ae314de6ff0de5142494c811f2f11b7
+    expires: 2027-01-31
+    reason: Stream the captured PRE elements to verify all original values with bounded allocation. Keep all six isolated renderer profiles, the heap ceiling and the existing process deadline.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ReportHeapUnitTest,ReportHeapComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/acceptance/heap/CapturedTextProbe.java
+      - atf-tests/src/test/java/atf/tests/reporting/acceptance/heap/ReportHeapUnitTest.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+```
