@@ -1,0 +1,843 @@
+{
+  "schemaVersion": 1,
+  "status": "PARTIAL",
+  "scope": "WEB-16 compact header and legal human-to-AI handoff at five and six seats",
+  "source": "103074651dbd00441925525146644fb12355eb8c",
+  "apk": {
+    "sha256": "d9e2788b4cf34cbe1d3f0d3b1019b926e8be6f04d2419162a9ca84cfc3965337",
+    "signerSha256": "b80c45a9b52ef0c83dcb929ba4aeb8775c836e5e6d587324d7ec725c079fb4c3",
+    "disposition": "Local qualification debug build",
+    "assemblyTranscriptSha256": "b8b701adc1f3f6a57e419a10b0115b168f9750da72324a428544e588ac0d1da5"
+  },
+  "browser": {
+    "version": "Chrome/101.0.4951.61",
+    "sharedJarSha256": "e89df61466f0807f8a86db0e8805a837e59462c8ca47c67786e432133c490aca",
+    "servedAssets": {
+      "profile.mjs": "8abd6449ad3643dce66f1eb1a7e1a3b1059e3d88f5653bf963e9e6c9b1985e04",
+      "records.mjs": "eb04f4d42f006bbdb132162b3c93feb74ef37fd10adf4b27387bdaba108bf679",
+      "table.css": "ac4b00bbc9935fd84c2788952c2c8a6eeb5136bca6e7ed18ee143a10a45fe2f4",
+      "table.mjs": "7d051e5de5087314562f217bb1c741faeea3fddeaa8ffacc6ac152156bb5f4bb",
+      "viewport.mjs": "db9286f721a99166c1f9feb2246640f65d94716981c7789c1d9dddb6daf4a90e"
+    },
+    "freshComparisonPending": [
+      {
+        "seats": 5,
+        "locales": [
+          "en",
+          "ro"
+        ]
+      }
+    ]
+  },
+  "profile": {
+    "size": "Physical size: 1080x1920\r\nOverride size: 720x1280",
+    "density": "Physical density: 440\r\nOverride density: 360",
+    "fontScale": "null",
+    "bootId": "7f77ed14-657a-4a30-ab84-749ae8c410a2",
+    "systemServerPid": "30744",
+    "nativeTestUser": 20,
+    "nativeLease": "a4524c4d94dc4193bb1a10c40918e7c1"
+  },
+  "cleanup": {
+    "native": {
+      "status": "PASS",
+      "leaseReleased": true,
+      "ownerRuntimeAndInventoryIdentical": true,
+      "temporaryUser": 20,
+      "leaseId": "a4524c4d94dc4193bb1a10c40918e7c1"
+    },
+    "freshChrome": {
+      "status": "PASS",
+      "leaseReleased": true,
+      "ownerRuntimeAndInventoryIdentical": true,
+      "temporaryUser": 18,
+      "leaseId": "4a0ef4d9ee3b415aad413ed8983ea5fb"
+    },
+    "retainedChrome": {
+      "status": "PASS",
+      "leaseReleased": true,
+      "ownerRuntimeAndInventoryIdentical": true,
+      "temporaryUser": 16,
+      "leaseId": "32343d1a9d3f45fda6ff51dfa8e38b54"
+    }
+  },
+  "observations": [
+    {
+      "locale": "en",
+      "seats": 5,
+      "mode": "DOWN_AND_UP",
+      "fixtureSha256": "22aa5f3632528edc298e57bb808fd34cad5cd53d19b7209141c3070dc1d194c9",
+      "manualCard": "hand-card:SPADES:2",
+      "chromeSource": {
+        "origin": "retained",
+        "browserVersion": "Chrome/101.0.4951.61",
+        "testUser": 16,
+        "leaseId": "32343d1a9d3f45fda6ff51dfa8e38b54",
+        "observationsSha256": "cf6f3edf5bfbab1d42a4dbbfa13d9ce0e46a00e44ec2552fe6533f40d45cc9b0"
+      },
+      "nativeReceiptSha256": "3f8b9d067c78a8d477e47e40ad2a8e8e9885ed3b7218aeb9fce2e5024d0501a6",
+      "initialHand": 10,
+      "result": "PASS",
+      "input": {
+        "apk": {
+          "method": "Android touchscreen InputDispatcher tap",
+          "x": 53,
+          "y": 1036,
+          "target": "hand-card:SPADES:2",
+          "bounds": [
+            46,
+            906,
+            100,
+            1167
+          ]
+        },
+        "chrome": {
+          "exists": true,
+          "available": true,
+          "x": 62.38796539306641,
+          "y": 406.0879707336426,
+          "text": "2♠︎♠︎2♠︎",
+          "bounds": {
+            "x": 52.73379898071289,
+            "y": 372.375,
+            "width": 48.27083206176758,
+            "height": 67.42594146728516,
+            "top": 372.375,
+            "right": 101.00463104248047,
+            "bottom": 439.80094146728516,
+            "left": 52.73379898071289
+          },
+          "gesture": "touch",
+          "swipes": []
+        },
+        "verticalReveal": [
+          {
+            "method": "Android touchscreen InputDispatcher swipe",
+            "x": 360,
+            "fromY": 1122,
+            "toY": 333,
+            "beforeScrollY": 0,
+            "afterScrollY": 175
+          }
+        ],
+        "horizontalReveal": [],
+        "tableOriginY": [
+          288,
+          113
+        ]
+      },
+      "phases": {
+        "before": {
+          "apk": {
+            "title": [
+              27,
+              59,
+              666,
+              108
+            ],
+            "details": [
+              27,
+              167,
+              666,
+              112
+            ],
+            "trump": [
+              565,
+              167,
+              128,
+              112
+            ],
+            "trumpHeading": [
+              594,
+              176,
+              69,
+              28
+            ],
+            "handCount": 10,
+            "capture": {
+              "png": "native-headers-dispatch/table-en-5/before.png",
+              "xml": "native-headers-dispatch/table-en-5/before.xml",
+              "pngSha256": "871189e09c570da75371a1f24474b0836a76774ac0a8ac56478cead9f8e83bb0",
+              "xmlSha256": "6910d8d9de3ed13a6c76f75028b3dce9e31c3ee5ab7fcc02c3d627b14c069619",
+              "pixels": [
+                1080,
+                1920
+              ]
+            }
+          },
+          "chrome": {
+            "title": [
+              46.60416793823242,
+              1.5324074029922485,
+              226.7963104248047,
+              74.70486450195312
+            ],
+            "trump": [
+              229.72686767578125,
+              38.31018829345703,
+              43.67361068725586,
+              37.92708206176758
+            ],
+            "handCount": 10,
+            "capture": {
+              "png": "../web16-r16/chrome-horizontal/en/table-5-before.png",
+              "xml": "../web16-r16/chrome-horizontal/en/table-5-before.xml",
+              "pngSha256": "b85ca16fef30bd77da2da71dc4951cb6a1f7538982290598e77819aa3f5c9aa9",
+              "xmlSha256": "74835c81ed934278e820be695356524fc9a192f70161126ce9654355d4402972",
+              "pixels": [
+                1080,
+                1920
+              ]
+            }
+          }
+        },
+        "after": {
+          "apk": {
+            "title": [
+              27,
+              59,
+              666,
+              108
+            ],
+            "details": [
+              27,
+              167,
+              666,
+              112
+            ],
+            "trump": [
+              565,
+              167,
+              128,
+              112
+            ],
+            "trumpHeading": [
+              594,
+              176,
+              69,
+              28
+            ],
+            "handCount": 9,
+            "capture": {
+              "png": "native-headers-dispatch/table-en-5/after.png",
+              "xml": "native-headers-dispatch/table-en-5/after.xml",
+              "pngSha256": "aaa1539314509c7ab9e7035a839e1b149143325717ce15103964c0390839ea58",
+              "xmlSha256": "72dc00dc55863ceeb34b9a0e556416c0254e78102a6e66b7f7aadd839585eee9",
+              "pixels": [
+                1080,
+                1920
+              ]
+            }
+          },
+          "chrome": {
+            "title": [
+              46.60416793823242,
+              1.5324074029922485,
+              226.7963104248047,
+              74.70486450195312
+            ],
+            "trump": [
+              229.72686767578125,
+              38.31018829345703,
+              43.67361068725586,
+              37.92708206176758
+            ],
+            "handCount": 9,
+            "capture": {
+              "png": "../web16-r16/chrome-horizontal/en/table-5-after.png",
+              "xml": "../web16-r16/chrome-horizontal/en/table-5-after.xml",
+              "pngSha256": "19e6e2a636877d238bdd3692ee63302691ea420574520bd2359e78547e6c1ca9",
+              "xmlSha256": "cd376a40c1811f0a6d3c5be4809a827c97b8f1f4ca5a0703c58402659fec55c9",
+              "pixels": [
+                1080,
+                1920
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "locale": "en",
+      "seats": 6,
+      "mode": "LONG_ROMANIAN",
+      "fixtureSha256": "3884b8f0e84b64b44044e493488f22dd3b59304bcb46804fb2c519133601d679",
+      "manualCard": "hand-card:SPADES:11",
+      "chromeSource": {
+        "origin": "fresh",
+        "browserVersion": "Chrome/101.0.4951.61",
+        "testUser": 18,
+        "leaseId": "4a0ef4d9ee3b415aad413ed8983ea5fb",
+        "observationsSha256": "aeeb4b713fa83275d71dc16c151919ef43f69861814fc80d08b3be6f2c23eac3"
+      },
+      "nativeReceiptSha256": "8114db13c89d1af68ae32db130acce9614cb3cab5d692e04b785f07860df492b",
+      "initialHand": 8,
+      "result": "PASS",
+      "input": {
+        "apk": {
+          "method": "Android touchscreen InputDispatcher tap",
+          "x": 54,
+          "y": 1067,
+          "target": "hand-card:SPADES:11",
+          "bounds": [
+            47,
+            968,
+            116,
+            1167
+          ]
+        },
+        "chrome": {
+          "exists": true,
+          "available": true,
+          "x": 53.10954208374024,
+          "y": 402.73765563964844,
+          "text": "J♠︎♠︎J♠︎",
+          "bounds": {
+            "x": 42.53767776489258,
+            "y": 365.8200378417969,
+            "width": 52.85932159423828,
+            "height": 73.83523559570312,
+            "top": 365.8200378417969,
+            "right": 95.39699935913086,
+            "bottom": 439.6552734375,
+            "left": 42.53767776489258
+          },
+          "viewport": {
+            "top": 0,
+            "left": 0,
+            "width": 320,
+            "height": 441.3333435058594,
+            "dpr": 2.25
+          },
+          "gesture": "touch",
+          "swipes": []
+        },
+        "verticalReveal": [],
+        "horizontalReveal": [],
+        "tableOriginY": [
+          288,
+          288
+        ]
+      },
+      "phases": {
+        "before": {
+          "apk": {
+            "title": [
+              27,
+              59,
+              666,
+              108
+            ],
+            "details": [
+              27,
+              167,
+              666,
+              112
+            ],
+            "trump": [
+              565,
+              167,
+              128,
+              112
+            ],
+            "trumpHeading": [
+              594,
+              176,
+              69,
+              28
+            ],
+            "handCount": 8,
+            "capture": {
+              "png": "native-headers-dispatch/table-en-6/before.png",
+              "xml": "native-headers-dispatch/table-en-6/before.xml",
+              "pngSha256": "ab283d02ad85bca2474b751b2b5d2ee527be491826990549a0509946dae1bbff",
+              "xmlSha256": "94938b25ea0f9c19b3d9c0157aeb00a4fbb150c7d1ab04d414ac6bf67629790f",
+              "pixels": [
+                1080,
+                1920
+              ]
+            }
+          },
+          "chrome": {
+            "title": [
+              35.82538604736328,
+              1.678073525428772,
+              248.3549041748047,
+              81.80608367919922
+            ],
+            "trump": [
+              236.3551788330078,
+              41.951839447021484,
+              47.82511520385742,
+              41.532318115234375
+            ],
+            "handCount": 8,
+            "capture": {
+              "png": "chrome-horizontal/en/table-6-before.png",
+              "xml": "chrome-horizontal/en/table-6-before.xml",
+              "pngSha256": "1cd7607a5cd89a84f60f54ac3ff518ecc763942826fcb79e654ca63a863ef8f9",
+              "xmlSha256": "9d4c7e6968e9bac2900f7c958c4e1b7d85635f9a8826dd844149b2b47d75853f",
+              "pixels": [
+                1080,
+                1920
+              ]
+            }
+          }
+        },
+        "after": {
+          "apk": {
+            "title": [
+              27,
+              59,
+              666,
+              108
+            ],
+            "details": [
+              27,
+              167,
+              666,
+              112
+            ],
+            "trump": [
+              565,
+              167,
+              128,
+              112
+            ],
+            "trumpHeading": [
+              594,
+              176,
+              69,
+              28
+            ],
+            "handCount": 7,
+            "capture": {
+              "png": "native-headers-dispatch/table-en-6/after.png",
+              "xml": "native-headers-dispatch/table-en-6/after.xml",
+              "pngSha256": "411e9cdad185baeacb52b4cc54d436d005542c85179abf4cb933b97c00ff510a",
+              "xmlSha256": "13244fe9ff707cce5956365cac738a89cbf6c01c70e940e47f20cb0473c16494",
+              "pixels": [
+                1080,
+                1920
+              ]
+            }
+          },
+          "chrome": {
+            "title": [
+              35.82538604736328,
+              1.678073525428772,
+              248.3549041748047,
+              81.80608367919922
+            ],
+            "trump": [
+              236.3551788330078,
+              41.951839447021484,
+              47.82511520385742,
+              41.532318115234375
+            ],
+            "handCount": 7,
+            "capture": {
+              "png": "chrome-horizontal/en/table-6-after.png",
+              "xml": "chrome-horizontal/en/table-6-after.xml",
+              "pngSha256": "a6c62ff49257fcfa4666b0edd41495485cf1d7dc0c62472af9182c21936b95ad",
+              "xmlSha256": "5624061b6ead41b28e87060e824566ad76bc71718c24ac8b458f26bf593554be",
+              "pixels": [
+                1080,
+                1920
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "locale": "ro",
+      "seats": 5,
+      "mode": "DOWN_AND_UP",
+      "fixtureSha256": "22aa5f3632528edc298e57bb808fd34cad5cd53d19b7209141c3070dc1d194c9",
+      "manualCard": "hand-card:SPADES:2",
+      "chromeSource": {
+        "origin": "retained",
+        "browserVersion": "Chrome/101.0.4951.61",
+        "testUser": 16,
+        "leaseId": "32343d1a9d3f45fda6ff51dfa8e38b54",
+        "observationsSha256": "cf6f3edf5bfbab1d42a4dbbfa13d9ce0e46a00e44ec2552fe6533f40d45cc9b0"
+      },
+      "nativeReceiptSha256": "81d68cf110c068624341e9ca3e36deb7157903d8848213fdad0941dc17fbf561",
+      "initialHand": 10,
+      "result": "PASS",
+      "input": {
+        "apk": {
+          "method": "Android touchscreen InputDispatcher tap",
+          "x": 53,
+          "y": 1036,
+          "target": "hand-card:SPADES:2",
+          "bounds": [
+            46,
+            906,
+            100,
+            1167
+          ]
+        },
+        "chrome": {
+          "exists": true,
+          "available": true,
+          "x": 62.38796539306641,
+          "y": 406.0879707336426,
+          "text": "2♠︎♠︎2♠︎",
+          "bounds": {
+            "x": 52.73379898071289,
+            "y": 372.375,
+            "width": 48.27083206176758,
+            "height": 67.42594146728516,
+            "top": 372.375,
+            "right": 101.00463104248047,
+            "bottom": 439.80094146728516,
+            "left": 52.73379898071289
+          },
+          "gesture": "touch",
+          "swipes": []
+        },
+        "verticalReveal": [
+          {
+            "method": "Android touchscreen InputDispatcher swipe",
+            "x": 360,
+            "fromY": 1122,
+            "toY": 333,
+            "beforeScrollY": 0,
+            "afterScrollY": 175
+          }
+        ],
+        "horizontalReveal": [],
+        "tableOriginY": [
+          288,
+          113
+        ]
+      },
+      "phases": {
+        "before": {
+          "apk": {
+            "title": [
+              27,
+              59,
+              666,
+              108
+            ],
+            "details": [
+              27,
+              167,
+              666,
+              112
+            ],
+            "trump": [
+              565,
+              167,
+              128,
+              112
+            ],
+            "trumpHeading": [
+              610,
+              176,
+              37,
+              28
+            ],
+            "handCount": 10,
+            "capture": {
+              "png": "native-headers-dispatch/table-ro-5/before.png",
+              "xml": "native-headers-dispatch/table-ro-5/before.xml",
+              "pngSha256": "d23edfb692e464bcb022f335de4b4174fde6cfedc8ee9081810d759aaba91b80",
+              "xmlSha256": "5ff9293f26a58a66678861d370bbc6cfa33131f05700defe4b088a2c4ff9a9e0",
+              "pixels": [
+                1080,
+                1920
+              ]
+            }
+          },
+          "chrome": {
+            "title": [
+              46.60416793823242,
+              1.5324074029922485,
+              226.7963104248047,
+              74.70486450195312
+            ],
+            "trump": [
+              229.72686767578125,
+              38.31018829345703,
+              43.67361068725586,
+              37.92708206176758
+            ],
+            "handCount": 10,
+            "capture": {
+              "png": "../web16-r16/chrome-horizontal/ro/table-5-before.png",
+              "xml": "../web16-r16/chrome-horizontal/ro/table-5-before.xml",
+              "pngSha256": "38f5ab7d3914c975babd0364a4c346c0b5f9d87946bd406eba1a5216f7def949",
+              "xmlSha256": "5063cf6c836ced7a6f8666a0a317a2a69ba9c562c29b0f0ba27c9064a42f2181",
+              "pixels": [
+                1080,
+                1920
+              ]
+            }
+          }
+        },
+        "after": {
+          "apk": {
+            "title": [
+              27,
+              59,
+              666,
+              108
+            ],
+            "details": [
+              27,
+              167,
+              666,
+              112
+            ],
+            "trump": [
+              565,
+              167,
+              128,
+              112
+            ],
+            "trumpHeading": [
+              610,
+              176,
+              37,
+              28
+            ],
+            "handCount": 9,
+            "capture": {
+              "png": "native-headers-dispatch/table-ro-5/after.png",
+              "xml": "native-headers-dispatch/table-ro-5/after.xml",
+              "pngSha256": "7431f13b550f4cefc94ace34e36d9b0ee933ed580e1870770c79c35fe99f95a7",
+              "xmlSha256": "ed962079963aba637dba72cf6363dbc2813200abdc42dcd5d8d51a12f6c58985",
+              "pixels": [
+                1080,
+                1920
+              ]
+            }
+          },
+          "chrome": {
+            "title": [
+              46.60416793823242,
+              1.5324074029922485,
+              226.7963104248047,
+              74.70486450195312
+            ],
+            "trump": [
+              229.72686767578125,
+              38.31018829345703,
+              43.67361068725586,
+              37.92708206176758
+            ],
+            "handCount": 9,
+            "capture": {
+              "png": "../web16-r16/chrome-horizontal/ro/table-5-after.png",
+              "xml": "../web16-r16/chrome-horizontal/ro/table-5-after.xml",
+              "pngSha256": "8a17e6066d5c1b4669235fecd8db24aa95e2f97b1ea0a1bb1f0c38de7b982689",
+              "xmlSha256": "517f19c8aa3cd137a2e962d40288382baa8478e678091bbc7e7e494e372f067a",
+              "pixels": [
+                1080,
+                1920
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "locale": "ro",
+      "seats": 6,
+      "mode": "LONG_ROMANIAN",
+      "fixtureSha256": "3884b8f0e84b64b44044e493488f22dd3b59304bcb46804fb2c519133601d679",
+      "manualCard": "hand-card:SPADES:11",
+      "chromeSource": {
+        "origin": "fresh",
+        "browserVersion": "Chrome/101.0.4951.61",
+        "testUser": 18,
+        "leaseId": "4a0ef4d9ee3b415aad413ed8983ea5fb",
+        "observationsSha256": "aeeb4b713fa83275d71dc16c151919ef43f69861814fc80d08b3be6f2c23eac3"
+      },
+      "nativeReceiptSha256": "3edeec4e370460188c89ed7b342c8fb429a914e595206b65c661fdf542483433",
+      "initialHand": 8,
+      "result": "PASS",
+      "input": {
+        "apk": {
+          "method": "Android touchscreen InputDispatcher tap",
+          "x": 54,
+          "y": 1067,
+          "target": "hand-card:SPADES:11",
+          "bounds": [
+            47,
+            968,
+            116,
+            1167
+          ]
+        },
+        "chrome": {
+          "exists": true,
+          "available": true,
+          "x": 53.10954208374024,
+          "y": 402.73765563964844,
+          "text": "J♠︎♠︎J♠︎",
+          "bounds": {
+            "x": 42.53767776489258,
+            "y": 365.8200378417969,
+            "width": 52.85932159423828,
+            "height": 73.83523559570312,
+            "top": 365.8200378417969,
+            "right": 95.39699935913086,
+            "bottom": 439.6552734375,
+            "left": 42.53767776489258
+          },
+          "viewport": {
+            "top": 0,
+            "left": 0,
+            "width": 320,
+            "height": 441.3333435058594,
+            "dpr": 2.25
+          },
+          "gesture": "touch",
+          "swipes": []
+        },
+        "verticalReveal": [],
+        "horizontalReveal": [],
+        "tableOriginY": [
+          288,
+          288
+        ]
+      },
+      "phases": {
+        "before": {
+          "apk": {
+            "title": [
+              27,
+              59,
+              666,
+              108
+            ],
+            "details": [
+              27,
+              167,
+              666,
+              112
+            ],
+            "trump": [
+              565,
+              167,
+              128,
+              112
+            ],
+            "trumpHeading": [
+              610,
+              176,
+              37,
+              28
+            ],
+            "handCount": 8,
+            "capture": {
+              "png": "native-headers-dispatch/table-ro-6/before.png",
+              "xml": "native-headers-dispatch/table-ro-6/before.xml",
+              "pngSha256": "1edbd5d12749ff493df38f518a0ad00ac285c16a35fa081c6fee080dd35e1d5a",
+              "xmlSha256": "e80efd4bcd414640239c6e0ca0ba612d1f59de4add22ed4285e70c8f059b2f39",
+              "pixels": [
+                1080,
+                1920
+              ]
+            }
+          },
+          "chrome": {
+            "title": [
+              35.82538604736328,
+              1.678073525428772,
+              248.3549041748047,
+              81.80608367919922
+            ],
+            "trump": [
+              236.3551788330078,
+              41.951839447021484,
+              47.82511520385742,
+              41.532318115234375
+            ],
+            "handCount": 8,
+            "capture": {
+              "png": "chrome-horizontal/ro/table-6-before.png",
+              "xml": "chrome-horizontal/ro/table-6-before.xml",
+              "pngSha256": "9e79d951657959b5b582b05b0e202d56ad5654844c7d067a7c4ab501a065ac9e",
+              "xmlSha256": "8823eb5edb3be08205692c6256055f368cea0b1c203458527163b70d31ebe9cf",
+              "pixels": [
+                1080,
+                1920
+              ]
+            }
+          }
+        },
+        "after": {
+          "apk": {
+            "title": [
+              27,
+              59,
+              666,
+              108
+            ],
+            "details": [
+              27,
+              167,
+              666,
+              112
+            ],
+            "trump": [
+              565,
+              167,
+              128,
+              112
+            ],
+            "trumpHeading": [
+              610,
+              176,
+              37,
+              28
+            ],
+            "handCount": 7,
+            "capture": {
+              "png": "native-headers-dispatch/table-ro-6/after.png",
+              "xml": "native-headers-dispatch/table-ro-6/after.xml",
+              "pngSha256": "96acd9cd755da208ee71de3e91318d6a65e0d7a5f51f2346fd6aaff16afd5310",
+              "xmlSha256": "50123a5e659740f3b0590a4d42770c7401990dadfc44b0d5a65a207e281dd9a8",
+              "pixels": [
+                1080,
+                1920
+              ]
+            }
+          },
+          "chrome": {
+            "title": [
+              35.82538604736328,
+              1.678073525428772,
+              248.3549041748047,
+              81.80608367919922
+            ],
+            "trump": [
+              236.3551788330078,
+              41.951839447021484,
+              47.82511520385742,
+              41.532318115234375
+            ],
+            "handCount": 7,
+            "capture": {
+              "png": "chrome-horizontal/ro/table-6-after.png",
+              "xml": "chrome-horizontal/ro/table-6-after.xml",
+              "pngSha256": "7995c784325bc9baf57f72fa387057ffe8d6393e7fef34c774049444a193266e",
+              "xmlSha256": "273865cc00e47fbc92964df993e5ae23023d94e237b7c8730c519e6b3cac7da5",
+              "pixels": [
+                1080,
+                1920
+              ]
+            }
+          }
+        }
+      }
+    }
+  ],
+  "originalReceiptSha256": "955c66ef2709c147ad035cfacef89c3336b9e790546d28fec78717600aa6f827"
+}

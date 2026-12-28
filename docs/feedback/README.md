@@ -20,7 +20,7 @@ Tabelul ordonează criteriile de acceptanță după scor. Criteriile iOS sunt am
 | ID | Prioritate | Scor | Criteriu de închidere |
 |---|---:|---:|---|
 | WEB-07 | P1 | 92 | Extinde la text mărit în RO/EN verificarea setărilor, Realizărilor, a acțiunii „Joacă din nou” și a redeschiderii pe același dispozitiv APK–Chrome. [Registru](ATF_Platform.md#calificarea-pe-același-dispozitiv) |
-| WEB-16 | P1 | 90 | Corectează anteturile APK pe compact la 5 și 6 locuri. Verifică jocul și etichetele la 3 locuri, închiderea cititoarelor și contrastul rămase, apoi APK–Chrome cu text mărit. [Registru](ATF_Platform.md#web-16-suprafața-de-joc-responsivă-și-tipografia-meniurilor) |
+| WEB-16 | P1 | 90 | Reia comparația proaspătă în Chrome la cinci locuri pe profil compact. Verifică jocul și etichetele la 3 locuri, închiderea cititoarelor și contrastul rămase, apoi APK–Chrome cu text mărit. [Registru](ATF_Platform.md#web-16-suprafața-de-joc-responsivă-și-tipografia-meniurilor) |
 | AND-03 | P1 | 89 | Califică navigarea sistemului API 37, reluarea, textul mărit și memoria pe un dispozitiv identificat. [Registru](ATF_Platform.md#acceptanță-nativă-android-17) |
 | UI-01 | P1 | 86 | Verifică ancorele, rotunjirea și lizibilitatea cărților pe configurațiile rămase pe APK și Web. [Registru](ATF_Platform.md#shared-card-interface) |
 | AI-01 | P1 | 50 | Calibrează Hard pe jocuri înregistrate independent și verifică politicile adverse rămase. Confirmă forța strategică pe distribuții independente rezervate, cu adversari reprezentativi. [Registru](ATF_Ai.md#lacune-și-limite-de-calificare) |

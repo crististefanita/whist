@@ -70,3 +70,18 @@ flowchart LR
 - Recipisa identifică ambii utilizatori temporari când o pereche folosește sesiuni separate pe același boot Android, proces System Server și profil compact.
 
 - [Recipisa widgeturilor compacte](evidence/compact-widgets.json) leagă măsurătorile și capturile originale PNG/XML.
+
+<a id="compact-header-fix"></a>
+
+## Corectarea antetului mesei compacte
+
+APK-ul candidat păstrează titlul, detaliile mâinii și atuul în afara zonei derulabile a mesei. Comparația a folosit același Android compact la 720 × 1280 și 360 dpi, cu scara standard a textului, în EN și RO.
+
+| Stare de joc | Observație pereche |
+|---|---|
+| Coborâre și urcare, cinci locuri | Cele trei zone ale antetului APK rămân complet vizibile înainte și după depunerea cărții legale. Chrome păstrează comenzile corespunzătoare vizibile. |
+| Whist românesc lung, șase locuri | Titlul, detaliile mâinii și atuul rămân complet vizibile când titlul trece pe două rânduri. Ambele aplicații ajung la aceeași trecere de tură. |
+
+[Recipisa corectării antetului](evidence/compact-header-fix.json) leagă APK-ul construit local și Chrome, amprentele PNG/XML originale și restaurarea profilului Android. Observațiile de mai sus despre versiunea 0.35.2 păstrează dovada defectelor inițiale.
+
+Capturile Chrome la șase locuri sunt noi. Pentru cinci locuri, comparația reutilizează capturile Chrome cu același boot Android, profil, fișiere Web și stare de joc. Reluarea proaspătă în Chrome la cinci locuri rămâne deschisă.

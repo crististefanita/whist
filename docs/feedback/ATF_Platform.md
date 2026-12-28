@@ -60,8 +60,8 @@ Extinde [probele de istoric păstrate](../game/ATF_ScoreHistory.md#verificarea-m
 [Scor și istoric la profil normal](../../artifacts/qualification/web-android-normal-diagnostics/README.md#foaia-de-scor-și-istoricul-pe-același-android) · [Retestare cu opt cărți](../../artifacts/qualification/web-eight-card-android/README.md#eight-card-0352-retest) · [Dovezi compacte pentru istoric și widgeturi](../../artifacts/qualification/web-compact-android/README.md#compact-widget-matrix)
 
 - Înainte de joc, starea identică la trei locuri afișează aceleași nume lizibile în APK și Chrome. Derularea mâinii de 17 cărți și trecerea la AI încă necesită o probă pereche.
-- Corectează antetul APK ieșit de pe ecran la cinci locuri în Coborâre și urcare. Stările de joc de dinainte și de după mutare coincid în ambele aplicații. [Dovada la cinci locuri](../../artifacts/qualification/web-compact-android/evidence/five-seat-header.json)
-- În APK-ul semnat 0.35.2, titlul pe două rânduri din Whist românesc lung la șase locuri taie primii 62 px logici din detaliile mâinii și din chenarul atuului. Dovezile acoperă EN și RO înainte și după depunerea cărții.
+- APK-ul candidat păstrează antetul, detaliile mâinii și atuul vizibile înainte și după depunerea cărții la cinci și șase locuri, în EN și RO. [Calificarea pereche a antetului](../../artifacts/qualification/web-compact-android/README.md#compact-header-fix)
+- Capturile Chrome la șase locuri sunt noi. Pentru cinci locuri, comparația reutilizează capturile Chrome cu același boot Android, profil, fișiere Web și stare de joc. Reluarea proaspătă în Chrome la cinci locuri rămâne deschisă.
 - Recipisa identifică ambii utilizatori temporari când o pereche folosește sesiuni separate pe același boot Android, proces System Server și profil compact.
 
 | Suprafață | Verificare rămasă |
