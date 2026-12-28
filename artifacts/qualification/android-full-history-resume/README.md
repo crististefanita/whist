@@ -112,3 +112,18 @@ APK-ul semnat Whist 0.35.2 a reluat o partidă legală la patru locuri, în engl
 | Redeschidere și încheiere | Redeschiderea a păstrat salvarea. Jocul ultimei cărți a adăugat un rând, iar istoricul a afișat cele patru totaluri finale. |
 
 [Recipisă compactă cu identitățile PNG și XML](evidence/four-seat-native-history-0.35.2.json) · [Contractul istoricului scorului](../../../docs/game/ATF_ScoreHistory.md)
+
+<a id="four-seat-romanian-native-history"></a>
+
+### Istoricul în română și marcajele de serie ±10
+
+APK-ul semnat Whist 0.35.2 a reluat aceeași succesiune de mâini jucate legal la patru locuri, în română și la text normal, pe Android API 28. Un calcul independent a verificat ajustările ±10 înainte de admiterea salvării în profilul de test.
+
+| Observație nativă | Rezultat verificat |
+| --- | --- |
+| Prima și ultima mână | Celulele L și P au afișat licitațiile și totalurile așteptate pentru toate locurile. Ultimul rând a păstrat licitațiile și totalurile în așteptare până la jucarea ultimei cărți. |
+| Zero și valori negative | Tăietura a rămas vizibilă pe licitația de zero ratată din mâna 9, iar cea îndeplinită a rămas lizibilă. Capturile au păstrat și un total negativ și totalul zero din mâna 14. |
+| Serii și separatoare | Cele patru laturi ale fiecărui contur ±10 au rămas în celula de puncte care a primit ajustarea. Penalizarea din mâna 9 a lăsat un total pozitiv de 5. În mâna 14, marginea din dreapta a rămas continuă sub tenta barei de derulare. Separatoarele au măsurat șase pixeli. |
+| Redeschidere și încheiere | Redeschiderea a păstrat salvarea. Jucarea ultimei cărți a adăugat o singură dată rândul 24, iar istoricul a afișat toate cele patru totaluri finale. |
+
+[Recipisa compactă a probei în română cu identitățile PNG și XML](evidence/four-seat-native-history-ro-0.35.2.json)
