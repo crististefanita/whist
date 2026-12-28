@@ -38,8 +38,11 @@ flowchart LR
 
 ## Standard shared-card layout
 
-| Profile | Scenarios | Result |
-| --- | --- | --- |
-| JVM launcher · Edge · 1920 × 1080 · DPR 1 · 100% | 3, 4, 5 and 6 seats in EN and RO. Bidding and play in the opening one-card hand. | Shared geometry matched the displayed seats. Anchors remained fixed across both phases. The full rank and suit were visible in all 16 captures. |
+JVM launcher in Edge at 1920 × 1080, DPR 1 and 100%, with 3–6 seats in EN and RO.
 
-[Layout qualification receipt](evidence/standard-card-layout.json) · [Remaining shared-card layouts](../../../docs/feedback/ATF_Platform.md#shared-card-interface)
+| Hand | Phases | Result |
+| --- | --- | --- |
+| Opening one-card hand | Bidding and play | Shared geometry, fixed seats and a readable card in 16 captures. [Receipt](evidence/standard-card-layout.json) |
+| First eight-card hand | Bidding, play and one trick collection | Fixed anchors and 128 readable card indices in 16 captures. Eight more captures show the collected faces confirmed by the engine. [Receipt](evidence/eight-card-layout-desktop.json) |
+
+[Remaining shared-card layouts](../../../docs/feedback/ATF_Platform.md#shared-card-interface)

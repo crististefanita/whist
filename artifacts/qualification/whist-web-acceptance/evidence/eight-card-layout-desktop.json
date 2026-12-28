@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SCOPED",
+  "criterion": "UI-01 / UIX01–UIX02",
+  "source": {
+    "commit": "39f507f2d4a76d1da5e1eb80663d71de73c158ce",
+    "tree": "e64202507785b7d30f164c8197960735929f365f",
+    "productionChanges": false
+  },
+  "execution": {
+    "launcher": "atf-ui-browser/Start-WhistBrowser.ps1",
+    "transport": "local JVM",
+    "browser": "Edg/159.0.4402.78",
+    "catalogue": {
+      "fromSource": "ba0329bc993d7165af28864d35cf3f81fd78a045",
+      "identicalLauncherAndCatalogueInputs": true,
+      "generatedSourceSha256": "cdb4095368822a0d0708abe1c8c06ed81914793e32d8adab3ee84e300f07390c"
+    },
+    "externalJar": {
+      "coordinate": "org.json:json:20240205",
+      "sha256": "e89df61466f0807f8a86db0e8805a837e59462c8ca47c67786e432133c490aca",
+      "delivery": "shared Maven cache directly on the classpath"
+    }
+  },
+  "profile": {
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1,
+    "mobile": false,
+    "rootTextScalePercent": 100,
+    "variant": "ROMANIAN_WHIST",
+    "difficulty": "NORMAL",
+    "languages": [
+      "en",
+      "ro"
+    ],
+    "seats": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "cardsPerPlayer": 8,
+    "phases": [
+      "bidding",
+      "play",
+      "one-trick collection"
+    ]
+  },
+  "coverage": {
+    "scenarios": 8,
+    "biddingAndPlayCaptures": 16,
+    "collectedTricks": 8,
+    "seatFrames": 72,
+    "cardIndices": 128,
+    "minimumContrastingGlyphPixels": 107,
+    "firstEightCardHand": {
+      "3": 10,
+      "4": 11,
+      "5": 12,
+      "6": 13
+    },
+    "maximumSeatBoxErrorCssPx": 0.67517,
+    "maximumPhaseAnchorDriftCssPx": 0,
+    "assertions": {
+      "exactSharedIntegerSeatAndHandGeometry": true,
+      "sameEightCardsBetweenPhases": true,
+      "paintedRankAndSuitIndices": true,
+      "exactlyOneLegalCardRemoved": true,
+      "displayedCollectedFacesMatchEngineCue": true
+    }
+  },
+  "remaining": [
+    "Native and paired APK–Chrome comparison",
+    "Other hand sizes and collection phases",
+    "Pages deployment"
+  ],
+  "servedAssets": {
+    "table.mjs": {
+      "sha256": "529925a38638c00560353b77bff4f86b2821d40117f7af9406dc3ee4fa197f88",
+      "bytes": 45832
+    },
+    "table.css": {
+      "sha256": "c53d7d57d7ddef68f5df040af571091627627defd1c56cb4f5334c4ccc899819",
+      "bytes": 36404
+    },
+    "seat-presentation.mjs": {
+      "sha256": "d83a3985b15849abbfd7a18ce728cc2cc68f8605732f83140668cac7666471a9",
+      "bytes": 9040
+    },
+    "card-suits.woff2": {
+      "sha256": "9d61ec200ed1ec29915f888b791d7a17673b9b3fa272571f7daaca41221ca7da",
+      "bytes": 992
+    },
+    "collection.mjs": {
+      "sha256": "4d866bddc9e9b71b790df916f2108a1185fe73373ae78dac2dc2110ca8645248",
+      "bytes": 2808
+    }
+  },
+  "proof": {
+    "relativeToQualificationTempRoot": "t10-todo/case-04",
+    "legalReplaySha256": "70e4956125da627bc59ba8f71a4b4d6895c9332377d97dfa8f55b4ec3076db52",
+    "observationsSha256": "07125ce837f4463f787afdc05b7b24a4c94abe7fe3ed60726ada40e11fa913ea",
+    "verdictSha256": "2b66e42efc5cd92aadff096e1146cb65c1368803500c64a430ff518970ec9e56",
+    "rasterSha256": "7a1b1e9ac78e238e69e3d9d7a570bbe908f2b11d27956b2af797acdf00ea9472",
+    "collectionsSha256": "60e9a81a6d30a5d6826ed5a84c61b3e4e9119982a5fff2110e7ca5eee49e3a4d",
+    "browserProbeSha256": "a1bbf524bd00b18513587993dc3e9b928138da0caed95481230fb4f36f1f4e8b",
+    "rasterProbeSha256": "29e9983edf1db94c0f4a21680071554922cadb41a7103c909ef3fed9f3b6d555",
+    "samples": [
+      {
+        "id": "en-3-bidding",
+        "pngSha256": "6eb82e8f3fc13e0f7ef2df4f06525f6662179ce5cc2363339939135a272bac69",
+        "sharedLayoutSha256": "4706d172b864c321e33cccfea844192d387e55bbee437d578b57afd5221fe9f4"
+      },
+      {
+        "id": "en-3-play",
+        "pngSha256": "efb3afee625d0a8579ce5fe10dd2a890f18d398cd34aee5f2c9902347615a7f9",
+        "sharedLayoutSha256": "f89276748bedff087c14cc3fdc986b1fb4730de446e67cfc0abb0d41019f8805"
+      },
+      {
+        "id": "en-4-bidding",
+        "pngSha256": "1dbf7829d8ed58c69df16db0e0098f1b77b626d32b1c93ab61829df88fcdaae9",
+        "sharedLayoutSha256": "09ef230446781012e6cd3c5c15b4cf19eaf5e736bdedbad1ade0788a85a927dd"
+      },
+      {
+        "id": "en-4-play",
+        "pngSha256": "f51d6ea20590a43c8a8e9aca9ccca25276bb7e5968c1a18986b935a98e0abfa1",
+        "sharedLayoutSha256": "19999ffbaa57d325c43b0cd2f71a787e5ec776f25c09f240d96f38b660b24b47"
+      },
+      {
+        "id": "en-5-bidding",
+        "pngSha256": "1eceaa94867b5bedf837a582dbc791bd745b1c2cab107fda5fec8b06cb050813",
+        "sharedLayoutSha256": "7808ab65940deec6b025ef37ef0fe151bbe63dd20eba0007c8e18c7902e29665"
+      },
+      {
+        "id": "en-5-play",
+        "pngSha256": "444cd77a18b52c96d6b3aff633652a793c99b525e2a65a44308539075aad97a5",
+        "sharedLayoutSha256": "88245860dca4c19369bf9b1cf67cdff1fc7098fcc79464443d68d37cef2bfd38"
+      },
+      {
+        "id": "en-6-bidding",
+        "pngSha256": "750a2d119b985aa1bf2f0f20645f072df2e9266ea30fd3d933f0815ac9d5b6a6",
+        "sharedLayoutSha256": "6df83788cb3ae97ec52aaef7c276e5a0a6a560e053bb5f0ab654a3a174ce1086"
+      },
+      {
+        "id": "en-6-play",
+        "pngSha256": "c12ff1aef4e798253248397b0e321b1eee9ad475d488ad388def43dcf3546524",
+        "sharedLayoutSha256": "5bcbba99a81224466fc28857e3842b3138c768ae8724ace5c324381507771406"
+      },
+      {
+        "id": "ro-3-bidding",
+        "pngSha256": "a21de01c115c37e0a28ad9286b46bc6efca3d3d46a2392ad931d2147de7913cf",
+        "sharedLayoutSha256": "4706d172b864c321e33cccfea844192d387e55bbee437d578b57afd5221fe9f4"
+      },
+      {
+        "id": "ro-3-play",
+        "pngSha256": "16ae4876a992c7acfe86ecf77d8f8048f20db5a807d7a5326212d0bf3c3687ce",
+        "sharedLayoutSha256": "f89276748bedff087c14cc3fdc986b1fb4730de446e67cfc0abb0d41019f8805"
+      },
+      {
+        "id": "ro-4-bidding",
+        "pngSha256": "4114b0a4a57851590f24a39d64e37812ea38c107a5055ea651de433ea16e0019",
+        "sharedLayoutSha256": "09ef230446781012e6cd3c5c15b4cf19eaf5e736bdedbad1ade0788a85a927dd"
+      },
+      {
+        "id": "ro-4-play",
+        "pngSha256": "cb5f032d38965318c5bba6b9cd5ba48acf89b800b589857f38f08489e9370cc9",
+        "sharedLayoutSha256": "19999ffbaa57d325c43b0cd2f71a787e5ec776f25c09f240d96f38b660b24b47"
+      },
+      {
+        "id": "ro-5-bidding",
+        "pngSha256": "5e7f92c2ff9f9d1adf161aac3f84811fe69358c6ca5e699e1214bac59e76927a",
+        "sharedLayoutSha256": "7808ab65940deec6b025ef37ef0fe151bbe63dd20eba0007c8e18c7902e29665"
+      },
+      {
+        "id": "ro-5-play",
+        "pngSha256": "8db54713aedb22e9f0301a1dab6e3904b9aa80371abf64b895539ebeec53d9a9",
+        "sharedLayoutSha256": "88245860dca4c19369bf9b1cf67cdff1fc7098fcc79464443d68d37cef2bfd38"
+      },
+      {
+        "id": "ro-6-bidding",
+        "pngSha256": "339e807ac5dd081944608c0c60ef008f350c390f298859fa18a66c77a7536a01",
+        "sharedLayoutSha256": "6df83788cb3ae97ec52aaef7c276e5a0a6a560e053bb5f0ab654a3a174ce1086"
+      },
+      {
+        "id": "ro-6-play",
+        "pngSha256": "4548f42a55cb9c07156cda4a5e16d827bf1f18892cc10da0778e8c741f3c8fa0",
+        "sharedLayoutSha256": "5bcbba99a81224466fc28857e3842b3138c768ae8724ace5c324381507771406"
+      },
+      {
+        "id": "en-3-collection",
+        "pngSha256": "e7706e6592e4631c738a5d05045ff57a6dcc1bc84a6c7e44abde265fc78e77f3",
+        "legalActionSha256": "345b965ed6a64fcae0b33d4e92c9e4dfbe221dcd7b27853c776251cd0572b098"
+      },
+      {
+        "id": "en-4-collection",
+        "pngSha256": "ab864e0010d96df43aa089dab27ef17efdca2a35dd8bd328a479fe03e464ad2f",
+        "legalActionSha256": "4ed3293490dcd5f3d94c61eb2169083f2dc346d844b03b03509aa9fac7fa67e7"
+      },
+      {
+        "id": "en-5-collection",
+        "pngSha256": "b248c32a83780aaef96b2425509c30a8649ecaef7250aa70f5b53346a0c6d671",
+        "legalActionSha256": "6fe9d357b3c56681e22d25f215eb10c3829a4db3e9f86289a74acd4df6eb58a7"
+      },
+      {
+        "id": "en-6-collection",
+        "pngSha256": "d22bcb5c97aff33a987d2f90a77c0094a8ad8a0a679ae4b00a07c92dc8c3a193",
+        "legalActionSha256": "48dd94ed53007d7a8f0b09c002312465379a6a0c125c41aec0f0274ad8276a44"
+      },
+      {
+        "id": "ro-3-collection",
+        "pngSha256": "2ab19ef7d91f5cb1cd1b369757a31844595b8892013f98d4f3c490bb7b4246d6",
+        "legalActionSha256": "8b76f2b1b60690c4625b813b15816c1a7eeb2d1a30e0775a2dc51d15cd2fce8f"
+      },
+      {
+        "id": "ro-4-collection",
+        "pngSha256": "fb7ca146e8854b1c4b79b9d01b117e63c7041c1dfb9c2e29042534298d876e7d",
+        "legalActionSha256": "7f2a42a054747e93d6a710695dce4f1a20032ec980c469e51ebbc165e0acb946"
+      },
+      {
+        "id": "ro-5-collection",
+        "pngSha256": "08e5dcf6196ad5fff7a6900f23bba1f28fa3cf5eaa16fdc3934bcfb9321edd96",
+        "legalActionSha256": "c24742a8ab63bc7e6e5602f22b85107c4b051414333d03df0befdc3b482b4e9e"
+      },
+      {
+        "id": "ro-6-collection",
+        "pngSha256": "c3b6641648332363e955d4a33abadb2e92316174edc9741e4c28d48ad817ec89",
+        "legalActionSha256": "66b655bb490a077df1fef110146d6650ca06621374230917fb7d6e9817b664a0"
+      }
+    ]
+  }
+}
