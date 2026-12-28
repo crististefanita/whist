@@ -34,11 +34,14 @@ Runnerul colecțiilor deține pregătirea izolată a surselor, admiterea depende
 | Valori din memorie, text tipizat, entități, ordinea fragmentelor și reguli de selecție | Unitar | Păstrează fiecare caz JUnit pozitiv și negativ. |
 | Fișiere, randare efectivă, procese, publicare sau Android | Componentă | Păstrează observațiile care permit auditarea contractului exercitat. |
 
-- [Poarta de raportare](../../../atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java) execută 34 de cazuri unitare și înregistrează identitățile JUnit într-o singură invocare de componentă.
+- [Poarta de raportare](../../../atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java) execută 39 de cazuri unitare și înregistrează identitățile JUnit într-o singură invocare de componentă.
 - Codecul de timp Android respinge în memorie câmpurile lipsă și identificatorii de flux, fază sau poziție care nu corespund. Extent și rendererul HTML de rezervă redau intervalele originale și resping prin publicatorul real o fază străină.
-- [Calificarea probei de memorie](../../../artifacts/qualification/reporting-heap-qualification.json) a trecut 64/64. După mutarea verificărilor de timp la codec, [suita primară și următoarea mutare la unitare](../../../artifacts/qualification/reporting-field-groups-unit-shift.json) au trecut 60/60, respectiv 59/59.
+- [Suita de raportare și calificarea referințelor autonome](../../../artifacts/qualification/reporting-standalone-references-unit-shift.json) au trecut 59/59 pe referință și 58/58 după mutare. Testele unitare verifică formele referințelor. Transferul din fișier respinge referințele externe și când sigiliul este valid. Comanda de audit citește metadatele din HTML-ul verificat.
 - Testele unitare verifică gruparea câmpurilor obligatorii și relația cu bugetul opțional. Raportul Extent păstrează ordinea rândurilor și ultima valoare integrală.
 - Compară HTML-ul canonic și recipisele execuției conform [contractului de retenție](../../platform/ATF_ReleaseRetention.md). Păstrează capturile Android lângă scenarii și verifică exact mutațiile rapoartelor sintetice.
+
+<details>
+<summary><strong>Comparații Extent focalizate și calificări anterioare</strong></summary>
 
 | Comparație focalizată | Reducere Extent | Reducere raport compact |
 | --- | ---: | ---: |
@@ -49,8 +52,13 @@ Runnerul colecțiilor deține pregătirea izolată a surselor, admiterea depende
 | [Regulile YAML și datele capturate pentru selecție](../../../artifacts/qualification/reporting-selection-unit-shift.json) | 30.811 B | 32.785 B |
 | [Codecul de timp Android și redarea intervalelor](../../../artifacts/qualification/reporting-timing-unit-shift.json) | 53.315 B | 55.892 B |
 | [Gruparea câmpurilor obligatorii din raport](../../../artifacts/qualification/reporting-field-groups-unit-shift.json) | 13.564 B | 14.200 B |
+| [Referințele rapoartelor autonome](../../../artifacts/qualification/reporting-standalone-references-unit-shift.json) | 33.070 B | 35.418 B |
 
 În fiecare comparație, raportul HTML canonic s-a restaurat octet cu octet. [Valorile raportului](../../../artifacts/qualification/reporting-unit-shift.json) · [Admiterea recipiselor și profilurile de memorie](../../../artifacts/qualification/reporting-admission-unit-shift.json)
+
+[Calificarea probei de memorie](../../../artifacts/qualification/reporting-heap-qualification.json) a trecut 64/64. După mutarea verificărilor de timp la codec, [suita primară și următoarea mutare la unitare](../../../artifacts/qualification/reporting-field-groups-unit-shift.json) au trecut 60/60, respectiv 59/59.
+
+</details>
 
 ### Selecția după dependențe executabile
 
