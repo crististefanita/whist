@@ -150,8 +150,12 @@ public final class LearningRunReport {
         }return new Result(inputs.size(),rows,nanos,aggregate.name());
     }
 
-    private static void requireBody(String text,ReportingSettings settings){if(text.length()>settings.bodyMaxDisplayCharacters())throw new IllegalArgumentException(
-        "INCOMPLETE: required evidence exceeds configured body budget; select semantic cases or raise the explicit positive budget. No body was silently cut.");}
+    static void requireBody(String text, ReportingSettings settings) {
+        if (text.length() > settings.bodyMaxDisplayCharacters()) {
+            throw new IllegalArgumentException("INCOMPLETE: required evidence exceeds configured body budget; "
+                    + "select semantic cases or raise the explicit positive budget. No body was silently cut.");
+        }
+    }
 
     private static String readerTitle(JsonNode r){var p=r.path("parameters");if(p.path("collection").asText().equals("regression"))return "Contract safety regression / "+p.path("caseId").asText();if(p.has("example"))return "How to play / "+p.path("language").asText()+" / "+p.path("example").asText();if(p.has("role"))return
         "Two complete Romanian games / "+p.path("role").asText()+" vs three "+p.path("opponent").asText()+" / seed "+p.path("seed").asText()+" / seat "+p.path("heroSeat").asText();if(r.path("executionKind").asText().equals(

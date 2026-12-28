@@ -1,5 +1,6 @@
 package atf.tests.learning;
 
+import atf.reporting.configuration.ReportingSettings;
 import atf.tests.reporting.GameReportConfiguration;
 import atf.tests.reporting.GameReportPolicy;
 import atf.testkit.AtfUnitTest;
@@ -14,6 +15,7 @@ import static atf.tests.learning.LearningRunReportContractFixture.fixture;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @AtfUnitTest
 public class LearningReceiptAdmissionUnitTest {
@@ -84,6 +86,16 @@ public class LearningReceiptAdmissionUnitTest {
                     () -> LearningRunReport.verifyManifestInventory(manifest, 4));
             assertEquals("Invalid captured count", refusal.getMessage());
         }
+    }
+
+    @Test void requiredEvidenceBodyFitsAtTheLimitAndIsRefusedAboveIt() {
+        var settings = new ReportingSettings(240, 10);
+        String exactBody = "a".repeat(10);
+
+        assertDoesNotThrow(() -> LearningRunReport.requireBody(exactBody, settings));
+        var refusal = assertThrows(IllegalArgumentException.class,
+                () -> LearningRunReport.requireBody(exactBody + "b", settings));
+        assertTrue(refusal.getMessage().startsWith("INCOMPLETE: required evidence exceeds configured body budget"));
     }
 
     private static LearningRunReport.Input input(String id, String status) {
