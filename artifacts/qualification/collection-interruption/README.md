@@ -79,7 +79,7 @@ All trials used the signed Whist 0.35.2 APK on the same 60 Hz Android API 28 emu
 
 - VSync gaps exceeded two nominal display intervals in 3/3 repeats. In 1/3 repeats, the longest gap reached at least the baseline maximum of 300.953 ms.
 - Window FrameMetrics delivered all matching metric callbacks. Original PNG and accessibility XML captures bracket each trial, and each trial settled the same legal hand once.
-- [Android window frame metrics](https://developer.android.com/reference/android/view/FrameMetrics) match movement to actual VSync. These values describe this emulator sample. Configuration-change raster verification remains in feedback.
+- [Android window frame metrics](https://developer.android.com/reference/android/view/FrameMetrics) match movement to actual VSync. These values describe this emulator sample. The [portrait configuration qualification](#native-portrait-configuration) records the display size change.
 
 [Baseline receipt](evidence/native-collection-frame-pacing.json) · [Repeat-trial receipt](evidence/native-collection-frame-pacing-repeat.json)
 
