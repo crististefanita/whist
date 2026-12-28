@@ -21,7 +21,7 @@ The table tracks remaining acceptance in score order. The iOS criteria are defer
 | ID | Priority | Score | Closure criterion |
 |---|---:|---:|---|
 | WEB-07 | P1 | 92 | Extend settings, Achievements, Play again and reopening checks to enlarged text in RO/EN on the same APK–Chrome device. [Register](ATF_Platform.md#qualification-on-the-same-device) |
-| WEB-16 | P1 | 90 | Compare the remaining APK–Chrome widgets on compact Android and with enlarged text. [Register](ATF_Platform.md#web-16-responsive-game-surface-and-menu-typography) |
+| WEB-16 | P1 | 90 | Compare the remaining compact outlines and contrast and the APK–Chrome widgets with enlarged text. Correct the clipped hand details and trump tile in six-seat Long Romanian. Complete the three-seat label comparison. Verify the 17-card hand reveal and three-seat handoff. Verify touch dismissal for player name (EN), rankings (RO). Compare handoffs at 5 seats. [Register](ATF_Platform.md#web-16-responsive-game-surface-and-menu-typography) |
 | AND-03 | P1 | 89 | Qualify API 37 system navigation, resumption, enlarged text and memory on an identified device. [Register](ATF_Android.md#native-acceptance-on-android-17) |
 | UI-01 | P1 | 86 | Check anchors, rounding and card readability on the remaining APK and Web layouts. [Register](ATF_Platform.md#shared-card-interface) |
 | AI-01 | P1 | 50 | Calibrate Hard on independently recorded play and qualify the remaining opponent policies. Confirm strategic strength on reserved independent deals with representative opponents. [Register](ATF_Ai.md#levels-and-qualification-limits) |

@@ -42,11 +42,16 @@ The signed Whist 0.35.2 APK and Chrome 101 agree on the score sheet at four seat
 
 - The same profile covers hand 11 with eight cards, bid 0 and the single play of 7♣ in both languages. [Eight-card retest](../../artifacts/qualification/web-eight-card-android/README.md#eight-card-0352-retest)
 - On compact Android (720 × 1280 at 360 dpi), the APK and Chrome show the final score sheet. Vertical touch reaches hand 24. Horizontal touch reveals the last total in Chrome, and Close restores the same score in EN and RO. [Compact qualification](../../artifacts/qualification/web-compact-android/README.md)
+- The compact retest qualifies touch dismissal in both languages for game rules, achievements, setup, rules and schedule. [Widget matrix](../../artifacts/qualification/web-compact-android/README.md#compact-widget-matrix)
+- The table samples use legal dense hands and one human card followed by the AI handoff. The receipt records the seat counts that qualified.
+- Before play, the identical three-seat checkpoint shows the same readable player names in the APK and Chrome. The 17-card hand reveal and handoff still need a paired result.
+- Signed APK 0.35.2 clips the upper 62 logical pixels of the hand details and trump tile when the six-seat Long Romanian title wraps. The evidence records EN and RO before and after the played card.
+- The receipt identifies both disposable users when a pair spans leases on the same Android boot, System Server and compact profile.
 
 | Surface | Required observation |
 |---|---|
 | Layout and text | Record visible bounds and scroll ranges on compact and desktop profiles. Include three-player labels and dense hands. Compare intrinsic seat sizes and native heading/frame reserves. Extend the option inheritance, dialog text scale and distinct score-value checks to the remaining surfaces and paired profiles. |
-| Paging and paint | Verify dismissal of the remaining readers on compact profiles in both languages. Check compact outlines and contrast. At 3–6 seats compare headers, trump, seat rows, painted text, hand nodes, scroll and deposited faces across AI/human handoffs. |
+| Paging and paint | Verify the remaining compact reader dismissal in both languages (player name (EN), rankings (RO)). Check compact outlines and contrast. At 3–6 seats compare headers, trump, seat rows, painted text, hand nodes, scroll and deposited faces across AI/human handoffs. |
 | Same-device comparison | Extend the same-device comparison to the remaining compact surfaces and the enlarged-text profile. Retain a desktop reference for those surfaces. Record the viewport, density, APK and browser identities, widget observations and inline Extent captures. |
 | Verdict | Leave native acceptance open while the paired comparison is pending or any widget reports an error, even with zero assertion failures. Record the APK and test artifact identities before interpreting the result. |
 

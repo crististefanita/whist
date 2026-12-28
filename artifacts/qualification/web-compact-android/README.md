@@ -31,3 +31,41 @@ flowchart LR
 - [Normal-profile reference](../web-android-normal-diagnostics/README.md#paired-score-sheet-and-history) uses the same legal checkpoint.
 - [Remaining Web acceptance](../../../docs/feedback/ATF_Platform.md#web-16-responsive-game-surface-and-menu-typography) owns the other widgets and profiles.
 - The compact baseline used separate disposable users. The horizontal retest used one disposable user for both clients on the same Android. Each run restored the Owner and original display.
+
+<a id="compact-widget-matrix"></a>
+
+## Compact readers and table widgets
+
+```mermaid
+flowchart LR
+    Parent["Home or setup"] -->|opens| Reader["Reader or settings"]
+    Reader -->|closes by touch| Parent
+```
+
+<details>
+<summary><strong>Legend for paired widget evidence</strong></summary>
+
+- Each language uses the signed APK and Chrome on the same compact Android.
+- The receipt records a physical PNG, the accessibility or DOM XML, and the touch control that returned to the previous screen.
+- The table rows bind the legal checkpoint and the observed handoff to the two renderers.
+
+</details>
+
+| Widget | EN / RO |
+|---|---|
+| Player name | Open / Qualified |
+| Game rules | Qualified / Qualified |
+| Rankings | Qualified / Open |
+| Achievements | Qualified / Qualified |
+| Setup | Qualified / Qualified |
+| Rules and schedule | Qualified / Qualified |
+| Table handoff · 3 seats | Layout observed / Layout observed |
+| Table handoff · 4 seats | Qualified / Qualified |
+| Table handoff · 5 seats | Open / Open |
+| Table handoff · 6 seats | Qualified / Qualified |
+
+- Before play, the identical three-seat checkpoint shows the same readable player names in the APK and Chrome. The 17-card hand reveal and handoff still need a paired result.
+- Signed APK 0.35.2 clips the upper 62 logical pixels of the hand details and trump tile when the six-seat Long Romanian title wraps. The evidence records EN and RO before and after the played card.
+- The receipt identifies both disposable users when a pair spans leases on the same Android boot, System Server and compact profile.
+
+- [Compact widget receipt](evidence/compact-widgets.json) binds the measurements and original PNG/XML captures.
