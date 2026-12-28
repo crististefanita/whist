@@ -31,3 +31,41 @@ flowchart LR
 - [Referința la profil normal](../web-android-normal-diagnostics/README.md#foaia-de-scor-și-istoricul-pe-același-android) folosește aceeași stare de joc validă.
 - [Acceptanța Web rămasă](../../../docs/feedback/ATF_Platform.md#web-16-suprafața-de-joc-responsivă-și-tipografia-meniurilor) păstrează celelalte widgeturi și profiluri.
 - Proba compactă inițială a folosit utilizatori temporari separați. Retestarea orizontală a folosit un singur utilizator temporar pentru ambele aplicații pe același Android. Fiecare rulare a restaurat contul Owner și afișajul inițial.
+
+<a id="compact-widget-matrix"></a>
+
+## Cititoare și widgeturi pe profil compact
+
+```mermaid
+flowchart LR
+    Parent["Meniu sau setări"] -->|deschide| Reader["Cititor sau setări"]
+    Reader -->|închide prin atingere| Parent
+```
+
+<details>
+<summary><strong>Legendă pentru dovezile pereche</strong></summary>
+
+- Fiecare limbă folosește APK-ul semnat și Chrome pe același Android compact.
+- Recipisa înregistrează un PNG fizic, XML-ul de accesibilitate sau al DOM-ului și comanda tactilă de revenire.
+- Rândurile mesei leagă starea de joc validă și trecerea observată la AI de cele două aplicații.
+
+</details>
+
+| Widget | EN / RO |
+|---|---|
+| Numele jucătorului | Deschis / Calificat |
+| Reguli de joc | Calificat / Calificat |
+| Clasamente | Calificat / Deschis |
+| Realizări | Calificat / Calificat |
+| Setări joc | Calificat / Calificat |
+| Reguli și program | Calificat / Calificat |
+| Trecere la AI · 3 locuri | Geometrie observată / Geometrie observată |
+| Trecere la AI · 4 locuri | Calificat / Calificat |
+| Trecere la AI · 5 locuri | Deschis / Deschis |
+| Trecere la AI · 6 locuri | Calificat / Calificat |
+
+- Înainte de joc, starea identică la trei locuri afișează aceleași nume lizibile în APK și Chrome. Derularea mâinii de 17 cărți și trecerea la AI încă necesită o probă pereche.
+- În APK-ul semnat 0.35.2, titlul pe două rânduri din Whist românesc lung la șase locuri taie primii 62 px logici din detaliile mâinii și din chenarul atuului. Dovezile acoperă EN și RO înainte și după depunerea cărții.
+- Recipisa identifică ambii utilizatori temporari când o pereche folosește sesiuni separate pe același boot Android, proces System Server și profil compact.
+
+- [Recipisa widgeturilor compacte](evidence/compact-widgets.json) leagă măsurătorile și capturile originale PNG/XML.
