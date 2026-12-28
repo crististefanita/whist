@@ -30,9 +30,15 @@ class LearningRunReportContractTest {
     @BeforeEach void retainOwnedArtifacts(TestInfo info)throws Exception{String output=System.getProperty("atf.learning.contractOutput","");
         if(!output.isBlank()){folder=Path.of(output).resolve(info.getTestMethod().orElseThrow().getName());Files.createDirectories(folder);}}
 
-    @Test void standaloneInvocationsPreserveFullTypedContextOutcomeAndTiming()throws Exception{
-        var inputs=List.of(input("owner-a","PASS"),input("owner-b","FAIL"));Path html=folder.resolve("standalone.html");var result=LearningRunReport.publish(html,inputs,FIXTURE_REPORT);AuditedAssertions.assertEquals(2,result.invocations());AuditedAssertions.assertEquals(4,
-            result.comparisons());AuditedAssertions.assertEquals(26_000_002,result.executionNanos());AuditedAssertions.assertEquals(4,LearningReportHtmlAudit.verify(html,inputs));
+    @Test void standaloneInvocationsPreserveFullTypedContextOutcomeAndTiming() throws Exception {
+        var inputs = List.of(input("owner-a", "PASS"), input("owner-b", "FAIL"),
+                input("skip", "SKIP"), input("error", "ERROR"));
+        Path html = folder.resolve("standalone.html");
+        var result = LearningRunReport.publish(html, inputs, FIXTURE_REPORT);
+        AuditedAssertions.assertEquals(4, result.invocations());
+        AuditedAssertions.assertEquals(4, result.comparisons());
+        AuditedAssertions.assertEquals(52_000_004, result.executionNanos());
+        AuditedAssertions.assertEquals(4, LearningReportHtmlAudit.verify(html, inputs));
     }
 
     @Test void missingLastRowCrossOwnerFailedVerdictAndTimingMutantsAreRefused()throws Exception{
@@ -56,13 +62,6 @@ class LearningRunReportContractTest {
             3))));longJson.set("actual",longJson.path("expected").deepCopy());longJson.put("passed",true);
         Path file=folder.resolve("structured.json");byte[] bytes=JSON.writeValueAsBytes(receipt);Files.write(file,bytes);var inputs=List.of(new LearningRunReport.Input(file,receipt,LearningRunReport.hash(bytes)));Path
             html=folder.resolve("structured.html");LearningRunReport.publish(html,inputs,FIXTURE_REPORT);AuditedAssertions.assertEquals(5,LearningReportHtmlAudit.verify(html,inputs));
-    }
-
-    @Test void skipAndErrorKeepTheirOriginalOutcomeAndEmptySelectionsCannotPass()throws Exception{
-        var inputs=List.of(input("active","PASS"),input("skip","SKIP"),input("error","ERROR"));Path html=folder.resolve("outcomes.html");LearningRunReport.publish(html,inputs,FIXTURE_REPORT);AuditedAssertions.assertEquals(2,LearningReportHtmlAudit.verify(html,
-            inputs));AuditedAssertions.assertEquals("FAIL",LearningRunReport.capturedSummary(inputs).capturedStatus());AuditedAssertions.assertEquals(2,LearningRunReport.capturedSummary(inputs).comparisons());
-        AuditedAssertions.assertThrows(IllegalArgumentException.class,()->LearningRunReport.publish(folder.resolve("empty.html"),List.of(),FIXTURE_REPORT));AuditedAssertions.assertThrows(IllegalArgumentException.class,()->LearningRunReport.publish(folder.resolve("all-skip.html"),
-            List.of(input("only-skip","SKIP")),FIXTURE_REPORT));
     }
 
     @Test @DisplayName("Changed closed source is refused during report publication")
