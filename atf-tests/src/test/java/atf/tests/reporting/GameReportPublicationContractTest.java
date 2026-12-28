@@ -127,41 +127,40 @@ class GameReportPublicationContractTest {
     }
 
     @Test void selectionAndPresentationShareOneOptionalBudget() throws Exception {
-        Path report=folder.resolve("shared-budget.html");
-        var config=new GameReportConfiguration(new GameReportPolicy(EvidencePolicy.DetailLevel.AUTO,2,20,512,2,8));
-        try(var session=GameReportSession.open(report,config)){
-            var captured=new GameReportSession.OptionalContext(2,1,11,7);session.reserveOptionalContext(captured);
-            assertThrows(IllegalStateException.class,()->session.reserveOptionalContext(captured));
-            var scenario=session.startScenario("Shared optional budget","controlled",List.of("reporting-contract"));
-            try(var phase=scenario.startPhase("TEST BODY")){
-                GameReportPhase.optional(phase,observation("First optional context","A"));
-                GameReportPhase.optional(phase,observation("Second optional context","SHOULD-OMIT"));
+        Path report = folder.resolve("shared-budget.html");
+        String last = "x".repeat(300) + "LAST-FIELD-TAIL";
+        var fields = List.of(
+                new ReportField("Field 0", "Value 0"),
+                new ReportField("Field 1", "Value 1"),
+                new ReportField("Field 2", "Value 2"),
+                new ReportField("Field 3", "Value 3"),
+                new ReportField("Field 4", last));
+        var config = new GameReportConfiguration(new GameReportPolicy(EvidencePolicy.DetailLevel.AUTO, 2, 2, 512, 2, 8));
+        try (var session = GameReportSession.open(report, config)) {
+            var captured = new GameReportSession.OptionalContext(2, 1, 11, 7);
+            session.reserveOptionalContext(captured);
+            assertThrows(IllegalStateException.class, () -> session.reserveOptionalContext(captured));
+            var scenario = session.startScenario("Shared optional budget", "controlled", List.of("reporting-contract"));
+            try (var phase = scenario.startPhase("TEST BODY")) {
+                GameReportPhase.optional(phase, observation("First optional context", "A"));
+                phase.observation(new ReportObservation("Captured fixed fields", fields, List.of(), List.of()));
+                GameReportPhase.optional(phase, observation("Second optional context", "SHOULD-OMIT"));
                 phase.complete(AtfReportStatus.INFO);
             }
             scenario.complete(AtfReportStatus.INFO);
         }
-        var doc=Jsoup.parse(Files.readString(report));assertFalse(doc.text().contains("SHOULD-OMIT"));
-        assertTrue(doc.text().contains("4 / 2 / 2"));assertTrue(doc.text().contains("23 / 8 / 15"));
-    }
+        String html = Files.readString(report);
+        var doc = Jsoup.parse(html);
+        assertFalse(doc.text().contains("SHOULD-OMIT"));
+        assertTrue(doc.text().contains("4 / 2 / 2"));
+        assertTrue(doc.text().contains("23 / 8 / 15"));
 
-    @Test void fieldGroupsKeepEveryOriginalRowAndTheFullLastValue() throws Exception {
-        Path report=folder.resolve("fields.html");String last="x".repeat(300)+"LAST-FIELD-TAIL";
-        var config=new GameReportConfiguration(new GameReportPolicy(EvidencePolicy.DetailLevel.AUTO,2,2,512,2,64));
-        try(var session=GameReportSession.open(report,config)){
-            var scenario=session.startScenario("Field projection","controlled",List.of("reporting-contract"));
-            try(var phase=scenario.startPhase("TEST BODY")){
-                var fields=new ArrayList<ReportField>();for(int i=0;i<4;i++)fields.add(new ReportField("Field "+i,"Value "+i));
-                fields.add(new ReportField("Field 4",last));phase.observation(new ReportObservation("Captured fixed fields",fields,List.of(),List.of()));
-                phase.complete(AtfReportStatus.INFO);
-            }
-            scenario.complete(AtfReportStatus.INFO);
-        }
-        String html=Files.readString(report);var doc=Jsoup.parse(html);var canonical=doc.select("#test-view .test-list-item > li.test-item").first();
-        for(int i=0;i<5;i++){
-            String name="FIELD "+i;var cells=canonical.select("table.helm-evidence-table > tbody > tr > td:first-child").stream()
-                    .filter(cell->cell.text().equals(name)).toList();assertEquals(1,cells.size(),name);
-            assertTrue(cells.get(0).closest("table").select("tbody > tr").size()<=2);
-        }
+        var scenario = doc.select("#test-view .test-list-item > li.test-item").first();
+        var fieldCells = scenario.select("table.helm-evidence-table > tbody > tr > td:first-child").stream()
+                .filter(cell -> cell.text().startsWith("FIELD ")).toList();
+        assertEquals(List.of("FIELD 0", "FIELD 1", "FIELD 2", "FIELD 3", "FIELD 4"),
+                fieldCells.stream().map(cell -> cell.text()).toList());
+        assertTrue(fieldCells.stream().allMatch(cell -> cell.closest("table").select("tbody > tr").size() <= 2));
         assertTrue(new GameReportTextAudit(html).contains(last));
     }
 
