@@ -36,30 +36,15 @@ Start with the risk to a Whist contract. The [Testing strategy](ATF_TestingStrat
 | What can I check about the display without the emulator? | [Display components](components/ATF_DisplayComponents.md) |
 | How do I check the game, geometry and gestures in the browser? | [Adapter and Playwright Components](../platform/ATF_BrowserPresentation.md#verification) |
 | How do APK and Web reuse every-seat phase assertions? | [Shared table continuity](components/ATF_TableContinuity.md) |
-| How do I verify score history across Android and Web? | [Shared score history and archived evidence](../game/ATF_ScoreHistory.md) |
+| How do I verify score history across Android and Web? | [Score history contract and device evidence](../game/ATF_ScoreHistory.md) |
 | Where do pure report checks and component evidence belong? | [Reporting qualification](execution/ATF_CollectionExecution.md#reporting-qualification) |
 | How do I audit Gradle components without parallel reports? | [Gradle capture and collections](components/ATF_GradleComponents.md) |
 
-## From property to result
+## Strategy decisions
 
-[From property to result](ATF_TestingStrategy.md#from-property-to-result)
-
-## Common strategy
-
-[Common strategy](ATF_TestingStrategy.md#common-strategy)
-
-### Transfer of checks
-
-[Transfer of checks](ATF_TestingStrategy.md#transfer-of-checks)
-
-## What does it mean checked
-
-[What does it mean checked](ATF_TestingStrategy.md#what-does-it-mean-checked)
-
-## Results on versions
-
-[Results on versions](ATF_TestingStrategy.md#results-on-versions)
-
-## Shared presentation and test ownership
-
-[Shared presentation and test ownership](ATF_TestingStrategy.md#shared-presentation-and-test-ownership)
+- <a id="from-property-to-result"></a>[From property to result](ATF_TestingStrategy.md#from-property-to-result)
+- <a id="common-strategy"></a>[Common strategy](ATF_TestingStrategy.md#common-strategy)
+- <a id="transfer-of-checks"></a>[Transfer of checks](ATF_TestingStrategy.md#transfer-of-checks)
+- <a id="what-does-it-mean-checked"></a>[What does it mean checked](ATF_TestingStrategy.md#what-does-it-mean-checked)
+- <a id="results-on-versions"></a>[Results on versions](ATF_TestingStrategy.md#results-on-versions)
+- <a id="shared-presentation-and-test-ownership"></a>[Shared presentation and test ownership](ATF_TestingStrategy.md#shared-presentation-and-test-ownership)
