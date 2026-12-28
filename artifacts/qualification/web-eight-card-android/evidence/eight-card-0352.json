@@ -1,0 +1,318 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SCOPED",
+  "criterion": "WEB-16 eight-card manual bidding and play on one standard Android",
+  "sourceCommit": "98fd53fb0720b6f38aeb13dac315c3db85d20e45",
+  "compiledAt": "39f507f2d4a76d1da5e1eb80663d71de73c158ce",
+  "profile": {
+    "api": 28,
+    "densityDpi": 440,
+    "textScale": 1,
+    "orientation": "portrait",
+    "physicalWidth": 1080,
+    "physicalHeight": 1920,
+    "emulatorBootId": "7f77ed14-657a-4a30-ab84-749ae8c410a2"
+  },
+  "inputs": {
+    "hand": 11,
+    "players": 4,
+    "legalBiddingCheckpointSha256": "4ee6a8332ab797172f168e8dbac1c638b00f07d953f45e2e72ac3374e5f41dfb",
+    "oracleSha256": "25a1d75eaa3ebde1c26b4d531d9dda6e021b34fa8e3700b343de8c27c9714520",
+    "priorReceiptSha256": "636398dc4997cdab76978fd75ff0eefcfdabe41fb24acfbb4ff0428c71b52b5c"
+  },
+  "apk": {
+    "version": "0.35.2",
+    "sha256": "ed33496838e7656e2310c58ad29885573a51dd0baf752a04ef378166dd9e8dca",
+    "probeSha256": "4ca7108260817ec1e05782387c893ec6edef7e3cd8d55176ee137882cc64ebe5"
+  },
+  "chrome": {
+    "version": "Chrome/101.0.4951.61",
+    "packageSha256": "619decf444afdd20804deff95c60af8928e1ce0c62523ca04bd2a76756958a7f",
+    "cssSha256": "ac4b00bbc9935fd84c2788952c2c8a6eeb5136bca6e7ed18ee143a10a45fe2f4",
+    "transport": "Chrome DevTools HTTP forwarding to local JVM"
+  },
+  "sharedJar": {
+    "file": "json-20240205.jar",
+    "sha256": "e89df61466f0807f8a86db0e8805a837e59462c8ca47c67786e432133c490aca"
+  },
+  "commands": {
+    "seat": 0,
+    "manualBid": 0,
+    "playedCard": "7♣",
+    "action": "card:CLUBS:7",
+    "visibleHandCounts": [
+      8,
+      8,
+      7
+    ]
+  },
+  "paired": {
+    "en": {
+      "bidding": {
+        "cards": 8,
+        "native": {
+          "viewportPx": [
+            56,
+            351,
+            1024,
+            1463
+          ],
+          "fanPx": [
+            55,
+            1463,
+            1025,
+            1782
+          ],
+          "pngSha256": "53f0b4047529df8c141b5323af1c1f807cf3b81b0122bb1501050d75dafc5e67",
+          "xmlSha256": "e7f7880c8f6eb2eef0ffe37a6340006804448b5335440a8c2bc0882cb3942007",
+          "bracketMs": 3780
+        },
+        "chrome": {
+          "viewportCss": {
+            "width": 393.0909118652344,
+            "height": 571.272705078125,
+            "scale": 1,
+            "dpr": 2.75
+          },
+          "fanCss": {
+            "x": 20.045455932617188,
+            "y": 453.2727355957031,
+            "width": 353,
+            "height": 116,
+            "top": 453.2727355957031,
+            "right": 373.0454559326172,
+            "bottom": 569.2727355957031,
+            "left": 20.045455932617188
+          },
+          "pngSha256": "fda31d6a5cbde6fbecb828ced6a6dca803987b38e7c00f339cb1ca03b536c782",
+          "xmlSha256": "6ea7dd33b88f12fe751f21a8de0c852306ce30f66415193403e3600be8e2be00"
+        },
+        "oracleStateSha256": "4ee6a8332ab797172f168e8dbac1c638b00f07d953f45e2e72ac3374e5f41dfb",
+        "matchedState": true
+      },
+      "playing": {
+        "cards": 8,
+        "native": {
+          "viewportPx": [
+            56,
+            351,
+            1024,
+            1463
+          ],
+          "fanPx": [
+            55,
+            1463,
+            1025,
+            1782
+          ],
+          "pngSha256": "6a9628820432fde4e248c81bee9b9b33eed970a611a0298d2379b58f717e7b05",
+          "xmlSha256": "77fc6cb04eac30205d7e550adbde5e61d85abdc8b4a3ac26c27256240079ea02",
+          "bracketMs": 206
+        },
+        "chrome": {
+          "viewportCss": {
+            "width": 393.0909118652344,
+            "height": 571.272705078125,
+            "scale": 1,
+            "dpr": 2.75
+          },
+          "fanCss": {
+            "x": 20.045455932617188,
+            "y": 453.2727355957031,
+            "width": 353,
+            "height": 116,
+            "top": 453.2727355957031,
+            "right": 373.0454559326172,
+            "bottom": 569.2727355957031,
+            "left": 20.045455932617188
+          },
+          "pngSha256": "2c686b39f2269467322074257954b7651b93af67790cc6dcfca687640e874a72",
+          "xmlSha256": "2631237cdf13d410a2fffb5ee1cc45eaa55a3015dda05cb9605b7c3a4a0a3cbb"
+        },
+        "oracleStateSha256": "2fd700f989667f3a0cb3c681cdf21d9161e425c6f137c736a1e808abc73e108d",
+        "matchedState": true
+      },
+      "played": {
+        "cards": 7,
+        "native": {
+          "viewportPx": [
+            56,
+            351,
+            1024,
+            1463
+          ],
+          "fanPx": [
+            55,
+            1463,
+            1025,
+            1782
+          ],
+          "pngSha256": "fd78f12dd1292503bddd0a073f8f351ed5f9fb0dda148e61dcaa011b472a03ea",
+          "xmlSha256": "e08288f4fc66afad60e592686c483f41aa28c1e6b0d6b0481be4251607f573ba",
+          "bracketMs": 198
+        },
+        "chrome": {
+          "viewportCss": {
+            "width": 393.0909118652344,
+            "height": 571.272705078125,
+            "scale": 1,
+            "dpr": 2.75
+          },
+          "fanCss": {
+            "x": 20.045455932617188,
+            "y": 453.2727355957031,
+            "width": 353,
+            "height": 116,
+            "top": 453.2727355957031,
+            "right": 373.0454559326172,
+            "bottom": 569.2727355957031,
+            "left": 20.045455932617188
+          },
+          "pngSha256": "ef799cb353b98ae4c4858e62d4b57fd8afc621f5075ca532b3a30d9a71eb8b5c",
+          "xmlSha256": "9f2e817fda27a83868eaa128e0d2ef859157a92506c199bb5a6ac5dc188b6856"
+        },
+        "oracleStateSha256": "34d62c55284a3f2ddebbac0dc98be44bf5c0e4718b2c910522ddeeb3ff25f5fe",
+        "matchedState": true
+      }
+    },
+    "ro": {
+      "bidding": {
+        "cards": 8,
+        "native": {
+          "viewportPx": [
+            56,
+            351,
+            1024,
+            1463
+          ],
+          "fanPx": [
+            55,
+            1463,
+            1025,
+            1782
+          ],
+          "pngSha256": "b3967b4226e77ec56704b9b24a2537914f78483746331c4ca729113eeb48f521",
+          "xmlSha256": "5fa1ecd13a1a41648d8048d598b3dc95a9f31565d23e0bcf7748f7c67e0ece1f",
+          "bracketMs": 2221
+        },
+        "chrome": {
+          "viewportCss": {
+            "width": 393.0909118652344,
+            "height": 571.272705078125,
+            "scale": 1,
+            "dpr": 2.75
+          },
+          "fanCss": {
+            "x": 20.045455932617188,
+            "y": 453.2727355957031,
+            "width": 353,
+            "height": 116,
+            "top": 453.2727355957031,
+            "right": 373.0454559326172,
+            "bottom": 569.2727355957031,
+            "left": 20.045455932617188
+          },
+          "pngSha256": "1b2190741dc6c1a9cb91eb76e01a867c3ac2b917d1955ea4e1bd0bb839cb4638",
+          "xmlSha256": "3e7d3fe1f6015f4a0c40e9a5fa687d1fc09afdd0b83a9519687f96892a9e5490"
+        },
+        "oracleStateSha256": "4ee6a8332ab797172f168e8dbac1c638b00f07d953f45e2e72ac3374e5f41dfb",
+        "matchedState": true
+      },
+      "playing": {
+        "cards": 8,
+        "native": {
+          "viewportPx": [
+            56,
+            351,
+            1024,
+            1463
+          ],
+          "fanPx": [
+            55,
+            1463,
+            1025,
+            1782
+          ],
+          "pngSha256": "3ed6d69ebe661ef47bdbc94441f8e315d07f7a94c1509c31fa8c2ae98698ea04",
+          "xmlSha256": "db9cef83f12eeac44c3f6c1788399ec885348443bf6b4a5e582e0dc1a90e4313",
+          "bracketMs": 323
+        },
+        "chrome": {
+          "viewportCss": {
+            "width": 393.0909118652344,
+            "height": 571.272705078125,
+            "scale": 1,
+            "dpr": 2.75
+          },
+          "fanCss": {
+            "x": 20.045455932617188,
+            "y": 453.2727355957031,
+            "width": 353,
+            "height": 116,
+            "top": 453.2727355957031,
+            "right": 373.0454559326172,
+            "bottom": 569.2727355957031,
+            "left": 20.045455932617188
+          },
+          "pngSha256": "32a1ce834b6f3c9c33771511acf79a6009b349bdce2dd27dab36635fad1e5b9b",
+          "xmlSha256": "278516f29966320dc9a1815a90ad59c013640b9db298b149c77a68a4c2de77ae"
+        },
+        "oracleStateSha256": "2fd700f989667f3a0cb3c681cdf21d9161e425c6f137c736a1e808abc73e108d",
+        "matchedState": true
+      },
+      "played": {
+        "cards": 7,
+        "native": {
+          "viewportPx": [
+            56,
+            351,
+            1024,
+            1463
+          ],
+          "fanPx": [
+            55,
+            1463,
+            1025,
+            1782
+          ],
+          "pngSha256": "d279600b4844be2797309d13d30e99b60e580ddf7152c3d8a5ede74770b3fc78",
+          "xmlSha256": "6e242275c91da44299139ef91f0b56b23b16f53ee38fdf9ee575aa0b15ac16fe",
+          "bracketMs": 225
+        },
+        "chrome": {
+          "viewportCss": {
+            "width": 393.0909118652344,
+            "height": 571.272705078125,
+            "scale": 1,
+            "dpr": 2.75
+          },
+          "fanCss": {
+            "x": 20.045455932617188,
+            "y": 453.2727355957031,
+            "width": 353,
+            "height": 116,
+            "top": 453.2727355957031,
+            "right": 373.0454559326172,
+            "bottom": 569.2727355957031,
+            "left": 20.045455932617188
+          },
+          "pngSha256": "3e8e6c4354ad1fd8d521bd2cfbac992ccdc4870e4f54a632050328082c2f396f",
+          "xmlSha256": "218fdb4bd68c120703ea574ddf47f188eced6948c25f63f5e8ff047cabc0872c"
+        },
+        "oracleStateSha256": "34d62c55284a3f2ddebbac0dc98be44bf5c0e4718b2c910522ddeeb3ff25f5fe",
+        "matchedState": true
+      }
+    }
+  },
+  "cleanup": {
+    "ownerRestored": true,
+    "deviceLeaseReleased": true,
+    "sha256": "0eda6f99b13adaca1188904ad8436b1406f041723c00247067d3a1da680a1c13"
+  },
+  "report": {
+    "file": "extent-browser.html",
+    "bytes": 5344527,
+    "sha256": "5564c6eb8d95386139b96719226050913fa71b6b13d06f94da4005d676b577f3",
+    "originalInlinePngs": 12
+  }
+}

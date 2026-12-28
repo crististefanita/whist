@@ -17,3 +17,17 @@ The useful viewport was 392.73 × 626.18 dp in the APK and 393.09 × 571.27 CSS 
 
 - [Qualification receipt](evidence/qualification.json)
 - [Browser presentation](../../../docs/platform/ATF_BrowserPresentation.md)
+
+<a id="eight-card-0352-retest"></a>
+
+## Repeat on Whist 0.35.2
+
+The signed APK and Chrome 101 opened the same four-seat checkpoint on one standard Android. In EN and RO, the eight cards were visible during bidding and play.
+
+| Step | Result in both clients |
+| --- | --- |
+| Open hand 11 | The clients restored the same eight cards and score history. |
+| Submit bid 0 | Seat zero recorded the bid and kept the eight-card hand. |
+| Play 7♣ | The card was played once. The next human turn showed seven cards and the same game state. |
+
+- [Retest receipt](evidence/eight-card-0352.json) identifies the APK, browser, JAR and original PNG and XML captures. The audit retains all 12 original captures inline in Extent.
