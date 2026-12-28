@@ -85,6 +85,11 @@ class EvidenceSelectionComponentTest {
 
         Files.writeString(root.resolve(rows.get(0).path("file").asText()), "changed capture");
         assertThrows(IllegalArgumentException.class, () -> LearningRunReport.load(root, manifestPath), "Changed source bytes are refused before composition");
+        Path refusedReport = root.resolve("refused-changed-source.html");
+        var changed = assertThrows(IllegalArgumentException.class, () -> LearningRunReport.publish(refusedReport, selection));
+        assertEquals("Changed or repeated source invocation", changed.getMessage());
+        assertFalse(Files.exists(refusedReport), "A changed source cannot leave a partial report");
+        inputs.add("Changed source refusal", "Manifest loading and publication from the admitted selection both refuse the changed receipt; no new HTML was written.");
         var duplicate = new ArrayList<>(loaded);duplicate.add(loaded.get(0));
         assertThrows(IllegalArgumentException.class, () -> EvidenceSelection.choose(duplicate, selection.policy()), "Duplicate captures cannot inflate the denominator");
     }

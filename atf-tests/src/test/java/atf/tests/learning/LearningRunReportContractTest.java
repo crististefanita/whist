@@ -16,7 +16,6 @@ import com.fasterxml.jackson.databind.node.*;
 import java.nio.file.*;
 import java.util.*;
 import org.jsoup.Jsoup;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.TestInfo;
@@ -75,14 +74,6 @@ class LearningRunReportContractTest {
             3))));longJson.set("actual",longJson.path("expected").deepCopy());longJson.put("passed",true);
         Path file=folder.resolve("structured.json");byte[] bytes=JSON.writeValueAsBytes(receipt);Files.write(file,bytes);var inputs=List.of(new LearningRunReport.Input(file,receipt,LearningRunReport.hash(bytes)));Path
             html=folder.resolve("structured.html");LearningRunReport.publish(html,inputs,FIXTURE_REPORT);AuditedAssertions.assertEquals(5,LearningReportHtmlAudit.verify(html,inputs));
-    }
-
-    @Test @DisplayName("Changed closed source is refused during report publication")
-    void zeroDetailContradictoryPassAndChangedClosedSourceAreRefused() throws Exception {
-        var source = input("immutable", "PASS");
-        Files.writeString(source.source(), "{}");
-        AuditedAssertions.assertThrows(IllegalArgumentException.class,
-                () -> LearningRunReport.publish(folder.resolve("changed.html"), List.of(source), FIXTURE_REPORT));
     }
 
     @ParameterizedTest @EnumSource(EvidencePolicy.DetailLevel.class)

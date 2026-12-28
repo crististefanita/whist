@@ -8,6 +8,7 @@ import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.JsonNodeFactory;
 import org.junit.jupiter.api.Test;
 
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.util.List;
 
@@ -23,6 +24,11 @@ public class LearningReceiptAdmissionUnitTest {
         var pass = fixture("nominal", "PASS");
         ((ArrayNode) pass.path("checkpoints")).removeAll();
         assertThrows(IllegalArgumentException.class, () -> LearningRunReport.validate(pass));
+
+        var unevaluated = fixture("unevaluated", "PASS");
+        ((ArrayNode) unevaluated.path("checkpoints").get(0).path("comparisons")).removeAll();
+        assertEquals("Contradictory captured PASS", assertThrows(IllegalArgumentException.class,
+                () -> LearningRunReport.validate(unevaluated)).getMessage());
 
         var contradiction = fixture("contradiction", "FAIL");
         contradiction.put("status", "PASS");
@@ -96,6 +102,19 @@ public class LearningReceiptAdmissionUnitTest {
         var refusal = assertThrows(IllegalArgumentException.class,
                 () -> LearningRunReport.requireBody(exactBody + "b", settings));
         assertTrue(refusal.getMessage().startsWith("INCOMPLETE: required evidence exceeds configured body budget"));
+    }
+
+    @Test void publicationRequiresTheCapturedSourceBytes() {
+        String original = "{\"captured\":41}\n";
+        byte[] source = original.getBytes(StandardCharsets.UTF_8);
+        String digest = "1d22f5b5e64ee8fc2431d4d59f0e365caea478b43fc309a2236beeca183f84ac";
+
+        assertDoesNotThrow(() -> LearningRunReport.verifyPublicationSource(source, digest));
+        for (String changed : List.of(original.replace("41", "42"), original.stripTrailing())) {
+            var refusal = assertThrows(IllegalArgumentException.class, () ->
+                    LearningRunReport.verifyPublicationSource(changed.getBytes(StandardCharsets.UTF_8), digest));
+            assertEquals("Changed or repeated source invocation", refusal.getMessage());
+        }
     }
 
     private static LearningRunReport.Input input(String id, String status) {
