@@ -3,36 +3,52 @@ package atf.tests.reporting.acceptance.heap;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import javax.swing.text.MutableAttributeSet;
-import javax.swing.text.html.HTML;
-import javax.swing.text.html.HTMLEditorKit;
-import javax.swing.text.html.parser.ParserDelegator;
+import org.jsoup.nodes.Element;
+import org.jsoup.parser.Parser;
+import org.jsoup.parser.StreamParser;
 
-/** Streams original PRE text; part boundaries cannot hide a dropped suffix or owner. */
-final class CapturedTextProbe extends HTMLEditorKit.ParserCallback {
-    private final int population, characters;
-    private int pre, matched;
-    private String tail="";
-    private CapturedTextProbe(int population,int characters){this.population=population;this.characters=characters;}
+/** Checks exact authored values in PRE text, including values split between disclosures. */
+final class CapturedTextProbe {
+    private final int population;
+    private final String body;
+    private int matched;
+    private String expected;
+    private String tail = "";
 
-    static void verify(Path report,int population,int characters) throws IOException {
-        var probe=new CapturedTextProbe(population,characters);
-        try(var reader=Files.newBufferedReader(report)){new ParserDelegator().parse(reader,probe,true);}
-        if(probe.matched!=population)throw new IOException("FULL_VALUE_PARITY: "+probe.matched+" / "+population);
+    private CapturedTextProbe(int population, int characters) {
+        this.population = population;
+        this.body = "x".repeat(characters);
+        this.expected = value(0);
     }
 
-    @Override public void handleStartTag(HTML.Tag tag,MutableAttributeSet attributes,int position){if(tag==HTML.Tag.PRE)pre++;}
-
-    @Override public void handleEndTag(HTML.Tag tag,int position){if(tag==HTML.Tag.PRE)pre--;}
-
-    @Override public void handleText(char[] text,int position){
-        if(pre<1||matched==population)return;
-        String window=tail+new String(text);int start=0;
-        while(matched<population){
-            String expected="owner="+matched+"; value="+"x".repeat(characters)+"; final="+matched+";";
-            int found=window.indexOf(expected,start);if(found<0)break;
-            start=found+expected.length();matched++;
+    static void verify(Path report, int population, int characters) throws IOException {
+        var probe = new CapturedTextProbe(population, characters);
+        try (var reader = Files.newBufferedReader(report); var parser = new StreamParser(Parser.htmlParser())) {
+            parser.parse(reader, "");
+            Element pre;
+            while (probe.matched < population && (pre = parser.selectNext("pre")) != null) {
+                probe.accept(pre.wholeText());
+                pre.remove();
+            }
         }
-        int retained=characters+100;tail=window.substring(Math.max(start,window.length()-retained));
+        if (probe.matched != population) throw new IOException("FULL_VALUE_PARITY: " + probe.matched + " / " + population);
+    }
+
+    private void accept(String text) {
+        String window = tail + text;
+        int start = 0;
+        while (matched < population) {
+            int found = window.indexOf(expected, start);
+            if (found < 0) break;
+            start = found + expected.length();
+            if (++matched == population) return;
+            expected = value(matched);
+        }
+        // Only a prefix of the next value may continue in another PRE block.
+        tail = window.substring(Math.max(start, window.length() - expected.length() + 1));
+    }
+
+    private String value(int owner) {
+        return "owner=" + owner + "; value=" + body + "; final=" + owner + ";";
     }
 }
