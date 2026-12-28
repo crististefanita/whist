@@ -421,7 +421,7 @@ try {
 
 #### Browser download qualification
 
-The checks on 22 December 2026 covered the published APK and SHA-256 file. [Whist 0.34.0 release](https://github.com/crististefanita/whist/releases/tag/v0.34.0)
+The checks on 22 December 2026 covered the published APK and SHA-256 file. [Archived Whist 0.34.0 dossier](https://github.com/crististefanita/whist/blob/f509e3cd72d2aeffb8bec43df4c08250e22d6594/artifacts/0.34.0/README.md)
 
 | Route | Observed result |
 |---|---|

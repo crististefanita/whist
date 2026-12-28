@@ -10,8 +10,8 @@ The consumer owns test selection, game semantics and publication inputs. Reporti
 |---|---|---|
 | Current Android release | [Release catalog](../../../artifacts/README.md) · [Current version](../../../artifacts/index.json) | Start with the active version's report index. The APK digest, component receipts and native Android profiles identify the qualified scope. |
 | Web publication and rendering | [Web dossier](../../../artifacts/WEB/README.md) · [Report inventory](../../../artifacts/WEB/index.json) | The publication receipt identifies the deployed build. Each report identifies its own validator revision, runtime and viewport. |
-| Latest recorded Pages deployment | [Pages action #110](https://github.com/crististefanita/whist/actions/runs/48184274016) | Records the deployed bundle and its packaging checks on the workflow commit. Open the Web dossier for the original browser journeys. |
-| APK and Web parity on one Android device | [Web dossier limits](../../../artifacts/WEB/README.md) | The open comparison is tracked separately from desktop browser emulation, portable component checks and signed APK flows. |
+| Recorded Pages packaging | [Pages action #110](https://github.com/crististefanita/whist/actions/runs/48184274016) | Build and packaging checks for that deployment. |
+| APK and Web parity on one Android device | [Open comparison criteria](../../feedback/ATF_Platform.md#qualification-on-the-same-device) | Tracks acceptance on a shared Android device. |
 
 ## Publication flow
 
@@ -40,7 +40,7 @@ LIB -->|produces| HTML["Standalone HTML"]
 - Original Android captures are embedded as Base64 PNG and belong to their producing checkpoint.
 - Components, simulated games, resumption and Android actions have distinct types and scopes.
 - Republishing retains original execution identity; a missing captured interval remains explicit.
-- Their results and references are published in the configured external repository.
+- Publish execution results and receipts to the configured evidence repository.
 
 ## Configuration and responsibilities
 
@@ -51,8 +51,6 @@ LIB -->|produces| HTML["Standalone HTML"]
 | Original execution and republishing | [Time measurement](ATF_PhaseTiming.md) |
 | Recording and purpose-specific acceptance | [Result handoff](ATF_Handoff.md) |
 | Integrity and access to content | [Publication audit](ATF_Audit.md) |
-
-[Presentation policy](ATF_Presentation.md) defines the volume and selection of input data. [Android contract](ATF_Android.md) defines action–observation–comparison relationships, and [result handoff](ATF_Handoff.md) defines atomic publication.
 
 Input defects are corrected by the consumer; generic library requirements go through [feedback](../../feedback/README.md). Read binary identity from configured delivery provenance rather than copying versions or run results into this guide.
 
