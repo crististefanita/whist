@@ -34,11 +34,10 @@ Runnerul colecțiilor deține pregătirea izolată a surselor, admiterea depende
 | Valori din memorie, text tipizat, entități, ordinea fragmentelor și reguli de selecție | Unitar | Păstrează fiecare caz JUnit pozitiv și negativ. |
 | Fișiere, randare efectivă, procese, publicare sau Android | Componentă | Păstrează observațiile care permit auditarea contractului exercitat. |
 
-- [Poarta de raportare](../../../atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java) execută 48 de cazuri unitare și înregistrează identitățile JUnit într-o singură invocare de componentă.
+- [Poarta de raportare](../../../atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java) execută 49 de cazuri unitare și înregistrează identitățile JUnit într-o singură invocare de componentă.
 - Codecul de timp Android respinge în memorie câmpurile lipsă și identificatorii de flux, fază sau poziție care nu corespund. Extent și rendererul HTML de rezervă redau intervalele originale și resping prin publicatorul real o fază străină.
-- [Calificarea integrității capturii](../../../artifacts/qualification/reporting-capture-integrity-unit-shift.json) a trecut 53/53 pe referință și 52/52 după mutare. Testul unitar verifică dacă sursa publicată corespunde amprentei admise. Componenta compune opt recipise reale și respinge o recipisă modificată la încărcare și la publicare.
 - [Verificarea raportului autonom](../../../artifacts/qualification/reporting-standalone-references-unit-shift.json) ia metadatele de audit din HTML-ul deja verificat și respinge referințele externe la citirea fișierului.
-- Testele unitare verifică gruparea câmpurilor obligatorii și relația cu bugetul opțional. Raportul Extent păstrează ordinea rândurilor și ultima valoare integrală.
+- [Calificarea bugetului opțional comun](../../../artifacts/qualification/reporting-optional-budget-unit-shift.json) a trecut 52/52 pe referință și 51/51 după mutare. Testele unitare verifică rezervarea bugetului, refuzurile și contabilizarea contextului capturat. Componenta Extent păstrează inventarul publicat, omiterea notei care depășește bugetul, ordinea câmpurilor obligatorii și ultima valoare integrală.
 - Compară HTML-ul canonic și recipisele execuției conform [contractului de retenție](../../platform/ATF_ReleaseRetention.md). Păstrează capturile Android lângă scenarii și verifică exact mutațiile rapoartelor sintetice.
 
 <details>
@@ -59,6 +58,7 @@ Runnerul colecțiilor deține pregătirea izolată a surselor, admiterea depende
 | [Selecția FULL a dovezilor](../../../artifacts/qualification/reporting-full-selection-unit-shift.json) | 24.266 B | 24.197 B |
 | [Numărul invocărilor din manifest](../../../artifacts/qualification/reporting-manifest-denominator-unit-shift.json) | 15.762 B | 17.163 B |
 | [Limita corpului obligatoriu al dovezii](../../../artifacts/qualification/reporting-body-budget-unit-shift.json) | 14.734 B | 15.376 B |
+| [Bugetul opțional comun](../../../artifacts/qualification/reporting-optional-budget-unit-shift.json) | 13.000 B | 13.641 B |
 | [Amprenta capturii](../../../artifacts/qualification/reporting-capture-integrity-unit-shift.json) | 13.156 B | 12.822 B |
 
 În fiecare comparație, raportul HTML canonic s-a restaurat octet cu octet. [Valorile raportului](../../../artifacts/qualification/reporting-unit-shift.json) · [Admiterea recipiselor și profilurile de memorie](../../../artifacts/qualification/reporting-admission-unit-shift.json)
@@ -74,6 +74,8 @@ Runnerul colecțiilor deține pregătirea izolată a surselor, admiterea depende
 [Calificarea manifestului de captură](../../../artifacts/qualification/reporting-manifest-denominator-unit-shift.json) a trecut 55/55 pe referință și 54/54 după mutare. Testele unitare verifică numărul invocărilor în manifestele curente și vechi. Componenta citește recipise reale, verifică raportul complet și respinge o recipisă lipsă sau modificată.
 
 [Calificarea bugetului pentru corpul dovezii](../../../artifacts/qualification/reporting-body-budget-unit-shift.json) a trecut 54/54 pe referință și 53/53 după mutare. Testul unitar verifică limita exactă a bugetului. Componenta verifică HTML-ul din recipise reale și refuză publicarea dacă dovezile obligatorii depășesc limita.
+
+[Calificarea integrității capturii](../../../artifacts/qualification/reporting-capture-integrity-unit-shift.json) a trecut 53/53 pe referință și 52/52 după mutare. Testul unitar verifică dacă sursa publicată corespunde amprentei admise. Componenta compune opt recipise reale și respinge o recipisă modificată la încărcare și la publicare.
 
 </details>
 
