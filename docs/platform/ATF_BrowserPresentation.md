@@ -182,7 +182,7 @@ node .\atf-ui-browser\pages\verify-card-adapter.mjs $Site $AdapterEvidence
 | Componentă | Verifică reviziile, refuzurile, geometria, profilul și decontarea prin contractul HTTP sau motorul Pages, cu stocare și temporizare controlate. |
 | UI Web | Verifică în Chromium indicele `10` și accesul la ultima carte într-o mână de 17 cărți, inclusiv cu text la 200%. Verifică și licitarea de la tastatură, atingerea respinsă, AutoGame și profilul după reîncărcare. Scrie `browser-ui-checks.json` și capturile în directorul rulării. |
 | UI desktop | Verifică în Chrome și Edge, cu zoom de browser 100% și 125%, cadrul la 1280 × 720, 1920 × 1080 și într-o fereastră îngustă. Măsoară viewportul util și poziția cadrului. Confirmă focusul vizibil și parcursul profil, licitare și carte legală de la tastatură. |
-| Comparație pe Android | Compară APK și Chrome la același viewport, la licitare și joc. Verifică în RO și EN pozițiile antetului și ale atuului din carte, din simbol și fără atu, inclusiv la text mărit. Înregistrează viewportul, densitatea și SHA-ul APK-ului în `paired-android.json`. |
+| Comparație pe Android | Compară APK și Chrome la același viewport, la licitare și joc. Verifică în RO și EN pozițiile antetului și ale atuului din carte, din simbol și fără atu, inclusiv la text mărit. Înregistrează viewportul, densitatea și SHA-ul APK-ului în recipisa pereche. |
 | Raportare | Extent citește rezultatele fiecărui nivel și atașează capturile PNG inline. |
 
 Chenarul de atu încarcă local un subset Noto Sans Symbols 2 cu cele patru simboluri de suită. [Licența OFL](../../atf-ui-browser/src/main/web/card-suits-OFL.txt)
@@ -195,8 +195,8 @@ Chenarul de atu încarcă local un subset Noto Sans Symbols 2 cu cele patru simb
 |---|---|
 | Verificarea intrărilor | Înregistrează APK-ul semnat și hash-ul manifestului. Admite dovezile arhivate pentru APK și browser în limitele lor originale. [Catalogul artefactelor](../../artifacts/README.md) · [Dosarul Web](../../artifacts/WEB/README.md) |
 | Admiterea dispozitivului | Confirmă ruta serverului de la runner, serialul așteptat în starea `device`, pornirea completă și nivelul API cerut de scenariu. Consemnează profilul de afișaj și folosește același utilizator temporar pentru ambii clienți. [Preflight Android](../../scripts/check-android-release-device.ps1) |
-| Compararea traseelor rămase | Încarcă același checkpoint legal în ambii clienți. Refolosește rolurile ordonate pentru licitație, joc, scor și revenirea controlului. Măsoară viewportul real și textul mărit în RO și EN. [Planul sanity](../../config/table-sanity-plan.json) · [Checkpointuri de test](../../whist-lab-app/ios-bridge/src/test/resources/android-ios-parity.json) |
-| Publicarea observației pereche | Înregistrează același hash pentru checkpoint, același dispozitiv și același profil de afișaj pentru ambele părți. Păstrează hash-ul APK-ului, versiunea Chrome, limba, scara textului, comparațiile ordonate și capturile originale în `paired-android.json` și Extent. [Publicator](../../atf-ui-browser/tests/Publish-BrowserExtent.ps1) |
+| Compararea traseelor rămase | Încarcă același checkpoint legal în ambii clienți. Refolosește rolurile ordonate pentru licitație, joc, scor și revenirea controlului. Consemnează viewportul măsurat și scara aleasă a textului în RO și EN. [Planul sanity](../../config/table-sanity-plan.json) |
+| Publicarea observației pereche | Înregistrează același hash pentru checkpoint, același dispozitiv și același profil de afișaj pentru ambele părți. Leagă hash-ul APK-ului, versiunea Chrome, limba, scara textului, comparațiile ordonate și capturile originale de recipisa pereche și de raportul Extent. [Publicator](../../atf-ui-browser/tests/Publish-BrowserExtent.ps1) |
 
 [Matricea afișajului](../testing/reporting/ATF_Display.md) definește profilurile și normalizarea. [Contractul sanity pereche](../testing/components/ATF_TableContinuity.md#rolurile-sanity-pereche) definește rolurile ordonate și bugetele capturilor.
 
@@ -204,6 +204,8 @@ Chenarul de atu încarcă local un subset Noto Sans Symbols 2 cu cele patru simb
 - Calificarea Android la profil standard compară APK-ul semnat și Chrome pe același emulator. Acoperă limitele meniului principal și ale configurării, checkpointul de opt cărți și acțiunile manuale în EN și RO. [Dovezi Android pentru opt cărți](../../artifacts/qualification/web-eight-card-android/README.md)
 - Proba pereche a folosit checkpointuri legale distincte pentru ultima levată și istoricul ajustat. A observat mișcarea celor patru cărți înaintea scorului și a verificat semnul marcajelor de serie după redeschidere. [Ultima levată și istoricul ajustat în pereche](../../artifacts/qualification/web-paired-play-history/README.md)
 - Reconcilierea perechii Android arhivate consemnează cele patru fețe în mișcare și scorul în ambele limbi, cu limitele APK în dp și Chrome în pixeli CSS. Publicatorul citește versiunea din POM și păstrează capturile originale inline în Extent. [Diagnostice pe Android standard](../../artifacts/qualification/web-android-normal-diagnostics/README.md)
+
+[Verificarea istoricului și dovezile pe dispozitiv](../game/ATF_ScoreHistory.md#score-history-verification) consemnează derularea pe profilul compact și scorul ajustat.
 
 ### Spațiul etichetei de acțiune
 

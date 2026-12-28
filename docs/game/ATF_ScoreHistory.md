@@ -61,6 +61,8 @@ flowchart LR
 | Înălțime și derulare | [HistoryViewport](../../whist-lab-app/app/src/main/java/ro/whistlab/app/score/layout/HistoryViewport.java) scade din înălțimea utilă antetele și legenda măsurată pe rânduri. Legenda rămâne în afara derulării orizontale. Antetele și rândurile se deplasează împreună orizontal. Dacă nu încape un rând, [containerul](../../whist-lab-app/app/src/main/java/ro/whistlab/app/score/layout/HistoryContentScroll.java) permite derularea verticală a întregului dialog și poate reveni la antete fixe după redimensionare. |
 | Marcaje lizibile | [Tipografia](../../whist-lab-app/app/src/main/java/ro/whistlab/app/score/layout/HistoryTypography.java) păstrează textul scalabil. Minimele măsurate și derularea orizontală păstrează numele și cifrele complete. [Diagonala](../../whist-lab-app/app/src/main/java/ro/whistlab/app/score/layout/BidStrikeGeometry.java) își păstrează grosimea independent de text ori de serie. Dreptunghiul măsoară lățimea și înălțimea numărului complet și rămâne în celula sa. |
 
+<a id="score-history-verification"></a>
+
 ### Componente și probe grafice
 
 | Dovadă | Ce verifică |
@@ -75,6 +77,7 @@ flowchart LR
 | Patru locuri pe Whist 0.35.2 | La text normal, APK-ul a păstrat licitațiile și totalurile primei și ultimei mâini, rezultatele licitațiilor de zero și separatoarele de șase pixeli în ambele limbi și la ambele ajustări de serie. După redeschidere, ultima mână s-a încheiat o singură dată în fiecare probă. [Matricea istoricului nativ](../../artifacts/qualification/android-full-history-resume/README.md#four-seat-standard-history-matrix) |
 | Marcaje native pentru licitații și serii | APK-urile Whist semnate au redeschis mâna 10 la cinci locuri și mâna 11 la șase locuri, în engleză și română la text standard. Licitațiile de zero ratate și-au păstrat tăietura, cele îndeplinite au rămas fără marcaj, iar fiecare contur de serie a rămas în celula `P` corespunzătoare. [Cinci locuri în EN](../../artifacts/qualification/android-full-history-resume/README.md#five-seat-native-history-marks) · [Șase locuri în EN](../../artifacts/qualification/android-full-history-resume/README.md#six-seat-native-history-marks) · [Ambele configurații în RO](../../artifacts/qualification/android-full-history-resume/README.md#romanian-standard-history-marks) |
 | Istoricul comparat pe Android și Chrome | APK-ul semnat și Chrome pe Android au redeschis același istoric ajustat în română și engleză. Mâna 9 a păstrat toate cele patru marcaje de serie, iar rândurile vecine au rămas fără marcaje. [Dovezi pentru istoricul în pereche](../../artifacts/qualification/web-paired-play-history/README.md) |
+| Istoricul pe Android compact și Chrome | Gesturile tactile au ajuns la mâna 24 și au afișat ultimul total în Chrome. Valoarea a coincis cu APK-ul semnat și cu oracolul jocului în EN și RO. [Dovezi pentru istoricul compact](../../artifacts/qualification/web-compact-android/README.md) |
 | Observația Web arhivată | Dosarul public Web păstrează observațiile din browser de la publicarea inițială. Verificarea ulterioară în pereche are o recipisă proprie. [Dosarul Web](../../artifacts/WEB/README.md) |
 
 [Motorul](../../whist-lab-app/game-core/README.md) · [Persistența și interfața](../../whist-lab-app/app/src/main/java/ro/whistlab/app/README.md)
