@@ -1,0 +1,314 @@
+{
+  "schemaVersion": 1,
+  "kind": "NATIVE_ANDROID_COLLECTION_PORTRAIT_CONFIGURATION",
+  "status": "PASS_SCOPED",
+  "apk": {
+    "name": "WhistLab-0.35.2.apk",
+    "version": "0.35.2",
+    "sha256": "ed33496838e7656e2310c58ad29885573a51dd0baf752a04ef378166dd9e8dca",
+    "certificateSha256": "b80c45a9b52ef0c83dcb929ba4aeb8775c836e5e6d587324d7ec725c079fb4c3",
+    "sourceCommit": "bb91d89db01ca3b3e6708f496912703de0c53a11",
+    "catalogCommit": "6ac644359e484fc321d7956c7dea9b07d40e22c0"
+  },
+  "profile": {
+    "androidApi": 28,
+    "language": "EN",
+    "seats": 4,
+    "densityDpi": 440,
+    "fontScale": 1,
+    "orientation": "portrait",
+    "standardDisplay": "1080x1920",
+    "adjustedDisplay": "1080x1872"
+  },
+  "configuration": {
+    "action": "Android WindowManager physical-size override and reset at unchanged physical density",
+    "heightDp": [
+      626,
+      608,
+      626
+    ],
+    "displayHeight": [
+      1920,
+      1872,
+      1920
+    ],
+    "callbacksMatched": [
+      0,
+      1
+    ],
+    "continuedActivity": true,
+    "restoredPhysicalSize": true
+  },
+  "continuity": {
+    "genuineScoreDialogHeld": true,
+    "remainingVisibleMillis": 1185,
+    "oneScoreTransition": true,
+    "winnerSeat": 2,
+    "totals": [
+      5,
+      5,
+      -1,
+      5
+    ]
+  },
+  "raster": {
+    "originals": {
+      "standard-held": {
+        "object": "objects/e3889aeb8a56749645088568e666d027e41e0906aa81e86eca9299d2ace96e6b.png",
+        "bytes": 89327,
+        "sha256": "e3889aeb8a56749645088568e666d027e41e0906aa81e86eca9299d2ace96e6b",
+        "width": 1080,
+        "height": 1920
+      },
+      "shorter-held": {
+        "object": "objects/a0cbf4d3eb5593a852dae570bd9daed53da47b44b4313b27f2c58b606a57357a.png",
+        "bytes": 88728,
+        "sha256": "a0cbf4d3eb5593a852dae570bd9daed53da47b44b4313b27f2c58b606a57357a",
+        "width": 1080,
+        "height": 1872
+      },
+      "restored-held": {
+        "object": "objects/e3889aeb8a56749645088568e666d027e41e0906aa81e86eca9299d2ace96e6b.png",
+        "bytes": 89327,
+        "sha256": "e3889aeb8a56749645088568e666d027e41e0906aa81e86eca9299d2ace96e6b",
+        "width": 1080,
+        "height": 1920
+      },
+      "settled-score": {
+        "object": "objects/d639a3eb395ee245cbd98c76116aaf77d8feb46d7adcaa05307cef60c73e99da.png",
+        "bytes": 90294,
+        "sha256": "d639a3eb395ee245cbd98c76116aaf77d8feb46d7adcaa05307cef60c73e99da",
+        "width": 1080,
+        "height": 1920
+      }
+    },
+    "appWindowAccessibility": {
+      "standard-held": {
+        "object": "objects/b6d496191d151fca209a0e79d4c350fa73e63deef27d2c0849b001ba701b271b.xml",
+        "sha256": "b6d496191d151fca209a0e79d4c350fa73e63deef27d2c0849b001ba701b271b",
+        "bytes": 5983,
+        "windowId": 1226
+      },
+      "shorter-held": {
+        "object": "objects/6bd3bcab430e91bb07d20b11456b946d5d875892dd5a6020e16f2d0bc5735006.xml",
+        "sha256": "6bd3bcab430e91bb07d20b11456b946d5d875892dd5a6020e16f2d0bc5735006",
+        "bytes": 5976,
+        "windowId": 1226
+      },
+      "restored-held": {
+        "object": "objects/b6d496191d151fca209a0e79d4c350fa73e63deef27d2c0849b001ba701b271b.xml",
+        "sha256": "b6d496191d151fca209a0e79d4c350fa73e63deef27d2c0849b001ba701b271b",
+        "bytes": 5983,
+        "windowId": 1226
+      },
+      "settled-score": {
+        "object": "objects/bf877cde6ff79942bf35ff97207a8d389943c5464162692f23f9b8fa2446f205.xml",
+        "sha256": "bf877cde6ff79942bf35ff97207a8d389943c5464162692f23f9b8fa2446f205",
+        "bytes": 5856,
+        "windowId": 1224
+      }
+    },
+    "visibleCardCrops": {
+      "standard-held": [
+        {
+          "seat": 0,
+          "card": "8\n♣︎",
+          "box": {
+            "x": 471,
+            "y": 900,
+            "width": 138,
+            "height": 193
+          },
+          "rgbaSha256": "e8a5e9e9e697cbafb6d357a079c6465b73e262308133483ce5abc5dbf36a1ea6",
+          "opaque": 26634,
+          "lightFacePixels": 22946,
+          "contrastingIndexPixels": 608,
+          "distinctColors": 281
+        },
+        {
+          "seat": 1,
+          "card": "10\n♣︎",
+          "box": {
+            "x": 150,
+            "y": 798,
+            "width": 138,
+            "height": 193
+          },
+          "rgbaSha256": "6d12af9a019fc4086b65e046efef19a194eff44da690ecd1726bc8e4a0c972b5",
+          "opaque": 26634,
+          "lightFacePixels": 22612,
+          "contrastingIndexPixels": 787,
+          "distinctColors": 291
+        },
+        {
+          "seat": 2,
+          "card": "J\n♦︎",
+          "box": {
+            "x": 471,
+            "y": 696,
+            "width": 138,
+            "height": 193
+          },
+          "rgbaSha256": "afd9150553b1424ddab8991553b3e3164b98676f7c8eb3612ca8b956cf79dc4a",
+          "opaque": 26634,
+          "lightFacePixels": 24258,
+          "contrastingIndexPixels": 372,
+          "distinctColors": 241
+        },
+        {
+          "seat": 3,
+          "card": "J\n♠︎",
+          "box": {
+            "x": 793,
+            "y": 798,
+            "width": 138,
+            "height": 193
+          },
+          "rgbaSha256": "fa9141918d90f42ada17e43689051fb7a8960794e9a0356daa81466114d1fd76",
+          "opaque": 26634,
+          "lightFacePixels": 23707,
+          "contrastingIndexPixels": 407,
+          "distinctColors": 248
+        }
+      ],
+      "shorter-held": [
+        {
+          "seat": 0,
+          "card": "8\n♣︎",
+          "box": {
+            "x": 471,
+            "y": 875,
+            "width": 138,
+            "height": 193
+          },
+          "rgbaSha256": "e8a5e9e9e697cbafb6d357a079c6465b73e262308133483ce5abc5dbf36a1ea6",
+          "opaque": 26634,
+          "lightFacePixels": 22946,
+          "contrastingIndexPixels": 608,
+          "distinctColors": 281
+        },
+        {
+          "seat": 1,
+          "card": "10\n♣︎",
+          "box": {
+            "x": 150,
+            "y": 773,
+            "width": 138,
+            "height": 193
+          },
+          "rgbaSha256": "6d12af9a019fc4086b65e046efef19a194eff44da690ecd1726bc8e4a0c972b5",
+          "opaque": 26634,
+          "lightFacePixels": 22612,
+          "contrastingIndexPixels": 787,
+          "distinctColors": 291
+        },
+        {
+          "seat": 2,
+          "card": "J\n♦︎",
+          "box": {
+            "x": 471,
+            "y": 671,
+            "width": 138,
+            "height": 193
+          },
+          "rgbaSha256": "afd9150553b1424ddab8991553b3e3164b98676f7c8eb3612ca8b956cf79dc4a",
+          "opaque": 26634,
+          "lightFacePixels": 24258,
+          "contrastingIndexPixels": 372,
+          "distinctColors": 241
+        },
+        {
+          "seat": 3,
+          "card": "J\n♠︎",
+          "box": {
+            "x": 793,
+            "y": 773,
+            "width": 138,
+            "height": 193
+          },
+          "rgbaSha256": "fa9141918d90f42ada17e43689051fb7a8960794e9a0356daa81466114d1fd76",
+          "opaque": 26634,
+          "lightFacePixels": 23707,
+          "contrastingIndexPixels": 407,
+          "distinctColors": 248
+        }
+      ],
+      "restored-held": [
+        {
+          "seat": 0,
+          "card": "8\n♣︎",
+          "box": {
+            "x": 471,
+            "y": 900,
+            "width": 138,
+            "height": 193
+          },
+          "rgbaSha256": "e8a5e9e9e697cbafb6d357a079c6465b73e262308133483ce5abc5dbf36a1ea6",
+          "opaque": 26634,
+          "lightFacePixels": 22946,
+          "contrastingIndexPixels": 608,
+          "distinctColors": 281
+        },
+        {
+          "seat": 1,
+          "card": "10\n♣︎",
+          "box": {
+            "x": 150,
+            "y": 798,
+            "width": 138,
+            "height": 193
+          },
+          "rgbaSha256": "6d12af9a019fc4086b65e046efef19a194eff44da690ecd1726bc8e4a0c972b5",
+          "opaque": 26634,
+          "lightFacePixels": 22612,
+          "contrastingIndexPixels": 787,
+          "distinctColors": 291
+        },
+        {
+          "seat": 2,
+          "card": "J\n♦︎",
+          "box": {
+            "x": 471,
+            "y": 696,
+            "width": 138,
+            "height": 193
+          },
+          "rgbaSha256": "afd9150553b1424ddab8991553b3e3164b98676f7c8eb3612ca8b956cf79dc4a",
+          "opaque": 26634,
+          "lightFacePixels": 24258,
+          "contrastingIndexPixels": 372,
+          "distinctColors": 241
+        },
+        {
+          "seat": 3,
+          "card": "J\n♠︎",
+          "box": {
+            "x": 793,
+            "y": 798,
+            "width": 138,
+            "height": 193
+          },
+          "rgbaSha256": "fa9141918d90f42ada17e43689051fb7a8960794e9a0356daa81466114d1fd76",
+          "opaque": 26634,
+          "lightFacePixels": 23707,
+          "contrastingIndexPixels": 407,
+          "distinctColors": 248
+        }
+      ]
+    },
+    "beforeAndRestoredCardCropsByteIdentical": true,
+    "beforeAndRestoredWindowPngByteIdentical": true,
+    "method": "Native Android Window PixelCopy with independently decoded RGBA card crops and active-window XML. The current score dialog holds the completed trick while the portrait display is changed."
+  },
+  "evidence": {
+    "fixtureSha256": "61ad484aebc55af116343180ed6aee09abf21c31820f030fb9538e7caaf54b77",
+    "nativeRunSha256": "71d04640009607b1e85e753cf23475bfe02d2159d9abd9b163523496ea418bc3",
+    "instrumentationSha256": "170b3bb4e8a05b6d48f0f07965daadd5248acbbc30c064cbc9f5fae63be9f913",
+    "configurationRestoreSha256": "4f19da92e8c22382d10fe198fcdf89eabfe03f421bfbcbc09dd1f55801e2c23c",
+    "isolationCleanupSha256": "ae542dd336e0750f83e693b34c42e0c16792a8a326d99c20492af90725865cfb",
+    "probeSha256": "9b1bf93b01a51dc8707dae845b2048088847883a99d2f41640fdf6797233e53d",
+    "probeSourceSha256": "0be00514aac5f233e9fbc7b88043286a5d7cc491ae01b354c306a888da4b3c5a",
+    "retainedExternally": true
+  },
+  "scope": "One portrait height adjustment and reset on the identified API 28 emulator, English four-seat Whist, while the actual current-score dialog holds collection."
+}

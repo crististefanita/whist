@@ -10,7 +10,7 @@ Cazurile controlate la cinci locuri detașează masa înaintea primei desenări 
 
 - Colecția Gradle Display completă, rulată offline, a reconciliat 112 cazuri JUnit trecute cu un singur HTML de audit. Controlul a păstrat eliminarea ascultătorilor și a suprimat doar notificarea de refacere. Verificarea detașării a eșuat în acel caz.
 - Pe emulatorul Android API 28 în portret, instrumentarea a îndepărtat masa reală înainte de prima desenare. Intervalul de 1.500 ms s-a păstrat cu animațiile sistemului activate și dezactivate. Colectarea a pornit doar pe masa nouă, iar ecranul scorului a eliberat ascultătorii.
-- Suprapunerile sistemului și un cadru gol au limitat primele capturi de detașare la diagnostic. [Feedbackul Android](../../../docs/feedback/ATF_Android.md#calificarea-modificărilor-vizuale) urmărește verificarea rasterului la schimbări de configurație.
+- Suprapunerile sistemului și un cadru gol au limitat primele capturi de detașare la diagnostic. [Feedbackul Android](../../../docs/feedback/ATF_Android.md#calificarea-modificărilor-vizuale) urmărește criteriile deschise. [Proba nativă în portret](#native-portrait-configuration) documentează schimbarea de configurație.
 
 - [Recipisa de calificare](evidence/qualification.json)
 - [Contractul componentelor de afișaj](../../../docs/testing/components/ATF_DisplayComponents.md)
@@ -79,9 +79,32 @@ Toate probele au folosit APK-ul semnat Whist 0.35.2 pe același emulator Android
 
 - Intervalele VSync au depășit două perioade nominale ale afișajului în 3/3 rulări. În 1/3 rulări, intervalul maxim a ajuns la cel puțin valoarea inițială de 300,953 ms.
 - FrameMetrics a livrat toate notificările aferente cadrelor în mișcare. Capturile PNG și XML încadrează fiecare probă, iar aceeași levată s-a decontat o singură dată în fiecare rulare.
-- [Metricile ferestrei Android](https://developer.android.com/reference/android/view/FrameMetrics) leagă mișcarea de VSync. Valorile descriu această probă pe emulator. Verificarea rasterului la schimbări de configurație rămâne în feedback.
+- [Metricile ferestrei Android](https://developer.android.com/reference/android/view/FrameMetrics) leagă mișcarea de VSync. Valorile descriu această probă pe emulator. [Proba configurației în portret](#native-portrait-configuration) documentează schimbarea de dimensiune.
 
 [Recipisa inițială](evidence/native-collection-frame-pacing.json) · [Recipisa rulărilor repetate](evidence/native-collection-frame-pacing-repeat.json)
+
+<a id="native-portrait-configuration"></a>
+
+## Schimbarea configurației în portret
+
+Pe APK-ul semnat Whist 0.35.2, la patru locuri și cu interfața în engleză, Android API 28 a schimbat efectiv înălțimea portretului de la 1080×1920 la 1080×1872 și a revenit la 1080×1920. Densitatea a rămas 440 dpi, iar fontul la 100%.
+
+```mermaid
+flowchart LR
+    STANDARD["Patru cărți în portret"] -->|reducere reală a înălțimii| SHORT["Aceeași levată la 1080×1872"]
+    SHORT -->|restaurare Android| RESTORE["Aceleași decupaje ale cărților"]
+    RESTORE -->|închide scorul curent| SCORE["Un singur rezultat"]
+```
+
+<details>
+<summary><strong>Legendă — redimensionarea și colectarea</strong></summary>
+
+- Callback-urile Android au confirmat înălțimea în dp 626 → 608 → 626. Dialogul de scor curent a păstrat aceeași levată și 1185 ms din intervalul ei vizibil.
+- Capturile PixelCopy și XML verifică toate cele trei stări. Cele patru decupaje ale cărților au revenit identic la dimensiunea inițială, iar închiderea dialogului a produs o singură decontare.
+
+</details>
+
+[Recipisa configurației native în portret](evidence/native-collection-portrait-configuration.json)
 
 <a id="native-home-resume"></a>
 
