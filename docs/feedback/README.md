@@ -9,7 +9,7 @@ Open priorities and closure criteria. [Current release dossier](../../artifacts/
 | Area | Ownership and criteria |
 |---|---|
 | [AI players](ATF_Ai.md) | Hard inference, empirical calibration, playing strength and transfer to a second adapter. |
-| [Android](ATF_Android.md) | Score history, trick collection and system navigation. |
+| [Android](ATF_Android.md) | Score history, collection timing, configuration changes and system navigation. |
 | [Web and shared interface](ATF_Platform.md) | APK–Chrome comparisons and shared card interface qualification. |
 | [Governance](ATF_Governance.md) | Authenticated browser download verification. |
 
