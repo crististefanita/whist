@@ -26,7 +26,7 @@ Use the [score history contract](../game/ATF_ScoreHistory.md#compatibility-and-u
 
 | Priority | Surface | Required check prior to acceptance |
 |---|---|---|
-| P2 | Native collection interruptions | Verify portrait raster during configuration changes. Repeat the enabled-animation measurement and check whether the observed frame gaps recur. [Native interruption evidence](../../artifacts/qualification/collection-interruption/README.md) |
+| P2 | Native collection interruptions | Verify portrait raster during configuration changes. [Native interruption evidence](../../artifacts/qualification/collection-interruption/README.md) |
 | P1 | Table, card and trump | Declare profiles and check enlarged text, actual intersections and logical coordinates mapped to the original raster. |
 | P1 | Accessibility and localization | Verify assistive traversal order, labels for unknown/negative values and the first and last scrollable item in both languages. Check the full dialog title and the first and last column names before and after scrolling at enlarged text. Check the legend separately. |
 | P2 | Configured name and turn badge | Verify maximum-length names at every seat with the badge active. Require legible identity and a defined abbreviation rule with access to the full name. |
