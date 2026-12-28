@@ -9,8 +9,7 @@ Open priorities and closure criteria. [Current release dossier](../../artifacts/
 | Area | Ownership and criteria |
 |---|---|
 | [AI players](ATF_Ai.md) | Hard inference, empirical calibration, playing strength and transfer to a second adapter. |
-| [Android](ATF_Android.md) | Score history on additional seat counts and text sizes, table presentation and system navigation. |
-| [Web and shared interface](ATF_Platform.md) | APK–Chrome comparisons and shared card interface qualification. |
+| [Android and Web](ATF_Platform.md) | Native score history and navigation, shared table presentation and APK–Chrome comparisons. |
 
 ## Prioritized ToDos
 
@@ -22,7 +21,7 @@ The table tracks remaining acceptance in score order. The iOS criteria are defer
 |---|---:|---:|---|
 | WEB-07 | P1 | 92 | Extend settings, Achievements, Play again and reopening checks to enlarged text in RO/EN on the same APK–Chrome device. [Register](ATF_Platform.md#qualification-on-the-same-device) |
 | WEB-16 | P1 | 90 | Fix the compact APK headers at 5 and 6 seats. Verify three-seat play and labels, remaining reader dismissal and contrast, and APK–Chrome with enlarged text. [Register](ATF_Platform.md#web-16-responsive-game-surface-and-menu-typography) |
-| AND-03 | P1 | 89 | Qualify API 37 system navigation, resumption, enlarged text and memory on an identified device. [Register](ATF_Android.md#native-acceptance-on-android-17) |
+| AND-03 | P1 | 89 | Qualify API 37 system navigation, resumption, enlarged text and memory on an identified device. [Register](ATF_Platform.md#native-acceptance-on-android-17) |
 | UI-01 | P1 | 86 | Check anchors, rounding and card readability on the remaining APK and Web layouts. [Register](ATF_Platform.md#shared-card-interface) |
 | AI-01 | P1 | 50 | Calibrate Hard on independently recorded play and qualify the remaining opponent policies. Confirm strategic strength on reserved independent deals with representative opponents. [Register](ATF_Ai.md#levels-and-qualification-limits) |
 | IOS-01 | P2 | 1 | Qualify remaining paired surfaces, intermediate animation and the initial viewport of dense hands on iOS and Android. [Register](ATF_iOS.md#ios-presentation-parity) |

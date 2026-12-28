@@ -10,7 +10,7 @@ The controlled five-seat cases detach before the first draw and after 400 ms of 
 
 - The full offline Gradle Display suite reconciled 112 passing JUnit cases with one audit HTML. A control that kept listener cleanup and removed only the refresh notification failed at the detach assertion.
 - On the Android API 28 portrait emulator, an instrumented removal of the actual table before pre-draw preserved the 1,500 ms interval with system animations enabled and disabled. Only the replacement started the collection, and the score screen released the collection listeners.
-- System overlays and a blank frame limited the original detachment captures to diagnostics. [Android feedback](../../../docs/feedback/ATF_Android.md#qualification-of-visual-changes) tracks open criteria. The [native portrait configuration evidence](#native-portrait-configuration) documents the display change.
+- System overlays and a blank frame limited the original detachment captures to diagnostics. [Android feedback](../../../docs/feedback/ATF_Platform.md#qualification-of-visual-changes) tracks open criteria. The [native portrait configuration evidence](#native-portrait-configuration) documents the display change.
 
 - [Qualification receipt](evidence/qualification.json)
 - [Display component contract](../../../docs/testing/components/ATF_DisplayComponents.md)

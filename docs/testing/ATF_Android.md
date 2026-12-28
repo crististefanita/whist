@@ -106,7 +106,7 @@ The [debug replay export](../../whist-lab-app/app/src/debug/java/ro/whistlab/app
 
 A check covers its recorded profile, locale and seat count. Keep the failed attempt and retry only its unresolved observation.
 
-[Android feedback](../feedback/ATF_Android.md) · [Shared UI feedback](../feedback/ATF_Platform.md#shared-card-interface) · [Release evidence](../../artifacts/README.md)
+[Android feedback](../feedback/ATF_Platform.md#android-native-qualification) · [Shared UI feedback](../feedback/ATF_Platform.md#shared-card-interface) · [Release evidence](../../artifacts/README.md)
 
 ## Profile, history, leaderboards and series
 
