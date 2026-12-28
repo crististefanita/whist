@@ -3401,3 +3401,33 @@ testChanges:
       - atf-tests/src/test/java/atf/tests/reporting/GameReportPublicationContractTest.java
       - config/atf-component-reader-seals.json
 ```
+
+## Calificarea unitară a referințelor din rapoartele autonome
+
+```yaml
+testChanges:
+  - id: WHIST-REPORT-UNIT-EIGHT-EN
+    status: ACTIVE
+    base: fdd5d946f9f885440d5b712893d48f1c307c7cfe
+    expires: 2027-01-31
+    reason: Verifică în memorie referințele raportului autonom. Păstrează predarea reală din fișier și refuzul unei referințe externe chiar dacă sigiliul este valid.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=StandaloneReportContractComponentTest,StandaloneReportReferencesUnitTest,GameEvidenceBodiesContractTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/autonomy/StandaloneReportContractComponentTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/autonomy/StandaloneReportReferencesUnitTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+  - id: WHIST-REPORT-UNIT-EIGHT-RO
+    status: ACTIVE
+    base: a54c0d766260da6c568ca2431e1a0bf557b08070
+    expires: 2027-01-31
+    reason: Verifică în memorie referințele raportului autonom. Păstrează predarea reală din fișier și refuzul unei referințe externe chiar dacă sigiliul este valid.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=StandaloneReportContractComponentTest,StandaloneReportReferencesUnitTest,GameEvidenceBodiesContractTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/autonomy/StandaloneReportContractComponentTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/autonomy/StandaloneReportReferencesUnitTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+```
