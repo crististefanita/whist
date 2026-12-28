@@ -3557,3 +3557,35 @@ testChanges:
       - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
       - config/atf-component-reader-seals.json
 ```
+
+### Limita corpului obligatoriu al dovezii
+
+```yaml
+testChanges:
+  - id: WHIST-REPORT-UNIT-THIRTEEN-EN
+    status: ACTIVE
+    base: 98fd53fb0720b6f38aeb13dac315c3db85d20e45
+    expires: 2027-01-31
+    reason: Mută limita corpului obligatoriu în testele unitare și păstrează publicarea și refuzul pe recipise reale.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=atf.tests.learning.EvidenceSelectionContractTest,atf.tests.learning.LearningReceiptAdmissionUnitTest,atf.tests.reporting.GameEvidenceBodiesContractTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/main/java/atf/tests/learning/LearningRunReport.java
+      - atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionContractTest.java
+      - atf-tests/src/test/java/atf/tests/learning/LearningReceiptAdmissionUnitTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+  - id: WHIST-REPORT-UNIT-THIRTEEN-RO
+    status: ACTIVE
+    base: 779b37da14f4605b672adcab4d8a96c11d09a8e3
+    expires: 2027-01-31
+    reason: Mută limita corpului obligatoriu în testele unitare și păstrează publicarea și refuzul pe recipise reale.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=atf.tests.learning.EvidenceSelectionContractTest,atf.tests.learning.LearningReceiptAdmissionUnitTest,atf.tests.reporting.GameEvidenceBodiesContractTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/main/java/atf/tests/learning/LearningRunReport.java
+      - atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionContractTest.java
+      - atf-tests/src/test/java/atf/tests/learning/LearningReceiptAdmissionUnitTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+```
