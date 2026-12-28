@@ -1,5 +1,7 @@
 package atf.tests.learning;
 
+import atf.reporting.configuration.ReportingSettings;
+import atf.tests.reporting.GameReportConfiguration;
 import atf.testkit.assertions.AuditedAssertions;
 
 import atf.testkit.AtfComponentTest;
@@ -34,6 +36,14 @@ class EvidenceSelectionContractTest {
                 policy(EvidencePolicy.DetailLevel.SUMMARY, 1, 1, 1, 100));
         AuditedAssertions.assertEquals(List.of("a-retained", "original-failure"), selection.scope().get("includedIds"));
         AuditedAssertions.assertEquals(List.of("b-omitted"), selection.scope().get("omittedIds"));
+
+        var smallBodyBudget = GameReportConfiguration.from(selection.policy(), new ReportingSettings(240, 10));
+        Path refusedReport = folder.resolve("budget-refused.html");
+        var refusal = AuditedAssertions.assertThrows(IllegalArgumentException.class,
+                () -> LearningRunReport.publish(refusedReport, population, smallBodyBudget));
+        AuditedAssertions.assertTrue(refusal.getMessage().startsWith("INCOMPLETE:"));
+        AuditedAssertions.assertFalse(Files.exists(refusedReport));
+
         Path html = folder.resolve("sampled-report.html");
         LearningRunReport.publish(html, selection);
         AuditedAssertions.assertEquals(2, LearningReportHtmlAudit.verify(html, selection.inputs()));
@@ -51,10 +61,6 @@ class EvidenceSelectionContractTest {
         AuditedAssertions.assertEquals(2, LearningReportHtmlAudit.verify(mutant, selection.inputs()));
         AuditedAssertions.assertThrows(IllegalArgumentException.class,
                 () -> LearningReportHtmlAudit.verifyScope(mutant, selection));
-    }
-
-    @Test void tooSmallConfiguredBodyRefusesPublicationBeforeCreatingAnApparentlyCompleteReport()throws Exception{
-        var selected=EvidenceSelection.choose(List.of(input("a","PASS","expert")),policy(EvidencePolicy.DetailLevel.FULL,99,99,9999,100));Path config=folder.resolve("atf.yml"),html=folder.resolve("incomplete.html");Files.writeString(config,"reporting:\n  assertionMaxDisplayCharacters: 240\n  bodyMaxDisplayCharacters: 10\n");String previous=System.getProperty("atf.report.config");try{System.setProperty("atf.report.config",config.toString());var error=AuditedAssertions.assertThrows(IllegalArgumentException.class,()->LearningRunReport.publish(html,selected));AuditedAssertions.assertTrue(error.getMessage().contains("INCOMPLETE"));AuditedAssertions.assertFalse(Files.exists(html));}finally{if(previous==null)System.clearProperty("atf.report.config");else System.setProperty("atf.report.config",previous);}
     }
 
 }
