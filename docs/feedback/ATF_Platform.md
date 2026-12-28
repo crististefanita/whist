@@ -60,8 +60,8 @@ Extend the [retained history samples](../game/ATF_ScoreHistory.md#verification-o
 [Standard score and history](../../artifacts/qualification/web-android-normal-diagnostics/README.md#paired-score-sheet-and-history) · [Eight-card retest](../../artifacts/qualification/web-eight-card-android/README.md#eight-card-0352-retest) · [Compact history and widget evidence](../../artifacts/qualification/web-compact-android/README.md#compact-widget-matrix)
 
 - Before play, the identical three-seat checkpoint shows the same readable player names in the APK and Chrome. The 17-card hand reveal and handoff still need a paired result.
-- Fix the offscreen APK header at five seats in Down and Up. The before/after game states already agree. [Five-seat evidence](../../artifacts/qualification/web-compact-android/evidence/five-seat-header.json)
-- Signed APK 0.35.2 clips the upper 62 logical pixels of the hand details and trump tile when the six-seat Long Romanian title wraps. The evidence records EN and RO before and after the played card.
+- The candidate APK keeps the header, hand details and trump visible before and after the played card at five and six seats in EN and RO. [Paired header qualification](../../artifacts/qualification/web-compact-android/README.md#compact-header-fix)
+- The six-seat Chrome captures are fresh. The five-seat comparison reuses the recorded Chrome frames from the same Android boot, profile, browser assets and fixture. A fresh five-seat Chrome replay remains open.
 - The receipt identifies both disposable users when a pair spans leases on the same Android boot, System Server and compact profile.
 
 | Surface | Open check |

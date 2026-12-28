@@ -70,3 +70,18 @@ flowchart LR
 - The receipt identifies both disposable users when a pair spans leases on the same Android boot, System Server and compact profile.
 
 - [Compact widget receipt](evidence/compact-widgets.json) binds the measurements and original PNG/XML captures.
+
+<a id="compact-header-fix"></a>
+
+## Compact table header fix
+
+The candidate APK keeps the title, hand details and trump outside the scrolling table. The comparison used one compact Android at 720 × 1280 and 360 dpi with default text scale, in EN and RO.
+
+| Checkpoint | Paired observation |
+|---|---|
+| Down and Up, five seats | The three native header regions remain fully visible before and after the legal card. Chrome keeps its corresponding controls visible. |
+| Long Romanian, six seats | The title, hand details and trump remain fully visible when the title wraps. Both clients reach the same legal handoff. |
+
+[Header fix receipt](evidence/compact-header-fix.json) binds the locally built APK and Chrome, the original PNG/XML hashes and restoration of the Android test profile. The release 0.35.2 observations above record the original defects.
+
+The six-seat Chrome captures are fresh. The five-seat comparison reuses the recorded Chrome frames from the same Android boot, profile, browser assets and fixture. A fresh five-seat Chrome replay remains open.
