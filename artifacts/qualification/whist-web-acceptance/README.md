@@ -38,8 +38,11 @@ flowchart LR
 
 ## Dispunerea standard a interfeței comune de cărți
 
-| Profil | Scenarii | Rezultat |
-| --- | --- | --- |
-| Lansator JVM · Edge · 1920 × 1080 · DPR 1 · 100% | 3, 4, 5 și 6 locuri, în EN și RO. Licitație și joc în prima mână cu o carte. | Geometria comună a corespuns locurilor afișate. Ancorele au rămas fixe în ambele faze. Valoarea și suita cărții sunt vizibile integral în toate cele 16 capturi. |
+Lansator JVM în Edge, 1920 × 1080, DPR 1 și 100%, la 3–6 locuri în EN și RO.
 
-[Dovada calificării dispunerii](evidence/standard-card-layout.json) · [Configurații rămase](../../../docs/feedback/ATF_Platform.md#shared-card-interface)
+| Mână | Faze | Rezultat |
+| --- | --- | --- |
+| Prima mână cu o carte | Licitație și joc | Geometrie comună, locuri fixe și carte lizibilă în 16 capturi. [Dovadă](evidence/standard-card-layout.json) |
+| Prima mână cu opt cărți | Licitație, joc și colectarea unei levate | Ancore fixe și 128 de indici lizibili în 16 capturi. Alte 8 capturi arată cărțile colectate, confirmate și de motor. [Dovadă](evidence/eight-card-layout-desktop.json) |
+
+[Configurații rămase](../../../docs/feedback/ATF_Platform.md#shared-card-interface)
