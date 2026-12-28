@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "kind": "WHIST_REQUIRED_REPORT_FIELDS_UNIT_QUALIFICATION",
+  "status": "PASS",
+  "source": {
+    "main": "ca54abbd6b38772ddf22b390a4baa77d841b01af",
+    "main_RO": "278631dc2e7e01a16a1d954e42dc873e9eab4b86",
+    "testedCode": "d718460d5dfb9b7abdfe0123232fafc2e53179cc",
+    "testedBlobs": [
+      {
+        "gitBlob": "879fc1d70870d9b9939873f107122a7b66caa614",
+        "path": "atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java"
+      },
+      {
+        "gitBlob": "38552fee42f086cdbee98ddc666f511dedc33e02",
+        "path": "atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java"
+      },
+      {
+        "gitBlob": "cfe5777710a8e4d9833c5e9cbd7f4acceb181827",
+        "path": "atf-tests/src/test/java/atf/tests/reporting/GameReportPublicationContractTest.java"
+      }
+    ]
+  },
+  "baseline": {
+    "schemaVersion": 1,
+    "kind": "WHIST_PRIMARY_REPORTING_BASELINE",
+    "status": "PASS",
+    "source": "eac489b35ede95cca6d6a3bbe37f423a2d706002",
+    "scope": {
+      "group": "atf-tests-reporting",
+      "suite": "atf.tests.suites.components.AtfReportingComponentSuite",
+      "population": 60,
+      "passed": 60,
+      "heap": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfReportingComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.reporting.acceptance.heap.ReportHeapComponentTest]/[method:orthogonalConsumerProfilesRetainEveryFailureAndValueUnderTheDeclaredHeap(atf.android.evidence.component.ComponentInputs)]",
+      "extentBytes": 3701177
+    },
+    "retainedIdentitySha256": "a6d814e3f0d2220903bcd0368b54763cab14e19200a5f265c9c7f49fc6c5ddc2",
+    "sourceFingerprint": "44f2db0cefcf746eca09f6fc409ebf37722e66daf8763fb35965c6b8fd2cb034",
+    "evidenceSha256": {
+      "canonicalExtent": "d2cdb9f6c01d95662cdb1dc1111ab3d5f6786d85127444b0d8fe70090419649e",
+      "checkpoint": "7219fa4c2ecdf928e0f40a10b7175eb4f6ed72ca226f4c1ac79b9300752d73cd",
+      "execution": "6385b7158db8353d96a120cf7b023dbc9614e810ee56570a16fe0094111e1422",
+      "aggregate": "7f331e6231e07425c7bc4b8277d4aee35bec02328bc4061d9e1ebfb5747c59e6"
+    }
+  },
+  "reportingSuitePopulation": {
+    "before": 60,
+    "after": 59,
+    "removed": [
+      "atf.tests.reporting.GameReportPublicationContractTest#fieldGroupsKeepEveryOriginalRowAndTheFullLastValue"
+    ]
+  },
+  "focusedMaven": {
+    "passed": 20
+  },
+  "nestedUnitGate": {
+    "before": 32,
+    "after": 34,
+    "added": [
+      "[engine:junit-jupiter]/[class:atf.tests.reporting.GameReportPresentationUnitTest]/[method:mandatoryEvidenceDoesNotConsumeTheOptionalItemOrCharacterBudget()]",
+      "[engine:junit-jupiter]/[class:atf.tests.reporting.GameReportPresentationUnitTest]/[method:requiredFieldsAreGroupedInOrderAndKeepTheFullLastValue()]"
+    ]
+  },
+  "comparison": {
+    "status": "PASS",
+    "scope": "Required evidence projection, shared optional budget and the nested reporting unit gate",
+    "beforeInvocations": [
+      "[engine:junit-jupiter]/[class:atf.tests.reporting.GameEvidenceBodiesContractTest]/[method:reportBodyUnitsPass(atf.android.evidence.component.ComponentInputs)]",
+      "[engine:junit-jupiter]/[class:atf.tests.reporting.GameReportPublicationContractTest]/[method:fieldGroupsKeepEveryOriginalRowAndTheFullLastValue()]",
+      "[engine:junit-jupiter]/[class:atf.tests.reporting.GameReportPublicationContractTest]/[method:selectionAndPresentationShareOneOptionalBudget()]"
+    ],
+    "afterInvocations": [
+      "[engine:junit-jupiter]/[class:atf.tests.reporting.GameEvidenceBodiesContractTest]/[method:reportBodyUnitsPass(atf.android.evidence.component.ComponentInputs)]",
+      "[engine:junit-jupiter]/[class:atf.tests.reporting.GameReportPublicationContractTest]/[method:selectionAndPresentationShareOneOptionalBudget()]"
+    ],
+    "shiftedInvocations": [
+      "[engine:junit-jupiter]/[class:atf.tests.reporting.GameReportPublicationContractTest]/[method:fieldGroupsKeepEveryOriginalRowAndTheFullLastValue()]"
+    ],
+    "before": {
+      "extentBytes": 2468152,
+      "restoredSha256": "15075eb9b2aec5f2146bf35da06b064a436cbb0548cfbb042bd4a69aa5752ca7",
+      "publishedFiles": 5,
+      "publishedBytes": 2471960,
+      "uniqueBodies": 12,
+      "references": 12
+    },
+    "after": {
+      "extentBytes": 2454588,
+      "restoredSha256": "1df294705e81dec1aac53a77b255e8713355380e0dc45cdb8ffe648abb64a666",
+      "publishedFiles": 5,
+      "publishedBytes": 2457760,
+      "uniqueBodies": 9,
+      "references": 9
+    },
+    "savedExtentBytes": 13564,
+    "savedPublishedBytes": 14200
+  },
+  "retainedBoundary": "The real Extent publication preserves the ordered required field rows, the complete last value and shared optional-budget counters.",
+  "evidenceSha256": {
+    "canonicalBaseline": "57e7a274fd0aae005feb8fdb8d92435b8d9bbbd65aae50a99a909932f7425541",
+    "mavenBaseline": "93d2aeb5c6e67ae3bb71a80e4f4e70aae9222042eca6182f36dd252b0140643e",
+    "mavenCandidate": "752c4dfb095b4d63810fb209530231caa5d0f697ab906673feb9a271d7d891e8",
+    "identityComparison": "b4283cd3a15ee6ae7cd862e8cef2eee287a0e78b19a25510bca1507b4af1104e",
+    "focusedMaven": "3b472f36e1ddc22d7bb517fc83c652d72cd4d8ed8af638b0f669547b0a3197a1",
+    "nestedUnitGate": "b8b06d26489ef88032315eab91fc208422b89ef04313357ae95deb9d8c6518c3",
+    "extentComparison": "db2477e029bbfdf9224dc5be8ac98577f82c95a420a87ac5f9a1df9d136c51f1",
+    "jarOrigins": "a39e424f233ba83591159761e87c76ac855559a071c0296a701a3c6f7bb33543"
+  }
+}
