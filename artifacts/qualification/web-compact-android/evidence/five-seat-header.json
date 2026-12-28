@@ -1,0 +1,206 @@
+{
+  "status": "OPEN_PRESENTATION",
+  "criterion": "Five-seat Down & Up header on compact Android",
+  "apk": {
+    "version": "0.35.2",
+    "sha256": "ed33496838e7656e2310c58ad29885573a51dd0baf752a04ef378166dd9e8dca"
+  },
+  "profile": {
+    "api": 28,
+    "densityDpi": 360,
+    "textScale": 1,
+    "displayOverridePx": [
+      720,
+      1280
+    ],
+    "bootId": "7f77ed14-657a-4a30-ab84-749ae8c410a2",
+    "systemServerPid": 30744,
+    "testUser": 16,
+    "physicalDisplayPx": [
+      1080,
+      1920
+    ]
+  },
+  "name": "Both renderers played the same legal card and reached the expected game state. The signed APK header was outside the visible region.",
+  "frozenWidgetReceiptSha256": "d03d54f2c0232b221dc9d43b5a92428abbb97e2c42512b7a1d9de2c3e7fb65fb",
+  "cases": {
+    "en": {
+      "nativeTestUser": 17,
+      "chromeTestUser": 16,
+      "inputSha256": "22aa5f3632528edc298e57bb808fd34cad5cd53d19b7209141c3070dc1d194c9",
+      "phases": {
+        "before": {
+          "apkHeader": {
+            "x": 27,
+            "y": -116,
+            "width": 666,
+            "height": 108,
+            "visible": false,
+            "clip": [
+              0,
+              -175,
+              666,
+              -67
+            ],
+            "minimumWidth": 0,
+            "minimumHeight": 0,
+            "scrollX": 0,
+            "scrollY": 0,
+            "description": "null",
+            "identity": 168936100
+          },
+          "chromeHeader": {
+            "x": 46.60416793823242,
+            "y": 1.5324074029922485,
+            "width": 226.7963104248047,
+            "height": 74.70486450195312,
+            "top": 1.5324074029922485,
+            "right": 273.4004783630371,
+            "bottom": 76.23727190494537,
+            "left": 46.60416793823242
+          },
+          "captures": {
+            "apk": {
+              "pngSha256": "829d4ef879c5a82ec2a0b0c6e2d8410683906322b9a9204c45429d9f068df4f4",
+              "xmlSha256": "69a36ab5a0537a106d7818a125b22499752e9346bbb0a907297e106131e2f65e"
+            },
+            "chrome": {
+              "pngSha256": "b85ca16fef30bd77da2da71dc4951cb6a1f7538982290598e77819aa3f5c9aa9",
+              "xmlSha256": "74835c81ed934278e820be695356524fc9a192f70161126ce9654355d4402972"
+            }
+          }
+        },
+        "after": {
+          "apkHeader": {
+            "x": 27,
+            "y": -116,
+            "width": 666,
+            "height": 108,
+            "visible": false,
+            "clip": [
+              0,
+              -175,
+              666,
+              -67
+            ],
+            "minimumWidth": 0,
+            "minimumHeight": 0,
+            "scrollX": 0,
+            "scrollY": 0,
+            "description": "null",
+            "identity": 238920591
+          },
+          "chromeHeader": {
+            "x": 46.60416793823242,
+            "y": 1.5324074029922485,
+            "width": 226.7963104248047,
+            "height": 74.70486450195312,
+            "top": 1.5324074029922485,
+            "right": 273.4004783630371,
+            "bottom": 76.23727190494537,
+            "left": 46.60416793823242
+          },
+          "captures": {
+            "apk": {
+              "pngSha256": "472074c8e72576420c0708cc7a190dd7323a5efbe5592ff17430e4bf205ad974",
+              "xmlSha256": "6a4cd60af39011e432b5b3e46e0ff84c31f97d696644e078dee39482741407bb"
+            },
+            "chrome": {
+              "pngSha256": "19e6e2a636877d238bdd3692ee63302691ea420574520bd2359e78547e6c1ca9",
+              "xmlSha256": "cd376a40c1811f0a6d3c5be4809a827c97b8f1f4ca5a0703c58402659fec55c9"
+            }
+          }
+        }
+      }
+    },
+    "ro": {
+      "nativeTestUser": 17,
+      "chromeTestUser": 16,
+      "inputSha256": "22aa5f3632528edc298e57bb808fd34cad5cd53d19b7209141c3070dc1d194c9",
+      "phases": {
+        "before": {
+          "apkHeader": {
+            "x": 27,
+            "y": -116,
+            "width": 666,
+            "height": 108,
+            "visible": false,
+            "clip": [
+              0,
+              -175,
+              666,
+              -67
+            ],
+            "minimumWidth": 0,
+            "minimumHeight": 0,
+            "scrollX": 0,
+            "scrollY": 0,
+            "description": "null",
+            "identity": 28706829
+          },
+          "chromeHeader": {
+            "x": 46.60416793823242,
+            "y": 1.5324074029922485,
+            "width": 226.7963104248047,
+            "height": 74.70486450195312,
+            "top": 1.5324074029922485,
+            "right": 273.4004783630371,
+            "bottom": 76.23727190494537,
+            "left": 46.60416793823242
+          },
+          "captures": {
+            "apk": {
+              "pngSha256": "8f615998efd697231ec8b93fa183a802a57e106a0321bb524d3790dd5a17b6d9",
+              "xmlSha256": "9e4812c40e208c39ecb4f266a29f3dedefbdf3f5b32c762d4f068cc9eba1d0a3"
+            },
+            "chrome": {
+              "pngSha256": "38f5ab7d3914c975babd0364a4c346c0b5f9d87946bd406eba1a5216f7def949",
+              "xmlSha256": "5063cf6c836ced7a6f8666a0a317a2a69ba9c562c29b0f0ba27c9064a42f2181"
+            }
+          }
+        },
+        "after": {
+          "apkHeader": {
+            "x": 27,
+            "y": -116,
+            "width": 666,
+            "height": 108,
+            "visible": false,
+            "clip": [
+              0,
+              -175,
+              666,
+              -67
+            ],
+            "minimumWidth": 0,
+            "minimumHeight": 0,
+            "scrollX": 0,
+            "scrollY": 0,
+            "description": "null",
+            "identity": 128869916
+          },
+          "chromeHeader": {
+            "x": 46.60416793823242,
+            "y": 1.5324074029922485,
+            "width": 226.7963104248047,
+            "height": 74.70486450195312,
+            "top": 1.5324074029922485,
+            "right": 273.4004783630371,
+            "bottom": 76.23727190494537,
+            "left": 46.60416793823242
+          },
+          "captures": {
+            "apk": {
+              "pngSha256": "633bc5d0a2875ea2b0b87f555581814a16b4d90b8146bf0be33e8cefc2af4600",
+              "xmlSha256": "04f7667cd329bf065c916bb6ea836944f315e36849fc91d4b33c4624f87eb777"
+            },
+            "chrome": {
+              "pngSha256": "8a17e6066d5c1b4669235fecd8db24aa95e2f97b1ea0a1bb1f0c38de7b982689",
+              "xmlSha256": "517f19c8aa3cd137a2e962d40288382baa8478e678091bbc7e7e494e372f067a"
+            }
+          }
+        }
+      }
+    }
+  }
+}

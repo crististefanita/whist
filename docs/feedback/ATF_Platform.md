@@ -45,6 +45,7 @@ APK-ul semnat Whist 0.35.2 și Chrome 101 afișează aceeași foaie de scor la p
 - Retestarea pe profil compact califică închiderea tactilă în ambele limbi pentru reguli de joc, realizări, setări joc, reguli și program. [Matricea widgeturilor](../../artifacts/qualification/web-compact-android/README.md#compact-widget-matrix)
 - Probele mesei folosesc mâini dense valide și o carte jucată de om, urmată de trecerea la AI. Recipisa indică numărul de locuri pentru fiecare probă calificată.
 - Înainte de joc, starea identică la trei locuri afișează aceleași nume lizibile în APK și Chrome. Derularea mâinii de 17 cărți și trecerea la AI încă necesită o probă pereche.
+- Corectează antetul APK ieșit de pe ecran la cinci locuri în Coborâre și urcare. Stările de joc de dinainte și de după mutare coincid în ambele aplicații. [Dovada la cinci locuri](../../artifacts/qualification/web-compact-android/evidence/five-seat-header.json)
 - În APK-ul semnat 0.35.2, titlul pe două rânduri din Whist românesc lung la șase locuri taie primii 62 px logici din detaliile mâinii și din chenarul atuului. Dovezile acoperă EN și RO înainte și după depunerea cărții.
 - Recipisa identifică ambii utilizatori temporari când o pereche folosește sesiuni separate pe același boot Android, proces System Server și profil compact.
 

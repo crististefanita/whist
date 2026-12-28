@@ -65,6 +65,7 @@ flowchart LR
 | Trecere la AI · 6 locuri | Calificat / Calificat |
 
 - Înainte de joc, starea identică la trei locuri afișează aceleași nume lizibile în APK și Chrome. Derularea mâinii de 17 cărți și trecerea la AI încă necesită o probă pereche.
+- La cinci locuri în Coborâre și urcare, antetul din APK este complet deasupra ecranului înainte și după joc, în EN și RO. Chrome afișează antetul. Ambele aplicații au jucat aceeași carte și au ajuns în aceeași stare de joc. [Dovada la cinci locuri](evidence/five-seat-header.json)
 - În APK-ul semnat 0.35.2, titlul pe două rânduri din Whist românesc lung la șase locuri taie primii 62 px logici din detaliile mâinii și din chenarul atuului. Dovezile acoperă EN și RO înainte și după depunerea cărții.
 - Recipisa identifică ambii utilizatori temporari când o pereche folosește sesiuni separate pe același boot Android, proces System Server și profil compact.
 
