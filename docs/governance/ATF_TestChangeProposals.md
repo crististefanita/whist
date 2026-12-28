@@ -3401,3 +3401,33 @@ testChanges:
       - atf-tests/src/test/java/atf/tests/reporting/GameReportPublicationContractTest.java
       - config/atf-component-reader-seals.json
 ```
+
+## Unit qualification of standalone report references
+
+```yaml
+testChanges:
+  - id: WHIST-REPORT-UNIT-EIGHT-EN
+    status: ACTIVE
+    base: fdd5d946f9f885440d5b712893d48f1c307c7cfe
+    expires: 2027-01-31
+    reason: Exercise the standalone reference checks in memory. Keep the real file handoff and a valid digest that still refuses an external evidence reference.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=StandaloneReportContractComponentTest,StandaloneReportReferencesUnitTest,GameEvidenceBodiesContractTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/autonomy/StandaloneReportContractComponentTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/autonomy/StandaloneReportReferencesUnitTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+  - id: WHIST-REPORT-UNIT-EIGHT-RO
+    status: ACTIVE
+    base: a54c0d766260da6c568ca2431e1a0bf557b08070
+    expires: 2027-01-31
+    reason: Exercise the standalone reference checks in memory. Keep the real file handoff and a valid digest that still refuses an external evidence reference.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=StandaloneReportContractComponentTest,StandaloneReportReferencesUnitTest,GameEvidenceBodiesContractTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/autonomy/StandaloneReportContractComponentTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/autonomy/StandaloneReportReferencesUnitTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+```
