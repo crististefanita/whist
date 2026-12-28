@@ -87,9 +87,17 @@ public final class LearningRunReport {
     private static Result publish(Path report,EvidenceSelection selection,GameReportConfiguration configuration)throws Exception{
         if(!selection.policy().equals(configuration.selectionPolicy()))throw new IllegalArgumentException("Selection and presentation policies differ");
         List<Input> inputs=selection.inputs();
-        if(inputs.isEmpty()||inputs.stream().allMatch(i->i.receipt.path("status").asText().equals("SKIP")))throw new IllegalArgumentException("No active selected invocations");if(Files.exists(report))throw new
-            IllegalArgumentException("Choose a fresh report path");var identities=new HashSet<String>();for(var i:inputs){validate(i.receipt);if(!identities.add(i.receipt.path("invocationId").asText())||!hash(Files.readAllBytes(
-            i.source)).equals(i.sha256))throw new IllegalArgumentException("Changed or repeated source invocation");}var settings=configuration.settings();
+        if(inputs.isEmpty()||inputs.stream().allMatch(i->i.receipt.path("status").asText().equals("SKIP")))throw new IllegalArgumentException("No active selected invocations");
+        if (Files.exists(report)) throw new IllegalArgumentException("Choose a fresh report path");
+        var identities = new HashSet<String>();
+        for (var input : inputs) {
+            validate(input.receipt);
+            if (!identities.add(input.receipt.path("invocationId").asText())) {
+                throw new IllegalArgumentException("Changed or repeated source invocation");
+            }
+            verifyPublicationSource(Files.readAllBytes(input.source), input.sha256);
+        }
+        var settings=configuration.settings();
         if(settings.assertionMaxDisplayCharacters()!=240||settings.bodyMaxDisplayCharacters()<=0)throw new IllegalArgumentException("This consumer requires preview 240 and a positive configured body budget");
         requireBody(JSON.valueToTree(selection.scope()).toPrettyString(),settings);
         for(var input:inputs)requireBody(text(input.receipt.path("parameters")),settings);
@@ -148,6 +156,12 @@ public final class LearningRunReport {
                 }scenario.complete(status);
             }
         }return new Result(inputs.size(),rows,nanos,aggregate.name());
+    }
+
+    static void verifyPublicationSource(byte[] source, String expectedDigest) throws Exception {
+        if (!hash(source).equals(expectedDigest)) {
+            throw new IllegalArgumentException("Changed or repeated source invocation");
+        }
     }
 
     static void requireBody(String text, ReportingSettings settings) {
