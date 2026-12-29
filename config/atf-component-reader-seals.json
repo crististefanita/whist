@@ -454,7 +454,7 @@
     "atf-tests/tools/visual-contracts.test.mjs": "dda50f6fffe083907fecb9b01ef5bf0ea42441046a7799cab6e32237a3a1aa1d",
     "atf-tests/tools/visual-scope-fixture.mjs": "0b7b5b890676fdc1719474ec28cd3211435c32623ceb487eac26b2aacd4fa210",
     "atf-tests/tools/web-release-dossier.mjs": "122d24325fad3f8711253fbd671e4d07e093577b549870dfd7f45e41617a1cd0",
-    "atf-tests/tools/web-release-dossier.test.mjs": "fa632450917c367ead9276e5ef2b4c4dae1be081fd841d2fa3c6baa5e5aca944",
+    "atf-tests/tools/web-release-dossier.test.mjs": "bad8507db1a021e9608e8397225ac62caea1d74ae74d8d6e72c0bf277d54f89e",
     "atf-tests/tools/whist-report-input.mjs": "990d7655fd99fa56bc5acd41ad9a66b7978b9a1f86ea9587fbaade34571be40a",
     "atf-tests/tools/whist-report-input.test.mjs": "b2d5dbb0a55ce6668eb853e2a8adbd0807c8ab1274dbd7907a25e038f369133e",
     "atf-tests/tools/workflow-test-change-admission.test.mjs": "7678a7825d72659bc7faa486d8e9d36150e201233f4ee2da946fabcf25046902",
