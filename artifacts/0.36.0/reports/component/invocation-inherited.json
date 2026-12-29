@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "sourceCommit": "1784bb891cdf03f8b5157b5f5c5af1813d0c2fee",
+  "archive": "invocation-body-store.json",
+  "sha256": "2291662e03cc839cab71986d074acf18db4d8fa370bc929b2e8711fe2bcb1b19",
+  "files": 556,
+  "collections": [
+    {
+      "group": "atf-test-android",
+      "invocations": 325,
+      "checkpointSha256": "e0c2abb05cfb9a9e758524ee758ee38501bca35ffac82651a7ff4624e5f37899",
+      "reportSha256": "129fa72fd545ecdbf72ab0b9bdcd12fd9e79a3559a99a66766bce0c16ab6d3ff",
+      "provenanceSha256": "b36697ccbc9660c2f96a15fbbb4f12535686ac655341399fb4dbd4c15d9b0574",
+      "sourceFingerprint": "0f5f743106d5fb8af4c10b1ebc97548a60703a70966d6980b2a8153d19ef1dd9",
+      "releaseFingerprint": "31188bbdc91d19c7071398abd0c085d0ade34056439070a6d97284455f4a5a5c"
+    },
+    {
+      "group": "atf-tests",
+      "invocations": 158,
+      "checkpointSha256": "fb1e0ab19cef0b94a2a0468109fe34cf3ac3904c7598c673b2fe5b897fb1bfe9",
+      "reportSha256": "06d2e78acc9c648de6cc1a4ece7082379a4f8d666e0ffe61f933c0ecc50cc0bc",
+      "provenanceSha256": "4c9fca06b290bc1f487ac7b8a673a60615ae9ac871686dafbcf6c0f570b43cb4",
+      "sourceFingerprint": "c201430867d8812c5f3e29d2d44933892893d64084b6950db9c4538d9470d1c4",
+      "releaseFingerprint": "31188bbdc91d19c7071398abd0c085d0ade34056439070a6d97284455f4a5a5c"
+    },
+    {
+      "group": "atf-validation",
+      "invocations": 19,
+      "checkpointSha256": "21ec70a57fbad783c9941e9d4f4495929bbcc335c5af3e993d10f83dbf8b7470",
+      "reportSha256": "b0b6083d7139738d90f8202b8675970725ba3cf5e510d894322e36c26c32d033",
+      "provenanceSha256": "a03143971e6c14a2a1ad4f712df43bb8a3ed9c4cdf79c0cbc8e058b9ef22192e",
+      "sourceFingerprint": "79cb0e80a372b13bee971e060b10cfdda5cf4b7ee0d3c699d5f0f5e4dbfb4c40",
+      "releaseFingerprint": "39b85a8cb9c4aaa93a59b296309524f6f1b7927a4120b1c3fe5021e42b6dc092"
+    },
+    {
+      "group": "release-tools",
+      "invocations": 24,
+      "checkpointSha256": "8f61340bb6715962ad1876029460c2e1a1b5e8d561da45f325b8cca31a2770d8",
+      "reportSha256": "5c180efd255f068d58ffd20ab0588a6211f7e46ee7899e3ec30cd75feb0f8a47",
+      "provenanceSha256": "927b6cbfc5e2592d8a8bbb5722073ffa7229b6b105353b7552a5a60926800c21",
+      "sourceFingerprint": "72b360cfe92a56ba419a1766c8f5119fbd089320c112f85ff93bd3ce3b9e69ef",
+      "releaseFingerprint": "466dd677ccd06ff9baa37490341a5fb90190c01c82553652c4ac72a26291ed45"
+    }
+  ]
+}
