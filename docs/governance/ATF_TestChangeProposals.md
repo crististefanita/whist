@@ -3743,3 +3743,31 @@ testChanges:
       - atf-tests/src/test/java/atf/tests/reporting/GameReportPublicationContractTest.java
       - config/atf-component-reader-seals.json
 ```
+
+Valori comparate inline și limitate
+
+```yaml
+testChanges:
+  - id: WHIST-REPORT-UNIT-EIGHTEEN-EN
+    status: ACTIVE
+    base: 849eadb97309dab254f8ecc741919508b22e9478
+    expires: 2027-01-31
+    reason: Mută clasificarea valorilor comparate și decodarea fără pierderi la testele unitare. Păstrează în componentă dovada HTML pentru JSON tipizat și inline, precum și recuperarea integrală a textului lung.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=atf.tests.suites.components.AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/learning/InlineComparisonValuesUnitTest.java
+      - atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - config/atf-component-reader-seals.json
+  - id: WHIST-REPORT-UNIT-EIGHTEEN-RO
+    status: ACTIVE
+    base: 4bb16fc5e9d369b5b53e9151be0b800c7f52146c
+    expires: 2027-01-31
+    reason: Mută clasificarea valorilor comparate și decodarea fără pierderi la testele unitare. Păstrează în componentă dovada HTML pentru JSON tipizat și inline, precum și recuperarea integrală a textului lung.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=atf.tests.suites.components.AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/learning/InlineComparisonValuesUnitTest.java
+      - atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - config/atf-component-reader-seals.json
+```
