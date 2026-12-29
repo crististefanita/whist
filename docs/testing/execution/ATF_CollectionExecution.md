@@ -34,9 +34,9 @@ Runnerul colecțiilor deține pregătirea izolată a surselor, admiterea depende
 | Valori din memorie, text tipizat, entități, ordinea fragmentelor și reguli de selecție | Unitar | Păstrează fiecare caz JUnit pozitiv și negativ. |
 | Fișiere, randare efectivă, procese, publicare sau Android | Componentă | Păstrează observațiile care permit auditarea contractului exercitat. |
 
-- [Poarta de raportare](../../../atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java) execută 51 de cazuri unitare și înregistrează identitățile JUnit într-o singură invocare de componentă.
+- [Poarta de raportare](../../../atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java) execută 52 de cazuri unitare și înregistrează identitățile JUnit într-o singură invocare de componentă.
 - Codecul de timp Android respinge în memorie câmpurile lipsă și identificatorii de flux, fază sau poziție care nu corespund. Extent și rendererul HTML de rezervă redau intervalele originale și resping prin publicatorul real o fază străină.
-- [Calificarea depășirii bugetului FULL](../../../artifacts/qualification/reporting-full-overflow-unit-shift.json) a trecut 50/50 pe referință și 49/49 după mutare. Testele unitare verifică limita exactă a valorii obligatorii după umplerea bugetului opțional. Componenta păstrează HTML-ul incomplet și comparația eșuată originală.
+- [Calificarea valorilor comparate](../../../artifacts/qualification/reporting-comparison-values-unit-shift.json) a trecut 49/49 pe referință și 48/48 după mutare. Testele unitare verifică tipurile și decodarea fără pierderi. Componenta păstrează dovada HTML pentru JSON inline, JSON tipizat limitat și textul lung complet.
 - Compară HTML-ul canonic și recipisele execuției conform [contractului de retenție](../../platform/ATF_ReleaseRetention.md). Păstrează capturile Android lângă scenarii și verifică exact mutațiile rapoartelor sintetice.
 
 <details>
@@ -60,6 +60,7 @@ Runnerul colecțiilor deține pregătirea izolată a surselor, admiterea depende
 | [Bugetul opțional comun](../../../artifacts/qualification/reporting-optional-budget-unit-shift.json) | 13.000 B | 13.641 B |
 | [Admiterea raportului autonom](../../../artifacts/qualification/reporting-standalone-admission-unit-shift.json) | 15.807 B | 16.666 B |
 | [Valori obligatorii și depășirea FULL](../../../artifacts/qualification/reporting-full-overflow-unit-shift.json) | 13.069 B | 12.950 B |
+| [Valori comparate inline și limitate](../../../artifacts/qualification/reporting-comparison-values-unit-shift.json) | 14.648 B | 15.290 B |
 | [Amprenta capturii](../../../artifacts/qualification/reporting-capture-integrity-unit-shift.json) | 13.156 B | 12.822 B |
 
 În fiecare comparație, raportul HTML canonic s-a restaurat octet cu octet. [Valorile raportului](../../../artifacts/qualification/reporting-unit-shift.json) · [Admiterea recipiselor și profilurile de memorie](../../../artifacts/qualification/reporting-admission-unit-shift.json)
@@ -81,6 +82,8 @@ Runnerul colecțiilor deține pregătirea izolată a surselor, admiterea depende
 [Calificarea bugetului opțional comun](../../../artifacts/qualification/reporting-optional-budget-unit-shift.json) a trecut 52/52 pe referință și 51/51 după mutare. Testele unitare verifică rezervarea bugetului, refuzurile și contabilizarea contextului capturat. Componenta Extent păstrează inventarul publicat, omiterea notei care depășește bugetul, ordinea câmpurilor obligatorii și ultima valoare integrală.
 
 [Calificarea admiterii raportului autonom](../../../artifacts/qualification/reporting-standalone-admission-unit-shift.json) a trecut 51/51 pe referință și 50/50 după mutare. Testele unitare verifică amprenta originală și resping octeții modificați sau referințele externe. Componenta admite în continuare fișierul detașat real și verifică refuzurile la citire.
+
+[Calificarea depășirii bugetului FULL](../../../artifacts/qualification/reporting-full-overflow-unit-shift.json) a trecut 50/50 pe referință și 49/49 după mutare. Testele unitare verifică limita exactă a valorii obligatorii după umplerea bugetului opțional. Componenta păstrează HTML-ul incomplet și comparația eșuată originală.
 
 </details>
 
