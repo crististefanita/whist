@@ -2,7 +2,6 @@ package atf.tests.reporting;
 
 import atf.android.evidence.component.ComponentInputs;
 import atf.testkit.AtfComponentTest;
-import atf.tests.learning.EvidencePolicyYamlUnitTest;
 import atf.tests.learning.EvidenceSelectionPolicyUnitTest;
 import atf.tests.learning.InlineComparisonValuesUnitTest;
 import atf.tests.learning.LearningReceiptAdmissionUnitTest;
@@ -40,13 +39,12 @@ class GameEvidenceBodiesContractTest {
                 entry(GameEvidenceBodiesUnitTest.class, 8L),
                 entry(ReportTextValueMatcherTest.class, 3L),
                 entry(GameReportTextAuditContractTest.class, 3L),
-                entry(EvidenceSelectionPolicyUnitTest.class, 6L),
+                entry(EvidenceSelectionPolicyUnitTest.class, 12L),
                 entry(GameReportPresentationUnitTest.class, 6L),
                 entry(StandaloneReportReferencesUnitTest.class, 6L),
                 entry(InlineComparisonValuesUnitTest.class, 2L),
                 entry(LearningReceiptAdmissionUnitTest.class, 8L),
                 entry(ReportHeapProfileUnitTest.class, 1L),
-                entry(EvidencePolicyYamlUnitTest.class, 6L),
                 entry(NativeModuleResultsUnitTest.class, 3L));
         var request = LauncherDiscoveryRequestBuilder.request()
                 .selectors(unitPopulation.keySet().stream().map(Class::getName).sorted()
