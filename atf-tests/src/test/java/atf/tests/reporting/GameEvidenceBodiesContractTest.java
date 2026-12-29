@@ -43,7 +43,7 @@ class GameEvidenceBodiesContractTest {
                 entry(EvidenceSelectionPolicyUnitTest.class, 6L),
                 entry(GameReportPresentationUnitTest.class, 6L),
                 entry(StandaloneReportReferencesUnitTest.class, 6L),
-                entry(InlineComparisonValuesUnitTest.class, 1L),
+                entry(InlineComparisonValuesUnitTest.class, 2L),
                 entry(LearningReceiptAdmissionUnitTest.class, 8L),
                 entry(ReportHeapProfileUnitTest.class, 1L),
                 entry(EvidencePolicyYamlUnitTest.class, 6L),
