@@ -61,8 +61,7 @@ Extinde [probele de istoric păstrate](../game/ATF_ScoreHistory.md#verificarea-m
 
 - Înainte de joc, starea identică la trei locuri afișează aceleași nume lizibile în APK și Chrome. Derularea mâinii de 17 cărți și trecerea la AI încă necesită o probă pereche.
 - APK-ul candidat păstrează antetul, detaliile mâinii și atuul vizibile înainte și după depunerea cărții la cinci și șase locuri, în EN și RO. [Calificarea pereche a antetului](../../artifacts/qualification/web-compact-android/README.md#compact-header-fix)
-- Capturile Chrome la șase locuri sunt noi. Pentru cinci locuri, comparația reutilizează capturile Chrome cu același boot Android, profil, fișiere Web și stare de joc. Reluarea proaspătă în Chrome la cinci locuri rămâne deschisă.
-- Recipisa identifică ambii utilizatori temporari când o pereche folosește sesiuni separate pe același boot Android, proces System Server și profil compact.
+- La cinci locuri, capturile noi ale APK-ului și Chrome în EN și RO folosesc aceeași sesiune Android compactă și aceeași stare de joc validă. [Calificarea la cinci locuri](../../artifacts/qualification/web-compact-android/README.md#compact-five-fresh)
 
 | Suprafață | Verificare rămasă |
 |---|---|

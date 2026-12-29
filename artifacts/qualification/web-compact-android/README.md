@@ -61,11 +61,11 @@ flowchart LR
 | Reguli și program | Calificat / Calificat |
 | Trecere la AI · 3 locuri | Geometrie observată / Geometrie observată |
 | Trecere la AI · 4 locuri | Calificat / Calificat |
-| Trecere la AI · 5 locuri | Deschis / Deschis |
+| Trecere la AI · 5 locuri | Calificat / Calificat ([APK candidat](#compact-five-fresh)) |
 | Trecere la AI · 6 locuri | Calificat / Calificat |
 
 - Înainte de joc, starea identică la trei locuri afișează aceleași nume lizibile în APK și Chrome. Derularea mâinii de 17 cărți și trecerea la AI încă necesită o probă pereche.
-- La cinci locuri în Coborâre și urcare, antetul din APK este complet deasupra ecranului înainte și după joc, în EN și RO. Chrome afișează antetul. Ambele aplicații au jucat aceeași carte și au ajuns în aceeași stare de joc. [Dovada la cinci locuri](evidence/five-seat-header.json)
+- La cinci locuri în Coborâre și urcare, antetul din APK-ul semnat 0.35.2 este complet deasupra ecranului înainte și după joc, în EN și RO. Chrome afișează antetul. Ambele aplicații au jucat aceeași carte și au ajuns în aceeași stare de joc. [Dovada la cinci locuri](evidence/five-seat-header.json)
 - În APK-ul semnat 0.35.2, titlul pe două rânduri din Whist românesc lung la șase locuri taie primii 62 px logici din detaliile mâinii și din chenarul atuului. Dovezile acoperă EN și RO înainte și după depunerea cărții.
 - Recipisa identifică ambii utilizatori temporari când o pereche folosește sesiuni separate pe același boot Android, proces System Server și profil compact.
 
@@ -84,4 +84,12 @@ APK-ul candidat păstrează titlul, detaliile mâinii și atuul în afara zonei 
 
 [Recipisa corectării antetului](evidence/compact-header-fix.json) leagă APK-ul construit local și Chrome, amprentele PNG/XML originale și restaurarea profilului Android. Observațiile de mai sus despre versiunea 0.35.2 păstrează dovada defectelor inițiale.
 
-Capturile Chrome la șase locuri sunt noi. Pentru cinci locuri, comparația reutilizează capturile Chrome cu același boot Android, profil, fișiere Web și stare de joc. Reluarea proaspătă în Chrome la cinci locuri rămâne deschisă.
+Calificarea inițială a antetului a capturat Chrome la șase locuri și a folosit cadre Chrome anterioare la cinci. Calificarea de mai jos capturează ambele aplicații la cinci locuri în aceeași sesiune Android.
+
+<a id="compact-five-fresh"></a>
+
+## Comparația reluată la cinci locuri
+
+APK-ul candidat și Chrome au folosit aceeași stare de joc Coborâre și urcare pe Android API 28, la 720 × 1280, 360 dpi și scară de text 100%. Ambele aplicații au jucat cartea legală 2♠ în EN și RO.
+
+[Recipisa perechii](evidence/compact-five-fresh.json) leagă ambele limbi și ambele aplicații de capturile PNG/XML și consemnează restaurarea profilului Android.
