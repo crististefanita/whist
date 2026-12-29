@@ -3883,3 +3883,18 @@ testChanges:
     paths:
       - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseArtifactLayoutGovernanceTest.java
 ```
+
+### Amprenta cititorului pentru legăturile din dosar
+
+```
+yaml
+testChanges:
+  - id: WHIST-0353-WEB-LINK-READER-RO
+    status: ACTIVE
+    base: 3a560ccdd280fbf4b3172685b2d4bc8d196f71ca
+    expires: 2027-01-31
+    reason: Bind the edition-local documentation checks and resolve Markdown link fragments as URLs before checking files.
+    proof: 'node --test --test-concurrency=1 atf-tests/tools/web-release-dossier.test.mjs'
+    paths:
+      - config/atf-component-reader-seals.json
+```

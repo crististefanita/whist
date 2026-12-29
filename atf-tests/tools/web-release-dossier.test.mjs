@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {verifyWebDossier} from './web-release-dossier.mjs';
-import {fileURLToPath} from 'node:url';
+import {fileURLToPath,pathToFileURL} from 'node:url';
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 
 test('APK and Web indexes share the contract, audit roles and relative artifact navigation',()=>{
@@ -13,7 +13,11 @@ test('APK and Web indexes share the contract, audit roles and relative artifact 
  for(const file of ['atf-ui-browser/tests/README.md','atf-test-android/src/test/java/atf/android/e2e/display/README.md']){
   const text=fs.readFileSync(path.join(project,file),'utf8');
   for(const marker of ['table-audit-contract: TABLE-PHASE-CONTINUITY','table-audit-levels: component,e2e','table-audit-steps: GIVEN,WHEN,THEN'])assert.ok(text.includes(marker),file+' '+marker);
-  const destinations=[...text.matchAll(/\]\(([^)]+)\)/g)].map(n=>{assert.ok(!/^(?:[a-z]+:|\/)/i.test(n[1]),'Index links are relative');return path.resolve(project,path.dirname(file),n[1]);});
+  const readme = pathToFileURL(path.join(project, file));
+  const destinations = [...text.matchAll(/\]\(([^)]+)\)/g)].map(([, href]) => {
+   assert.ok(!/^(?:[a-z][a-z0-9+.-]*:|[/\\])/i.test(href), `${file} links to a relative destination: ${href}`);
+   return fileURLToPath(new URL(href, readme));
+  });
   for(const target of ['docs/testing/components/ATF_TableContinuity.md','artifacts/README.md','artifacts/WEB/README.md'])assert.ok(destinations.includes(path.resolve(project,target)),file+' owns '+target);
   for(const target of destinations)assert.ok(fs.statSync(target).isFile());
  }
