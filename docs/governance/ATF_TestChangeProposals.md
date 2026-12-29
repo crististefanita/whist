@@ -3896,4 +3896,13 @@ testChanges:
     proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=WebReleaseDossierComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
       - config/atf-component-reader-seals.json
+      - atf-tests/tools/web-release-dossier.test.mjs
+  - id: WHIST-0353-WEB-LINK-TEST-EN
+    status: ACTIVE
+    base: fc12655851de4a33545e954f024dfcb7e889ae53
+    expires: 2027-01-31
+    reason: Resolve relative Markdown links and fragments in the audited Web dossier test without weakening ownership checks.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=WebReleaseDossierComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/web-release-dossier.test.mjs
 ```
