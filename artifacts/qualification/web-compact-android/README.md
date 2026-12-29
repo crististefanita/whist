@@ -61,11 +61,11 @@ flowchart LR
 | Rules and schedule | Qualified / Qualified |
 | Table handoff · 3 seats | Layout observed / Layout observed |
 | Table handoff · 4 seats | Qualified / Qualified |
-| Table handoff · 5 seats | Open / Open |
+| Table handoff · 5 seats | Qualified / Qualified ([candidate APK](#compact-five-fresh)) |
 | Table handoff · 6 seats | Qualified / Qualified |
 
 - Before play, the identical three-seat checkpoint shows the same readable player names in the APK and Chrome. The 17-card hand reveal and handoff still need a paired result.
-- At five seats in Down and Up, the APK header is entirely above the display before and after play in EN and RO. Chrome shows the header. The two clients played the same card and reached the same checkpoint. [Five-seat evidence](evidence/five-seat-header.json)
+- At five seats in Down and Up, the header of the signed 0.35.2 APK is entirely above the display before and after play in EN and RO. Chrome shows the header. The two clients played the same card and reached the same checkpoint. [Five-seat evidence](evidence/five-seat-header.json)
 - Signed APK 0.35.2 clips the upper 62 logical pixels of the hand details and trump tile when the six-seat Long Romanian title wraps. The evidence records EN and RO before and after the played card.
 - The receipt identifies both disposable users when a pair spans leases on the same Android boot, System Server and compact profile.
 
@@ -84,4 +84,12 @@ The candidate APK keeps the title, hand details and trump outside the scrolling 
 
 [Header fix receipt](evidence/compact-header-fix.json) binds the locally built APK and Chrome, the original PNG/XML hashes and restoration of the Android test profile. The release 0.35.2 observations above record the original defects.
 
-The six-seat Chrome captures are fresh. The five-seat comparison reuses the recorded Chrome frames from the same Android boot, profile, browser assets and fixture. A fresh five-seat Chrome replay remains open.
+The original header fix qualification captured Chrome at six seats and used earlier Chrome frames at five. The five-seat qualification below captures both clients in a single Android session.
+
+<a id="compact-five-fresh"></a>
+
+## Fresh five-seat comparison
+
+The candidate APK and Chrome used the same Down and Up checkpoint on Android API 28 at 720 × 1280, 360 dpi and 100% text scale. Both clients played the legal 2♠ in EN and RO.
+
+The [pair receipt](evidence/compact-five-fresh.json) binds both languages and both clients to their PNG/XML captures and records restoration of the Android profile.

@@ -61,8 +61,7 @@ Extend the [retained history samples](../game/ATF_ScoreHistory.md#verification-o
 
 - Before play, the identical three-seat checkpoint shows the same readable player names in the APK and Chrome. The 17-card hand reveal and handoff still need a paired result.
 - The candidate APK keeps the header, hand details and trump visible before and after the played card at five and six seats in EN and RO. [Paired header qualification](../../artifacts/qualification/web-compact-android/README.md#compact-header-fix)
-- The six-seat Chrome captures are fresh. The five-seat comparison reuses the recorded Chrome frames from the same Android boot, profile, browser assets and fixture. A fresh five-seat Chrome replay remains open.
-- The receipt identifies both disposable users when a pair spans leases on the same Android boot, System Server and compact profile.
+- At five seats, fresh APK and Chrome captures in EN and RO use the same compact Android session and legal checkpoint. [Five-seat qualification](../../artifacts/qualification/web-compact-android/README.md#compact-five-fresh)
 
 | Surface | Open check |
 |---|---|
