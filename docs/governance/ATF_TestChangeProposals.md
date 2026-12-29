@@ -3886,8 +3886,7 @@ testChanges:
 
 ### Reader seal for dossier index links
 
-```
-yaml
+```yaml
 testChanges:
   - id: WHIST-0353-WEB-LINK-READER-RO
     status: ACTIVE
