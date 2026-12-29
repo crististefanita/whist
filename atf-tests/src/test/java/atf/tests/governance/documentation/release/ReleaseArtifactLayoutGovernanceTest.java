@@ -41,13 +41,75 @@ class ReleaseArtifactLayoutGovernanceTest {
                 releaseIndex, repository, download));
         String currentSection = ReleaseCatalogPresentation.currentSection(root.resolve("artifacts/README.md"), catalog);
         AuditedAssertions.assertTrue(hasReleaseOverview(currentSection, current), "The current entry follows the structured index");
+        String language = GovernanceProject.policy(root).required("documentationLanguage").asText();
         for (Path folder : ReleaseArtifactCatalog.folders(root)) {
             AuditedAssertions.assertTrue(hasReleaseOverview(catalog, folder.getFileName().toString()), folder.toString());
-            String editionGuide = Files.readString(folder.resolve("README.md"));
-            String reportGuide = Files.readString(folder.resolve("reports/README.md"));
-            AuditedAssertions.assertTrue(editionGuide.contains("(reports/README.md)"), "The edition links to its audit index");
-            AuditedAssertions.assertTrue(reportGuide.contains("(../../../docs/testing/README.md)"), "Results point to the shared strategy");
+            AuditedAssertions.assertDoesNotThrow(() -> requireAuditRoute(folder, language), folder.toString());
         }
+    }
+
+    private static void requireAuditRoute(Path folder, String language) throws IOException {
+        String reportIndex = switch (language) {
+            case "en" -> "reports/README.md";
+            case "ro" -> "reports/README.ro.md";
+            default -> throw new IllegalArgumentException("Unsupported release documentation language: " + language);
+        };
+        if (!linksTo(Files.readString(folder.resolve("README.md")), reportIndex)) {
+            throw new IOException("RELEASE-AUDIT-LINK: " + folder.resolve(reportIndex));
+        }
+        requireStrategyLink(folder, reportIndex);
+        if (!reportIndex.equals("reports/README.md")) {
+            requireStrategyLink(folder, "reports/README.md");
+        }
+    }
+
+    private static void requireStrategyLink(Path folder, String reportIndex) throws IOException {
+        Path index = folder.resolve(reportIndex);
+        if (!Files.isRegularFile(index) || !index.toRealPath().equals(folder.toRealPath().resolve(reportIndex))) {
+            throw new IOException("RELEASE-AUDIT-INDEX: " + index);
+        }
+        if (!linksTo(Files.readString(index), "../../../docs/testing/README.md")) {
+            throw new IOException("RELEASE-AUDIT-STRATEGY: " + index);
+        }
+    }
+
+    private static boolean linksTo(String markdown, String target) {
+        return Pattern.compile("(?<!!)\\[[^\\]\\r\\n]+\\]\\(" + Pattern.quote(target) + "\\)")
+                .matcher(markdown).find();
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"en", "ro"})
+    void auditRouteRejectsMissingForeignAndWrongLanguageIndexes(String language) throws Exception {
+        Path root = project("1.2.0", List.of("1.2.0", "1.1.0"));
+        Path folder = root.resolve("artifacts/1.2.0");
+        String canonical = "reports/README.md";
+        String translated = "reports/README.ro.md";
+        String expected = language.equals("ro") ? translated : canonical;
+        String otherLanguage = language.equals("ro") ? canonical : translated;
+        String strategy = "[Strategy](../../../docs/testing/README.md)";
+        Files.writeString(folder.resolve(canonical), strategy);
+        Files.writeString(folder.resolve(translated), strategy);
+        Files.writeString(root.resolve("artifacts/1.1.0").resolve(expected), strategy);
+        Path overview = folder.resolve("README.md");
+        String goodLink = "[Audit](" + expected + ")";
+        Files.writeString(overview, goodLink);
+        assertDoesNotThrow(() -> requireAuditRoute(folder, language));
+
+        for (String invalid : List.of("# Audit", "[Audit](" + otherLanguage + ")",
+                "[Audit](../1.1.0/" + expected + ")", "!" + goodLink)) {
+            Files.writeString(overview, invalid);
+            var failure = assertThrows(IOException.class, () -> requireAuditRoute(folder, language));
+            assertTrue(failure.getMessage().startsWith("RELEASE-AUDIT-LINK"), invalid);
+        }
+        Files.writeString(overview, goodLink);
+        Path index = folder.resolve(expected);
+        Files.writeString(index, "[Strategy](../../../docs/README.md)");
+        var noStrategy = assertThrows(IOException.class, () -> requireAuditRoute(folder, language));
+        assertTrue(noStrategy.getMessage().startsWith("RELEASE-AUDIT-STRATEGY"));
+        Files.delete(index);
+        var missing = assertThrows(IOException.class, () -> requireAuditRoute(folder, language));
+        assertTrue(missing.getMessage().startsWith("RELEASE-AUDIT-INDEX"));
     }
 
     private static boolean hasReleaseOverview(String markdown, String version) {

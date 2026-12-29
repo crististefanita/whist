@@ -3839,3 +3839,47 @@ testChanges:
     paths:
       - atf-tests/src/test/java/atf/tests/learning/EvidencePolicyYamlUnitTest.java
 ```
+
+### Primary branch guidance in both editions
+
+```yaml
+testChanges:
+  - id: WHIST-PRIMARY-BRANCH-LANGUAGE-EN
+    status: ACTIVE
+    base: fc12655851de4a33545e954f024dfcb7e889ae53
+    expires: 2027-01-12
+    reason: Require the official main branch and push instruction in the declared documentation language and retain obsolete branch refusals.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=atf.tests.governance.source.workspace.PrimaryBranchGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/governance/source/workspace/PrimaryBranchGovernanceTest.java
+  - id: WHIST-PRIMARY-BRANCH-LANGUAGE-RO
+    status: ACTIVE
+    base: 3a560ccdd280fbf4b3172685b2d4bc8d196f71ca
+    expires: 2027-01-12
+    reason: Require the official main branch and push instruction in the declared documentation language and retain obsolete branch refusals.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=atf.tests.governance.source.workspace.PrimaryBranchGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/governance/source/workspace/PrimaryBranchGovernanceTest.java
+```
+
+### Audit index for each release edition
+
+```yaml
+testChanges:
+  - id: WHIST-LOCAL-AUDIT-INDEX-EN
+    status: ACTIVE
+    base: fc12655851de4a33545e954f024dfcb7e889ae53
+    expires: 2027-01-12
+    reason: Follow the published audit index for the documentation edition and retain the canonical evidence and existing rejection cases.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=atf.tests.governance.documentation.release.ReleaseArtifactLayoutGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseArtifactLayoutGovernanceTest.java
+  - id: WHIST-LOCAL-AUDIT-INDEX-RO
+    status: ACTIVE
+    base: 3a560ccdd280fbf4b3172685b2d4bc8d196f71ca
+    expires: 2027-01-12
+    reason: Follow the published audit index for the documentation edition and retain the canonical evidence and existing rejection cases.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=atf.tests.governance.documentation.release.ReleaseArtifactLayoutGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseArtifactLayoutGovernanceTest.java
+```
