@@ -3771,3 +3771,115 @@ testChanges:
       - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
       - config/atf-component-reader-seals.json
 ```
+
+## Whist 0.35.3 release
+
+```yaml
+testChanges:
+  - id: WHIST-0353-RELEASE-VERSION-EN
+    status: ACTIVE
+    base: fc12655851de4a33545e954f024dfcb7e889ae53
+    expires: 2027-01-31
+    reason: Bind Whist 0.35.3 to its signed Android build and verify protected build metadata and component reuse boundaries.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - whist-lab-app/app/build.gradle
+  - id: WHIST-0353-RELEASE-VERSION-RO
+    status: ACTIVE
+    base: a31609e6f255da497abe81c40de915bf8518abb4
+    expires: 2027-01-31
+    reason: Bind Whist 0.35.3 to its signed Android build and verify protected build metadata and component reuse boundaries.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - whist-lab-app/app/build.gradle
+```
+
+### Whist 0.35.3 reporting package cohesion
+
+```yaml
+testChanges:
+  - id: WHIST-0353-REPORTING-COHESION-EN
+    status: ACTIVE
+    base: fc12655851de4a33545e954f024dfcb7e889ae53
+    expires: 2027-01-31
+    reason: Keep the reporting policy unit tests cohesive and verify the governed Java source boundaries.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=EvidenceSelectionPolicyUnitTest,GameEvidenceBodiesContractTest,AtfSourceQualityGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionPolicyUnitTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+  - id: WHIST-0353-REPORTING-COHESION-RO
+    status: ACTIVE
+    base: b4645f6e11731e06becfebb0e6f29fec318f287e
+    expires: 2027-01-31
+    reason: Keep the reporting policy unit tests cohesive and verify the governed Java source boundaries.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=EvidenceSelectionPolicyUnitTest,GameEvidenceBodiesContractTest,AtfSourceQualityGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionPolicyUnitTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+  - id: WHIST-0353-REPORTING-COHESION-REMOVE-EN
+    status: ACTIVE
+    base: fc12655851de4a33545e954f024dfcb7e889ae53
+    expires: 2027-01-31
+    reason: Remove the former YAML evidence-policy test file after moving all six cases into the existing policy unit suite.
+    allowDelete: true
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=EvidenceSelectionPolicyUnitTest,GameEvidenceBodiesContractTest,AtfSourceQualityGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/learning/EvidencePolicyYamlUnitTest.java
+  - id: WHIST-0353-REPORTING-COHESION-REMOVE-RO
+    status: ACTIVE
+    base: b4645f6e11731e06becfebb0e6f29fec318f287e
+    expires: 2027-01-31
+    reason: Remove the former YAML evidence-policy test file after moving all six cases into the existing policy unit suite.
+    allowDelete: true
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=EvidenceSelectionPolicyUnitTest,GameEvidenceBodiesContractTest,AtfSourceQualityGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/learning/EvidencePolicyYamlUnitTest.java
+```
+
+### Primary branch guidance in both editions
+
+```yaml
+testChanges:
+  - id: WHIST-PRIMARY-BRANCH-LANGUAGE-EN
+    status: ACTIVE
+    base: fc12655851de4a33545e954f024dfcb7e889ae53
+    expires: 2027-01-12
+    reason: Require the official main branch and push instruction in the declared documentation language and retain obsolete branch refusals.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=atf.tests.governance.source.workspace.PrimaryBranchGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/governance/source/workspace/PrimaryBranchGovernanceTest.java
+  - id: WHIST-PRIMARY-BRANCH-LANGUAGE-RO
+    status: ACTIVE
+    base: 3a560ccdd280fbf4b3172685b2d4bc8d196f71ca
+    expires: 2027-01-12
+    reason: Require the official main branch and push instruction in the declared documentation language and retain obsolete branch refusals.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=atf.tests.governance.source.workspace.PrimaryBranchGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/governance/source/workspace/PrimaryBranchGovernanceTest.java
+```
+
+### Audit index for each release edition
+
+```yaml
+testChanges:
+  - id: WHIST-LOCAL-AUDIT-INDEX-EN
+    status: ACTIVE
+    base: fc12655851de4a33545e954f024dfcb7e889ae53
+    expires: 2027-01-12
+    reason: Follow the published audit index for the documentation edition and retain the canonical evidence and existing rejection cases.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=atf.tests.governance.documentation.release.ReleaseArtifactLayoutGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseArtifactLayoutGovernanceTest.java
+  - id: WHIST-LOCAL-AUDIT-INDEX-RO
+    status: ACTIVE
+    base: 3a560ccdd280fbf4b3172685b2d4bc8d196f71ca
+    expires: 2027-01-12
+    reason: Follow the published audit index for the documentation edition and retain the canonical evidence and existing rejection cases.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=atf.tests.governance.documentation.release.ReleaseArtifactLayoutGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseArtifactLayoutGovernanceTest.java
+```

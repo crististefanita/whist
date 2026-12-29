@@ -35,10 +35,26 @@ class PrimaryBranchGovernanceTest {
     @Test void releaseGuidanceAndRepositoryDocumentsUseMainWithoutStaleBranchTargets() throws Exception {
         Path root = GovernanceProject.locateProjectRoot();
         String releaseGuide = Files.readString(root.resolve("docs/testing/ATF_ReleaseQualification.md"));
-        AuditedAssertions.assertTrue(releaseGuide.contains("The official repository branch is `main`"));
-        AuditedAssertions.assertTrue(releaseGuide.contains("push the commit to `main`"));
+        String language = GovernanceProject.policy(root).required("documentationLanguage").asText();
+        AuditedAssertions.assertEquals(List.of(), releaseMainGuidance(language).missingFrom(releaseGuide),
+                "Release qualification guide must declare the official branch and the push to main in " + language);
         var stale = legacyReferences(root);
         AuditedAssertions.assertEquals(List.of(), stale, "Remove obsolete primary-branch references from docs, release notes and automation");
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"en", "ro"})
+    void releaseGuidanceRequiresBothMainClaimsInTheDeclaredLanguage(String language) {
+        var guidance = releaseMainGuidance(language);
+        String official = guidance.officialBranch();
+        String publication = guidance.publication();
+        AuditedAssertions.assertEquals(List.of(), guidance.missingFrom(official + "\n" + publication));
+        AuditedAssertions.assertEquals(List.of(official),
+                guidance.missingFrom(official.replace("`main`", "`master`") + "\n" + publication));
+        AuditedAssertions.assertEquals(List.of(publication),
+                guidance.missingFrom(official + "\n" + publication.replace("`main`", "`main_RO`")));
+        AuditedAssertions.assertEquals(List.of(publication), guidance.missingFrom(official));
+        AuditedAssertions.assertEquals(List.of(official), guidance.missingFrom(publication));
     }
 
     @ParameterizedTest
@@ -58,6 +74,19 @@ class PrimaryBranchGovernanceTest {
         AuditedAssertions.assertFalse(containsLegacyPrimaryReference("Master trumps remain a public lower bound."));
     }
 
+    private static ReleaseMainGuidance releaseMainGuidance(String language) {
+        return switch (language) {
+            case "en" -> new ReleaseMainGuidance("The official repository branch is `main`", "push the commit to `main`");
+            case "ro" -> new ReleaseMainGuidance("Ramura oficială a proiectului este `main`", "împinge commit-ul pe `main`");
+            default -> throw new IllegalArgumentException("Unsupported release documentation language: " + language);
+        };
+    }
+
+    private record ReleaseMainGuidance(String officialBranch, String publication) {
+        List<String> missingFrom(String guide) {
+            return Stream.of(officialBranch, publication).filter(claim -> !guide.contains(claim)).toList();
+        }
+    }
     private static List<String> legacyReferences(Path root) throws IOException {
         List<Path> scopes = List.of(root.resolve("README.md"), root.resolve(".github"), root.resolve("docs"),
                 root.resolve("artifacts"), root.resolve("scripts"));
