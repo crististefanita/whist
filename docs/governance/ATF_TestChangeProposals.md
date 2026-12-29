@@ -3805,7 +3805,6 @@ testChanges:
     reason: Keep the reporting policy unit tests cohesive and verify the governed Java source boundaries.
     proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=EvidenceSelectionPolicyUnitTest,GameEvidenceBodiesContractTest,AtfSourceQualityGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
-      - atf-tests/src/test/java/atf/tests/learning/EvidencePolicyYamlUnitTest.java
       - atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionPolicyUnitTest.java
       - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
       - config/atf-component-dependencies.json
@@ -3817,9 +3816,26 @@ testChanges:
     reason: Keep the reporting policy unit tests cohesive and verify the governed Java source boundaries.
     proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=EvidenceSelectionPolicyUnitTest,GameEvidenceBodiesContractTest,AtfSourceQualityGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
-      - atf-tests/src/test/java/atf/tests/learning/EvidencePolicyYamlUnitTest.java
       - atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionPolicyUnitTest.java
       - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
       - config/atf-component-dependencies.json
       - config/atf-component-reader-seals.json
+  - id: WHIST-0353-REPORTING-COHESION-REMOVE-EN
+    status: ACTIVE
+    base: fc12655851de4a33545e954f024dfcb7e889ae53
+    expires: 2027-01-31
+    reason: Remove the former YAML evidence-policy test file after moving all six cases into the existing policy unit suite.
+    allowDelete: true
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=EvidenceSelectionPolicyUnitTest,GameEvidenceBodiesContractTest,AtfSourceQualityGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/learning/EvidencePolicyYamlUnitTest.java
+  - id: WHIST-0353-REPORTING-COHESION-REMOVE-RO
+    status: ACTIVE
+    base: b4645f6e11731e06becfebb0e6f29fec318f287e
+    expires: 2027-01-31
+    reason: Remove the former YAML evidence-policy test file after moving all six cases into the existing policy unit suite.
+    allowDelete: true
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=EvidenceSelectionPolicyUnitTest,GameEvidenceBodiesContractTest,AtfSourceQualityGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/learning/EvidencePolicyYamlUnitTest.java
 ```
