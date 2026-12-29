@@ -3893,7 +3893,7 @@ testChanges:
     base: 3a560ccdd280fbf4b3172685b2d4bc8d196f71ca
     expires: 2027-01-31
     reason: Bind the edition-local documentation checks and resolve Markdown link fragments as URLs before checking files.
-    proof: 'node --test --test-concurrency=1 atf-tests/tools/web-release-dossier.test.mjs'
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=WebReleaseDossierComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
       - config/atf-component-reader-seals.json
 ```
