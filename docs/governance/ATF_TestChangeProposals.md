@@ -3743,3 +3743,31 @@ testChanges:
       - atf-tests/src/test/java/atf/tests/reporting/GameReportPublicationContractTest.java
       - config/atf-component-reader-seals.json
 ```
+
+Inline and bounded comparison values
+
+```yaml
+testChanges:
+  - id: WHIST-REPORT-UNIT-EIGHTEEN-EN
+    status: ACTIVE
+    base: 849eadb97309dab254f8ecc741919508b22e9478
+    expires: 2027-01-31
+    reason: Move comparison value classification and lossless bounded decoding to the unit gate. Preserve published HTML for typed and inline JSON and complete long-text recovery.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=atf.tests.suites.components.AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/learning/InlineComparisonValuesUnitTest.java
+      - atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - config/atf-component-reader-seals.json
+  - id: WHIST-REPORT-UNIT-EIGHTEEN-RO
+    status: ACTIVE
+    base: 4bb16fc5e9d369b5b53e9151be0b800c7f52146c
+    expires: 2027-01-31
+    reason: Move comparison value classification and lossless bounded decoding to the unit gate. Preserve published HTML for typed and inline JSON and complete long-text recovery.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=atf.tests.suites.components.AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/learning/InlineComparisonValuesUnitTest.java
+      - atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - config/atf-component-reader-seals.json
+```
