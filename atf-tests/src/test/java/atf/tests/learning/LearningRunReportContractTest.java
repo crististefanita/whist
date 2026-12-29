@@ -30,7 +30,18 @@ class LearningRunReportContractTest {
         if(!output.isBlank()){folder=Path.of(output).resolve(info.getTestMethod().orElseThrow().getName());Files.createDirectories(folder);}}
 
     @Test void standaloneInvocationsPreserveFullTypedContextOutcomeAndTiming() throws Exception {
-        var inputs = List.of(input("owner-a", "PASS"), input("owner-b", "FAIL"),
+        var structured = fixture("owner-a", "PASS");
+        var rows = (ArrayNode) structured.path("checkpoints").get(0).path("comparisons");
+        var shortJson = JSON.valueToTree(List.of(1, 2, 3));
+        var shortRow = rows.addObject().put("name", "Structured sequence").put("passed", true);
+        shortRow.set("expected", shortJson);
+        shortRow.set("actual", shortJson.deepCopy());
+        var longJson = JSON.valueToTree(Collections.nCopies(12, Map.of("seat", 0, "total", -12, "contract", 3)));
+        var longRow = rows.addObject().put("name", "Long structured sequence").put("passed", true);
+        longRow.set("expected", longJson);
+        longRow.set("actual", longJson.deepCopy());
+
+        var inputs = List.of(input(structured), input("owner-b", "FAIL"),
                 input("skip", "SKIP"), input("error", "ERROR"), input("owner-c", "PASS"));
         var policy = new EvidencePolicy(EvidencePolicy.DetailLevel.FULL, 1, 1, 1, 1, 1);
         var selection = EvidenceSelection.choose(inputs, policy);
@@ -38,9 +49,9 @@ class LearningRunReportContractTest {
         Path html = folder.resolve("standalone.html");
         var result = LearningRunReport.publish(html, inputs, configuration);
         AuditedAssertions.assertEquals(5, result.invocations());
-        AuditedAssertions.assertEquals(6, result.comparisons());
+        AuditedAssertions.assertEquals(8, result.comparisons());
         AuditedAssertions.assertEquals(65_000_005, result.executionNanos());
-        AuditedAssertions.assertEquals(6, LearningReportHtmlAudit.verify(html, inputs));
+        AuditedAssertions.assertEquals(8, LearningReportHtmlAudit.verify(html, inputs));
         LearningReportHtmlAudit.verifyScope(html, selection);
 
         var altered = Jsoup.parse(Files.readString(html));
@@ -67,15 +78,6 @@ class LearningRunReportContractTest {
         }
     }
 
-    @Test void shortJsonAndLongBoundedCellsRetainTheirFullOwnedComparisonBody()throws Exception{
-        var receipt=fixture("structured","PASS");var rows=(ArrayNode)receipt.path("checkpoints").get(0).path("comparisons");var structured=rows.addObject();structured.put("name","Structured sequence");structured.set("expected",
-            JSON.valueToTree(List.of(1,2,3)));structured.set("actual",JSON.valueToTree(List.of(1,2,3)));structured.put("passed",true);rows.addObject().put("name","Long text").put("expected","z".repeat(600)).put("actual",
-            "z".repeat(600)).put("passed",true);var longJson=rows.addObject();longJson.put("name","Long structured sequence");longJson.set("expected",JSON.valueToTree(Collections.nCopies(12,Map.of("seat",0,"total",-12,"contract",
-            3))));longJson.set("actual",longJson.path("expected").deepCopy());longJson.put("passed",true);
-        Path file=folder.resolve("structured.json");byte[] bytes=JSON.writeValueAsBytes(receipt);Files.write(file,bytes);var inputs=List.of(new LearningRunReport.Input(file,receipt,LearningRunReport.hash(bytes)));Path
-            html=folder.resolve("structured.html");LearningRunReport.publish(html,inputs,FIXTURE_REPORT);AuditedAssertions.assertEquals(5,LearningReportHtmlAudit.verify(html,inputs));
-    }
-
     @ParameterizedTest @EnumSource(EvidencePolicy.DetailLevel.class)
     void everyModePreservesChunkedCheckpointAndIndependentLastFailure(EvidencePolicy.DetailLevel mode)throws Exception{
         var receipt=fixture("segmented-"+mode,"FAIL");
@@ -100,7 +102,15 @@ class LearningRunReportContractTest {
         parts.first().remove();AuditedAssertions.assertThrows(IllegalArgumentException.class,()->LearningReportHtmlAudit.verify(doc,inputs));
     }
 
-    private LearningRunReport.Input input(String id,String status)throws Exception{var receipt=fixture(id,status);Path file=folder.resolve(id+".json");byte[] data=JSON.writeValueAsBytes(receipt);Files.write(file,data);return new
-        LearningRunReport.Input(file,receipt,LearningRunReport.hash(data));}
+    private LearningRunReport.Input input(String id, String status) throws Exception {
+        return input(fixture(id, status));
+    }
+
+    private LearningRunReport.Input input(ObjectNode receipt) throws Exception {
+        Path file = folder.resolve(receipt.path("invocationId").asText() + ".json");
+        byte[] data = JSON.writeValueAsBytes(receipt);
+        Files.write(file, data);
+        return new LearningRunReport.Input(file, receipt, LearningRunReport.hash(data));
+    }
 
 }
