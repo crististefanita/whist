@@ -3744,7 +3744,7 @@ testChanges:
       - config/atf-component-reader-seals.json
 ```
 
-Inline and bounded comparison values
+### Inline and bounded comparison values
 
 ```yaml
 testChanges:
