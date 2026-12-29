@@ -3793,3 +3793,33 @@ testChanges:
     paths:
       - whist-lab-app/app/build.gradle
 ```
+
+### Whist 0.35.3 reporting package cohesion
+
+```yaml
+testChanges:
+  - id: WHIST-0353-REPORTING-COHESION-EN
+    status: ACTIVE
+    base: fc12655851de4a33545e954f024dfcb7e889ae53
+    expires: 2027-01-31
+    reason: Keep the reporting policy unit tests cohesive and verify the governed Java source boundaries.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=EvidenceSelectionPolicyUnitTest,GameEvidenceBodiesContractTest,AtfSourceQualityGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/learning/EvidencePolicyYamlUnitTest.java
+      - atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionPolicyUnitTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+  - id: WHIST-0353-REPORTING-COHESION-RO
+    status: ACTIVE
+    base: b4645f6e11731e06becfebb0e6f29fec318f287e
+    expires: 2027-01-31
+    reason: Keep the reporting policy unit tests cohesive and verify the governed Java source boundaries.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=EvidenceSelectionPolicyUnitTest,GameEvidenceBodiesContractTest,AtfSourceQualityGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/learning/EvidencePolicyYamlUnitTest.java
+      - atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionPolicyUnitTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+```
