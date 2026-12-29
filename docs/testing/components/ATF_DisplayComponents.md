@@ -204,7 +204,7 @@ Whist's `GameScreen.observeTable()` binds the mounted page through `WhistSurface
 - Replacing or leaving the screen disposes its original owner. A repaint during capture must fail the final epoch check.
 - A late first-draw callback returns before changing the replacement table's listener. The current callback starts collection only once.
 - Detaching the current table removes both collection listeners and suspends the visible interval. A replacement resumes that interval on its first draw, and deliveries from the old table cannot affect it. [Android collection evidence](../../../artifacts/qualification/collection-interruption/README.md)
-- Controlled Android fixtures verify this integration contract separately from native glyph visibility.
+- [`missingDuplicateClippedAndDisposedWhistBindingsAreRejected`](../../../atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/nativeproof/WhistBindingComponentTest.java) uses controlled Android Views to verify `STALE_RENDER_OWNER` when the owner is disposed during capture. Later captures fail before reading Views. [Device acceptance](../reporting/ATF_Display.md) checks the real rendering separately.
 
 ```mermaid
 flowchart LR
