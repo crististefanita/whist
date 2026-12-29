@@ -3772,29 +3772,29 @@ testChanges:
       - config/atf-component-reader-seals.json
 ```
 
-## Versiunea Whist 0.35.3
+## Versiunea Whist 0.36.0
 
 ```yaml
 testChanges:
-  - id: WHIST-0353-RELEASE-VERSION-EN
+  - id: WHIST-0360-RELEASE-VERSION-EN
     status: ACTIVE
     base: fc12655851de4a33545e954f024dfcb7e889ae53
     expires: 2027-01-31
-    reason: Bind Whist 0.35.3 to its signed Android build and verify protected build metadata and component reuse boundaries.
+    reason: Bind the governed minor version for the compact header correction to the signed Android build and verify the component reuse boundary.
     proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
       - whist-lab-app/app/build.gradle
-  - id: WHIST-0353-RELEASE-VERSION-RO
+  - id: WHIST-0360-RELEASE-VERSION-RO
     status: ACTIVE
-    base: a31609e6f255da497abe81c40de915bf8518abb4
+    base: 2bc73f61cb1c0301d84d4e09a0338e54b75cba53
     expires: 2027-01-31
-    reason: Bind Whist 0.35.3 to its signed Android build and verify protected build metadata and component reuse boundaries.
+    reason: Bind the governed minor version for the compact header correction to the signed Android build and verify the component reuse boundary.
     proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
       - whist-lab-app/app/build.gradle
 ```
 
-### Coeziunea pachetului de raportare Whist 0.35.3
+### Coeziunea pachetului de raportare
 
 ```yaml
 testChanges:
