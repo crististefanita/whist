@@ -61,7 +61,7 @@ Defectele de date de intrare se corectează în consumator; cerințele generice 
 |---|---|
 | Sunt păstrate eșecurile și omisiunile declarate? | [EvidenceSelectionContractTest](../../../atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionContractTest.java) verifică selecția, limitele și configurația capturată. |
 | Valorile publicate corespund intrării? | [LearningRunReportContractTest](../../../atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractTest.java) confruntă valorile și mutațiile deliberate. |
-| Captura rămâne în punctul ei de control? | [AndroidInlineScreenshotReportContractTest](../../../atf-tests/src/test/java/atf/tests/contracts/AndroidInlineScreenshotReportContractTest.java) verifică PNG-ul inline, inclusiv observația fără aserții inventate. |
+| Captura rămâne în punctul ei de control? | [Punctul de control Android](../../../atf-tests/src/test/java/atf/tests/contracts/AndroidInlineScreenshotReportContractTest.java) păstrează PNG-ul inline și titlul. [Observația cu imagini](../../../atf-tests/src/test/java/atf/tests/contracts/LegacyUiMediaReportContractTest.java) păstrează cadrele originale fără rânduri de aserții. |
 | Se poate publica pentru alt joc? | [Admiterea domeniului](../../learning/ATF_GameTransfer.md) cere adaptor semantic; existența API-ului generic nu stabilește sensul unui eveniment nou. |
 
 [Verificarea focalizată](../../../atf-tests/README.md#verificare-focalizată) deține comanda de pornire. Contractele de date, structura HTML și interacțiunea în browser au calificări distincte; un rezultat static nu certifică navigarea interactivă.
