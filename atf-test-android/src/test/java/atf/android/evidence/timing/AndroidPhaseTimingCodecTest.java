@@ -43,6 +43,22 @@ class AndroidPhaseTimingCodecTest {
         assertEquals("Android phase timing owner/schema mismatch: phase.0.timing", refusal.getMessage());
     }
 
+    @Test void timingCannotClaimAnotherPhaseInTheSameCapturedFlow() {
+        var properties = recorded();
+        var setup = AndroidPhaseTimingCodec.read(properties, "phase.0.timing", "flow", "SETUP", 0).orElseThrow();
+        var body = new AndroidPhaseTiming("flow", "TEST BODY", 1,
+                List.of(new AndroidPhaseTiming.Interval(100, 200, 30, 10)), false);
+        AndroidPhaseTimingCodec.write(properties, "phase.1.timing", body);
+        assertEquals(body, AndroidPhaseTimingCodec.read(properties, "phase.1.timing", "flow", "TEST BODY", 1).orElseThrow());
+
+        properties.setProperty("phase.1.timing.phaseName", "SETUP");
+
+        var refusal = assertThrows(IllegalArgumentException.class,
+                () -> AndroidPhaseTimingCodec.read(properties, "phase.1.timing", "flow", "TEST BODY", 1));
+        assertEquals("Android phase timing owner/schema mismatch: phase.1.timing", refusal.getMessage());
+        assertEquals(setup, AndroidPhaseTimingCodec.read(properties, "phase.0.timing", "flow", "SETUP", 0).orElseThrow());
+    }
+
     @Test void impossibleIntervalsAndOverBudgetEvidenceAreRejected() {
         assertThrows(IllegalArgumentException.class, () -> new AndroidPhaseTiming.Interval(10, 9, 0, 0));
         assertThrows(IllegalArgumentException.class, () -> new AndroidPhaseTiming.Interval(0, 10, 8, 3));

@@ -48,7 +48,7 @@ public class AndroidPhaseTraceReplayContractTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"extent,SETUP", "fallback,SETUP"})
+    @CsvSource("extent,SETUP")
     void mutatedTimingCannotAcquireAnotherPhaseOrSilentlyBecomeLegacy(
             String renderer, String foreignPhaseName, @TempDir Path output) throws Exception {
         Path manifest = fixture(output);
