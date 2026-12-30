@@ -17,3 +17,18 @@ Pachetul compilat Whist Pages a fost verificat în Microsoft Edge 159, pe un pro
 
 - [Recipisa de calificare](evidence/qualification.json)
 - [Adaptoare Web pentru meniu și istoric](../../../docs/platform/ATF_BrowserPresentation.md#adaptoare-comune-pentru-meniu-și-istoric)
+
+<a id="desktop-dismissal"></a>
+
+## Închiderea editorului de nume și a clasamentelor pe desktop
+
+Lansatorul JVM a rulat în Edge la 1920 × 1080, DPR 1 și text la 100%.
+
+| Cititor | Rezultat verificat |
+| --- | --- |
+| Your name (EN) | Cancel anulează editarea. La redeschidere apare numele inițial. |
+| Clasamente (RO) | După Închide, redeschiderea afișează aceleași zece rânduri din răspunsul local. |
+
+Cancel, Închide și Escape au redat focusul controlului care a deschis cititorul. Joc nou a deschis apoi configurarea, iar Înapoi a revenit la meniul principal.
+
+[Recipisa închiderii pe desktop](evidence/desktop-reader-dismissal.json) · [Verificările rămase pe Android compact](../../../docs/feedback/ATF_Platform.md#web-16-suprafața-de-joc-responsivă-și-tipografia-meniurilor)

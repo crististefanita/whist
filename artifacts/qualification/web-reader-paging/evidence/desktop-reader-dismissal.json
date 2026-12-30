@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SCOPED",
+  "criterion": "WEB-16 desktop player name and Rankings dismissal",
+  "source": {
+    "commit": "8dba8582b00506d223e3720fa7a5aab4f4e8de63",
+    "tree": "e2cc973d2747fbcf8e3c723ecd3ca2c732982606",
+    "launcher": "atf-ui-browser/Start-WhistBrowser.ps1 -BuildOnly",
+    "java": "openjdk version \"21.0.12.1\" 2026-08-18 LTS",
+    "generatedCatalogue": {
+      "sourceCommit": "9afb5a9afa43c6d0aeeb5de9a9b7424c39615327",
+      "sha256": "cdb4095368822a0d0708abe1c8c06ed81914793e32d8adab3ee84e300f07390c"
+    }
+  },
+  "profile": {
+    "browser": "Edg/159.0.4402.78",
+    "viewport": {
+      "width": 1920,
+      "height": 1080,
+      "deviceScaleFactor": 1,
+      "mobile": false
+    },
+    "rootTextScalePercent": 100
+  },
+  "cases": [
+    {
+      "language": "en",
+      "browser": "Edg/159.0.4402.78",
+      "reader": "player-name",
+      "heading": "Your name",
+      "dismiss": "Cancel",
+      "result": {
+        "unsavedEditCancelled": true,
+        "originalValueRetained": true
+      },
+      "focusRestored": true,
+      "escapeRestoredFocus": true,
+      "newGameAndBack": true,
+      "captures": [
+        {
+          "phase": "open",
+          "png": {
+            "file": "en-open.png",
+            "bytes": 76237,
+            "sha256": "243b2e3d9e147f014cadf614d923dc5e0bf81f834e2ae500e0e285cdfc4ae732"
+          },
+          "observation": {
+            "file": "en-open.json",
+            "bytes": 2982,
+            "sha256": "dce5bd6e76ff9119ee10f1cd13bf73f6614635daa0c8bd06f309d1d58bfe0f36"
+          }
+        },
+        {
+          "phase": "closed",
+          "png": {
+            "file": "en-closed.png",
+            "bytes": 79498,
+            "sha256": "f5241102e640f3ec44a4bca65a4412ea4d197a1b742d49017c4357e16c84fee1"
+          },
+          "observation": {
+            "file": "en-closed.json",
+            "bytes": 1928,
+            "sha256": "b3fb025fe62346341094168445645a2ac58a06710aba13f8d914581f3044fad1"
+          }
+        },
+        {
+          "phase": "setup",
+          "png": {
+            "file": "en-setup.png",
+            "bytes": 39211,
+            "sha256": "f0fc1b244b2b4f610cd5fd7263cb3d0810d0cb25fc15f3cd2a417a9050fcfb48"
+          },
+          "observation": {
+            "file": "en-setup.json",
+            "bytes": 566,
+            "sha256": "cfdf55af17edc9bf8dd39c5b1fe0363d9a3cfb44a0d2da8319ac7562d55ff25a"
+          }
+        }
+      ]
+    },
+    {
+      "language": "ro",
+      "browser": "Edg/159.0.4402.78",
+      "reader": "rankings",
+      "heading": "Clasamente",
+      "dismiss": "Închide",
+      "result": {
+        "dataResponses": [
+          200,
+          200
+        ],
+        "matchedRows": 10,
+        "reopenStable": true
+      },
+      "focusRestored": true,
+      "escapeRestoredFocus": true,
+      "newGameAndBack": true,
+      "captures": [
+        {
+          "phase": "open",
+          "png": {
+            "file": "ro-open.png",
+            "bytes": 58376,
+            "sha256": "0459cc8b32588a47e1a925a84870584421eb26c820d0a0e0061893c640174f2e"
+          },
+          "observation": {
+            "file": "ro-open.json",
+            "bytes": 3994,
+            "sha256": "953feb9c0a358947512be9df079967826db47e246934f3c9999d2285702ec535"
+          }
+        },
+        {
+          "phase": "closed",
+          "png": {
+            "file": "ro-closed.png",
+            "bytes": 76039,
+            "sha256": "03e47150a7f5434bb06156af61f604176615b6be71d3bc83db6adb191ff4a46a"
+          },
+          "observation": {
+            "file": "ro-closed.json",
+            "bytes": 1924,
+            "sha256": "655dd630767f46a1db0e5924a2af6ec716f3f81738d74c2a52925a2669dac7d3"
+          }
+        },
+        {
+          "phase": "setup",
+          "png": {
+            "file": "ro-setup.png",
+            "bytes": 41228,
+            "sha256": "f0a9ef98051e04b390e092f57ca3f416f45006fa78829620cc940c4e9fc800e3"
+          },
+          "observation": {
+            "file": "ro-setup.json",
+            "bytes": 568,
+            "sha256": "162b1d890e3c2901928e247b02273e1fc94c65574da2d42ab308f8087ee430b5"
+          }
+        }
+      ]
+    }
+  ],
+  "runtimeJars": [
+    {
+      "name": "card-table-core.jar",
+      "sha256": "b61da382d7ec2e1612c62a197c4dc5a9208ba120dee1e9c024a8e8f7cb48a605",
+      "directSharedCache": false
+    },
+    {
+      "name": "card-table-web.jar",
+      "sha256": "6be346edf8fff15c5e3630b40e2af690cf4108c97d350d128d38a962c5a2853b",
+      "directSharedCache": false
+    },
+    {
+      "name": "json-20240205.jar",
+      "sha256": "e89df61466f0807f8a86db0e8805a837e59462c8ca47c67786e432133c490aca",
+      "directSharedCache": true
+    }
+  ],
+  "remaining": [
+    "Compact Player name (EN) and Rankings (RO) dismissal in the signed APK and Chrome on the same Android device"
+  ],
+  "retained": {
+    "relativeToQualificationTempRoot": "todo-followup3-readers-proof/run-02",
+    "resultSha256": "03b21571abf6e151c3ecd5456315a7a06cee0f8aa1c7560b8ea8493ff308dcac",
+    "harnessSha256": "38f666b9252d8aa4d50f70eb0a5743c1a9ff8b35d6794e0943ced9963e28133a"
+  }
+}
