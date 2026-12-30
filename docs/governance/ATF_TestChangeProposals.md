@@ -4420,3 +4420,27 @@ testChanges:
       - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
       - config/atf-component-reader-seals.json
 ```
+
+## Dovada reluării fazelor Android
+
+```yaml
+testChanges:
+  - id: WHIST-ANDROID-PHASE-REPLAY-WITNESS-OWNER-EN
+    status: ACTIVE
+    base: 2394ed7e7def4b0660e5f7c3921d8e159cfefda9
+    expires: 2027-01-31
+    reason: Keep field validation at the existing Android timing codec owner and preserve both real renderers and malformed-owner refusal in the component replay.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfUnitSuite,AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/contracts/AndroidPhaseTraceReplayContractTest.java
+      - config/atf-component-reader-seals.json
+  - id: WHIST-ANDROID-PHASE-REPLAY-WITNESS-OWNER-RO
+    status: ACTIVE
+    base: 6f6a0d76c6fde4fada0b1521c038969c5da6d7b9
+    expires: 2027-01-31
+    reason: Keep field validation at the existing Android timing codec owner and preserve both real renderers and malformed-owner refusal in the component replay.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfUnitSuite,AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/contracts/AndroidPhaseTraceReplayContractTest.java
+      - config/atf-component-reader-seals.json
+```
