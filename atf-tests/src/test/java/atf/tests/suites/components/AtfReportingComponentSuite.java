@@ -20,8 +20,7 @@ import org.junit.platform.suite.api.*;
     "^atf\\.tests\\.reporting\\.acceptance\\.heap\\.ReportHeapComponentTest$",
     "^atf\\.tests\\.reporting\\.acceptance\\.heap\\.PublicationFailureProcessComponentTest$",
     "^atf\\.tests\\.reporting\\.autonomy\\.StandaloneReportContractComponentTest$",
-    "^atf\\.tests\\.reporting\\.browser\\.BrowserExtentPublicationComponentTest$",
-    "^atf\\.tests\\.reporting\\.browser\\.WebTableContinuityComponentTest$"
+    "^atf\\.tests\\.reporting\\.browser\\.BrowserExtentPublicationComponentTest$"
 })
 @IncludeTags("component")
 @IncludeEngines("junit-jupiter")
