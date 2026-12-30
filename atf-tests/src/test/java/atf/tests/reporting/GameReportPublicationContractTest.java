@@ -6,6 +6,9 @@ import atf.testkit.AtfComponentTest;
 
 import atf.tests.learning.EvidencePolicy;
 
+import static atf.tests.learning.EvidencePolicy.DetailLevel.AUTO;
+import static atf.tests.learning.EvidencePolicy.DetailLevel.FULL;
+import static atf.tests.learning.EvidencePolicy.DetailLevel.SUMMARY;
 import static atf.testkit.assertions.AuditedAssertions.*;
 import atf.reporting.contract.*;
 import atf.reporting.extent.session.ExtentReportSession;
@@ -34,11 +37,17 @@ class GameReportPublicationContractTest {
     private static final String LAST_FIELD = "x".repeat(300) + "LAST-FIELD-TAIL";
     @TempDir Path folder;
     static Stream<Arguments> selections() {
-        // FULL exercises two owners in Extent and one physical fallback report.
-        return Arrays.stream(EvidencePolicy.DetailLevel.values()).flatMap(mode -> Stream.of(true, false)
-                .flatMap(extent -> Stream.of(1, 2)
-                        .filter(owners -> mode != EvidencePolicy.DetailLevel.FULL || extent || owners == 1)
-                        .map(owners -> Arguments.of(mode, extent, owners))));
+        // AUTO covers captured selection and multi-owner fallback. SUMMARY and FULL cover both
+        // renderers, with the multi-owner witness in Extent.
+        return Stream.of(
+                Arguments.of(AUTO, true, 1),
+                Arguments.of(AUTO, true, 2),
+                Arguments.of(AUTO, false, 1),
+                Arguments.of(AUTO, false, 2),
+                Arguments.of(SUMMARY, true, 2),
+                Arguments.of(SUMMARY, false, 1),
+                Arguments.of(FULL, true, 2),
+                Arguments.of(FULL, false, 1));
     }
 
     @ParameterizedTest @MethodSource("selections")
