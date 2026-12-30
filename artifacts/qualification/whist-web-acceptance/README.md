@@ -76,6 +76,20 @@ Lansatorul JVM a deschis aceeași mână de Whist românesc la patru locuri, cu 
 | Meniu deschis | Comanda „Automat” a rămas bifată. Mâna și revizia au rămas neschimbate. |
 | Meniu închis | Prima comandă automată a jucat o carte permisă din starea pusă în pauză. Mâna s-a încheiat cu jocul automat oprit. |
 
+<a id="desktop-trump-handoff"></a>
+
+## Atu la trecerea dintre mâini pe desktop
+
+[Recipisa desktop](evidence/desktop-trump-handoff.json) reproduce același scenariu de Whist românesc la patru locuri, cu dificultate Normală, în Edge, în EN și RO, cu text la 100%.
+
+| Mână | Indicatorul de atu |
+| --- | --- |
+| 10, șapte cărți | Cartea întoarsă 9♠ este afișată ca atu. |
+| 11, opt cărți | Textul FĂRĂ ATU înlocuiește cartea de atu. |
+| 15, șapte cărți | Cartea întoarsă A♥ stabilește noul atu. |
+
+Comanda „Mâna următoare” din scor a declanșat ambele treceri. Indicatorul a rămas în antet, iar descrierea accesibilă a corespuns stării vizibile.
+
 <a id="desktop-score-text-roles"></a>
 
 ## Rolurile textului în configurare și scor pe desktop
