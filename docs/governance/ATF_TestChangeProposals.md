@@ -3906,3 +3906,61 @@ testChanges:
     paths:
       - atf-tests/tools/web-release-dossier.test.mjs
 ```
+
+## Instantaneul politicii de raportare și șabloanele compacte
+
+```yaml
+testChanges:
+  - id: WHIST-REPORT-POLICY-AND-COMPACT-TEMPLATES-EN
+    status: ACTIVE
+    base: efea2bf352cb5a017ff2c0c04c624ec6daa8e6ec
+    expires: 2027-01-31
+    reason: Move the YAML snapshot contract to unit coverage and prove lossless storage and restoration of component report templates.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=GameReportPresentationUnitTest,AtfReportingComponentSuite,ReleasePublicationSealComponentTest,QualificationLauncherComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameReportComponentSuite.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java
+      - atf-tests/src/test/java/atf/tests/suites/components/AtfReportingComponentSuite.java
+      - atf-tests/tools/compact-report-rag-launcher.test.mjs
+      - atf-tests/tools/compact-report-store.mjs
+      - atf-tests/tools/compact-report-store.test.mjs
+      - config/atf-component-collections.json
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+  - id: WHIST-REPORT-POLICY-COMPONENT-REMOVE-EN
+    status: ACTIVE
+    base: efea2bf352cb5a017ff2c0c04c624ec6daa8e6ec
+    expires: 2027-01-31
+    reason: Transfer the immutable policy assertions and the equivalent YAML mutation to the registered reporting unit suite.
+    allowDelete: true
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=GameReportPresentationUnitTest,AtfReportingComponentSuite,ReleasePublicationSealComponentTest,QualificationLauncherComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/GameReportPolicyContractTest.java
+  - id: WHIST-REPORT-POLICY-AND-COMPACT-TEMPLATES-RO
+    status: ACTIVE
+    base: a8f39ab387bd194264d7fa31db6d12f7d02de8fe
+    expires: 2027-01-31
+    reason: Move the YAML snapshot contract to unit coverage and prove lossless storage and restoration of component report templates.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=GameReportPresentationUnitTest,AtfReportingComponentSuite,ReleasePublicationSealComponentTest,QualificationLauncherComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameReportComponentSuite.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java
+      - atf-tests/src/test/java/atf/tests/suites/components/AtfReportingComponentSuite.java
+      - atf-tests/tools/compact-report-rag-launcher.test.mjs
+      - atf-tests/tools/compact-report-store.mjs
+      - atf-tests/tools/compact-report-store.test.mjs
+      - config/atf-component-collections.json
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+  - id: WHIST-REPORT-POLICY-COMPONENT-REMOVE-RO
+    status: ACTIVE
+    base: a8f39ab387bd194264d7fa31db6d12f7d02de8fe
+    expires: 2027-01-31
+    reason: Transfer the immutable policy assertions and the equivalent YAML mutation to the registered reporting unit suite.
+    allowDelete: true
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=GameReportPresentationUnitTest,AtfReportingComponentSuite,ReleasePublicationSealComponentTest,QualificationLauncherComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/GameReportPolicyContractTest.java
+```
