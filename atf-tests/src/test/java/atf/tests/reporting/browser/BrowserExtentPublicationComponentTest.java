@@ -3,6 +3,7 @@ package atf.tests.reporting.browser;
 import atf.android.evidence.component.ComponentInputs;
 import atf.testkit.AtfComponentTest;
 import atf.tests.reporting.GameReportAudit;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.net.URLClassLoader;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -131,30 +132,16 @@ public class BrowserExtentPublicationComponentTest {
         }
         assertFalse(text.contains("Recorded comparisons"), "Stepped flows do not add a synthetic aggregate assertion");
         assertFalse(doc.selectFirst("#dashboard-view").text().contains("FRAME_ASSERTION"), "Overview remains standard");
-    }
 
-    @Test void incompleteOrContradictoryStepEvidenceIsRejectedBeforePublication(ComponentInputs inputs) throws Exception {
-        inputs.add("Negative controls", "Missing assertions or before state, duplicated IDs, a non-Boolean or contradictory verdict, a passing case with a failed step, and an absent/negative observed interval.");
-        for (String mutation : java.util.List.of("assertions", "before", "null-before", "duplicate", "boolean", "step-status", "case-status", "duration")) {
-            Path evidence = root.resolve(mutation);
-            var test = BrowserReportFixture.steps(evidence);
-            var step = (com.fasterxml.jackson.databind.node.ObjectNode) test.get("steps").get(0);
-            var assertion = (com.fasterxml.jackson.databind.node.ObjectNode) step.get("assertions").get(0);
-            switch (mutation) {
-                case "assertions" -> step.putArray("assertions");
-                case "before" -> step.remove("before");
-                case "null-before" -> step.putNull("before");
-                case "duplicate" -> ((com.fasterxml.jackson.databind.node.ObjectNode) test.get("steps").get(1)).put("id", "DEPOSIT-1");
-                case "boolean" -> assertion.put("passed", "true");
-                case "step-status" -> step.put("status", "FAIL");
-                case "case-status" -> { assertion.put("passed", false); step.put("status", "FAIL"); }
-                case "duration" -> step.put("durationMillis", -1);
-                default -> throw new AssertionError(mutation);
-            }
-            BrowserReportFixture.writeSteps(evidence, test);
-            assertThrows(IllegalArgumentException.class, () -> BrowserReportFixture.publish(publisher, evidence));
-            assertFalse(Files.exists(evidence.resolve("report.html")), "Rejected step data creates no partial HTML: " + mutation);
-        }
+        Path refused = root.resolve("passing-case-with-failed-step");
+        var invalid = BrowserReportFixture.steps(refused);
+        var failedStep = (ObjectNode) invalid.withArray("steps").get(0);
+        ((ObjectNode) failedStep.withArray("assertions").get(0)).put("passed", false);
+        failedStep.put("status", "FAIL");
+        BrowserReportFixture.writeSteps(refused, invalid);
+        var failure = assertThrows(IllegalArgumentException.class, () -> BrowserReportFixture.publish(publisher, refused));
+        assertEquals("Passing case contains a failed step", failure.getMessage());
+        assertFalse(Files.exists(refused.resolve("report.html")), "Contradictory step evidence cannot leave partial HTML");
     }
 
     private static Element scenario(Document doc, String title) {

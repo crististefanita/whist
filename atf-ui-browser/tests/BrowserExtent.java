@@ -22,6 +22,9 @@ import java.util.Base64;
 import java.util.List;
 import java.util.HashSet;
 
+import static ro.cardtable.testing.browser.reporting.BrowserEvidenceShape.display;
+import static ro.cardtable.testing.browser.reporting.BrowserEvidenceShape.text;
+
 /** Publishes recorded comparisons and scenario-owned captures using the pinned Reporting API. */
 class BrowserExtent {
     record Check(JsonNode result, String layer, List<ReportScreenshot> captures, List<Step> steps) { }
@@ -103,31 +106,10 @@ class BrowserExtent {
         BrowserEvidenceShape.suite(layer);
         var steps = new ArrayList<Step>();
         var ids = new HashSet<String>();
-        if (test.has("steps")) {
-            if (!test.get("steps").isArray() || test.get("steps").isEmpty())
-                throw new IllegalArgumentException("Recorded steps must be a nonempty array");
-            for (var step : test.get("steps")) {
-                if (!ids.add(text(step, "id"))) throw new IllegalArgumentException("Duplicate step ID");
-                text(step, "name"); text(step, "action"); text(step, "url");
-                AtfGherkinKeyword.valueOf(text(step, "keyword"));
-                AtfUiEvidenceSource.valueOf(text(step, "source"));
-                if (!step.required("durationMillis").isIntegralNumber() || !step.get("durationMillis").canConvertToLong()
-                        || step.get("durationMillis").longValue() < 0) throw new IllegalArgumentException("Observed step duration is required");
-                step.required("before").requireNonNull(); step.required("after").requireNonNull();
-                if (!step.required("assertions").isArray() || step.get("assertions").isEmpty())
-                    throw new IllegalArgumentException("Each step requires captured assertions");
-                var assertions = new ArrayList<AtfAssertion>();
-                for (var row : step.get("assertions")) {
-                    if (!row.required("passed").isBoolean()) throw new IllegalArgumentException("Assertion verdict must be Boolean");
-                    assertions.add(new AtfAssertion(text(row, "name"), display(row.required("expected").requireNonNull()),
-                            display(row.required("observed").requireNonNull()), row.get("passed").booleanValue()));
-                }
-                var outcome = assertions.stream().allMatch(AtfAssertion::passed) ? AtfReportStatus.PASS : AtfReportStatus.FAIL;
-                if (!outcome.name().equals(text(step, "status"))) throw new IllegalArgumentException("Step outcome contradicts assertions");
-                if (test.get("status").asText().equals("PASS") && outcome != AtfReportStatus.PASS)
-                    throw new IllegalArgumentException("Passing case contains a failed step");
-                steps.add(new Step(step, List.copyOf(assertions), captures(step, directory), outcome));
-            }
+        boolean passingCase = test.get("status").asText().equals("PASS");
+        for (var step : BrowserEvidenceShape.steps(test)) {
+            var admitted = BrowserEvidenceShape.checkStep(step, ids, passingCase);
+            steps.add(new Step(step, admitted.assertions(), captures(step, directory), admitted.outcome()));
         }
         return new Check(test, layer, captures(test, directory), List.copyOf(steps));
     }
@@ -146,12 +128,6 @@ class BrowserExtent {
                 List.of(), List.of(), step.status());
     }
 
-    private static String text(JsonNode input, String field) {
-        var value = input.required(field);
-        if (!value.isTextual() || value.asText().isBlank()) throw new IllegalArgumentException("Nonempty text required: " + field);
-        return value.asText();
-    }
-
     private static List<ReportScreenshot> captures(JsonNode test, Path directory) throws Exception {
         var captures = new ArrayList<ReportScreenshot>();
         for (var image : BrowserEvidenceShape.images(test)) {
@@ -162,10 +138,6 @@ class BrowserExtent {
             captures.add(new ReportScreenshot(image.required("title").asText(), payload));
         }
         return List.copyOf(captures);
-    }
-
-    private static String display(JsonNode value) {
-        return value.isTextual() ? value.asText() : value.toPrettyString();
     }
 
     private static ReportObservation.Body body(String label, JsonNode value) {
