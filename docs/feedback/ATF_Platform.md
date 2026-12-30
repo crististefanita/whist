@@ -34,7 +34,7 @@ Extinde [probele de istoric păstrate](../game/ATF_ScoreHistory.md#verificarea-m
 
 ## Interfața comună pentru jocuri de cărți
 
-- **UIX01 · UIX02.** Compară ancorele, rotunjirile și lizibilitatea cărților pentru configurațiile Whist APK și Web rămase. Geometria pe desktop acoperă acum și prima mână cu patru cărți la șase locuri, în EN și RO. [Calificare desktop](../../artifacts/qualification/whist-web-acceptance/README.md#standard-shared-card-layout) · [Verificările afișajului comun](../testing/components/ATF_DisplayComponents.md)
+- **UIX01 · UIX02.** Compară ancorele, rotunjirile și lizibilitatea cărților pentru configurațiile Whist APK și Web rămase. Matricea desktop acoperă prima mână cu patru cărți la trei, patru, cinci și șase locuri, în EN și RO. [Calificare desktop](../../artifacts/qualification/whist-web-acceptance/README.md#standard-shared-card-layout) · [Verificările afișajului comun](../testing/components/ATF_DisplayComponents.md)
 - **Controlul comun „Automat”.** În Whist, verifică zonele de atingere și spațiul controlului pe APK compact și cu text mărit în ambele limbi. [Contractul antetului](../../whist-lab-app/atf-card-table-ui/README.md#antetul-mesei)
 
 [Contractul bibliotecii](../../whist-lab-app/atf-card-table-ui/README.md) · [Matricea afișajului](../testing/components/ATF_DisplayComponents.md) · [Calificarea pachetului Web](../../atf-ui-browser/README.md#package-for-adapters)
