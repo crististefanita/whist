@@ -17,3 +17,18 @@ The compiled Whist Pages build was exercised in Microsoft Edge 159 on a standard
 
 - [Qualification receipt](evidence/qualification.json)
 - [Shared browser menu and history adapters](../../../docs/platform/ATF_BrowserPresentation.md#shared-menu-and-history-adapters)
+
+<a id="desktop-dismissal"></a>
+
+## Name editor and Rankings dismissal on desktop
+
+The JVM launcher ran in Edge at 1920 × 1080, DPR 1 and 100% text size.
+
+| Reader | Verified |
+| --- | --- |
+| Your name (EN) | Cancel discards the edited value. Reopening shows the original name. |
+| Rankings (RO) | Close dismisses the reader. Both openings show the same ten rows from the local response. |
+
+Cancel, Close and Escape restored focus to the control that opened the reader. New game then opened setup, and Back returned to the home menu.
+
+[Desktop dismissal receipt](evidence/desktop-reader-dismissal.json) · [Remaining compact Android checks](../../../docs/feedback/ATF_Platform.md#web-16-responsive-game-surface-and-menu-typography)
