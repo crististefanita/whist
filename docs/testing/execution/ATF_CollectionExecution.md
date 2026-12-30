@@ -34,19 +34,28 @@ Runnerul colecțiilor deține pregătirea izolată a surselor, admiterea depende
 | Valori din memorie, text tipizat, entități, ordinea fragmentelor, reguli de selecție și configurație capturată | Unitar | Păstrează fiecare caz JUnit pozitiv și negativ. |
 | Integrare cu sistemul de fișiere, randare efectivă, procese, publicare sau Android | Componentă | Păstrează observațiile care permit auditarea contractului exercitat. |
 
-- [Poarta de raportare](../../../atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java) execută 75 de cazuri unitare și înregistrează identitățile JUnit într-o singură invocare de componentă.
-- [Testul unitar al politicii](../../../atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionPolicyUnitTest.java) verifică păstrarea checkpointului complet la eșec în AUTO, SUMMARY și FULL. [Componenta Reporting](../../../atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractTest.java) verifică fragmentele punctului de control, valorile complete ale ultimei neconcordanțe și refuzul dacă lipsește un fragment.
-- [Comparația curentă de raportare](../../../artifacts/qualification/reporting-learning-checkpoint-unit-shift.json) a trecut 38/38 înainte și 36/36 după. Reluarea controlată a păstrat capturile nemodificate, a folosit o probă AUTO în locul celor trei invocări și a actualizat dovada porții unitare. Verificarea offline a restaurat ambele rapoarte HTML octet cu octet.
+- [Poarta de raportare](../../../atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java) execută 82 de cazuri unitare și înregistrează identitățile JUnit într-o singură invocare de componentă.
+- [Testele unitare ale auditului HTML](../../../atf-tests/src/test/java/atf/tests/learning/LearningReportHtmlAuditUnitTest.java) acceptă un raport valid și resping șase mutații distincte ale comparațiilor, proprietarului, contextului, verdictului și duratei. [Componenta Reporting](../../../atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractTest.java) respinge un punct de control mutat între invocări într-un raport FULL randat.
+- [Comparația curentă de raportare](../../../artifacts/qualification/reporting-learning-html-audit-unit-shift.json) a trecut 36/36 înainte și 35/35 după. Reluarea controlată a eliminat cazul de componentă cu șase mutații și a folosit capturile actualizate ale probei FULL și porții unitare. Verificarea offline a restaurat ambele rapoarte HTML octet cu octet.
 - Compară HTML-ul canonic și recipisele execuției conform [contractului de retenție](../../platform/ATF_ReleaseRetention.md). Păstrează capturile Android lângă scenarii și verifică exact mutațiile rapoartelor sintetice.
+
+| Rezultat Extent | Înainte (B) | După (B) |
+|---|---:|---:|
+| HTML | 3 287 749 | 3 273 091 |
+| Șablon compact | 23 368 | 22 245 |
+| Stocare compactă | 2 553 999 | 2 552 539 |
+
+<details>
+<summary><strong>Comparații Extent focalizate și calificări anterioare</strong></summary>
+
+- [Testul unitar al politicii](../../../atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionPolicyUnitTest.java) verifică păstrarea checkpointului complet la eșec în AUTO, SUMMARY și FULL. [Componenta Reporting](../../../atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractTest.java) verifică fragmentele punctului de control, valorile complete ale ultimei neconcordanțe și refuzul dacă lipsește un fragment.
+- [Comparația pentru checkpointul de învățare](../../../artifacts/qualification/reporting-learning-checkpoint-unit-shift.json) a trecut 38/38 înainte și 36/36 după. Reluarea controlată a păstrat capturile nemodificate, a folosit o probă AUTO în locul celor trei invocări și a actualizat dovada porții unitare. Verificarea offline a restaurat ambele rapoarte HTML octet cu octet.
 
 | Rezultat Extent | Înainte (B) | După (B) |
 |---|---:|---:|
 | HTML | 3 319 357 | 3 287 887 |
 | Șablon compact | 23 282 | 22 914 |
 | Stocare compactă | 2 556 774 | 2 553 536 |
-
-<details>
-<summary><strong>Comparații Extent focalizate și calificări anterioare</strong></summary>
 
 - [Cazurile unitare de conversie PNG](../../../atf-test-android/src/test/java/atf/android/evidence/AndroidScreenshotEvidenceUnitTest.java) verifică numele, codarea Base64 exactă și refuzul datelor care nu sunt PNG. [Componentele de raportare](../reporting/README.md) verifică randarea punctului de control Android și observațiile cu imagini.
 - [Comparația pentru conversia PNG](../../../artifacts/qualification/reporting-screenshot-evidence-unit-shift.json) a trecut 39/39 înainte și 38/38 după. Reluarea controlată a păstrat capturile comune, a scos invocarea duplicată și a folosit captura actualizată pentru observații. Extent a măsurat 3 334 189 → 3 320 759 octeți, cu 2 560 157 → 2 557 941 octeți în stocarea compactă. Verificarea offline a restaurat ambele rapoarte HTML octet cu octet.
