@@ -1,20 +1,16 @@
 package atf.android.evidence;
 
-import atf.android.component.AndroidComponentAudit;
-import org.junit.jupiter.api.extension.RegisterExtension;
-
-import static atf.testkit.assertions.AuditedAssertions.assertEquals;
-import static atf.testkit.assertions.AuditedAssertions.assertThrows;
-import static atf.testkit.assertions.AuditedAssertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import atf.reporting.model.ReportScreenshot;
-import atf.testkit.AtfComponentTest;
+import atf.testkit.AtfUnitTest;
 import java.util.Base64;
 import org.junit.jupiter.api.Test;
 
-@AtfComponentTest
-public class AndroidScreenshotEvidenceComponentTest {
-    @RegisterExtension static final AndroidComponentAudit AUDIT = AndroidComponentAudit.extension();
+@AtfUnitTest
+class AndroidScreenshotEvidenceUnitTest {
     @Test
     void mapsPngBytesToTheSharedInlineScreenshotContract() {
         byte[] png = new byte[] {(byte) 0x89, 'P', 'N', 'G', 13, 10, 26, 10, 0, 1};

@@ -34,7 +34,7 @@ class LegacyUiMediaReportContractTest {
             flow.setProperty(key+".target","Synthetic media fixture");flow.setProperty(key+".status","PASS");
             flow.setProperty(key+".artifactCount","0");flow.setProperty(key+".assertionCount","0");flow.setProperty(key+".actionCount","1");
             flow.setProperty(key+".screenshot","frame.png");String action=key+".action.0";
-            flow.setProperty(action+".sequence",Integer.toString(i+1));flow.setProperty(action+".operation","OBSERVE");
+            flow.setProperty(action+".sequence",Integer.toString(i+1));flow.setProperty(action+".operation","Read captured instructions");
             flow.setProperty(action+".target","Synthetic frame");flow.setProperty(action+".expected","No business comparison claimed");
             flow.setProperty(action+".observed","first\r\nlast & &#13; <literal>");flow.setProperty(action+".durationMillis","0");
             flow.setProperty(action+".status","INFO");flow.setProperty(action+".source","OBSERVE");
@@ -51,6 +51,7 @@ class LegacyUiMediaReportContractTest {
         AuditedAssertions.assertEquals(0,canonical.select("table.helm-validation-table > tbody > tr").size());
         AuditedAssertions.assertEquals(2,canonical.select("a[data-atf-screenshot=base64],a[data-atf-screenshot-ref]").size());
         AuditedAssertions.assertTrue(html.contains(Base64.getEncoder().encodeToString(png)));
+        AuditedAssertions.assertTrue(canonical.first().text().contains("Read captured instructions"));
         AuditedAssertions.assertTrue(new GameReportTextAudit(html).contains("first\r\nlast & &#13; <literal>"));
     }
 }
