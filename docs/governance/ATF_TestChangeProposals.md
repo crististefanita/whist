@@ -4030,3 +4030,53 @@ testChanges:
       - config/atf-component-dependencies.json
       - config/atf-component-reader-seals.json
 ```
+
+## Unit coverage for detached review admission
+
+```yaml
+testChanges:
+  - id: WHIST-DETACHED-REVIEW-RETIRE-EN
+    status: ACTIVE
+    base: 9a4ff1039ad5e2497fbaa25d823332e281af251f
+    expires: 2027-01-31
+    reason: Retire the duplicate component invocation once the exact three Node checks are required by the unit owner.
+    allowDelete: true
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfUnitSuite,AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/autonomy/DetachedReviewComponentTest.java
+  - id: WHIST-DETACHED-REVIEW-UNIT-EN
+    status: ACTIVE
+    base: 9a4ff1039ad5e2497fbaa25d823332e281af251f
+    expires: 2027-01-31
+    reason: Register the detached review contract with the primary unit suite and retain mandatory reporting unit coverage and the offline browser reader.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfUnitSuite,AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/autonomy/DetachedReviewUnitTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - atf-tests/src/test/java/atf/tests/suites/components/AtfReportingComponentSuite.java
+      - config/atf-component-collections.json
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+  - id: WHIST-DETACHED-REVIEW-RETIRE-RO
+    status: ACTIVE
+    base: f7d61a3b8af58493279aa2dac60f47a95a51dbff
+    expires: 2027-01-31
+    reason: Retire the duplicate component invocation once the exact three Node checks are required by the unit owner.
+    allowDelete: true
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfUnitSuite,AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/autonomy/DetachedReviewComponentTest.java
+  - id: WHIST-DETACHED-REVIEW-UNIT-RO
+    status: ACTIVE
+    base: f7d61a3b8af58493279aa2dac60f47a95a51dbff
+    expires: 2027-01-31
+    reason: Register the detached review contract with the primary unit suite and retain mandatory reporting unit coverage and the offline browser reader.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfUnitSuite,AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/autonomy/DetachedReviewUnitTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - atf-tests/src/test/java/atf/tests/suites/components/AtfReportingComponentSuite.java
+      - config/atf-component-collections.json
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+```
