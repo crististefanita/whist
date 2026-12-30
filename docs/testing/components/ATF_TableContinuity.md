@@ -67,7 +67,15 @@ flowchart LR
 
 </details>
 
-[Oracol Web](../../../atf-ui-browser/tests/table-continuity.mjs) · [Cazuri controlate](../../../atf-ui-browser/tests/table-continuity.test.mjs)
+[Oracol Web](../../../atf-ui-browser/tests/table-continuity.mjs) · [Cazuri unitare Node](../../../atf-ui-browser/tests/table-continuity.test.mjs)
+
+Rulează cele cinci cazuri unitare Node din rădăcina depozitului.
+
+```sh
+node --test atf-ui-browser/tests/table-continuity.test.mjs
+```
+
+Cazurile verifică locurile fixe, recentrarea după o depunere confirmată și refuzul urmelor incomplete, invalide sau cu deplasări. [Componenta adaptorului Web](../../../atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/nativeproof/WhistSurfaceAdapterComponentTest.java) compară observațiile de dinainte și după depunere.
 
 ## E2E și organizarea auditului
 
