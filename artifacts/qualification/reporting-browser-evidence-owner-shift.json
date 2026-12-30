@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 1,
+  "kind": "WHIST_BROWSER_REPORT_EVIDENCE_OWNER_SHIFT",
+  "status": "PASS",
+  "scope": "Same Extent renderer and provenance. Retire the separate paired scenario publication and use the registered ordered replay capture that now owns both scenarios. Keep all other baseline captures to exclude incidental source-line and timing drift.",
+  "measurement": {
+    "baselineCaptureSource": "df40b01c0dfdfebad15f8f5afd99f9320c1434d0",
+    "candidateReceiptSource": "43d4196223bf868851f24afa2a877c716abf285b",
+    "sameUnaffectedCaptures": true,
+    "replacedCaptures": [
+      {
+        "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfReportingComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.reporting.browser.BrowserExtentPublicationComponentTest]/[method:orderedStepsKeepEachActionBeforeAfterAndAssertionsInTheirOriginalOwner(atf.android.evidence.component.ComponentInputs)]",
+        "beforeSha256": "8bfd52556040c9c46b9443f7bdacf93028d3844a02c11a38846485201e8d8a3f",
+        "afterSha256": "adb6e163001087fd4533ab950fbd94eddaa3f9aca119f4dea0f617ec7b1210db"
+      }
+    ],
+    "recoveryLineageExcludedFromBoth": true,
+    "controlSha256": "74d52b0d0f8ea9fc3d5144af701e0dfe37f584ea31078b09af9915520585510f"
+  },
+  "comparison": {
+    "releaseFingerprint": "ff37609e91531ef03ffb63d5187e06611e918c6fe493cd028638b07349cc50e6",
+    "launchContractSha256": "15473033f143280eba1add9400e1f58ad096a677df0e567453951ee89857cc7e",
+    "warmCompilerSha256": "eb502aa610719ba189bcde6fde4d4a4c73cf6e5d607ad3f9c7108da45bd7448d",
+    "before": {
+      "source": "df40b01c0dfdfebad15f8f5afd99f9320c1434d0",
+      "componentsPassed": 30,
+      "nestedUnitsPassed": 83,
+      "nativeCanonicalBytes": 3195974,
+      "nativeCanonicalSha256": "5f3af1309683cfb505c6b0ba887a49bd374ac1078a66085babfc9e06a74cf4e8",
+      "recovery": null,
+      "executionSha256": "0604946b7f754f1b17250125fe89d43a5c60ae33cba50b737aa1bfe0c0b60361",
+      "nativeReceiptSha256": "29fd3ce46721446d7ec1b58e7312baf0d822c693fbea4a0222500135019ba7ae",
+      "provenanceSha256": "d1335b91d5edda40c57e232287bc588506fb7c8ed00f3ce59d7265627df93833",
+      "nestedCaptureSha256": "31d55e54977539ef101fe2740928e748510797af5890928cbf73eb142d77dc23",
+      "nestedCountCorrection": null,
+      "canonicalBytes": 3195780,
+      "canonicalSha256": "00bf2fa2fba94c14b3b918ef950e235a116e7184c439caee71f6c2ceef00ed6e",
+      "templateBytes": 22193,
+      "reportStorageBytes": 2545140,
+      "uniqueBodies": 148,
+      "restoredSha256": "00bf2fa2fba94c14b3b918ef950e235a116e7184c439caee71f6c2ceef00ed6e",
+      "storedParts": {
+        "template": {
+          "bytes": 22193,
+          "sha256": "d41b7dc1d2cea7c178ae62cdb9cf367f2bf775e57047d2b4e8e15e5ea0713907"
+        },
+        "pool": {
+          "bytes": 2489468,
+          "sha256": "54871f9fa2b83db35ba86abb2c9ac3a1d3a9dd41ec2e92435be54b2c2ff5858f"
+        },
+        "index": {
+          "bytes": 33036,
+          "sha256": "3deac0c5d84c7abfa2e666e75f06def079c45a6887ef56ff196b66fbde69b284"
+        },
+        "bootstrap": {
+          "bytes": 443,
+          "sha256": "30ec5587409b08fd6e56225567b556cbf399428223958caf4459d5bd9d7b952d"
+        }
+      }
+    },
+    "after": {
+      "source": "43d4196223bf868851f24afa2a877c716abf285b",
+      "componentsPassed": 29,
+      "nestedUnitsPassed": 83,
+      "nativeCanonicalBytes": 3262350,
+      "nativeCanonicalSha256": "aa4c231a67305bdb3f28046faf61fb8f40a721aeea1e978442c2c3c3d77a2c92",
+      "recovery": {
+        "reused": 28,
+        "reexecuted": 1,
+        "originalCheckpointSha256": "d02edb71468cb462b8e21e2ceb7a0f330f1bc6e77691c996b935d8ee3e4138f4",
+        "admissionSha256": "e0a04b8c45483acf90cb526b1eb34e11781397d12546097dd58961c1a6f1f6f4"
+      },
+      "executionSha256": "2bb4390d6596e934796aa1d722aa1c659f1b46ece7eb3987fb7ad4bbb4792130",
+      "nativeReceiptSha256": "54a8c20c9440dd0a8dea3badf7d5cc13a0a751a8ae6cb42938cf8cb80f730271",
+      "provenanceSha256": "2e640263ebe2609e375317a3efab2c69b83b595b70c86a4abdd4cfae3dbe506d",
+      "nestedCaptureSha256": "78dc47595cd1eb619bceaa97a6fd72621c31a071ce8cc977dd5bd927a28716cc",
+      "nestedCountCorrection": null,
+      "canonicalBytes": 3173751,
+      "canonicalSha256": "fa591a5798d2ed95b04663547702ae0d3edd7ab23bc48c841d63278511d97736",
+      "templateBytes": 21779,
+      "reportStorageBytes": 2541604,
+      "uniqueBodies": 143,
+      "restoredSha256": "fa591a5798d2ed95b04663547702ae0d3edd7ab23bc48c841d63278511d97736",
+      "storedParts": {
+        "template": {
+          "bytes": 21779,
+          "sha256": "36c176ad37943ce77dd3adab1059e39e52c075e7b7d7eba481e031df64cb89d5"
+        },
+        "pool": {
+          "bytes": 2487431,
+          "sha256": "04d2995926079d93458ddb2112a81d1b777f51641c8e9dde3b1d34e8dcc799cf"
+        },
+        "index": {
+          "bytes": 31951,
+          "sha256": "cfc344cd3e08b082bb9ff4b0414d817fa948ec8b5152abad35a31a5d5c0e069a"
+        },
+        "bootstrap": {
+          "bytes": 443,
+          "sha256": "30ec5587409b08fd6e56225567b556cbf399428223958caf4459d5bd9d7b952d"
+        }
+      }
+    },
+    "removedCaptures": [
+      {
+        "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfReportingComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.reporting.browser.BrowserExtentPublicationComponentTest]/[method:pairedSanityPublishesEverySemanticRoleAndItsOwnFourImages(atf.android.evidence.component.ComponentInputs)]",
+        "bytes": 4660,
+        "sha256": "5db7189020959acc0fd2340b45594b0a1712f32027c062ea39d8d2962a03aca5"
+      }
+    ],
+    "addedCaptures": [],
+    "addedUnitInvocations": [],
+    "canonical": {
+      "savedBytes": 22029,
+      "percent": 0.689
+    },
+    "template": {
+      "savedBytes": 414,
+      "percent": 1.865
+    },
+    "store": {
+      "savedBytes": 3536,
+      "percent": 0.139
+    }
+  },
+  "focused": {
+    "targetCaptureComparison": {
+      "baselineOrderedNativeBytes": 7534,
+      "baselinePairedNativeBytes": 4660,
+      "firstCandidateNativeBytes": 17076,
+      "firstCandidateNativeSha256": "a82734494db2acbd87d11a312a28d08c3ab1becfcbf6e0ded50631f571cb2212",
+      "firstCandidateFocusedBytes": 16983,
+      "firstCandidateFocusedSha256": "8b79fad77dbad2d55d312edafc0c05e695701a6f45cbe658c39ffd20dd728a45",
+      "compactCandidateFocusedBytes": 7038,
+      "compactCandidateFocusedSha256": "98ae3804511411358354cdd8fb2cb81cc1aab3709e0081b4b3cd757837c35645",
+      "focusedSavedBytes": 9945,
+      "firstCandidateFocusedChecks": 41,
+      "compactCandidateFocusedChecks": 16
+    },
+    "baseline": "df40b01c0dfdfebad15f8f5afd99f9320c1434d0",
+    "sourceCommit": "43d4196223bf868851f24afa2a877c716abf285b",
+    "unitPassed": 4,
+    "componentPassed": 4,
+    "nestedUnitsPassed": 83,
+    "nestedUnitIdentitiesUnchanged": true,
+    "primaryUnitDiscovery": true,
+    "browserComponentPopulation": 3,
+    "renderedBrowserReports": 2,
+    "combinedScenarioCount": 2,
+    "exactCombinedCaptureCount": 6,
+    "combinedFlowRefusals": 2,
+    "retainedRefusalDiagnostics": [
+      "E2E_CAPTURE_BUDGET",
+      "Passing case contains a failed step"
+    ],
+    "jarCacheCount": 30,
+    "receiptSha256": "3eed75178c0837a3ffdbf860eac5614bd0c0cec64946ab5eeb6c1ec54828ce72"
+  },
+  "formatParity": {
+    "status": "PASS",
+    "title": "ATF Report",
+    "auditTool": {
+      "inspectorSha256": "9511d84f33cabff88a9bb22394b0d9b6669dbd8167c885b8520ca5b2c8cfd352",
+      "driverSha256": "d21c5993f4c5518cc76a0266fcb8a558e97e5f297a5be8fe2782c3329f7e2e66",
+      "jsoupVersion": "1.23.2",
+      "jsoupJarSha256": "e9d8c856856680427f096d156f02a414289985c930998fcb519ce5be39b42003"
+    },
+    "layout": [
+      "Tests and details",
+      "Overview",
+      "Failures",
+      "Tags",
+      "Expected, actual and result",
+      "Evidence ownership and verdict",
+      "Execution timing"
+    ],
+    "offlineCssAndScripts": true,
+    "references": [
+      {
+        "project": "ATF-J1",
+        "commit": "25d622253e4c778149179b455bdd055a538613ea",
+        "path": "release/test-evidence/autoex-report-inspection/extent-1.html",
+        "sha256": "573c98bbde897c1013233d3e2456a4fd3b5a95492fdbdb7f530c2c68e2b1b4bf",
+        "themeSha256": "a95c7a7dc18ea3f7971092a00d43a8b76d8a316b0602a5f67e45a50ad2b9846a",
+        "behaviorSha256": "92e34d0555ae5ee7fa5e2e9bf94170291bd96df3a87037a58309503804e1627b"
+      },
+      {
+        "project": "ATF-J8",
+        "commit": "bff51578b61d0a424c24c8185de4d6d0363585be",
+        "path": "artifacts/after/extent-report.html",
+        "sha256": "ec7d40b74004267f82a1bbce1d5104e94483582ec44b4acf75e60df4d38b2179",
+        "themeSha256": "9a417596a99b9d73ad01b4d9df3c9909c7b83597f1210d1e06c9b1089c78af9d",
+        "behaviorSha256": "86b61dab78c25960a80f52bb9145e3ea1b9b128a2880abe8f33d33333a15b46d"
+      }
+    ],
+    "sharedAssets": {
+      "sparkStyle": "0864f30c727f20b404a7a595a509b81ce88aaadf4d003e7ed3e9d67c8342e54c",
+      "icons": "016cf6f8fbced1898c24e06569dca672c7871574137171a2fda572ccd4b541d7",
+      "jsonTree": "264ded05867476684979c23f14dbfa465cb2d4de04fe31b6ebe0984598926fe7",
+      "sparkScript": "a115f904de0e2a12d4df1b3ee5bdd3a8af4f255d4129131ea6f59bbabb0913a8"
+    },
+    "candidateThemeAndBehavior": "Byte-identical to ATF-J8 and unchanged from the Reporting baseline",
+    "beforeHtmlSha256": "00bf2fa2fba94c14b3b918ef950e235a116e7184c439caee71f6c2ceef00ed6e",
+    "afterHtmlSha256": "fa591a5798d2ed95b04663547702ae0d3edd7ab23bc48c841d63278511d97736",
+    "nativeBeforeHtmlSha256": "5f3af1309683cfb505c6b0ba887a49bd374ac1078a66085babfc9e06a74cf4e8",
+    "nativeAfterHtmlSha256": "aa4c231a67305bdb3f28046faf61fb8f40a721aeea1e978442c2c3c3d77a2c92",
+    "combinedBrowserFixtureHtmlSha256": "3b798c65733a0ff7da7ddfe1fa2abea0b50078b4f9596e9f927577ecc56afb60"
+  }
+}
