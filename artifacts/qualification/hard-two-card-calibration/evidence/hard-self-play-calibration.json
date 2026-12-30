@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 1,
+  "kind": "WHIST_AI01_TWO_CARD_HARD_SELF_PLAY_DEVELOPMENT",
+  "status": "PASS_DEVELOPMENT_OBSERVATION",
+  "criterion": "AI-01 probability interpretation under production Hard opposition in the first two-card hand",
+  "sourceCommit": "0bcf88a23026fe678fb9dc6a63e2010bbc3b9204",
+  "scope": "Four-seat Romanian Whist 1–8–1, classic points, zero option and streak scoring disabled, first four one-card hands played by production Normal.",
+  "evidenceType": "A new synthetic development-only cohort. All seeds became exposed when this proof ran and never enter a held-out claim.",
+  "treatment": "Production Hard bids and plays at all seats on the first two-card hand. The paired neutral forecaster replays the submitted bids and selects the corresponding option without choosing any actions.",
+  "endpoint": "Submitted bid exact-contract probability measured against the actual independent two-trick replay outcome.",
+  "primaryRule": "Conditioned minus neutral Brier error on auction positions with preceding bids. Whole-deal resampling, no promotion threshold. First bidder must have identical probabilities and sample counts.",
+  "deals": 32,
+  "independentlyReplayedTricks": 64,
+  "independentlyReplayedMoves": 256,
+  "independentlyReplayedBids": 128,
+  "negativeControlsRejected": [
+    "forbidden final bid",
+    "out-of-turn play",
+    "duplicate played card",
+    "wrong recorded trick winner"
+  ],
+  "noClue": {
+    "positions": 32,
+    "realizedExactRate": 0.8125,
+    "conditionedMeanForecast": 0.740478515625,
+    "neutralMeanForecast": 0.740478515625,
+    "conditionedBrier": 0.16777610778808594,
+    "neutralBrier": 0.16777610778808594,
+    "brierDelta": 0
+  },
+  "primary": {
+    "positions": 96,
+    "realizedExactRate": 0.65625,
+    "conditionedMeanForecast": 0.7005145008799087,
+    "neutralMeanForecast": 0.7081705729166666,
+    "conditionedBrier": 0.14565227043194254,
+    "neutralBrier": 0.1533466268468786,
+    "brierDelta": -0.007694356414936042,
+    "bootstrap": {
+      "seed": 42082026,
+      "resamples": 10000,
+      "confidencePercent": 95
+    },
+    "bootstrap95Delta": [
+      -0.014156696371523439,
+      -0.0022555927444720646
+    ],
+    "interpretation": "LOWER_CONDITIONED_ERROR"
+  },
+  "byAuctionPosition": [
+    {
+      "precedingBids": 1,
+      "positions": 32,
+      "realizedExactRate": 0.71875,
+      "conditionedMeanForecast": 0.7809030687238848,
+      "neutralMeanForecast": 0.79443359375,
+      "conditionedBrier": 0.14807673606124666,
+      "neutralBrier": 0.15287494659423828,
+      "brierDelta": -0.0047982105329916185
+    },
+    {
+      "precedingBids": 2,
+      "positions": 32,
+      "realizedExactRate": 0.75,
+      "conditionedMeanForecast": 0.7576987355139241,
+      "neutralMeanForecast": 0.7611083984375,
+      "conditionedBrier": 0.16238011908876632,
+      "neutralBrier": 0.1699173715379503,
+      "brierDelta": -0.007537252449183977
+    },
+    {
+      "precedingBids": 3,
+      "positions": 32,
+      "realizedExactRate": 0.5,
+      "conditionedMeanForecast": 0.5629416984019174,
+      "neutralMeanForecast": 0.5689697265625,
+      "conditionedBrier": 0.12649995614581475,
+      "neutralBrier": 0.13724756240844727,
+      "brierDelta": -0.01074760626263252
+    }
+  ],
+  "bySeat": [
+    {
+      "seat": 0,
+      "positions": 25,
+      "realizedExactRate": 0.6,
+      "conditionedMeanForecast": 0.6857580747020223,
+      "neutralMeanForecast": 0.69515625,
+      "conditionedBrier": 0.1422546808862045,
+      "neutralBrier": 0.1526788330078125,
+      "brierDelta": -0.010424152121608042
+    },
+    {
+      "seat": 1,
+      "positions": 24,
+      "realizedExactRate": 0.7916666666666666,
+      "conditionedMeanForecast": 0.821270020808647,
+      "neutralMeanForecast": 0.8258463541666666,
+      "conditionedBrier": 0.1133842651837668,
+      "neutralBrier": 0.12247975667317708,
+      "brierDelta": -0.009095491489410254
+    },
+    {
+      "seat": 2,
+      "positions": 24,
+      "realizedExactRate": 0.6666666666666666,
+      "conditionedMeanForecast": 0.7212166516998076,
+      "neutralMeanForecast": 0.7307942708333334,
+      "conditionedBrier": 0.12354857240475836,
+      "neutralBrier": 0.12908045450846353,
+      "brierDelta": -0.005531882103705188
+    },
+    {
+      "seat": 3,
+      "positions": 23,
+      "realizedExactRate": 0.5652173913043478,
+      "conditionedMeanForecast": 0.568946090292077,
+      "neutralMeanForecast": 0.5759171195652174,
+      "conditionedBrier": 0.20608099292116397,
+      "neutralBrier": 0.21160262103242,
+      "brierDelta": -0.005521628111256002
+    }
+  ],
+  "changedForecasts": 94,
+  "changedSampleCounts": 70,
+  "remains": [
+    "Independent recorded-play calibration",
+    "Other opponent policies and hand sizes",
+    "Strategic strength on independently reserved deals",
+    "Identified Android target-device costs"
+  ],
+  "runtime": {
+    "javaVersion": [
+      "openjdk version \"21.0.12.1\" 2026-08-18 LTS",
+      "OpenJDK Runtime Environment Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS)",
+      "OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode, sharing)"
+    ],
+    "compiler": "javac --release 17",
+    "jars": [
+      {
+        "path": "C:/work/3/whist-jars/maven-repository/com/fasterxml/jackson/core/jackson-annotations/2.17.2/jackson-annotations-2.17.2.jar",
+        "sha256": "873a606e23507969f9bbbea939d5e19274a88775ea5a169ba7e2d795aa5156e1"
+      },
+      {
+        "path": "C:/work/3/whist-jars/maven-repository/com/fasterxml/jackson/core/jackson-core/2.17.2/jackson-core-2.17.2.jar",
+        "sha256": "721a189241dab0525d9e858e5cb604d3ecc0ede081e2de77d6f34fa5779a5b46"
+      },
+      {
+        "path": "C:/work/3/whist-jars/maven-repository/com/fasterxml/jackson/core/jackson-databind/2.17.2/jackson-databind-2.17.2.jar",
+        "sha256": "c04993f33c0f845342653784f14f38373d005280e6359db5f808701cfae73c0c"
+      }
+    ],
+    "sourceFiles": 46,
+    "productionSeconds": 6.1553429,
+    "neutralSeconds": 5.4656328
+  },
+  "rawEvidence": [
+    {
+      "path": "plan.json",
+      "bytes": 1845,
+      "sha256": "6f906ba5ffca6462093ea715e7716979e28c703cf11b6acfcccf91e8233074a2"
+    },
+    {
+      "path": "control-binding.json",
+      "bytes": 498,
+      "sha256": "4811052c54758c8a825b7a90586a225d4c6740fbbfbb771389087d50687837e7"
+    },
+    {
+      "path": "ObserveTwoCardHard.java",
+      "bytes": 7608,
+      "sha256": "aa4430f71917318ad834f77549658968188cc0a06fe885774e544d4838a202bc"
+    },
+    {
+      "path": "Run-PairedJVM.ps1",
+      "bytes": 5467,
+      "sha256": "b3231cbd8ea3bd60a276ec37a139342607140488639aa112086756b0038aeb13"
+    },
+    {
+      "path": "Audit-TwoCardHard.mjs",
+      "bytes": 10060,
+      "sha256": "ef8e4b1cfa8023d5eaeeef401abc8c2c275bf54b972c46f82e825d0a41983c1d"
+    },
+    {
+      "path": "production-source-inventory.json",
+      "bytes": 8863,
+      "sha256": "8982712dd92beae939cfe5ff01e0ba3d97b42dca67bceb72cbb428a9d0f140cc"
+    },
+    {
+      "path": "runtime.json",
+      "bytes": 2746,
+      "sha256": "369895b56e34e3a344d6e2cf0d3e369e1fcedd2819a5935ce6fd8b03c16bdd97"
+    },
+    {
+      "path": "production.jsonl",
+      "bytes": 55981,
+      "sha256": "fe10967872b3f009922b929a0e4907c9a3e948d221d83da824b931c98abd7917"
+    },
+    {
+      "path": "neutral.jsonl",
+      "bytes": 31302,
+      "sha256": "428ac0d147c66f1b9dfaa5fc14f2ab1d5f8f26e934265de391102b0b822fab30"
+    }
+  ]
+}

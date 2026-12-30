@@ -23,7 +23,7 @@ The table tracks remaining acceptance in score order. The iOS criteria are defer
 | WEB-16 | P1 | 90 | Complete the signed APK–Chrome compact comparison and the three-seat handoff. Verify the remaining reader dismissal, contrast and enlarged-text profile. [Register](ATF_Platform.md#web-16-responsive-game-surface-and-menu-typography) |
 | AND-03 | P1 | 89 | Qualify API 37 system navigation, resumption, enlarged text and memory on an identified device. [Register](ATF_Platform.md#native-acceptance-on-android-17) |
 | UI-01 | P1 | 86 | Check anchors, rounding and card readability on the remaining APK and Web layouts. [Register](ATF_Platform.md#shared-card-interface) |
-| AI-01 | P1 | 50 | Calibrate Hard on independently recorded play and qualify the remaining opponent policies. Confirm strategic strength on reserved independent deals with representative opponents. [Register](ATF_Ai.md#levels-and-qualification-limits) |
+| AI-01 | P1 | 50 | Calibrate Hard on independently recorded play and qualify the remaining opponent policies. Confirm strategic strength on reserved independent deals with representative opponents. [Two-card Hard development evidence](../../artifacts/qualification/hard-two-card-calibration/README.md#hard-self-play) · [Register](ATF_Ai.md#levels-and-qualification-limits) |
 | IOS-01 | P2 | 1 | Qualify remaining paired surfaces, intermediate animation and the initial viewport of dense hands on iOS and Android. [Register](ATF_iOS.md#ios-presentation-parity) |
 | IOS-02 | P2 | 1 | Qualify the remaining functional and rendering pairs, preserving named observation roles and the provenance of reused evidence. [Register](ATF_iOS.md#ios-conformance-parity) |
 
