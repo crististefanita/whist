@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "kind": "WHIST_PHASE_REPLAY_UNIT_QUALIFICATION",
+  "status": "PASS",
+  "freshNativeRuns": true,
+  "scope": "Whole native reporting component selection, one-report published store",
+  "comparison": {
+    "releaseFingerprint": "42c6cc465e1a24a9f7bfdb0179892eebf9a3c1e25664786294fdfac1d68193db",
+    "launchContractSha256": "15473033f143280eba1add9400e1f58ad096a677df0e567453951ee89857cc7e",
+    "warmCompilerSha256": "eb502aa610719ba189bcde6fde4d4a4c73cf6e5d607ad3f9c7108da45bd7448d",
+    "before": {
+      "source": "9afb5a9afa43c6d0aeeb5de9a9b7424c39615327",
+      "componentsPassed": 42,
+      "nestedUnitsPassed": 73,
+      "canonicalBytes": 3392909,
+      "canonicalSha256": "f8b553790571aa27a4791783edaac187a52f1d8fc719fe2655b4a04bc133cdb1",
+      "executionSha256": "fddb9e18c916b7ace07447338d07c05d446267ff805904cb182c00ae88cfc6f0",
+      "nativeReceiptSha256": "fac7bfb91c727204077d8c09d5d058d710e904d02144e42c31c7774bfddb9efa",
+      "provenanceSha256": "839404e270a9aa1f1f4d01566321b8106ee7d935bee8cde1055637d4cbb94dff",
+      "nestedCaptureSha256": "2ba5bd482e99dab3d9b10b03e9dddad09e7690a116b37c9708764a2635c7e2e5",
+      "templateBytes": 24945,
+      "reportStorageBytes": 2568860,
+      "uniqueBodies": 189,
+      "restoredSha256": "f8b553790571aa27a4791783edaac187a52f1d8fc719fe2655b4a04bc133cdb1",
+      "storedParts": {
+        "template": {
+          "bytes": 24945,
+          "sha256": "1e170425ee4c4ab8cff10f2c94f0aff436a2105162bdde35c4308878d1b1584a"
+        },
+        "pool": {
+          "bytes": 2501553,
+          "sha256": "b185ad9b26b5728d628c7199b453929bb2d24ee999a6878bbd9d98c97a3391d9"
+        },
+        "index": {
+          "bytes": 41919,
+          "sha256": "19ce5053caa5de424b8219595e8488d89f4342c7ccb6b3871772dcb9244c6f15"
+        },
+        "bootstrap": {
+          "bytes": 443,
+          "sha256": "30ec5587409b08fd6e56225567b556cbf399428223958caf4459d5bd9d7b952d"
+        }
+      }
+    },
+    "after": {
+      "source": "e4f0338caf5e421f05374f2083bcf4f3163eaf09",
+      "componentsPassed": 41,
+      "nestedUnitsPassed": 73,
+      "canonicalBytes": 3380118,
+      "canonicalSha256": "dbb5d21bf5fef34d4318ea381b9e67ad7060540d1fdee69e2d49b2675238f53f",
+      "executionSha256": "7cf1bf284e2f8afce63d9b987388b9d020ecc3236214cf168dd7c37b91a3b808",
+      "nativeReceiptSha256": "52c4fa78dc3982218bc730c82eea3f4823c9a923dd463b5faf3b8e7cf7374c40",
+      "provenanceSha256": "d4787579c6c0b5c876d4585e483d8a031f7f523c11c4e7b6b704f884427da530",
+      "nestedCaptureSha256": "7c592a3c33e20ca55f18abb4cd23f6ff4de27773df384a19b802d1ae0bd5411e",
+      "templateBytes": 24500,
+      "reportStorageBytes": 2568052,
+      "uniqueBodies": 186,
+      "restoredSha256": "dbb5d21bf5fef34d4318ea381b9e67ad7060540d1fdee69e2d49b2675238f53f",
+      "storedParts": {
+        "template": {
+          "bytes": 24500,
+          "sha256": "d6709e1fecb8f6d94accbd41c8a651bd6419f775bd30af728e93f7e8a607ae62"
+        },
+        "pool": {
+          "bytes": 2501836,
+          "sha256": "4b0c8dbe26e7903e672ff40e6f4c03facf0762e091d3d43afbc61c1ef3b64ea8"
+        },
+        "index": {
+          "bytes": 41273,
+          "sha256": "bc5aba25ef920c48f12d8fe5bdc98b7232661f6ba779698a05c16463ec9b4063"
+        },
+        "bootstrap": {
+          "bytes": 443,
+          "sha256": "30ec5587409b08fd6e56225567b556cbf399428223958caf4459d5bd9d7b952d"
+        }
+      }
+    },
+    "removedComponentInvocation": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfReportingComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.contracts.AndroidPhaseTraceReplayContractTest]/[test-template:mutatedTimingCannotAcquireAnotherPhaseOrSilentlyBecomeLegacy(java.lang.String, java.lang.String, java.nio.file.Path)]/[test-template-invocation:#2]",
+    "removedInvocationCapture": {
+      "bytes": 1614,
+      "sha256": "ed9f4c0029e9750e3e4077d475975507a93e1df5f384c905d4c59e568ef33db2"
+    },
+    "retainedPhysicalComponentInvocations": [
+      "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfReportingComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.contracts.AndroidPhaseTraceReplayContractTest]/[test-template:mutatedTimingCannotAcquireAnotherPhaseOrSilentlyBecomeLegacy(java.lang.String, java.lang.String, java.nio.file.Path)]/[test-template-invocation:#1]",
+      "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfReportingComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.contracts.AndroidPhaseTraceReplayContractTest]/[test-template:republicationKeepsOriginalIntervalsRatherThanDispatchOrPublication(java.lang.String, java.nio.file.Path)]/[test-template-invocation:#1]",
+      "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfReportingComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.contracts.AndroidPhaseTraceReplayContractTest]/[test-template:republicationKeepsOriginalIntervalsRatherThanDispatchOrPublication(java.lang.String, java.nio.file.Path)]/[test-template-invocation:#2]"
+    ],
+    "canonical": {
+      "savedBytes": 12791,
+      "percent": 0.377
+    },
+    "template": {
+      "savedBytes": 445,
+      "percent": 1.784
+    },
+    "store": {
+      "savedBytes": 808,
+      "percent": 0.031
+    }
+  },
+  "focused": {
+    "codecPassed": 15,
+    "replayPassed": 3,
+    "sharedCacheJars": 30,
+    "receiptSha256": "6b133875248885b8e28e6fcfacfca31c871edf8b8ca95626a210ae51e63f98d3"
+  }
+}
