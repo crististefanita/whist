@@ -4080,3 +4080,43 @@ testChanges:
       - config/atf-component-dependencies.json
       - config/atf-component-reader-seals.json
 ```
+
+## Unit coverage for Web evidence shape
+
+```yaml
+testChanges:
+  - id: WHIST-BROWSER-EVIDENCE-SHAPE-UNIT-EN
+    status: ACTIVE
+    base: a23fb35411ccff92d3fcaa15958e51444ac3f9e9
+    expires: 2027-01-31
+    reason: Test deterministic Web evidence shape in the unit owner and retain the real publisher refusal and capture checks.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfUnitSuite,AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/browser/BrowserExtentPublicationComponentTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/browser/BrowserReportFixture.java
+      - atf-tests/src/test/java/atf/tests/suites/AtfUnitSuite.java
+      - atf-ui-browser/src/test/java/ro/cardtable/testing/browser/reporting/BrowserEvidenceShape.java
+      - atf-ui-browser/src/test/java/ro/cardtable/testing/browser/reporting/BrowserEvidenceShapeUnitTest.java
+      - atf-ui-browser/tests/BrowserExtent.java
+      - atf-ui-browser/tests/Publish-BrowserExtent.ps1
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+  - id: WHIST-BROWSER-EVIDENCE-SHAPE-UNIT-RO
+    status: ACTIVE
+    base: ae13af23c9f880cdb94506e53815c6d4b2df8ee3
+    expires: 2027-01-31
+    reason: Test deterministic Web evidence shape in the unit owner and retain the real publisher refusal and capture checks.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfUnitSuite,AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/browser/BrowserExtentPublicationComponentTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/browser/BrowserReportFixture.java
+      - atf-tests/src/test/java/atf/tests/suites/AtfUnitSuite.java
+      - atf-ui-browser/src/test/java/ro/cardtable/testing/browser/reporting/BrowserEvidenceShape.java
+      - atf-ui-browser/src/test/java/ro/cardtable/testing/browser/reporting/BrowserEvidenceShapeUnitTest.java
+      - atf-ui-browser/tests/BrowserExtent.java
+      - atf-ui-browser/tests/Publish-BrowserExtent.ps1
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+```
