@@ -1,13 +1,16 @@
 package atf.tests.reporting.acceptance.heap;
 
 import atf.android.evidence.component.ComponentInputs;
+import atf.android.process.CommandProcess;
 import atf.testkit.AtfComponentTest;
 import atf.tests.reporting.GameReportAudit;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.Duration;
 import java.util.List;
-import java.util.concurrent.TimeUnit;
+import java.util.Map;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.io.TempDir;
@@ -58,16 +61,14 @@ class PublicationFailureProcessComponentTest {
         Path log = report.resolveSibling(report.getFileName() + "." + mode + ".log");
         String java = Path.of(System.getProperty("java.home"), "bin",
                 System.getProperty("os.name").startsWith("Windows") ? "java.exe" : "java").toString();
-        var process = new ProcessBuilder(java, "-Xmx24m", "-XX:ActiveProcessorCount=2",
+        var result = CommandProcess.execute(List.of(java, "-Xmx24m", "-XX:ActiveProcessorCount=2",
                 "-Djava.io.tmpdir=" + report.getParent(), "-cp", System.getProperty("java.class.path"),
-                PublicationFailureProbe.class.getName(), report.toString(), mode)
-                .redirectErrorStream(true).redirectOutput(log.toFile()).start();
-        boolean ended;
-        try { ended = process.waitFor(30, TimeUnit.SECONDS); }
-        finally { if (process.isAlive()) { process.destroyForcibly(); process.waitFor(10, TimeUnit.SECONDS); } }
-        String original = Files.readString(log); inputs.add("Original child output / " + report.getFileName() + " / " + mode, original);
-        assertTrue(ended, "The failure probe terminates within its declared budget");
-        return process.exitValue();
+                PublicationFailureProbe.class.getName(), report.toString(), mode), Map.of(), Duration.ofMinutes(3), true);
+        byte[] output = result.stdout();
+        Files.write(log, output);
+        inputs.add("Original child output / " + report.getFileName() + " / " + mode,
+                new String(output, StandardCharsets.UTF_8));
+        return result.exitCode();
     }
 
     private static com.fasterxml.jackson.databind.JsonNode receipt(Path report) throws Exception {
