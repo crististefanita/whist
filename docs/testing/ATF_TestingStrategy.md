@@ -34,9 +34,14 @@ flowchart LR
 
 </details>
 
+<details>
+<summary><strong>Schimbări de politică, publicare și jocuri noi</strong></summary>
+
 O modificare de politică adaugă [evaluarea rezervată](../learning/README.md) după regresiile de domeniu. O modificare de publicare cere [auditul rezultatului](reporting/ATF_Audit.md), iar reorganizarea se verifică prin [guvernanță](../governance/README.md).
 
 Pentru un alt joc, [admiterea domeniului](../learning/ATF_GameTransfer.md) cere reguli confirmate, observație permisă și oracol înaintea primelor componente. Colecțiile Whist și un mock al lor păstrează domeniul pentru care au fost construite; adaptorul nou își califică propriile stări și tranziții.
+
+</details>
 
 ## Strategia comună
 
@@ -132,6 +137,9 @@ Rândurile descriu granițe executabile, nu adnotări Maven. Proprietatea setulu
 
 ### Biblioteci binare consumate
 
+<details>
+<summary><strong>Verificările consumatorilor și limitele de responsabilitate</strong></summary>
+
 | Bibliotecă | Verificare locală | Limita responsabilității |
 |---|---|---|
 | Core | API public și identitate binară prin consumatorii Maven. | Suitele unitare/de componentă ale producătorului sunt în afara reactorului local. |
@@ -139,6 +147,8 @@ Rândurile descriu granițe executabile, nu adnotări Maven. Proprietatea setulu
 | Console | Integrarea consumatorilor și diagnostice. | Testele consumatorului nu înlocuiesc testele surselor producătorului. |
 | Mock | Comportamentul consumatorului la granițe controlate deliberat. | Rezultatele simulate rămân intrări explicite, niciodată dovezi live fabricate. |
 | Test Kit | Contracte de nivel, aserțiuni și suite prin consumatorii locali. | Perechea JAR/POM versionată definește dependența locală. |
+
+</details>
 
 [Indexul bibliotecilor binare](../../lib/README.md) deține versiunile și proveniența. Modulele sursă UI comune rămân în checkout; consumatorii AAR/JAR-urilor exportate verifică aceiași octeți livrați și arhiva de teste, în loc să copieze sursele producătorului.
 
@@ -221,10 +231,15 @@ Suitele primare dețin populații disjuncte. Selecțiile focalizate își păstr
 
 [Contractul auditului](reporting/ATF_Audit.md) deține aceste verificări. În dosarul unei rulări, fiecare verdict își declară scopul; un control static sau o probă pe un singur proprietar nu califică implicit întregul arbore interactiv.
 
+<details>
+<summary><strong>Numărarea invocărilor, rapoarte și închidere</strong></summary>
+
 - **Populație:** clasa, metoda și invocarea parametrizată identifică un caz; aserțiunile, checkpoint-urile și mâinile jucate sunt unități distincte.
 - **Suprapunere:** o clasă rulată individual, apoi prin suită, ori aceeași selecție în Extent și fallback nu adaugă automat alte cazuri unice.
 - **Raportare:** selecțiile de componentă și E2E publică rapoarte Extent agregate pe suită sau scop declarat, cu comparațiile capturate în timpul testului. Rezultatul JUnit și capturile fac parte din auditul selecției, fără a substitui datele comparației; unitarele rămân o categorie distinctă.
 - **Închidere:** selecția executată se confruntă cu selecția cerută; un caz dispărut, un abort sau o omisiune relevantă se explică înaintea calificării.
+
+</details>
 
 ## Rezultate pe versiuni
 
@@ -238,6 +253,9 @@ Suitele primare dețin populații disjuncte. Selecțiile focalizate își păstr
 
 Un raport canonic reprezintă o selecție identificată. Suitele focalizate sunt submulțimi declarate ale selecției primare; aceeași invocare executată prin mai multe intrări se numără o singură dată în populația unică.
 
+<details>
+<summary><strong>Navigarea dovezilor, retenție și livrare</strong></summary>
+
 - **Navigare:** componenta și E2E au intrări distincte către HTML-urile canonice ale selecțiilor.
 - **Conținut:** unitarele au rezultate JUnit. Extent la componente păstrează intrările și valorile așteptate și observate, fără poze. E2E-ul scurt include capturi inline Base64 la punctele de observație selectate. Datele de audit își păstrează identitatea și proveniența.
 - **Retenție:** copia separată se elimină după confruntarea datelor și verificarea HTML-ului detașat. Datele unice încă nemigrate blochează acceptarea formei finale și rămân explicit identificate.
@@ -245,6 +263,8 @@ Un raport canonic reprezintă o selecție identificată. Suitele focalizate sunt
 - **Versiune:** [catalogul livrărilor](../../artifacts/README.md) trimite la rezultate, capturi și limite; acest ghid păstrează strategia generică. Istoricul urmează [politica de retenție](../platform/ATF_ReleaseRetention.md).
 
 - **Proces:** [indexul livrărilor](../../artifacts/index.json) selectează dosarul activ. [Contractul livrării](../platform/ATF_AndroidDelivery.md#dosarul-unei-versiuni) definește structura și publicarea lui.
+
+</details>
 
 ## Execuție și audit
 
