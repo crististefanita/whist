@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "kind": "WHIST_REPORTING_POLICY_UNIT_QUALIFICATION",
+  "status": "PASS",
+  "testedCode": "eeb7e002f25600ff8d5e5111fbfcab522c4909cb",
+  "baselineSource": "1784bb891cdf03f8b5157b5f5c5af1813d0c2fee",
+  "scope": "Focused reporting policy and unit gate",
+  "moved": {
+    "baseline": "atf.tests.reporting.GameReportPolicyContractTest#loadedPolicyDoesNotChangeAfterYamlMutation",
+    "candidate": "atf.tests.reporting.GameReportPresentationUnitTest#loadedPolicyDoesNotChangeAfterYamlMutation(java.nio.file.Path)"
+  },
+  "focusedMaven": {
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "receiptSha256": "dfe39b7b2db9571a76206b511a8a2d0d9910ccb22715bd1033b93a77a71adf60"
+  },
+  "protectedTestChange": {
+    "status": "PASS",
+    "paths": 8,
+    "receiptSha256": "4e87f80d3f27d88ee1d9c91f81421bac09f44f2c4861ed6619b6dee936693e7a"
+  },
+  "focusedComparison": {
+    "baseline": {
+      "componentsPassed": 2,
+      "nestedUnitsPassed": 52,
+      "canonicalBytes": 2458994,
+      "templateBytes": 2448948,
+      "poolBytes": 10046,
+      "references": 10,
+      "uniqueBodies": 10,
+      "canonicalSha256": "8be1e8b409bd8a7623578ef388116a331b79fe6a41b30b0c380defb64381c643",
+      "measurementSha256": "c3c026db55097c6837e78d3cbb99c83f733fa15b4ec584b1e7d46f6aad200ee5"
+    },
+    "candidate": {
+      "componentsPassed": 1,
+      "nestedUnitsPassed": 53,
+      "canonicalBytes": 2444365,
+      "templateBytes": 2434605,
+      "poolBytes": 9760,
+      "references": 7,
+      "uniqueBodies": 7,
+      "canonicalSha256": "3af61e14a14f71a9abe6cdd1ec9980ebe1e1fa1527ff8598d58e6870a004282f",
+      "measurementSha256": "f1d8590ae8ccd8cdbe8065ca463fdd9fa9d945af54e45058155301b8723c58a4"
+    },
+    "savedCanonicalBytes": 14629,
+    "savedTemplateBytes": 14343,
+    "savedPoolBytes": 286,
+    "restoredByteIdentical": true
+  },
+  "fullSuiteDiagnostic": {
+    "scope": "Full-suite diagnostic from the separate live reporting selector",
+    "status": "FAIL_OBSERVED",
+    "executionState": "RUNNING_AT_OBSERVATION",
+    "affectedCase": "atf.tests.reporting.autonomy.DetachedReviewComponentTest#producerInventoryAndOfflineObservationsRejectMissingOrForeignQualification",
+    "assertion": "Offline reader contracts terminate within their budget",
+    "expected": true,
+    "actual": false,
+    "timeoutSeconds": 30,
+    "capturedElapsedSeconds": 33.1623285,
+    "captureSha256": "5044c910cfa75e781d085ccb421f687fc79d4743ffc6114b0c08ce0830fae27c",
+    "unchangedNodeControls": {
+      "scriptSha256": "84c5d0bcf8925156326448450c4b231624a25a98747126f311a2b3135ca81117",
+      "baseline": {
+        "passed": 3,
+        "wallSeconds": 54.8676087,
+        "logSha256": "4af2021ce6839344c00f66c4669877dc09ff35018ae22efc651afadce3d8c217"
+      },
+      "candidate": {
+        "passed": 3,
+        "wallSeconds": 38.9402447,
+        "logSha256": "c2ba4a9af03c96ee9fa8e2bbe6d2c2442e9cf89e9fbf8af2aa6c1ea2016072e2"
+      }
+    },
+    "officialQualificationState": "RUNNING_AT_OBSERVATION"
+  }
+}

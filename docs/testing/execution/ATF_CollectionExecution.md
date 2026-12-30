@@ -62,6 +62,7 @@ Runnerul colecțiilor deține pregătirea izolată a surselor, admiterea depende
 | [Valori obligatorii și depășirea FULL](../../../artifacts/qualification/reporting-full-overflow-unit-shift.json) | 13.069 B | 12.950 B |
 | [Valori comparate inline și limitate](../../../artifacts/qualification/reporting-comparison-values-unit-shift.json) | 14.648 B | 15.290 B |
 | [Amprenta capturii](../../../artifacts/qualification/reporting-capture-integrity-unit-shift.json) | 13.156 B | 12.822 B |
+| [Instantaneul politicii YAML](../../../artifacts/qualification/reporting-policy-unit-shift.json) | 14.629 B | 14.343 B |
 
 În fiecare comparație, raportul HTML canonic s-a restaurat octet cu octet. [Valorile raportului](../../../artifacts/qualification/reporting-unit-shift.json) · [Admiterea recipiselor și profilurile de memorie](../../../artifacts/qualification/reporting-admission-unit-shift.json)
 

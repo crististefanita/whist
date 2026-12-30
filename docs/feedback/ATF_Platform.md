@@ -62,7 +62,7 @@ Extinde [probele de istoric păstrate](../game/ATF_ScoreHistory.md#verificarea-m
 - Înainte de joc, starea identică la trei locuri afișează aceleași nume lizibile în APK și Chrome. Derularea mâinii de 17 cărți și trecerea la AI încă necesită o probă pereche.
 - APK-ul candidat păstrează antetul, detaliile mâinii și atuul vizibile înainte și după depunerea cărții la cinci și șase locuri, în EN și RO. [Calificarea pereche a antetului](../../artifacts/qualification/web-compact-android/README.md#compact-header-fix)
 - La cinci locuri, capturile noi ale APK-ului și Chrome în EN și RO folosesc aceeași sesiune Android compactă și aceeași stare de joc validă. [Calificarea la cinci locuri](../../artifacts/qualification/web-compact-android/README.md#compact-five-fresh)
-- APK-ul semnat 0.36.0 s-a instalat într-un utilizator izolat la ambele încercări. Serviciile Android au căzut înainte de captura jocului pe compact. [Recipisa reluării cu APK semnat](../../artifacts/qualification/web-compact-android/evidence/signed-0360-compact-retry.json)
+- APK-ul semnat 0.36.0 s-a instalat într-un utilizator izolat la ambele încercări. Android a pierdut servicii de sistem înainte de captura jocului pe compact. După repornirea confirmată, blocajele ANR din Launcher și SystemUI au oprit verificarea preliminară. [Recipisa reluării cu APK semnat](../../artifacts/qualification/web-compact-android/evidence/signed-0360-compact-retry.json) · [Starea după repornire](../../artifacts/qualification/web-compact-android/evidence/signed-0360-post-restart-health.json)
 
 | Suprafață | Verificare rămasă |
 |---|---|
