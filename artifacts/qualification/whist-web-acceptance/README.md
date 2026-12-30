@@ -51,6 +51,19 @@ JVM launcher in Edge at 1920 × 1080, DPR 1 and 100%, with 3–6 seats in EN and
 
 [Remaining shared-card layouts](../../../docs/feedback/ATF_Platform.md#shared-card-interface)
 
+<a id="desktop-legal-card-feedback"></a>
+
+## Legal card feedback on desktop
+
+The desktop JVM launcher opened the same four-seat Romanian Whist Normal hand in Edge in EN and RO at 100% text.
+
+| Rule | Blocked tap and visible hint | Accepted tap |
+| --- | --- | --- |
+| Follow the led suit | After A♣ leads, J♥ is rejected and J♣ and Q♣ are highlighted. | J♣ |
+| Play trump when void in the led suit | After a spade lead with no spade in hand, Q♣ is rejected and J♥ is highlighted. | J♥ |
+
+The [qualification receipt](evidence/desktop-forced-card-feedback.json) binds the painted hints to the engine responses. Blocked taps kept the same game state and card positions. Each accepted tap played one eligible card.
+
 <a id="desktop-score-text-roles"></a>
 
 ## Desktop setup and score text roles
