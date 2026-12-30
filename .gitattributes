@@ -1,5 +1,7 @@
 # Release evidence is hashed byte for byte; checkout must not convert line endings.
 artifacts/** -text
+artifacts/*/reports/compact/report-bodies.bin binary
+artifacts/*/reports/compact/templates/**/*.br binary
 
 # Release dossiers are RAG evidence, not implementation sources for GitHub language statistics.
 artifacts/** -linguist-detectable

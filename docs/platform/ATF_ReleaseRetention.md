@@ -166,12 +166,12 @@ A changed manifest invalidates its observation even when the APK is unchanged. T
 
 | Evidence | Storage and recovery |
 |---|---|
-| Extent observations | The published dossier keeps one copy of each identical text body per SHA-256. A small HTML page at the original report path links to the offline restore command. |
+| Extent observations | Identical observation bodies and shared component theme assets are stored once per SHA-256. Component templates use Brotli when it makes them smaller. The original HTML path points to offline restoration. |
 | Original and inherited invocations | A shared inventory references exact member bytes in the dossier or a single stored body per SHA-256. Restore the sealed sets into external staging when needed for replay. |
 | Attempts and recovery | Release 0.35.0 onward keeps the accepted report, execution receipt and recovery checkpoint, plus any required source-repair receipt. Original and retry reports live in external staging. |
 | Historical releases | Audit the original representations, including existing invocation archives, at their pinned commits. |
 
-The file paths, sizes and digests in the manifest describe the original evidence. The offline audit restores those bytes from the compact form and checks the physical inventory against its index. [Publication and restoration commands](../../release-tools/scripts/README.md#compact-publication)
+The file paths, sizes and digests in the manifest describe the original evidence. The offline audit restores those bytes from the compact form and checks the physical inventory against its index. The reader also opens the earlier compact layout. [Publication and restoration commands](../../release-tools/scripts/README.md#compact-publication)
 
 The release gate refuses paths under an `attempts/` directory in new dossiers. Keep the older edition and its original manifests through normal catalog rotation. [Receipt format and staging](../testing/reporting/ATF_Handoff.md#component-release-recovery)
 

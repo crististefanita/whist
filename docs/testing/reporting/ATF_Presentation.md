@@ -12,7 +12,7 @@ An immutable policy controls AUTO, SUMMARY and FULL selection and the limits of 
 | [`config/atf.yaml`](../../../config/atf.yaml) | Preview of comparisons and content budget; explicit path through `atf.report.config`. |
 | `EvidencePolicy` and `GameReportConfiguration` | Resolve configuration once for publication. |
 
-The subsequent change of configuration does not alter the object already captured. [GameReportConfiguration](../../../atf-tests/src/main/java/atf/tests/reporting/GameReportConfiguration.java) requires assertion previews of 240 characters and a positive body budget; another preview value is denied by the current adapter.
+Each publication keeps the configuration it captured even after a later YAML edit. The adapter requires assertion previews of 240 characters and a positive body budget. [GameReportConfiguration](../../../atf-tests/src/main/java/atf/tests/reporting/GameReportConfiguration.java) · [Policy snapshot unit test](../../../atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java)
 
 Unknown or duplicate keys, multiple documents, invalid types, numeric overflow and negative limits are rejected at loading. Default values shall be consulted in the [actual configuration](../../../config/game-evidence.yml).
 

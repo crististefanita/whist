@@ -31,10 +31,10 @@ The [Maven suite catalog](../../../config/atf-test-suites.json) binds each prima
 
 | Exercised boundary | Level | Qualification evidence |
 | --- | --- | --- |
-| Pure in-memory values, typed text, entities, fragment order and selection policies | Unit | Preserve each positive and negative JUnit case. |
-| Files, real rendering, processes, publication or Android | Component | Keep observations that let a reader audit the exercised boundary. |
+| In-memory values, typed text, entities, fragment order, selection policies and captured configuration | Unit | Preserve each positive and negative JUnit case. |
+| Filesystem integration, real rendering, processes, publication or Android | Component | Keep observations that let a reader audit the exercised boundary. |
 
-- The [reporting gate](../../../atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java) runs 52 unit cases and records their JUnit identities in one component invocation.
+- The [reporting gate](../../../atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java) runs 53 unit cases and records their JUnit identities in one component invocation.
 - The Android timing codec rejects missing timing fields and mismatched flow, phase and ordinal in memory. Extent and fallback replay the original intervals and reject a foreign phase through the real publisher.
 - The [Comparison values qualification](../../../artifacts/qualification/reporting-comparison-values-unit-shift.json) passed 49/49 on the reference and 48/48 after the move. Unit tests check type classification and lossless decoding. Component tests retain the published comparison for inline JSON, bounded typed JSON and complete long text.
 - Compare canonical HTML and execution receipts using the [retention contract](../../platform/ATF_ReleaseRetention.md). Keep admitted Android captures with their scenarios and compare synthetic report mutations exactly.

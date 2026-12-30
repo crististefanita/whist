@@ -47,7 +47,7 @@ The [test strategy](../docs/testing/README.md) applies to every edition. This do
 
 [Offline audit of a retained release](../docs/platform/ATF_ReleaseRetention.md#offline-retained-release-audit) verifies the archived dossier and resolves a named Android flow to its original selector and report.
 
-New dossiers keep invocation evidence under `reports/component/` in a shared body store. Historical dossiers retain the `invocation-originals.tar.gz` and `invocation-inherited.tar.gz` named by their manifests. [Storage and recovery](../docs/platform/ATF_ReleaseRetention.md#compact-published-evidence)
+The compact store shares theme assets across component templates and restores the original HTML byte for byte. New dossiers keep invocation evidence under `reports/component/` in a shared body store. Historical dossiers retain the `invocation-originals.tar.gz` and `invocation-inherited.tar.gz` named by their manifests. [Storage and recovery](../docs/platform/ATF_ReleaseRetention.md#compact-published-evidence) · [Storage measurement for 0.36.0](qualification/component-report-storage-0360.json)
 
 Component recovery publishes the accepted report and its recovery receipts. Intermediate attempts stay in external staging. [Recovery evidence](../docs/testing/reporting/ATF_Handoff.md#component-release-recovery)
 
