@@ -3964,3 +3964,31 @@ testChanges:
     paths:
       - atf-tests/src/test/java/atf/tests/reporting/GameReportPolicyContractTest.java
 ```
+
+## Procese gestionate în calificarea raportării
+
+```yaml
+testChanges:
+  - id: WHIST-REPORT-CHILD-PROCESS-OWNER-EN
+    status: ACTIVE
+    base: 2e17c5e5097275280d068255e8133711736d8afd
+    expires: 2027-01-31
+    reason: Use managed child execution for offline report review and publication fault probes while preserving their original evidence and functional checks.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=atf.tests.suites.components.AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/autonomy/DetachedReviewComponentTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/acceptance/heap/PublicationFailureProcessComponentTest.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+  - id: WHIST-REPORT-CHILD-PROCESS-OWNER-RO
+    status: ACTIVE
+    base: af7ed4bf130244b76a30055f71c98a9fef1e4dc9
+    expires: 2027-01-31
+    reason: Use managed child execution for offline report review and publication fault probes while preserving their original evidence and functional checks.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=atf.tests.suites.components.AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/autonomy/DetachedReviewComponentTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/acceptance/heap/PublicationFailureProcessComponentTest.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+```
