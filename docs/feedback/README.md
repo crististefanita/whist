@@ -20,7 +20,7 @@ Tabelul ordonează criteriile de acceptanță după scor. Criteriile iOS sunt am
 | ID | Prioritate | Scor | Criteriu de închidere |
 |---|---:|---:|---|
 | WEB-07 | P1 | 92 | Extinde la text mărit în RO/EN verificarea setărilor, Realizărilor, a acțiunii „Joacă din nou” și a redeschiderii pe același dispozitiv APK–Chrome. [Registru](ATF_Platform.md#calificarea-pe-același-dispozitiv) |
-| WEB-16 | P1 | 90 | Finalizează comparația compactă APK semnat–Chrome și predarea turei la 3 locuri. Verifică închiderea cititoarelor, contrastul și profilul cu text mărit. [Registru](ATF_Platform.md#web-16-suprafața-de-joc-responsivă-și-tipografia-meniurilor) |
+| WEB-16 | P1 | 90 | Finalizează comparația compactă APK semnat–Chrome, inclusiv predarea turei la trei locuri. Verifică închiderea cititoarelor, contrastul și profilul cu text mărit. [Registru](ATF_Platform.md#web-16-suprafața-de-joc-responsivă-și-tipografia-meniurilor) |
 | AND-03 | P1 | 89 | Califică navigarea sistemului API 37, reluarea, textul mărit și memoria pe un dispozitiv identificat. [Registru](ATF_Platform.md#acceptanță-nativă-android-17) |
 | UI-01 | P1 | 86 | Verifică ancorele, rotunjirea și lizibilitatea cărților pe configurațiile rămase pe APK și Web. [Registru](ATF_Platform.md#shared-card-interface) |
 | AI-01 | P1 | 50 | Calibrează Hard pe jocuri înregistrate independent și verifică politicile adverse rămase. Confirmă forța strategică pe distribuții independente rezervate, cu adversari reprezentativi. [Dovada de dezvoltare Hard la două cărți](../../artifacts/qualification/hard-two-card-calibration/README.md#hard-self-play) · [Registru](ATF_Ai.md#lacune-și-limite-de-calificare) |
