@@ -4308,3 +4308,31 @@ testChanges:
       - config/atf-component-dependencies.json
       - config/atf-component-reader-seals.json
 ```
+
+## Learning checkpoint unit coverage
+
+```yaml
+testChanges:
+  - id: WHIST-LEARNING-CHECKPOINT-UNIT-OWNER-EN
+    status: ACTIVE
+    base: a5393e98028b0fd3bbb17719e6e2ca96d421bf9b
+    expires: 2027-01-31
+    reason: Verify the detail modes at the unit selection owner and keep a real chunked checkpoint with complete failure text in Reporting.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfUnitSuite,AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionPolicyUnitTest.java
+      - atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - config/atf-component-reader-seals.json
+  - id: WHIST-LEARNING-CHECKPOINT-UNIT-OWNER-RO
+    status: ACTIVE
+    base: 8ae6d9206a73eb0a37bfa1a9c6acded390c4ab9b
+    expires: 2027-01-31
+    reason: Verify the detail modes at the unit selection owner and keep a real chunked checkpoint with complete failure text in Reporting.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfUnitSuite,AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionPolicyUnitTest.java
+      - atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - config/atf-component-reader-seals.json
+```
