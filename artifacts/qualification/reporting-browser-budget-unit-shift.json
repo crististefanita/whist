@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "kind": "WHIST_BROWSER_REPORT_BUDGET_UNIT_QUALIFICATION",
+  "status": "PASS",
+  "scope": "Deterministic browser report admission and the real offline publisher boundary",
+  "baselineSource": "2e17c5e5097275280d068255e8133711736d8afd",
+  "testedCode": "d041fa892b0c71d697430eebeb79fafb7a0cc25e",
+  "moved": {
+    "component": "atf.tests.reporting.browser.BrowserExtentPublicationComponentTest#passingTableFlowsCannotUnderstateTheirHandOrCaptureBudget",
+    "retainedPublication": "atf.tests.reporting.browser.BrowserExtentPublicationComponentTest#pairedSanityPublishesEverySemanticRoleAndItsOwnFourImages",
+    "units": [
+      "ro.cardtable.testing.browser.reporting.BrowserFlowBudgetUnitTest#completePassingFlowMatchesTheDeclaredPlan",
+      "ro.cardtable.testing.browser.reporting.BrowserFlowBudgetUnitTest#extraHandExceedsTheDeclaredBudget",
+      "ro.cardtable.testing.browser.reporting.BrowserFlowBudgetUnitTest#alteredDealBreaksTheExecutionSequence",
+      "ro.cardtable.testing.browser.reporting.BrowserFlowBudgetUnitTest#claimedCaptureCountMustMatchTheOriginalReferences",
+      "ro.cardtable.testing.browser.reporting.BrowserFlowBudgetUnitTest#passingFlowRequiresTheBudgetReceipt",
+      "ro.cardtable.testing.browser.reporting.BrowserFlowBudgetUnitTest#captureCannotBeAssignedToAForeignStep",
+      "ro.cardtable.testing.browser.reporting.BrowserFlowBudgetUnitTest#omittedFrameBreaksTheExecutionSequence"
+    ]
+  },
+  "focused": {
+    "code": "95f58abdcaef5e6b7aa651484c4e636d98492c26",
+    "passed": 15,
+    "failed": 0,
+    "browserBudgetUnits": 7,
+    "reportingUnitAggregate": 1,
+    "browserPublicationComponents": 7,
+    "nestedReportingUnits": 60
+  },
+  "primaryUnitDiscovery": {
+    "suite": "atf.tests.suites.AtfUnitSuite",
+    "budgetUnits": 7
+  },
+  "staleParentPublisher": {
+    "status": "PASS",
+    "verifiedComponents": 1
+  },
+  "standalone": {
+    "status": "PASS",
+    "normalLauncher": "Publish-BrowserExtent.ps1",
+    "actualCaptures": 4,
+    "preservedRefusal": "E2E_CAPTURE_BUDGET",
+    "noRefusedHtml": true,
+    "htmlBytes": 2467869,
+    "pinnedReportingSha256": "2cb0488f8bbe0e89e5c60a8441b3d99c985cd850e48400ed71849950b8c8188d",
+    "sharedDependencyJars": 30,
+    "reportingCacheCopiesWithPinnedName": 1
+  },
+  "receipts": [
+    {
+      "name": "focused-junit.log",
+      "sha256": "1907f877d45ebac2c86f2ac0515e225a189a67dd7d0bfe3324869f645b1034cd"
+    },
+    {
+      "name": "entry-junit.log",
+      "sha256": "a7b2060da3cca63f5c5790a9526b53969c8f33b6a2e5088bffe555c9a6418fa9"
+    },
+    {
+      "name": "standalone-validation.json",
+      "sha256": "ba0c647616cebdc83112142d8eac4d265eefd6d250295367d39cbb3f06011925"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "kind": "WHIST_TABLE_CONTINUITY_UNIT_QUALIFICATION",
+  "status": "PASS",
+  "scope": "Deterministic Node continuity tests and a focused native Extent comparison",
+  "source": {
+    "base": "2e17c5e5097275280d068255e8133711736d8afd",
+    "testedChange": "fdb237396e2a79e11a2c1f70755c3f93fb4f3b9c",
+    "admittedUnchangedJavaClasspathSource": "1784bb891cdf03f8b5157b5f5c5af1813d0c2fee"
+  },
+  "retiredWrapper": "atf.tests.reporting.browser.WebTableContinuityComponentTest#aiDriftAndMalformedTracesAreRejectedByTheSameContinuityOracle",
+  "retainedWrapper": "atf.tests.reporting.browser.WebTableContinuityComponentTest#successiveDealContinuityOraclePassesInTheWebComponentOwner",
+  "nodeUnits": {
+    "run": "node --test --test-reporter=tap atf-ui-browser/tests/table-continuity.test.mjs",
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "retainedRejectionCases": [
+      "ordinary AI changes cannot hide one unit of hand, frame or deposited-card drift",
+      "empty, malformed and unconfirmed-removal traces cannot pass silently"
+    ],
+    "fixtureSha256": "9e30cf9920dff0d5ec96d2469a0fc9a97fda408bbb6d439e2ea865cb647c8390",
+    "oracleSha256": "618af9a86de5e6985315c1d48c0e5def4829181178714108dca99af4fa08bd39",
+    "tapSha256": "bc77334c39e48508df88b8ba71d3298d1023413308d4621eca8a3e44996499a6",
+    "receiptSha256": "2cc09e6a9ae24a9f24147c9d50be220748b72ae6808375f465e1f839738f06b1"
+  },
+  "focusedComparison": {
+    "baseline": {
+      "componentsPassed": 2,
+      "canonicalBytes": 2465332,
+      "compactTemplateBytes": 2459002,
+      "pooledBytes": 5977,
+      "uniqueBodies": 13,
+      "references": 15,
+      "canonicalSha256": "ab600abaf6225595277ba42fa53f8479ae22a33e2487c8514e47a6d94919cece",
+      "measurementSha256": "692de8de956ad0020290bd0006fc97d33db6ee1ab4f94f2b0a7543ea8e404f84",
+      "runReceiptSha256": "09bc0676cc99e3b9c1854ca69cca78787f56821af24e7b3eca22de9427265cdc"
+    },
+    "candidate": {
+      "componentsPassed": 1,
+      "canonicalBytes": 2440639,
+      "compactTemplateBytes": 2436151,
+      "pooledBytes": 4488,
+      "uniqueBodies": 8,
+      "references": 8,
+      "canonicalSha256": "14f0c96553c3bb3a2a907757db6403e7dead67da54d37f689212966c38004f02",
+      "measurementSha256": "6398f5ed07efca442420bd3a0f6f392623c2d7bb5ef3a01f43a7ce3b0ae8ff1d",
+      "runReceiptSha256": "141c8a1a4d304655389da6c0ef169783054e4366d31f830441893fdc18a8be47"
+    },
+    "savedCanonicalBytes": 24693,
+    "savedTemplateBytes": 22851,
+    "savedPooledBytes": 1489,
+    "restoredByteIdentical": true
+  }
+}
