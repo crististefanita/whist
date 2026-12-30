@@ -51,7 +51,7 @@ class GameEvidenceBodiesContractTest {
                 entry(ReportHeapProfileUnitTest.class, 1L),
                 entry(NativeModuleResultsUnitTest.class, 3L),
                 entry(BrowserFlowBudgetUnitTest.class, 7L),
-                entry(BrowserEvidenceShapeUnitTest.class, 4L));
+                entry(BrowserEvidenceShapeUnitTest.class, 12L));
         var request = LauncherDiscoveryRequestBuilder.request()
                 .selectors(unitPopulation.keySet().stream().map(Class::getName).sorted()
                         .map(DiscoverySelectors::selectClass).toList())

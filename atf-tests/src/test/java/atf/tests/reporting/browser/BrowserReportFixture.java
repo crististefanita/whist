@@ -39,7 +39,8 @@ final class BrowserReportFixture {
             @Override protected Class<?> loadClass(String name, boolean resolve) throws ClassNotFoundException {
                 if (!name.equals(PUBLISHER_CLASS) && !name.startsWith(PUBLISHER_CLASS + "$")
                         && !name.equals(PUBLISHER_PACKAGE + "BrowserFlowBudget")
-                        && !name.equals(PUBLISHER_PACKAGE + "BrowserEvidenceShape")) return super.loadClass(name, resolve);
+                        && !name.equals(PUBLISHER_PACKAGE + "BrowserEvidenceShape")
+                        && !name.startsWith(PUBLISHER_PACKAGE + "BrowserEvidenceShape$")) return super.loadClass(name, resolve);
                 // The isolated publisher must use the freshly compiled entry point, records and validators.
                 synchronized (getClassLoadingLock(name)) {
                     Class<?> type = findLoadedClass(name);

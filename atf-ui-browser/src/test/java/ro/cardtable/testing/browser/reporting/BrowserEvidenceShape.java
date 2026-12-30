@@ -1,9 +1,18 @@
 package ro.cardtable.testing.browser.reporting;
 
+import atf.reporting.contract.AtfAssertion;
+import atf.reporting.contract.AtfGherkinKeyword;
+import atf.reporting.contract.AtfReportStatus;
+import atf.reporting.ui.model.AtfUiEvidenceSource;
 import com.fasterxml.jackson.databind.JsonNode;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Set;
 
-/** Validates the recorded case owner and capture inventory before any image is read. */
+/** Validates recorded ownership, capture inventories and step evidence without I/O. */
 final class BrowserEvidenceShape {
+    record CheckedStep(List<AtfAssertion> assertions, AtfReportStatus outcome) { }
+
     private BrowserEvidenceShape() { }
 
     static String suite(String layer) {
@@ -21,5 +30,51 @@ final class BrowserEvidenceShape {
         if (test.has("images") && !images.isArray())
             throw new IllegalArgumentException("Captured images must be an array");
         return images;
+    }
+
+    static JsonNode steps(JsonNode test) {
+        var steps = test.path("steps");
+        if (test.has("steps") && (!steps.isArray() || steps.isEmpty()))
+            throw new IllegalArgumentException("Recorded steps must be a nonempty array");
+        return steps;
+    }
+
+    static CheckedStep checkStep(JsonNode step, Set<String> ids, boolean passingCase) {
+        if (!ids.add(text(step, "id"))) throw new IllegalArgumentException("Duplicate step ID");
+        text(step, "name");
+        text(step, "action");
+        text(step, "url");
+        AtfGherkinKeyword.valueOf(text(step, "keyword"));
+        AtfUiEvidenceSource.valueOf(text(step, "source"));
+        var duration = step.required("durationMillis");
+        if (!duration.isIntegralNumber() || !duration.canConvertToLong() || duration.longValue() < 0)
+            throw new IllegalArgumentException("Observed step duration is required");
+        step.required("before").requireNonNull();
+        step.required("after").requireNonNull();
+        var rows = step.required("assertions");
+        if (!rows.isArray() || rows.isEmpty())
+            throw new IllegalArgumentException("Each step requires captured assertions");
+
+        var assertions = new ArrayList<AtfAssertion>();
+        for (var row : rows) {
+            if (!row.required("passed").isBoolean()) throw new IllegalArgumentException("Assertion verdict must be Boolean");
+            assertions.add(new AtfAssertion(text(row, "name"), display(row.required("expected").requireNonNull()),
+                    display(row.required("observed").requireNonNull()), row.get("passed").booleanValue()));
+        }
+        var outcome = assertions.stream().allMatch(AtfAssertion::passed) ? AtfReportStatus.PASS : AtfReportStatus.FAIL;
+        if (!outcome.name().equals(text(step, "status"))) throw new IllegalArgumentException("Step outcome contradicts assertions");
+        if (passingCase && outcome != AtfReportStatus.PASS)
+            throw new IllegalArgumentException("Passing case contains a failed step");
+        return new CheckedStep(List.copyOf(assertions), outcome);
+    }
+
+    static String text(JsonNode input, String field) {
+        var value = input.required(field);
+        if (!value.isTextual() || value.asText().isBlank()) throw new IllegalArgumentException("Nonempty text required: " + field);
+        return value.asText();
+    }
+
+    static String display(JsonNode value) {
+        return value.isTextual() ? value.asText() : value.toPrettyString();
     }
 }
