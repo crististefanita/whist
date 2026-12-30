@@ -63,3 +63,18 @@ The JVM launcher ran in Edge at 1920 × 1080, DPR 1 and 100%. Four players settl
 | Rules and history | The rules dialog uses the default body, heading and action sizes. Confirmed bids and totals agree with the score in both languages. |
 
 [Desktop text and score receipt](evidence/desktop-score-text-roles.json) · [Remaining Web checks](../../../docs/feedback/ATF_Platform.md#web-adapter-qualification)
+
+<a id="desktop-normal-contrast"></a>
+
+## Normal desktop contrast
+
+The [contrast receipt](evidence/desktop-normal-contrast.json) compares computed colors with captured pixels in Edge at 100% text, in EN and RO. The score and history were sampled after the first hand of four-seat Romanian Whist Normal.
+
+| Paint sample | Lowest ratio | Audit floor | Result |
+| --- | ---: | ---: | --- |
+| Achievements text, enabled and inactive | 8.39:1 and 4.66:1 | 4.5:1 and 3:1 | Passed |
+| Achievements active paging outline | 2.71:1 | 3:1 | Open |
+| Settled score summary and column headings | 4.41:1 and 4.20:1 | 4.5:1 | Open |
+| History text, including missed bids and negative totals | 6.43:1 | 4.5:1 | Passed |
+
+Fix the open Web paint roles and verify compact and enlarged-text APK and Chrome on the same Android device.

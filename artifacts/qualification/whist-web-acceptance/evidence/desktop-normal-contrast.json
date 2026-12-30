@@ -1,0 +1,195 @@
+{
+  "status": "MEASURED_WITH_GAPS",
+  "feedback": "WEB-16",
+  "sourceCommit": "a5393e98028b0fd3bbb17719e6e2ca96d421bf9b",
+  "sourceTree": "6d4b6c813c76d3558c3cb91d6841004b0c804015",
+  "build": {
+    "launcher": "atf-ui-browser/Start-WhistBrowser.ps1 -BuildOnly",
+    "jsonJarSha256": "e89df61466f0807f8a86db0e8805a837e59462c8ca47c67786e432133c490aca",
+    "catalogueSourceCommit": "9afb5a9afa43c6d0aeeb5de9a9b7424c39615327",
+    "catalogueSha256": "cdb4095368822a0d0708abe1c8c06ed81914793e32d8adab3ee84e300f07390c",
+    "buildReceiptSha256": "860e9e1bbd1837ece7a4a3f4e3bdaf4d0dcbe7498dca03f8cad4802498f720a5"
+  },
+  "scope": {
+    "runtime": "Whist JVM launcher in desktop Edge",
+    "browser": "Edg/159.0.4402.78",
+    "viewportPx": [
+      1920,
+      1080
+    ],
+    "deviceScaleFactor": 1,
+    "rootTextPercent": 100,
+    "rules": "Four-seat Romanian Whist Normal, first completed hand",
+    "method": "Computed CSS and matching screenshot pixels at the observed text and outline bounds"
+  },
+  "results": [
+    {
+      "paint": "Achievements enabled text",
+      "ratio": 8.39,
+      "minimum": 4.5,
+      "status": "PASS"
+    },
+    {
+      "paint": "Achievements inactive text",
+      "ratio": 4.66,
+      "minimum": 3,
+      "status": "PASS"
+    },
+    {
+      "paint": "Achievements active paging outline against panel",
+      "ratio": 2.71,
+      "minimum": 3,
+      "status": "OPEN"
+    },
+    {
+      "paint": "Settled score summary",
+      "ratio": 4.41,
+      "minimum": 4.5,
+      "status": "OPEN"
+    },
+    {
+      "paint": "Settled score headings",
+      "ratio": 4.2,
+      "minimum": 4.5,
+      "status": "OPEN"
+    },
+    {
+      "paint": "Visible history text including missed bids and negative totals",
+      "ratio": 6.43,
+      "minimum": 4.5,
+      "status": "PASS"
+    }
+  ],
+  "remaining": [
+    "Address the measured Web paint gaps",
+    "Qualify compact and enlarged-text APK and Chrome on the same Android device"
+  ],
+  "raw": {
+    "browser": {
+      "path": "run-02/result.json",
+      "sha256": "e572c492aff6b22db54680dd8dc2f2cc0d330caa0749e9cf9cf2ed11b9c45181"
+    },
+    "pixelAudit": {
+      "path": "run-02/pixel-audit.json",
+      "sha256": "3da05c9d3e5004dbfaaa247b139bdb2f6bfc68ad03ff0057eb503bd400f93c7a"
+    }
+  },
+  "textSamples": 66,
+  "outlineSamples": 6,
+  "cases": [
+    {
+      "language": "en",
+      "captures": [
+        {
+          "phase": "achievements-first",
+          "png": {
+            "file": "en-achievements-first.png",
+            "bytes": 85109,
+            "sha256": "dc23e3efc489b2ed70341bfb9742bceb99e4fe662df49a612d104568097f49a4"
+          },
+          "observation": {
+            "file": "en-achievements-first.json",
+            "bytes": 1906,
+            "sha256": "df356f4d84cf8155c396676e8c05f5f428056ceb679cd7b2d0446c847ec4c96e"
+          }
+        },
+        {
+          "phase": "achievements-second",
+          "png": {
+            "file": "en-achievements-second.png",
+            "bytes": 92354,
+            "sha256": "af185f32a47c041e4ac47bffe4a66990822b4696753e9e2b514d3b17763ca15b"
+          },
+          "observation": {
+            "file": "en-achievements-second.json",
+            "bytes": 1905,
+            "sha256": "298199ca9c759b8ba86d7d9f60fa73e2effe2c87e184d54770b03de3ec413e3b"
+          }
+        },
+        {
+          "phase": "score",
+          "png": {
+            "file": "en-score.png",
+            "bytes": 51716,
+            "sha256": "5c2752bd0d10b7266711dccfb0c82bb9ef1f0dd92f48a3801303d7fc39591bfb"
+          },
+          "observation": {
+            "file": "en-score.json",
+            "bytes": 4854,
+            "sha256": "d73da042c6985064048f54722cb9108bd36b830ab52a4c8acf0d83e5347aedd3"
+          }
+        },
+        {
+          "phase": "history",
+          "png": {
+            "file": "en-history.png",
+            "bytes": 51535,
+            "sha256": "6f224dbb77d9e90eed6076c7108e0094687dc192918b4f7c11604d473a1277c9"
+          },
+          "observation": {
+            "file": "en-history.json",
+            "bytes": 6447,
+            "sha256": "223fbd6596dc0835d43c4ea9ef8907c9fdfd30cbfda146c323233de8056512df"
+          }
+        }
+      ]
+    },
+    {
+      "language": "ro",
+      "captures": [
+        {
+          "phase": "achievements-first",
+          "png": {
+            "file": "ro-achievements-first.png",
+            "bytes": 78371,
+            "sha256": "039d6413041d84c0c946c4270577b3d58ffae6d06ae4381d7ea5d4e06fe2fea3"
+          },
+          "observation": {
+            "file": "ro-achievements-first.json",
+            "bytes": 1917,
+            "sha256": "4107b47b1a49e450e2b89e0ced575f624d695ebd596586a6659bbf97475a1220"
+          }
+        },
+        {
+          "phase": "achievements-second",
+          "png": {
+            "file": "ro-achievements-second.png",
+            "bytes": 85646,
+            "sha256": "f31775d6139e917c1e40e1535a30776808815a923ccb8b7ada0ceebcfaddec47"
+          },
+          "observation": {
+            "file": "ro-achievements-second.json",
+            "bytes": 1916,
+            "sha256": "6f9f044f4e1a9d2ea1c1ad03f0bb3380a11f938ff869550cf520e390c7fc4de3"
+          }
+        },
+        {
+          "phase": "score",
+          "png": {
+            "file": "ro-score.png",
+            "bytes": 52879,
+            "sha256": "2bf21dfed9928093e362f2e202c1063d974a5f850385f1876d12d53eae4979bd"
+          },
+          "observation": {
+            "file": "ro-score.json",
+            "bytes": 4862,
+            "sha256": "e75b262d974c7db657e53fe5d4adf727b15e95ccd5ef6c66373ef8c34929843d"
+          }
+        },
+        {
+          "phase": "history",
+          "png": {
+            "file": "ro-history.png",
+            "bytes": 50723,
+            "sha256": "9131ac0a5ff7a61ce49dbd3c3631ea723bc50787a7c6ea10b2ce89c876a8a407"
+          },
+          "observation": {
+            "file": "ro-history.json",
+            "bytes": 6475,
+            "sha256": "aeb06d338975eaacf4bfa7a8b090263ed60a7e7cbadecf1dd5c0d7aaf3d8cddc"
+          }
+        }
+      ]
+    }
+  ]
+}
