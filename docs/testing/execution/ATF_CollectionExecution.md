@@ -35,18 +35,27 @@ Runnerul colecțiilor deține pregătirea izolată a surselor, admiterea depende
 | Integrare cu sistemul de fișiere, randare efectivă, procese, publicare sau Android | Componentă | Păstrează observațiile care permit auditarea contractului exercitat. |
 
 - [Poarta de raportare](../../../atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java) execută 82 de cazuri unitare și înregistrează identitățile JUnit într-o singură invocare de componentă.
-- [Testele unitare ale auditului HTML](../../../atf-tests/src/test/java/atf/tests/learning/LearningReportHtmlAuditUnitTest.java) acceptă un raport valid și resping șase mutații distincte ale comparațiilor, proprietarului, contextului, verdictului și duratei. [Componenta Reporting](../../../atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractTest.java) respinge un punct de control mutat între invocări într-un raport FULL randat.
-- [Comparația curentă de raportare](../../../artifacts/qualification/reporting-learning-html-audit-unit-shift.json) a trecut 36/36 înainte și 35/35 după. Reluarea controlată a eliminat cazul de componentă cu șase mutații și a folosit capturile actualizate ale probei FULL și porții unitare. Verificarea offline a restaurat ambele rapoarte HTML octet cu octet.
+- [Testele unitare pentru dovezile Web](../../../atf-ui-browser/src/test/java/ro/cardtable/testing/browser/reporting/BrowserEvidenceShapeUnitTest.java) resping inventarele de imagini incorecte. [Componenta Reporting](../../../atf-tests/src/test/java/atf/tests/reporting/browser/BrowserExtentPublicationComponentTest.java) verifică pe fișiere reale refuzul PNG-urilor lipsă, din afara directorului de dovezi ori invalide înainte de scrierea HTML.
+- [Comparația curentă de raportare](../../../artifacts/qualification/reporting-browser-capture-preflight-shift.json) a trecut 35/35 înainte și 34/34 după. Reluarea controlată a păstrat capturile nemodificate și a folosit o singură verificare preliminară în locul celor două invocări de refuz. Verificarea offline a restaurat ambele rapoarte HTML octet cu octet.
 - Compară HTML-ul canonic și recipisele execuției conform [contractului de retenție](../../platform/ATF_ReleaseRetention.md). Păstrează capturile Android lângă scenarii și verifică exact mutațiile rapoartelor sintetice.
+
+| Rezultat Extent | Înainte (B) | După (B) |
+|---|---:|---:|
+| HTML | 3 272 876 | 3 257 422 |
+| Șablon compact | 22 964 | 22 760 |
+| Stocare compactă | 2 553 246 | 2 551 372 |
+
+<details>
+<summary><strong>Comparații Extent focalizate și calificări anterioare</strong></summary>
+
+- [Testele unitare ale auditului HTML](../../../atf-tests/src/test/java/atf/tests/learning/LearningReportHtmlAuditUnitTest.java) acceptă un raport valid și resping șase mutații distincte ale comparațiilor, proprietarului, contextului, verdictului și duratei. [Componenta Reporting](../../../atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractTest.java) respinge un punct de control mutat între invocări într-un raport FULL randat.
+- [Comparația pentru auditul HTML al rapoartelor de învățare](../../../artifacts/qualification/reporting-learning-html-audit-unit-shift.json) a trecut 36/36 înainte și 35/35 după. Reluarea controlată a eliminat cazul de componentă cu șase mutații și a folosit capturile actualizate ale probei FULL și porții unitare. Verificarea offline a restaurat ambele rapoarte HTML octet cu octet.
 
 | Rezultat Extent | Înainte (B) | După (B) |
 |---|---:|---:|
 | HTML | 3 287 749 | 3 273 091 |
 | Șablon compact | 23 368 | 22 245 |
 | Stocare compactă | 2 553 999 | 2 552 539 |
-
-<details>
-<summary><strong>Comparații Extent focalizate și calificări anterioare</strong></summary>
 
 - [Testul unitar al politicii](../../../atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionPolicyUnitTest.java) verifică păstrarea checkpointului complet la eșec în AUTO, SUMMARY și FULL. [Componenta Reporting](../../../atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractTest.java) verifică fragmentele punctului de control, valorile complete ale ultimei neconcordanțe și refuzul dacă lipsește un fragment.
 - [Comparația pentru checkpointul de învățare](../../../artifacts/qualification/reporting-learning-checkpoint-unit-shift.json) a trecut 38/38 înainte și 36/36 după. Reluarea controlată a păstrat capturile nemodificate, a folosit o probă AUTO în locul celor trei invocări și a actualizat dovada porții unitare. Verificarea offline a restaurat ambele rapoarte HTML octet cu octet.
@@ -67,7 +76,7 @@ Runnerul colecțiilor deține pregătirea izolată a surselor, admiterea depende
 - [comparația de continuitate Web](../../../artifacts/qualification/reporting-web-continuity-unit-owner.json) a trecut 41/41 pe referință și 40/40 după mutare. Redarea acelorași capturi cu și fără invocarea duplicată a măsurat în Extent 3 379 451 → 3 350 759 octeți, iar stocarea compactă 2 567 578 → 2 560 473 octeți. Fiecare dosar a restaurat HTML-ul original octet cu octet.
 
 - [Bugetul fluxului Web](../../../artifacts/qualification/reporting-browser-budget-unit-shift.json) are șapte cazuri unitare. La componentă, publicatorul verifică raportul cu patru capturi PNG și refuză un buget incomplet înainte să scrie HTML.
-- [Forma dovezilor Web](../../../artifacts/qualification/reporting-browser-evidence-shape-unit-shift.json) are patru cazuri unitare. La componentă, publicatorul refuză PNG-urile externe sau invalide și inventarul incorect înainte de a scrie HTML. Referința istorică a raportării a trecut 47/47.
+- [Comparația pentru forma dovezilor Web](../../../artifacts/qualification/reporting-browser-evidence-shape-unit-shift.json) a păstrat patru cazuri unitare. În acea rulare, componenta a refuzat și PNG-urile externe sau invalide și inventarul incorect, înainte de scrierea HTML. Referința istorică a trecut 47/47.
 - [Dovezile pașilor Web](../../../artifacts/qualification/reporting-browser-step-unit-shift.json) mută opt verificări de intrare la unit. La componentă, publicatorul verifică ordinea stărilor, PNG-urile originale și refuzul înainte de scrierea HTML. Comparația întregii suite de raportare a rulat 43, apoi 42 de cazuri. Extent a măsurat 3 425 749 → 3 408 555 octeți, iar dosarul compact al raportului 2 583 996 → 2 582 645 octeți. Ambele dosare restaurează originalele octet cu octet.
 - [Redarea fazelor Android](../../../artifacts/qualification/reporting-phase-replay-unit-shift.json) verifică în codec câmpurile de timp lipsă și identificatorii de flux, fază ori poziție care nu corespund. Extent și HTML-ul de rezervă redau intervalele originale. Extent verifică și refuzul atribuirii lor altei faze. În comparația integrală 42→41, raportul Extent a măsurat 3 392 909 → 3 380 118 octeți.
 - [Calificarea valorilor comparate](../../../artifacts/qualification/reporting-comparison-values-unit-shift.json) a trecut 49/49 pe referință și 48/48 după mutare. Testele unitare verifică tipurile și decodarea fără pierderi. Componenta păstrează dovada HTML pentru JSON inline, JSON tipizat limitat și textul lung complet.
