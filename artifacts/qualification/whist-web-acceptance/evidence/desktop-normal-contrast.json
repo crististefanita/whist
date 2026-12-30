@@ -65,6 +65,12 @@
     "Qualify compact and enlarged-text APK and Chrome on the same Android device"
   ],
   "raw": {
+    "archive": {
+      "kind": "retained-local-workspace",
+      "root": "C:/work/2/whist/todo-followup5-web16-proof",
+      "runId": "run-02",
+      "originals": 18
+    },
     "browser": {
       "path": "run-02/result.json",
       "sha256": "e572c492aff6b22db54680dd8dc2f2cc0d330caa0749e9cf9cf2ed11b9c45181"

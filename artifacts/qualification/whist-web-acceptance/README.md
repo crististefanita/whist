@@ -69,7 +69,9 @@ Lansator JVM în Edge la 1920 × 1080, DPR 1 și 100%. Proba a încheiat primele
 
 ## Contrast pe desktop, profil normal
 
-[Recipisa de contrast](evidence/desktop-normal-contrast.json) compară culorile calculate cu pixelii capturați în Edge, la text 100%, în EN și RO. Măsurătorile din scor și istoric urmează primei mâini de Whist românesc cu patru locuri, la dificultate Normală.
+[Recipisa de contrast și locația arhivei](evidence/desktop-normal-contrast.json) compară culorile calculate cu pixelii capturați în Edge, la text 100%, în EN și RO. Măsurătorile din scor și istoric urmează primei mâini de Whist românesc cu patru locuri, la dificultate Normală.
+
+Arhiva externă păstrează cele 18 originale ale rulării `run-02`. Cititorii cu acces autorizat folosesc `raw.archive` pentru a găsi fișierele și a verifica amprentele SHA-256 declarate.
 
 | Element măsurat | Raport minim | Pragul auditului | Rezultat |
 | --- | ---: | ---: | --- |
