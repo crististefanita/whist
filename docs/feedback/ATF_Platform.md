@@ -53,6 +53,8 @@ Extend the [retained history samples](../game/ATF_ScoreHistory.md#verification-o
 |---|---|---|
 | WEB-07 | Four-seat Romanian 1–8–1 on the same API 28 Android device with enlarged text in RO/EN. | Compare settings, Achievements, Play again and reopening in the APK and Chrome. Retain the original captures. |
 
+[Desktop reference at 130%](../../artifacts/qualification/web-navigation-reopen/README.md#desktop-enlarged-navigation) covers the same controls in EN and RO, including resuming from the saved checkpoint in a fresh document.
+
 ### WEB-16 Responsive game surface and menu typography
 
 **P1 · 90/100.** Compare the actual APK and Chrome renderers from the same legal checkpoint. [Browser presentation](../platform/ATF_BrowserPresentation.md) · [Layout and transport verification](../platform/ATF_BrowserPresentation.md#layout-transport-and-wide-viewports)
