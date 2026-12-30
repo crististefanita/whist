@@ -4,6 +4,7 @@ import atf.testkit.AtfUnitTest;
 import com.fasterxml.jackson.core.JsonParseException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.exc.MismatchedInputException;
+import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -74,6 +75,28 @@ public class EvidenceSelectionPolicyUnitTest {
         assertEquals(List.of("a", "b", "c"), full.scope().get("includedIds"));
         assertEquals(List.of(), full.scope().get("omittedIds"));
         assertEquals(List.of("c"), automatic.scope().get("omittedIds"));
+    }
+
+    @Test void everyModeRetainsTheCompleteFailedCheckpointBeyondSamplingLimits() throws Exception {
+        var receipt = EvidenceSelectionContractFixture.capture("original-failure", "FAIL", "expert");
+        var checkpoint = (ObjectNode) receipt.path("checkpoints").get(0);
+        ((ObjectNode) checkpoint.path("context")).putArray("orderedScores").add(0).add(-3).add(-5);
+        var comparisons = (ArrayNode) checkpoint.path("comparisons");
+        comparisons.addObject().put("name", "Independent final mismatch")
+                .put("expected", "x".repeat(600) + "41").put("actual", "x".repeat(600) + "42")
+                .put("passed", false);
+
+        var failed = snapshot(Path.of("original-failure.json"), receipt);
+        var population = List.of(input("a-retained", "PASS", "expert"),
+                input("b-omitted", "PASS", "expert"), failed);
+
+        for (var mode : EvidencePolicy.DetailLevel.values()) {
+            var selection = EvidenceSelection.choose(population, policy(mode, 1, 1, 1, 100));
+            assertEquals(mode == EvidencePolicy.DetailLevel.FULL ? List.of() : List.of("b-omitted"),
+                    selection.scope().get("omittedIds"), mode.name());
+            assertEquals(failed.sha256(), selection.inputs().getLast().sha256(), mode.name());
+            assertEquals(receipt, selection.inputs().getLast().receipt(), mode.name());
+        }
     }
 
     @Test void optionalBudgetKeepsWholeDeduplicatedRecordsAtBoundary() throws Exception {
