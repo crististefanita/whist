@@ -62,7 +62,8 @@ Extend the [retained history samples](../game/ATF_ScoreHistory.md#verification-o
 - Before play, the identical three-seat checkpoint shows the same readable player names in the APK and Chrome. The 17-card hand reveal and handoff still need a paired result.
 - The candidate APK keeps the header, hand details and trump visible before and after the played card at five and six seats in EN and RO. [Paired header qualification](../../artifacts/qualification/web-compact-android/README.md#compact-header-fix)
 - At five seats, fresh APK and Chrome captures in EN and RO use the same compact Android session and legal checkpoint. [Five-seat qualification](../../artifacts/qualification/web-compact-android/README.md#compact-five-fresh)
-- The signed 0.36.0 APK installed in an isolated user on both retries. Android framework services failed before compact gameplay capture. After a confirmed restart, Launcher and SystemUI ANRs blocked the health check. [Signed retry receipt](../../artifacts/qualification/web-compact-android/evidence/signed-0360-compact-retry.json) · [Health after restart](../../artifacts/qualification/web-compact-android/evidence/signed-0360-post-restart-health.json)
+- The signed 0.36.0 APK installed in an isolated user on both retries. Android framework services failed before compact gameplay capture. [Signed retry receipt](../../artifacts/qualification/web-compact-android/evidence/signed-0360-compact-retry.json)
+- A read-only API 28 recheck found Launcher and SystemUI ANRs on the same boot after 42 minutes. APK and Chrome gameplay remain `NOT_RUN`. Resume after the operator confirms a healthy home screen and stable switching to the test user. [Health after restart](../../artifacts/qualification/web-compact-android/evidence/signed-0360-post-restart-health.json) · [Latest health receipt](../../artifacts/qualification/web-compact-android/evidence/signed-0360-latest-health.json)
 
 | Surface | Open check |
 |---|---|

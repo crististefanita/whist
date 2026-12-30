@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "WEB-16",
+  "status": "BLOCKED",
+  "scope": "Read-only Android foreground health recheck",
+  "observedUtc": "2026-12-30T09:50:16.236Z",
+  "android": {
+    "api": 28,
+    "bootId": "50728b7a-3ff9-48ec-a9b8-a1ddc902efd9",
+    "sameBootAsPostRestartSample": true,
+    "bootCompleted": true,
+    "uptimeSeconds": 2547.03,
+    "activityAndPackageResponded": true,
+    "ownerUser": 0,
+    "display": "1080x1920@440",
+    "focusedAnr": "com.google.android.apps.nexuslauncher",
+    "anrServices": [
+      "com.android.systemui/.SystemUIService",
+      "com.google.android.apps.nexuslauncher/com.android.quickstep.TouchInteractionService"
+    ]
+  },
+  "gameplay": {
+    "signedApk0_36_0": "NOT_RUN",
+    "stockChrome": "NOT_RUN",
+    "pairedCaptures": 0
+  },
+  "deviceLeaseAcquiredForThisCheck": false,
+  "deviceMutationSent": false,
+  "raw": [
+    {
+      "path": "fresh-health-20261230T095016236Z.txt",
+      "bytes": 957,
+      "sha256": "515a36ce637189d6c4d5c656b17a6f96df1cacb1dfedae3a2126aec6eef9ff06"
+    },
+    {
+      "path": "fresh-health-20261230T095016236Z-anr-events.txt",
+      "bytes": 295,
+      "sha256": "1fe4449aa8be9eaf849e1dd75f897d7d3ba0c0d981c89a393473ae7a2384b374"
+    }
+  ]
+}
