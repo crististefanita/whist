@@ -5,8 +5,11 @@ import atf.reporting.model.ReportField;
 import atf.reporting.model.ReportObservation;
 import atf.testkit.AtfUnitTest;
 import atf.tests.learning.EvidencePolicy;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -21,6 +24,32 @@ class GameReportPresentationUnitTest {
                 new ReportingSettings(240, 0)));
         assertThrows(IllegalArgumentException.class, () -> GameReportConfiguration.from(evidence,
                 new ReportingSettings(239, 100)));
+    }
+
+    @Test void loadedPolicyDoesNotChangeAfterYamlMutation(@TempDir Path directory) throws Exception {
+        String yaml = """
+                detailLevel: %s
+                maxDetailedInvocations: 64
+                maxDetailedComparisons: 10000
+                maxDetailedContextCharacters: 250000
+                passingExamplesPerFamily: 1
+                optionalContextBudgetCharacters: 65536
+                rowsPerGroup: %d
+                """;
+        Path file = directory.resolve("game.yaml");
+        var settings = new ReportingSettings(240, 512);
+        Files.writeString(file, yaml.formatted("SUMMARY", 7));
+        var captured = GameReportConfiguration.load(file, settings);
+
+        Files.writeString(file, yaml.formatted("FULL", 50));
+        var current = GameReportConfiguration.load(file, settings);
+
+        assertEquals(EvidencePolicy.DetailLevel.SUMMARY, captured.policy().mode());
+        assertEquals(7, captured.policy().rowsPerGroup());
+        assertEquals(512, captured.settings().bodyMaxDisplayCharacters());
+        assertEquals(240, captured.settings().assertionMaxDisplayCharacters());
+        assertEquals(EvidencePolicy.DetailLevel.FULL, current.policy().mode());
+        assertEquals(50, current.policy().rowsPerGroup());
     }
 
     @Test void optionalBudgetHasExactBoundaryAndNeverUsesRawSensitiveValues() {
