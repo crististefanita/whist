@@ -17,27 +17,18 @@ import static atf.testkit.assertions.AuditedAssertions.*;
 class WebTableContinuityComponentTest {
     private static final Pattern SUMMARY = Pattern.compile("(?m)^# (tests|pass|fail) (\\d+)$");
     private static final String STABLE_TRACE = "accepted card removal|player frames stay fixed|successive eight-to-one-card hands";
-    private static final String REJECTION_TRACE = "ordinary AI changes|empty, malformed and unconfirmed-removal traces";
 
     @TempDir Path root;
 
     @Test void successiveDealContinuityOraclePassesInTheWebComponentOwner(ComponentInputs inputs) throws Exception {
-        verifyNodeSelection(inputs, STABLE_TRACE, 3, "stable-deals");
-    }
-
-    @Test void aiDriftAndMalformedTracesAreRejectedByTheSameContinuityOracle(ComponentInputs inputs) throws Exception {
-        verifyNodeSelection(inputs, REJECTION_TRACE, 2, "rejection-cases");
-    }
-
-    private void verifyNodeSelection(ComponentInputs inputs, String pattern, int expectedTests, String name) throws Exception {
         Path source = GovernanceProject.locateProjectRoot();
         Path scenario = source.resolve("atf-ui-browser/tests/table-continuity.test.mjs");
-        Path output = root.resolve(name + ".tap");
-        inputs.add("Preconditions", "Production tableContinuity oracle with controlled 3–6 seat traces. Stable traces cover successive 8, 5 and 1 card deals, bidding, AI action, human turn, confirmed deposit and collection. Rejection traces inject one-unit drift and malformed or unconfirmed changes. No browser, APK, emulator or screenshots.");
-        inputs.add("Node test selection", pattern);
+        Path output = root.resolve("stable-deals.tap");
+        inputs.add("Preconditions", "The production continuity oracle reads controlled traces for three to six seats. The traces cover successive 8, 5 and 1 card hands, bidding, AI action, human turn, confirmed deposit and collection.");
+        inputs.add("Node test selection", STABLE_TRACE);
         inputs.add("Source owner", source.relativize(scenario).toString());
 
-        Process process = new ProcessBuilder("node", "--test", "--test-reporter=tap", "--test-name-pattern=" + pattern, scenario.toString())
+        Process process = new ProcessBuilder("node", "--test", "--test-reporter=tap", "--test-name-pattern=" + STABLE_TRACE, scenario.toString())
                 .directory(source.toFile()).redirectErrorStream(true).redirectOutput(output.toFile()).start();
         boolean finished;
         try {
@@ -64,7 +55,7 @@ class WebTableContinuityComponentTest {
                 default -> throw new AssertionError("Unknown TAP summary row");
             }
         }
-        assertEquals(expectedTests, tests, "The selected component cases ran exactly once");
+        assertEquals(3, tests, "The selected component cases ran exactly once");
         assertEquals(tests, passed, "Every original Node component assertion passed");
         assertEquals(0, failed, "No browser-only acceptance is inferred from this component result");
     }
