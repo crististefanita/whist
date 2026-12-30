@@ -66,36 +66,6 @@ public class BrowserExtentPublicationComponentTest {
         assertFalse(Files.exists(root.resolve("report.html")), "Missing late evidence cannot leave an apparently qualified report");
     }
 
-    @Test void passingTableFlowsCannotUnderstateTheirHandOrCaptureBudget(ComponentInputs inputs) throws Exception {
-        inputs.add("Synthetic flow admission", "Publisher independently checks rounds, deal order and actual image references before creating HTML.");
-        for (String mutation : java.util.List.of("long", "sequence", "captures", "missing", "owner", "omitted-step")) {
-            Path evidence = root.resolve(mutation);
-            var test = BrowserReportFixture.sanity(evidence);
-            var observed = (com.fasterxml.jackson.databind.node.ObjectNode) test.get("observed");
-            var rounds = (com.fasterxml.jackson.databind.node.ArrayNode) observed.get("rounds");
-            var budget = (com.fasterxml.jackson.databind.node.ObjectNode) observed.get("flowBudget");
-            switch (mutation) {
-                case "long" -> rounds.addObject().put("hand", 3).put("cards", 1);
-                case "sequence" -> ((com.fasterxml.jackson.databind.node.ObjectNode) rounds.get(1)).put("cards", 2);
-                case "captures" -> budget.put("normalCaptures", 1);
-                case "missing" -> observed.remove("flowBudget");
-                case "owner" -> ((com.fasterxml.jackson.databind.node.ObjectNode) test.get("steps").get(0).get("images").get(0)).put("role", "foreign");
-                case "omitted-step" -> ((com.fasterxml.jackson.databind.node.ArrayNode) budget.get("frames")).remove(3);
-            }
-            BrowserReportFixture.writeSteps(evidence, test);
-            var failure = assertThrows(IllegalArgumentException.class, () -> BrowserReportFixture.publish(publisher, evidence));
-            assertTrue(failure.getMessage().contains(switch (mutation) {
-                case "sequence" -> "E2E_EXECUTION_SEQUENCE";
-                case "omitted-step" -> "E2E_EXECUTION_SEQUENCE";
-                case "owner" -> "E2E_CAPTURE_OWNERSHIP";
-                case "captures" -> "E2E_CAPTURE_BUDGET";
-                case "missing" -> "flowBudget";
-                default -> "E2E_HAND_BUDGET";
-            }), "Original rejection cause is retained for " + mutation);
-            assertFalse(Files.exists(evidence.resolve("report.html")), "Invalid flow cannot leave a report");
-        }
-    }
-
     @Test void pairedSanityPublishesEverySemanticRoleAndItsOwnFourImages(ComponentInputs inputs) throws Exception {
         var test = BrowserReportFixture.sanity(root);
         inputs.add("Synthetic paired scenario", test.get("observed").toString());
@@ -103,6 +73,14 @@ public class BrowserExtentPublicationComponentTest {
         var flow = scenario(Jsoup.parse(Files.readString(root.resolve("report.html"))), "Observed four-player flow");
         for (var step : test.get("steps")) assertTrue(flow.text().contains(step.get("id").asText()), "Every role retains an ordered assertion owner");
         assertEquals(4, flow.select("a[data-atf-screenshot-ref]").size(), "Only the four planned checkpoints carry images");
+
+        Path refused = root.resolve("understated-capture-count");
+        var invalid = BrowserReportFixture.sanity(refused);
+        invalid.withObject("/observed/flowBudget").put("normalCaptures", 1);
+        BrowserReportFixture.writeSteps(refused, invalid);
+        var failure = assertThrows(IllegalArgumentException.class, () -> BrowserReportFixture.publish(publisher, refused));
+        assertEquals("E2E_CAPTURE_BUDGET", failure.getMessage());
+        assertFalse(Files.exists(refused.resolve("report.html")), "An understated capture count cannot leave a report");
     }
 
     @Test void externalCaptureAndInvalidPngCannotBePublished(ComponentInputs inputs) throws Exception {

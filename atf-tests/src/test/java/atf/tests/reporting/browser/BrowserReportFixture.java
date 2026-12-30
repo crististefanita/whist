@@ -23,14 +23,28 @@ final class BrowserReportFixture {
     static final String LARGE_CASE = "Large structured component";
     static final Map<String, Object> LARGE = Map.of("context", "captured ".repeat(2000),
             "integer", 9007199254740993L, "final", "JSON_FINAL_♠");
+    private static final String PUBLISHER_PACKAGE = "ro.cardtable.testing.browser.reporting.";
     private BrowserReportFixture() { }
 
     static URLClassLoader compile(Path classes) throws Exception {
-        Path source = GovernanceProject.locateProjectRoot().resolve("atf-ui-browser/tests/BrowserExtent.java");
+        Path project = GovernanceProject.locateProjectRoot();
+        Path source = project.resolve("atf-ui-browser/tests/BrowserExtent.java");
+        Path budget = project.resolve("atf-ui-browser/src/test/java/ro/cardtable/testing/browser/reporting/BrowserFlowBudget.java");
         int result = ToolProvider.getSystemJavaCompiler().run(null, null, null, "-proc:none", "-encoding", "UTF-8",
-                "-cp", System.getProperty("java.class.path"), "-d", classes.toString(), source.toString());
+                "-cp", System.getProperty("java.class.path"), "-d", classes.toString(), source.toString(), budget.toString());
         if (result != 0) throw new IllegalStateException("Browser publisher compilation failed: " + result);
-        return new URLClassLoader(new java.net.URL[]{classes.toUri().toURL()}, BrowserReportFixture.class.getClassLoader());
+        return new URLClassLoader(new java.net.URL[]{classes.toUri().toURL()}, BrowserReportFixture.class.getClassLoader()) {
+            @Override protected Class<?> loadClass(String name, boolean resolve) throws ClassNotFoundException {
+                if (!name.equals(PUBLISHER_PACKAGE + "BrowserFlowBudget")) return super.loadClass(name, resolve);
+                // The freshly compiled publisher and its package-private verifier need the same class loader.
+                synchronized (getClassLoadingLock(name)) {
+                    Class<?> type = findLoadedClass(name);
+                    if (type == null) type = findClass(name);
+                    if (resolve) resolveClass(type);
+                    return type;
+                }
+            }
+        };
     }
 
     static void write(Path root) throws Exception {
@@ -49,7 +63,7 @@ final class BrowserReportFixture {
     }
 
     static void publish(URLClassLoader loader, Path root) throws Exception {
-        var method = Class.forName("BrowserExtent", true, loader).getDeclaredMethod("main", String[].class);
+        var method = Class.forName(PUBLISHER_PACKAGE + "BrowserExtent", true, loader).getDeclaredMethod("main", String[].class);
         method.setAccessible(true);
         try { method.invoke(null, (Object) new String[]{root.toString(), root.resolve("report.html").toString()}); }
         catch (InvocationTargetException failure) {

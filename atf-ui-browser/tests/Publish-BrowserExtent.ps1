@@ -15,7 +15,12 @@ $dependencies = (Get-Content -LiteralPath $MavenClasspathFile -Raw).Trim()
 $classpath = @($jar,$dependencies) -join [IO.Path]::PathSeparator
 $classes = Join-Path $root '_publisher-classes'
 New-Item -ItemType Directory -Path $classes -ErrorAction Stop | Out-Null
-& javac -proc:none -encoding UTF-8 -cp $classpath -d $classes (Join-Path $PSScriptRoot 'BrowserExtent.java') (Join-Path $owner 'atf-test-android/src/main/java/atf/android/evidence/flow/UiSanityPlan.java')
+$publisherSources = @(
+    (Join-Path $PSScriptRoot 'BrowserExtent.java')
+    (Join-Path $owner 'atf-ui-browser/src/test/java/ro/cardtable/testing/browser/reporting/BrowserFlowBudget.java')
+    (Join-Path $owner 'atf-test-android/src/main/java/atf/android/evidence/flow/UiSanityPlan.java')
+)
+& javac -proc:none -encoding UTF-8 -cp $classpath -d $classes @publisherSources
 if ($LASTEXITCODE -ne 0) { throw 'Browser Extent publisher compilation failed.' }
-& java -cp (@($classes,$classpath) -join [IO.Path]::PathSeparator) BrowserExtent $root (Join-Path $root 'extent-browser.html')
+& java -cp (@($classes,$classpath) -join [IO.Path]::PathSeparator) ro.cardtable.testing.browser.reporting.BrowserExtent $root (Join-Path $root 'extent-browser.html')
 if ($LASTEXITCODE -ne 0) { throw 'Browser Extent publication failed.' }

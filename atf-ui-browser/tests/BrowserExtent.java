@@ -1,3 +1,5 @@
+package ro.cardtable.testing.browser.reporting;
+
 import atf.reporting.contract.AtfAssertion;
 import atf.reporting.contract.AtfGherkinKeyword;
 import atf.reporting.contract.AtfReportStatus;
@@ -11,7 +13,6 @@ import atf.reporting.model.ReportScreenshot;
 import atf.reporting.ui.UiExtentReportSession;
 import atf.reporting.ui.model.AtfUiActionRecord;
 import atf.reporting.ui.model.AtfUiEvidenceSource;
-import atf.android.evidence.flow.UiSanityPlan;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.nio.file.Files;
@@ -97,7 +98,7 @@ class BrowserExtent {
         text(test, "id");
         test.required("expected"); test.required("observed");
         if (test.path("id").asText().startsWith("MATCH-ANCHORS-"))
-            verifyFlowBudget(test);
+            BrowserFlowBudget.verify(test);
         String layer = test.path("layer").asText(defaultLayer);
         suite(layer);
         var steps = new ArrayList<Step>();
@@ -143,54 +144,6 @@ class BrowserExtent {
                 step.assertions(), List.of(action), step.status());
         for (var capture : step.captures()) phase.uiValidationAsMedia(capture.title(), name, capture.base64Png(),
                 List.of(), List.of(), step.status());
-    }
-
-    private static void verifyFlowBudget(JsonNode test) throws Exception {
-        var observed = test.required("observed");
-        var rounds = observed.required("rounds");
-        var deals = observed.required("profile").required("deals");
-        var budget = observed.required("flowBudget");
-        var plan = UiSanityPlan.parse(budget.required("plan").toString());
-        boolean completed = test.required("status").asText().equals("PASS");
-        if (!rounds.isArray() || rounds.size() > plan.deals().size() || !deals.equals(plan.specification().get("deals"))
-                || (completed && rounds.size() != plan.deals().size())
-                || !budget.path("contract").asText().equals("MINIMAL_TABLE_FLOW_V1")
-                || !budget.path("scenarioId").asText().equals(plan.id())
-                || budget.path("hands").asInt(-1) != rounds.size() || budget.path("maximumHands").asInt(-1) != 2
-                || budget.path("maximumNormalCaptures").asInt(-1) != plan.maximumNormalCaptures())
-            throw new IllegalArgumentException("E2E_HAND_BUDGET");
-        for (int i = 0; i < rounds.size(); i++) {
-            var round = rounds.get(i);
-            if (!round.path("hand").isIntegralNumber() || round.path("hand").asInt() != i + 1
-                    || !deals.get(i).isIntegralNumber() || deals.get(i).asInt() <= 0
-                    || !round.path("cards").equals(deals.get(i)))
-                throw new IllegalArgumentException("E2E_EXECUTION_SEQUENCE");
-        }
-        var images = new ArrayList<JsonNode>();
-        test.path("images").forEach(images::add);
-        test.path("steps").forEach(step -> step.path("images").forEach(images::add));
-        var files = new HashSet<String>();
-        for (var image : images) if (!files.add(image.path("file").asText()))
-            throw new IllegalArgumentException("E2E_CAPTURE_BUDGET");
-        var frames = new ArrayList<UiSanityPlan.Frame>();
-        if (!budget.required("frames").isArray()) throw new IllegalArgumentException("E2E_EXECUTION_SEQUENCE");
-        for (var frame : budget.get("frames")) frames.add(new UiSanityPlan.Frame(text(frame, "id"),
-                frame.path("capture").isNull() ? null : text(frame, "capture")));
-        plan.verify(frames, completed);
-        var declaredRoles = frames.stream().map(UiSanityPlan.Frame::id).filter(plan.steps()::contains).toList();
-        var publishedRoles = new ArrayList<String>();
-        for (var step : test.path("steps")) if (step.path("id").asText().startsWith("FLOW-"))
-            publishedRoles.add(step.get("id").asText().substring(5));
-        if (!declaredRoles.equals(publishedRoles)) throw new IllegalArgumentException("E2E_EXECUTION_SEQUENCE");
-        var frameFiles = new HashSet<String>();
-        for (var frame : frames) if (frame.capture() != null) frameFiles.add(frame.capture());
-        if (!files.equals(frameFiles)) throw new IllegalArgumentException("E2E_CAPTURE_OWNERSHIP");
-        for (var image : images) if (frames.stream().noneMatch(f -> image.path("file").asText().equals(f.capture())
-                && image.path("role").asText().equals(f.id()))) throw new IllegalArgumentException("E2E_CAPTURE_OWNERSHIP");
-        long failures = frames.stream().filter(f -> f.id().equals("failure") && f.capture() != null).count();
-        if (budget.path("normalCaptures").asInt(-1) != images.size() - failures
-                || budget.path("failureCaptures").asInt(-1) != failures)
-            throw new IllegalArgumentException("E2E_CAPTURE_BUDGET");
     }
 
     private static String text(JsonNode input, String field) {
