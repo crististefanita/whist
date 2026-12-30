@@ -33,3 +33,18 @@ Cele 256 de estimări fără oferte anterioare au coincis cu estimările de cont
 - [Recipisa calibrării la două cărți](evidence/qualification.json)
 - [Calibrarea la o carte](../hard-one-card-calibration/README.md)
 - [Criteriile AI rămase](../../../docs/feedback/ATF_Ai.md#lacune-și-limite-de-calificare)
+
+<a id="hard-self-play"></a>
+
+## Hard contra Hard pe distribuții de dezvoltare
+
+Hard a licitat și a jucat la toate cele patru locuri în prima mână de două cărți pe 32 de distribuții sintetice de dezvoltare. Controlul cu ponderi neutre a evaluat aceleași poziții publice și aceleași oferte.
+
+| Contextul licitației | Poziții | Ponderi Hard | Ponderi neutre | Diferența erorii Brier |
+| --- | ---: | ---: | ---: | --- |
+| Cu oferte anterioare | 96 | 0,14565 | 0,15335 | −0,00769, interval 95% pe distribuții −0,01416 … −0,00226 |
+| Înaintea primei oferte | 32 | 0,16778 | 0,16778 | 0 |
+
+Reluarea independentă a verificat 128 de oferte, 256 de mutări și 64 de câștigători ai levatelor și a respins patru defecte injectate. [Recipisa calificării Hard contra Hard](evidence/hard-self-play-calibration.json) consemnează amprentele urmelor brute și ale instrumentelor de reproducere păstrate în dosarul extern de dovezi.
+
+Partidele înregistrate independent, politicile adverse suplimentare și forța strategică pe distribuții independente rezervate rămân deschise.
