@@ -3992,3 +3992,45 @@ testChanges:
       - config/atf-component-dependencies.json
       - config/atf-component-reader-seals.json
 ```
+
+## Verificări locale pentru raportarea Web
+
+```yaml
+testChanges:
+  - id: WHIST-REPORT-LOCAL-UNIT-SHIFT-EN
+    status: ACTIVE
+    base: 2e17c5e5097275280d068255e8133711736d8afd
+    expires: 2027-01-31
+    reason: Keep deterministic Web continuity and evidence budget cases in their unit owners while retaining the browser publisher and positive continuity in reporting components.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfUnitSuite,AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test and node --test atf-ui-browser/tests/table-continuity.test.mjs'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/browser/BrowserExtentPublicationComponentTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/browser/BrowserReportFixture.java
+      - atf-tests/src/test/java/atf/tests/reporting/browser/WebTableContinuityComponentTest.java
+      - atf-tests/src/test/java/atf/tests/suites/AtfUnitSuite.java
+      - atf-ui-browser/src/test/java/ro/cardtable/testing/browser/reporting/BrowserFlowBudget.java
+      - atf-ui-browser/src/test/java/ro/cardtable/testing/browser/reporting/BrowserFlowBudgetUnitTest.java
+      - atf-ui-browser/tests/BrowserExtent.java
+      - atf-ui-browser/tests/Publish-BrowserExtent.ps1
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+  - id: WHIST-REPORT-LOCAL-UNIT-SHIFT-RO
+    status: ACTIVE
+    base: af7ed4bf130244b76a30055f71c98a9fef1e4dc9
+    expires: 2027-01-31
+    reason: Keep deterministic Web continuity and evidence budget cases in their unit owners while retaining the browser publisher and positive continuity in reporting components.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfUnitSuite,AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test and node --test atf-ui-browser/tests/table-continuity.test.mjs'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/browser/BrowserExtentPublicationComponentTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/browser/BrowserReportFixture.java
+      - atf-tests/src/test/java/atf/tests/reporting/browser/WebTableContinuityComponentTest.java
+      - atf-tests/src/test/java/atf/tests/suites/AtfUnitSuite.java
+      - atf-ui-browser/src/test/java/ro/cardtable/testing/browser/reporting/BrowserFlowBudget.java
+      - atf-ui-browser/src/test/java/ro/cardtable/testing/browser/reporting/BrowserFlowBudgetUnitTest.java
+      - atf-ui-browser/tests/BrowserExtent.java
+      - atf-ui-browser/tests/Publish-BrowserExtent.ps1
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+```
