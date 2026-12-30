@@ -170,7 +170,7 @@
     "atf-tests/src/test/java/atf/tests/browser/runner/WhistBrowserChecksComponentTest.java": "75c86e135ea873d0b3bdebbc9c1ad766813b8f427a6941fd5e89a7bd700b69a0",
     "atf-tests/src/test/java/atf/tests/browser/toolchain/BrowserToolchainComponentTest.java": "f34ea8613002a3221ed7cc491926c3d1cb5e26a45068a004831254f89103863f",
     "atf-tests/src/test/java/atf/tests/contracts/AndroidInlineScreenshotReportContractTest.java": "983ee7610f80f8a454ef38da0311cb1d9b49496476c87ab1e72a3117938b2bda",
-    "atf-tests/src/test/java/atf/tests/contracts/AndroidPhaseTraceReplayContractTest.java": "94d3680dbeca9983cc28c672b26e2feefe3b98a7e482b621c798ce3829190a09",
+    "atf-tests/src/test/java/atf/tests/contracts/AndroidPhaseTraceReplayContractTest.java": "387bb4c65cb563df09023aabe7c88850a43cfa3d6f27d008164c12b180d02354",
     "atf-tests/src/test/java/atf/tests/contracts/HeuristicCatalogContractTest.java": "e68a521a0b620f1350c8affc02d6d67f6f1788b187e18c71eccda51077fd4d32",
     "atf-tests/src/test/java/atf/tests/contracts/LegacyUiMediaReportContractTest.java": "48e7cdedb66600dfc80a85f62b8979f3b6ff0196ed289cef6e8288b68c57c077",
     "atf-tests/src/test/java/atf/tests/contracts/validation/SchemaBudgetComponentTest.java": "e7d3d53c86cb58ca192d017274be38bffe17aa24959cf893aeff1f1bd6fd47e4",

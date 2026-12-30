@@ -4158,3 +4158,29 @@ testChanges:
       - config/report-producers.json
       - config/atf-component-reader-seals.json
 ```
+
+## Verificarea unitară a fazei din captura Android
+
+```yaml
+testChanges:
+  - id: WHIST-PHASE-REPLAY-UNIT-EN
+    status: ACTIVE
+    base: 9afb5a9afa43c6d0aeeb5de9a9b7424c39615327
+    expires: 2027-01-31
+    reason: Check captured phase ownership at the codec and keep positive Extent and fallback replay plus the Extent refusal.
+    proof: 'mvn -o -B -ntp -pl atf-test-android,atf-tests -am -Dtest=AndroidPhaseTimingCodecTest,AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-test-android/src/test/java/atf/android/evidence/timing/AndroidPhaseTimingCodecTest.java
+      - atf-tests/src/test/java/atf/tests/contracts/AndroidPhaseTraceReplayContractTest.java
+      - config/atf-component-reader-seals.json
+  - id: WHIST-PHASE-REPLAY-UNIT-RO
+    status: ACTIVE
+    base: 0d1e50dabbea51f0f51e454787df39c87386931f
+    expires: 2027-01-31
+    reason: Check captured phase ownership at the codec and keep positive Extent and fallback replay plus the Extent refusal.
+    proof: 'mvn -o -B -ntp -pl atf-test-android,atf-tests -am -Dtest=AndroidPhaseTimingCodecTest,AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-test-android/src/test/java/atf/android/evidence/timing/AndroidPhaseTimingCodecTest.java
+      - atf-tests/src/test/java/atf/tests/contracts/AndroidPhaseTraceReplayContractTest.java
+      - config/atf-component-reader-seals.json
+```
