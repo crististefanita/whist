@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "kind": "WHIST_SCREENSHOT_EVIDENCE_UNIT_SHIFT",
+  "status": "PASS",
+  "scope": "Same Extent renderer, provenance and unaffected captures; the candidate replay retires the declared invocation and applies the verified capture replacements.",
+  "measurement": {
+    "baselineCaptureSource": "5f2e804a3cf13dc5bafe839fc02ec3df6472bf96",
+    "candidateReceiptSource": "4daba3bf56ef133645cc07527a30e67a48e696ee",
+    "sameUnaffectedCaptures": true,
+    "replacedCaptures": [
+      {
+        "afterSha256": "1282196237c35c9162dd5a585610b63c52456211ff45c07bb40b97eb619067d5",
+        "beforeSha256": "b7c58d82555c5b7f949540a28e4513fa75da4b529db6f632daac113c37589f21",
+        "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfReportingComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.contracts.LegacyUiMediaReportContractTest]/[method:observationOnlyFramesKeepOneKeywordExactBytesAndZeroInventedComparisons()]"
+      }
+    ],
+    "recoveryLineageExcludedFromBoth": true,
+    "controlSha256": "b3b05f48307aa88ba2dd0dce0738f1f1896734c19be1c5f9b4355433acaaa368"
+  },
+  "comparison": {
+    "releaseFingerprint": "2cbb621b70c860a707867adcb16b5731688383fa6ad1dbd5da6d5418711a7b06",
+    "launchContractSha256": "15473033f143280eba1add9400e1f58ad096a677df0e567453951ee89857cc7e",
+    "warmCompilerSha256": "eb502aa610719ba189bcde6fde4d4a4c73cf6e5d607ad3f9c7108da45bd7448d",
+    "before": {
+      "source": "5f2e804a3cf13dc5bafe839fc02ec3df6472bf96",
+      "componentsPassed": 39,
+      "nestedUnitsPassed": 74,
+      "nativeCanonicalBytes": 3334439,
+      "nativeCanonicalSha256": "dd3866e63b20d9f77ffa66800afa2bb4d469b2c3e5fa66ff88c59e4414a55b74",
+      "recovery": null,
+      "executionSha256": "9598b8e1ec38956d39841487039515cb66fc34e9b43e923041ff3e5910f1556b",
+      "nativeReceiptSha256": "106001064abcfd8d6a6f770709894aec531f0b0eed5ec7fceddbea2b42e2ead9",
+      "provenanceSha256": "e4b7920d53d2c7b0f7bec9e24a91526b03db9a6dd484e819137c6d82b7adf5ed",
+      "nestedCaptureSha256": "6303b8f2b412401c501587dd01440cc243e1637abb952f1d957d067003ceafe4",
+      "canonicalBytes": 3334189,
+      "canonicalSha256": "36a13687c2c6a65fa935ff542da0ef22a2f78215bf77ba453b3bc23ccfffd907",
+      "templateBytes": 24097,
+      "reportStorageBytes": 2560157,
+      "uniqueBodies": 176,
+      "restoredSha256": "36a13687c2c6a65fa935ff542da0ef22a2f78215bf77ba453b3bc23ccfffd907",
+      "storedParts": {
+        "template": {
+          "bytes": 24097,
+          "sha256": "0f735e730bed6b545c9629a61206ca048075aeeac4411dc6a5f882b389efa806"
+        },
+        "pool": {
+          "bytes": 2496511,
+          "sha256": "17c3c970eb5f3e2d5b0501179999f9c3a5ff89681b4753992e631c2037344b51"
+        },
+        "index": {
+          "bytes": 39106,
+          "sha256": "015cdeba1ad7260aab51f8639f3508eb5ae9f7d78147eb0965c66b6264f4c02b"
+        },
+        "bootstrap": {
+          "bytes": 443,
+          "sha256": "30ec5587409b08fd6e56225567b556cbf399428223958caf4459d5bd9d7b952d"
+        }
+      }
+    },
+    "after": {
+      "source": "4daba3bf56ef133645cc07527a30e67a48e696ee",
+      "componentsPassed": 38,
+      "nestedUnitsPassed": 74,
+      "nativeCanonicalBytes": 3320082,
+      "nativeCanonicalSha256": "39184800adbc866a1e16e02d723140d17242c90756900d0f6904aa93f76b7b66",
+      "recovery": null,
+      "executionSha256": "a1e5e9ea675144bbd4335811b89566e49667d92eec64b95b25b4e7418644cd22",
+      "nativeReceiptSha256": "5f37743bb958079828eed9b54eed3787970202eaf90fb6fe560dfff283c16595",
+      "provenanceSha256": "dea161df27b170c4134aa02cb73eca42a6cb63f4cc52fada62008b26278a731a",
+      "nestedCaptureSha256": "b0b1d9fb50555b173b1ac166177595d7634a039b5fe3f338d21511866904a505",
+      "canonicalBytes": 3320759,
+      "canonicalSha256": "27c9b4f28deb49da66f10e266cb3f7ca3cca74a821789475d9eb4787d0f3fde9",
+      "templateBytes": 23237,
+      "reportStorageBytes": 2557941,
+      "uniqueBodies": 173,
+      "restoredSha256": "27c9b4f28deb49da66f10e266cb3f7ca3cca74a821789475d9eb4787d0f3fde9",
+      "storedParts": {
+        "template": {
+          "bytes": 23237,
+          "sha256": "725ad86b9aa6d6fba662c068f533a0b0d65306f5c07b7977e571474ecd5a50f7"
+        },
+        "pool": {
+          "bytes": 2495805,
+          "sha256": "0202b5a6248dd0282ed6ba575957b74f1a83b986acada305e5e90b09b8c31fb9"
+        },
+        "index": {
+          "bytes": 38456,
+          "sha256": "3518b8b85a53791f0035cf7b87ae3ed2cd44987af2b293ed96b3480215635617"
+        },
+        "bootstrap": {
+          "bytes": 443,
+          "sha256": "30ec5587409b08fd6e56225567b556cbf399428223958caf4459d5bd9d7b952d"
+        }
+      }
+    },
+    "removedCaptures": [
+      {
+        "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfReportingComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.contracts.AndroidInlineScreenshotReportContractTest]/[method:observationOnlyViewportKeepsItsPngWithoutInventingAssertions()]",
+        "bytes": 1631,
+        "sha256": "04f33ad9a752594935f5b8bd56e494f4a404b83e023832cb08bbd88ee11cf72b"
+      }
+    ],
+    "canonical": {
+      "savedBytes": 13430,
+      "percent": 0.403
+    },
+    "template": {
+      "savedBytes": 860,
+      "percent": 3.569
+    },
+    "store": {
+      "savedBytes": 2216,
+      "percent": 0.087
+    }
+  },
+  "focused": {
+    "baseline": "5f2e804a3cf13dc5bafe839fc02ec3df6472bf96",
+    "sourceCommit": "4daba3bf56ef133645cc07527a30e67a48e696ee",
+    "unitPassed": 2,
+    "componentPassed": 3,
+    "primaryAndroidUnitDiscovery": true,
+    "androidComponentExcludesCodec": true,
+    "retainedAndroidExtentPng": true,
+    "retainedLegacyObservationExtent": true,
+    "retainedNoHtmlRefusal": true,
+    "receiptSha256": "36d44e5140ce8cc1722652d719dda0805a36d4f0f7add9202ca604dcde9e84b2"
+  }
+}

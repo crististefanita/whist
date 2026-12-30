@@ -35,15 +35,18 @@ The [Maven suite catalog](../../../config/atf-test-suites.json) binds each prima
 | Filesystem integration, real rendering, processes, publication or Android | Component | Keep observations that let a reader audit the exercised boundary. |
 
 - The [reporting gate](../../../atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java) runs 74 unit cases and records their JUnit identities in one component invocation.
-- The [presentation unit tests](../../../atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java) check the shared FULL budget across owners. The component matrix still covers both renderers, every detail mode and original PNG bytes.
-- The [current Reporting comparison](../../../artifacts/qualification/reporting-full-presentation-matrix-shift.json) passed 40/40 before and 39/39 after. Replaying the same unaffected captures with the updated unit-gate evidence measured 3 350 763 → 3 334 182 Extent bytes and 2 560 015 → 2 558 521 compact-store bytes. Both stores restored the original HTML byte for byte.
+- The [PNG conversion unit cases](../../../atf-test-android/src/test/java/atf/android/evidence/AndroidScreenshotEvidenceUnitTest.java) check names, exact Base64 and refusal of non-PNG payloads. [Reporting components](../reporting/README.md) keep the Android checkpoint render and observation-only media checks.
+- The [current Reporting comparison](../../../artifacts/qualification/reporting-screenshot-evidence-unit-shift.json) passed 39/39 before and 38/38 after. The controlled replay kept the common captures, omitted the duplicate invocation and used the updated observation-only capture. Extent measured 3 334 189 → 3 320 759 bytes and 2 560 157 → 2 557 941 compact-store bytes. Both stores restored the original HTML byte for byte.
 - Compare canonical HTML and execution receipts using the [retention contract](../../platform/ATF_ReleaseRetention.md). Keep admitted Android captures with their scenarios and compare synthetic report mutations exactly.
 
 <details>
 <summary><strong>Focused Extent comparisons and earlier qualifications</strong></summary>
 
+- The [presentation unit tests](../../../atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java) check the shared FULL budget across owners. The component matrix still covers both renderers, every detail mode and original PNG bytes.
+- The [FULL presentation comparison](../../../artifacts/qualification/reporting-full-presentation-matrix-shift.json) passed 40/40 before and 39/39 after. Replaying the same unaffected captures with the updated unit-gate evidence measured 3 350 763 → 3 334 182 Extent bytes and 2 560 015 → 2 558 521 compact-store bytes. Both stores restored the original HTML byte for byte.
+
 - The five [Web table continuity unit cases](../components/ATF_TableContinuity.md#phase-observation) compare controlled traces. The Web adapter component keeps the before-and-after deposit observations.
-- The [current Reporting comparison](../../../artifacts/qualification/reporting-web-continuity-unit-owner.json) passed 41/41 on the reference and 40/40 after the move. With the same captures and only the duplicate invocation omitted, Extent measured 3 379 451 → 3 350 759 bytes and the compact store 2 567 578 → 2 560 473 bytes. Each store restored its original HTML byte for byte.
+- The [Web continuity comparison](../../../artifacts/qualification/reporting-web-continuity-unit-owner.json) passed 41/41 on the reference and 40/40 after the move. With the same captures and only the duplicate invocation omitted, Extent measured 3 379 451 → 3 350 759 bytes and the compact store 2 567 578 → 2 560 473 bytes. Each store restored its original HTML byte for byte.
 
 - The [Web flow budget](../../../artifacts/qualification/reporting-browser-budget-unit-shift.json) has seven unit cases. The publisher component checks the report with four PNG captures and rejects an understated budget before writing HTML.
 - [Web evidence shape](../../../artifacts/qualification/reporting-browser-evidence-shape-unit-shift.json) has four unit cases. The publisher component still refuses external or invalid PNGs and a malformed inventory before writing HTML. The historical reporting reference passed 47/47.
