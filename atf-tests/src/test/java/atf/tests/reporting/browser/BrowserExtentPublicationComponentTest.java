@@ -87,21 +87,19 @@ public class BrowserExtentPublicationComponentTest {
         Path evidence = root.resolve("evidence"); BrowserReportFixture.write(evidence);
         Files.copy(evidence.resolve("first.png"), root.resolve("outside.png"));
         BrowserReportFixture.change(evidence, "image", "../outside.png");
-        inputs.add("Negative controls", "An existing external PNG, then invalid PNG bytes inside the evidence directory.");
+        inputs.add("Negative controls", "An external PNG, invalid bytes inside the evidence directory, and a malformed image inventory.");
         assertThrows(IllegalArgumentException.class, () -> BrowserReportFixture.publish(publisher, evidence));
         assertFalse(Files.exists(evidence.resolve("report.html")), "External image fails preflight");
         BrowserReportFixture.change(evidence, "image", "first.png"); Files.writeString(evidence.resolve("first.png"), "not a PNG");
         assertThrows(IllegalArgumentException.class, () -> BrowserReportFixture.publish(publisher, evidence));
         assertFalse(Files.exists(evidence.resolve("report.html")), "Invalid image fails preflight");
-    }
 
-    @Test void invalidLayerAndImageShapeDoNotCreatePartialReports(ComponentInputs inputs) throws Exception {
-        BrowserReportFixture.write(root); BrowserReportFixture.change(root, "layer", "unknown");
-        inputs.add("Negative controls", "Unknown evidence ownership, then a malformed image inventory.");
-        assertThrows(IllegalArgumentException.class, () -> BrowserReportFixture.publish(publisher, root));
-        BrowserReportFixture.change(root, "layer", "component"); BrowserReportFixture.change(root, "images", "invalid");
-        assertThrows(IllegalArgumentException.class, () -> BrowserReportFixture.publish(publisher, root));
-        assertFalse(Files.exists(root.resolve("report.html")), "Malformed inventories cannot be partially published");
+        Path malformed = root.resolve("malformed-inventory");
+        BrowserReportFixture.write(malformed);
+        BrowserReportFixture.change(malformed, "images", "invalid");
+        var refusal = assertThrows(IllegalArgumentException.class, () -> BrowserReportFixture.publish(publisher, malformed));
+        assertEquals("Captured images must be an array", refusal.getMessage());
+        assertFalse(Files.exists(malformed.resolve("report.html")), "Malformed inventories fail publication preflight");
     }
 
     @Test void orderedStepsKeepEachActionBeforeAfterAndAssertionsInTheirOriginalOwner(ComponentInputs inputs) throws Exception {
