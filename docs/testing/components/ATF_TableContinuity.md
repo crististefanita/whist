@@ -67,7 +67,15 @@ flowchart LR
 
 </details>
 
-[Web oracle](../../../atf-ui-browser/tests/table-continuity.mjs) · [Controlled cases](../../../atf-ui-browser/tests/table-continuity.test.mjs)
+[Web oracle](../../../atf-ui-browser/tests/table-continuity.mjs) · [Node unit cases](../../../atf-ui-browser/tests/table-continuity.test.mjs)
+
+Run the five Node unit cases from the repository root.
+
+```sh
+node --test atf-ui-browser/tests/table-continuity.test.mjs
+```
+
+The cases check fixed seats, confirmed hand recentering and refusal of malformed or drifting traces. The [Web adapter component](../../../atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/nativeproof/WhistSurfaceAdapterComponentTest.java) compares observations before and after deposits.
 
 ## E2E and audit organization
 

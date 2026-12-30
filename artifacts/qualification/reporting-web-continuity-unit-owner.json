@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "kind": "WHIST_WEB_CONTINUITY_UNIT_OWNERSHIP",
+  "status": "PASS",
+  "scope": "All native Reporting captures replayed twice through the same Extent renderer; second replay omits only the retired invocation.",
+  "measurement": {
+    "baselineCaptureSource": "dbdaef445974ee3aa7377636a92907b3fa788d89",
+    "candidateReceiptSource": "555f374fbd4cc750c1f11d27de2735be7607d93b",
+    "sameCapturedInputs": true,
+    "recoveryLineageExcludedFromBoth": true,
+    "controlSha256": "64461d0521fc6edc7104e6ef67411ac192b363bdf0e24a645eaf178d3533b916"
+  },
+  "comparison": {
+    "releaseFingerprint": "262bd667c45e9acbd4e5bfff9f51cb81850b41fb427b77e0e7b27b410b9c591a",
+    "launchContractSha256": "15473033f143280eba1add9400e1f58ad096a677df0e567453951ee89857cc7e",
+    "warmCompilerSha256": "eb502aa610719ba189bcde6fde4d4a4c73cf6e5d607ad3f9c7108da45bd7448d",
+    "before": {
+      "source": "dbdaef445974ee3aa7377636a92907b3fa788d89",
+      "componentsPassed": 41,
+      "nestedUnitsPassed": 73,
+      "nativeCanonicalBytes": 3488991,
+      "nativeCanonicalSha256": "bce66aecc6545a86be765372f8caebe63175884d359f171e866922a0cdd5a674",
+      "recovery": {
+        "reused": 36,
+        "reexecuted": 5,
+        "originalCheckpointSha256": "78f0a775e2d18bd8a3fd79a72761787c7103bc69d7b9a8822a1c152103eecfb0"
+      },
+      "executionSha256": "3162ab2fc5fce47cfd14e231e49edc9f7211e5d7f66aee52e4b544fa623d8a16",
+      "nativeReceiptSha256": "a2dd991f3043f6626351111eb46e95d5bb9934aaf363621ce5efb5b37659e3aa",
+      "provenanceSha256": "0dfd8ac39164d98133e4cba4f6c76ba699a6fb2ced8ea9b5836f94b82a9463b4",
+      "nestedCaptureSha256": "75621434491a77813b5c401ac03fe2875ddecd0ee2f030978b8fa7f92ea6a26b",
+      "canonicalBytes": 3379451,
+      "canonicalSha256": "28fb5071b8e43279f620a016be181c00e87b08fe7d1b411a1cf55f2ea6da52a9",
+      "templateBytes": 24549,
+      "reportStorageBytes": 2567578,
+      "uniqueBodies": 186,
+      "restoredSha256": "28fb5071b8e43279f620a016be181c00e87b08fe7d1b411a1cf55f2ea6da52a9",
+      "storedParts": {
+        "template": {
+          "bytes": 24549,
+          "sha256": "f4ed832c0f3ab984890e16ec959ba31cf1b08dcd4a8e3e5eb75d67dbcfa8b032"
+        },
+        "pool": {
+          "bytes": 2501313,
+          "sha256": "1211b3a87d1ba400824f1e86508413c0d0bc361f20dde663a18845fc880e7d2b"
+        },
+        "index": {
+          "bytes": 41273,
+          "sha256": "15cd287be61d5951c2df64131d8be9c2ff27648aa000ece791d7298a0e2db5b0"
+        },
+        "bootstrap": {
+          "bytes": 443,
+          "sha256": "30ec5587409b08fd6e56225567b556cbf399428223958caf4459d5bd9d7b952d"
+        }
+      }
+    },
+    "after": {
+      "source": "555f374fbd4cc750c1f11d27de2735be7607d93b",
+      "componentsPassed": 40,
+      "nestedUnitsPassed": 73,
+      "nativeCanonicalBytes": 3351234,
+      "nativeCanonicalSha256": "60c837b2c9e24b7d2099bcf2706ae5a3a5d757ff9679f9bd746e98524600f392",
+      "recovery": null,
+      "executionSha256": "fc3278bd584f3fe8e62061d4150cadc0dca851d3653ea30ede20a7f6d16ef7cd",
+      "nativeReceiptSha256": "d6712a40210df49635bdac24401d1e5dc8a65f204f06c284a8ee96954f426a02",
+      "provenanceSha256": "bc8bb9b03a65c6a90e80aa427a0986ed39e03523ef9047eaf85107309356f504",
+      "nestedCaptureSha256": "629da045cac96a51c752a582be31474e62b3bfb5d83fd7b56b098db6decf06fa",
+      "canonicalBytes": 3350759,
+      "canonicalSha256": "1d42567ab8192c4d5d0e8099a330b5d55bf80d759972c57141743f570956266b",
+      "templateBytes": 23487,
+      "reportStorageBytes": 2560473,
+      "uniqueBodies": 179,
+      "restoredSha256": "1d42567ab8192c4d5d0e8099a330b5d55bf80d759972c57141743f570956266b",
+      "storedParts": {
+        "template": {
+          "bytes": 23487,
+          "sha256": "b4338cc2254a355161bf5d16c2ad723fa42478057425426204237d6eb827bcbb"
+        },
+        "pool": {
+          "bytes": 2496787,
+          "sha256": "7ddc7e07b7a3f289ecc7265adf4e139a43151b5299ee0b131b710310c87c9d46"
+        },
+        "index": {
+          "bytes": 39756,
+          "sha256": "58b9b89ff2fb568c61b5cc521abb0b25a3f0fae993c69a2eb0f0ec3366d1fde0"
+        },
+        "bootstrap": {
+          "bytes": 443,
+          "sha256": "30ec5587409b08fd6e56225567b556cbf399428223958caf4459d5bd9d7b952d"
+        }
+      }
+    },
+    "removedCaptures": [
+      {
+        "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfReportingComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.reporting.browser.WebTableContinuityComponentTest]/[method:successiveDealContinuityOraclePassesInTheWebComponentOwner(atf.android.evidence.component.ComponentInputs)]",
+        "bytes": 5644,
+        "sha256": "c26f75e0da7836c7a6f9d31fcfdb91ed277b6f15ba92df9ec577fb89ebfecdb9"
+      }
+    ],
+    "canonical": {
+      "savedBytes": 28692,
+      "percent": 0.849
+    },
+    "template": {
+      "savedBytes": 1062,
+      "percent": 4.326
+    },
+    "store": {
+      "savedBytes": 7105,
+      "percent": 0.277
+    }
+  },
+  "focused": {
+    "sourceCommit": "555f374fbd4cc750c1f11d27de2735be7607d93b",
+    "nodePassed": 5,
+    "componentPassed": 3,
+    "jarCacheCount": 30,
+    "reportingSelectionDropsDuplicate": true,
+    "retainedPublisher": true,
+    "retainedNoHtmlRefusal": true,
+    "retainedSurfaceRoute": true,
+    "receiptSha256": "3a80a4e6261106a759c11adf4567543691f3dea3bb9fc381b6492595cc9ee9aa"
+  }
+}

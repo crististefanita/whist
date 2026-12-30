@@ -35,15 +35,18 @@ The [Maven suite catalog](../../../config/atf-test-suites.json) binds each prima
 | Filesystem integration, real rendering, processes, publication or Android | Component | Keep observations that let a reader audit the exercised boundary. |
 
 - The [reporting gate](../../../atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java) runs 73 unit cases and records their JUnit identities in one component invocation.
+- The five [Web table continuity unit cases](../components/ATF_TableContinuity.md#phase-observation) compare controlled traces. The Web adapter component keeps the before-and-after deposit observations.
+- The [current Reporting comparison](../../../artifacts/qualification/reporting-web-continuity-unit-owner.json) passed 41/41 on the reference and 40/40 after the move. With the same captures and only the duplicate invocation omitted, Extent measured 3 379 451 → 3 350 759 bytes and the compact store 2 567 578 → 2 560 473 bytes. Each store restored its original HTML byte for byte.
+- Compare canonical HTML and execution receipts using the [retention contract](../../platform/ATF_ReleaseRetention.md). Keep admitted Android captures with their scenarios and compare synthetic report mutations exactly.
+
+<details>
+<summary><strong>Focused Extent comparisons and earlier qualifications</strong></summary>
+
 - The [Web flow budget](../../../artifacts/qualification/reporting-browser-budget-unit-shift.json) has seven unit cases. The publisher component checks the report with four PNG captures and rejects an understated budget before writing HTML.
 - [Web evidence shape](../../../artifacts/qualification/reporting-browser-evidence-shape-unit-shift.json) has four unit cases. The publisher component still refuses external or invalid PNGs and a malformed inventory before writing HTML. The historical reporting reference passed 47/47.
 - [Web step evidence](../../../artifacts/qualification/reporting-browser-step-unit-shift.json) moves eight input checks to unit tests. The publisher component still verifies ordered states, original PNGs and refusal before writing HTML. The full reporting comparison ran 43 then 42 cases. Extent measured 3 425 749 → 3 408 555 bytes and the compact one-report store 2 583 996 → 2 582 645 bytes. Both stores restore their originals byte for byte.
 - [Android phase replay](../../../artifacts/qualification/reporting-phase-replay-unit-shift.json) tests the codec against missing timing fields and mismatched flow, phase or ordinal. Extent and fallback replay the original intervals. Extent also exercises refusal of timing assigned to another phase. Across the full 42→41 reporting comparison, Extent measured 3 392 909 → 3 380 118 bytes.
 - The [Comparison values qualification](../../../artifacts/qualification/reporting-comparison-values-unit-shift.json) passed 49/49 on the reference and 48/48 after the move. Unit tests check type classification and lossless decoding. Component tests retain the published comparison for inline JSON, bounded typed JSON and complete long text.
-- Compare canonical HTML and execution receipts using the [retention contract](../../platform/ATF_ReleaseRetention.md). Keep admitted Android captures with their scenarios and compare synthetic report mutations exactly.
-
-<details>
-<summary><strong>Focused Extent comparisons and earlier qualifications</strong></summary>
 
 | Focused comparison | Extent reduction | Compact reduction |
 | --- | ---: | ---: |
