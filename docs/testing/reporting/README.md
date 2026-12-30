@@ -59,8 +59,8 @@ Defectele de date de intrare se corectează în consumator; cerințele generice 
 
 | Întrebare | Verificare responsabilă |
 |---|---|
-| Sunt păstrate eșecurile și omisiunile declarate? | [EvidenceSelectionContractTest](../../../atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionContractTest.java) verifică selecția, limitele și configurația capturată. |
-| Valorile publicate corespund intrării? | [LearningRunReportContractTest](../../../atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractTest.java) confruntă valorile și mutațiile deliberate. |
+| Sunt păstrate eșecurile și omisiunile declarate? | [Politica de selecție la unit](../../../atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionPolicyUnitTest.java) păstrează checkpointurile eșuate în toate modurile. [Contractul de captură](../../../atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionContractTest.java) verifică selecția configurată și limitele. |
+| Valorile publicate corespund intrării? | [Componenta raportului de învățare](../../../atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractTest.java) verifică valorile exacte din fragmente și refuză un punct de control incomplet. |
 | Captura rămâne în punctul ei de control? | [Punctul de control Android](../../../atf-tests/src/test/java/atf/tests/contracts/AndroidInlineScreenshotReportContractTest.java) păstrează PNG-ul inline și titlul. [Observația cu imagini](../../../atf-tests/src/test/java/atf/tests/contracts/LegacyUiMediaReportContractTest.java) păstrează cadrele originale fără rânduri de aserții. |
 | Se poate publica pentru alt joc? | [Admiterea domeniului](../../learning/ATF_GameTransfer.md) cere adaptor semantic; existența API-ului generic nu stabilește sensul unui eveniment nou. |
 
