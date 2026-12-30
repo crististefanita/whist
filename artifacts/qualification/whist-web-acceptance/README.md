@@ -51,6 +51,19 @@ Lansator JVM în Edge, 1920 × 1080, DPR 1 și 100%, la 3–6 locuri în EN și 
 
 [Configurații rămase](../../../docs/feedback/ATF_Platform.md#shared-card-interface)
 
+<a id="desktop-legal-card-feedback"></a>
+
+## Indicii pentru cărțile permise pe desktop
+
+Lansatorul JVM a deschis aceeași mână de Whist românesc la patru locuri, cu dificultate Normală, în Edge, în EN și RO, cu text la 100%.
+
+| Regulă | Clic refuzat și indiciu vizibil | Clic acceptat |
+| --- | --- | --- |
+| Urmează culoarea cerută | După deschiderea cu A♣, clicul pe J♥ este refuzat, iar J♣ și Q♣ sunt evidențiate. | J♣ |
+| Joacă atu când nu ai din culoarea cerută | După deschiderea cu pică, mâna nu are pică. Clicul pe Q♣ este refuzat, iar J♥ este evidențiat. | J♥ |
+
+[Recipisa de calificare](evidence/desktop-forced-card-feedback.json) leagă indiciile randate de răspunsurile motorului. Clicurile refuzate au păstrat starea jocului și pozițiile cărților. Fiecare clic acceptat a depus o singură carte permisă.
+
 <a id="desktop-score-text-roles"></a>
 
 ## Rolurile textului în configurare și scor pe desktop

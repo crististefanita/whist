@@ -1,0 +1,290 @@
+{
+  "status": "PASS_SCOPED",
+  "criterion": "UI-01 / UIX01–UIX02 legal card feedback and paint",
+  "sourceCommit": "e66312ee22962b75a94a10e751b73a51d9ac4bf2",
+  "sourceTree": "5cfed271adcfcd1d141fc0634efa531f4cdb548e",
+  "build": {
+    "launcher": "atf-ui-browser/Start-WhistBrowser.ps1 -BuildOnly",
+    "browser": "Edg/159.0.4402.78",
+    "jsonJarSha256": "e89df61466f0807f8a86db0e8805a837e59462c8ca47c67786e432133c490aca",
+    "catalogueSourceCommit": "9afb5a9afa43c6d0aeeb5de9a9b7424c39615327",
+    "catalogueSha256": "cdb4095368822a0d0708abe1c8c06ed81914793e32d8adab3ee84e300f07390c",
+    "buildReceiptSha256": "1d187f3dc9dfd078a470b6e204f79b3db45deb5025902893cfd5f1a6bd59c4db"
+  },
+  "scope": {
+    "runtime": "Whist JVM launcher in desktop Edge, fixed-seed test host",
+    "rules": "Four-seat Romanian Whist Normal, first four-card hand",
+    "viewportPx": [
+      1920,
+      1080
+    ],
+    "deviceScaleFactor": 1,
+    "rootTextPercent": 100,
+    "seed": 5418860,
+    "pointer": "Two rule refusals and two subsequent legal plays per language",
+    "blocked": "One HINT with visible rejected and suggested cards, no game action, unchanged game state and seat/card boxes",
+    "accepted": "One matching card action advances revision by one and removes exactly that card"
+  },
+  "remaining": "Qualify the remaining APK and Web layouts in the feedback register",
+  "deal": [
+    {
+      "kind": "follow-suit",
+      "lead": "♣",
+      "trump": "10♥",
+      "hand": [
+        "J♥",
+        "J♣",
+        "Q♣",
+        "K♦"
+      ],
+      "attempt": "J♥",
+      "eligible": [
+        "J♣",
+        "Q♣"
+      ],
+      "play": "card:CLUBS:11"
+    },
+    {
+      "kind": "play-trump",
+      "lead": "♠",
+      "trump": "10♥",
+      "hand": [
+        "J♥",
+        "Q♣",
+        "K♦"
+      ],
+      "attempt": "Q♣",
+      "eligible": [
+        "J♥"
+      ],
+      "play": "card:HEARTS:11"
+    }
+  ],
+  "raw": {
+    "archive": {
+      "kind": "retained-local-workspace",
+      "root": "C:/work/2/whist/todo-next9-ui01-proof",
+      "runId": "run-02",
+      "originals": 31
+    },
+    "scenario": {
+      "path": "scenario.json",
+      "sha256": "1b29b5a52ab8391dcb2544af4500f3213c86073a57c54090912267ccf6478438"
+    },
+    "browser": {
+      "path": "run-02/result.json",
+      "sha256": "c385a4d6a5a53e1607250b432ce13569079b893b0ca6b84f0690642c4c7b9a22"
+    },
+    "pixelAudit": {
+      "path": "run-02/pixel-audit.json",
+      "sha256": "c9195b9c8debdb206995474788e7a912ceeb2be5b316b2855c12d3f0c9d43082"
+    }
+  },
+  "paintRoles": 10,
+  "cases": [
+    {
+      "language": "en",
+      "kind": "follow-suit",
+      "engine": {
+        "file": "en-follow-suit-engine.json",
+        "bytes": 180102,
+        "sha256": "53e8ef31a8ceb02e6a4fc7247538a309dffc05ecb4106f5c2c85f10c86c4468f"
+      },
+      "captures": [
+        {
+          "phase": "before",
+          "png": {
+            "file": "en-follow-suit-before.png",
+            "bytes": 60064,
+            "sha256": "2284db8da8cf1822ce5d69a5b3454040d63e7af40ccd4a4a69062c7b1930bbd6"
+          },
+          "observation": {
+            "file": "en-follow-suit-before.json",
+            "bytes": 3729,
+            "sha256": "76422f112962721cf54ee97f11b32359696214af62a14da4a22400e77484ca6a"
+          }
+        },
+        {
+          "phase": "hint",
+          "png": {
+            "file": "en-follow-suit-hint.png",
+            "bytes": 60130,
+            "sha256": "f7901e511a37610fdd05c00d844c7b0b48727c5d939d89599d3b9b20fb00d4b9"
+          },
+          "observation": {
+            "file": "en-follow-suit-hint.json",
+            "bytes": 3712,
+            "sha256": "fb0be1740e7f247343515e1109461a55856d85292df4d8e075722a38c9f59a5a"
+          }
+        },
+        {
+          "phase": "after",
+          "png": {
+            "file": "en-follow-suit-after.png",
+            "bytes": 63321,
+            "sha256": "eea3b5c7541af8b9ed8b78c16af0eb73223c6ef972c7e54009e1354e1dfb32af"
+          },
+          "observation": {
+            "file": "en-follow-suit-after.json",
+            "bytes": 3237,
+            "sha256": "2c0ce9eaf10d57db8f59a4231572ae94001a422eb0248f208affea4f9a9f3f0f"
+          }
+        }
+      ],
+      "settledSeatBoxDeltaCssPx": 0
+    },
+    {
+      "language": "en",
+      "kind": "play-trump",
+      "engine": {
+        "file": "en-play-trump-engine.json",
+        "bytes": 176241,
+        "sha256": "a3800601158f3f9128863adfbfe4ccb7ec757cccac0ce991049e49f741702f7c"
+      },
+      "captures": [
+        {
+          "phase": "before",
+          "png": {
+            "file": "en-play-trump-before.png",
+            "bytes": 63321,
+            "sha256": "eea3b5c7541af8b9ed8b78c16af0eb73223c6ef972c7e54009e1354e1dfb32af"
+          },
+          "observation": {
+            "file": "en-play-trump-before.json",
+            "bytes": 3237,
+            "sha256": "e710b37627441968b2f6d42314573e3248bd6724428fe9880704c8b1f3c10ab1"
+          }
+        },
+        {
+          "phase": "hint",
+          "png": {
+            "file": "en-play-trump-hint.png",
+            "bytes": 63273,
+            "sha256": "ce390692ed32c244fa3a389a67a77bb8767c5ca9ea1df46e6312244c84cc20e7"
+          },
+          "observation": {
+            "file": "en-play-trump-hint.json",
+            "bytes": 3225,
+            "sha256": "f20e35f617dd08c6543c503ec755b3f35e4ed5fabe8f434a5b94e44e2afca903"
+          }
+        },
+        {
+          "phase": "after",
+          "png": {
+            "file": "en-play-trump-after.png",
+            "bytes": 51933,
+            "sha256": "a74bad339485fc22e5f69e732e969cb0511dc725b6f0f8bde7fb5d5a7455a101"
+          },
+          "observation": {
+            "file": "en-play-trump-after.json",
+            "bytes": 2470,
+            "sha256": "017167d268e5ed20e2c06434ad420e069282188c64e87b067f352d2fb18665fb"
+          }
+        }
+      ],
+      "settledSeatBoxDeltaCssPx": 0
+    },
+    {
+      "language": "ro",
+      "kind": "follow-suit",
+      "engine": {
+        "file": "ro-follow-suit-engine.json",
+        "bytes": 186871,
+        "sha256": "3c275ab58dc1853523c00377f22b5a40ce5a48a7f64baa4ccb1ebe649a20d998"
+      },
+      "captures": [
+        {
+          "phase": "before",
+          "png": {
+            "file": "ro-follow-suit-before.png",
+            "bytes": 64417,
+            "sha256": "e046d68d22e3b49fc1f7e57825e66347d68117cc40d7ff0e8acb62ea2046fbf3"
+          },
+          "observation": {
+            "file": "ro-follow-suit-before.json",
+            "bytes": 3759,
+            "sha256": "27fba57a25bf7151bcfbfc28d8424279b51812f87bc91caee76da697210ad8ed"
+          }
+        },
+        {
+          "phase": "hint",
+          "png": {
+            "file": "ro-follow-suit-hint.png",
+            "bytes": 64476,
+            "sha256": "2959b1f2b3a8e530ca01c6da4fa4af329609056245dbfa6802c4f9378f6b057a"
+          },
+          "observation": {
+            "file": "ro-follow-suit-hint.json",
+            "bytes": 3742,
+            "sha256": "718c52c08219ca68caa5815fad9b503daf1bcd8ca3c7f5f4ce278d64fb7bfd76"
+          }
+        },
+        {
+          "phase": "after",
+          "png": {
+            "file": "ro-follow-suit-after.png",
+            "bytes": 67648,
+            "sha256": "af3bc90426d09f549191a4f42146cafade8df9960c1cc245b061ea4b0549d964"
+          },
+          "observation": {
+            "file": "ro-follow-suit-after.json",
+            "bytes": 3261,
+            "sha256": "a0befaa5cd3840243769fefd0fe2ba386e204f96cffe393c7687c4b954e445d5"
+          }
+        }
+      ],
+      "settledSeatBoxDeltaCssPx": 0
+    },
+    {
+      "language": "ro",
+      "kind": "play-trump",
+      "engine": {
+        "file": "ro-play-trump-engine.json",
+        "bytes": 182750,
+        "sha256": "6782d7951929a766353349516b7d3f030a1bbaacfb425e2b437b1f88a6deba0f"
+      },
+      "captures": [
+        {
+          "phase": "before",
+          "png": {
+            "file": "ro-play-trump-before.png",
+            "bytes": 67648,
+            "sha256": "af3bc90426d09f549191a4f42146cafade8df9960c1cc245b061ea4b0549d964"
+          },
+          "observation": {
+            "file": "ro-play-trump-before.json",
+            "bytes": 3261,
+            "sha256": "cdedd9f6ff171aa04b7a648dcb9a8158e2f8d52a1a8ccf3ab3390893ed807419"
+          }
+        },
+        {
+          "phase": "hint",
+          "png": {
+            "file": "ro-play-trump-hint.png",
+            "bytes": 67614,
+            "sha256": "0fc7a2aa24e4ff7a3e00812cf52960cce888897ea1e121bab1d50fafbe91eca4"
+          },
+          "observation": {
+            "file": "ro-play-trump-hint.json",
+            "bytes": 3249,
+            "sha256": "604acd8e12d2bcced15ce92f2261a066ff6e3317b815df8f2bc2971ff8f4d12e"
+          }
+        },
+        {
+          "phase": "after",
+          "png": {
+            "file": "ro-play-trump-after.png",
+            "bytes": 56120,
+            "sha256": "b9d917cd8a23f43a9bf3a6696171c880f3e436bcbbf36c3d267312d271af585d"
+          },
+          "observation": {
+            "file": "ro-play-trump-after.json",
+            "bytes": 2475,
+            "sha256": "401508397c5f86fe8644bfa580fdabadd79d131dc600b6dc2fb8fa2a47d99536"
+          }
+        }
+      ],
+      "settledSeatBoxDeltaCssPx": 0
+    }
+  ]
+}
