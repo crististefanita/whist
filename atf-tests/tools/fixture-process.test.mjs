@@ -29,17 +29,53 @@ test('mocked timeout and exit failures retain the original cause before fixture 
     assert.equal(actual.stdout.tail,'captured prefix');assert.equal(actual.cause.code,code);assert.ok(actual.elapsedMs>=0);
   }
 });
-test('real interrupted child keeps both streams after the fixture directory is removed',t=>{
-  const root=directory(t),fixture=path.join(root,'fixture');fs.mkdirSync(fixture);
-  const source=path.join(fixture,'child.mjs');fs.writeFileSync(source,"process.stdout.write('prefix-out');process.stderr.write('prefix-error');setInterval(()=>{},10);");
+test('real interrupted child keeps both streams after the fixture directory is removed', t => {
+  const root = directory(t);
+  const fixture = path.join(root, 'fixture');
+  fs.mkdirSync(fixture);
+  const source = path.join(fixture, 'child.mjs');
+  fs.writeFileSync(source, `
+    import { writeFileSync } from 'node:fs';
+    const [ready, mode] = process.argv.slice(2);
+    await Promise.all([
+      new Promise(resolve => process.stdout.write('prefix-out', resolve)),
+      new Promise(resolve => process.stderr.write('prefix-error', resolve))
+    ]);
+    writeFileSync(ready, 'ready');
+    if (mode === 'wait') setInterval(() => {}, 10);
+  `);
+
+  const startupReceipt = path.join(fixture, 'startup-ready');
+  const startupBudgetMs = 90_000;
+  const started = performance.now();
+  runFixtureProcess(process.execPath, [source, startupReceipt, 'exit'], {
+    diagnosticsRoot: root, timeout: startupBudgetMs, fixture: 'child-readiness'
+  });
+  const startupMs = performance.now() - started;
+  assert.equal(fs.readFileSync(startupReceipt, 'utf8'), 'ready');
+
+  // The synchronous timeout includes startup. Give the same child a local margin
+  // and record readiness separately from the stream data read after interruption.
+  const deadlineMs = Math.min(startupBudgetMs, Math.ceil(startupMs * 3) + 2_000);
+  const interruptedReceipt = path.join(fixture, 'interrupted-ready');
   let cause;
-  try{runFixtureProcess(process.execPath,[source],{diagnosticsRoot:root,timeout:2000,fixture:'interrupted-child'});}
-  catch(error){cause=error;}
-  assert.equal(cause?.code,'ETIMEDOUT');fs.rmSync(fixture,{recursive:true});
-  const actual=JSON.parse(fs.readFileSync(cause.fixtureDiagnostic));
-  assert.equal(actual.status,'TIMEOUT');assert.equal(actual.stdout.tail,'prefix-out');assert.equal(actual.stderr.tail,'prefix-error');
-  process.stdout.write(JSON.stringify(actual)+'\n');
+  assert.throws(() => runFixtureProcess(process.execPath, [source, interruptedReceipt, 'wait'], {
+    diagnosticsRoot: root, timeout: deadlineMs, fixture: 'interrupted-child'
+  }), error => {
+    cause = error;
+    return error.code === 'ETIMEDOUT';
+  });
+  const childReady = fs.existsSync(interruptedReceipt) && fs.readFileSync(interruptedReceipt, 'utf8') === 'ready';
+  fs.rmSync(fixture, { recursive: true });
+
+  const actual = JSON.parse(fs.readFileSync(cause.fixtureDiagnostic));
+  process.stdout.write(JSON.stringify({ childReady, startupMs, ...actual }) + '\n');
+  assert.equal(actual.status, 'TIMEOUT');
+  assert.equal(childReady, true, 'Interrupted child did not reach readiness after writing both prefixes');
+  assert.equal(actual.stdout.tail, 'prefix-out', 'Ready child lost stdout in the timeout receipt');
+  assert.equal(actual.stderr.tail, 'prefix-error', 'Ready child lost stderr in the timeout receipt');
 });
+
 test('successful child observations retain independent invocation timings and both streams',t=>{
   const root=directory(t);
   for(const mode of ['first-child','second-child','third-child']){
