@@ -4444,3 +4444,29 @@ testChanges:
       - atf-tests/src/test/java/atf/tests/contracts/AndroidPhaseTraceReplayContractTest.java
       - config/atf-component-reader-seals.json
 ```
+
+## Browser report evidence by scenario
+
+```yaml
+testChanges:
+  - id: WHIST-BROWSER-REPORT-EVIDENCE-OWNER-OWNER-EN
+    status: ACTIVE
+    base: df40b01c0dfdfebad15f8f5afd99f9320c1434d0
+    expires: 2027-01-31
+    reason: Keep deterministic evidence and budget rules with their browser units and render both scenario owners with their original PNGs in a single Extent report. Keep physical refusal before HTML.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfUnitSuite,AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/browser/BrowserExtentPublicationComponentTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/browser/BrowserReportFixture.java
+      - config/atf-component-reader-seals.json
+  - id: WHIST-BROWSER-REPORT-EVIDENCE-OWNER-OWNER-RO
+    status: ACTIVE
+    base: a69df9dd19142846d462b8fd5d610463042371b7
+    expires: 2027-01-31
+    reason: Keep deterministic evidence and budget rules with their browser units and render both scenario owners with their original PNGs in a single Extent report. Keep physical refusal before HTML.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfUnitSuite,AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/browser/BrowserExtentPublicationComponentTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/browser/BrowserReportFixture.java
+      - config/atf-component-reader-seals.json
+```
