@@ -63,3 +63,18 @@ Lansator JVM în Edge la 1920 × 1080, DPR 1 și 100%. Proba a încheiat primele
 | Reguli și istoric | Dialogul regulilor folosește dimensiunile implicite pentru text, titlu și comandă. Licitatul confirmat și totalurile din istoric corespund scorului, în ambele limbi. |
 
 [Dovada pentru text și scor pe desktop](evidence/desktop-score-text-roles.json) · [Verificări Web rămase](../../../docs/feedback/ATF_Platform.md#web-adapter-qualification)
+
+<a id="desktop-normal-contrast"></a>
+
+## Contrast pe desktop, profil normal
+
+[Recipisa de contrast](evidence/desktop-normal-contrast.json) compară culorile calculate cu pixelii capturați în Edge, la text 100%, în EN și RO. Măsurătorile din scor și istoric urmează primei mâini de Whist românesc cu patru locuri, la dificultate Normală.
+
+| Element măsurat | Raport minim | Pragul auditului | Rezultat |
+| --- | ---: | ---: | --- |
+| Textul comenzilor active și inactive din Realizări | 8,39:1 și 4,66:1 | 4,5:1 și 3:1 | Trecut |
+| Conturul comenzilor active de paginare din Realizări | 2,71:1 | 3:1 | Deschis |
+| Rezumatul și anteturile scorului la final de mână | 4,41:1 și 4,20:1 | 4,5:1 | Deschis |
+| Textul din istoric, inclusiv licitațiile ratate și totalurile negative | 6,43:1 | 4,5:1 | Trecut |
+
+Corectează contrastul rămas deschis în Web și verifică APK-ul și Chrome pe același Android, pe compact și cu text mărit.
