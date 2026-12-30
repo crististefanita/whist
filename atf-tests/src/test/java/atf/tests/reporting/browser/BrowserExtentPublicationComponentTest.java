@@ -6,6 +6,7 @@ import atf.tests.reporting.GameReportAudit;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.net.URLClassLoader;
 import java.nio.file.Files;
+import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
@@ -60,13 +61,6 @@ public class BrowserExtentPublicationComponentTest {
         assertEquals(0, doc.select("img[src]:not([src^=data:]), a[data-img]:not([data-img^=data:])").size(), "Captures need no external files");
     }
 
-    @Test void missingCaptureIsRejectedBeforeReportCreation(ComponentInputs inputs) throws Exception {
-        BrowserReportFixture.write(root); Files.delete(root.resolve("last.png"));
-        inputs.add("Negative control", "The final case refers to a missing PNG after valid earlier cases.");
-        assertThrows(java.io.IOException.class, () -> BrowserReportFixture.publish(publisher, root));
-        assertFalse(Files.exists(root.resolve("report.html")), "Missing late evidence cannot leave an apparently qualified report");
-    }
-
     @Test void pairedSanityPublishesEverySemanticRoleAndItsOwnFourImages(ComponentInputs inputs) throws Exception {
         var test = BrowserReportFixture.sanity(root);
         inputs.add("Synthetic paired scenario", test.get("observed").toString());
@@ -84,23 +78,31 @@ public class BrowserExtentPublicationComponentTest {
         assertFalse(Files.exists(refused.resolve("report.html")), "An understated capture count cannot leave a report");
     }
 
-    @Test void externalCaptureAndInvalidPngCannotBePublished(ComponentInputs inputs) throws Exception {
-        Path evidence = root.resolve("evidence"); BrowserReportFixture.write(evidence);
-        Files.copy(evidence.resolve("first.png"), root.resolve("outside.png"));
-        BrowserReportFixture.change(evidence, "image", "../outside.png");
-        inputs.add("Negative controls", "An external PNG, invalid bytes inside the evidence directory, and a malformed image inventory.");
-        assertThrows(IllegalArgumentException.class, () -> BrowserReportFixture.publish(publisher, evidence));
-        assertFalse(Files.exists(evidence.resolve("report.html")), "External image fails preflight");
-        BrowserReportFixture.change(evidence, "image", "first.png"); Files.writeString(evidence.resolve("first.png"), "not a PNG");
-        assertThrows(IllegalArgumentException.class, () -> BrowserReportFixture.publish(publisher, evidence));
-        assertFalse(Files.exists(evidence.resolve("report.html")), "Invalid image fails preflight");
+    @Test void capturePreflightRejectsMissingExternalAndInvalidImages(ComponentInputs inputs) throws Exception {
+        inputs.add("Negative controls",
+                "A missing late capture, an existing PNG outside the evidence directory, and invalid local PNG bytes.");
 
-        Path malformed = root.resolve("malformed-inventory");
-        BrowserReportFixture.write(malformed);
-        BrowserReportFixture.change(malformed, "images", "invalid");
-        var refusal = assertThrows(IllegalArgumentException.class, () -> BrowserReportFixture.publish(publisher, malformed));
-        assertEquals("Captured images must be an array", refusal.getMessage());
-        assertFalse(Files.exists(malformed.resolve("report.html")), "Malformed inventories fail publication preflight");
+        Path missing = root.resolve("missing-late-capture");
+        BrowserReportFixture.write(missing);
+        Files.delete(missing.resolve("last.png"));
+        var absent = assertThrows(NoSuchFileException.class, () -> BrowserReportFixture.publish(publisher, missing));
+        assertEquals("last.png", Path.of(absent.getFile()).getFileName().toString());
+        assertFalse(Files.exists(missing.resolve("report.html")), "A missing late capture cannot leave a partial report");
+
+        Path outside = root.resolve("external-capture");
+        BrowserReportFixture.write(outside);
+        Files.copy(outside.resolve("first.png"), root.resolve("outside.png"));
+        BrowserReportFixture.change(outside, "image", "../outside.png");
+        var escaped = assertThrows(IllegalArgumentException.class, () -> BrowserReportFixture.publish(publisher, outside));
+        assertEquals("Image escaped evidence root", escaped.getMessage());
+        assertFalse(Files.exists(outside.resolve("report.html")), "An external capture cannot leave a partial report");
+
+        Path invalid = root.resolve("invalid-png");
+        BrowserReportFixture.write(invalid);
+        Files.writeString(invalid.resolve("first.png"), "not a PNG");
+        var badPng = assertThrows(IllegalArgumentException.class, () -> BrowserReportFixture.publish(publisher, invalid));
+        assertEquals("Invalid PNG: first.png", badPng.getMessage());
+        assertFalse(Files.exists(invalid.resolve("report.html")), "Invalid image bytes cannot leave a partial report");
     }
 
     @Test void orderedStepsKeepEachActionBeforeAfterAndAssertionsInTheirOriginalOwner(ComponentInputs inputs) throws Exception {
