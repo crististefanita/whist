@@ -124,12 +124,24 @@ class GameReportPresentationUnitTest {
                 presentation.inventory().fields().stream().limit(2).map(ReportField::value).toList());
     }
 
+    @Test void autoAndSummaryAccountForOptionalContextAcrossOwners() {
+        var auto = new GameReportPresentation(new GameReportPolicy(
+                EvidencePolicy.DetailLevel.AUTO, 2, 20, 512, 3, 8));
+        assertOwner(observeOwner(auto, "North", "12"), "North", "12", true, "1 / 1 / 0", "5 / 5 / 0");
+        assertOwner(observeOwner(auto, "East", "-3"), "East", "-3", false, "2 / 1 / 1", "9 / 5 / 4");
+
+        var summary = new GameReportPresentation(new GameReportPolicy(
+                EvidencePolicy.DetailLevel.SUMMARY, 2, 20, 512, 3, 8));
+        assertOwner(observeOwner(summary, "North", "12"), "North", "12", false, "1 / 0 / 1", "5 / 0 / 5");
+        assertOwner(observeOwner(summary, "East", "-3"), "East", "-3", false, "2 / 0 / 2", "9 / 0 / 9");
+    }
+
     @Test void fullKeepsBothOwnersWithOneRunBudget() {
         var presentation = new GameReportPresentation(new GameReportPolicy(
                 EvidencePolicy.DetailLevel.FULL, 2, 20, 512, 3, 9));
 
-        assertOwner(observeOwner(presentation, "North", "12"), "North", "12", "1 / 1 / 0", "5 / 5 / 0");
-        assertOwner(observeOwner(presentation, "East", "-3"), "East", "-3", "2 / 2 / 0", "9 / 9 / 0");
+        assertOwner(observeOwner(presentation, "North", "12"), "North", "12", true, "1 / 1 / 0", "5 / 5 / 0");
+        assertOwner(observeOwner(presentation, "East", "-3"), "East", "-3", true, "2 / 2 / 0", "9 / 9 / 0");
 
         var refusal = assertThrows(IllegalArgumentException.class, () -> observeOwner(presentation, "South", "7"));
         assertTrue(refusal.getMessage().contains("FULL optional evidence exceeds the configured run budget"));
@@ -167,12 +179,16 @@ class GameReportPresentationUnitTest {
     }
 
     private static void assertOwner(List<ReportObservation> observations, String owner, String score,
-                                    String items, String characters) {
-        assertEquals(List.of(owner + " state", "optional", "Optional game context — cumulative run inventory"),
-                observations.stream().map(ReportObservation::title).toList());
-        assertEquals(score, observations.get(0).fields().getFirst().value());
-        assertEquals(owner, observations.get(1).fields().getFirst().value());
-        assertEquals(List.of(items, characters), observations.get(2).fields().stream()
+                                    boolean optionalRetained, String items, String characters) {
+        String inventory = "Optional game context — cumulative run inventory";
+        var titles = optionalRetained ? List.of(owner + " state", "optional", inventory)
+                : List.of(owner + " state", inventory);
+        assertEquals(titles, observations.stream().map(ReportObservation::title).toList());
+        assertEquals(score, observations.getFirst().fields().getFirst().value());
+        if (optionalRetained) {
+            assertEquals(owner, observations.get(1).fields().getFirst().value());
+        }
+        assertEquals(List.of(items, characters), observations.getLast().fields().stream()
                 .limit(2).map(ReportField::value).toList());
     }
 
