@@ -530,6 +530,15 @@ Testul Maven de proprietate rulează întreaga selecție de documentație, inclu
 
 - Un proces copil eșuat emite acele observații limitate și către părinte, astfel încât auditul să nu depindă de o cale temporară. Configurați `WHIST_FIXTURE_DIAGNOSTICS`, `WHIST_EVIDENCE_ROOT` sau `WHIST_QUALIFICATION_TEMP_ROOT` în afara checkout-ului; ieșirile nu pot ajunge în directoarele surselor.
 
+- La [rularea directă a fixture-ului](../../../atf-tests/tools/fixture-process.mjs), alege o cale absolută în afara checkout-ului și creează directorul înainte de a seta `WHIST_FIXTURE_DIAGNOSTICS`. Launcherul colecțiilor își pregătește propriul director de diagnostic.
+
+  ```powershell
+  New-Item -ItemType Directory -Force -Path $diagnosticsRoot | Out-Null
+  $env:WHIST_FIXTURE_DIAGNOSTICS = $diagnosticsRoot
+  ```
+
+- [Martorul de timeout real](../../../atf-tests/tools/fixture-process.test.mjs) confirmă că procesul copil a scris ambele prefixe înainte de întrerupere și citește fluxurile salvate după eliminarea fixture-ului.
+
 - Lansatorul Java copiază ieșirea combinată limitată în aserțiunea de timeout înaintea curățării fixture-ului; un log lipsă adaugă eroarea capturii fără să înlocuiască identitatea timeout-ului.
 
 | Nivel | Responsabilitate |

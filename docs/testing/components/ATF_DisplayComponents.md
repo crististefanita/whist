@@ -199,12 +199,12 @@ Selecțiile Gradle ale aplicației, motorului și bibliotecii grafice folosesc [
 
 `GameScreen.observeTable()` din Whist leagă pagina montată prin `WhistSurfaceObservation`.
 
-- Rolurile antetului și ale rândurilor informative, ambele linii de atu și indicii cărților private/publice curente sunt identificați din etichetele View reale la fiecare captură. Cărțile detașate nu sunt păstrate.
+- [`mountedWhistViewsSupplyCurrentHeaderTrumpAndCardBindings`](../../../atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/nativeproof/WhistBindingComponentTest.java) verifică antetul, detaliile, atuul și indicii cărților private și publice curente prin tagurile reale ale obiectelor View și Layout controlate. Cărțile detașate ies din suprafața observată.
 - Rolurile obligatorii lipsă sau duplicate sunt refuzate înainte de măsurare.
 - Înlocuirea sau părăsirea ecranului invalidează proprietarul original. O redesenare în timpul capturii trebuie refuzată de verificarea finală a epocii.
 - Un callback întârziat de primă desenare se oprește înainte de a modifica ascultătorul mesei noi. Callback-ul curent pornește colectarea o singură dată.
 - Detașarea mesei curente elimină ambii ascultători ai colectării și suspendă intervalul vizibil. Masa nouă reia intervalul la prima desenare, iar apelurile întârziate ale mesei vechi nu o afectează. [Dovezile colectării pe Android](../../../artifacts/qualification/collection-interruption/README.md)
-- [`missingDuplicateClippedAndDisposedWhistBindingsAreRejected`](../../../atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/nativeproof/WhistBindingComponentTest.java) folosește View-uri Android controlate și verifică refuzul `STALE_RENDER_OWNER` când proprietarul este invalidat în timpul capturii. Capturile ulterioare se opresc înainte de citirea View-urilor. [Acceptanța pe dispozitiv](../reporting/ATF_Display.md) verifică separat randarea reală.
+- [`missingDuplicateClippedAndDisposedWhistBindingsAreRejected`](../../../atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/nativeproof/WhistBindingComponentTest.java) folosește View-uri Android controlate și verifică refuzul `STALE_RENDER_OWNER` când proprietarul este invalidat în timpul capturii. Capturile ulterioare se opresc înainte de citirea View-urilor. [Acceptanța pe dispozitiv](../reporting/ATF_Display.md) verifică separat randarea reală. [Rulare directă a ambelor cazuri controlate](../../../atf-ui-browser/tests/whist-native-bindings.test.mjs).
 
 ```mermaid
 flowchart LR
