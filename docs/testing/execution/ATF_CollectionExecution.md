@@ -35,18 +35,28 @@ Runnerul colecțiilor deține pregătirea izolată a surselor, admiterea depende
 | Integrare cu sistemul de fișiere, randare efectivă, procese, publicare sau Android | Componentă | Păstrează observațiile care permit auditarea contractului exercitat. |
 
 - [Poarta de raportare](../../../atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java) execută 83 de cazuri unitare și înregistrează identitățile JUnit într-o singură invocare de componentă.
-- [Testele unitare ale codecului Android](../../../atf-test-android/src/test/java/atf/android/evidence/timing/AndroidPhaseTimingCodecTest.java) resping câmpurile lipsă din înregistrările de timp declarate și nepotrivirile de flux, fază sau poziție. [Componenta Reporting](../../../atf-tests/src/test/java/atf/tests/contracts/AndroidPhaseTraceReplayContractTest.java) redă intervalele originale în Extent și în HTML de rezervă. Cazul Extent respinge și durata atribuită altei faze.
-- [Comparația curentă de raportare](../../../artifacts/qualification/reporting-android-phase-replay-witness.json) a trecut 31/31 înainte și 30/30 după. Reluarea controlată a retras invocarea separată pentru refuz și a folosit captura Extent actualizată. Ambele rapoarte HTML au fost restaurate offline octet cu octet.
+- Testele unitare verifică [bugetul capturilor și atribuirea lor la pas](../../../atf-ui-browser/src/test/java/ro/cardtable/testing/browser/reporting/BrowserFlowBudgetUnitTest.java), precum și [coerența verdictului](../../../atf-ui-browser/src/test/java/ro/cardtable/testing/browser/reporting/BrowserEvidenceShapeUnitTest.java). [Componenta Reporting](../../../atf-tests/src/test/java/atf/tests/reporting/browser/BrowserExtentPublicationComponentTest.java) publică două scenarii în același raport. Fiecare își păstrează PNG-urile originale, ordinea acțiunilor și aserțiunile. Probe separate pe fișiere verifică refuzul înainte de scrierea HTML.
+- [Comparația curentă de raportare](../../../artifacts/qualification/reporting-browser-evidence-owner-shift.json) a trecut 30/30 înainte și 29/29 după. Cazul de memorie a fost reluat pe aceleași intrări, iar dovada timeoutului a fost păstrată. Reluarea controlată a păstrat capturile comune și a folosit captura raportului cu ambele scenarii. Ambele rapoarte HTML au fost restaurate offline octet cu octet.
+- Recipisa documentează verificarea navigării între teste, a atribuirii dovezilor și a coloanelor de comparație. Include amprentele temei și scripturilor de interacțiune.
 - Compară HTML-ul canonic și recipisele execuției conform [contractului de retenție](../../platform/ATF_ReleaseRetention.md). Păstrează capturile Android lângă scenarii și verifică exact mutațiile rapoartelor sintetice.
+
+| Rezultat Extent | Înainte (B) | După (B) |
+|---|---:|---:|
+| HTML | 3 195 780 | 3 173 751 |
+| Șablon compact | 22 193 | 21 779 |
+| Stocare compactă | 2 545 140 | 2 541 604 |
+
+<details>
+<summary><strong>Comparații Extent focalizate și calificări anterioare</strong></summary>
+
+- [Testele unitare ale codecului Android](../../../atf-test-android/src/test/java/atf/android/evidence/timing/AndroidPhaseTimingCodecTest.java) resping câmpurile lipsă din înregistrările de timp declarate și nepotrivirile de flux, fază sau poziție. [Componenta Reporting](../../../atf-tests/src/test/java/atf/tests/contracts/AndroidPhaseTraceReplayContractTest.java) redă intervalele originale în Extent și în HTML de rezervă. Cazul Extent respinge și durata atribuită altei faze.
+- [Comparația reluării fazelor Android](../../../artifacts/qualification/reporting-android-phase-replay-witness.json) a trecut 31/31 înainte și 30/30 după. Reluarea controlată a retras invocarea separată pentru refuz și a folosit captura Extent actualizată. Ambele rapoarte HTML au fost restaurate offline octet cu octet.
 
 | Rezultat Extent | Înainte (B) | După (B) |
 |---|---:|---:|
 | HTML | 3 209 117 | 3 195 975 |
 | Șablon compact | 22 647 | 22 001 |
 | Stocare compactă | 2 547 077 | 2 544 950 |
-
-<details>
-<summary><strong>Comparații Extent focalizate și calificări anterioare</strong></summary>
 
 - [Testele unitare de prezentare](../../../atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java) verifică bugetul contextului opțional între proprietari în AUTO, SUMMARY și FULL. [Matricea de publicare](../../../atf-tests/src/test/java/atf/tests/reporting/GameReportPublicationContractTest.java) verifică în fiecare mod ambele randări HTML, toate comparațiile și octeții PNG originali.
 - [Comparația publicării rapoartelor de joc](../../../artifacts/qualification/reporting-game-publication-matrix-shift.json) a trecut 34/34 înainte și 31/31 după. Reluarea controlată a scos trei combinații de randare și a folosit cele patru capturi de publicare actualizate și dovada noii porți unitare. Verificarea offline a restaurat ambele rapoarte HTML octet cu octet.
