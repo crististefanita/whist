@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "id": "WEB-16",
+  "status": "BLOCKED",
+  "release": {
+    "version": "0.36.0",
+    "versionCode": 92,
+    "sourceCommit": "1784bb891cdf03f8b5157b5f5c5af1813d0c2fee",
+    "apkSha256": "7342e3cf2d50b7757e3fd6529a6afe3b6aae31ab3df714915bd93ceb065ae53a",
+    "signerSha256": "b80c45a9b52ef0c83dcb929ba4aeb8775c836e5e6d587324d7ec725c079fb4c3"
+  },
+  "requested": {
+    "platform": "Android",
+    "api": 28,
+    "displayProfile": "720x1280@360",
+    "fontScale": 1,
+    "seatCount": 5,
+    "locales": [
+      "en",
+      "ro"
+    ],
+    "sameAndroid": true
+  },
+  "observedPreparation": {
+    "api": 28,
+    "displayProfile": "1080x1920@440",
+    "apkInstalledInDisposableUsers": true
+  },
+  "gameplay": {
+    "signedApk": "NOT_RUN",
+    "chrome": "NOT_RUN",
+    "pairedCaptures": 0
+  },
+  "blocker": "The Android framework restarted after disposable-user APK readiness in two attempts, before the compact profile was applied.",
+  "attempts": [
+    {
+      "attempt": 1,
+      "failure": "ADB shell am get-current-user failed: cmd: Can't find service: activity",
+      "teardown": "PASS",
+      "ownerRestored": true,
+      "leaseReleased": true,
+      "androidServerPids": [
+        "1845",
+        "10431"
+      ],
+      "evidence": [
+        {
+          "path": "signed-run-01/attempt-error.json",
+          "bytes": 114,
+          "sha256": "02745767d45b37dca54e3118023dfd4b6b9b2059abc7d5cecc663c80c734e330"
+        },
+        {
+          "path": "signed-run-01/data-isolation-ready.json",
+          "bytes": 1744,
+          "sha256": "457cde0fe10b7dbe0bec94ecaa677f61af4637fa5dc51128ed877c3663ee0610"
+        },
+        {
+          "path": "signed-run-01/data-isolation-cleanup.json",
+          "bytes": 548,
+          "sha256": "84a1d7bdb5f789010d279fd56c3ac80c23681d245b37e08bee7bd322d8724974"
+        },
+        {
+          "path": "signed-run-01/owner-restoration-audit.json",
+          "bytes": 241,
+          "sha256": "c415f47bc36b30209c4e62b324c376fc5d4465e8c16f2e115a051a1292108e5f"
+        }
+      ]
+    },
+    {
+      "attempt": 2,
+      "failure": "ADB shell pidof system_server failed:",
+      "initialTeardownError": "ADB shell failed (pm list users): cmd: Can't find service: package",
+      "teardown": "RECOVERED",
+      "ownerRestored": true,
+      "leaseReleased": true,
+      "androidServerPids": [
+        "10431",
+        "15575"
+      ],
+      "evidence": [
+        {
+          "path": "signed-run-02/attempt-error.json",
+          "bytes": 81,
+          "sha256": "dafeb5c51bb19afa949de15fc248b2cb9a71dcc58aa526bc1a7d387d1a7f75ae"
+        },
+        {
+          "path": "signed-run-02/cleanup-error.json",
+          "bytes": 159,
+          "sha256": "9671d39431561a41c07a3a792ba6ce275b6edbf4472f02a4ffea72ccdf85cfd6"
+        },
+        {
+          "path": "signed-run-02/data-isolation-ready.json",
+          "bytes": 1744,
+          "sha256": "a6b029bc65d5c2c78873a48f08a7abaf01fbecac727db4b804651a22adc7db37"
+        },
+        {
+          "path": "signed-run-02/data-isolation-recovery-b39bf063395c47ee8a125da1179c45e7.json",
+          "bytes": 398,
+          "sha256": "93702756f7dc7ec9537c5598689df517d1e0aa210bf7b659357e639a9095d540"
+        },
+        {
+          "path": "signed-run-02/owner-restoration-audit.json",
+          "bytes": 508,
+          "sha256": "ad53632adfe5089aa4b96801c07be7bfe9eda5f3b77dc9addb908a3ccce34fb2"
+        }
+      ]
+    }
+  ],
+  "sharedJar": {
+    "coordinate": "org.json:json:20240205",
+    "cacheSha256": "e89df61466f0807f8a86db0e8805a837e59462c8ca47c67786e432133c490aca",
+    "usedDirectlyFromCache": true
+  },
+  "supportingEvidence": [
+    {
+      "path": "apk-signer-verified.txt",
+      "bytes": 311,
+      "sha256": "bfa95b20b777f63c67a09b9c263111eeab33a05ddfe42364959d0390641a76ab"
+    },
+    {
+      "path": "browser-build-provenance.json",
+      "bytes": 3259,
+      "sha256": "47697287a3ac3a01e7727576f49888fcc1e785134575a1a8d7d90cf3f1ce4898"
+    }
+  ]
+}
