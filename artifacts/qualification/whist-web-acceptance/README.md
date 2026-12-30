@@ -73,6 +73,12 @@ Lansator JVM în Edge la 1920 × 1080, DPR 1 și 100%. Proba a încheiat primele
 
 Arhiva externă păstrează cele 18 originale ale rulării `run-02`. Cititorii cu acces autorizat folosesc `raw.archive` pentru a găsi fișierele și a verifica amprentele SHA-256 declarate.
 
+```sh
+node atf-tests/tools/audit-web-contrast-archive.mjs
+```
+
+Rulează auditul din checkout. Pentru o altă copie autorizată, transmite directorul care conține `result.json` prin `--archive-root <directorul-rulării>`.
+
 | Element măsurat | Raport minim | Pragul auditului | Rezultat |
 | --- | ---: | ---: | --- |
 | Textul comenzilor active și inactive din Realizări | 8,39:1 și 4,66:1 | 4,5:1 și 3:1 | Trecut |
