@@ -35,18 +35,27 @@ Runnerul colecțiilor deține pregătirea izolată a surselor, admiterea depende
 | Integrare cu sistemul de fișiere, randare efectivă, procese, publicare sau Android | Componentă | Păstrează observațiile care permit auditarea contractului exercitat. |
 
 - [Poarta de raportare](../../../atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java) execută 83 de cazuri unitare și înregistrează identitățile JUnit într-o singură invocare de componentă.
-- [Testele unitare de prezentare](../../../atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java) verifică bugetul contextului opțional între proprietari în AUTO, SUMMARY și FULL. [Matricea de publicare](../../../atf-tests/src/test/java/atf/tests/reporting/GameReportPublicationContractTest.java) verifică în fiecare mod ambele randări HTML, toate comparațiile și octeții PNG originali.
-- [Comparația curentă de raportare](../../../artifacts/qualification/reporting-game-publication-matrix-shift.json) a trecut 34/34 înainte și 31/31 după. Reluarea controlată a scos trei combinații de randare și a folosit cele patru capturi de publicare actualizate și dovada noii porți unitare. Verificarea offline a restaurat ambele rapoarte HTML octet cu octet.
+- [Testele unitare ale codecului Android](../../../atf-test-android/src/test/java/atf/android/evidence/timing/AndroidPhaseTimingCodecTest.java) resping câmpurile lipsă din înregistrările de timp declarate și nepotrivirile de flux, fază sau poziție. [Componenta Reporting](../../../atf-tests/src/test/java/atf/tests/contracts/AndroidPhaseTraceReplayContractTest.java) redă intervalele originale în Extent și în HTML de rezervă. Cazul Extent respinge și durata atribuită altei faze.
+- [Comparația curentă de raportare](../../../artifacts/qualification/reporting-android-phase-replay-witness.json) a trecut 31/31 înainte și 30/30 după. Reluarea controlată a retras invocarea separată pentru refuz și a folosit captura Extent actualizată. Ambele rapoarte HTML au fost restaurate offline octet cu octet.
 - Compară HTML-ul canonic și recipisele execuției conform [contractului de retenție](../../platform/ATF_ReleaseRetention.md). Păstrează capturile Android lângă scenarii și verifică exact mutațiile rapoartelor sintetice.
+
+| Rezultat Extent | Înainte (B) | După (B) |
+|---|---:|---:|
+| HTML | 3 209 117 | 3 195 975 |
+| Șablon compact | 22 647 | 22 001 |
+| Stocare compactă | 2 547 077 | 2 544 950 |
+
+<details>
+<summary><strong>Comparații Extent focalizate și calificări anterioare</strong></summary>
+
+- [Testele unitare de prezentare](../../../atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java) verifică bugetul contextului opțional între proprietari în AUTO, SUMMARY și FULL. [Matricea de publicare](../../../atf-tests/src/test/java/atf/tests/reporting/GameReportPublicationContractTest.java) verifică în fiecare mod ambele randări HTML, toate comparațiile și octeții PNG originali.
+- [Comparația publicării rapoartelor de joc](../../../artifacts/qualification/reporting-game-publication-matrix-shift.json) a trecut 34/34 înainte și 31/31 după. Reluarea controlată a scos trei combinații de randare și a folosit cele patru capturi de publicare actualizate și dovada noii porți unitare. Verificarea offline a restaurat ambele rapoarte HTML octet cu octet.
 
 | Rezultat Extent | Înainte (B) | După (B) |
 |---|---:|---:|
 | HTML | 3 257 325 | 3 209 305 |
 | Șablon compact | 22 866 | 22 312 |
 | Stocare compactă | 2 551 536 | 2 546 740 |
-
-<details>
-<summary><strong>Comparații Extent focalizate și calificări anterioare</strong></summary>
 
 - [Testele unitare pentru dovezile Web](../../../atf-ui-browser/src/test/java/ro/cardtable/testing/browser/reporting/BrowserEvidenceShapeUnitTest.java) resping inventarele de imagini incorecte. [Componenta Reporting](../../../atf-tests/src/test/java/atf/tests/reporting/browser/BrowserExtentPublicationComponentTest.java) verifică pe fișiere reale refuzul PNG-urilor lipsă, din afara directorului de dovezi ori invalide înainte de scrierea HTML.
 - [Comparația verificării preliminare a capturilor Web](../../../artifacts/qualification/reporting-browser-capture-preflight-shift.json) a trecut 35/35 înainte și 34/34 după. Reluarea controlată a păstrat capturile nemodificate și a folosit o singură verificare preliminară în locul celor două invocări de refuz. Verificarea offline a restaurat ambele rapoarte HTML octet cu octet.
