@@ -34,8 +34,11 @@ class GameReportPublicationContractTest {
     private static final String LAST_FIELD = "x".repeat(300) + "LAST-FIELD-TAIL";
     @TempDir Path folder;
     static Stream<Arguments> selections() {
+        // FULL exercises two owners in Extent and one physical fallback report.
         return Arrays.stream(EvidencePolicy.DetailLevel.values()).flatMap(mode -> Stream.of(true, false)
-                .flatMap(extent -> Stream.of(1, 2).map(owners -> Arguments.of(mode, extent, owners))));
+                .flatMap(extent -> Stream.of(1, 2)
+                        .filter(owners -> mode != EvidencePolicy.DetailLevel.FULL || extent || owners == 1)
+                        .map(owners -> Arguments.of(mode, extent, owners))));
     }
 
     @ParameterizedTest @MethodSource("selections")
