@@ -73,6 +73,12 @@ The [contrast receipt with the archive location](evidence/desktop-normal-contras
 
 The retained external workspace owns the 18 originals for `run-02`. Authorized readers use `raw.archive` to resolve the files and match the declared SHA-256 values.
 
+```sh
+node atf-tests/tools/audit-web-contrast-archive.mjs
+```
+
+Run the audit from the checkout. For another authorized copy, pass `--archive-root <run-directory>` with the folder that contains `result.json`.
+
 | Paint sample | Lowest ratio | Audit floor | Result |
 | --- | ---: | ---: | --- |
 | Achievements text, enabled and inactive | 8.39:1 and 4.66:1 | 4.5:1 and 3:1 | Passed |
