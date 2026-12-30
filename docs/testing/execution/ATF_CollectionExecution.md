@@ -34,7 +34,7 @@ The [Maven suite catalog](../../../config/atf-test-suites.json) binds each prima
 | In-memory values, typed text, entities, fragment order, selection policies and captured configuration | Unit | Preserve each positive and negative JUnit case. |
 | Filesystem integration, real rendering, processes, publication or Android | Component | Keep observations that let a reader audit the exercised boundary. |
 
-- The [reporting gate](../../../atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java) runs 60 unit cases and records their JUnit identities in one component invocation.
+- The [reporting gate](../../../atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java) runs 61 unit cases and records their JUnit identities in one component invocation.
 - The [Web flow budget](../../../artifacts/qualification/reporting-browser-budget-unit-shift.json) has seven unit cases. The publisher component checks the report with four PNG captures and rejects an understated budget before writing HTML.
 - The Android timing codec rejects missing timing fields and mismatched flow, phase and ordinal in memory. Extent and fallback replay the original intervals and reject a foreign phase through the real publisher.
 - The [Comparison values qualification](../../../artifacts/qualification/reporting-comparison-values-unit-shift.json) passed 49/49 on the reference and 48/48 after the move. Unit tests check type classification and lossless decoding. Component tests retain the published comparison for inline JSON, bounded typed JSON and complete long text.
@@ -45,6 +45,7 @@ The [Maven suite catalog](../../../config/atf-test-suites.json) binds each prima
 
 | Focused comparison | Extent reduction | Compact reduction |
 | --- | ---: | ---: |
+| [Detached review admission](../../../artifacts/qualification/reporting-detached-review-unit-shift.json) | 20,037 B | 516 B |
 | [Web table continuity refusals](../../../artifacts/qualification/reporting-table-continuity-unit-shift.json) | 24,693 B | 22,851 B |
 | Evidence selection | 62,180 B | 64,743 B |
 | Report presentation and value interning | 35,811 B | 34,681 B |

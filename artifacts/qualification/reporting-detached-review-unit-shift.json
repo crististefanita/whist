@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "kind": "WHIST_DETACHED_REPORT_REVIEW_UNIT_QUALIFICATION",
+  "status": "PASS",
+  "scope": "Deterministic detached report checks and a focused native Extent comparison",
+  "source": {
+    "base": "9a4ff1039ad5e2497fbaa25d823332e281af251f",
+    "testedChange": "83a9aceb0f6e67adec8d10a3eabe36a826c13910",
+    "sharedCacheJars": 30,
+    "compiledDependencyClasspathSha256": "0a4a25936909ce2d88c1d0989a3254463614017face38050bf57f0c07213b2cc"
+  },
+  "retiredWrapper": "atf.tests.reporting.autonomy.DetachedReviewComponentTest#producerInventoryAndOfflineObservationsRejectMissingOrForeignQualification",
+  "movedUnit": "atf.tests.reporting.autonomy.DetachedReviewUnitTest#producerInventoryAndOfflineObservationsRejectMissingOrForeignQualification",
+  "retainedWrapper": "atf.tests.reporting.GameEvidenceBodiesContractTest#reportBodyUnitsPass",
+  "nodeUnits": {
+    "run": "node atf-tests/tools/report-autonomy.test.mjs",
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "fixtureSha256": "84c5d0bcf8925156326448450c4b231624a25a98747126f311a2b3135ca81117",
+    "ownerSha256": "f81218c396ee244a1c1e8886b96ac728de2cc8d008ffed9686ad0fa2024fe69d",
+    "outputSha256": "522cacdbee9851c5c31eba831061c33a210f526edd049b43402cf4d8dd4ae497",
+    "receiptSha256": "351b7e503dc35b5ff8f2469c8a8a787c59a3e7ab485c4a680c7e2bf2e15aae82",
+    "sourceBindings": {
+      "fixture": {
+        "path": "atf-tests/tools/report-autonomy.test.mjs",
+        "baselineBlob": "9b29a8d8034bbbf90a1f4cfdeee2af5a146905d6",
+        "candidateBlob": "9b29a8d8034bbbf90a1f4cfdeee2af5a146905d6",
+        "baselineRawSha256": "d240a8a4b7320ed7bdcb0372da443b059620416467349f28987454ef8b124910",
+        "candidateRawSha256": "84c5d0bcf8925156326448450c4b231624a25a98747126f311a2b3135ca81117",
+        "lfNormalizedSha256": "d240a8a4b7320ed7bdcb0372da443b059620416467349f28987454ef8b124910"
+      },
+      "owner": {
+        "path": "atf-tests/tools/report-autonomy.mjs",
+        "baselineBlob": "693c114692e63d6a90adb67ec749c5a14ccd5ff9",
+        "candidateBlob": "693c114692e63d6a90adb67ec749c5a14ccd5ff9",
+        "baselineRawSha256": "ec622fa62a3d892727b5a994b8198bd8d7694661f4e522a5e31385722494d561",
+        "candidateRawSha256": "f81218c396ee244a1c1e8886b96ac728de2cc8d008ffed9686ad0fa2024fe69d",
+        "lfNormalizedSha256": "ec622fa62a3d892727b5a994b8198bd8d7694661f4e522a5e31385722494d561"
+      }
+    }
+  },
+  "focusedComparison": {
+    "baseline": {
+      "componentsPassed": 2,
+      "nestedUnitsPassed": 60,
+      "primaryUnitRegistered": false,
+      "canonicalBytes": 2465840,
+      "compactTemplateBytes": 8347,
+      "pooledBytes": 2393324,
+      "compactIndexBytes": 4593,
+      "bootstrapStubBytes": 443,
+      "packedReportBytes": 2406707,
+      "storedReportFiles": [
+        {
+          "role": "index",
+          "path": "reports/compact/compact-report-store.json",
+          "bytes": 4593,
+          "sha256": "9811945942f4fa9634e2b850393ca86dd227fbbf4d2768f98fc4b53804ef917c"
+        },
+        {
+          "role": "pool",
+          "path": "reports/compact/report-bodies.bin",
+          "bytes": 2393324,
+          "sha256": "29a2505f687d2f1235f15f1e6fbdaaac892383fe3c6cde4bad72d6e79a435ee8"
+        },
+        {
+          "role": "template",
+          "path": "reports/compact/templates/reports/component/atf-tests-reporting/component-report.html.br",
+          "bytes": 8347,
+          "sha256": "5d30e006d0b3ffeeb209b6c555e6fe8a332e7673b5323653ed887ca745e49172"
+        },
+        {
+          "role": "bootstrap",
+          "path": "reports/component/atf-tests-reporting/component-report.html",
+          "bytes": 443,
+          "sha256": "30ec5587409b08fd6e56225567b556cbf399428223958caf4459d5bd9d7b952d"
+        }
+      ],
+      "uniqueBodies": 18,
+      "references": 12,
+      "canonicalSha256": "8d20941cf28f7b48a40d79ce42e42cf7efb187d1c95eefb22e44eb8ed6114088",
+      "restoredSha256": "8d20941cf28f7b48a40d79ce42e42cf7efb187d1c95eefb22e44eb8ed6114088",
+      "measurementSha256": "d9eea8c1884eefc57675798de5b03c8dd7f3ed5df37e6f9b341737566bc817f8",
+      "runReceiptSha256": "afe652dac26ba722a761e8a96a86693f8c3397a5d1146e118fb871200b70e6af",
+      "runBindingSha256": "d3b09b8aa141c16b0f56c5f25ea94c47ef24d05f4cbb6d7129ffffe2f2b5abd5"
+    },
+    "candidate": {
+      "componentsPassed": 1,
+      "nestedUnitsPassed": 61,
+      "primaryUnitRegistered": true,
+      "canonicalBytes": 2445803,
+      "compactTemplateBytes": 7831,
+      "pooledBytes": 2392472,
+      "compactIndexBytes": 3510,
+      "bootstrapStubBytes": 443,
+      "packedReportBytes": 2404256,
+      "storedReportFiles": [
+        {
+          "role": "index",
+          "path": "reports/compact/compact-report-store.json",
+          "bytes": 3510,
+          "sha256": "bbc8c156c50b9ef10427a5b5a1697fd4e1b2053bd1c88b4ffc7fb8cad942f0b5"
+        },
+        {
+          "role": "pool",
+          "path": "reports/compact/report-bodies.bin",
+          "bytes": 2392472,
+          "sha256": "4a1e708991562130765997c1fdaae86ca51924f6ac3f8a03b531391bc9bd246b"
+        },
+        {
+          "role": "template",
+          "path": "reports/compact/templates/reports/component/atf-tests-reporting/component-report.html.br",
+          "bytes": 7831,
+          "sha256": "19e2d9d24d5cdf3430677ad56693858c4851f8d15d57aa453bb24598d9e0cbbe"
+        },
+        {
+          "role": "bootstrap",
+          "path": "reports/component/atf-tests-reporting/component-report.html",
+          "bytes": 443,
+          "sha256": "30ec5587409b08fd6e56225567b556cbf399428223958caf4459d5bd9d7b952d"
+        }
+      ],
+      "uniqueBodies": 13,
+      "references": 7,
+      "canonicalSha256": "a13ce143811fa5727f305f21b8aa882d0821625467ce9b1824ba26e987b5dac9",
+      "restoredSha256": "a13ce143811fa5727f305f21b8aa882d0821625467ce9b1824ba26e987b5dac9",
+      "measurementSha256": "9582384e2d3761b64168fde534a4378957f114fb1c66466c6b0357e24284beb2",
+      "runReceiptSha256": "ca12dabae66ce95e737a0020f12390c470cec1b6e8bc3e791ae13ed49acda042",
+      "runBindingSha256": "6bd4d05e6124f5bf6c35d50fd62d7de24c493eb08761a84d77f97075d01bdf10"
+    },
+    "savedCanonicalBytes": 20037,
+    "savedTemplateBytes": 516,
+    "savedPooledBytes": 852,
+    "savedPackedReportBytes": 2451,
+    "restoredByteIdentical": true
+  }
+}
