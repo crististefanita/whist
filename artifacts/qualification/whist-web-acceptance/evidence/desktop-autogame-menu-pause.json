@@ -1,0 +1,166 @@
+{
+  "status": "PASS_SCOPED",
+  "criterion": "UI-01 shared AutoGame control, mounted desktop menu pause and resume",
+  "sourceCommit": "2394ed7e7def4b0660e5f7c3921d8e159cfefda9",
+  "sourceTree": "752940a2452408dc7ff5cc0b55e88447d6bd6980",
+  "build": {
+    "launcher": "atf-ui-browser/Start-WhistBrowser.ps1 -BuildOnly",
+    "browser": "Edg/159.0.4402.78",
+    "jsonJarSha256": "e89df61466f0807f8a86db0e8805a837e59462c8ca47c67786e432133c490aca",
+    "catalogueSourceCommit": "9afb5a9afa43c6d0aeeb5de9a9b7424c39615327",
+    "catalogueSha256": "cdb4095368822a0d0708abe1c8c06ed81914793e32d8adab3ee84e300f07390c",
+    "buildReceiptSha256": "bf6a01acdb56417a3c50ae2a411cc01aac271ead313453008399ba2646588cde"
+  },
+  "scope": {
+    "runtime": "Whist JVM launcher code with a fixed-seed desktop test host",
+    "rules": "Four-seat Romanian Whist Normal",
+    "handNumber": 7,
+    "startingCards": 4,
+    "seed": 5418860,
+    "viewportPx": [
+      1920,
+      1080
+    ],
+    "deviceScaleFactor": 1,
+    "rootTextPercent": 100,
+    "manual": "The rendered AutoGame label and checkbox are reachable and separated from neighboring header controls",
+    "paused": "The real game menu keeps AutoGame checked and leaves the authoritative hand and revision unchanged without any game command",
+    "resumed": "Closing the menu sends an automatic step from the paused revision and plays an eligible seat-0 card",
+    "settled": "Four automatic card steps complete the hand and clear the automatic state on the score surface"
+  },
+  "remaining": "Qualify the shared AutoGame target and spacing on compact APK and with enlarged text in both languages",
+  "raw": {
+    "archive": {
+      "kind": "retained-local-workspace",
+      "root": "C:/work/2/whist/todo-next10-autogame-proof",
+      "runId": "run-02",
+      "originals": 17
+    },
+    "scenario": {
+      "path": "scenario.json",
+      "sha256": "1b29b5a52ab8391dcb2544af4500f3213c86073a57c54090912267ccf6478438"
+    },
+    "browser": {
+      "path": "run-02/result.json",
+      "sha256": "fa80e502c865d80d83c96dcedc11132ca5be77145cd0a1493aae5785aea9866c"
+    },
+    "pixelAudit": {
+      "path": "run-02/pixel-audit.json",
+      "sha256": "26828412f928905cb9c22b619252c7e61920d01880d589611fbace7b2a262d8b"
+    }
+  },
+  "cases": [
+    {
+      "language": "en",
+      "controlLabel": "Auto play",
+      "stopLabel": "Stop auto-play",
+      "firstCard": "Q♣",
+      "labelLogicalHeightPx": 48,
+      "labelViewportHeightPx": 82.81,
+      "labelLogicalMenuHeightPx": 48,
+      "controlAndNeighborsSeparated": true,
+      "captures": [
+        {
+          "phase": "manual",
+          "png": {
+            "file": "en-manual.png",
+            "bytes": 60064,
+            "sha256": "2284db8da8cf1822ce5d69a5b3454040d63e7af40ccd4a4a69062c7b1930bbd6"
+          },
+          "observation": {
+            "file": "en-manual.json",
+            "bytes": 1744,
+            "sha256": "096c65d7c438ae485e01b493866058464efb504d7332f8705c4e8b82469aff45"
+          }
+        },
+        {
+          "phase": "paused",
+          "png": {
+            "file": "en-paused.png",
+            "bytes": 73130,
+            "sha256": "f782602c53be47c370440b8e7a348ea64acfe47009cdee44af59e031e46707b4"
+          },
+          "observation": {
+            "file": "en-paused.json",
+            "bytes": 1752,
+            "sha256": "f82b0c991d88356117b304b1d8444aa79555e9d3bf47e69b988058346faf28c6"
+          }
+        },
+        {
+          "phase": "settled",
+          "png": {
+            "file": "en-settled.png",
+            "bytes": 53344,
+            "sha256": "2d270078ae1f503b2ca875df80ebc7a7301adad5b2bf371675691101a6fe2c5d"
+          },
+          "observation": {
+            "file": "en-settled.json",
+            "bytes": 886,
+            "sha256": "2fed7043ec1e37f41a4250fcfd0faf532edd780cfa52e3bc064ac97c1a962638"
+          }
+        }
+      ],
+      "engine": {
+        "file": "en-engine.json",
+        "bytes": 291141,
+        "sha256": "e5957ebf39df212c1b07b009923ccef83d1f9ddc0e857e12f7154ca3f4226041"
+      }
+    },
+    {
+      "language": "ro",
+      "controlLabel": "Automat",
+      "stopLabel": "Oprește jocul automat",
+      "firstCard": "Q♣",
+      "labelLogicalHeightPx": 48,
+      "labelViewportHeightPx": 82.81,
+      "labelLogicalMenuHeightPx": 48,
+      "controlAndNeighborsSeparated": true,
+      "captures": [
+        {
+          "phase": "manual",
+          "png": {
+            "file": "ro-manual.png",
+            "bytes": 64417,
+            "sha256": "e046d68d22e3b49fc1f7e57825e66347d68117cc40d7ff0e8acb62ea2046fbf3"
+          },
+          "observation": {
+            "file": "ro-manual.json",
+            "bytes": 1739,
+            "sha256": "bb131e4a22cd660107f4b40d01751195c27f2fd6d29e48795f26d9a73c15a9b6"
+          }
+        },
+        {
+          "phase": "paused",
+          "png": {
+            "file": "ro-paused.png",
+            "bytes": 74738,
+            "sha256": "54d2f0ac45da80f1ca5f9ad72e4b281e8d2156f3d9044e14a279ff4658bf01e1"
+          },
+          "observation": {
+            "file": "ro-paused.json",
+            "bytes": 1755,
+            "sha256": "e55486b971c8d3bde2887c58a2756146a1f4a6a854af73cc015306ecb263cb33"
+          }
+        },
+        {
+          "phase": "settled",
+          "png": {
+            "file": "ro-settled.png",
+            "bytes": 54929,
+            "sha256": "65ede1fd46169d9aa3114219d803db2af54aa13c5490e8ad3b2a96cd94a9b33c"
+          },
+          "observation": {
+            "file": "ro-settled.json",
+            "bytes": 892,
+            "sha256": "0a52ffdf5744e6ff4ee27930c125ffa9f61c4e0840345bb7a07d21bca9689c20"
+          }
+        }
+      ],
+      "engine": {
+        "file": "ro-engine.json",
+        "bytes": 302183,
+        "sha256": "3131f9defa3a564a51549d34b9021a12bcc8db60682e70d3a7c328a55f95b00e"
+      }
+    }
+  ]
+}

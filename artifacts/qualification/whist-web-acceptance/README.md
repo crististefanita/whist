@@ -64,6 +64,18 @@ The desktop JVM launcher opened the same four-seat Romanian Whist Normal hand in
 
 The [qualification receipt](evidence/desktop-forced-card-feedback.json) binds the painted hints to the engine responses. Blocked taps kept the same game state and card positions. Each accepted tap played one eligible card.
 
+<a id="desktop-autogame-menu-pause"></a>
+
+## AutoGame menu pause on desktop
+
+The [qualification receipt](evidence/desktop-autogame-menu-pause.json) covers the same four-seat Romanian Whist Normal hand in desktop Edge, in EN and RO at 100% text.
+
+| State | Verified |
+| --- | --- |
+| Manual play | The label and checkbox were reachable. The control had its own space beside the title, menu and trump. |
+| Menu open | AutoGame stayed checked and the hand and revision remained unchanged. |
+| Menu closed | The first automatic step played an eligible card from the paused state. The hand settled with AutoGame cleared. |
+
 <a id="desktop-score-text-roles"></a>
 
 ## Desktop setup and score text roles
