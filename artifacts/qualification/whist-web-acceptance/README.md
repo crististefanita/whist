@@ -46,6 +46,7 @@ JVM launcher in Edge at 1920 × 1080, DPR 1 and 100%, with 3–6 seats in EN and
 | First four-card hand at four and five seats | Keyboard bidding, play and one trick collection | Visible focus and named controls. Seats and card indices follow the shared geometry, and the engine confirms the keyboard bid, played card and collected trick in EN and RO. [Four seats](evidence/four-card-keyboard-desktop.json) · [Five seats](evidence/four-card-keyboard-desktop-five-seats.json) |
 | First four-card hand at six seats | Bidding and play | Fixed seats, shared projection within 1 CSS px and exact card-width rounding in EN and RO. [Receipt](evidence/four-card-layout-desktop-six-seats.json) |
 | First eight-card hand | Bidding, play and one trick collection | Fixed anchors and 128 readable card indices in 16 captures. Eight more captures show the collected faces confirmed by the engine. [Receipt](evidence/eight-card-layout-desktop.json) |
+| Opening 17-card hand at three seats in Down & Up | Reveal, bidding and first played card | The same legal play reduces the hand from 17 to 16 in EN and RO. Header, trump and seats retain their positions. [Receipt](evidence/three-seat-17-card-handoff-desktop.json) |
 
 [Remaining shared-card layouts](../../../docs/feedback/ATF_Platform.md#shared-card-interface)
 

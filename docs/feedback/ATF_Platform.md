@@ -59,7 +59,7 @@ Extend the [retained history samples](../game/ATF_ScoreHistory.md#verification-o
 
 [Standard score and history](../../artifacts/qualification/web-android-normal-diagnostics/README.md#paired-score-sheet-and-history) · [Eight-card retest](../../artifacts/qualification/web-eight-card-android/README.md#eight-card-0352-retest) · [Compact history and widget evidence](../../artifacts/qualification/web-compact-android/README.md#compact-widget-matrix)
 
-- Before play, the identical three-seat checkpoint shows the same readable player names in the APK and Chrome. The 17-card hand reveal and handoff still need a paired result.
+- Before play, the identical three-seat checkpoint shows the same readable player names in the APK and Chrome. The desktop reference covers the 17-card reveal and first play from the retained qualification deal in EN and RO. Complete the handoff on the same Android device. [Desktop receipt](../../artifacts/qualification/whist-web-acceptance/evidence/three-seat-17-card-handoff-desktop.json)
 - The candidate APK keeps the header, hand details and trump visible before and after the played card at five and six seats in EN and RO. [Paired header qualification](../../artifacts/qualification/web-compact-android/README.md#compact-header-fix)
 - At five seats, fresh APK and Chrome captures in EN and RO use the same compact Android session and legal checkpoint. [Five-seat qualification](../../artifacts/qualification/web-compact-android/README.md#compact-five-fresh)
 - The signed 0.36.0 APK installed in an isolated user on both retries. Android framework services failed before compact gameplay capture. [Signed retry receipt](../../artifacts/qualification/web-compact-android/evidence/signed-0360-compact-retry.json)

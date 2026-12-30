@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SCOPED",
+  "criterion": "WEB-16 three-seat hand reveal and handoff in desktop Edge",
+  "source": {
+    "commit": "dbdaef445974ee3aa7377636a92907b3fa788d89",
+    "tree": "6542399bb3f190b119241d8ff29305ee483b759b",
+    "launcher": "atf-ui-browser/Start-WhistBrowser.ps1 -BuildOnly",
+    "java": "openjdk version \"21.0.12.1\" 2026-08-18 LTS",
+    "generatedCatalogue": {
+      "sourceCommit": "9afb5a9afa43c6d0aeeb5de9a9b7424c39615327",
+      "sha256": "cdb4095368822a0d0708abe1c8c06ed81914793e32d8adab3ee84e300f07390c"
+    }
+  },
+  "profile": {
+    "browser": "Edg/159.0.4402.78",
+    "viewport": {
+      "width": 1920,
+      "height": 1080,
+      "deviceScaleFactor": 1,
+      "mobile": false
+    },
+    "rootTextScalePercent": 100,
+    "toleranceCssPx": 1
+  },
+  "deal": {
+    "seed": 370012,
+    "mode": "DOWN_AND_UP",
+    "difficulty": "NORMAL",
+    "seats": 3,
+    "hand": 1,
+    "cardsPerSeat": 17,
+    "sameSeedAndPublicStateAsSavedDeal": true,
+    "savedDealSha256": "20c72cee2bde64202baa675356de93aea3318ba5b064755a9b535443fbf20925",
+    "oracleSha256": "5b0534e92c21c68f08a07adec647204a9d51cb7613629411a8cc84143ba5ad55"
+  },
+  "handoff": {
+    "bid": "bid:6",
+    "card": "3♠",
+    "command": "card:SPADES:3",
+    "cardsBefore": 17,
+    "cardsAfter": 16,
+    "playback": [
+      {
+        "seat": 0,
+        "face": "3♠",
+        "collection": false
+      },
+      {
+        "seat": 1,
+        "face": "J♠",
+        "collection": false
+      },
+      {
+        "seat": 2,
+        "face": "Q♠",
+        "collection": true
+      },
+      {
+        "seat": 2,
+        "face": "K♠",
+        "collection": false
+      }
+    ],
+    "finalTable": [
+      {
+        "seat": 2,
+        "face": "K♠"
+      }
+    ]
+  },
+  "observations": [
+    {
+      "language": "en",
+      "progress": "Hand 1 / 33",
+      "revision": [
+        2,
+        3,
+        4
+      ],
+      "maxRevealDriftCssPx": 0,
+      "maxHandoffDriftCssPx": 0,
+      "captures": [
+        {
+          "phase": "reveal",
+          "cards": 17,
+          "png": "99abb930a1a0a03d1fc201ae6b934a5ebf057e3e4bf2866457a4412b918a5cc7",
+          "observation": "4fa5e82dc8343ef21184b8fe9769b9e78aa0fbe4fc672727d2068e7fa94460e6"
+        },
+        {
+          "phase": "before-card",
+          "cards": 17,
+          "png": "6bee9d49e802ffa86e809fa3873e18068c259bb35aa4a3c8913342c5972e24ff",
+          "observation": "da767f5853b0052d1eab73b56de0e461cb234f6c2973e45b86bb8b0db11f8387"
+        },
+        {
+          "phase": "after-card",
+          "cards": 16,
+          "png": "6120af85b480ceddb002f23c2b9952b00e37e78f61aebc4fa5515cec094b9012",
+          "observation": "027d0a89204a5bfca721ba98e2b5ad1067f4e025082ab6f379185fb8887476d1"
+        }
+      ],
+      "browserActionAndPlaybackSha256": "efe3b94d910becec269ead3cb64c05ee9f09ca850f2e8d64aaa02f1e731af758"
+    },
+    {
+      "language": "ro",
+      "progress": "Mâna 1 / 33",
+      "revision": [
+        1,
+        2,
+        3
+      ],
+      "maxRevealDriftCssPx": 0,
+      "maxHandoffDriftCssPx": 0,
+      "captures": [
+        {
+          "phase": "reveal",
+          "cards": 17,
+          "png": "4905abaa07b20b84cd8ec582c96fad0852ba3d8846b459bd8cf16394c9398605",
+          "observation": "b4e5df78520d6cd0a0fc0264e1c7b9ee03586610fddb4bd78a428b48817fc0aa"
+        },
+        {
+          "phase": "before-card",
+          "cards": 17,
+          "png": "12d0d2712300cf238a3afffce356dc3686b90dd0834175bcb022f36416f40f45",
+          "observation": "f89474d0c65279a55f127b97228e2529a0d0d635da3d78de741d626b212fd923"
+        },
+        {
+          "phase": "after-card",
+          "cards": 16,
+          "png": "6e963d6e5181a65193f045ba4969f9cb81af6850460d46948c4485f03163c774",
+          "observation": "aeff0bd97b37c117a198e182bf66c63fc85bbb174c11d3a9b1b38120e341ad5a"
+        }
+      ],
+      "browserActionAndPlaybackSha256": "4890f3c9abed8bc6fc8ccd3149c6a0bcddb17f16594ed64b9e29f2b4760cc510"
+    }
+  ],
+  "runtimeJars": [
+    {
+      "name": "card-table-core.jar",
+      "sha256": "b61da382d7ec2e1612c62a197c4dc5a9208ba120dee1e9c024a8e8f7cb48a605",
+      "directSharedCache": false
+    },
+    {
+      "name": "card-table-web.jar",
+      "sha256": "6be346edf8fff15c5e3630b40e2af690cf4108c97d350d128d38a962c5a2853b",
+      "directSharedCache": false
+    },
+    {
+      "name": "json-20240205.jar",
+      "sha256": "e89df61466f0807f8a86db0e8805a837e59462c8ca47c67786e432133c490aca",
+      "directSharedCache": true
+    }
+  ],
+  "remaining": [
+    "Three-seat signed APK–Chrome comparison on the same Android device",
+    "Remaining compact and enlarged-text device checks"
+  ],
+  "retained": {
+    "relativeToQualificationTempRoot": "todo-followup2-web16-proof/run-01",
+    "harnessSha256": "166f545e1e4f42e2babcde85065934aadb227c9d23fce8407290efad36ceb8c3",
+    "seedHostSha256": "c3764ead41d542933a1c82d9b66d1fc6ad56d5cafc06f57b3044599d974bd895",
+    "resultSha256": "e1fed070c2e2792f96b864b5ed6ed8467a1e2d0c0c1f7f4bc204b669f1fb270e"
+  }
+}

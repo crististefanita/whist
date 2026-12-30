@@ -20,7 +20,7 @@ The table tracks remaining acceptance in score order. The iOS criteria are defer
 | ID | Priority | Score | Closure criterion |
 |---|---:|---:|---|
 | WEB-07 | P1 | 92 | Extend settings, Achievements, Play again and reopening checks to enlarged text in RO/EN on the same APK–Chrome device. [Register](ATF_Platform.md#qualification-on-the-same-device) |
-| WEB-16 | P1 | 90 | Complete the signed APK–Chrome compact comparison and the three-seat handoff. Verify the remaining reader dismissal, contrast and enlarged-text profile. [Register](ATF_Platform.md#web-16-responsive-game-surface-and-menu-typography) |
+| WEB-16 | P1 | 90 | Complete the signed APK–Chrome compact comparison, including the three-seat handoff. Verify the remaining reader dismissal, contrast and enlarged-text profile. [Register](ATF_Platform.md#web-16-responsive-game-surface-and-menu-typography) |
 | AND-03 | P1 | 89 | Qualify API 37 system navigation, resumption, enlarged text and memory on an identified device. [Register](ATF_Platform.md#native-acceptance-on-android-17) |
 | UI-01 | P1 | 86 | Check anchors, rounding and card readability on the remaining APK and Web layouts. [Register](ATF_Platform.md#shared-card-interface) |
 | AI-01 | P1 | 50 | Calibrate Hard on independently recorded play and qualify the remaining opponent policies. Confirm strategic strength on reserved independent deals with representative opponents. [Two-card Hard development evidence](../../artifacts/qualification/hard-two-card-calibration/README.md#hard-self-play) · [Register](ATF_Ai.md#levels-and-qualification-limits) |
