@@ -41,6 +41,22 @@ test('canonical release guides can be translated without retaining duplicate lan
   assert.equal(compareDocumentationEditions(en, ro).review.documents, 3);
 });
 
+test('a shared report indexes both languages and detects a changed copy', () => {
+  const en = english(), ro = romanian();
+  const original = 'artifacts/0.36.0/reports/README.md';
+  const companion = 'artifacts/0.36.0/reports/README.ro.md';
+  for (const edition of [en, ro]) {
+    edition.set(original, Buffer.from('# Qualification\n\n[Plan](plan.json)\n'));
+    edition.set(companion, Buffer.from('# Rapoarte\n\n## Rezultate\n\n[Extent](report.html)\n'));
+  }
+  const shared = compareDocumentationEditions(en, ro);
+  assert.deepEqual(shared.problems, []);
+  assert.equal(shared.review.documents, 4);
+
+  ro.set(companion, Buffer.from('# Rapoarte\n\n## Rezultate\n\n[Extent](different.html)\n'));
+  assert.ok(compareDocumentationEditions(en, ro).problems.includes('Missing counterpart: ' + companion));
+});
+
 test('rejects a missing translation, a changed link and a changed command', () => {
   const en = english(), ro = romanian();
   ro.delete('docs/rules.md');

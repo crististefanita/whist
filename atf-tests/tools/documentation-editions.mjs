@@ -27,7 +27,7 @@ const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 
 function git(project, args, input) {
   const run = spawnSync('git', ['-C', project, ...args], {
-    input, windowsHide: true, maxBuffer: 32 * 1024 * 1024, timeout: 30_000,
+    input, windowsHide: true, maxBuffer: 32 * 1024 * 1024,
     env: {...process.env, GIT_TERMINAL_PROMPT: '0'}
   });
   if (run.status !== 0) throw new Error('Cannot read documentation Git input: ' + args[0]);
@@ -137,12 +137,17 @@ function markdownContract(path, text) {
   return {structure, destinations};
 }
 
-function visibleEdition(files, language) {
+function visibleEdition(files, language, otherFiles) {
   const visible = new Map(files);
   for (const [path, bytes] of files) {
     if (!ARCHIVED.test(path) || !path.endsWith('.' + language + '.md')) continue;
     const original = path.replace(/\.(en|ro)\.md$/, '.md');
     if (!files.has(original)) throw new Error('No archived original for ' + path);
+    // Both branches can publish the same report index and its language companion.
+    const sharedCompanion = otherFiles.get(path);
+    const sharedOriginal = otherFiles.get(original);
+    if (original.endsWith('/reports/README.md') && sharedCompanion && sharedOriginal
+        && bytes.equals(sharedCompanion) && files.get(original).equals(sharedOriginal)) continue;
     visible.set(original, bytes);
     visible.delete(path);
   }
@@ -155,8 +160,8 @@ function inventoryHash(files) {
 }
 
 export function compareDocumentationEditions(englishFiles, romanianFiles) {
-  const english = visibleEdition(englishFiles, 'en');
-  const romanian = visibleEdition(romanianFiles, 'ro');
+  const english = visibleEdition(englishFiles, 'en', romanianFiles);
+  const romanian = visibleEdition(romanianFiles, 'ro', englishFiles);
   const problems = [];
   const orientation = (files, heading) => files.get('README.md')
     && new RegExp('^## ' + heading + '\\s*$', 'm').test(utf8.decode(files.get('README.md')));
