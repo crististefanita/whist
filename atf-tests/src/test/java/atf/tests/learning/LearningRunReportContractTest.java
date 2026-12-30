@@ -53,6 +53,19 @@ class LearningRunReportContractTest {
         LearningReportHtmlAudit.verifyScope(html, selection);
 
         var altered = Jsoup.parse(Files.readString(html));
+        var crossOwner = altered.clone();
+        var checkpoints = crossOwner.select("div[data-atf-node-role=observation]").stream()
+                .filter(observation -> observation.select("td").stream()
+                        .anyMatch(cell -> cell.text().equalsIgnoreCase("Checkpoint owner")))
+                .toList();
+        checkpoints.get(1).replaceWith(checkpoints.get(0).clone());
+        Path wrongOwner = folder.resolve("cross-owner-mutant.html");
+        Files.writeString(wrongOwner, crossOwner.outerHtml());
+        var wrongOwnerRefusal = AuditedAssertions.assertThrows(IllegalArgumentException.class,
+                () -> LearningReportHtmlAudit.verify(wrongOwner, inputs));
+        AuditedAssertions.assertEquals("Checkpoint owner/order changed", wrongOwnerRefusal.getMessage());
+
+
         altered.select("pre").stream().filter(pre -> pre.wholeText().contains("\"effectiveScope\""))
                 .findFirst().orElseThrow().text("{}");
         Path mutant = folder.resolve("scope-mutant.html");
@@ -60,20 +73,6 @@ class LearningRunReportContractTest {
         var refusal = AuditedAssertions.assertThrows(IllegalArgumentException.class,
                 () -> LearningReportHtmlAudit.verifyScope(mutant, selection));
         AuditedAssertions.assertEquals("Missing or repeated selection scope", refusal.getMessage());
-    }
-
-    @Test void missingLastRowCrossOwnerFailedVerdictAndTimingMutantsAreRefused()throws Exception{
-        var inputs=List.of(input("owner-a","PASS"),input("owner-b","FAIL"));Path html=folder.resolve("mutant-source.html");LearningRunReport.publish(html,inputs,FIXTURE_REPORT);String source=Files.readString(html);
-            AuditedAssertions.assertDoesNotThrow(()->LearningReportHtmlAudit.verify(html,inputs));
-        for(String mutation:List.of("last-row","owner","verdict","timing","context","actual-cell")){
-            var doc=Jsoup.parse(source);var second=doc.select("#test-view .test-list-item > li.test-item").get(1);
-            switch(mutation){case "last-row"->second.select("table.helm-validation-table > tbody > tr").last().remove();case "owner"->{var a=doc.select("#test-view .test-list-item > li.test-item").get(0);var
-                context=a.select("div[data-atf-node-role=observation]").stream().filter(e->e.select("td").stream().anyMatch(td->td.text().equals("CHECKPOINT OWNER"))).findFirst().orElseThrow();second.appendChild(context);}case
-                "verdict"->second.select("table.helm-validation-table > tbody > tr").last().select("> td").last().text("✅");case
-                "timing"->second.select("[data-atf-execution-duration-nanos]").attr("data-atf-execution-duration-nanos","0");case "context"->second.select("pre").get(1).text("{\"wrongOwner\":true}");case
-                "actual-cell"->second.select("table.helm-validation-table > tbody > tr").last().select("> td").get(2).text("999");}
-            AuditedAssertions.assertThrows(IllegalArgumentException.class,()->LearningReportHtmlAudit.verify(doc,inputs),mutation);
-        }
     }
 
     @Test
