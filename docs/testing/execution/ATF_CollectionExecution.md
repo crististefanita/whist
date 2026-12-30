@@ -35,18 +35,27 @@ The [Maven suite catalog](../../../config/atf-test-suites.json) binds each prima
 | Filesystem integration, real rendering, processes, publication or Android | Component | Keep observations that let a reader audit the exercised boundary. |
 
 - The [reporting gate](../../../atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java) runs 82 unit cases and records their JUnit identities in one component invocation.
-- The [HTML audit unit cases](../../../atf-tests/src/test/java/atf/tests/learning/LearningReportHtmlAuditUnitTest.java) verify a valid report and reject six distinct mutations to comparisons, ownership, context, verdict and timing. The [Reporting component](../../../atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractTest.java) still rejects a checkpoint moved between invocations in a real FULL report.
-- The [current Reporting comparison](../../../artifacts/qualification/reporting-learning-html-audit-unit-shift.json) passed 36/36 before and 35/35 after. The controlled replay retired the six-mutation component case and substituted the updated FULL witness and unit gate. Both HTML reports were restored offline byte for byte.
+- The [browser evidence unit tests](../../../atf-ui-browser/src/test/java/ro/cardtable/testing/browser/reporting/BrowserEvidenceShapeUnitTest.java) reject malformed image inventories. The [Reporting component](../../../atf-tests/src/test/java/atf/tests/reporting/browser/BrowserExtentPublicationComponentTest.java) uses real files to refuse missing PNGs, files outside the evidence directory and invalid PNGs before writing HTML.
+- The [current Reporting comparison](../../../artifacts/qualification/reporting-browser-capture-preflight-shift.json) passed 35/35 before and 34/34 after. The controlled replay kept the unchanged captures and replaced two publication-refusal invocations with one combined preflight. Both HTML reports were restored offline byte for byte.
 - Compare canonical HTML and execution receipts using the [retention contract](../../platform/ATF_ReleaseRetention.md). Keep admitted Android captures with their scenarios and compare synthetic report mutations exactly.
+
+| Extent output | Before (B) | After (B) |
+|---|---:|---:|
+| HTML | 3 272 876 | 3 257 422 |
+| Compact template | 22 964 | 22 760 |
+| Compact store | 2 553 246 | 2 551 372 |
+
+<details>
+<summary><strong>Focused Extent comparisons and earlier qualifications</strong></summary>
+
+- The [HTML audit unit cases](../../../atf-tests/src/test/java/atf/tests/learning/LearningReportHtmlAuditUnitTest.java) verify a valid report and reject six distinct mutations to comparisons, ownership, context, verdict and timing. The [Reporting component](../../../atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractTest.java) still rejects a checkpoint moved between invocations in a real FULL report.
+- The [Learning HTML audit comparison](../../../artifacts/qualification/reporting-learning-html-audit-unit-shift.json) passed 36/36 before and 35/35 after. The controlled replay retired the six-mutation component case and substituted the updated FULL witness and unit gate. Both HTML reports were restored offline byte for byte.
 
 | Extent output | Before (B) | After (B) |
 |---|---:|---:|
 | HTML | 3 287 749 | 3 273 091 |
 | Compact template | 23 368 | 22 245 |
 | Compact store | 2 553 999 | 2 552 539 |
-
-<details>
-<summary><strong>Focused Extent comparisons and earlier qualifications</strong></summary>
 
 - The [unit policy](../../../atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionPolicyUnitTest.java) checks complete failed checkpoint selection in AUTO, SUMMARY and FULL. The [Reporting component](../../../atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractTest.java) verifies the chunked checkpoint, its complete mismatch and refusal after a fragment is removed.
 - The [Learning checkpoint comparison](../../../artifacts/qualification/reporting-learning-checkpoint-unit-shift.json) passed 38/38 before and 36/36 after. The controlled replay kept the unchanged captures, used one AUTO report in place of three invocations and updated the unit-gate evidence. Both HTML reports were restored offline byte for byte.
@@ -67,7 +76,7 @@ The [Maven suite catalog](../../../config/atf-test-suites.json) binds each prima
 - The [Web continuity comparison](../../../artifacts/qualification/reporting-web-continuity-unit-owner.json) passed 41/41 on the reference and 40/40 after the move. With the same captures and only the duplicate invocation omitted, Extent measured 3 379 451 → 3 350 759 bytes and the compact store 2 567 578 → 2 560 473 bytes. Each store restored its original HTML byte for byte.
 
 - The [Web flow budget](../../../artifacts/qualification/reporting-browser-budget-unit-shift.json) has seven unit cases. The publisher component checks the report with four PNG captures and rejects an understated budget before writing HTML.
-- [Web evidence shape](../../../artifacts/qualification/reporting-browser-evidence-shape-unit-shift.json) has four unit cases. The publisher component still refuses external or invalid PNGs and a malformed inventory before writing HTML. The historical reporting reference passed 47/47.
+- The [Web evidence shape comparison](../../../artifacts/qualification/reporting-browser-evidence-shape-unit-shift.json) retained four unit cases. In that run, the component also rejected external or invalid PNGs and a malformed inventory before writing HTML. The historical reference passed 47/47.
 - [Web step evidence](../../../artifacts/qualification/reporting-browser-step-unit-shift.json) moves eight input checks to unit tests. The publisher component still verifies ordered states, original PNGs and refusal before writing HTML. The full reporting comparison ran 43 then 42 cases. Extent measured 3 425 749 → 3 408 555 bytes and the compact one-report store 2 583 996 → 2 582 645 bytes. Both stores restore their originals byte for byte.
 - [Android phase replay](../../../artifacts/qualification/reporting-phase-replay-unit-shift.json) tests the codec against missing timing fields and mismatched flow, phase or ordinal. Extent and fallback replay the original intervals. Extent also exercises refusal of timing assigned to another phase. Across the full 42→41 reporting comparison, Extent measured 3 392 909 → 3 380 118 bytes.
 - The [Comparison values qualification](../../../artifacts/qualification/reporting-comparison-values-unit-shift.json) passed 49/49 on the reference and 48/48 after the move. Unit tests check type classification and lossless decoding. Component tests retain the published comparison for inline JSON, bounded typed JSON and complete long text.

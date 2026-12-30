@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "kind": "WHIST_BROWSER_CAPTURE_PREFLIGHT_SHIFT",
+  "status": "PASS",
+  "scope": "Same Extent renderer, provenance and unaffected captures; the candidate replay applies only the declared retirements, additions and capture replacements.",
+  "measurement": {
+    "baselineCaptureSource": "ff7f00c6598609c0fe5bedcdf27c8c2fc7ed6b03",
+    "candidateReceiptSource": "7bbc9aac3266ef8370db0d58b8ce028c05a5ab62",
+    "sameUnaffectedCaptures": true,
+    "replacedCaptures": [],
+    "recoveryLineageExcludedFromBoth": true,
+    "controlSha256": "481ba55063505869ddbce9a3a3c55807d1d41f95e317a8c2f0665ff452359a55"
+  },
+  "comparison": {
+    "releaseFingerprint": "a4fc1b3425431a4d90752fc6c93ffc42bf02bfce14ac0d55edd21703bd5e0c65",
+    "launchContractSha256": "15473033f143280eba1add9400e1f58ad096a677df0e567453951ee89857cc7e",
+    "warmCompilerSha256": "eb502aa610719ba189bcde6fde4d4a4c73cf6e5d607ad3f9c7108da45bd7448d",
+    "before": {
+      "source": "ff7f00c6598609c0fe5bedcdf27c8c2fc7ed6b03",
+      "componentsPassed": 35,
+      "nestedUnitsPassed": 82,
+      "nativeCanonicalBytes": 3273062,
+      "nativeCanonicalSha256": "05d03d6b73ddab1f4f9e3972dcb6f3fff9b2119e67d131ce90d032d9ef7e92c2",
+      "recovery": null,
+      "executionSha256": "f9bc9e1ec7ab12b1481a51f86491428e80784743287688cc682ef90a60d47b5e",
+      "nativeReceiptSha256": "a4ca21c842ca332c36c53432a9750ee12f85c2b0366758959f01758617810333",
+      "provenanceSha256": "e0a045b94b0b73764643ffb74184404f54a1731122ea58793bca138977af7074",
+      "nestedCaptureSha256": "10ac6760da1cfc116a4463e31fe040c30b3279b66ce43540b4e8fc26ecd58baa",
+      "nestedCountCorrection": null,
+      "canonicalBytes": 3272876,
+      "canonicalSha256": "c6f3d47418c0ddf1d6c7994f03c5dafd5760abb9ade77eabbf18cbe8bd1fd928",
+      "templateBytes": 22964,
+      "reportStorageBytes": 2553246,
+      "uniqueBodies": 164,
+      "restoredSha256": "c6f3d47418c0ddf1d6c7994f03c5dafd5760abb9ade77eabbf18cbe8bd1fd928",
+      "storedParts": {
+        "template": {
+          "bytes": 22964,
+          "sha256": "3161bb4ab4d5dfc732af8e9a53faa1e874cba765fc33b83f94c1ac5f3e8f6a55"
+        },
+        "pool": {
+          "bytes": 2493331,
+          "sha256": "328391b21ef76aa60622b48a7486c3c61b2f4856aed71df3ab36894431604c29"
+        },
+        "index": {
+          "bytes": 36508,
+          "sha256": "2537c94e3b2e7482e75ddb934f34e6864780bcdd988ad5f55aef6ace35fa4d7b"
+        },
+        "bootstrap": {
+          "bytes": 443,
+          "sha256": "30ec5587409b08fd6e56225567b556cbf399428223958caf4459d5bd9d7b952d"
+        }
+      }
+    },
+    "after": {
+      "source": "7bbc9aac3266ef8370db0d58b8ce028c05a5ab62",
+      "componentsPassed": 34,
+      "nestedUnitsPassed": 82,
+      "nativeCanonicalBytes": 3258670,
+      "nativeCanonicalSha256": "79070a913c1913a1cd5e1ea9c0b8e307ca0088754d3a4102f7b0df8ce2ccc0c3",
+      "recovery": null,
+      "executionSha256": "c878406343a61997a468581c12cb7f4c071e112e9db923693fb71b01e01bf181",
+      "nativeReceiptSha256": "a86707f74e779afa907cbce21e8f221ba0fd6c1d61a509ece37d50dd32d94faf",
+      "provenanceSha256": "bd3f58e214f9220fd70f44b760b1f5026909fa20a8387ab9cde849d4ab41aeeb",
+      "nestedCaptureSha256": "ede137ea2c5f2aa59f1086ce86efd190c495ca2ae355c4c8b7137db9a8230640",
+      "nestedCountCorrection": null,
+      "canonicalBytes": 3257422,
+      "canonicalSha256": "e38feb57e5e545dc57f9e62c59b0448c07c89425a8e754d96089b0497e596c78",
+      "templateBytes": 22760,
+      "reportStorageBytes": 2551372,
+      "uniqueBodies": 160,
+      "restoredSha256": "e38feb57e5e545dc57f9e62c59b0448c07c89425a8e754d96089b0497e596c78",
+      "storedParts": {
+        "template": {
+          "bytes": 22760,
+          "sha256": "68cce4a22aaf73c1f457ad1f40f4ff4d3812dcdd1850f3696f7e3a953177bc0b"
+        },
+        "pool": {
+          "bytes": 2492526,
+          "sha256": "8084d6b1c4a58922011c378125f224d882bd75c8349d738f0763a2df0915311d"
+        },
+        "index": {
+          "bytes": 35643,
+          "sha256": "1e8aec3e26dc8841119fca053880316dd45a30155e31a60cf54186e1da3a0f1b"
+        },
+        "bootstrap": {
+          "bytes": 443,
+          "sha256": "30ec5587409b08fd6e56225567b556cbf399428223958caf4459d5bd9d7b952d"
+        }
+      }
+    },
+    "removedCaptures": [
+      {
+        "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfReportingComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.reporting.browser.BrowserExtentPublicationComponentTest]/[method:externalCaptureAndInvalidPngCannotBePublished(atf.android.evidence.component.ComponentInputs)]",
+        "bytes": 2821,
+        "sha256": "19c6795db2d25c18ce71f2fb835d1647ca8d64280a92347c21589ac6c7f42773"
+      },
+      {
+        "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfReportingComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.reporting.browser.BrowserExtentPublicationComponentTest]/[method:missingCaptureIsRejectedBeforeReportCreation(atf.android.evidence.component.ComponentInputs)]",
+        "bytes": 1698,
+        "sha256": "422123a17d2afcc8ca11a3e420caeb4a7339228213fb80bd52325b588c4a6a94"
+      }
+    ],
+    "addedCaptures": [
+      {
+        "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfReportingComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.reporting.browser.BrowserExtentPublicationComponentTest]/[method:capturePreflightRejectsMissingExternalAndInvalidImages(atf.android.evidence.component.ComponentInputs)]",
+        "bytes": 3283,
+        "sha256": "506844726b358d5cb4f4a9a8c812452117cce79c6379701a3338b473b041aa82"
+      }
+    ],
+    "addedUnitInvocations": [],
+    "canonical": {
+      "savedBytes": 15454,
+      "percent": 0.472
+    },
+    "template": {
+      "savedBytes": 204,
+      "percent": 0.888
+    },
+    "store": {
+      "savedBytes": 1874,
+      "percent": 0.073
+    }
+  },
+  "focused": {
+    "baseline": "ff7f00c6598609c0fe5bedcdf27c8c2fc7ed6b03",
+    "sourceCommit": "7bbc9aac3266ef8370db0d58b8ce028c05a5ab62",
+    "unitPassed": 2,
+    "componentPassed": 5,
+    "nestedUnitsPassed": 82,
+    "jarCacheCount": 30,
+    "primaryUnitDiscovery": true,
+    "nestedUnitIdentitiesUnchanged": true,
+    "browserComponentPopulation": 4,
+    "renderedBrowserReports": 3,
+    "filesystemRefusals": 3,
+    "malformedInventoryDiagnostic": "Captured images must be an array",
+    "retainedFilesystemRefusals": [
+      "NoSuchFileException: last.png",
+      "Image escaped evidence root",
+      "Invalid PNG: first.png"
+    ],
+    "receiptSha256": "d9d9db23d8274485092ba272c4dea3a882e31c68b0ca0077c51130891bc21d30"
+  }
+}
