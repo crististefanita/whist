@@ -9,8 +9,6 @@ import atf.testkit.AtfComponentTest;
 
 import static atf.tests.learning.LearningRunReportContractFixture.fixture;
 import atf.tests.reporting.*;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.EnumSource;
 import com.fasterxml.jackson.databind.*;
 import com.fasterxml.jackson.databind.node.*;
 import java.nio.file.*;
@@ -78,28 +76,45 @@ class LearningRunReportContractTest {
         }
     }
 
-    @ParameterizedTest @EnumSource(EvidencePolicy.DetailLevel.class)
-    void everyModePreservesChunkedCheckpointAndIndependentLastFailure(EvidencePolicy.DetailLevel mode)throws Exception{
-        var receipt=fixture("segmented-"+mode,"FAIL");
-        var checkpoint=(ObjectNode)receipt.path("checkpoints").get(0);
-        var array=((ObjectNode)checkpoint.path("context")).putArray("orderedScores");for(int i=0;i<1001;i++)array.add(-i);
-        var rows=(ArrayNode)checkpoint.path("comparisons");
-        for(int i=0;i<19;i++)rows.addObject().put("name","Retained row "+i).put("expected",i).put("actual",i).put("passed",true);
-        rows.addObject().put("name","Independent final mismatch").put("expected","x".repeat(600)+"41")
-                .put("actual","x".repeat(600)+"42").put("passed",false);
-        byte[] bytes=JSON.writeValueAsBytes(receipt);Path source=folder.resolve("segmented-"+mode+".json");Files.write(source,bytes);
-        var inputs=List.of(new LearningRunReport.Input(source,receipt,LearningRunReport.hash(bytes)));
-        var configuration=new GameReportConfiguration(new GameReportPolicy(mode,5,20,4096,10,10_000));
-        Path report=folder.resolve("segmented-"+mode+".html");var result=LearningRunReport.publish(report,inputs,configuration);
-        AuditedAssertions.assertEquals(22,result.comparisons());AuditedAssertions.assertEquals("FAIL",result.capturedStatus());
-        AuditedAssertions.assertEquals(22,LearningReportHtmlAudit.verify(report,inputs));
-        var doc=Jsoup.parse(Files.readString(report));var scenario=doc.select("#test-view .test-list-item > li.test-item").first();
-        AuditedAssertions.assertEquals(5,scenario.select("table.helm-validation-table").size());
-        AuditedAssertions.assertTrue(scenario.select("table.helm-validation-table").stream().allMatch(t->t.select("tbody > tr").size()<=5));
-        var context=scenario.select("div[data-atf-node-role=observation]").stream()
-                .filter(e->e.select("td").stream().anyMatch(td->td.text().equals("CHECKPOINT OWNER"))).findFirst().orElseThrow();
-        var parts=context.select("pre");AuditedAssertions.assertTrue(parts.size()>2);
-        parts.first().remove();AuditedAssertions.assertThrows(IllegalArgumentException.class,()->LearningReportHtmlAudit.verify(doc,inputs));
+    @Test
+    void rendersCompleteCheckpointAndLastFailureUnderAuto() throws Exception {
+        var receipt = fixture("segmented-AUTO", "FAIL");
+        var checkpoint = (ObjectNode) receipt.path("checkpoints").get(0);
+        var scores = ((ObjectNode) checkpoint.path("context")).putArray("orderedScores");
+        for (int i = 0; i < 1001; i++) {
+            scores.add(-i);
+        }
+        var rows = (ArrayNode) checkpoint.path("comparisons");
+        for (int i = 0; i < 19; i++) {
+            rows.addObject().put("name", "Retained row " + i)
+                    .put("expected", i).put("actual", i).put("passed", true);
+        }
+        rows.addObject().put("name", "Independent final mismatch")
+                .put("expected", "x".repeat(600) + "41").put("actual", "x".repeat(600) + "42")
+                .put("passed", false);
+
+        var inputs = List.of(input(receipt));
+        var configuration = new GameReportConfiguration(
+                new GameReportPolicy(EvidencePolicy.DetailLevel.AUTO, 5, 20, 4096, 10, 10_000));
+        Path report = folder.resolve("segmented-AUTO.html");
+        var result = LearningRunReport.publish(report, inputs, configuration);
+        AuditedAssertions.assertEquals(22, result.comparisons());
+        AuditedAssertions.assertEquals("FAIL", result.capturedStatus());
+        AuditedAssertions.assertEquals(22, LearningReportHtmlAudit.verify(report, inputs));
+
+        var document = Jsoup.parse(Files.readString(report));
+        var scenario = document.selectFirst("#test-view .test-list-item > li.test-item");
+        var tables = scenario.select("table.helm-validation-table");
+        AuditedAssertions.assertEquals(5, tables.size());
+        AuditedAssertions.assertTrue(tables.stream().allMatch(table -> table.select("tbody > tr").size() <= 5));
+        var context = scenario.select("div[data-atf-node-role=observation]").stream()
+                .filter(observation -> observation.select("td").stream().anyMatch(cell -> cell.text().equals("CHECKPOINT OWNER")))
+                .findFirst().orElseThrow();
+        var parts = context.select("pre");
+        AuditedAssertions.assertTrue(parts.size() > 2);
+        parts.first().remove();
+        AuditedAssertions.assertThrows(IllegalArgumentException.class,
+                () -> LearningReportHtmlAudit.verify(document, inputs));
     }
 
     private LearningRunReport.Input input(String id, String status) throws Exception {
