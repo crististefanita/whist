@@ -8,6 +8,9 @@ import java.net.URLClassLoader;
 import java.nio.file.Files;
 import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
@@ -61,23 +64,6 @@ public class BrowserExtentPublicationComponentTest {
         assertEquals(0, doc.select("img[src]:not([src^=data:]), a[data-img]:not([data-img^=data:])").size(), "Captures need no external files");
     }
 
-    @Test void pairedSanityPublishesEverySemanticRoleAndItsOwnFourImages(ComponentInputs inputs) throws Exception {
-        var test = BrowserReportFixture.sanity(root);
-        inputs.add("Synthetic paired scenario", test.get("observed").toString());
-        BrowserReportFixture.publish(publisher, root);
-        var flow = scenario(Jsoup.parse(Files.readString(root.resolve("report.html"))), "Observed four-player flow");
-        for (var step : test.get("steps")) assertTrue(flow.text().contains(step.get("id").asText()), "Every role retains an ordered assertion owner");
-        assertEquals(4, flow.select("a[data-atf-screenshot-ref]").size(), "Only the four planned checkpoints carry images");
-
-        Path refused = root.resolve("understated-capture-count");
-        var invalid = BrowserReportFixture.sanity(refused);
-        invalid.withObject("/observed/flowBudget").put("normalCaptures", 1);
-        BrowserReportFixture.writeSteps(refused, invalid);
-        var failure = assertThrows(IllegalArgumentException.class, () -> BrowserReportFixture.publish(publisher, refused));
-        assertEquals("E2E_CAPTURE_BUDGET", failure.getMessage());
-        assertFalse(Files.exists(refused.resolve("report.html")), "An understated capture count cannot leave a report");
-    }
-
     @Test void capturePreflightRejectsMissingExternalAndInvalidImages(ComponentInputs inputs) throws Exception {
         inputs.add("Negative controls",
                 "A missing late capture, an existing PNG outside the evidence directory, and invalid local PNG bytes.");
@@ -106,44 +92,103 @@ public class BrowserExtentPublicationComponentTest {
     }
 
     @Test void orderedStepsKeepEachActionBeforeAfterAndAssertionsInTheirOriginalOwner(ComponentInputs inputs) throws Exception {
-        BrowserReportFixture.steps(root);
-        inputs.add("Ordered flow fixture", "Two recorded deposits, a real driver-action label and an observation label, distinct before/after values, assertions and images.");
+        var ordered = BrowserReportFixture.steps(root);
+        var paired = BrowserReportFixture.sanity(root, ordered);
+        BrowserReportFixture.writeSteps(root, ordered, paired);
+        inputs.add("Ordered flow fixture", "Two deposits with distinct actions, observations, assertions and original frames.");
+        inputs.add("Synthetic paired scenario", paired.get("observed").toString());
         BrowserReportFixture.publish(publisher, root);
-        Document doc = Jsoup.parse(Files.readString(root.resolve("report.html")));
-        Element flow = scenario(doc, "Observed four-player flow");
-        String text = flow.text();
-        assertTrue(text.indexOf("Human deposits A♠") < text.indexOf("AI deposits K♥"), "Canonical steps retain their execution order");
-        for (int i = 0; i < 2; i++) {
-            assertTrue(text.contains("BEFORE_DEPOSIT_" + i) && text.contains("AFTER_DEPOSIT_" + i), "Each step retains both original states");
-            assertTrue(text.contains("FRAME_ASSERTION_" + i), "Evaluated assertion rows are present, not only an aggregate PASS");
-            assertTrue(text.contains("DEPOSIT_CAPTURE_" + i), "Each capture belongs to its producing step");
-        }
-        assertTrue(text.contains("Click the legal A♠") && text.contains("Observe the AI deposit"), "Observing an AI action cannot be relabelled as a driver click");
-        String flowHtml = flow.outerHtml();
-        int firstStep = flowHtml.indexOf("Human deposits A♠"), secondStep = flowHtml.indexOf("AI deposits K♥");
-        int firstImage = flowHtml.indexOf("DEPOSIT_CAPTURE_0"), secondImage = flowHtml.indexOf("DEPOSIT_CAPTURE_1");
-        assertTrue(firstImage > firstStep && firstImage < secondStep && secondImage > secondStep, "Step images remain between their original action and the next action");
-        // Reporting may intern identical PNG bytes; the owner keeps its ordered reference.
-        var links = flow.select("a[data-atf-screenshot-ref]");
-        assertEquals(2, links.size(), "Both steps retain their own image reference");
-        for (int i = 0; i < 2; i++) {
-            String ref = links.get(i).attr("data-atf-screenshot-ref");
-            Element image = doc.getElementById("atf-screenshot-" + ref);
-            assertNotNull(image, "The step reference resolves inside the same HTML");
-            assertTrue(image.attr("href").endsWith(BrowserReportFixture.payload(root.resolve(i == 0 ? "first.png" : "second.png"))), "The referenced bytes belong to the original step");
-        }
-        assertFalse(text.contains("Recorded comparisons"), "Stepped flows do not add a synthetic aggregate assertion");
-        assertFalse(doc.selectFirst("#dashboard-view").text().contains("FRAME_ASSERTION"), "Overview remains standard");
 
-        Path refused = root.resolve("passing-case-with-failed-step");
-        var invalid = BrowserReportFixture.steps(refused);
-        var failedStep = (ObjectNode) invalid.withArray("steps").get(0);
+        Document report = Jsoup.parse(Files.readString(root.resolve("report.html")));
+        var orderedFlow = scenario(report, ordered.path("name").asText());
+        var pairedFlow = scenario(report, paired.path("name").asText());
+        assertFalse(orderedFlow.text().contains(paired.path("steps").get(0).path("id").asText()),
+                "Planned sanity roles cannot appear under the ordered-flow owner");
+        assertFalse(pairedFlow.text().contains("Human deposits A♠") || pairedFlow.text().contains("AI deposits K♥"),
+                "Ordered deposits cannot appear under the paired-flow owner");
+
+        verifyOrderedFlow(report, orderedFlow, ordered.path("name").asText());
+        var plannedRoles = new ArrayList<String>();
+        var pairedImages = new ArrayList<Path>();
+        for (var step : paired.path("steps")) {
+            plannedRoles.add(step.path("id").asText());
+            for (var image : step.path("images")) {
+                pairedImages.add(root.resolve(image.path("file").asText()));
+            }
+        }
+        assertEquals(plannedRoles, orderedMarkers(pairedFlow.text(), plannedRoles),
+                "Planned roles retain their order under the paired scenario");
+        assertEquals(4, pairedImages.size(), "The plan keeps its four capture roles");
+        assertOriginalImageReferences(report, pairedFlow, paired.path("name").asText(), pairedImages);
+        assertFalse(report.selectFirst("#dashboard-view").text().contains("FRAME_ASSERTION"), "Overview remains standard");
+
+        Path understated = root.resolve("understated-capture-count");
+        var badBudget = BrowserReportFixture.sanity(understated, BrowserReportFixture.steps(understated));
+        badBudget.withObject("/observed/flowBudget").put("normalCaptures", 1);
+        BrowserReportFixture.writeSteps(understated, badBudget);
+        assertRefusesBeforeHtml(understated, "E2E_CAPTURE_BUDGET");
+
+        Path contradictory = root.resolve("passing-case-with-failed-step");
+        var badVerdict = BrowserReportFixture.steps(contradictory);
+        var failedStep = (ObjectNode) badVerdict.withArray("steps").get(0);
         ((ObjectNode) failedStep.withArray("assertions").get(0)).put("passed", false);
         failedStep.put("status", "FAIL");
-        BrowserReportFixture.writeSteps(refused, invalid);
-        var failure = assertThrows(IllegalArgumentException.class, () -> BrowserReportFixture.publish(publisher, refused));
-        assertEquals("Passing case contains a failed step", failure.getMessage());
-        assertFalse(Files.exists(refused.resolve("report.html")), "Contradictory step evidence cannot leave partial HTML");
+        BrowserReportFixture.writeSteps(contradictory, badVerdict);
+        assertRefusesBeforeHtml(contradictory, "Passing case contains a failed step");
+    }
+
+    private void verifyOrderedFlow(Document report, Element flow, String owner) throws Exception {
+        String text = flow.text();
+        var markers = new ArrayList<>(List.of("Human deposits A♠", "AI deposits K♥",
+                "Click the legal A♠", "Observe the AI deposit"));
+        for (int i = 0; i < 2; i++) {
+            markers.addAll(List.of("BEFORE_DEPOSIT_" + i, "AFTER_DEPOSIT_" + i,
+                    "FRAME_ASSERTION_" + i, "DEPOSIT_CAPTURE_" + i));
+        }
+        assertEquals(markers, markers.stream().filter(text::contains).toList(),
+                "The ordered scenario retains its actions, observations, states, assertions and captures");
+
+        var sequence = List.of("Human deposits A♠", "DEPOSIT_CAPTURE_0", "AI deposits K♥", "DEPOSIT_CAPTURE_1");
+        assertEquals(sequence, orderedMarkers(flow.outerHtml(), sequence),
+                "The original captures remain between their own step and the next step");
+        assertOriginalImageReferences(report, flow, owner, List.of(root.resolve("first.png"), root.resolve("second.png")));
+        assertFalse(text.contains("Recorded comparisons"), "Stepped flows do not add a synthetic aggregate assertion");
+    }
+
+    private static List<String> orderedMarkers(String text, List<String> expected) {
+        return expected.stream().filter(text::contains)
+                .sorted(Comparator.comparingInt(text::indexOf)).toList();
+    }
+
+    private static void assertOriginalImageReferences(Document report, Element flow, String owner, List<Path> originals)
+            throws Exception {
+        var expectedNames = originals.stream().map(path -> path.getFileName().toString()).toList();
+        var actualNames = new ArrayList<String>();
+        var links = flow.select("a[data-atf-screenshot-ref]");
+        for (int i = 0; i < links.size(); i++) {
+            if (i >= originals.size()) {
+                actualNames.add("Unexpected reference #" + (i + 1));
+                continue;
+            }
+
+            String name = expectedNames.get(i);
+            String ref = links.get(i).attr("data-atf-screenshot-ref");
+            var image = report.getElementById("atf-screenshot-" + ref);
+            if (image == null) {
+                actualNames.add("Unresolved: " + name);
+                continue;
+            }
+
+            String expected = "data:image/png;base64," + BrowserReportFixture.payload(originals.get(i));
+            actualNames.add(expected.equals(image.attr("href")) ? name : "Different PNG bytes: " + name);
+        }
+        assertEquals(expectedNames, actualNames, "Original PNG references in order for " + owner);
+    }
+
+    private static void assertRefusesBeforeHtml(Path input, String diagnosis) {
+        var refusal = assertThrows(IllegalArgumentException.class, () -> BrowserReportFixture.publish(publisher, input));
+        assertEquals(diagnosis, refusal.getMessage());
+        assertFalse(Files.exists(input.resolve("report.html")), "Refused evidence cannot leave partial HTML");
     }
 
     private static Element scenario(Document doc, String title) {

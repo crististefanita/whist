@@ -2,6 +2,7 @@ package atf.tests.reporting.browser;
 
 import atf.tests.governance.support.GovernanceProject;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayOutputStream;
 import java.lang.reflect.InvocationTargetException;
@@ -86,7 +87,7 @@ final class BrowserReportFixture {
         json.writeValue(root.resolve("browser-checks.json").toFile(), cases);
     }
 
-    static com.fasterxml.jackson.databind.node.ObjectNode steps(Path root) throws Exception {
+    static ObjectNode steps(Path root) throws Exception {
         write(root);
         var json = new ObjectMapper();
         var test = json.createObjectNode().put("id", "ORDERED-FLOW").put("name", "Observed four-player flow").put("status", "PASS");
@@ -102,19 +103,20 @@ final class BrowserReportFixture {
             step.putArray("assertions").addObject().put("name", "FRAME_ASSERTION_" + i).put("expected", "< 0.02 CSS px").put("observed", 0).put("passed", true);
             step.putArray("images").addObject().put("file", i == 0 ? "first.png" : "second.png").put("title", "DEPOSIT_CAPTURE_" + i);
         }
-        json.writeValue(root.resolve("browser-ui-checks.json").toFile(), java.util.List.of(test));
         return test;
     }
 
-    static void writeSteps(Path root, com.fasterxml.jackson.databind.node.ObjectNode test) throws Exception {
-        new ObjectMapper().writeValue(root.resolve("browser-ui-checks.json").toFile(), java.util.List.of(test));
+    static void writeSteps(Path root, ObjectNode... cases) throws Exception {
+        new ObjectMapper().writeValue(root.resolve("browser-ui-checks.json").toFile(), List.of(cases));
     }
 
-    static com.fasterxml.jackson.databind.node.ObjectNode sanity(Path root) throws Exception {
-        var test = steps(root); var json = new ObjectMapper();
+    static ObjectNode sanity(Path root, ObjectNode ordered) throws Exception {
+        var test = ordered.deepCopy();
+        var json = new ObjectMapper();
         var template = test.withArray("steps").get(0).deepCopy();
         var plan = atf.android.evidence.flow.UiSanityPlan.load(GovernanceProject.locateProjectRoot().resolve("config/table-sanity-plan.json"));
-        test.put("id", "MATCH-ANCHORS-fixture"); var rows = test.putArray("steps");
+        test.put("id", "MATCH-ANCHORS-fixture").put("name", "Planned two-hand sanity");
+        var rows = test.putArray("steps");
         var observed = test.putObject("observed");
         observed.putObject("profile").set("deals", json.valueToTree(plan.deals()));
         var rounds = observed.putArray("rounds");
@@ -131,7 +133,7 @@ final class BrowserReportFixture {
             } else frame.putNull("capture");
             rows.add(row);
         }
-        writeSteps(root, test); return test;
+        return test;
     }
 
     static String payload(Path image) throws Exception { return Base64.getEncoder().encodeToString(Files.readAllBytes(image)); }
