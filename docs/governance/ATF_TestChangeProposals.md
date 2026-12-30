@@ -4184,3 +4184,49 @@ testChanges:
       - atf-tests/src/test/java/atf/tests/contracts/AndroidPhaseTraceReplayContractTest.java
       - config/atf-component-reader-seals.json
 ```
+
+## Web continuity unit ownership
+
+```yaml
+testChanges:
+  - id: WHIST-CONTINUITY-UNIT-OWNER-REMOVE-EN
+    status: ACTIVE
+    base: dbdaef445974ee3aa7377636a92907b3fa788d89
+    expires: 2027-01-31
+    reason: Retire the duplicate Reporting wrapper. The Web owner runs all five controlled continuity cases directly.
+    allowDelete: true
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfReportingComponentSuite,WhistSurfaceAdapterComponentTest -Dsurefire.failIfNoSpecifiedTests=false test && node --test atf-ui-browser/tests/table-continuity.test.mjs'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/browser/WebTableContinuityComponentTest.java
+  - id: WHIST-CONTINUITY-UNIT-OWNER-CATALOG-EN
+    status: ACTIVE
+    base: dbdaef445974ee3aa7377636a92907b3fa788d89
+    expires: 2027-01-31
+    reason: Refresh the Reporting selection and reader seals for the retired wrapper.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfReportingComponentSuite,WhistSurfaceAdapterComponentTest -Dsurefire.failIfNoSpecifiedTests=false test && node --test atf-ui-browser/tests/table-continuity.test.mjs'
+    paths:
+      - atf-tests/src/test/java/atf/tests/suites/components/AtfReportingComponentSuite.java
+      - config/atf-component-collections.json
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+  - id: WHIST-CONTINUITY-UNIT-OWNER-REMOVE-RO
+    status: ACTIVE
+    base: 511db1f6c4fa6861525d8579283239030105a15e
+    expires: 2027-01-31
+    reason: Retire the duplicate Reporting wrapper. The Web owner runs all five controlled continuity cases directly.
+    allowDelete: true
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfReportingComponentSuite,WhistSurfaceAdapterComponentTest -Dsurefire.failIfNoSpecifiedTests=false test && node --test atf-ui-browser/tests/table-continuity.test.mjs'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/browser/WebTableContinuityComponentTest.java
+  - id: WHIST-CONTINUITY-UNIT-OWNER-CATALOG-RO
+    status: ACTIVE
+    base: 511db1f6c4fa6861525d8579283239030105a15e
+    expires: 2027-01-31
+    reason: Refresh the Reporting selection and reader seals for the retired wrapper.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfReportingComponentSuite,WhistSurfaceAdapterComponentTest -Dsurefire.failIfNoSpecifiedTests=false test && node --test atf-ui-browser/tests/table-continuity.test.mjs'
+    paths:
+      - atf-tests/src/test/java/atf/tests/suites/components/AtfReportingComponentSuite.java
+      - config/atf-component-collections.json
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+```
