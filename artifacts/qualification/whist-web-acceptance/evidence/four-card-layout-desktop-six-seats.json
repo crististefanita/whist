@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "9afb5a9afa43c6d0aeeb5de9a9b7424c39615327",
+  "status": "PASS_SCOPED",
+  "criterion": "UI-01 / UIX01–UIX02 four-card geometry at six seats in desktop Edge",
+  "profile": {
+    "launcher": "atf-ui-browser/Start-WhistBrowser.ps1",
+    "browser": "Edg/159.0.4402.78",
+    "java": "openjdk version \"21.0.12.1\" 2026-08-18 LTS",
+    "viewport": {
+      "width": 1920,
+      "height": 1080,
+      "deviceScaleFactor": 1,
+      "mobile": false
+    },
+    "browserZoomPercent": 100,
+    "rootTextScalePercent": 100,
+    "mode": "ROMANIAN_WHIST",
+    "difficulty": "NORMAL",
+    "seats": 6,
+    "hand": 9,
+    "cards": 4,
+    "toleranceCssPx": 1
+  },
+  "comparisons": [
+    "Rendered seat rectangles and private-card fan offsets versus the shared layout response",
+    "Seat rectangles across bidding and play in the same hand",
+    "Logical face width equals the shared five-sevenths rounded height, with both index bounds inside each card"
+  ],
+  "runtimeJars": [
+    {
+      "name": "card-table-core.jar",
+      "sha256": "b61da382d7ec2e1612c62a197c4dc5a9208ba120dee1e9c024a8e8f7cb48a605",
+      "source": "launcher build output"
+    },
+    {
+      "name": "card-table-web.jar",
+      "sha256": "6be346edf8fff15c5e3630b40e2af690cf4108c97d350d128d38a962c5a2853b",
+      "source": "launcher build output"
+    },
+    {
+      "name": "json-20240205.jar",
+      "sha256": "e89df61466f0807f8a86db0e8805a837e59462c8ca47c67786e432133c490aca",
+      "source": "direct shared Maven cache"
+    }
+  ],
+  "locales": [
+    {
+      "language": "en",
+      "displayedProgress": "Hand 9 / 30",
+      "maxSeatDriftCssPx": 0,
+      "checkpoints": [
+        {
+          "phase": "bidding",
+          "seats": 6,
+          "privateCards": 4,
+          "enclosedIndexBounds": 8,
+          "logicalViewportHeight": 626,
+          "seatMaxCssPx": 0.67517,
+          "fanMaxCssPx": 0.00004,
+          "cardWidthRoundingMaxLogicalPx": 0,
+          "png": {
+            "file": "en-bidding.png",
+            "bytes": 107937,
+            "sha256": "8f1dbc6901aeb9e85747678f88e65cab4edb550596668572dfd5ec8441149089"
+          },
+          "capture": {
+            "file": "en-bidding.json",
+            "bytes": 7974,
+            "sha256": "d4f4d33823fbacafba0a27b1b336f16c60946a07684a3f3dc71c13d89a7dd11d"
+          },
+          "projectedCardLogicalPx": [
+            63,
+            88
+          ]
+        },
+        {
+          "phase": "play",
+          "seats": 6,
+          "privateCards": 4,
+          "enclosedIndexBounds": 8,
+          "logicalViewportHeight": 626,
+          "seatMaxCssPx": 0.67517,
+          "fanMaxCssPx": 0.00004,
+          "cardWidthRoundingMaxLogicalPx": 0,
+          "png": {
+            "file": "en-play.png",
+            "bytes": 108019,
+            "sha256": "9dac7ce21b14a0dd8e343982da41a4cdf9c35bd5efaef8c6b2b5733b3cc3caf3"
+          },
+          "capture": {
+            "file": "en-play.json",
+            "bytes": 7728,
+            "sha256": "958bce28570605309929a0f59c578ca4474e9fd739e0c9ad48ecb705da052fe2"
+          },
+          "projectedCardLogicalPx": [
+            63,
+            88
+          ]
+        }
+      ]
+    },
+    {
+      "language": "ro",
+      "displayedProgress": "Mâna 9 / 30",
+      "maxSeatDriftCssPx": 0,
+      "checkpoints": [
+        {
+          "phase": "bidding",
+          "seats": 6,
+          "privateCards": 4,
+          "enclosedIndexBounds": 8,
+          "logicalViewportHeight": 626,
+          "seatMaxCssPx": 0.67517,
+          "fanMaxCssPx": 0.00004,
+          "cardWidthRoundingMaxLogicalPx": 0,
+          "png": {
+            "file": "ro-bidding.png",
+            "bytes": 99225,
+            "sha256": "41b766c760e27c04f6eef38b13cee8de19b15a4b1d11b01da7e821ab0308b934"
+          },
+          "capture": {
+            "file": "ro-bidding.json",
+            "bytes": 7973,
+            "sha256": "060978f12f337a99535b5a57712480aace3b43a90a1077e90cfba56fd59a831e"
+          },
+          "projectedCardLogicalPx": [
+            63,
+            88
+          ]
+        },
+        {
+          "phase": "play",
+          "seats": 6,
+          "privateCards": 4,
+          "enclosedIndexBounds": 8,
+          "logicalViewportHeight": 626,
+          "seatMaxCssPx": 0.67517,
+          "fanMaxCssPx": 0.00004,
+          "cardWidthRoundingMaxLogicalPx": 0,
+          "png": {
+            "file": "ro-play.png",
+            "bytes": 99537,
+            "sha256": "ec5b423af801780b33e7df943ea28e68e2e71ed0a3c09001003c7e3256e82068"
+          },
+          "capture": {
+            "file": "ro-play.json",
+            "bytes": 7733,
+            "sha256": "0dc0ca8c2275c86595e83a2b03095d1fc75c40ac9d22c3e6af10e9b4f86c1371"
+          },
+          "projectedCardLogicalPx": [
+            63,
+            88
+          ]
+        }
+      ]
+    }
+  ],
+  "remaining": [
+    "Signed APK and Android Chrome comparison",
+    "Visual reading of card faces"
+  ],
+  "retained": {
+    "relativeToQualificationTempRoot": "todo-followup-ui-proof/attempt-03",
+    "resultSha256": "2506db613cc5fc0c43945632e817209aefa01439e0917215bc0f5c027b4dea83",
+    "harness": "desktop-six-seat.mjs",
+    "harnessSha256": "7bb1fb1691369415d7853446274755f866221381f5a96f569e5ab284e7c57ab9"
+  }
+}
