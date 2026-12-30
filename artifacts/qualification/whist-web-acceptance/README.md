@@ -76,6 +76,20 @@ The [qualification receipt](evidence/desktop-autogame-menu-pause.json) covers th
 | Menu open | AutoGame stayed checked and the hand and revision remained unchanged. |
 | Menu closed | The first automatic step played an eligible card from the paused state. The hand settled with AutoGame cleared. |
 
+<a id="desktop-trump-handoff"></a>
+
+## Trump at hand transitions on desktop
+
+The [desktop receipt](evidence/desktop-trump-handoff.json) follows one four-seat Romanian Whist Normal game in Edge at 100% text, in EN and RO.
+
+| Hand | Mounted trump tile |
+| --- | --- |
+| 10, seven cards | 9♠ is the visible turned trump. |
+| 11, eight cards | NO TRUMP replaces the trump card. |
+| 15, seven cards | A♥ is the new turned trump. |
+
+The score-page Next control performed both transitions. The tile stayed inside the header and its accessible description matched the visible state.
+
 <a id="desktop-score-text-roles"></a>
 
 ## Desktop setup and score text roles

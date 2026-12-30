@@ -1,0 +1,175 @@
+{
+  "status": "PASS_SCOPED",
+  "criterion": "WEB-16 standard desktop trump handoff",
+  "sourceCommit": "df40b01c0dfdfebad15f8f5afd99f9320c1434d0",
+  "sourceTree": "94d93c349263e8f944a8d81734655f2156ec7e94",
+  "build": {
+    "launcher": "atf-ui-browser/Start-WhistBrowser.ps1 -BuildOnly",
+    "browser": "Edg/159.0.4402.78",
+    "jsonJarSha256": "e89df61466f0807f8a86db0e8805a837e59462c8ca47c67786e432133c490aca",
+    "catalogueSourceCommit": "9afb5a9afa43c6d0aeeb5de9a9b7424c39615327",
+    "catalogueSha256": "cdb4095368822a0d0708abe1c8c06ed81914793e32d8adab3ee84e300f07390c",
+    "buildReceiptSha256": "9997f3c545039af1342dde5cb8200b4c11adb595b0010c3526a82a7ef6eb599b"
+  },
+  "scope": {
+    "runtime": "Whist JVM launcher code with a fixed-seed desktop test host",
+    "rules": "Four-seat Romanian Whist Normal",
+    "seed": 5418860,
+    "viewportPx": [
+      1920,
+      1080
+    ],
+    "deviceScaleFactor": 1,
+    "rootTextPercent": 100,
+    "handNumbers": [
+      10,
+      11,
+      15
+    ],
+    "transition": "Two real score-page Next activations per language, with legal engine preparation between captures",
+    "header": "Trump tile stays inside the header with visible rank/suit or localized no-trump text and matching accessibility description",
+    "identity": "Distinct returned trump card matches the new engine state and clears the preceding no-trump label"
+  },
+  "remaining": "Complete the signed APK and Chrome comparison on the same Android device and the open WEB-16 paint and enlarged-text checks",
+  "raw": {
+    "archive": {
+      "kind": "retained-local-workspace",
+      "root": "C:/work/2/whist/todo-next11-trump-proof",
+      "runId": "run-02",
+      "originals": 17
+    },
+    "scenario": {
+      "file": "scenario.json",
+      "bytes": 408,
+      "sha256": "6a99c48f8c0e3170d27c11d8496888d5ca14dc6861a34160e21fa27c7b9588a6"
+    },
+    "browser": {
+      "path": "run-02/result.json",
+      "sha256": "77b1e01199a2bddea36f12cd72d11579c70b4c3e7c43b07bbc577edbde767655"
+    },
+    "pixelAudit": {
+      "path": "run-02/pixel-audit.json",
+      "sha256": "7d31a28c37d298d10f921198506ab4d3013c0e03cb3efada9a37777c6db3930f"
+    }
+  },
+  "cases": [
+    {
+      "language": "en",
+      "tileValues": [
+        "9♠",
+        "NO TRUMP",
+        "A♥"
+      ],
+      "tileBoxDeltaCssPx": 0,
+      "nextControls": [
+        "Next hand",
+        "Next hand"
+      ],
+      "captures": [
+        {
+          "phase": "seven-before",
+          "png": {
+            "file": "en-seven-before.png",
+            "bytes": 76332,
+            "sha256": "32e15ad981128320e426316b8cf6b9f71e8bb97339333c80e497a8c53e757321"
+          },
+          "observation": {
+            "file": "en-seven-before.json",
+            "bytes": 1885,
+            "sha256": "1efe9079e129e68dbe265b125d7c43a262284a633bbf3b0c23d27e53042017e4"
+          }
+        },
+        {
+          "phase": "eight-no-trump",
+          "png": {
+            "file": "en-eight-no-trump.png",
+            "bytes": 78758,
+            "sha256": "22bd2d897624820098fe7ff27c5c56ffbd4c4cd26924dcf9e0a036c70bd3e0ea"
+          },
+          "observation": {
+            "file": "en-eight-no-trump.json",
+            "bytes": 1577,
+            "sha256": "dd156356b046b1bdcffd574c4bfc319aeeecb74a8fd08a18cf1cd1fdede2dee1"
+          }
+        },
+        {
+          "phase": "seven-restored",
+          "png": {
+            "file": "en-seven-restored.png",
+            "bytes": 74326,
+            "sha256": "6ce99d63fbc7f8bae5c8c992f6d1f48fae1596073eae3f1f70feb8ec52ace822"
+          },
+          "observation": {
+            "file": "en-seven-restored.json",
+            "bytes": 1885,
+            "sha256": "18cae7ed3b5e41d176d5976601114c3ad8a58e9db5836d9eda93bfe350f90749"
+          }
+        }
+      ],
+      "engine": {
+        "file": "en-engine.json",
+        "bytes": 550386,
+        "sha256": "f647dc2075aa09c5a41504a53076b28c29b6a61e24b39382117911a5c03db3c2"
+      }
+    },
+    {
+      "language": "ro",
+      "tileValues": [
+        "9♠",
+        "FĂRĂ ATU",
+        "A♥"
+      ],
+      "tileBoxDeltaCssPx": 0,
+      "nextControls": [
+        "Mâna următoare",
+        "Mâna următoare"
+      ],
+      "captures": [
+        {
+          "phase": "seven-before",
+          "png": {
+            "file": "ro-seven-before.png",
+            "bytes": 79504,
+            "sha256": "06c9abc0879bcb0fdb4200c9a0f731c992304b859809d5cf29e5bfc65b37c124"
+          },
+          "observation": {
+            "file": "ro-seven-before.json",
+            "bytes": 1885,
+            "sha256": "47989e4426b782850649ec7292923374fc24c8ef2a1e3ae53b471dd66262b4ef"
+          }
+        },
+        {
+          "phase": "eight-no-trump",
+          "png": {
+            "file": "ro-eight-no-trump.png",
+            "bytes": 82059,
+            "sha256": "353777f68be8411ebfabbbfc10835f5f7db908d213c56c21fd1615bf335c4a36"
+          },
+          "observation": {
+            "file": "ro-eight-no-trump.json",
+            "bytes": 1574,
+            "sha256": "98c1614a4a6a10616c3d0eaa58f8dd1c0e1e22ac75c4aaa0c623e2b0a5fa6037"
+          }
+        },
+        {
+          "phase": "seven-restored",
+          "png": {
+            "file": "ro-seven-restored.png",
+            "bytes": 77518,
+            "sha256": "e3036f131dbe1ef3c3aae96ee7683f5f4f6bb0c05a8d96edbdb16b862013acc6"
+          },
+          "observation": {
+            "file": "ro-seven-restored.json",
+            "bytes": 1884,
+            "sha256": "d9852a2cb12d078dcd2645f1977f7c4e0a306104b16fd26e3b0a6b1305a82304"
+          }
+        }
+      ],
+      "engine": {
+        "file": "ro-engine.json",
+        "bytes": 566895,
+        "sha256": "cec37339ab154bbc73c4cf0e4a0810af6f5c2b91c789c6adfcd89e9983761930"
+      }
+    }
+  ]
+}
