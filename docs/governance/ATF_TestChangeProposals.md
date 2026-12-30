@@ -4366,3 +4366,29 @@ testChanges:
       - config/atf-component-dependencies.json
       - config/atf-component-reader-seals.json
 ```
+
+## Browser capture preflight coverage
+
+```yaml
+testChanges:
+  - id: WHIST-BROWSER-CAPTURE-PREFLIGHT-OWNER-EN
+    status: ACTIVE
+    base: ff7f00c6598609c0fe5bedcdf27c8c2fc7ed6b03
+    expires: 2027-01-31
+    reason: Keep the three filesystem refusals in one browser publisher case and verify malformed image inventories at the existing browser evidence unit owner.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfUnitSuite,AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/browser/BrowserExtentPublicationComponentTest.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+  - id: WHIST-BROWSER-CAPTURE-PREFLIGHT-OWNER-RO
+    status: ACTIVE
+    base: 58e284a2124728d4e63a7fc2c436dca484f9f622
+    expires: 2027-01-31
+    reason: Keep the three filesystem refusals in one browser publisher case and verify malformed image inventories at the existing browser evidence unit owner.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfUnitSuite,AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/browser/BrowserExtentPublicationComponentTest.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+```
