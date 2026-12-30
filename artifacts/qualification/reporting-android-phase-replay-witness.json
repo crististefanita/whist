@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "kind": "WHIST_ANDROID_PHASE_REPLAY_WITNESS",
+  "status": "PASS",
+  "scope": "Same Extent renderer and provenance. Retire the separate foreign-phase invocation, use the updated Extent replay capture with that refusal, and keep the baseline captures for all other cases to exclude incidental source-line and timing drift.",
+  "measurement": {
+    "baselineCaptureSource": "2394ed7e7def4b0660e5f7c3921d8e159cfefda9",
+    "candidateReceiptSource": "4ffa75c568164486c2755c49209ea5f68f62eadf",
+    "sameUnaffectedCaptures": true,
+    "replacedCaptures": [
+      {
+        "beforeSha256": "fea371b62da077dddf7d073fd4c83059862a7e0393ab8ea2e8f287ee77c557cd",
+        "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfReportingComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.contracts.AndroidPhaseTraceReplayContractTest]/[test-template:republicationKeepsOriginalIntervalsRatherThanDispatchOrPublication(java.lang.String, java.nio.file.Path)]/[test-template-invocation:#1]",
+        "afterSha256": "0340ed959a6ba8d5322365cb0308cafa66db955da97de970c732d80919699e88"
+      }
+    ],
+    "recoveryLineageExcludedFromBoth": true,
+    "controlSha256": "939b0543ecef854ae1109a7e27699508a6514e8faf0af886f5a1da57570f59df"
+  },
+  "comparison": {
+    "releaseFingerprint": "c9cdf9a338ea4793c91f5a920eea9af532d017a83c879ab9168367af512810cc",
+    "launchContractSha256": "15473033f143280eba1add9400e1f58ad096a677df0e567453951ee89857cc7e",
+    "warmCompilerSha256": "eb502aa610719ba189bcde6fde4d4a4c73cf6e5d607ad3f9c7108da45bd7448d",
+    "before": {
+      "source": "2394ed7e7def4b0660e5f7c3921d8e159cfefda9",
+      "componentsPassed": 31,
+      "nestedUnitsPassed": 83,
+      "nativeCanonicalBytes": 3209352,
+      "nativeCanonicalSha256": "1e7374efdb850250a06ff83ef9bf42bd90a19dfd30000ea6642eae220d2527d3",
+      "recovery": null,
+      "executionSha256": "5a75bae408f1e959b28ce102682d7a41e6d6e4f5f3bdffb15ab56813022eb288",
+      "nativeReceiptSha256": "10e54443b63a72a35932942a1adb4b6df2d1d1f94d6908c0e1553d656760bbc4",
+      "provenanceSha256": "16251e1e0086e3f3922996dab7924727f368fcc9f06807a1e6b89fc956502699",
+      "nestedCaptureSha256": "b4482db4b63f71acdcb61d7a132512fb08f22af66aae71cf0523639f97c4bedd",
+      "nestedCountCorrection": null,
+      "canonicalBytes": 3209117,
+      "canonicalSha256": "058cc2928a86a9d29c85abca1424cd1003283776ab58e2a1452e2aebd8ddf0ad",
+      "templateBytes": 22647,
+      "reportStorageBytes": 2547077,
+      "uniqueBodies": 151,
+      "restoredSha256": "058cc2928a86a9d29c85abca1424cd1003283776ab58e2a1452e2aebd8ddf0ad",
+      "storedParts": {
+        "template": {
+          "bytes": 22647,
+          "sha256": "dfac75fe6d1df38e684a700eead4482bc46a9a15495bb3a65cff64b584493a4e"
+        },
+        "pool": {
+          "bytes": 2490294,
+          "sha256": "8bb676f72455dda42851cf52fcf040be1340144bd8ec4b6d1320021f6bc33de7"
+        },
+        "index": {
+          "bytes": 33693,
+          "sha256": "fb7c823ada13a2bdd28404807f3bda0709b4e1350dcb9a6811266cfd6a011c62"
+        },
+        "bootstrap": {
+          "bytes": 443,
+          "sha256": "30ec5587409b08fd6e56225567b556cbf399428223958caf4459d5bd9d7b952d"
+        }
+      }
+    },
+    "after": {
+      "source": "4ffa75c568164486c2755c49209ea5f68f62eadf",
+      "componentsPassed": 30,
+      "nestedUnitsPassed": 83,
+      "nativeCanonicalBytes": 3196936,
+      "nativeCanonicalSha256": "aa7381264f34b145741ae344569f3e7433279b9cdba1914546b7b438456f8426",
+      "recovery": null,
+      "executionSha256": "680e4db6585ff9d0b7bb823ec291497891c53ed9e202b18dc036d19572872bb0",
+      "nativeReceiptSha256": "a564fe90586fff2221a6aecb096a41c3b4fa1b84cc0c5eeb8f7178d9c9e2078d",
+      "provenanceSha256": "fb1e9c1a1b2d2ebdd90f05404212d5a8f5b23c91f719e890e12a3588e9be20d1",
+      "nestedCaptureSha256": "cb6062e35900f06fb5cfcfa404e449aec6fb2edfa83982129e536fd19dc7bf7f",
+      "nestedCountCorrection": null,
+      "canonicalBytes": 3195975,
+      "canonicalSha256": "a0fd39b3bd73dae3762fa5dcb3cef6ae1016322188fb00e05c9a6a2eefad9ac6",
+      "templateBytes": 22001,
+      "reportStorageBytes": 2544950,
+      "uniqueBodies": 148,
+      "restoredSha256": "a0fd39b3bd73dae3762fa5dcb3cef6ae1016322188fb00e05c9a6a2eefad9ac6",
+      "storedParts": {
+        "template": {
+          "bytes": 22001,
+          "sha256": "b9fe222abfa2106db50219d087792e3960e6306cb54e4e77be5eae55004eb7a7"
+        },
+        "pool": {
+          "bytes": 2489463,
+          "sha256": "b37d616622669c99708191c531952a3cda847364531a1270d3ca5aff81ba26d1"
+        },
+        "index": {
+          "bytes": 33043,
+          "sha256": "e4550c9711af2c3ff3bab4234470506b7bdfbc11633c4f91bf74898fd20463f7"
+        },
+        "bootstrap": {
+          "bytes": 443,
+          "sha256": "30ec5587409b08fd6e56225567b556cbf399428223958caf4459d5bd9d7b952d"
+        }
+      }
+    },
+    "removedCaptures": [
+      {
+        "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfReportingComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.contracts.AndroidPhaseTraceReplayContractTest]/[test-template:mutatedTimingCannotAcquireAnotherPhaseOrSilentlyBecomeLegacy(java.lang.String, java.lang.String, java.nio.file.Path)]/[test-template-invocation:#1]",
+        "bytes": 1610,
+        "sha256": "b03e51e2fd3c6088421a19cda21d2430ec43307a9fd99341a743efd5006266e5"
+      }
+    ],
+    "addedCaptures": [],
+    "addedUnitInvocations": [],
+    "canonical": {
+      "savedBytes": 13142,
+      "percent": 0.41
+    },
+    "template": {
+      "savedBytes": 646,
+      "percent": 2.852
+    },
+    "store": {
+      "savedBytes": 2127,
+      "percent": 0.084
+    }
+  },
+  "focused": {
+    "baseline": "2394ed7e7def4b0660e5f7c3921d8e159cfefda9",
+    "sourceCommit": "4ffa75c568164486c2755c49209ea5f68f62eadf",
+    "unitPassed": 15,
+    "androidCodecUnitPassed": 15,
+    "componentPassed": 3,
+    "renderedReplayCases": 2,
+    "retainedPhysicalRefusals": 1,
+    "nestedUnitsPassed": 83,
+    "reportingUnitIdentitiesUnchanged": true,
+    "primaryAndroidUnitDiscovery": true,
+    "jarCacheCount": 30,
+    "extentRefusalDiagnostic": "Android phase timing owner/schema mismatch: phase.1.timing",
+    "originalIntervalsNanos": [
+      3700000000,
+      800000000
+    ],
+    "refusedTraceIntervalsNanos": [
+      3700000000
+    ],
+    "receiptSha256": "e47cb729f446ba44a83b41e49599a9836d91e7974a71625aeee7f57b021f50d1"
+  }
+}
