@@ -60,7 +60,8 @@ Input defects are corrected by the consumer; generic library requirements go thr
 | Question | Responsible verification |
 |---|---|
 | Are the failures and omissions declared? | The [unit selection policy](../../../atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionPolicyUnitTest.java) keeps failed checkpoints across detail modes. The [capture contract](../../../atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionContractTest.java) checks configured selection and bounds. |
-| Do the published values correspond to the entry? | The [learning report component](../../../atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractTest.java) checks exact values across fragments and refuses an incomplete checkpoint. |
+| How is Reporting coverage split between unit and component tests? | The [Reporting qualification](../execution/ATF_CollectionExecution.md#reporting-qualification) links each owner to the current measured comparison. |
+| Do the published values correspond to the entry? | The [HTML audit units](../../../atf-tests/src/test/java/atf/tests/learning/LearningReportHtmlAuditUnitTest.java) verify field and ownership mutations. The [learning report component](../../../atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractTest.java) checks fragment integrity and rejects a checkpoint from another invocation in a rendered report. |
 | Does each capture retain its checkpoint? | The [Android checkpoint](../../../atf-tests/src/test/java/atf/tests/contracts/AndroidInlineScreenshotReportContractTest.java) keeps the inline PNG and its title. [Observation-only media](../../../atf-tests/src/test/java/atf/tests/contracts/LegacyUiMediaReportContractTest.java) keeps the original frames and records zero business assertions. |
 | Can it be published for another game? | [Admission of domain](../../learning/ATF_GameTransfer.md) requires a semantic adapter; a generic API does not define a new event’s domain meaning. |
 

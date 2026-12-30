@@ -34,19 +34,28 @@ The [Maven suite catalog](../../../config/atf-test-suites.json) binds each prima
 | In-memory values, typed text, entities, fragment order, selection policies and captured configuration | Unit | Preserve each positive and negative JUnit case. |
 | Filesystem integration, real rendering, processes, publication or Android | Component | Keep observations that let a reader audit the exercised boundary. |
 
-- The [reporting gate](../../../atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java) runs 75 unit cases and records their JUnit identities in one component invocation.
-- The [unit policy](../../../atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionPolicyUnitTest.java) checks complete failed checkpoint selection in AUTO, SUMMARY and FULL. The [Reporting component](../../../atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractTest.java) verifies the chunked checkpoint, its complete mismatch and refusal after a fragment is removed.
-- The [current Reporting comparison](../../../artifacts/qualification/reporting-learning-checkpoint-unit-shift.json) passed 38/38 before and 36/36 after. The controlled replay kept the unchanged captures, used one AUTO report in place of three invocations and updated the unit-gate evidence. Both HTML reports were restored offline byte for byte.
+- The [reporting gate](../../../atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java) runs 82 unit cases and records their JUnit identities in one component invocation.
+- The [HTML audit unit cases](../../../atf-tests/src/test/java/atf/tests/learning/LearningReportHtmlAuditUnitTest.java) verify a valid report and reject six distinct mutations to comparisons, ownership, context, verdict and timing. The [Reporting component](../../../atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractTest.java) still rejects a checkpoint moved between invocations in a real FULL report.
+- The [current Reporting comparison](../../../artifacts/qualification/reporting-learning-html-audit-unit-shift.json) passed 36/36 before and 35/35 after. The controlled replay retired the six-mutation component case and substituted the updated FULL witness and unit gate. Both HTML reports were restored offline byte for byte.
 - Compare canonical HTML and execution receipts using the [retention contract](../../platform/ATF_ReleaseRetention.md). Keep admitted Android captures with their scenarios and compare synthetic report mutations exactly.
+
+| Extent output | Before (B) | After (B) |
+|---|---:|---:|
+| HTML | 3 287 749 | 3 273 091 |
+| Compact template | 23 368 | 22 245 |
+| Compact store | 2 553 999 | 2 552 539 |
+
+<details>
+<summary><strong>Focused Extent comparisons and earlier qualifications</strong></summary>
+
+- The [unit policy](../../../atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionPolicyUnitTest.java) checks complete failed checkpoint selection in AUTO, SUMMARY and FULL. The [Reporting component](../../../atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractTest.java) verifies the chunked checkpoint, its complete mismatch and refusal after a fragment is removed.
+- The [Learning checkpoint comparison](../../../artifacts/qualification/reporting-learning-checkpoint-unit-shift.json) passed 38/38 before and 36/36 after. The controlled replay kept the unchanged captures, used one AUTO report in place of three invocations and updated the unit-gate evidence. Both HTML reports were restored offline byte for byte.
 
 | Extent output | Before (B) | After (B) |
 |---|---:|---:|
 | HTML | 3 319 357 | 3 287 887 |
 | Compact template | 23 282 | 22 914 |
 | Compact store | 2 556 774 | 2 553 536 |
-
-<details>
-<summary><strong>Focused Extent comparisons and earlier qualifications</strong></summary>
 
 - The [PNG conversion unit cases](../../../atf-test-android/src/test/java/atf/android/evidence/AndroidScreenshotEvidenceUnitTest.java) check names, exact Base64 and refusal of non-PNG payloads. [Reporting components](../reporting/README.md) keep the Android checkpoint render and observation-only media checks.
 - The [PNG conversion comparison](../../../artifacts/qualification/reporting-screenshot-evidence-unit-shift.json) passed 39/39 before and 38/38 after. The controlled replay kept the common captures, omitted the duplicate invocation and used the updated observation-only capture. Extent measured 3 334 189 → 3 320 759 bytes and 2 560 157 → 2 557 941 compact-store bytes. Both stores restored the original HTML byte for byte.
