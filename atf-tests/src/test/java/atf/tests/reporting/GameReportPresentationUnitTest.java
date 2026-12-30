@@ -1,18 +1,22 @@
 package atf.tests.reporting;
 
 import atf.reporting.configuration.ReportingSettings;
+import atf.reporting.contract.AtfReportPorts;
+import atf.reporting.contract.AtfReportStatus;
 import atf.reporting.model.ReportField;
 import atf.reporting.model.ReportObservation;
 import atf.testkit.AtfUnitTest;
 import atf.tests.learning.EvidencePolicy;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -120,6 +124,18 @@ class GameReportPresentationUnitTest {
                 presentation.inventory().fields().stream().limit(2).map(ReportField::value).toList());
     }
 
+    @Test void fullKeepsBothOwnersWithOneRunBudget() {
+        var presentation = new GameReportPresentation(new GameReportPolicy(
+                EvidencePolicy.DetailLevel.FULL, 2, 20, 512, 3, 9));
+
+        assertOwner(observeOwner(presentation, "North", "12"), "North", "12", "1 / 1 / 0", "5 / 5 / 0");
+        assertOwner(observeOwner(presentation, "East", "-3"), "East", "-3", "2 / 2 / 0", "9 / 9 / 0");
+
+        var refusal = assertThrows(IllegalArgumentException.class, () -> observeOwner(presentation, "South", "7"));
+        assertTrue(refusal.getMessage().contains("FULL optional evidence exceeds the configured run budget"));
+        assertSame(refusal, presentation.refusal);
+    }
+
     @Test void fullRequiredJsonHasItsOwnBoundaryAfterOptionalOverflow() {
         var presentation = new GameReportPresentation(new GameReportPolicy(
                 EvidencePolicy.DetailLevel.FULL, 2, 2, 256, 1, 8));
@@ -137,6 +153,36 @@ class GameReportPresentationUnitTest {
         assertTrue(required.getMessage().contains("Required JSON scalar exceeds body budget"));
         assertEquals(List.of("2 / 1 / 1", "9 / 8 / 1"),
                 presentation.inventory().fields().stream().limit(2).map(ReportField::value).toList());
+    }
+
+    private static List<ReportObservation> observeOwner(GameReportPresentation presentation, String owner, String score) {
+        var observations = new ArrayList<ReportObservation>();
+        try (var phase = new GameReportPhase(new RecordingPhase(observations), presentation)) {
+            phase.observation(new ReportObservation(owner + " state",
+                    List.of(new ReportField("Score", score)), List.of(), List.of()));
+            GameReportPhase.optional(phase, observation(owner));
+            phase.complete(AtfReportStatus.PASS);
+        }
+        return observations;
+    }
+
+    private static void assertOwner(List<ReportObservation> observations, String owner, String score,
+                                    String items, String characters) {
+        assertEquals(List.of(owner + " state", "optional", "Optional game context — cumulative run inventory"),
+                observations.stream().map(ReportObservation::title).toList());
+        assertEquals(score, observations.get(0).fields().getFirst().value());
+        assertEquals(owner, observations.get(1).fields().getFirst().value());
+        assertEquals(List.of(items, characters), observations.get(2).fields().stream()
+                .limit(2).map(ReportField::value).toList());
+    }
+
+    private record RecordingPhase(List<ReportObservation> observations) implements AtfReportPorts.Phase {
+        @Override public void observation(ReportObservation observation) { observations.add(observation); }
+        @Override public AtfReportPorts.Request startRequest(String title, String method, String path) {
+            throw new UnsupportedOperationException("The phase records observations only");
+        }
+        @Override public void complete(AtfReportStatus status) { }
+        @Override public void close() { }
     }
 
     private static ReportObservation requiredJson(String value) {
