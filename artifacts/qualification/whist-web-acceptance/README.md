@@ -69,7 +69,9 @@ The JVM launcher ran in Edge at 1920 × 1080, DPR 1 and 100%. Four players settl
 
 ## Normal desktop contrast
 
-The [contrast receipt](evidence/desktop-normal-contrast.json) compares computed colors with captured pixels in Edge at 100% text, in EN and RO. The score and history were sampled after the first hand of four-seat Romanian Whist Normal.
+The [contrast receipt with the archive location](evidence/desktop-normal-contrast.json) compares computed colors with captured pixels in Edge at 100% text, in EN and RO. The score and history were sampled after the first hand of four-seat Romanian Whist Normal.
+
+The retained external workspace owns the 18 originals for `run-02`. Authorized readers use `raw.archive` to resolve the files and match the declared SHA-256 values.
 
 | Paint sample | Lowest ratio | Audit floor | Result |
 | --- | ---: | ---: | --- |
