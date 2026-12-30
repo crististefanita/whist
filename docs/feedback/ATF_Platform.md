@@ -34,7 +34,7 @@ Extend the [retained history samples](../game/ATF_ScoreHistory.md#verification-o
 
 ## Shared card interface
 
-- **UIX01 · UIX02.** Compare anchors, rounding and card readability on the remaining Whist APK and Web layouts. Desktop geometry now covers the first four-card hand at six seats in EN and RO. [Desktop qualification](../../artifacts/qualification/whist-web-acceptance/README.md#standard-shared-card-layout) · [Shared display checks](../testing/components/ATF_DisplayComponents.md)
+- **UIX01 · UIX02.** Compare anchors, rounding and card readability on the remaining Whist APK and Web layouts. The desktop matrix covers the first four-card hand at three through six seats in EN and RO. [Desktop qualification](../../artifacts/qualification/whist-web-acceptance/README.md#standard-shared-card-layout) · [Shared display checks](../testing/components/ATF_DisplayComponents.md)
 - **Shared AutoGame control.** In Whist, check touch targets and spacing on compact APKs and with enlarged text in both languages. [Header contract](../../whist-lab-app/atf-card-table-ui/README.md#table-header)
 
 [Library contract](../../whist-lab-app/atf-card-table-ui/README.md) · [Display matrix](../testing/components/ATF_DisplayComponents.md) · [Web package qualification](../../atf-ui-browser/README.md#package-for-adapters)

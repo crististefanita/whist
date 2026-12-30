@@ -43,6 +43,7 @@ JVM launcher in Edge at 1920 × 1080, DPR 1 and 100%, with 3–6 seats in EN and
 | Hand | Phases | Result |
 | --- | --- | --- |
 | Opening one-card hand | Bidding and play | Shared geometry, fixed seats and a readable card in 16 captures. [Receipt](evidence/standard-card-layout.json) |
+| First four-card hand at three seats | Pointer controls for bidding and play, then first trick collection | Fixed seat anchors, exact card-width rounding and 16 painted indices in EN and RO. The engine confirms the bid, card and collected faces. [Receipt](evidence/four-card-layout-desktop-three-seats.json) |
 | First four-card hand at four and five seats | Keyboard bidding, play and one trick collection | Visible focus and named controls. Seats and card indices follow the shared geometry, and the engine confirms the keyboard bid, played card and collected trick in EN and RO. [Four seats](evidence/four-card-keyboard-desktop.json) · [Five seats](evidence/four-card-keyboard-desktop-five-seats.json) |
 | First four-card hand at six seats | Bidding and play | Fixed seats, shared projection within 1 CSS px and exact card-width rounding in EN and RO. [Receipt](evidence/four-card-layout-desktop-six-seats.json) |
 | First eight-card hand | Bidding, play and one trick collection | Fixed anchors and 128 readable card indices in 16 captures. Eight more captures show the collected faces confirmed by the engine. [Receipt](evidence/eight-card-layout-desktop.json) |

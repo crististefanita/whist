@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SCOPED",
+  "criterion": "UI-01 / UIX01–UIX02 first four-card desktop hand at three seats",
+  "sourceCommit": "493c4612d974764b140d1ffb864fc0307a506d2e",
+  "sourceTree": "2ae6bb2f2c5e3e0ebfb3f91774f26d14b0b7b908",
+  "build": {
+    "launcher": "atf-ui-browser/Start-WhistBrowser.ps1 -BuildOnly",
+    "browser": "Edg/159.0.4402.78",
+    "jsonJarSha256": "e89df61466f0807f8a86db0e8805a837e59462c8ca47c67786e432133c490aca",
+    "catalogueSourceCommit": "9afb5a9afa43c6d0aeeb5de9a9b7424c39615327",
+    "catalogueSha256": "cdb4095368822a0d0708abe1c8c06ed81914793e32d8adab3ee84e300f07390c",
+    "buildReceiptSha256": "7c1fcbb118b59f5500bfed72527039727848581df50cbdd6e97a34508c9bd72d"
+  },
+  "scope": {
+    "runtime": "Whist JVM launcher code with a test-only fixed-seed host",
+    "viewportPx": [
+      1920,
+      1080
+    ],
+    "deviceScaleFactor": 1,
+    "rootTextPercent": 100,
+    "rules": "Three-seat Romanian Whist Normal",
+    "handNumber": 6,
+    "beforePlay": "Legal engine actions progressed one seeded game to its first four-card hand",
+    "interaction": "Pointer input selected and submitted the suggested bid and played a legal card",
+    "collection": "The first collected faces matched the engine response"
+  },
+  "remaining": "Qualify the remaining device and Web layouts in the feedback register",
+  "deal": {
+    "deal": {
+      "humanCards": [
+        "J♠",
+        "K♥",
+        "A♥",
+        "9♦"
+      ],
+      "trump": "J♥",
+      "seatOrder": [
+        [
+          0,
+          "south"
+        ],
+        [
+          1,
+          "north-west"
+        ],
+        [
+          2,
+          "north-east"
+        ]
+      ]
+    },
+    "bid": "bid:3",
+    "card": "card:SPADES:11",
+    "collection": {
+      "winningSeat": 1,
+      "cards": [
+        {
+          "seat": 1,
+          "face": "K♠"
+        },
+        {
+          "seat": 2,
+          "face": "10♠"
+        },
+        {
+          "seat": 0,
+          "face": "J♠"
+        }
+      ]
+    }
+  },
+  "metrics": {
+    "paintedIndices": 16,
+    "seatProjectionMaxCssPx": 0.67517,
+    "fanProjectionMaxCssPx": 0.00004,
+    "biddingToPlaySeatDriftMaxCssPx": 0,
+    "cardWidthRoundingMaxLogicalPx": 0,
+    "minimumGlyphContrast": 6.07
+  },
+  "raw": {
+    "browser": {
+      "path": "run-06/result.json",
+      "sha256": "03067da876c5cab50423877848add88ca5f09f740dd8e54b6cca15710572101b"
+    },
+    "pixelAudit": {
+      "path": "run-06/pixel-audit.json",
+      "sha256": "bf2ff85537e4af6db3e8ff7746a4be8a70cfafbf44048b6dab29c1a1cbad2854"
+    }
+  },
+  "cases": [
+    {
+      "language": "en",
+      "engineState": {
+        "file": "en-engine.json",
+        "bytes": 193070,
+        "sha256": "8240da914902aedadad3a64f1cfab3bc2454412a0ea5b8f29193bc7ecb61b151"
+      },
+      "checkpoints": [
+        {
+          "phase": "bidding",
+          "seats": 3,
+          "privateCards": 4,
+          "enclosedIndexBounds": 8,
+          "logicalViewportHeight": 626,
+          "seatMaxCssPx": 0.67517,
+          "fanMaxCssPx": 0.00004,
+          "cardWidthRoundingMaxLogicalPx": 0,
+          "png": {
+            "file": "en-bidding.png",
+            "bytes": 57981,
+            "sha256": "e1ea57289224e3c1ba98fc342865653834374243470534dd7a7405c3e8b4c0fd"
+          },
+          "capture": {
+            "file": "en-bidding.json",
+            "bytes": 9256,
+            "sha256": "7ea50e027cfd6aeeda7f701d7e4f0887805ae3b97f49f4b762cb85ab3fefe50a"
+          }
+        },
+        {
+          "phase": "play",
+          "seats": 3,
+          "privateCards": 4,
+          "enclosedIndexBounds": 8,
+          "logicalViewportHeight": 626,
+          "seatMaxCssPx": 0.67517,
+          "fanMaxCssPx": 0.00004,
+          "cardWidthRoundingMaxLogicalPx": 0,
+          "png": {
+            "file": "en-play.png",
+            "bytes": 56629,
+            "sha256": "b73fe7bef24c90ea0fedec654d448d82d281f113e5b13ef729aaa44dfce68a4c"
+          },
+          "capture": {
+            "file": "en-play.json",
+            "bytes": 9010,
+            "sha256": "08e77b85ea71aff483f3fbc16244b2b4185733dd03f6a404cda1fb44a9d7ac68"
+          }
+        },
+        {
+          "phase": "collection",
+          "faces": 3,
+          "png": {
+            "file": "en-collection.png",
+            "bytes": 56844,
+            "sha256": "fb0b3f5391af08de0bb59eddd2248b2aa932041f6d77bcb13424ce088b6b4d63"
+          },
+          "capture": {
+            "file": "en-collection.json",
+            "bytes": 802,
+            "sha256": "563a347167cb94f004e04b56084f048a846ab64226fc76a470f84f40f3577554"
+          }
+        }
+      ]
+    },
+    {
+      "language": "ro",
+      "engineState": {
+        "file": "ro-engine.json",
+        "bytes": 199964,
+        "sha256": "a5b539459107d4b71847a9aebea6bf464262a71b0c6cc73f6a4c5f44fc52f5d3"
+      },
+      "checkpoints": [
+        {
+          "phase": "bidding",
+          "seats": 3,
+          "privateCards": 4,
+          "enclosedIndexBounds": 8,
+          "logicalViewportHeight": 626,
+          "seatMaxCssPx": 0.67517,
+          "fanMaxCssPx": 0.00004,
+          "cardWidthRoundingMaxLogicalPx": 0,
+          "png": {
+            "file": "ro-bidding.png",
+            "bytes": 60731,
+            "sha256": "04973505a0f4f7f38c96d1db1e5d5277d8c18a09b7e3b173a9a6c68ac068c42d"
+          },
+          "capture": {
+            "file": "ro-bidding.json",
+            "bytes": 9257,
+            "sha256": "c8abbc4216f707fef4146156217173888e29f2a2d9ddbaae4936a15be58242bb"
+          }
+        },
+        {
+          "phase": "play",
+          "seats": 3,
+          "privateCards": 4,
+          "enclosedIndexBounds": 8,
+          "logicalViewportHeight": 626,
+          "seatMaxCssPx": 0.67517,
+          "fanMaxCssPx": 0.00004,
+          "cardWidthRoundingMaxLogicalPx": 0,
+          "png": {
+            "file": "ro-play.png",
+            "bytes": 59789,
+            "sha256": "769f6352580e501a954753586d364f4e93e471cbb27152cc2679959ef777a7f5"
+          },
+          "capture": {
+            "file": "ro-play.json",
+            "bytes": 9011,
+            "sha256": "3c38a9e9ff1ee559bdbd0be0d1fa18776f1487075f950a92f32b19fe1bb293a1"
+          }
+        },
+        {
+          "phase": "collection",
+          "faces": 3,
+          "png": {
+            "file": "ro-collection.png",
+            "bytes": 59367,
+            "sha256": "bde4732df7649bd3bc30e7922e275c678554d8954744c08fb7979c52b88aeec4"
+          },
+          "capture": {
+            "file": "ro-collection.json",
+            "bytes": 802,
+            "sha256": "bf1c4e1e9f11782eb98bb233d25d8cf7d45ee22144fe09820709c4cfd35614a7"
+          }
+        }
+      ]
+    }
+  ]
+}
