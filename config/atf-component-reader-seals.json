@@ -358,7 +358,6 @@
     "atf-tests/src/test/java/atf/tests/reporting/autonomy/StandaloneReportReferencesUnitTest.java": "86a5a7b45311ddd451be7938852a8d8148730fe035adc290c74ce06e48cd7714",
     "atf-tests/src/test/java/atf/tests/reporting/browser/BrowserExtentPublicationComponentTest.java": "69558971042b4e32c24ae6dfbb3bdc719da3bb43e9ae92d2c42ede0937e926f1",
     "atf-tests/src/test/java/atf/tests/reporting/browser/BrowserReportFixture.java": "de2a7456494f4f5946fca7ff4d4558c36b34025895649fc3f7874eb6197d7fac",
-    "atf-tests/src/test/java/atf/tests/reporting/browser/WebTableContinuityComponentTest.java": "1851ce0da1f7a20c8cb6ad8571f6a989512e0409f6e954f4221d9ba4d8772d98",
     "atf-tests/src/test/java/atf/tests/reporting/replay/ReplayEvidenceFiles.java": "8aeb4e806d6de61dab879cc6b2c68c64a8e5988a2d1cf832b978f618fce560f5",
     "atf-tests/src/test/java/atf/tests/reporting/replay/UiFlowReplay.java": "2035682625e369b296fa622a19ae9a5d941f4ea5d53320be2cbe235ddd24a5d4",
     "atf-tests/src/test/java/atf/tests/suites/AtfUnitSuite.java": "9970ad3e4f0dab5693fbd90e60147cd52fc6e50042552bc9237ac3425389d678",
