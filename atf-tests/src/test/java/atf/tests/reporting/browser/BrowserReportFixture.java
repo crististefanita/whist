@@ -24,6 +24,7 @@ final class BrowserReportFixture {
     static final Map<String, Object> LARGE = Map.of("context", "captured ".repeat(2000),
             "integer", 9007199254740993L, "final", "JSON_FINAL_♠");
     private static final String PUBLISHER_PACKAGE = "ro.cardtable.testing.browser.reporting.";
+    private static final String PUBLISHER_CLASS = PUBLISHER_PACKAGE + "BrowserExtent";
     private BrowserReportFixture() { }
 
     static URLClassLoader compile(Path classes) throws Exception {
@@ -35,8 +36,9 @@ final class BrowserReportFixture {
         if (result != 0) throw new IllegalStateException("Browser publisher compilation failed: " + result);
         return new URLClassLoader(new java.net.URL[]{classes.toUri().toURL()}, BrowserReportFixture.class.getClassLoader()) {
             @Override protected Class<?> loadClass(String name, boolean resolve) throws ClassNotFoundException {
-                if (!name.equals(PUBLISHER_PACKAGE + "BrowserFlowBudget")) return super.loadClass(name, resolve);
-                // The freshly compiled publisher and its package-private verifier need the same class loader.
+                if (!name.equals(PUBLISHER_CLASS) && !name.startsWith(PUBLISHER_CLASS + "$")
+                        && !name.equals(PUBLISHER_PACKAGE + "BrowserFlowBudget")) return super.loadClass(name, resolve);
+                // The isolated publisher must use the freshly compiled entry point, records and verifier.
                 synchronized (getClassLoadingLock(name)) {
                     Class<?> type = findLoadedClass(name);
                     if (type == null) type = findClass(name);
@@ -63,7 +65,7 @@ final class BrowserReportFixture {
     }
 
     static void publish(URLClassLoader loader, Path root) throws Exception {
-        var method = Class.forName(PUBLISHER_PACKAGE + "BrowserExtent", true, loader).getDeclaredMethod("main", String[].class);
+        var method = Class.forName(PUBLISHER_CLASS, true, loader).getDeclaredMethod("main", String[].class);
         method.setAccessible(true);
         try { method.invoke(null, (Object) new String[]{root.toString(), root.resolve("report.html").toString()}); }
         catch (InvocationTargetException failure) {
