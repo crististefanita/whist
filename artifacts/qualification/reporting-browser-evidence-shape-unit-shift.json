@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "kind": "WHIST_BROWSER_EVIDENCE_SHAPE_UNIT_QUALIFICATION",
+  "status": "PASS",
+  "reference": {
+    "source": "9e198e97ef46a9262b8dd0a73e070ca2ddff3dc9",
+    "suite": "atf.tests.suites.components.AtfReportingComponentSuite",
+    "cases": 47,
+    "passed": 47,
+    "executionSha256": "95c7d4d25576d4d2e0f891950b64425b58f3d1e4773e3ee64a0ba1e7b35fe28c",
+    "reportSha256": "2ee87c1ced545cfa07174bc1a962d309e2c15fb3155b9dd0eb0e34a8d557e2e9",
+    "invocationCheckpointSha256": "65f52215b1b0955d53c3ac4fbaf5367645050767baaaec15c37c64d944ce82fb",
+    "provenanceSha256": "f0dde52f126e6f4266d92a9020086b0d7e6e9798d9b5cc0de8e9266d3f12a091",
+    "qualificationContextSha256": "c960c54e0dbeed0f5d68126a68727466b35558cd3922d01f9779e1ba64394e67",
+    "sourceInventorySha256": "50e176e0a2cb723b644ab1f0383f096500eb831a15b1a5e439cc57421c937f3b",
+    "releaseInventorySha256": "a3177cb05ed974f4fe4103335e355b9ee64185cfe79698413951c1507d97b158",
+    "observedAfterInventorySha256": "dd563df711680a9a7e6233aca4104b3f15eb2f548c8c36ca98af187b29665ea6",
+    "resumed": false
+  },
+  "shift": {
+    "source": "d347e7f2b7fcbbb968a5e7b57a1a959e7842912b",
+    "primaryUnitCases": 4,
+    "retainedPublisherCases": 1,
+    "focusedPassed": 5,
+    "browserPublisherComponentCases": 6,
+    "nestedUnitCasesPassed": 65,
+    "sharedMavenCacheJars": 30,
+    "focusedReceiptSha256": "3da092c508c6b7ac41154dc79a1be4d01245f4226689d2c254a60194a34c265f",
+    "focusedReportSha256": "4edba9e80fa70b2b559810f597e8358d387b7493f9d97eecb794d17783f756ed",
+    "aggregateReceiptSha256": "d902ac1c5886490fb675143959e08f38978c7051f054a07c69b39da6e4fe2409",
+    "aggregateReportSha256": "b2480b7b1a18d5f797c8747b95b2ea9ef873011ee3e8899090314c69aba72b9d"
+  }
+}
