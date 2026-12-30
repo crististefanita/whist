@@ -21,7 +21,6 @@ import java.util.Properties;
 import org.jsoup.Jsoup;
 import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
 @AtfComponentTest
@@ -33,13 +32,16 @@ public class AndroidPhaseTraceReplayContractTest {
         byte[] original = Files.readAllBytes(manifest);
         Path report = output.resolve(renderer + ".html");
         try (var session = session(renderer, report)) { DeepSuiteExtentReportTest.publishUiFlow(session, manifest, output); }
-        assertArrayEquals(original, Files.readAllBytes(manifest));
         var html = Jsoup.parse(Files.readString(report));
         assertEquals(List.of("3700000000", "800000000"), html.select("[data-atf-execution-duration-nanos]").eachAttr("data-atf-execution-duration-nanos"));
         assertTrue(html.text().toLowerCase(java.util.Locale.ROOT).contains("original trace persistence"));
         var comparisons = html.select(renderer.equals("extent") ? ".atf-ui-assertions tbody tr" : "table.assertions tbody tr");
         assertEquals(2, comparisons.size());
         for (var comparison : comparisons) assertTrue(comparison.text().contains("Captured state") && comparison.text().contains("ready"));
+        if (renderer.equals("extent")) {
+            verifyForeignPhaseRefusal(manifest, output);
+        }
+        assertArrayEquals(original, Files.readAllBytes(manifest));
         String review = System.getProperty("atf.android.timingReviewDirectory", "");
         if (!review.isBlank()) {
             Path directory = Path.of(review); Files.createDirectories(directory);
@@ -47,19 +49,22 @@ public class AndroidPhaseTraceReplayContractTest {
         }
     }
 
-    @ParameterizedTest
-    @CsvSource("extent,SETUP")
-    void mutatedTimingCannotAcquireAnotherPhaseOrSilentlyBecomeLegacy(
-            String renderer, String foreignPhaseName, @TempDir Path output) throws Exception {
-        Path manifest = fixture(output);
+    private static void verifyForeignPhaseRefusal(Path manifest, Path output) throws Exception {
         var properties = load(manifest);
-        properties.setProperty("phase.1.timing.phaseName", foreignPhaseName);
-        store(properties, manifest);
-        try (var session = session(renderer, output.resolve("refused.html"))) {
+        properties.setProperty("phase.1.timing.phaseName", "SETUP");
+        Path wrongOwner = output.resolve("wrong-owner-flow.properties");
+        store(properties, wrongOwner);
+        Path refused = output.resolve("refused.html");
+        try (var session = session("extent", refused)) {
             var refusal = assertThrows(IllegalArgumentException.class,
-                    () -> DeepSuiteExtentReportTest.publishUiFlow(session, manifest, output));
+                    () -> DeepSuiteExtentReportTest.publishUiFlow(session, wrongOwner, output));
             assertEquals("Android phase timing owner/schema mismatch: phase.1.timing", refusal.getMessage());
         }
+
+        // The isolated refusal report carries the legitimate setup interval only.
+        var html = Jsoup.parse(Files.readString(refused));
+        assertEquals(List.of("3700000000"),
+                html.select("[data-atf-execution-duration-nanos]").eachAttr("data-atf-execution-duration-nanos"));
     }
 
     private static AtfReportPorts.Session session(String renderer, Path report) {
