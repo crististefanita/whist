@@ -59,5 +59,49 @@
       "name": "standalone-validation.json",
       "sha256": "ba0c647616cebdc83112142d8eac4d265eefd6d250295367d39cbb3f06011925"
     }
-  ]
+  ],
+  "normalMaven": {
+    "schemaVersion": 1,
+    "kind": "WHIST_REPORTING_FOCUSED_MAVEN_QUALIFICATION",
+    "status": "PASS",
+    "testedCode": "d041fa892b0c71d697430eebeb79fafb7a0cc25e",
+    "build": "SUCCESS",
+    "passed": 15,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "logSha256": "5e9681cc0e18b03784a283aa9f75be3fbc1e5a80cb79153a4b2f3d2b7af620e0",
+    "classpathSha256": [
+      "0a4a25936909ce2d88c1d0989a3254463614017face38050bf57f0c07213b2cc"
+    ],
+    "suites": [
+      {
+        "suite": "atf.tests.reporting.browser.BrowserExtentPublicationComponentTest",
+        "passed": 7,
+        "errors": 0,
+        "failures": 0,
+        "skips": 0,
+        "sharedCacheJarEntries": 30,
+        "junitXmlSha256": "2cb1856e4a18f7587faf3b0e610683fe0e8477ae4d499aecc0143535162b59bb"
+      },
+      {
+        "suite": "atf.tests.reporting.GameEvidenceBodiesContractTest",
+        "passed": 1,
+        "errors": 0,
+        "failures": 0,
+        "skips": 0,
+        "sharedCacheJarEntries": 30,
+        "junitXmlSha256": "5430724ba13dd93d0f92443fab875d0c3e57512118ef622b27ebd3b679f3ee53"
+      },
+      {
+        "suite": "ro.cardtable.testing.browser.reporting.BrowserFlowBudgetUnitTest",
+        "passed": 7,
+        "errors": 0,
+        "failures": 0,
+        "skips": 0,
+        "sharedCacheJarEntries": 30,
+        "junitXmlSha256": "065d6f9fc41149bcfd68743da2e0cc39ac04f634358d30367d488bb337671fb3"
+      }
+    ]
+  }
 }

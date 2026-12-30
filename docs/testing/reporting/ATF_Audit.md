@@ -188,6 +188,8 @@ Revizia acoperă ramurile declarate. Reducerea la o probă reprezentativă cere 
 
 [Cititorul offline](../../../atf-ui-browser/tests/review-detached-reports.mjs) consumă un manifest care acoperă fiecare producător primar din [inventar](../../../config/report-producers.json). Copiază numai HTML, blochează rețeaua și verifică fila `Overview` standard, proprietarul original, ultima comparație, ultimul corp integral, imaginea încorporată și revenirea la același proprietar. Cititorul înregistrează propriul verdict al reviziei fără să schimbe PASS, FAIL, eroarea sau abandonul producătorului.
 
+[Testul unitar al revizuirii offline](../../../atf-tests/src/test/java/atf/tests/reporting/autonomy/DetachedReviewUnitTest.java) verifică inventarul producătorilor principali, identitatea raportului și observațiile obligatorii prin trei cazuri Node.
+
 - **Execuție:** director extern nou, browser explicit, executabil Java și classpath calificat; UTF-8 la granița Java/Node.
 - **Dovezi separate:** jurnalele auxiliare ori recipisele semnăturii cer scop declarat și nu substituie valori necesare auditului HTML.
 - **Istoric:** rapoartele imuabile păstrează materialul unic încă necalificat pentru eliminare.
