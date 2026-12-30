@@ -4260,3 +4260,51 @@ testChanges:
       - config/atf-component-dependencies.json
       - config/atf-component-reader-seals.json
 ```
+
+## Verificarea unitară a dovezilor PNG
+
+```yaml
+testChanges:
+  - id: WHIST-SCREENSHOT-EVIDENCE-UNIT-REMOVE-EN
+    status: ACTIVE
+    base: 5f2e804a3cf13dc5bafe839fc02ec3df6472bf96
+    expires: 2027-01-31
+    reason: Retire the component class after moving its in-memory PNG checks to the Android unit owner.
+    allowDelete: true
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AndroidUnitSuite,AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-test-android/src/test/java/atf/android/evidence/AndroidScreenshotEvidenceComponentTest.java
+  - id: WHIST-SCREENSHOT-EVIDENCE-UNIT-OWNER-EN
+    status: ACTIVE
+    base: 5f2e804a3cf13dc5bafe839fc02ec3df6472bf96
+    expires: 2027-01-31
+    reason: Check PNG conversion in Android unit tests and retain real Android checkpoint and observation-only rendering.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AndroidUnitSuite,AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-test-android/src/test/java/atf/android/evidence/AndroidScreenshotEvidenceUnitTest.java
+      - atf-tests/src/test/java/atf/tests/contracts/AndroidInlineScreenshotReportContractTest.java
+      - atf-tests/src/test/java/atf/tests/contracts/LegacyUiMediaReportContractTest.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+  - id: WHIST-SCREENSHOT-EVIDENCE-UNIT-REMOVE-RO
+    status: ACTIVE
+    base: ec491096d723d965f27b8851162aaeeae3016552
+    expires: 2027-01-31
+    reason: Retire the component class after moving its in-memory PNG checks to the Android unit owner.
+    allowDelete: true
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AndroidUnitSuite,AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-test-android/src/test/java/atf/android/evidence/AndroidScreenshotEvidenceComponentTest.java
+  - id: WHIST-SCREENSHOT-EVIDENCE-UNIT-OWNER-RO
+    status: ACTIVE
+    base: ec491096d723d965f27b8851162aaeeae3016552
+    expires: 2027-01-31
+    reason: Check PNG conversion in Android unit tests and retain real Android checkpoint and observation-only rendering.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AndroidUnitSuite,AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-test-android/src/test/java/atf/android/evidence/AndroidScreenshotEvidenceUnitTest.java
+      - atf-tests/src/test/java/atf/tests/contracts/AndroidInlineScreenshotReportContractTest.java
+      - atf-tests/src/test/java/atf/tests/contracts/LegacyUiMediaReportContractTest.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+```
