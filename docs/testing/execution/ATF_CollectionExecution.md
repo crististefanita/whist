@@ -530,6 +530,15 @@ The [resource profile](../../../config/launcher-fixture-profile.json) declares t
 
 - A failed child also emits those bounded observations to its parent so an audit does not depend on a temporary path. Configure `WHIST_FIXTURE_DIAGNOSTICS`, `WHIST_EVIDENCE_ROOT` or `WHIST_QUALIFICATION_TEMP_ROOT` outside the checkout; no output may enter source directories.
 
+- For [direct fixture execution](../../../atf-tests/tools/fixture-process.mjs), choose an absolute path outside the checkout and create it before setting `WHIST_FIXTURE_DIAGNOSTICS`. The collection runner prepares its own diagnostics directory.
+
+  ```powershell
+  New-Item -ItemType Directory -Force -Path $diagnosticsRoot | Out-Null
+  $env:WHIST_FIXTURE_DIAGNOSTICS = $diagnosticsRoot
+  ```
+
+- The [real timeout witness](../../../atf-tests/tools/fixture-process.test.mjs) confirms the child wrote both prefixes before interruption and reads the saved streams after the fixture is removed.
+
 - The Java launcher copies bounded combined output into its timeout assertion before fixture cleanup; a missing log adds a capture failure without replacing the timeout identity.
 
 | Level | Responsibility |

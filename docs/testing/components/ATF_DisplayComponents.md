@@ -199,12 +199,12 @@ Gradle selection of the application, engine and graphic library uses [Gradle aud
 
 Whist's `GameScreen.observeTable()` binds the mounted page through `WhistSurfaceObservation`.
 
-- Header and fact-row roles, both trump text lines and current private/public card indices are resolved from actual View tags on every capture. Detached cards are not retained.
+- [`mountedWhistViewsSupplyCurrentHeaderTrumpAndCardBindings`](../../../atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/nativeproof/WhistBindingComponentTest.java) checks the header, facts, trump and current private and public card indices through actual View tags on controlled Android Views and Layouts. Detached cards leave the observed surface.
 - Missing or duplicate mandatory roles fail before measurement.
 - Replacing or leaving the screen disposes its original owner. A repaint during capture must fail the final epoch check.
 - A late first-draw callback returns before changing the replacement table's listener. The current callback starts collection only once.
 - Detaching the current table removes both collection listeners and suspends the visible interval. A replacement resumes that interval on its first draw, and deliveries from the old table cannot affect it. [Android collection evidence](../../../artifacts/qualification/collection-interruption/README.md)
-- [`missingDuplicateClippedAndDisposedWhistBindingsAreRejected`](../../../atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/nativeproof/WhistBindingComponentTest.java) uses controlled Android Views to verify `STALE_RENDER_OWNER` when the owner is disposed during capture. Later captures fail before reading Views. [Device acceptance](../reporting/ATF_Display.md) checks the real rendering separately.
+- [`missingDuplicateClippedAndDisposedWhistBindingsAreRejected`](../../../atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/nativeproof/WhistBindingComponentTest.java) uses controlled Android Views to verify `STALE_RENDER_OWNER` when the owner is disposed during capture. Later captures fail before reading Views. [Device acceptance](../reporting/ATF_Display.md) checks the real rendering separately. [Run both controlled cases directly](../../../atf-ui-browser/tests/whist-native-bindings.test.mjs).
 
 ```mermaid
 flowchart LR
