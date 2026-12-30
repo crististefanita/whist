@@ -53,6 +53,8 @@ Extinde [probele de istoric păstrate](../game/ATF_ScoreHistory.md#verificarea-m
 |---|---|---|
 | WEB-07 | Whist românesc 1–8–1 cu patru locuri pe același dispozitiv Android cu API 28 și text mărit în RO/EN. | Compară setările, Realizările, „Joacă din nou” și redeschiderea în APK și Chrome. Păstrează capturile originale. |
 
+[Referința desktop la 130%](../../artifacts/qualification/web-navigation-reopen/README.md#desktop-enlarged-navigation) acoperă aceleași comenzi în EN și RO, inclusiv reluarea din checkpointul salvat într-un document nou.
+
 ### WEB-16 Suprafața de joc responsivă și tipografia meniurilor
 
 **P1 · 90/100.** Compară randarea în APK și Chrome pornind de la aceeași stare de joc validă. [Prezentarea browserului](../platform/ATF_BrowserPresentation.md) · [Verificarea geometriei și a transportului](../platform/ATF_BrowserPresentation.md#transportul-de-layout-și-viewporturile-late)

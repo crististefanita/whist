@@ -1,0 +1,231 @@
+{
+  "status": "PASS",
+  "feedback": "WEB-07",
+  "sourceCommit": "5f2e804a3cf13dc5bafe839fc02ec3df6472bf96",
+  "sourceTree": "70007da4070dd2770e0093d26e17e0c23e11ae6a",
+  "build": {
+    "launcher": "atf-ui-browser/Build-WhistPages.ps1",
+    "cachedDependencyCount": 30,
+    "cacheReceiptSha256": "30372bb2359ff687fb66e948651ba4a7e00734a5ebf10e9c9eaa7ae19480d194",
+    "jsonJarSha256": "e89df61466f0807f8a86db0e8805a837e59462c8ca47c67786e432133c490aca",
+    "catalogueSourceCommit": "9afb5a9afa43c6d0aeeb5de9a9b7424c39615327",
+    "catalogueSha256": "cdb4095368822a0d0708abe1c8c06ed81914793e32d8adab3ee84e300f07390c",
+    "delivered": {
+      "index.html": "8f8a20af225032383b504c695da7143532758a7e9b52fa6260387e78d4805ab2",
+      "local-transport.mjs": "51a3bcfbe2596a81953423fd51f12e248f6e882b26c996832aca483c753f9c1f",
+      "table.mjs": "529925a38638c00560353b77bff4f86b2821d40117f7af9406dc3ee4fa197f88",
+      "whist-engine.mjs": "2ae8c17869c16c11549c2ed70bcd1bc7ad93e19d07c6f30c43aaf1d0ceea6b85"
+    }
+  },
+  "scope": {
+    "runtime": "Shipped Whist Pages adapter on desktop Edge with a loopback static site host",
+    "browser": "Edg/159.0.4402.78",
+    "viewportPx": [
+      1920,
+      1080
+    ],
+    "deviceScaleFactor": 1,
+    "rootTextPercent": 130,
+    "rootFontPx": 20.8,
+    "mode": "Romanian Whist 1-8-1",
+    "seats": 4,
+    "difficulty": "Normal",
+    "controls": [
+      "Settings",
+      "Achievements",
+      "Play again",
+      "Resume game"
+    ],
+    "completion": "24 hands advanced through the Pages adapter with legal engine actions",
+    "reopen": "Fresh desktop Edge document and Pages worker, same running browser profile and site origin, exact saved checkpoint",
+    "remaining": "Pair the APK and Chrome on the same Android device with enlarged text in EN and RO"
+  },
+  "rawResult": {
+    "path": "run-07/result.json",
+    "sha256": "6c16975615ecb27a747df4bf33dfc2da091572a998f9e4aac89ec3d3093f4604"
+  },
+  "cases": [
+    {
+      "language": "en",
+      "completedHands": 24,
+      "newMatchIdentity": true,
+      "restoredExactCheckpoint": true,
+      "restoredVisibleBoard": true,
+      "checkpoints": {
+        "initial": {
+          "file": "en-checkpoint-initial.json",
+          "bytes": 1153,
+          "sha256": "ded1df63266ecb56e3642839e5a7b78c39a3199c94bcc34957e6d4b09574ad08"
+        },
+        "completed": {
+          "file": "en-checkpoint-completed.json",
+          "bytes": 2123,
+          "sha256": "070b30643655ff3915d041ead1cc880f95c874cddfe3708dda5721918e93f74c"
+        },
+        "fresh": {
+          "file": "en-checkpoint-fresh.json",
+          "bytes": 1153,
+          "sha256": "3b145f45ddd24a0747d3c3b49f87768ad1c5352042a03626c34f2068e39902b7"
+        }
+      },
+      "captures": [
+        {
+          "phase": "achievements",
+          "png": {
+            "file": "en-achievements.png",
+            "bytes": 97465,
+            "sha256": "f372feef3def4d1f1cb38a1014403574c07eb67c1f047d5056535a6ee408b97b"
+          },
+          "observation": {
+            "file": "en-achievements.json",
+            "bytes": 2532,
+            "sha256": "aac5c8186735cc358ef088328bceaf1bd3337c1b3a308ed753cf62557c6e29e0"
+          }
+        },
+        {
+          "phase": "settings",
+          "png": {
+            "file": "en-settings.png",
+            "bytes": 65333,
+            "sha256": "91c34083dc0143a7fdfec81f2b576ca0d50f2278b88ef1e608d8d1deb17c7a7b"
+          },
+          "observation": {
+            "file": "en-settings.json",
+            "bytes": 2005,
+            "sha256": "1a56b06d158fa783e0719aa691279c73f209fe20ea023991bc05fac723d423e6"
+          }
+        },
+        {
+          "phase": "final-score",
+          "png": {
+            "file": "en-final-score.png",
+            "bytes": 71656,
+            "sha256": "817f80e60fe494a442fdce514fe429fa5b5fb4de7177fc8c635055999bcdaea2"
+          },
+          "observation": {
+            "file": "en-final-score.json",
+            "bytes": 1421,
+            "sha256": "616b9bb80834ae4d7dcf06e150680e570c163a46845410a83609fd566fb14222"
+          }
+        },
+        {
+          "phase": "play-again",
+          "png": {
+            "file": "en-play-again.png",
+            "bytes": 61603,
+            "sha256": "54e6e62b27fff547176527c0e63e2613d8db37f325ffc2eff7e120d01c151a2c"
+          },
+          "observation": {
+            "file": "en-play-again.json",
+            "bytes": 1716,
+            "sha256": "8a9706b11539a1c5c08811ab4f03a1093804cec81b81675d5bfe2bea1efef76f"
+          }
+        },
+        {
+          "phase": "reopened",
+          "png": {
+            "file": "en-reopened.png",
+            "bytes": 61603,
+            "sha256": "54e6e62b27fff547176527c0e63e2613d8db37f325ffc2eff7e120d01c151a2c"
+          },
+          "observation": {
+            "file": "en-reopened.json",
+            "bytes": 1714,
+            "sha256": "9c2eb887197f6f43eadf3b885b59363c88a0118aa1d29b2a9972a46a4a93a59b"
+          }
+        }
+      ]
+    },
+    {
+      "language": "ro",
+      "completedHands": 24,
+      "newMatchIdentity": true,
+      "restoredExactCheckpoint": true,
+      "restoredVisibleBoard": true,
+      "checkpoints": {
+        "initial": {
+          "file": "ro-checkpoint-initial.json",
+          "bytes": 1145,
+          "sha256": "f7ac6f2fc29514111d89e96663815d44a49363ad73975b4c8304869a65793759"
+        },
+        "completed": {
+          "file": "ro-checkpoint-completed.json",
+          "bytes": 2125,
+          "sha256": "43bb32b14010fea46bc8badc544d0c4da680ef095dc0178b7002ba85dd8e2fad"
+        },
+        "fresh": {
+          "file": "ro-checkpoint-fresh.json",
+          "bytes": 1146,
+          "sha256": "a73d87d0e91af522dee87339dbec5ab0a92ed1b89bd71772b25b99d35ac8683c"
+        }
+      },
+      "captures": [
+        {
+          "phase": "achievements",
+          "png": {
+            "file": "ro-achievements.png",
+            "bytes": 89893,
+            "sha256": "1a61f32ae9c37d79d598ebab6847d03be61ae5eb54db130f51be5e9a46014f8d"
+          },
+          "observation": {
+            "file": "ro-achievements.json",
+            "bytes": 2534,
+            "sha256": "4affc6e89d1be4f86c059a34808cbe3cd17e9ab579d73a40b7c2c19bac5d4776"
+          }
+        },
+        {
+          "phase": "settings",
+          "png": {
+            "file": "ro-settings.png",
+            "bytes": 65350,
+            "sha256": "4d01cd4d1dd049447bbb750d110a9ea83403d6d2f6a43e09bba1e7fb31442fdd"
+          },
+          "observation": {
+            "file": "ro-settings.json",
+            "bytes": 2017,
+            "sha256": "48f3f6448eed6a0fdbb7a16f4a724ca232ea2d4e2420d0b60c8d81c87402afd9"
+          }
+        },
+        {
+          "phase": "final-score",
+          "png": {
+            "file": "ro-final-score.png",
+            "bytes": 72247,
+            "sha256": "20654b91e4196a37b5466355f9e4126e2851defbfbd1239d79832a0de650d560"
+          },
+          "observation": {
+            "file": "ro-final-score.json",
+            "bytes": 1453,
+            "sha256": "264ed3a89e2107e3d7f40b46901d82139e7a04dcf8c52eb1de16df333dd27ef8"
+          }
+        },
+        {
+          "phase": "play-again",
+          "png": {
+            "file": "ro-play-again.png",
+            "bytes": 62842,
+            "sha256": "714fd56dfc229f2cf7f8419175c6a6a9f66094ce28e2201cdfa61c287dfa2986"
+          },
+          "observation": {
+            "file": "ro-play-again.json",
+            "bytes": 1720,
+            "sha256": "3bde402e760f059ebdd185990e5b64a41d4c0be849afa427dbba336fe4994eed"
+          }
+        },
+        {
+          "phase": "reopened",
+          "png": {
+            "file": "ro-reopened.png",
+            "bytes": 62842,
+            "sha256": "714fd56dfc229f2cf7f8419175c6a6a9f66094ce28e2201cdfa61c287dfa2986"
+          },
+          "observation": {
+            "file": "ro-reopened.json",
+            "bytes": 1720,
+            "sha256": "29b2dd847d177e449779836049851dc8b96df4eb610e6ddc8f3a7e7df28dada1"
+          }
+        }
+      ]
+    }
+  ]
+}
