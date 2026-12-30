@@ -54,7 +54,7 @@ class BrowserExtent {
                 var test = check.result();
                 String title = test.required("name").asText();
                 var status = AtfReportStatus.valueOf(test.required("status").asText());
-                var raw = session.startScenario(suite(check.layer()), "Card Table", title,
+                var raw = session.startScenario(BrowserEvidenceShape.suite(check.layer()), "Card Table", title,
                         List.of(check.layer(), "recorded-evidence"));
                 try (var scenario = UiExtentReportSession.adaptScenario(raw, profile, title);
                      var phase = scenario.startPhase("TEST BODY")) {
@@ -100,7 +100,7 @@ class BrowserExtent {
         if (test.path("id").asText().startsWith("MATCH-ANCHORS-"))
             BrowserFlowBudget.verify(test);
         String layer = test.path("layer").asText(defaultLayer);
-        suite(layer);
+        BrowserEvidenceShape.suite(layer);
         var steps = new ArrayList<Step>();
         var ids = new HashSet<String>();
         if (test.has("steps")) {
@@ -154,9 +154,7 @@ class BrowserExtent {
 
     private static List<ReportScreenshot> captures(JsonNode test, Path directory) throws Exception {
         var captures = new ArrayList<ReportScreenshot>();
-        if (test.has("images") && !test.get("images").isArray())
-            throw new IllegalArgumentException("Captured images must be an array");
-        for (var image : test.path("images")) {
+        for (var image : BrowserEvidenceShape.images(test)) {
             Path png = directory.resolve(image.required("file").asText()).toRealPath();
             if (!png.getParent().equals(directory)) throw new IllegalArgumentException("Image escaped evidence root");
             String payload = Base64.getEncoder().encodeToString(Files.readAllBytes(png));
@@ -164,16 +162,6 @@ class BrowserExtent {
             captures.add(new ReportScreenshot(image.required("title").asText(), payload));
         }
         return List.copyOf(captures);
-    }
-
-    private static String suite(String layer) {
-        return switch (layer) {
-            case "component" -> "Browser components";
-            case "ui" -> "Browser UI";
-            case "android-component" -> "Android components";
-            case "android-comparison" -> "Android and Web comparison";
-            default -> throw new IllegalArgumentException("Unknown evidence layer: " + layer);
-        };
     }
 
     private static String display(JsonNode value) {

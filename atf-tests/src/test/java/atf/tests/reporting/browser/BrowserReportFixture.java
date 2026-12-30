@@ -31,14 +31,16 @@ final class BrowserReportFixture {
         Path project = GovernanceProject.locateProjectRoot();
         Path source = project.resolve("atf-ui-browser/tests/BrowserExtent.java");
         Path budget = project.resolve("atf-ui-browser/src/test/java/ro/cardtable/testing/browser/reporting/BrowserFlowBudget.java");
+        Path shape = project.resolve("atf-ui-browser/src/test/java/ro/cardtable/testing/browser/reporting/BrowserEvidenceShape.java");
         int result = ToolProvider.getSystemJavaCompiler().run(null, null, null, "-proc:none", "-encoding", "UTF-8",
-                "-cp", System.getProperty("java.class.path"), "-d", classes.toString(), source.toString(), budget.toString());
+                "-cp", System.getProperty("java.class.path"), "-d", classes.toString(), source.toString(), budget.toString(), shape.toString());
         if (result != 0) throw new IllegalStateException("Browser publisher compilation failed: " + result);
         return new URLClassLoader(new java.net.URL[]{classes.toUri().toURL()}, BrowserReportFixture.class.getClassLoader()) {
             @Override protected Class<?> loadClass(String name, boolean resolve) throws ClassNotFoundException {
                 if (!name.equals(PUBLISHER_CLASS) && !name.startsWith(PUBLISHER_CLASS + "$")
-                        && !name.equals(PUBLISHER_PACKAGE + "BrowserFlowBudget")) return super.loadClass(name, resolve);
-                // The isolated publisher must use the freshly compiled entry point, records and verifier.
+                        && !name.equals(PUBLISHER_PACKAGE + "BrowserFlowBudget")
+                        && !name.equals(PUBLISHER_PACKAGE + "BrowserEvidenceShape")) return super.loadClass(name, resolve);
+                // The isolated publisher must use the freshly compiled entry point, records and validators.
                 synchronized (getClassLoadingLock(name)) {
                     Class<?> type = findLoadedClass(name);
                     if (type == null) type = findClass(name);

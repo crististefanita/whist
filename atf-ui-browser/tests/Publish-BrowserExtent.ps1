@@ -18,6 +18,7 @@ New-Item -ItemType Directory -Path $classes -ErrorAction Stop | Out-Null
 $publisherSources = @(
     (Join-Path $PSScriptRoot 'BrowserExtent.java')
     (Join-Path $owner 'atf-ui-browser/src/test/java/ro/cardtable/testing/browser/reporting/BrowserFlowBudget.java')
+    (Join-Path $owner 'atf-ui-browser/src/test/java/ro/cardtable/testing/browser/reporting/BrowserEvidenceShape.java')
     (Join-Path $owner 'atf-test-android/src/main/java/atf/android/evidence/flow/UiSanityPlan.java')
 )
 & javac -proc:none -encoding UTF-8 -cp $classpath -d $classes @publisherSources

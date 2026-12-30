@@ -23,6 +23,7 @@ import org.junit.platform.launcher.core.LauncherConfig;
 import org.junit.platform.launcher.core.LauncherDiscoveryRequestBuilder;
 import org.junit.platform.launcher.core.LauncherFactory;
 import org.junit.platform.launcher.listeners.SummaryGeneratingListener;
+import ro.cardtable.testing.browser.reporting.BrowserEvidenceShapeUnitTest;
 import ro.cardtable.testing.browser.reporting.BrowserFlowBudgetUnitTest;
 
 import static atf.testkit.assertions.AuditedAssertions.assertEquals;
@@ -49,7 +50,8 @@ class GameEvidenceBodiesContractTest {
                 entry(LearningReceiptAdmissionUnitTest.class, 8L),
                 entry(ReportHeapProfileUnitTest.class, 1L),
                 entry(NativeModuleResultsUnitTest.class, 3L),
-                entry(BrowserFlowBudgetUnitTest.class, 7L));
+                entry(BrowserFlowBudgetUnitTest.class, 7L),
+                entry(BrowserEvidenceShapeUnitTest.class, 4L));
         var request = LauncherDiscoveryRequestBuilder.request()
                 .selectors(unitPopulation.keySet().stream().map(Class::getName).sorted()
                         .map(DiscoverySelectors::selectClass).toList())
