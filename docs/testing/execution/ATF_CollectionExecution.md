@@ -34,19 +34,28 @@ The [Maven suite catalog](../../../config/atf-test-suites.json) binds each prima
 | In-memory values, typed text, entities, fragment order, selection policies and captured configuration | Unit | Preserve each positive and negative JUnit case. |
 | Filesystem integration, real rendering, processes, publication or Android | Component | Keep observations that let a reader audit the exercised boundary. |
 
-- The [reporting gate](../../../atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java) runs 82 unit cases and records their JUnit identities in one component invocation.
-- The [browser evidence unit tests](../../../atf-ui-browser/src/test/java/ro/cardtable/testing/browser/reporting/BrowserEvidenceShapeUnitTest.java) reject malformed image inventories. The [Reporting component](../../../atf-tests/src/test/java/atf/tests/reporting/browser/BrowserExtentPublicationComponentTest.java) uses real files to refuse missing PNGs, files outside the evidence directory and invalid PNGs before writing HTML.
-- The [current Reporting comparison](../../../artifacts/qualification/reporting-browser-capture-preflight-shift.json) passed 35/35 before and 34/34 after. The controlled replay kept the unchanged captures and replaced two publication-refusal invocations with one combined preflight. Both HTML reports were restored offline byte for byte.
+- The [reporting gate](../../../atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java) runs 83 unit cases and records their JUnit identities in one component invocation.
+- The [presentation unit tests](../../../atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java) check optional context budgets across owners in AUTO, SUMMARY and FULL. The [publication matrix](../../../atf-tests/src/test/java/atf/tests/reporting/GameReportPublicationContractTest.java) exercises both HTML renderers in every mode and verifies all comparisons and original PNG bytes.
+- The [current Reporting comparison](../../../artifacts/qualification/reporting-game-publication-matrix-shift.json) passed 34/34 before and 31/31 after. The controlled replay removed three renderer combinations and used the four updated publication captures and the new unit-gate evidence. Both HTML reports were restored offline byte for byte.
 - Compare canonical HTML and execution receipts using the [retention contract](../../platform/ATF_ReleaseRetention.md). Keep admitted Android captures with their scenarios and compare synthetic report mutations exactly.
+
+| Extent output | Before (B) | After (B) |
+|---|---:|---:|
+| HTML | 3 257 325 | 3 209 305 |
+| Compact template | 22 866 | 22 312 |
+| Compact store | 2 551 536 | 2 546 740 |
+
+<details>
+<summary><strong>Focused Extent comparisons and earlier qualifications</strong></summary>
+
+- The [browser evidence unit tests](../../../atf-ui-browser/src/test/java/ro/cardtable/testing/browser/reporting/BrowserEvidenceShapeUnitTest.java) reject malformed image inventories. The [Reporting component](../../../atf-tests/src/test/java/atf/tests/reporting/browser/BrowserExtentPublicationComponentTest.java) uses real files to refuse missing PNGs, files outside the evidence directory and invalid PNGs before writing HTML.
+- The [Browser capture preflight comparison](../../../artifacts/qualification/reporting-browser-capture-preflight-shift.json) passed 35/35 before and 34/34 after. The controlled replay kept the unchanged captures and replaced two publication-refusal invocations with one combined preflight. Both HTML reports were restored offline byte for byte.
 
 | Extent output | Before (B) | After (B) |
 |---|---:|---:|
 | HTML | 3 272 876 | 3 257 422 |
 | Compact template | 22 964 | 22 760 |
 | Compact store | 2 553 246 | 2 551 372 |
-
-<details>
-<summary><strong>Focused Extent comparisons and earlier qualifications</strong></summary>
 
 - The [HTML audit unit cases](../../../atf-tests/src/test/java/atf/tests/learning/LearningReportHtmlAuditUnitTest.java) verify a valid report and reject six distinct mutations to comparisons, ownership, context, verdict and timing. The [Reporting component](../../../atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractTest.java) still rejects a checkpoint moved between invocations in a real FULL report.
 - The [Learning HTML audit comparison](../../../artifacts/qualification/reporting-learning-html-audit-unit-shift.json) passed 36/36 before and 35/35 after. The controlled replay retired the six-mutation component case and substituted the updated FULL witness and unit gate. Both HTML reports were restored offline byte for byte.
