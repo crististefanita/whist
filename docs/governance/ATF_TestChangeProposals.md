@@ -4392,3 +4392,31 @@ testChanges:
       - config/atf-component-dependencies.json
       - config/atf-component-reader-seals.json
 ```
+
+## Publicarea raportului de joc și verificarea unitară a bugetului
+
+```yaml
+testChanges:
+  - id: WHIST-GAME-PUBLICATION-MATRIX-UNIT-OWNER-EN
+    status: ACTIVE
+    base: e66312ee22962b75a94a10e751b73a51d9ac4bf2
+    expires: 2027-01-31
+    reason: Verify shared optional context accounting at unit while retaining real Extent and fallback HTML, original PNGs, all detail modes and interrupted publication.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfUnitSuite,AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/GameReportPublicationContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - config/atf-component-reader-seals.json
+  - id: WHIST-GAME-PUBLICATION-MATRIX-UNIT-OWNER-RO
+    status: ACTIVE
+    base: 90544cc09d27b9bf3775cb11c8419bfcb937b5ac
+    expires: 2027-01-31
+    reason: Verify shared optional context accounting at unit while retaining real Extent and fallback HTML, original PNGs, all detail modes and interrupted publication.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfUnitSuite,AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/GameReportPublicationContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - config/atf-component-reader-seals.json
+```
