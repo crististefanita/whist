@@ -4230,3 +4230,33 @@ testChanges:
       - config/atf-component-dependencies.json
       - config/atf-component-reader-seals.json
 ```
+
+## Verificarea unitară a bugetului comun pentru rapoarte FULL
+
+```yaml
+testChanges:
+  - id: WHIST-FULL-PRESENTATION-UNIT-EN
+    status: ACTIVE
+    base: 8dba8582b00506d223e3720fa7a5aab4f4e8de63
+    expires: 2027-01-31
+    reason: Check shared FULL budget and owner accounting in the presentation unit suite while retaining real Extent and fallback publications.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfUnitSuite,AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/GameReportPublicationContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+  - id: WHIST-FULL-PRESENTATION-UNIT-RO
+    status: ACTIVE
+    base: 740616bd61dbbf501483e3a0ab5a125ec559ed0a
+    expires: 2027-01-31
+    reason: Check shared FULL budget and owner accounting in the presentation unit suite while retaining real Extent and fallback publications.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfUnitSuite,AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/GameReportPublicationContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+```
