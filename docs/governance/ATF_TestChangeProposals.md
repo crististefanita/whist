@@ -4120,3 +4120,41 @@ testChanges:
       - config/atf-component-dependencies.json
       - config/atf-component-reader-seals.json
 ```
+
+## Web step validation and fixture process readiness
+
+```yaml
+testChanges:
+  - id: WHIST-BROWSER-STEP-UNIT-EN
+    status: ACTIVE
+    base: 0bcf88a23026fe678fb9dc6a63e2010bbc3b9204
+    expires: 2027-01-31
+    reason: Move deterministic Web step checks to unit coverage, retain physical publication checks and observe fixture readiness before interruption.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfUnitSuite,AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test && node --test --test-concurrency=1 atf-tests/tools/fixture-process.test.mjs'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/browser/BrowserExtentPublicationComponentTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/browser/BrowserReportFixture.java
+      - atf-tests/tools/fixture-process.test.mjs
+      - atf-ui-browser/src/test/java/ro/cardtable/testing/browser/reporting/BrowserEvidenceShape.java
+      - atf-ui-browser/src/test/java/ro/cardtable/testing/browser/reporting/BrowserEvidenceShapeUnitTest.java
+      - atf-ui-browser/tests/BrowserExtent.java
+      - config/report-producers.json
+      - config/atf-component-reader-seals.json
+  - id: WHIST-BROWSER-STEP-UNIT-RO
+    status: ACTIVE
+    base: e2598a647ce1cf75f5622e76634e4266084464a4
+    expires: 2027-01-31
+    reason: Move deterministic Web step checks to unit coverage, retain physical publication checks and observe fixture readiness before interruption.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfUnitSuite,AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test && node --test --test-concurrency=1 atf-tests/tools/fixture-process.test.mjs'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/browser/BrowserExtentPublicationComponentTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/browser/BrowserReportFixture.java
+      - atf-tests/tools/fixture-process.test.mjs
+      - atf-ui-browser/src/test/java/ro/cardtable/testing/browser/reporting/BrowserEvidenceShape.java
+      - atf-ui-browser/src/test/java/ro/cardtable/testing/browser/reporting/BrowserEvidenceShapeUnitTest.java
+      - atf-ui-browser/tests/BrowserExtent.java
+      - config/report-producers.json
+      - config/atf-component-reader-seals.json
+```
