@@ -34,9 +34,14 @@ flowchart LR
 
 </details>
 
+<details>
+<summary><strong>Policy changes, publication and new games</strong></summary>
+
 A policy change adds [reserved assessment](../learning/README.md) after domain regressions. A change of publication requires [results audit](reporting/ATF_Audit.md), and reorganisation shall be verified by [Governance](../governance/README.md).
 
 For another game, [admission of domain](../learning/ATF_GameTransfer.md) requires confirmed rules, permitted observation and oracle before the first components. The Whist collections and their mock retain the domain for which they were built; the new adapter qualifies for its own states and transitions.
+
+</details>
 
 ## Common strategy
 
@@ -132,6 +137,9 @@ These rows describe executable boundaries, not Maven annotations. Source-set own
 
 ### Consumed binary libraries
 
+<details>
+<summary><strong>Consumer checks and ownership limits</strong></summary>
+
 | Library | Local verification | Ownership limit |
 |---|---|---|
 | Core | Public API and binary identity through Maven consumers. | Producer unit/component suites are outside the local reactor. |
@@ -139,6 +147,8 @@ These rows describe executable boundaries, not Maven annotations. Source-set own
 | Console | Consumer integration and diagnostics. | Consumer tests do not replace the producer's source tests. |
 | Mock | Consumer behavior with deliberately controlled boundaries. | Mocked outcomes remain explicit inputs, never fabricated live evidence. |
 | Test Kit | Layer, assertion and suite contracts through local consumers. | The versioned JAR/POM pair defines the local dependency. |
+
+</details>
 
 The [binary library index](../../lib/README.md) owns versions and provenance. Shared UI source modules remain in this checkout; exported AAR/JAR consumers verify the same delivered bytes and test archive instead of copying producer sources.
 
@@ -220,10 +230,15 @@ Primary suites own disjoint populations. Focused selections retain their primary
 
 The [audit contract](reporting/ATF_Audit.md) owns these checks. Each run verdict declares its scope; static inspection or a probe of one owner does not qualify the entire interactive tree.
 
+<details>
+<summary><strong>Invocation counting, reports and closure</strong></summary>
+
 - **Population:** class, method and parameterized invocation identify a case; assertions, checkpoints and played hands are distinct units.
 - **Overlap:** running a class individually and through a suite, or publishing the same selection in Extent and fallback, does not add unique cases.
 - **Reporting:** component selections and E2E publish aggregate Extent reports on the suite or stated purpose, with comparisons captured during the test. JUnit results and captures are part of the selection audit without replacing the comparison data; unit tests remain a separate category.
 - **Closure:** reconcile executed and requested selections; a missing case, an abort or a relevant omission is explained prior to the qualification.
+
+</details>
 
 ## Results on versions
 
@@ -237,6 +252,9 @@ The [audit contract](reporting/ATF_Audit.md) owns these checks. Each run verdict
 
 A canonical report is an identified selection. Focused suites are declared subsets of primary selection; the same invocation executed through multiple entries is counted once in the single population.
 
+<details>
+<summary><strong>Evidence navigation, retention and delivery</strong></summary>
+
 - **Navigation:** component and E2E have distinct entries to canonical HTMLs of the selections.
 - **Content:** unit results use JUnit. Component Extent keeps inputs and expected/observed values without screenshots. Short E2E uses inline Base64 captures for the selected observation points. Audit data retains its identity and provenance.
 - **Retention:** remove separate copies after data reconciliation and detached-HTML verification. Unique unmigrated data blocks final acceptance and remains explicitly identified.
@@ -244,6 +262,8 @@ A canonical report is an identified selection. Focused suites are declared subse
 - **Version:** [Release catalog](../../artifacts/README.md) links results, captures and limits; this guide keeps the generic strategy. History follows [retention policy](../platform/ATF_ReleaseRetention.md).
 
 - **Process:** [delivery index](../../artifacts/index.json) selects the active dossier. The [delivery contract](../platform/ATF_AndroidDelivery.md#folder-of-a-version) owns its structure and publication.
+
+</details>
 
 ## Execution and audit
 
