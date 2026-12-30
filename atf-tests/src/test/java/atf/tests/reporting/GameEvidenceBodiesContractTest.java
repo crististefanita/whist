@@ -7,6 +7,7 @@ import atf.tests.learning.InlineComparisonValuesUnitTest;
 import atf.tests.learning.LearningReceiptAdmissionUnitTest;
 import atf.tests.reporting.acceptance.NativeModuleResultsUnitTest;
 import atf.tests.reporting.acceptance.heap.ReportHeapProfileUnitTest;
+import atf.tests.reporting.autonomy.DetachedReviewUnitTest;
 import atf.tests.reporting.autonomy.StandaloneReportReferencesUnitTest;
 import atf.tests.reporting.text.ReportTextValueMatcherTest;
 import java.util.Map;
@@ -42,6 +43,7 @@ class GameEvidenceBodiesContractTest {
                 entry(GameReportTextAuditContractTest.class, 3L),
                 entry(EvidenceSelectionPolicyUnitTest.class, 12L),
                 entry(GameReportPresentationUnitTest.class, 7L),
+                entry(DetachedReviewUnitTest.class, 1L),
                 entry(StandaloneReportReferencesUnitTest.class, 6L),
                 entry(InlineComparisonValuesUnitTest.class, 2L),
                 entry(LearningReceiptAdmissionUnitTest.class, 8L),
