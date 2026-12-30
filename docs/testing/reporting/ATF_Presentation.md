@@ -12,7 +12,7 @@ O politică imutabilă controlează selecția AUTO, SUMMARY și FULL și limitel
 | [`config/atf.yaml`](../../../config/atf.yaml) | Previzualizarea comparațiilor și bugetul conținutului; cale explicită prin `atf.report.config`. |
 | `EvidencePolicy` și `GameReportConfiguration` | Rezolvarea configurației o singură dată pentru publicare. |
 
-Schimbarea ulterioară a configurației nu modifică obiectul deja capturat. [GameReportConfiguration](../../../atf-tests/src/main/java/atf/tests/reporting/GameReportConfiguration.java) cere previzualizarea comparațiilor de 240 de caractere și un buget pozitiv al corpurilor; o altă valoare a previzualizării este refuzată de adaptorul curent.
+Fiecare publicare folosește configurația capturată, inclusiv după o editare ulterioară a fișierului YAML. Adaptorul cere previzualizări de 240 de caractere și un buget pozitiv pentru corpuri. [GameReportConfiguration](../../../atf-tests/src/main/java/atf/tests/reporting/GameReportConfiguration.java) · [Testul unitar al instantaneului de politică](../../../atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java)
 
 Cheile necunoscute ori duplicate, documentele multiple, tipurile invalide, depășirile numerice și limitele nepozitive sunt refuzate la încărcare. Valorile implicite se consultă în [configurația efectivă](../../../config/game-evidence.yml).
 

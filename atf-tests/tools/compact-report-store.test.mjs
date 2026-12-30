@@ -111,6 +111,7 @@ test('published CLI keeps canonical non-report files and restores compacted repo
   assert.deepEqual({reports: packed.reports, references: packed.references, uniqueBodies: packed.uniqueBodies},
     {reports: 2, references: 4, uniqueBodies: 2});
   const index = JSON.parse(await fs.readFile(path.join(f.store, publishedReportIndexPath), 'utf8'));
+  assert.equal(index.schemaVersion, 1);
   const shared = digest(Buffer.from('Început &amp; final\r\n'));
   assert.equal(index.bodies.filter(entry => entry.sha256 === shared).length, 1);
   assert.deepEqual(index.reports.find(row => row.path === one).references, [shared, shared, null]);
@@ -128,6 +129,47 @@ test('published CLI keeps canonical non-report files and restores compacted repo
   const restored = cli('restore-published', f.store, f.restored);
   assert.equal(restored.manifestSha256, packed.manifestSha256);
   for (const [file, bytes] of f.content) assert.deepEqual(await fs.readFile(path.join(f.restored, file)), bytes, file);
+});
+
+test('component templates share exact theme assets and restore from Brotli', async t => {
+  const f = await fixture(t);
+  const second = 'reports/component/second/component-report.html';
+  const css = '\n.icon { color: red; }\r\n';
+  const scriptBody = '\nconst smaller = (a, b) => a < b;\r\n';
+  const markup = '<style data-atf-inline="font-awesome.min.css">' + css + '</style>'
+    + '<script data-atf-inline="spark-script.js">' + scriptBody + '</script>'
+    + '<div class="step">A report step</div>\r\n'.repeat(240);
+  for (const [file, contents] of [[one, Buffer.concat([Buffer.from(markup), f.content.get(one)])],
+    [second, Buffer.from(markup + body('another result'))]]) {
+    f.manifest.integrity.files = f.manifest.integrity.files.filter(row => row.path !== file);
+    f.manifest.integrity.files.push({path: file, bytes: contents.length, sha256: digest(contents)});
+    f.content.set(file, contents);
+    await put(f.candidate, file, contents);
+  }
+  const manifest = Buffer.from(json(f.manifest));
+  f.content.set(manifestName, manifest);
+  await put(f.candidate, manifestName, manifest);
+
+  await packPublishedReportStore(f.candidate, f.store);
+  const index = JSON.parse(await fs.readFile(path.join(f.store, publishedReportIndexPath), 'utf8'));
+  assert.equal(index.schemaVersion, 2);
+  const assets = {'font-awesome': digest(css), 'spark-script': digest(scriptBody)};
+  for (const file of [one, second]) {
+    const report = index.reports.find(row => row.path === file);
+    assert.deepEqual(report.assets, assets);
+    assert.equal(report.encoding, 'br');
+    assert.ok(report.bytes < f.content.get(file).length);
+  }
+  for (const sha of Object.values(assets)) assert.equal(index.bodies.filter(row => row.sha256 === sha).length, 1);
+  assert.equal(index.reports.find(row => row.path === two).encoding, undefined);
+  cli('restore-published', f.store, f.restored);
+  for (const [file, bytes] of f.content) assert.deepEqual(await fs.readFile(path.join(f.restored, file)), bytes, file);
+
+  const encoded = path.join('reports/compact/templates', one + '.br');
+  const damaged = await fs.readFile(path.join(f.store, encoded));
+  damaged[0] ^= 0xff;
+  await put(f.store, encoded, damaged);
+  await assert.rejects(verifyPublishedReportStore(f.store), /COMPACT_TEMPLATE_HASH/);
 });
 
 test('publication binds the independently verified manifest and reserves the storage paths', async t => {

@@ -68,7 +68,10 @@ async function fixture(t, version = '0.34.0') {
   ].join('\n'));
   const body = JSON.stringify({result: 'verified original bytes '.repeat(20)});
   const occurrence = '<pre class="json-code atf-observation-body" tabindex="0">' + body + '</pre>';
-  const report = Buffer.from('<html><body>\r\n' + occurrence.repeat(3) + '\r\n</body></html>\r\n');
+  const theme = '<style data-atf-inline="font-awesome.min.css">.icon { color: red; }</style>';
+  const rows = '<div class="step">A report step</div>\r\n'.repeat(160);
+  const report = Buffer.from('<html><head>' + theme + '</head><body>\r\n' + rows
+    + occurrence.repeat(3) + '\r\n</body></html>\r\n');
   const manifest = Buffer.from(JSON.stringify({release: {versionName: version}, integrity: {
     schemaVersion: 1, kind: 'OBSERVED_PAYLOAD_HASHES', files: [{path: reportPath, bytes: report.length, sha256: digest(report)}]
   }}) + '\r\n');

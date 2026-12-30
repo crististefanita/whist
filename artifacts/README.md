@@ -47,7 +47,7 @@ Pregătirea, calificarea și publicarea urmează [procesul RAG](../docs/testing/
 
 [Auditul offline al unei versiuni păstrate](../docs/platform/ATF_ReleaseRetention.md#offline-retained-release-audit) verifică dosarul arhivat și găsește selectorul și raportul original al unui flux Android indicat.
 
-Dosarele noi păstrează dovezile de invocare sub `reports/component/`, într-un depozit comun. Dosarele istorice păstrează arhivele `invocation-originals.tar.gz` și `invocation-inherited.tar.gz` declarate în manifeste. [Stocare și recuperare](../docs/platform/ATF_ReleaseRetention.md#compact-published-evidence)
+Depozitul compact partajează resursele temei între șabloanele componentelor și restaurează HTML-ul original octet cu octet. Dosarele noi păstrează dovezile de invocare sub `reports/component/`, într-un depozit comun. Dosarele istorice păstrează arhivele `invocation-originals.tar.gz` și `invocation-inherited.tar.gz` declarate în manifeste. [Stocare și recuperare](../docs/platform/ATF_ReleaseRetention.md#compact-published-evidence) · [Măsurarea spațiului pentru 0.36.0](qualification/component-report-storage-0360.json)
 
 Recuperarea componentelor publică raportul acceptat și recipisele de recuperare. Încercările intermediare rămân în zona temporară externă. [Dovezi de recuperare](../docs/testing/reporting/ATF_Handoff.md#component-release-recovery)
 

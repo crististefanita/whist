@@ -166,12 +166,12 @@ Un manifest schimbat invalidează observația sa chiar dacă APK-ul este neschim
 
 | Dovadă | Stocare și recuperare |
 |---|---|
-| Observații Extent | Dosarul publicat păstrează o singură copie a fiecărui corp text identic per SHA-256. O pagină HTML mică la calea originală indică restaurarea offline. |
+| Observații Extent | Corpurile identice ale observațiilor și resursele comune ale temei se stochează o singură dată per SHA-256. Șabloanele componentelor folosesc Brotli când reduce dimensiunea. Calea HTML originală indică restaurarea offline. |
 | Invocări originale și preluate | Un inventar comun referă fișierele identice din dosar sau un singur corp stocat per SHA-256. Pentru reluare, restaurează seturile sigilate în directorul temporar extern. |
 | Încercări și recuperare | Din 0.35.0, dosarul păstrează raportul acceptat, recipisa de execuție și checkpointul de recuperare, plus recipisa de reparare a sursei când este necesară. Rapoartele încercărilor rămân în zona temporară externă. |
 | Versiuni istorice | Auditează reprezentarea originală, inclusiv arhivele existente de invocări, la commiturile fixate. |
 
-Căile, dimensiunile și digesturile din manifest descriu dovezile originale. Auditul offline reface acei octeți din forma compactă și verifică inventarul fizic față de index. [Comenzile de publicare și restaurare](../../release-tools/scripts/README.md#compact-publication)
+Căile, dimensiunile și digesturile din manifest descriu dovezile originale. Auditul offline reface acei octeți din forma compactă și verifică inventarul fizic față de index. Cititorul acceptă și formatul compact anterior. [Comenzile de publicare și restaurare](../../release-tools/scripts/README.md#compact-publication)
 
 Poarta de release refuză căile din directoare `attempts/` în dosarele noi. Edițiile anterioare își păstrează dovezile și manifestele originale în procesul de rotație. [Recipise și zonă de lucru](../testing/reporting/ATF_Handoff.md#component-release-recovery)
 

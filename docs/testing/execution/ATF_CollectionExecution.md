@@ -31,10 +31,10 @@ Runnerul colecțiilor deține pregătirea izolată a surselor, admiterea depende
 
 | Contract exercitat | Nivel | Dovadă de calificare |
 | --- | --- | --- |
-| Valori din memorie, text tipizat, entități, ordinea fragmentelor și reguli de selecție | Unitar | Păstrează fiecare caz JUnit pozitiv și negativ. |
-| Fișiere, randare efectivă, procese, publicare sau Android | Componentă | Păstrează observațiile care permit auditarea contractului exercitat. |
+| Valori din memorie, text tipizat, entități, ordinea fragmentelor, reguli de selecție și configurație capturată | Unitar | Păstrează fiecare caz JUnit pozitiv și negativ. |
+| Integrare cu sistemul de fișiere, randare efectivă, procese, publicare sau Android | Componentă | Păstrează observațiile care permit auditarea contractului exercitat. |
 
-- [Poarta de raportare](../../../atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java) execută 52 de cazuri unitare și înregistrează identitățile JUnit într-o singură invocare de componentă.
+- [Poarta de raportare](../../../atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java) execută 53 de cazuri unitare și înregistrează identitățile JUnit într-o singură invocare de componentă.
 - Codecul de timp Android respinge în memorie câmpurile lipsă și identificatorii de flux, fază sau poziție care nu corespund. Extent și rendererul HTML de rezervă redau intervalele originale și resping prin publicatorul real o fază străină.
 - [Calificarea valorilor comparate](../../../artifacts/qualification/reporting-comparison-values-unit-shift.json) a trecut 49/49 pe referință și 48/48 după mutare. Testele unitare verifică tipurile și decodarea fără pierderi. Componenta păstrează dovada HTML pentru JSON inline, JSON tipizat limitat și textul lung complet.
 - Compară HTML-ul canonic și recipisele execuției conform [contractului de retenție](../../platform/ATF_ReleaseRetention.md). Păstrează capturile Android lângă scenarii și verifică exact mutațiile rapoartelor sintetice.

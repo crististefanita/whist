@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {parseArgs} from 'node:util';
+import {brotliCompressSync, brotliDecompressSync, constants as zlib} from 'node:zlib';
 import {within} from './release-timing.mjs';
 import {digest, safeRelative} from './source-input-identity.mjs';
 
@@ -20,6 +21,17 @@ const checkout = fileURLToPath(new URL('../../', import.meta.url));
 const sha256 = /^[a-f0-9]{64}$/;
 const bodyStart = Buffer.from('<pre class="json-code atf-observation-body" tabindex="0">');
 const bodyEnd = Buffer.from('</pre>');
+const componentRoot = 'reports/component/';
+const assetTags = new Map([
+  ['spark-style', '<style data-atf-inline="spark-style.css">'],
+  ['font-awesome', '<style data-atf-inline="font-awesome.min.css">'],
+  ['report-theme', '<style id="atf-report-theme">'],
+  ['json-tree', '<script data-atf-inline="jsontree.js">'],
+  ['report-behaviour', '<script id="atf-report-behaviour" type="text/javascript">'],
+  ['spark-script', '<script data-atf-inline="spark-script.js">']
+].map(([role, start]) => [role, {start: Buffer.from(start),
+  end: Buffer.from(start.startsWith('<style') ? '</style>' : '</script>')}]));
+const brotli = {params: {[zlib.BROTLI_PARAM_QUALITY]: 4}};
 const utf8 = new TextDecoder('utf-8', {fatal: true, ignoreBOM: true});
 
 function require(condition, code, name = '') {
@@ -170,6 +182,31 @@ function isPooledBody(body) {
   return body.length > 0 && !body.includes(0x3c);
 }
 
+function editComponentAssets(bytes, name, replacement) {
+  const spans = [];
+  for (const [role, {start, end}] of assetTags) {
+    const opening = bytes.indexOf(start);
+    if (opening === -1) continue;
+    const from = opening + start.length, to = bytes.indexOf(end, from);
+    require(to !== -1, 'COMPACT_ASSET_BOUNDARY', name);
+    spans.push({role, from, to});
+  }
+  if (!spans.length) return bytes;
+  spans.sort((left, right) => left.from - right.from);
+  const parts = [];
+  let offset = 0;
+  for (const {role, from, to} of spans) {
+    require(from >= offset, 'COMPACT_ASSET_BOUNDARY', name);
+    parts.push(bytes.subarray(offset, from), replacement(role, bytes.subarray(from, to)));
+    offset = to;
+  }
+  return Buffer.concat([...parts, bytes.subarray(offset)]);
+}
+
+function publishedTemplatePath(report) {
+  return templateRoot + report.path + (report.encoding === 'br' ? '.br' : '');
+}
+
 async function requireFresh(output) {
   const existing = await fs.lstat(output).catch(error => {
     if (error.code === 'ENOENT') return null;
@@ -214,8 +251,9 @@ function openIndex(manifest, indexBytes, pool, layout) {
   const declared = new Map(files.map(row => [row.path, row]));
   if (layout.published) requirePublishedPaths(declared.keys());
   const index = JSON.parse(utf8.decode(indexBytes));
+  const version2 = layout.published && index?.schemaVersion === 2;
   require(indexBytes.equals(Buffer.from(JSON.stringify(index, null, 2) + '\n')), 'COMPACT_INDEX_FORMAT');
-  require(index?.schemaVersion === 1 && index.kind === layout.kind
+  require((index?.schemaVersion === 1 || version2) && index.kind === layout.kind
     && index.manifestSha256 === digest(manifest) && Number.isSafeInteger(index.pooledBytes) && index.pooledBytes >= 0
     && sha256.test(index.poolSha256 ?? '') && Array.isArray(index.bodies) && Array.isArray(index.reports),
   'COMPACT_INDEX');
@@ -230,7 +268,7 @@ function openIndex(manifest, indexBytes, pool, layout) {
     'COMPACT_BODY_INDEX');
     if (layout.published) require(hasFields(body, ['sha256', 'offset', 'bytes']), 'COMPACT_BODY_INDEX');
     const blob = pool.subarray(end, end + body.bytes);
-    require(isPooledBody(blob) && digest(blob) === body.sha256, 'COMPACT_BODY_HASH', body.sha256);
+    require((version2 || isPooledBody(blob)) && digest(blob) === body.sha256, 'COMPACT_BODY_HASH', body.sha256);
     bodies.set(body.sha256, blob);
     end += body.bytes;
     previous = body.sha256;
@@ -248,11 +286,25 @@ function openIndex(manifest, indexBytes, pool, layout) {
     'COMPACT_REPORT_INDEX', name);
     for (const hash of report.references) {
       if (hash === null) continue;
-      require(bodies.has(hash), 'COMPACT_BODY_REFERENCE', name);
+      require(bodies.has(hash) && (!version2 || isPooledBody(bodies.get(hash))), 'COMPACT_BODY_REFERENCE', name);
       used.add(hash);
     }
-    if (layout.published) require(hasFields(report, ['path', 'bytes', 'sha256', 'references'])
-      && report.references.some(Boolean), 'COMPACT_REPORT_INDEX', name);
+    if (layout.published) {
+      const fields = ['path', 'bytes', 'sha256', 'references'];
+      const component = version2 && name.startsWith(componentRoot);
+      if (component && report.encoding === 'br') fields.push('encoding');
+      if (component && report.assets) {
+        require(typeof report.assets === 'object' && !Array.isArray(report.assets)
+          && Object.keys(report.assets).length > 0, 'COMPACT_ASSET_INDEX', name);
+        fields.push('assets');
+        for (const [role, hash] of Object.entries(report.assets)) {
+          require(assetTags.has(role) && bodies.has(hash), 'COMPACT_ASSET_REFERENCE', name);
+          used.add(hash);
+        }
+      }
+      require(hasFields(report, fields) && (report.references.some(Boolean) || fields.includes('assets')),
+        'COMPACT_REPORT_INDEX', name);
+    }
     templates.set(report.path, report);
     priorReport = name;
   }
@@ -267,7 +319,7 @@ function openIndex(manifest, indexBytes, pool, layout) {
       if (templates.has(row.path)) {
         locators.add(physical);
         physicalPaths.push(physical);
-        physical = templateRoot + row.path;
+        physical = publishedTemplatePath(templates.get(row.path));
       }
     }
     data.set(row.path, physical);
@@ -281,7 +333,9 @@ function openIndex(manifest, indexBytes, pool, layout) {
     let original = physical;
     if (template) {
       verified(physical, template, 'COMPACT_TEMPLATE_HASH', name);
-      const restored = editBodies(physical, name, (body, position) => {
+      const shell = version2 && template.encoding === 'br'
+        ? brotliDecompressSync(physical, {maxOutputLength: expected.bytes}) : physical;
+      const restored = editBodies(shell, name, (body, position) => {
         const hash = template.references[position];
         if (hash === null) {
           require(!isPooledBody(body), 'COMPACT_INLINE_BODY', name);
@@ -293,6 +347,15 @@ function openIndex(manifest, indexBytes, pool, layout) {
       });
       require(restored.slots === template.references.length, 'COMPACT_REFERENCE_COUNT', name);
       original = restored.bytes;
+      if (version2 && template.assets) {
+        const missing = new Set(Object.keys(template.assets));
+        original = editComponentAssets(original, name, (role, body) => {
+          if (!missing.delete(role)) return body;
+          require(body.length === 0, 'COMPACT_ASSET_REFERENCE', name);
+          return bodies.get(template.assets[role]);
+        });
+        require(!missing.size, 'COMPACT_ASSET_REFERENCE', name);
+      }
     } else if (layout.published && isReport(name)) {
       editBodies(physical, name, body => {
         require(!isPooledBody(body), 'COMPACT_INLINE_BODY', name);
@@ -347,28 +410,43 @@ async function pack(candidate, output, layout, expectedManifestSha256) {
     if (layout.published) requirePublishedPaths(files.map(row => row.path));
     await requireInventory(source, [manifestName, ...files.map(row => row.path)]);
     const pool = new Map(), reports = [];
+    function storeBody(body) {
+      const hash = digest(body), existing = pool.get(hash);
+      if (existing) require(existing.equals(body), 'COMPACT_BODY_COLLISION');
+      else pool.set(hash, Buffer.from(body));
+      return hash;
+    }
     for (const row of files) {
       const original = verified(await readDirect(source, row.path), row, 'COMPACT_SOURCE_HASH', row.path);
       let stored = original;
       let physical = layout.published ? row.path : payload + row.path;
       if (isReport(row.path)) {
-        const references = [];
-        stored = editBodies(original, row.path, body => {
+        const references = [], assets = {};
+        const component = layout.published && row.path.startsWith(componentRoot);
+        if (component) stored = editComponentAssets(stored, row.path, (role, body) => {
+          if (body.length === 0) return body;
+          assets[role] = storeBody(body);
+          return Buffer.alloc(0);
+        });
+        stored = editBodies(stored, row.path, body => {
           if (!isPooledBody(body)) {
             references.push(null);
             return body;
           }
-          const hash = digest(body), existing = pool.get(hash);
-          if (existing) require(existing.equals(body), 'COMPACT_BODY_COLLISION');
-          else pool.set(hash, Buffer.from(body));
-          references.push(hash);
+          references.push(storeBody(body));
           return Buffer.alloc(0);
         }).bytes;
-        if (!layout.published || references.some(Boolean)) {
-          reports.push({path: row.path, bytes: stored.length, sha256: digest(stored), references});
+        const hasAssets = Object.keys(assets).length > 0;
+        if (!layout.published || references.some(Boolean) || hasAssets) {
+          const compressed = component && stored.length >= 4096 ? brotliCompressSync(stored, brotli) : null;
+          const encoded = compressed && compressed.length < stored.length;
+          if (encoded) stored = compressed;
+          const report = {path: row.path, bytes: stored.length, sha256: digest(stored), references,
+            ...(hasAssets ? {assets} : {}), ...(encoded ? {encoding: 'br'} : {})};
+          reports.push(report);
           if (layout.published) {
             await write(stage, row.path, locator(row.path));
-            physical = templateRoot + row.path;
+            physical = publishedTemplatePath(report);
           }
         }
       }
@@ -383,7 +461,8 @@ async function pack(candidate, output, layout, expectedManifestSha256) {
       offset += body.length;
     }
     const pooled = Buffer.concat(values, offset);
-    const index = {schemaVersion: 1, kind: layout.kind, manifestSha256: digest(manifest),
+    const schemaVersion = reports.some(report => report.assets || report.encoding) ? 2 : 1;
+    const index = {schemaVersion, kind: layout.kind, manifestSha256: digest(manifest),
       pooledBytes: pooled.length, poolSha256: digest(pooled), bodies, reports};
     await write(stage, manifestName, manifest);
     await write(stage, layout.poolPath, pooled);
