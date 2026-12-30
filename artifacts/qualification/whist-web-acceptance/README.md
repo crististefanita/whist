@@ -64,6 +64,18 @@ Lansatorul JVM a deschis aceeași mână de Whist românesc la patru locuri, cu 
 
 [Recipisa de calificare](evidence/desktop-forced-card-feedback.json) leagă indiciile randate de răspunsurile motorului. Clicurile refuzate au păstrat starea jocului și pozițiile cărților. Fiecare clic acceptat a depus o singură carte permisă.
 
+<a id="desktop-autogame-menu-pause"></a>
+
+## Pauza jocului automat în meniul desktop
+
+[Recipisa de calificare](evidence/desktop-autogame-menu-pause.json) acoperă aceeași mână de Whist românesc la patru locuri, cu dificultate Normală, în Edge, în EN și RO, cu text la 100%.
+
+| Stare | Verificare |
+| --- | --- |
+| Joc manual | Eticheta și caseta erau accesibile. Comanda avea spațiu propriu lângă titlu, meniu și atu. |
+| Meniu deschis | Comanda „Automat” a rămas bifată. Mâna și revizia au rămas neschimbate. |
+| Meniu închis | Prima comandă automată a jucat o carte permisă din starea pusă în pauză. Mâna s-a încheiat cu jocul automat oprit. |
+
 <a id="desktop-score-text-roles"></a>
 
 ## Rolurile textului în configurare și scor pe desktop
