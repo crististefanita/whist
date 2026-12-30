@@ -3978,8 +3978,6 @@ testChanges:
     paths:
       - atf-tests/src/test/java/atf/tests/reporting/autonomy/DetachedReviewComponentTest.java
       - atf-tests/src/test/java/atf/tests/reporting/acceptance/heap/PublicationFailureProcessComponentTest.java
-      - config/atf-component-dependencies.json
-      - config/atf-component-reader-seals.json
   - id: WHIST-REPORT-CHILD-PROCESS-OWNER-RO
     status: ACTIVE
     base: af7ed4bf130244b76a30055f71c98a9fef1e4dc9
@@ -3989,8 +3987,6 @@ testChanges:
     paths:
       - atf-tests/src/test/java/atf/tests/reporting/autonomy/DetachedReviewComponentTest.java
       - atf-tests/src/test/java/atf/tests/reporting/acceptance/heap/PublicationFailureProcessComponentTest.java
-      - config/atf-component-dependencies.json
-      - config/atf-component-reader-seals.json
 ```
 
 ## Verificări locale pentru raportarea Web
