@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "WEB-16",
+  "status": "BLOCKED",
+  "scope": "Android health admission after emulator restart",
+  "bootChanged": true,
+  "bootCompleted": true,
+  "androidActivityAndPackageQueriesResponded": true,
+  "currentUser": 0,
+  "normalDisplay": "1080x1920@440",
+  "focusedAndroidAnr": "com.google.android.apps.nexuslauncher",
+  "additionalAndroidAnr": "com.android.systemui",
+  "gameplay": {
+    "signedApk": "NOT_RUN",
+    "chrome": "NOT_RUN",
+    "pairedCaptures": 0
+  },
+  "deviceLeaseAcquiredForThisCheck": false,
+  "deviceMutationSent": false,
+  "samples": [
+    {
+      "path": "signed-run-03host-health.txt",
+      "bytes": 934,
+      "sha256": "3f0ea3df33e79f08bbe6ca1e552ecd56da01a2dbcada0e6db367bd681761671f",
+      "boot": "50728b7a-3ff9-48ec-a9b8-a1ddc902efd9",
+      "server": "1853",
+      "systemUi": "1989"
+    },
+    {
+      "path": "signed-run-03-host-health-followup.txt",
+      "bytes": 951,
+      "sha256": "7285dfbdefbf47ff20f160482ff4b9a5e2eee086cd9be80dd0aa904ae6e8b1db",
+      "boot": "50728b7a-3ff9-48ec-a9b8-a1ddc902efd9",
+      "server": "1853",
+      "systemUi": "1989",
+      "uptimeSeconds": 1286.4
+    }
+  ]
+}

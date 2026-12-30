@@ -62,6 +62,7 @@ The [Maven suite catalog](../../../config/atf-test-suites.json) binds each prima
 | [Required values and FULL overflow](../../../artifacts/qualification/reporting-full-overflow-unit-shift.json) | 13,069 B | 12,950 B |
 | [Inline and bounded comparison values](../../../artifacts/qualification/reporting-comparison-values-unit-shift.json) | 14,648 B | 15,290 B |
 | [Capture fingerprint](../../../artifacts/qualification/reporting-capture-integrity-unit-shift.json) | 13,156 B | 12,822 B |
+| [Captured YAML policy](../../../artifacts/qualification/reporting-policy-unit-shift.json) | 14,629 B | 14,343 B |
 
 Each comparison restored its canonical HTML byte for byte. [Report values](../../../artifacts/qualification/reporting-unit-shift.json) · [Receipt admission and heap profiles](../../../artifacts/qualification/reporting-admission-unit-shift.json)
 
