@@ -5,6 +5,7 @@ import atf.testkit.AtfComponentTest;
 import atf.tests.learning.EvidenceSelectionPolicyUnitTest;
 import atf.tests.learning.InlineComparisonValuesUnitTest;
 import atf.tests.learning.LearningReceiptAdmissionUnitTest;
+import atf.tests.learning.LearningReportHtmlAuditUnitTest;
 import atf.tests.reporting.acceptance.NativeModuleResultsUnitTest;
 import atf.tests.reporting.acceptance.heap.ReportHeapProfileUnitTest;
 import atf.tests.reporting.autonomy.DetachedReviewUnitTest;
@@ -48,6 +49,7 @@ class GameEvidenceBodiesContractTest {
                 entry(StandaloneReportReferencesUnitTest.class, 6L),
                 entry(InlineComparisonValuesUnitTest.class, 2L),
                 entry(LearningReceiptAdmissionUnitTest.class, 8L),
+                entry(LearningReportHtmlAuditUnitTest.class, 7L),
                 entry(ReportHeapProfileUnitTest.class, 1L),
                 entry(NativeModuleResultsUnitTest.class, 3L),
                 entry(BrowserFlowBudgetUnitTest.class, 7L),
