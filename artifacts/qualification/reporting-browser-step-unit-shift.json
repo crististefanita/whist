@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "kind": "WHIST_BROWSER_STEP_UNIT_QUALIFICATION",
+  "status": "PASS",
+  "scope": "Whole native reporting component selection, one-report published store",
+  "comparison": {
+    "releaseFingerprint": "86f422fb1efd8e6a2db8ac5f8f151ad714942202f34e4d57cd0fa792491e8742",
+    "launchContractSha256": "15473033f143280eba1add9400e1f58ad096a677df0e567453951ee89857cc7e",
+    "warmCompilerSha256": "eb502aa610719ba189bcde6fde4d4a4c73cf6e5d607ad3f9c7108da45bd7448d",
+    "before": {
+      "source": "0bcf88a23026fe678fb9dc6a63e2010bbc3b9204",
+      "componentsPassed": 43,
+      "nestedUnitsPassed": 65,
+      "canonicalBytes": 3425749,
+      "canonicalSha256": "40207791d9ab4afc801f8f55ea35d7199b72ac68ff7cd5072de60d8b9f50665c",
+      "executionSha256": "b32e8e430aaf76a46bd3ea3d9702d9e7a127cbb0f11e0c07603e41e4f22ba432",
+      "nativeReceiptSha256": "1de896fc7f415c2a1f1c78eee053c74ce5ecd103fbb348420f011cfc003acf20",
+      "provenanceSha256": "4fdb6a29158ea90f2e3e8836bff1555fb3fa13ff60a1dbc43a4e8a46786d1430",
+      "nestedCaptureSha256": "c4c95c7e4132971448676bd23532ff020cb22b29fba51e2f2d9d3c102a5af73b",
+      "templateBytes": 24524,
+      "reportStorageBytes": 2583996,
+      "uniqueBodies": 192,
+      "restoredSha256": "40207791d9ab4afc801f8f55ea35d7199b72ac68ff7cd5072de60d8b9f50665c",
+      "storedParts": {
+        "template": {
+          "bytes": 24524,
+          "sha256": "f94d8bb4e4dd56cf008e75be139f8895ea7d5b957d0c4fa57d0f533f2cae319b"
+        },
+        "pool": {
+          "bytes": 2516380,
+          "sha256": "8c1c125e445a9a663f8e776f5e0db3ef55a9890701999401b6b26a2e74e0614c"
+        },
+        "index": {
+          "bytes": 42649,
+          "sha256": "f5fcba9199c954a04d2e8f9cfa53248a206e3b815656494a2aeed2c7542eae16"
+        },
+        "bootstrap": {
+          "bytes": 443,
+          "sha256": "30ec5587409b08fd6e56225567b556cbf399428223958caf4459d5bd9d7b952d"
+        }
+      }
+    },
+    "after": {
+      "source": "bf6d4ce604c44483acfeec6c39cda0768fdbae05",
+      "componentsPassed": 42,
+      "nestedUnitsPassed": 73,
+      "canonicalBytes": 3408555,
+      "canonicalSha256": "cc7f77b720d16472d702a6a8102bdae5961d29e4067127aa05eb74e5dee8e0fd",
+      "executionSha256": "165b857299bb47fe80c069f6361fad1d433c94078ef054d6a8dc857bd66ffc2b",
+      "nativeReceiptSha256": "c89c0e97e4e4b729945c2fd2e869325181d7b2a654be68d3c5a93b58848ba541",
+      "provenanceSha256": "e7068737b3cd43398909e14265600e2b63ca3de8b31c2fdb36704f643310881f",
+      "nestedCaptureSha256": "4ec08961a6648b6d715649bbf3f48665d28897219ffa557c894f0f40f7ade074",
+      "templateBytes": 23883,
+      "reportStorageBytes": 2582645,
+      "uniqueBodies": 188,
+      "restoredSha256": "cc7f77b720d16472d702a6a8102bdae5961d29e4067127aa05eb74e5dee8e0fd",
+      "storedParts": {
+        "template": {
+          "bytes": 23883,
+          "sha256": "c7e4410707f542da083447251c42e4b23f02f92234187fd49611eb7fb5cb8d37"
+        },
+        "pool": {
+          "bytes": 2516536,
+          "sha256": "d15655e8e5fb6f16617807fa2bbcf0e242499a83171dffcef1cf83198f61e176"
+        },
+        "index": {
+          "bytes": 41783,
+          "sha256": "c9175fad1604520426a025bc4338b431d853a10d5e69b0ac5de01de21faf439e"
+        },
+        "bootstrap": {
+          "bytes": 443,
+          "sha256": "30ec5587409b08fd6e56225567b556cbf399428223958caf4459d5bd9d7b952d"
+        }
+      }
+    },
+    "removedComponentCase": "incompleteOrContradictoryStepEvidenceIsRejectedBeforePublication",
+    "retainedPhysicalComponentCase": "orderedStepsKeepEachActionBeforeAfterAndAssertionsInTheirOriginalOwner",
+    "canonical": {
+      "savedBytes": 17194,
+      "percent": 0.502
+    },
+    "template": {
+      "savedBytes": 641,
+      "percent": 2.614
+    },
+    "store": {
+      "savedBytes": 1351,
+      "percent": 0.052
+    }
+  },
+  "focusedReceiptSha256": "fdfc2d98b996fb1f50b901ff302ebfda507e660ddabe812d7bfd6714e432a93e"
+}
