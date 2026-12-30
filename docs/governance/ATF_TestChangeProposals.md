@@ -4336,3 +4336,33 @@ testChanges:
       - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
       - config/atf-component-reader-seals.json
 ```
+
+## Learning report HTML audit unit coverage
+
+```yaml
+testChanges:
+  - id: WHIST-LEARNING-HTML-AUDIT-UNIT-OWNER-EN
+    status: ACTIVE
+    base: 493c4612d974764b140d1ffb864fc0307a506d2e
+    expires: 2027-01-31
+    reason: Check the learning HTML audit with in-memory mutations and retain a cross-owner refusal against the published FULL report.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfUnitSuite,AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/learning/LearningReportHtmlAuditUnitTest.java
+      - atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+  - id: WHIST-LEARNING-HTML-AUDIT-UNIT-OWNER-RO
+    status: ACTIVE
+    base: 2047656740751fd4de38a2cf06f3963c4478b8cb
+    expires: 2027-01-31
+    reason: Check the learning HTML audit with in-memory mutations and retain a cross-owner refusal against the published FULL report.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfUnitSuite,AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/learning/LearningReportHtmlAuditUnitTest.java
+      - atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+```
