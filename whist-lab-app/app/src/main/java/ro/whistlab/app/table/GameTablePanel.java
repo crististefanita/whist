@@ -215,9 +215,9 @@ public final class GameTablePanel extends LinearLayout {
     private ViewGroup buildRoundTable(int tableWidthDp) {
         float fontScale = getResources().getConfiguration().fontScale;
         int players = state.players().size();
-        var compactHand = TableLayoutMetrics.compactHandReservation(
-                players, state.handSize(), tableWidthDp, fontScale, viewport);
-        var reservation = compactHand.orElseGet(
+        var compactMatch = TableLayoutMetrics.compactMatchReservation(
+                state.mode(), players, tableWidthDp, fontScale, viewport);
+        var reservation = compactMatch.orElseGet(
                 () -> TableLayoutMetrics.matchCenterReservation(state.mode(), players, tableWidthDp, fontScale, viewport));
         var trickLayout = reservation.trickLayout();
         var centerSpec = reservation.center(tableWidthDp, fontScale, bidding, bidOptions.size());
@@ -234,7 +234,7 @@ public final class GameTablePanel extends LinearLayout {
         board.setTag("game-board");
         board.setClipChildren(false);
 
-        boolean compactDense = compactHand.isPresent();
+        boolean compactDense = compactMatch.isPresent();
         for (GameSession.PlayerSnapshot player : state.players()) {
             board.addView(buildSeat(player, stableBadgeHeightPx, compactDense));
         }

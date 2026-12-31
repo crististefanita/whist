@@ -9,8 +9,8 @@ import static atf.gradle.audit.assertions.GradleAssertions.*;
 /** A hand keeps the same measured table anchors while the center changes from bid to trick. */
 public final class GameTablePhaseGeometryComponentTest extends atf.gradle.audit.GradleAuditedTest {
     @Test public void seatsStayAtIdenticalCoordinatesFromBiddingThroughPlay() {
-        var result = TablePhaseContract.verify(new NativePhaseAdapter());
-        atf.gradle.audit.GradleInputs.fixture("Shared APK/Web phase contract", "observed", result);
+        var result = TablePhaseContract.verify(new NativePhaseAdapter(true));
+        atf.gradle.audit.GradleInputs.fixture("Native match schedule and phase contract", "observed", result);
         assertEquals("All six game schedules participate", 6, result.modes().size());
         assertTrue("All legal hand sizes and viewport combinations participate", result.configurations() > 10000);
         assertTrue("Every actor and collection winner retains every seat", result.seatComparisons() > 100000);
@@ -56,7 +56,7 @@ public final class GameTablePhaseGeometryComponentTest extends atf.gradle.audit.
         float density = 2.75f;
         int tableWidth = TableLayoutMetrics.horizontalFrame((int) (720 / density)).boardWidthDp();
         var viewport = new TableViewportPolicy((int) (1280 / density));
-        var reservation = TableLayoutMetrics.compactHandReservation(players, cards, tableWidth, 1f, viewport)
+        var reservation = TableLayoutMetrics.compactMatchReservation(GameMode.DESCENDING, players, tableWidth, 1f, viewport)
                 .orElseThrow();
         var trick = reservation.playedCards();
         int playableHeight = 791;
@@ -101,9 +101,9 @@ public final class GameTablePhaseGeometryComponentTest extends atf.gradle.audit.
         assertEquals("The short-window public card face keeps its normal height",
                 viewport.playedCardFaceHeightDp(), trick.cardHeightDp());
         assertTrue("Dense compaction falls back before six public slots would overlap",
-                TableLayoutMetrics.compactHandReservation(6, cards, tableWidth, 1f, viewport).isEmpty());
-        assertTrue("The normal eight-card composition keeps its original size",
-                TableLayoutMetrics.compactHandReservation(players, 8, tableWidth, 1f, viewport).isEmpty());
+                TrickCardMetrics.compactRowIfFits(6, tableWidth, 1f, viewport).isEmpty());
+        assertTrue("A normal eight-card match keeps its original composition",
+                TableLayoutMetrics.compactMatchReservation(GameMode.ROMANIAN_WHIST, players, tableWidth, 1f, viewport).isEmpty());
     }
 
     @Test public void fourCardTableKeepsTheHumanHandClearanceAcrossViewportAndDensityChanges() {
