@@ -519,8 +519,14 @@ html[data-surface="whist"] { font-family: WhistRoboto, Roboto, sans-serif; }
 }
 [data-surface="whist"] .setup input[type="checkbox"] { min-height: 0; width: 18px; height: 18px; accent-color: var(--whist-accent); }
 [data-surface="whist"] .setup [hidden] { display: none; }
-.whist-match { padding: 2px 12px; gap: 0; }
-.whist-match .board, .whist-match .hand { margin-inline: 8px; }
+.whist-match {
+  --whist-board-min-inline: 240px;
+  padding: 2px clamp(0px, calc((100% - var(--whist-board-min-inline)) / 2), 12px);
+  gap: 0;
+}
+.whist-match .board, .whist-match .hand {
+  margin-inline: clamp(0px, calc((100% - var(--whist-board-min-inline)) / 2), 8px);
+}
 .match .whist-header {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
