@@ -158,3 +158,19 @@ Unit tests cover all 9–17 card counts at 240, 262, 280, 313, 353, 560 and 760 
 | Android device | The 8/10-card APK–Chrome comparison verifies the hand gesture and fixed table anchors. The updated 13-card flow was compiled and keeps its native acceptance. |
 
 The Web suite passed 114/114 and the Android JVM checks passed 88/88. The app display and core component reports retain the exact remaining cases. [Extent comparison and raw evidence index](../hand-display-coverage.json)
+
+<a id="thirteen-card-android"></a>
+
+## Thirteen-card hand on compact Android
+
+The signed local 0.37.0 APK loaded the native four-seat Descending fixture on Android API 28 at 720 × 1280 and 440 dpi.
+
+| Capture | Observation |
+|---|---|
+| Start | 2♠ identifies the left end of the hand. |
+| After horizontal travel | All 13 cards were observed. 10♦ reached the right edge at its full 173 px width. |
+| After returning | 2♠ and the first viewport card bounds matched the start. |
+
+A vertical reveal exposed the hand in the compact viewport. During the horizontal gestures, the visible board, header, trump and human seat moved 0 px. The original Android profile was restored.
+
+The matrix of 2,376 distinct table arrangements now runs in JUnit. The normal Gradle Display report went from 105 to 104 cases, with every other identity preserved. Extent decreased by 16,724 B. [Qualification receipt and original capture index](../fan13-display-qualification.json)

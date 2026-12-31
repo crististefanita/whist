@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "scope": "Local native thirteen-card scrolling and Display test ownership",
+  "device": {
+    "profile": "720x1280@440",
+    "api": 28,
+    "fixture": "debug_hand_fan_fixture",
+    "first": "2♠",
+    "last": "10♦",
+    "return": "2♠",
+    "lastFaceWidthPx": 173,
+    "visibleSeatNames": [
+      "You"
+    ],
+    "naturalFoldRequiresVerticalGesture": true,
+    "fixedAnchors": {
+      "hand": [
+        28,
+        823,
+        692,
+        1142
+      ],
+      "board": [
+        28,
+        351,
+        691,
+        823
+      ],
+      "title": [
+        182,
+        89,
+        435,
+        186
+      ],
+      "trump": [
+        535,
+        204,
+        692,
+        340
+      ],
+      "seats": [
+        {
+          "name": "You",
+          "rect": [
+            277,
+            659,
+            442,
+            823
+          ]
+        }
+      ]
+    },
+    "captures": {
+      "first": {
+        "png": "physical-gestures-03/first-2.png",
+        "xml": "physical-gestures-03/first-2.xml",
+        "observation": "physical-gestures-03/first-2.json"
+      },
+      "last": {
+        "png": "physical-gestures-03/last-3.png",
+        "xml": "physical-gestures-03/last-3.xml",
+        "observation": "physical-gestures-03/last-3.json"
+      },
+      "return": {
+        "png": "physical-gestures-03/return-3.png",
+        "xml": "physical-gestures-03/return-3.xml",
+        "observation": "physical-gestures-03/return-3.json"
+      }
+    },
+    "originalsVerified": 78,
+    "restoration": "PASS",
+    "receipt": {
+      "path": "C:/work/2/whist/fan13-device-20261231/run-01/fan13-device-proof.json",
+      "bytes": 16210,
+      "sha256": "210d185a3f19c0982bc369c32af894c2cef3442bcc35880395e1a26a56fb7d38"
+    }
+  },
+  "display": {
+    "componentBefore": 105,
+    "componentAfter": 104,
+    "portableUnitBefore": 29,
+    "portableUnitAfter": 30,
+    "savedExtentBytes": 16724,
+    "comparison": {
+      "path": "C:/work/2/whist/fan13-display-proof/display-shift-comparison.json",
+      "bytes": 1754,
+      "sha256": "e7fa23b883b1adcd80a7a8a89c533fd27ec7c459ca51fe02e73c8d251783f508"
+    },
+    "unit": {
+      "path": "C:/work/2/whist/fan13-display-shift-proof/table-geometry-unit.json",
+      "bytes": 1602,
+      "sha256": "dc24a30e030a8fb6266e14fe703b28ba4c810a5d671e96745b4d4932bba548f6"
+    }
+  },
+  "hierarchy": {
+    "path": "C:/work/2/whist/fan13-xml-labels-proof/fan13-hierarchy-proof.json",
+    "bytes": 2454,
+    "sha256": "d373d8dbdf46ed7b90bd74696422e856c0316914cc15f9761711d21a402ad110"
+  },
+  "governance": {
+    "passed": 14,
+    "log": {
+      "path": "C:/work/2/whist/fan13-display-proof/governance/maven.log",
+      "bytes": 10121,
+      "sha256": "6cf6abcff5274b1be126e8a4e7046442207d4d07e18bbe9c26f351120af5e2aa"
+    }
+  }
+}
