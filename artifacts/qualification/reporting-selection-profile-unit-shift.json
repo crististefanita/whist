@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 1,
+  "kind": "WHIST_REPORT_SELECTION_PROFILE_UNIT_SHIFT",
+  "status": "PASS",
+  "scope": "Same Extent renderer and unaffected captures. Replace the two physical selection captures and the nested unit-gate capture. Keep both component invocation identities and verify the two added unit identities.",
+  "measurement": {
+    "baselineCaptureSource": "85a2df169cae4769247d429570c0cfd23b7c1f63",
+    "candidateReceiptSource": "e006dcb3a99caf0b33fe6a060e7d331d6e76d5b3",
+    "sameUnaffectedCaptures": true,
+    "replacedCaptures": [
+      {
+        "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfReportingComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.learning.selection.EvidenceSelectionComponentTest]/[method:boundedPopulationsReadEachCaptureOnceAndKeepAllMandatoryOutcomes(atf.android.evidence.component.ComponentInputs)]",
+        "beforeSha256": "d1f97158b851dc3c99fdd009f7ccdbb9a3214e1c4119ea53fdeb7f8370fbb441",
+        "afterSha256": "45764426d074af54ba64f2147fd4b18afd0ea60ceb69a835242afe833d7f2c45"
+      },
+      {
+        "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfReportingComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.learning.selection.EvidenceSelectionComponentTest]/[method:completeCompositionKeepsOriginalValuesAndRejectsChangedCaptures(atf.android.evidence.component.ComponentInputs)]",
+        "beforeSha256": "ac2df3e4d9d8bf6199a6244defbf0456b41f6cb2c6deeedf36f557f300d84bc5",
+        "afterSha256": "afa090bdd25144ed3a0beee16a1fd39e5c0dfdd4e8aa569c1cf6718b0c38d896"
+      },
+      {
+        "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfReportingComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.reporting.GameEvidenceBodiesContractTest]/[method:reportBodyUnitsPass(atf.android.evidence.component.ComponentInputs)]",
+        "beforeSha256": "f95f4432d105a84757fb1c718675bf23e630556a4a1a58d009691ff79f916976",
+        "afterSha256": "37161ddb2a8e6e8f43279eb20fe465db37170f85939e4a2aa6b2452d3234edcd"
+      }
+    ],
+    "recoveryLineageExcludedFromBoth": true,
+    "controlSha256": "672a48bca7343d92dcc0786f29ce66ba0de3bace7d6e4a1bcae692a355b636a5"
+  },
+  "comparison": {
+    "releaseFingerprint": "136eb36521d5d0d850ec7691758ca9dba0172bdc7755be6eb3e0149a0186170e",
+    "launchContractSha256": "15473033f143280eba1add9400e1f58ad096a677df0e567453951ee89857cc7e",
+    "warmCompilerSha256": "eb502aa610719ba189bcde6fde4d4a4c73cf6e5d607ad3f9c7108da45bd7448d",
+    "before": {
+      "source": "85a2df169cae4769247d429570c0cfd23b7c1f63",
+      "componentsPassed": 29,
+      "nestedUnitsPassed": 83,
+      "nativeCanonicalBytes": 3173772,
+      "nativeCanonicalSha256": "b9701693febb12fe25e488ad3edffe45c8c848106fe2c66c37deb844c1225b56",
+      "recovery": null,
+      "executionSha256": "ffe959aba54fc8c6d8903c7385da89b68c16a0a8eb8bd9e1494963bf010f17e5",
+      "nativeReceiptSha256": "d89b47f9a9655991d38c3bcd6f9f543849aeedc188486172d1218a162f68e21a",
+      "provenanceSha256": "77ff7001eca65fe097e353e2e1e9f6d26f37f083f2118437d994ed0746387636",
+      "nestedCaptureSha256": "f95f4432d105a84757fb1c718675bf23e630556a4a1a58d009691ff79f916976",
+      "nestedCountCorrection": null,
+      "canonicalBytes": 3173621,
+      "canonicalSha256": "ad43a12e648620fa5909f8b1c75f5e5d9ed27ce185ec672aa1d75c683aa9bb96",
+      "templateBytes": 22617,
+      "reportStorageBytes": 2542447,
+      "uniqueBodies": 143,
+      "restoredSha256": "ad43a12e648620fa5909f8b1c75f5e5d9ed27ce185ec672aa1d75c683aa9bb96",
+      "storedParts": {
+        "template": {
+          "bytes": 22617,
+          "sha256": "9916defe91cb79817dd77b6a656733695684be71fd13797c6d35317340a8343a"
+        },
+        "pool": {
+          "bytes": 2487429,
+          "sha256": "bdecee7eefbc39a024f9ba97707ed3e23e66fca1e1b62bb8cea43357831dbc03"
+        },
+        "index": {
+          "bytes": 31958,
+          "sha256": "65811dcdb8dc63c74a045b71d3327aa2079f03be159cf0d08725331334dd2570"
+        },
+        "bootstrap": {
+          "bytes": 443,
+          "sha256": "30ec5587409b08fd6e56225567b556cbf399428223958caf4459d5bd9d7b952d"
+        }
+      }
+    },
+    "after": {
+      "source": "e006dcb3a99caf0b33fe6a060e7d331d6e76d5b3",
+      "componentsPassed": 29,
+      "nestedUnitsPassed": 85,
+      "nativeCanonicalBytes": 3165333,
+      "nativeCanonicalSha256": "0b897902aedfc641b34ec1f9d70f1f039cfb35282569db0a4d22baf864863f92",
+      "recovery": null,
+      "executionSha256": "4221ef09bdca1d86ea3a8d815d793fcaf03d8fc67aa4beaf83969e500cf2db32",
+      "nativeReceiptSha256": "e012c37371c736f81692772580499f620788a77249c675a440efb7828a812947",
+      "provenanceSha256": "6fce854d35c9446dbe2f252fd9ba906bde03c8f190193d5b688b684d18b8c949",
+      "nestedCaptureSha256": "37161ddb2a8e6e8f43279eb20fe465db37170f85939e4a2aa6b2452d3234edcd",
+      "nestedCountCorrection": null,
+      "canonicalBytes": 3163273,
+      "canonicalSha256": "0c9a111e723c7940dbb271f249321f460b1e4820a4d51d8899be9d2c05af21fa",
+      "templateBytes": 21291,
+      "reportStorageBytes": 2539274,
+      "uniqueBodies": 141,
+      "restoredSha256": "0c9a111e723c7940dbb271f249321f460b1e4820a4d51d8899be9d2c05af21fa",
+      "storedParts": {
+        "template": {
+          "bytes": 21291,
+          "sha256": "06781872b219aae37af60a05cbf1ffa27a9d8adf938fe7e8120e7750fab8e16b"
+        },
+        "pool": {
+          "bytes": 2486016,
+          "sha256": "38813d3d51b342a7385b8227bbe3ce44e81359c4392fd9d9231248beb5392d59"
+        },
+        "index": {
+          "bytes": 31524,
+          "sha256": "3df637633ca7e9e06fcfb93e6e25749858cdecdeb26423661c2c8d36754ff4ae"
+        },
+        "bootstrap": {
+          "bytes": 443,
+          "sha256": "30ec5587409b08fd6e56225567b556cbf399428223958caf4459d5bd9d7b952d"
+        }
+      }
+    },
+    "removedCaptures": [],
+    "addedCaptures": [],
+    "addedUnitInvocations": [
+      "[engine:junit-jupiter]/[class:atf.tests.learning.EvidenceSelectionPolicyUnitTest]/[method:duplicateInvocationAtDifferentSourcePathsCannotInflatePopulation()]",
+      "[engine:junit-jupiter]/[class:atf.tests.learning.EvidenceSelectionPolicyUnitTest]/[method:selectorCostProfilePinsTheDeclaredWorkloadAndChildLimits()]"
+    ],
+    "canonical": {
+      "savedBytes": 10348,
+      "percent": 0.326
+    },
+    "template": {
+      "savedBytes": 1326,
+      "percent": 5.863
+    },
+    "store": {
+      "savedBytes": 3173,
+      "percent": 0.125
+    }
+  },
+  "focused": {
+    "status": "PASS",
+    "baseline": "85a2df169cae4769247d429570c0cfd23b7c1f63",
+    "sourceCommit": "e006dcb3a99caf0b33fe6a060e7d331d6e76d5b3",
+    "unitPassed": 2,
+    "componentPassed": 3,
+    "nestedUnitsPassed": 85,
+    "primaryUnitDiscovery": true,
+    "addedUnitIds": [
+      "[engine:junit-jupiter]/[class:atf.tests.learning.EvidenceSelectionPolicyUnitTest]/[method:duplicateInvocationAtDifferentSourcePathsCannotInflatePopulation()]",
+      "[engine:junit-jupiter]/[class:atf.tests.learning.EvidenceSelectionPolicyUnitTest]/[method:selectorCostProfilePinsTheDeclaredWorkloadAndChildLimits()]"
+    ],
+    "selectorChildrenPassed": 6,
+    "isolatedProfiles": [
+      {
+        "population": 64,
+        "mostlyFailed": false
+      },
+      {
+        "population": 64,
+        "mostlyFailed": true
+      },
+      {
+        "population": 512,
+        "mostlyFailed": false
+      },
+      {
+        "population": 512,
+        "mostlyFailed": true
+      },
+      {
+        "population": 2048,
+        "mostlyFailed": false
+      },
+      {
+        "population": 2048,
+        "mostlyFailed": true
+      }
+    ],
+    "composition": {
+      "originalReceipts": 8,
+      "originalOutcomeTypes": [
+        "ERROR",
+        "FAIL",
+        "PASS",
+        "SKIP"
+      ],
+      "alteredContextRefused": true,
+      "changedInventoryRefused": true,
+      "changedSourceAndPublishRefused": true,
+      "refusedPartialHtmlAbsent": true
+    },
+    "jarCacheCount": 30,
+    "captureComparison": {
+      "gate": {
+        "previousNative": {
+          "bytes": 16674,
+          "checks": 4,
+          "sha256": "78dc47595cd1eb619bceaa97a6fd72621c31a071ce8cc977dd5bd927a28716cc"
+        },
+        "focusedCandidate": {
+          "checks": 4,
+          "bytes": 14457,
+          "sha256": "77b9e9b4f09d1fdbd083ac80730c792ec6c6d77a7be4bdacb87680da3b4a80a1"
+        }
+      },
+      "process": {
+        "previousNative": {
+          "bytes": 17816,
+          "checks": 55,
+          "sha256": "fb7511eadabdbe236617bfef0ceba11249867c49f2da470377052d01975fa7d1"
+        },
+        "focusedCandidate": {
+          "checks": 36,
+          "bytes": 14286,
+          "sha256": "af3164770da46a0164ef75167b919cf077e700865f46ec88e3a019787af87b0c"
+        }
+      },
+      "composition": {
+        "previousNative": {
+          "bytes": 5225,
+          "checks": 10,
+          "sha256": "f345176fdcba5bfa0744c55a91cc491a7bfee76de1dfb85b21d1eb83f0c47c64"
+        },
+        "focusedCandidate": {
+          "checks": 9,
+          "bytes": 4861,
+          "sha256": "c80b0e17a5975563a0c4c9462afe401f0cff73d4fc013d4872f5f5c3f9a5a4c6"
+        }
+      }
+    },
+    "receiptSha256": "854e0c4253246b44cabe691038d346d21503b3bab63952103f7b6541f8d9316c"
+  },
+  "formatParity": {
+    "status": "PASS",
+    "title": "ATF Report",
+    "auditTool": {
+      "inspectorSha256": "9511d84f33cabff88a9bb22394b0d9b6669dbd8167c885b8520ca5b2c8cfd352",
+      "driverSha256": "85dfac636670013da7b92d58c1dfa6461014bcefc2eb06c37ff9f881adfa42fd",
+      "jsoupVersion": "1.23.2",
+      "jsoupJarSha256": "e9d8c856856680427f096d156f02a414289985c930998fcb519ce5be39b42003"
+    },
+    "layout": [
+      "Tests and details",
+      "Overview",
+      "Failures",
+      "Tags",
+      "Expected, actual and result",
+      "Evidence ownership and verdict",
+      "Execution timing"
+    ],
+    "offlineCssAndScripts": true,
+    "references": [
+      {
+        "project": "ATF-J1",
+        "commit": "25d622253e4c778149179b455bdd055a538613ea",
+        "path": "release/test-evidence/autoex-report-inspection/extent-1.html",
+        "sha256": "573c98bbde897c1013233d3e2456a4fd3b5a95492fdbdb7f530c2c68e2b1b4bf",
+        "themeSha256": "a95c7a7dc18ea3f7971092a00d43a8b76d8a316b0602a5f67e45a50ad2b9846a",
+        "behaviorSha256": "92e34d0555ae5ee7fa5e2e9bf94170291bd96df3a87037a58309503804e1627b"
+      },
+      {
+        "project": "ATF-J8",
+        "commit": "d9c18aeffac58e4e0ca2eef64aeeff9839cc505c",
+        "path": "artifacts/after/extent-report.html",
+        "sha256": "ec7d40b74004267f82a1bbce1d5104e94483582ec44b4acf75e60df4d38b2179",
+        "themeSha256": "9a417596a99b9d73ad01b4d9df3c9909c7b83597f1210d1e06c9b1089c78af9d",
+        "behaviorSha256": "86b61dab78c25960a80f52bb9145e3ea1b9b128a2880abe8f33d33333a15b46d"
+      }
+    ],
+    "sharedAssets": {
+      "sparkStyle": "0864f30c727f20b404a7a595a509b81ce88aaadf4d003e7ed3e9d67c8342e54c",
+      "icons": "016cf6f8fbced1898c24e06569dca672c7871574137171a2fda572ccd4b541d7",
+      "jsonTree": "264ded05867476684979c23f14dbfa465cb2d4de04fe31b6ebe0984598926fe7",
+      "sparkScript": "a115f904de0e2a12d4df1b3ee5bdd3a8af4f255d4129131ea6f59bbabb0913a8"
+    },
+    "candidateThemeAndBehavior": "Byte-identical to ATF-J8 and unchanged from the Reporting baseline",
+    "beforeHtmlSha256": "ad43a12e648620fa5909f8b1c75f5e5d9ed27ce185ec672aa1d75c683aa9bb96",
+    "afterHtmlSha256": "0c9a111e723c7940dbb271f249321f460b1e4820a4d51d8899be9d2c05af21fa",
+    "nativeBeforeHtmlSha256": "b9701693febb12fe25e488ad3edffe45c8c848106fe2c66c37deb844c1225b56",
+    "nativeAfterHtmlSha256": "0b897902aedfc641b34ec1f9d70f1f039cfb35282569db0a4d22baf864863f92"
+  }
+}
