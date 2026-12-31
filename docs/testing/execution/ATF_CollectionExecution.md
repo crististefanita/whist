@@ -34,20 +34,29 @@ Runnerul colecțiilor deține pregătirea izolată a surselor, admiterea depende
 | Valori din memorie, text tipizat, entități, ordinea fragmentelor, reguli de selecție și configurație capturată | Unitar | Păstrează fiecare caz JUnit pozitiv și negativ. |
 | Integrare cu sistemul de fișiere, randare efectivă, procese, publicare sau Android | Componentă | Păstrează observațiile care permit auditarea contractului exercitat. |
 
-- [Poarta de raportare](../../../atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java) execută 86 de cazuri unitare și înregistrează identitățile JUnit într-o singură invocare de componentă.
+- [Poarta de raportare](../../../atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java) execută 87 de cazuri unitare și înregistrează identitățile JUnit într-o singură invocare de componentă.
 - [Testele unitare pentru rapoarte detașate](../../../atf-tests/src/test/java/atf/tests/reporting/autonomy/StandaloneReportReferencesUnitTest.java) verifică amprenta înainte de citirea unui fișier și resping valorile originale alterate. [Componenta Reporting](../../../atf-tests/src/test/java/atf/tests/reporting/autonomy/StandaloneReportContractComponentTest.java) admite raportul detașat real, refuză raportul cu o legătură externă și verifică fișierul detașat lipsă.
-- [Comparația curentă de raportare](../../../artifacts/qualification/reporting-standalone-seal-unit-shift.json) a trecut 29/29 în ambele rulări. Reluarea controlată a înlocuit captura raportului detașat și captura porții unitare. Ambele rapoarte HTML au fost restaurate offline octet cu octet.
-- Recipisa documentează verificarea navigării între teste, a atribuirii dovezilor și a coloanelor de comparație. Include amprentele temei și scripturilor de interacțiune.
+- [Cazurile unitare pentru inventarul rezultatelor native](../../../atf-tests/src/test/java/atf/tests/reporting/acceptance/NativeModuleResultsUnitTest.java) verifică XML-uri Surefire sintetice, includerea diagnosticului și refuzul DOCTYPE. [Publicarea raportului combinat de acceptanță](../../../atf-tests/src/test/java/atf/tests/reporting/acceptance/CombinedAcceptanceReport.java) folosește în continuare rezultatele reale ale modulelor.
+- [Comparația curentă de raportare](../../../artifacts/qualification/reporting-native-results-unit-shift.json) a trecut 29/29 pentru referința publicată 0.36.1 și 28/28 după mutarea unui caz. Suita unitară principală a trecut 190/190. Ambele originale Extent s-au restaurat offline octet cu octet. Structura și resursele comune au fost verificate față de J1/J8.
+- Măsurarea compactă include șablonul, locatorul, indexul și corpurile raportului împachetat separat. Fiecare raport păstrează timpii și probele propriei execuții.
 - Compară HTML-ul canonic și recipisele execuției conform [contractului de retenție](../../platform/ATF_ReleaseRetention.md). Păstrează capturile Android lângă scenarii și verifică exact mutațiile rapoartelor sintetice.
+
+| Rezultat Extent | Înainte (B) | După (B) | Diferență (B) |
+|---|---:|---:|---:|
+| HTML | 3.165.741 | 3.149.986 | -15.755 |
+| Șablon compact | 21.117 | 21.410 | +293 |
+| Stocare compactă | 2.540.061 | 2.539.061 | -1.000 |
+
+<details>
+<summary><strong>Comparații Extent focalizate și calificări anterioare</strong></summary>
+
+- [Comparația sigiliului raportului detașat](../../../artifacts/qualification/reporting-standalone-seal-unit-shift.json) a trecut 29/29 în ambele rulări. Reluarea controlată a înlocuit captura raportului detașat și captura porții unitare. Ambele rapoarte HTML au fost restaurate offline octet cu octet.
 
 | Rezultat Extent | Înainte (B) | După (B) | Diferență (B) |
 |---|---:|---:|---:|
 | HTML | 3 163 101 | 3 165 276 | +2 175 |
 | Șablon compact | 21 606 | 21 206 | -400 |
 | Stocare compactă | 2 539 583 | 2 539 613 | +30 |
-
-<details>
-<summary><strong>Comparații Extent focalizate și calificări anterioare</strong></summary>
 
 - [Testele unitare de selecție](../../../atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionPolicyUnitTest.java) fixează profilul de lucru și resping aceeași invocare când apare în fișiere la căi diferite. [Componenta Reporting](../../../atf-tests/src/test/java/atf/tests/learning/selection/EvidenceSelectionComponentTest.java) rulează toate cele șase profiluri în JVM-uri separate, compară rezultatele cu oracolul și verifică publicarea și refuzul pe HTML real.
 - [Comparația pentru profilul selecției](../../../artifacts/qualification/reporting-selection-profile-unit-shift.json) a trecut 29/29 în ambele rulări. Reluarea controlată a înlocuit cele două capturi de selecție și captura porții unitare. Ambele rapoarte HTML au fost restaurate offline octet cu octet.

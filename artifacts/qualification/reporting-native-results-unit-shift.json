@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "scope": "Observed bytes for two canonical Reporting reports with identical offline Extent format. Runtime evidence and timings are those of their own executions.",
+  "publishedBaseline": {
+    "version": "0.36.1",
+    "sourceCommit": "3b574a1964388626b06af6d70d65fa559cf1884e",
+    "cases": 29,
+    "canonicalBytes": 3165741,
+    "canonicalSha256": "75888c45e47f16cebbac94d98c12edf93a2c4ea06492b96e6f9e1d40cacf9b54"
+  },
+  "candidate": {
+    "sourceCommit": "d56f6adb3e47237848e50c5bc96c7951bd5553a1",
+    "cases": 28,
+    "canonicalBytes": 3149986,
+    "canonicalSha256": "72bcb4b9c645ea6d0a34f158950f18797e68351192a516b4cbdcd30094ac8555"
+  },
+  "savedBytes": 15755,
+  "removedComponentInvocations": [
+    "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfReportingComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.reporting.acceptance.NativeModuleResultsComponentTest]/[method:aggregationKeepsFailuresErrorsSkipsDurationsAndSourceFiles(java.nio.file.Path)]"
+  ],
+  "keptComponentInvocations": 28,
+  "nativeResultsUnitTests": [
+    "readingNativeResultsKeepsOutcomeAndDiagnosticFiles(Path)",
+    "nativeXmlParserRefusesAnExternalDoctypeBeforeResolution",
+    "nativeXmlParserPreservesDeclaredSurefireValues",
+    "nativeTotalsPreserveFailuresErrorsSkipsAndFractionalSeconds"
+  ],
+  "primaryUnitPassed": 190,
+  "format": [
+    {
+      "project": "ATF-J1",
+      "commit": "25d622253e4c778149179b455bdd055a538613ea"
+    },
+    {
+      "project": "ATF-J8",
+      "commit": "d9c18aeffac58e4e0ca2eef64aeeff9839cc505c"
+    }
+  ],
+  "testChangeAdmission": "PASS",
+  "compactExtent": {
+    "scope": "Each native run packed in isolation, including template, locator, body pool and index",
+    "restore": "OFFLINE_BYTE_EXACT_RESTORE",
+    "before": {
+      "canonicalBytes": 3165741,
+      "templateBytes": 21117,
+      "indexBytes": 31737,
+      "poolBytes": 2486764,
+      "locatorBytes": 443,
+      "storageBytes": 2540061,
+      "uniqueBodies": 142,
+      "restoredSha256": "75888c45e47f16cebbac94d98c12edf93a2c4ea06492b96e6f9e1d40cacf9b54"
+    },
+    "after": {
+      "canonicalBytes": 3149986,
+      "templateBytes": 21410,
+      "indexBytes": 31090,
+      "poolBytes": 2486118,
+      "locatorBytes": 443,
+      "storageBytes": 2539061,
+      "uniqueBodies": 139,
+      "restoredSha256": "72bcb4b9c645ea6d0a34f158950f18797e68351192a516b4cbdcd30094ac8555"
+    },
+    "canonicalBytesSaved": 15755,
+    "compactBytesSaved": 1000
+  }
+}
