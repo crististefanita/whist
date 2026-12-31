@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 3,
+  "attempt": {
+    "id": "995725e9-e827-4e12-837e-b318e8ebbfa3",
+    "provenanceSha256": "fd4c1d532ae2c7c71ca6b81c5e5d73b38339eca208b433e103b769912e59729e"
+  },
+  "comparison": {
+    "baselineRelease": null,
+    "androidVersionMetadataOnly": false
+  },
+  "decisions": [
+    {
+      "group": "atf-validation",
+      "decision": "INVALID",
+      "reason": "COMPONENT_ORIGINAL_MISSING:atf-validation/execution.json"
+    },
+    {
+      "group": "atf-test-android",
+      "decision": "INVALID",
+      "reason": "COMPONENT_ORIGINAL_MISSING:atf-test-android/execution.json"
+    },
+    {
+      "group": "release-tools",
+      "decision": "INVALID",
+      "reason": "COMPONENT_ORIGINAL_MISSING:release-tools/execution.json"
+    },
+    {
+      "group": "atf-tests",
+      "decision": "INVALID",
+      "reason": "COMPONENT_ORIGINAL_MISSING:atf-tests/execution.json"
+    },
+    {
+      "group": "atf-tests-documentation",
+      "decision": "INVALID",
+      "reason": "ATF_COLLECTION_IDENTITY_MISMATCH"
+    },
+    {
+      "group": "atf-tests-provenance",
+      "decision": "INVALID",
+      "reason": "COMPONENT_ORIGINAL_MISSING:atf-tests-provenance/execution.json"
+    },
+    {
+      "group": "atf-tests-android",
+      "decision": "MATCH",
+      "reason": "IDENTICAL_INPUTS",
+      "affectedGroups": [],
+      "changedInputs": [],
+      "affectedInputs": [],
+      "alwaysEvaluatedRagChecks": [],
+      "qualificationContext": {
+        "schemaVersion": 1,
+        "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+        "sourceSha256": "17d057a8ebef28807b946f213e1811391e537eeb0196ff4af9c3cbb6a68d2638",
+        "releaseSha256": "0dbb0e589942be533a7472fbde9f05ef645f497f6b673bbdd8fef27c54b1b98d",
+        "catalogSha256": "c0ec81333fd8aa6dd0455634a339c2e41f20e20a1fc32add23f12d136f4b2afa",
+        "identitySha256": "ba91e729bfc0de7ec3cdcd5bc15ee4cf14d223e82fbfc68be491a962078a6192"
+      },
+      "componentEvidenceOrigin": "b1ec04e09e82c4e3f41f41a4e76dbad73468d450c03a94473cb2d13492d3fccc",
+      "tests": 55,
+      "reportSha256": "23675494a038fcd45d941e0bc4094c6b87fa0a7130d2b5dfbc972c49a357c001",
+      "executionSha256": "146e1cd13c84b3c7956dbcd0953e87e42de615cff813f83597caba5b69d06ae9"
+    },
+    {
+      "group": "atf-tests-github",
+      "decision": "INVALID",
+      "reason": "COMPONENT_ORIGINAL_MISSING:atf-tests-github/execution.json"
+    },
+    {
+      "group": "atf-tests-orchestration",
+      "decision": "MATCH",
+      "reason": "IDENTICAL_INPUTS",
+      "affectedGroups": [],
+      "changedInputs": [],
+      "affectedInputs": [],
+      "alwaysEvaluatedRagChecks": [],
+      "qualificationContext": {
+        "schemaVersion": 1,
+        "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+        "sourceSha256": "17d057a8ebef28807b946f213e1811391e537eeb0196ff4af9c3cbb6a68d2638",
+        "releaseSha256": "0dbb0e589942be533a7472fbde9f05ef645f497f6b673bbdd8fef27c54b1b98d",
+        "catalogSha256": "c0ec81333fd8aa6dd0455634a339c2e41f20e20a1fc32add23f12d136f4b2afa",
+        "identitySha256": "ba91e729bfc0de7ec3cdcd5bc15ee4cf14d223e82fbfc68be491a962078a6192"
+      },
+      "componentEvidenceOrigin": "b1ec04e09e82c4e3f41f41a4e76dbad73468d450c03a94473cb2d13492d3fccc",
+      "tests": 157,
+      "reportSha256": "c25766131d48ec235eced6e01aece5be118a0bedc97bd6493d6b1b77dde8a8da",
+      "executionSha256": "ff409fe1f4549ea171b9b2017d3589b89fe8db1d1094f15559e8ed72c73283b2"
+    },
+    {
+      "group": "atf-tests-reporting",
+      "decision": "INVALID",
+      "reason": "COMPONENT_ORIGINAL_MISSING:atf-tests-reporting/execution.json"
+    },
+    {
+      "group": "whist-lab-app-achievements",
+      "decision": "INVALID",
+      "reason": "COMPONENT_ORIGINAL_MISSING:whist-lab-app-achievements/execution.json"
+    },
+    {
+      "group": "whist-lab-app-bidding",
+      "decision": "INVALID",
+      "reason": "COMPONENT_ORIGINAL_MISSING:whist-lab-app-bidding/execution.json"
+    },
+    {
+      "group": "whist-lab-app-commands",
+      "decision": "INVALID",
+      "reason": "COMPONENT_ORIGINAL_MISSING:whist-lab-app-commands/execution.json"
+    },
+    {
+      "group": "whist-lab-app-display",
+      "decision": "INVALID",
+      "reason": "COMPONENT_ORIGINAL_MISSING:whist-lab-app-display/execution.json"
+    },
+    {
+      "group": "whist-lab-app-history",
+      "decision": "INVALID",
+      "reason": "COMPONENT_ORIGINAL_MISSING:whist-lab-app-history/execution.json"
+    },
+    {
+      "group": "whist-lab-app-atf-card-table-ui",
+      "decision": "INVALID",
+      "reason": "COMPONENT_ORIGINAL_MISSING:whist-lab-app-atf-card-table-ui/execution.json"
+    },
+    {
+      "group": "whist-lab-app-card-table-core",
+      "decision": "INVALID",
+      "reason": "COMPONENT_ORIGINAL_MISSING:whist-lab-app-card-table-core/execution.json"
+    },
+    {
+      "group": "whist-lab-app-rules",
+      "decision": "INVALID",
+      "reason": "COMPONENT_ORIGINAL_MISSING:whist-lab-app-rules/execution.json"
+    },
+    {
+      "group": "whist-lab-app-ai",
+      "decision": "INVALID",
+      "reason": "COMPONENT_ORIGINAL_MISSING:whist-lab-app-ai/execution.json"
+    }
+  ]
+}

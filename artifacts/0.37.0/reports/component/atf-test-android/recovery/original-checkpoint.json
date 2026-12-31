@@ -1,0 +1,815 @@
+{
+  "schemaVersion" : 1,
+  "kind" : "COMPONENT_INVOCATION_CHECKPOINT",
+  "suite" : "atf.android.suites.AndroidComponentSuite",
+  "provenanceSha256" : "18909199b65521c530df238d5111abf37ffecedb934562a650ccd4569634bc6f",
+  "sourceContext" : {
+    "schemaVersion" : 2,
+    "qualificationContext" : {
+      "schemaVersion" : 1,
+      "kind" : "QUALIFIED_SOURCE_AND_CATALOG",
+      "sourceSha256" : "c7bba9cc58158cb3fb8ff558d2f18172f701c655d8cdd5416d8208623a4c5884",
+      "releaseSha256" : "59947f859f78f7965718a2d094d8e24406d6393a6dda1bc5cd7acfdd647c9b3b",
+      "catalogSha256" : "c0ec81333fd8aa6dd0455634a339c2e41f20e20a1fc32add23f12d136f4b2afa",
+      "identitySha256" : "928b41649af6bf23571e5daf9b177e30fa02832292d9cdd064b1da3a39756f0b"
+    },
+    "kind" : "live-source-components",
+    "apkQualification" : false,
+    "androidExecution" : false,
+    "observedUtc" : "2026-12-31T15:37:32.9468798Z",
+    "sourceFingerprint" : "c7bba9cc58158cb3fb8ff558d2f18172f701c655d8cdd5416d8208623a4c5884",
+    "inputCount" : 1795,
+    "inputManifest" : "source-inputs.json",
+    "inputPartCharacters" : 16384,
+    "libraries" : [ {
+      "path" : "lib/atf-console-1.0.0-c3.jar",
+      "sha256" : "2f3cf922990c2f7cf518f7bcb8f40696f9dd05d2109805006228792b92e8b649"
+    }, {
+      "path" : "lib/atf-core-1.0.0-c6.jar",
+      "sha256" : "77918aeb75acf938f081933d3511ac7a907919eb22b45c083cd8003f8968c9e6"
+    }, {
+      "path" : "lib/atf-governance-kit-1.0.0-g20.jar",
+      "sha256" : "0c978ff5669a9fa5fb03ba73f8bfb6ade720557e98f40029133a4a5c2a429f46"
+    }, {
+      "path" : "lib/atf-mock-1.0.0-m3.jar",
+      "sha256" : "23e5593a62f0305be6d47d22bd8aed75e8e39b4b8f074ca62be04f4e3b84a9b3"
+    }, {
+      "path" : "lib/atf-reporting-1.0.0-j35.jar",
+      "sha256" : "2cb0488f8bbe0e89e5c60a8441b3d99c985cd850e48400ed71849950b8c8188d"
+    }, {
+      "path" : "lib/atf-test-kit-1.0.0-k6.jar",
+      "sha256" : "ef8b0e38bc927fd30adaa97b1846549c5c9691c52b3eba5bd75c6d0e2cb51248"
+    } ],
+    "releaseFingerprint" : "59947f859f78f7965718a2d094d8e24406d6393a6dda1bc5cd7acfdd647c9b3b",
+    "releaseInputManifest" : "release-inputs.json",
+    "includeReleasePayload" : true,
+    "componentReuseAttempt" : "e6ed03c2-a94e-41bf-8310-bd387be1be79"
+  },
+  "populationComplete" : false,
+  "containerFailures" : [ ],
+  "invocations" : [ {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.evidence.FontScaleRestorationComponentTest]/[method:absentSettingIsDeletedInsteadOfWritingTheLiteralNull()]",
+    "outcome" : "PASS",
+    "captureSha256" : "298d6fd923ec3d556827c93c7e25ca0be32f495f6feb42ce929d1f52ed195c2e"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.evidence.FontScaleRestorationComponentTest]/[method:observedNumericValueIsRestoredExactly()]",
+    "outcome" : "PASS",
+    "captureSha256" : "2705dbe9cb1d7b0551df5e64e1fd345b377eaea97e2d917b8eb92c8e99296cbb"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.evidence.FontScaleRestorationComponentTest]/[method:unknownOrInvalidOriginalValuesCannotSilentlyBecomeDefaults()]",
+    "outcome" : "PASS",
+    "captureSha256" : "a60d1c9e89879d5e0eb95ea802a518abc6807e3a8916ef648b26603a8d3e8e30"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.oracle.romanian.RomanianMatchOracleTest]/[method:acceptsIndependentExactBonusZeroBonusAndNegativePenalty()]",
+    "outcome" : "PASS",
+    "captureSha256" : "dc0f6f2e8bd91c78576d58af2b38b10f9915776c6c33e963b911963f117d8c75"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.oracle.romanian.RomanianMatchOracleTest]/[method:eightCardHandsRequireNoTrumpAndNoTurnedCard()]",
+    "outcome" : "PASS",
+    "captureSha256" : "0dda7edebc99d0621c04fad71166d78f9fd0ef1d0d7671ea4bdb1a2f5b98e06c"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.oracle.romanian.RomanianMatchOracleTest]/[method:rejectsChangedActor()]",
+    "outcome" : "PASS",
+    "captureSha256" : "d4d8a6244fd4aae3ff378f184f551f86595640bf4914128d0b0e008f1c9aa98a"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.oracle.romanian.RomanianMatchOracleTest]/[method:rejectsWrongWinnerEvenWhenTotalWonIsConserved()]",
+    "outcome" : "PASS",
+    "captureSha256" : "b42b40cdf516421715d0bea0e438cbc35885e5ec6fe5c88abed2da339ae0b2f8"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.oracle.romanian.RomanianMatchOracleTest]/[method:changingAnAlreadyObservedCardIsRejected()]",
+    "outcome" : "PASS",
+    "captureSha256" : "a1489fdd38675d1cb3d59d7b023dc3ca5116042e78128909a753f0bec42e5224"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.oracle.romanian.RomanianMatchOracleTest]/[method:rejectsPlayedCardThatWasNeverHeld()]",
+    "outcome" : "PASS",
+    "captureSha256" : "e277cdf8282dbad9c22b3d8b9ced87ada9713a878ed862fbe6a3b53cf534db1a"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.oracle.romanian.RomanianMatchOracleTest]/[method:rejectsIncompleteEndPhase()]",
+    "outcome" : "PASS",
+    "captureSha256" : "d2be7f34d1845ffaa6328ecc200b592477d1ccb4cabcdc6bc0a0c2c7043ca1fc"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.oracle.romanian.RomanianMatchOracleTest]/[method:rejectsOhHellBonusSubstitutedForRomanianScore()]",
+    "outcome" : "PASS",
+    "captureSha256" : "0bffc1167c014e64f1ca2b3cbeb8935ef4e5634e7a5466900205b68f68ab5ed0"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.oracle.romanian.RomanianMatchOracleTest]/[method:rejectsForbiddenLastBid()]",
+    "outcome" : "PASS",
+    "captureSha256" : "d3b36c0e2f7b9152a78302f69ae7a6636f8cc6c42e1b6be0db5d7691c0f72225"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.records.RecordsFixturesComponentTest]/[method:firstHandHistoryRejectsWrongSeatWrongTotalAndStaleHand()]",
+    "outcome" : "PASS",
+    "captureSha256" : "f7b55de575ab109553e6c0e6d8acfc03c0fb7d34548fba80fe8cd39b1206598e"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.records.RecordsFixturesComponentTest]/[method:finalRankingFixtureStillRequiresExactlyOneActualHumanCard()]",
+    "outcome" : "PASS",
+    "captureSha256" : "b624deed9c4e51595a21a22761e59f7bea8bd5d286137eabd3f73e411138ed43"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.records.RecordsFixturesComponentTest]/[method:firstHandHistoryReadsOneNamedCellInBothLocales()]",
+    "outcome" : "PASS",
+    "captureSha256" : "cbbc58068f34f225e9252bc997513c267d531e7860b395e00044556c59ea02ce"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.records.RecordsFixturesComponentTest]/[method:everyActiveSeatHasALegalDiagnosticBiddingAndPlayingPrecondition()]",
+    "outcome" : "PASS",
+    "captureSha256" : "130b1d35b0f06b5f741f1f2895e1eac51a274db7c140cd0f9b89087c0bd0ba56"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.records.RecordsFixturesComponentTest]/[method:firstHandHistoryRequiresAnUnambiguousSettlementAndOneCellAfterResume()]",
+    "outcome" : "PASS",
+    "captureSha256" : "d827ee49bd6c961000f4baa6cbec63b50822d1e59ceba8610b5a18adeaa21f5c"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.records.RecordsFixturesComponentTest]/[method:bothSeriesFixturesReachLiteralSymmetricPaymentsFromLegalCards()]",
+    "outcome" : "PASS",
+    "captureSha256" : "c3caf1d534f8ca07f5c0e217d220515feb0f9d7ccf3caf23887bafd06eabeec1"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.records.RecordsFixturesComponentTest]/[method:completeHistoryIsDiagnosticAndOwnsEverySeatAndHand()]",
+    "outcome" : "PASS",
+    "captureSha256" : "d64e89f5a46c22bc5259678fdcb988efd13a8d5a69fdbaf59b363db72dbaf514"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.release.isolation.ReleaseBackupContractComponentTest]/[method:missingAndZeroLengthBackupsAreRejected()]",
+    "outcome" : "PASS",
+    "captureSha256" : "bf86a5dce6a4f73048a0fcd6f2cc7c12729f39ece08cf7c2dfca8105590f371e"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.release.isolation.ReleaseBackupContractComponentTest]/[method:unknownFailedAndTextualScopeChecksCannotBeMistakenForAnEmptySuccessfulBackup()]",
+    "outcome" : "PASS",
+    "captureSha256" : "966763eb69bc5726dca0e98c180537849a90d1e3ce98f327023657d95c3d8da1"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.release.isolation.ReleaseBackupContractComponentTest]/[method:changedBytesAndMalformedDigestsAreRejectedBeforeTheDeviceIsUsed()]",
+    "outcome" : "PASS",
+    "captureSha256" : "9e5db24c267d494b62090c4e1acb3daa27dbfdf618bdc0bebfa5e3d746b03e0d"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.release.isolation.ReleaseBackupContractComponentTest]/[method:disposableUserReceiptCannotBeMissingOrReplacedAfterSetup()]",
+    "outcome" : "PASS",
+    "captureSha256" : "e258e30e38b424528b8eee44b413bcda60f45f572919e928c4854dda7cfbe6ba"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.release.isolation.ReleaseBackupContractComponentTest]/[method:validatedReceiptAcceptsExactlyTheRetainedBytesWithoutChangingThem()]",
+    "outcome" : "PASS",
+    "captureSha256" : "aa9ca011a452126ece8a9f6cfd851decb5437e4dd5b0d7c078072a795a7fe1ff"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.release.isolation.ReleaseBackupContractComponentTest]/[method:disposableSecondaryUserRequiresFreshPackageScopeAndExactReceiptHash()]",
+    "outcome" : "PASS",
+    "captureSha256" : "b530ba5472f8317556254b688f5184831e861366de7ef121cd3bd0960b27b16e"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.support.journal.AndroidUiFlowCheckpointComponentTest]/[method:failedJournalWriteRollsBackOnlyTheUncommittedCheckpointAndRetriesOnce(java.nio.file.Path, atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "PASS",
+    "captureSha256" : "1e79ae91dd136e05d81b12e9e169d1117d2dde217f1ce174c7a46ab88a25bf13"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.support.journal.AndroidUiFlowCheckpointComponentTest]/[method:rejectedInputsPreservePendingActionsExistingPhasesAndOriginalManifest(java.nio.file.Path, atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "PASS",
+    "captureSha256" : "d3a162e7fba3d8e654268c4ac7ef00ea9be845fb8c37d12d585226227ea44e4e"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.support.journal.AndroidUiFlowCheckpointComponentTest]/[method:timingFailureAfterReplacementCannotRollBackCommittedEvidence(java.nio.file.Path, atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "PASS",
+    "captureSha256" : "fa7913ab728d847adc184ab55ff2514e3fbc158421ca693c9c8ce94c2de0d0ce"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.support.journal.AndroidUiFlowCheckpointComponentTest]/[method:originalDispatchAndFailureSurviveReplayAndDetachedHtml(java.nio.file.Path, atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "PASS",
+    "captureSha256" : "430e5995f71797f30e04d33edf983461a7149d31f8b2a2ff15ce5792497491b0"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.display.component.DisplayRasterComponentTest]/[method:emptyOrNegativeDimensionsAreRejected()]",
+    "outcome" : "PASS",
+    "captureSha256" : "689aed8aa5fd984c7cad95079a3e5ee8358d4e5c4b9bd20c9c967761517bbd5d"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.display.component.DisplayRasterComponentTest]/[method:noOverrideHasOneUnambiguousRaster()]",
+    "outcome" : "PASS",
+    "captureSha256" : "a212259203b23c12cf8329a4ad4355e4c412d1e9aed0528cd52d035e7401077b"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.display.component.DisplayRasterComponentTest]/[method:mixedAxesAndArbitraryScalingAreRejected()]",
+    "outcome" : "PASS",
+    "captureSha256" : "7a735fde75ddb200bcc51e9076afafe0ec102f326f0cec853c0300a167cb2b9c"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.display.component.DisplayRasterComponentTest]/[method:olderNativeCaptureCanRetainTheCompletePhysicalRaster()]",
+    "outcome" : "PASS",
+    "captureSha256" : "3fb21acc70b50ef66f453a10e09023f5e20952e4cd3ad662e91a3c20f8aef7bd"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.display.component.DisplayRasterComponentTest]/[method:clippingEvenOnePixelCannotBecomeACompleteCapture()]",
+    "outcome" : "PASS",
+    "captureSha256" : "6089a4a60bd353bb6d6d557837430341147851178144b36f08ff62dcd6d7ee2c"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.display.component.DisplayRasterComponentTest]/[method:modernNativeCaptureCanUseTheCompleteActiveLogicalRaster()]",
+    "outcome" : "PASS",
+    "captureSha256" : "919c0db89019f4e27f1ff91f78f44e558df865102a6c9fda3f917c482797b247"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.component.AndroidComponentReportContractTest]/[method:bothRenderersRetainOutcomesInvocationsAndOriginalComparisons(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.driver.actions.AndroidUiActionsComponentTest]/[method:commandTimeoutAndCancellationKeepOriginalCauseEvenWhenFailureReportingBreaks(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.driver.actions.AndroidUiActionsComponentTest]/[method:callerOwnedSetupAndBodyKeepTheirActionsAtTheOriginalCheckpoint(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.driver.actions.AndroidUiActionsComponentTest]/[method:aSuccessPublicationFailureCannotInventASecondFailedCommand(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.driver.actions.AndroidUiActionsComponentTest]/[method:signedLaunchScopesBothActivityCommandsAndRefusesAForegroundChange(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.driver.actions.AndroidUiActionsComponentTest]/[method:facadePreservesCommandOrderSequenceAndDispatchOnlyDurations(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.driver.AndroidUiDriverCaptureTimingTest]/[method:largePngWithoutItsEndChunkIsRejectedBeforePublication(java.nio.file.Path)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.driver.AndroidUiDriverCaptureTimingTest]/[method:smallCompletePngIsPublishedUnchanged(java.nio.file.Path)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.driver.AndroidUiDriverCaptureTimingTest]/[method:exhaustedPngTransfersRemoveStaleEvidenceAndRetainTheLastCause(java.nio.file.Path)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.driver.AndroidUiDriverCaptureTimingTest]/[method:interruptedCaptureClosesItsScopeWithoutRetryingOrClearingTheInterrupt(java.nio.file.Path)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.driver.AndroidUiDriverCaptureTimingTest]/[method:failedCaptureClosesItsMeasuredScopeAndRetainsTheOriginalFailure(java.nio.file.Path)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.support.AndroidUiFlowReportPublisherTest]/[method:refusesRemovedDeclaredCaptureEvenWhenIdenticalBytesSurviveElsewhere(java.nio.file.Path)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.support.AndroidUiFlowReportPublisherTest]/[method:refusesFalseDriverTitleWithIdenticalRowsComparisonsAndPng(java.nio.file.Path)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.support.AndroidUiFlowReportPublisherTest]/[method:refusesAssertionValuesThatWouldBeTruncatedInExtent(java.nio.file.Path)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.support.AndroidUiFlowReportPublisherTest]/[method:keepsFailureVisibleWhenNoCheckpointWasCaptured(java.nio.file.Path)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.support.AndroidUiFlowReportPublisherTest]/[method:livePublicationUsesTheSamePublicPolicyAsCheckpointAdmission(java.nio.file.Path)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.support.AndroidUiFlowReportPublisherTest]/[method:embedsCompleteSupportingTextSafelyFromTheFingerprintedBytes(java.nio.file.Path)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.support.AndroidUiFlowReportPublisherTest]/[method:publishesEachAndroidCheckpointWithStandardUiTablesAndInlineScreenshot(java.nio.file.Path)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.support.AndroidUiFlowReportPublisherTest]/[method:refusesPassingCheckpointWithoutItsOwnScreenshot(java.nio.file.Path)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.release.ReleaseAchievementNoticeComponentTest]/[method:recognizesEnglishSingularAndPluralNotices()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.release.ReleaseAchievementNoticeComponentTest]/[method:recognizesRomanianSingularAndPluralNotices()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.release.ReleaseAchievementNoticeComponentTest]/[method:ignoresUnrelatedTextAndAchievementProgressDetails()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.display.HandIndexAuditComponentTest]/[method:visibleRankAndSuitRequireInkInBothBandsAndClearRightPadding()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.display.HandIndexAuditComponentTest]/[method:accessibilityLabelCannotHideMissingSuitOrAnOccludedIndex()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.display.HandIndexAuditComponentTest]/[method:letterboxedCaptureMapsTheLogicalIndexBeforeInspectingPixels()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.release.isolation.ReleaseDeviceHandoffComponentTest]/[method:reusedUserIdIsRejectedBeforeReadingOrChangingTheInstallation(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.release.isolation.ReleaseDeviceHandoffComponentTest]/[method:foreignUserTakingForegroundDuringVerificationPreventsRecovery(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.release.isolation.ReleaseDeviceHandoffComponentTest]/[method:foreignForegroundUserIsRejectedBeforeLookingUpTheProfile(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.release.isolation.ReleaseDeviceHandoffComponentTest]/[method:differentInstalledApkBytesAreRejectedBeforeUserRecovery(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.release.isolation.ReleaseDeviceHandoffComponentTest]/[method:alreadyActiveOwnedUserNeedsOnlyReadCommands(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.release.isolation.ReleaseDeviceHandoffComponentTest]/[method:unverifiedUnlockResponseCannotLeadToASwitch(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.release.isolation.ReleaseDeviceHandoffComponentTest]/[method:restoresTheExistingUserOnlyAfterRecheckingItsIdentityAndApk(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.release.isolation.ReleaseDeviceHandoffComponentTest]/[method:losingTheLeaseBeforeRecoveryPreservesTheOriginalFailureAndSendsNoWrite(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.display.profile.ResponsiveDisplayProfileComponentTest]/[method:configuredProfilesRetainTheirOrderAndPhysicalParameters()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.display.profile.ResponsiveDisplayProfileComponentTest]/[method:duplicateMalformedLandscapeAndUnusableProfilesAreRejected()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.display.profile.ResponsiveDisplayProfileComponentTest]/[method:compactProfilesDeclareTheResponsivePlayedCardHeightContract()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.display.profile.ResponsiveDisplayProfileComponentTest]/[method:defaultsCoverCompactStandardTallAndWidePortraits()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.display.profile.ResponsiveDisplayProfileComponentTest]/[method:configuredGameFlowHandsAreBoundedAndDefaultToOne()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.whist.evidence.WhistExtentFeedbackTest]/[method:defaultsToAnExternalIndexWithoutCheckoutDiscovery(java.nio.file.Path)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.whist.evidence.WhistExtentFeedbackTest]/[method:onlyListsLiveWhistReportsUnderTheDeclaredEvidenceRoot(java.nio.file.Path)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.whist.evidence.WhistExtentFeedbackTest]/[method:publishesTheLatestAuditedFailureWithAnEscapedLocalLink(java.nio.file.Path)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.whist.evidence.WhistExtentFeedbackTest]/[method:refusesToOverwriteProjectDocumentation(java.nio.file.Path)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.ai.OneCardDomainComponentTest]/[method:everyModeTableSizeAndPublicShapeKeepsEntrySeparateFromConditioning(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.ai.OneCardDomainComponentTest]/[method:unsupportedTablesModesAndMissingTrumpKeepTheOriginalFallback(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.ai.OneCardDomainComponentTest]/[method:missingOrReversedDomainFieldsFailInsteadOfSilentlyChangingTheContract(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.ai.OneCardDomainComponentTest]/[method:theManifestMatchesTheRuntimeDomainAndKeepsItsSetsImmutable(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.support.AndroidUiFlowTimingComponentTest]/[method:failedPhaseBeforeCheckpointSurvivesLaterTeardownPass(java.nio.file.Path)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.support.AndroidUiFlowTimingComponentTest]/[method:movingOnlyATimingMarkerBetweenSameTitleSiblingsIsRejected(java.nio.file.Path)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.support.AndroidUiFlowTimingComponentTest]/[method:activePhaseCannotBePublishedAsAnUntimedLegacyCapture(java.nio.file.Path)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.support.AndroidUiFlowTimingComponentTest]/[method:legacyCaptureDoesNotInventFullPhaseExecution(java.nio.file.Path)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.support.AndroidUiFlowTimingComponentTest]/[method:individualPublicationUsesCapturedPhaseIntervalsAndPreservesFullPngs(java.nio.file.Path)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.display.component.TableViewportObservationComponentTest]/[method:occupiedSeatRegionIncludesTheActionWhileTheFrameKeepsItsOwnBounds()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.display.component.TableViewportObservationComponentTest]/[method:aPresentButZeroHeightHeaderIsNotAVisibleTitle()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.display.component.TableViewportObservationComponentTest]/[method:biddingAndPausedStatesKeepAnExplicitActionContract()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.display.component.TableViewportObservationComponentTest]/[method:windowBoundsAreObservedAndLegacyCapturesHaveAnExplicitDisplayFallback()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.display.component.TableViewportObservationComponentTest]/[method:romanianActionsUseTheirOwnCompleteVisibleAndAccessibleLabels()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.display.component.TableViewportObservationComponentTest]/[method:malformedOrAmbiguousObservationsFailBeforeAnyLiveAction()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.release.turn.BidChoiceObservationComponentTest]/[method:theObservedHandAllowsSeventeenButStillRejectsHigherBids()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.release.turn.BidChoiceObservationComponentTest]/[method:anOpponentsDisabledChoiceIsNotReportedAsAHumanRecommendation()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.release.turn.BidChoiceObservationComponentTest]/[method:duplicateSelectedChoicesAndContradictoryConfirmationAreRejected()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.release.turn.BidChoiceObservationComponentTest]/[method:aForbiddenValueIsNotInventedWhenOnlyOneChoiceExists()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.release.turn.BidChoiceObservationComponentTest]/[method:pendingRecommendationKeepsManualChoicesAvailableWithoutInventingZero()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.release.turn.BidChoiceObservationComponentTest]/[method:nonButtonsCannotImpersonateASelectionAndMixedTurnControlsAreRejected()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.release.turn.BidChoiceObservationComponentTest]/[method:oneSelectedLegalValueIsReadInBothLanguages()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.release.turn.BidChoiceObservationComponentTest]/[method:duplicateConfirmationAndOutOfRangeBidsAreRejectedInsteadOfReadingAnotherScreen()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.evidence.frames.PngUptimeMetadataComponentTest]/[method:anUndecodableSourceCannotProduceAnAuditedScreenshot(java.nio.file.Path)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.evidence.frames.PngUptimeMetadataComponentTest]/[method:uptimeMetadataKeepsEveryRenderedPixel(java.nio.file.Path)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.evidence.frames.PngUptimeMetadataComponentTest]/[method:imageIdentityRejectsMissingDifferentSizedAndChangedImages()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.support.flow.WhistLabScenarioArtifactsComponentTest]/[method:resolvesFlowArtifactsUnderTheExplicitExternalRoot()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.support.flow.WhistLabScenarioArtifactsComponentTest]/[method:requiresAnExplicitArtifactRootInsteadOfFallingBackToWindowsTemp()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.support.flow.WhistLabScenarioArtifactsComponentTest]/[method:refusesToCreateArtifactsInsideTheAtfCheckout()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.support.flow.WhistLabScenarioArtifactsComponentTest]/[method:rejectsInCheckoutRootsForGameRecordsAndInstallRuns()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.support.flow.WhistLabScenarioArtifactsComponentTest]/[method:rejectsFlowNamesThatCouldEscapeTheExternalRoot()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.ai.BidEvidenceComponentTest]/[method:invalidWeightsAndUtilitiesCannotClaimCompletedEvidence(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.ai.BidEvidenceComponentTest]/[method:frozenBidOutputsSeedsAndWorkOrderRemainByteIdentical(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.ai.BidEvidenceComponentTest]/[method:independentDecisionsKeepCancellationAndWorkBudgetOwnership(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.ai.BidEvidenceComponentTest]/[method:weightedEstimatesRetainIndependentArithmeticAndFacadeCompatibility(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.ai.BidEvidenceComponentTest]/[method:stoppingKeepsTheMinimumEffectivePopulationAndPairedVariance(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.support.journal.PairedSanityComponentTest]/[method:missingExtraOrReorderedEvidenceIsRejectedBeforeChangingTheJournal(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.support.journal.PairedSanityComponentTest]/[method:sharedPlanExecutesTheSameRolesInBothAdaptersAndPreservesFailure(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.support.journal.PairedSanityComponentTest]/[method:nativeSemanticStepsAndFourCapturesSurviveReplayAndDetachedPublication(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.display.profile.WhistDisplayProfileComponentTest]/[method:absentSizeCannotCertifyTheRequestedProfile()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.player.WhistChallengerTest]/[method:independentPlayerFollowsSuitAndCannotMutateItsInput()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.player.WhistChallengerTest]/[method:opponentsPrivateCardsAndShuffleSeedCannotAffectTheDecision()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.display.component.TableViewportAuditComponentTest]/[method:aClippedCardFaceIsRejectedEvenWhenThirteenIndicesExist()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.display.component.TableViewportAuditComponentTest]/[method:fourPresentTrickCardsDoNotHideAnIntersection()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.display.component.TableViewportAuditComponentTest]/[method:aSingleCardShiftedInsideTheViewportStillFailsTheCenteringContract()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.display.component.TableViewportAuditComponentTest]/[method:summariesRespectTheEffectivePreviewPolicyWithoutDroppingTheObservation()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.display.component.TableViewportAuditComponentTest]/[method:missingOrClippedHumanFrameCannotPassJustBecauseOtherPlayersAreVisible()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.display.component.TableViewportAuditComponentTest]/[method:aScrollableContainerCannotRescueAnOtherwiseCompleteViewport()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.display.component.TableViewportAuditComponentTest]/[method:completeTrickAndThirteenCardBoundaryAreAcceptedAsSeparateObservedStates()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.display.component.TableViewportAuditComponentTest]/[method:missingTrickCardsOrAHiddenHeaderAreNotImplicitPasses()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.display.component.TableViewportAuditComponentTest]/[method:aTrickCardCannotCoverAPlayerFrame()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.display.component.TableViewportAuditComponentTest]/[method:theWindowBoundaryCannotClipAnOtherwiseCompleteHand()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.oracle.romanian.RomanianMatchOracleSeriesTest]/[method:wrongMenuValueCounterBonusOrCumulativeScoreIsRejectedByTheIndependentOracle()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.oracle.romanian.RomanianMatchOracleSeriesTest]/[method:playerProjectionIncludesOnlyPublicSeriesConfigurationAndCounters()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.oracle.romanian.RomanianMatchOracleSeriesTest]/[method:originalFiveAndSelectedTenReconcileTheSameCardsWithDifferentPositiveBonuses()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.oracle.romanian.RomanianMatchOracleSeriesTest]/[method:symmetricPenaltiesAreVerifiedIndependentlyAndExposedToThePlayer()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.support.AndroidUiFlowTraceTest]/[method:assertionsKeepCheckpointOrderContextAndVerdicts(java.nio.file.Path)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.support.AndroidUiFlowTraceTest]/[method:liveCaptureKeepsItsPublicPolicyWhileLegacyReplayUsesPublicationPolicy(java.nio.file.Path, atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.support.AndroidUiFlowTraceTest]/[method:overlongAssertionIsRejectedBeforeOwnershipAndJournalChange(java.nio.file.Path, atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.display.HandGeometryDriverComponentTest]/[method:verticalIndexAndFullCardFaceHaveDifferentGeometry(java.nio.file.Path)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.display.HandGeometryDriverComponentTest]/[method:ASeatValueCannotBeMistakenForTheSameNumericBid(java.nio.file.Path)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.release.turn.ReleaseTurnWaitsComponentTest]/[method:anInvalidBidObservationFailsImmediatelyAndKeepsItsDiagnostic(java.nio.file.Path, atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.release.turn.ReleaseTurnWaitsComponentTest]/[method:aFailedTapPropagatesTheOriginalTransportExceptionAndStopsPolling(java.nio.file.Path, atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.release.turn.ReleaseTurnWaitsComponentTest]/[method:timeoutKeepsTheLastObservationAndStopsAtTheDeadlineAcrossClockWrap(java.nio.file.Path, atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.release.turn.ReleaseTurnWaitsComponentTest]/[method:awaitingScoreRenewsTheBudgetOnceAfterDismissingANotice(java.nio.file.Path, atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.release.turn.ReleaseTurnWaitsComponentTest]/[method:recommendationReturnsTheMatchingObservationWithoutSendingAnInputCommand(java.nio.file.Path, atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.release.turn.ReleaseTurnWaitsComponentTest]/[method:playingAndDismissingANoticeOnlyActOnFreshHierarchiesInOrder(java.nio.file.Path, atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.component.storage.NativeStoragePlanComponentTest]/[method:orderedNativeReceiptPreservesFailuresAndRejectsLostForeignOrContradictoryCases(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.driver.AndroidUiDriverActionTraceTest]/[method:resolvesTheWholeHandViewportWhenNestedNodesShareItsAccessibilityDescription(java.nio.file.Path)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.driver.AndroidUiDriverActionTraceTest]/[method:recordsTheResolvedAndroidTapAndMeasuredDispatchWithoutInventingTheResult(java.nio.file.Path)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.driver.AndroidUiDriverActionTraceTest]/[method:readsTheSelectedValueFromItsNamedSpinnerInsteadOfAnotherMatchingLabel(java.nio.file.Path)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.evidence.text.EvidenceTextPartsComponentTest]/[method:unboundedAndExactFitPoliciesPreserveTheOriginalContent()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.evidence.text.EvidenceTextPartsComponentTest]/[method:completeTextRemainsOrderedAtAndBeyondTheBudget()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.evidence.text.EvidenceTextPartsComponentTest]/[method:unicodePairsCannotBeSeparatedOrSilentlyTruncated()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.process.CommandProcessComponentTest]/[method:mergedOutputUsesTheSameDeadline()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.process.CommandProcessComponentTest]/[method:timedOutTreeKillsDescendantHoldingThePipeAfterParentExit(java.nio.file.Path)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.process.CommandProcessComponentTest]/[method:separatesBinaryOutputAndKeepsNonzeroExit()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.process.CommandProcessComponentTest]/[method:completionBeforeTheDeadlineKeepsBothOutputsAndTheExitCode(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.process.CommandProcessComponentTest]/[method:aLateProcessStartIsBoundedAndItsEventualProcessIsCleaned(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.process.CommandProcessComponentTest]/[method:binaryOutputHasItsOwnBoundaryAndDiagnosticTextRetainsItsCap()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.process.CommandProcessComponentTest]/[method:mergedTextAcceptsItsExactBoundaryAndRefusesAnExtraByte()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.process.CommandProcessComponentTest]/[method:drainsBothFullPipesWithoutDeadlock()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.process.CommandProcessComponentTest]/[method:cancellingAnUnboundedCommandStopsTheOwnedTree(java.nio.file.Path)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.process.CommandProcessComponentTest]/[method:interruptionKillsTheOwnedProcessAndKeepsTheInterruptFlag(java.nio.file.Path)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.process.CommandProcessComponentTest]/[method:startFailureKeepsTheOriginalCauseWithoutAClockRace()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.process.CommandProcessComponentTest]/[method:aBlockedStdoutDoesNotHideTheOriginalStderrFailure()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.process.CommandProcessComponentTest]/[method:blockedDrainCannotTurnProcessExitIntoAnUnboundedJoin(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.process.CommandProcessComponentTest]/[method:readFailureIsNotSilentlyReportedAsSuccessAndCleanupCannotMaskIt()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.records.RecordsRunContractComponentTest]/[method:aClippedAccessibleCellDoesNotSatisfyCompleteRowOrColumnVisibility()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.records.RecordsRunContractComponentTest]/[method:installedApkReceiptUsesTheObservedPathAndVerifiedDigest()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.records.RecordsRunContractComponentTest]/[method:anAbsentLabelHasOneBoundedRevealAndAnExplicitFailure()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.records.RecordsRunContractComponentTest]/[method:scoreTableScrollWinsOverTheLaterDialogButtonContainer()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.records.RecordsRunContractComponentTest]/[method:corruptReservationFailsBeforeTransferAndBlankIdentityIsRejected()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.records.RecordsRunContractComponentTest]/[method:largeJsonComparisonsStayCompactAndCanonicalWithoutLosingChanges()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.records.RecordsRunContractComponentTest]/[method:changingOwnerAfterOneCommandStopsTextAndBinaryDispatch()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.records.RecordsRunContractComponentTest]/[method:historyLabelsAreCardCountsRatherThanHandOrdinalsOrCombinedLabels()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.records.RecordsRunContractComponentTest]/[method:inactiveOrDifferentDeviceReservationsNeverReachTheTransport()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.records.RecordsRunContractComponentTest]/[method:aRevealUsesAFreshObservationWithoutReplayingAnAction()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.records.RecordsRunContractComponentTest]/[method:privateDirectoryMustBelongToTheSelectedPackage()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.records.RecordsRunContractComponentTest]/[method:requestedIdentityNeverSubstitutesForAMissingObservation()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.records.RecordsRunContractComponentTest]/[method:packageNamesAndMalformedDigestsCannotPretendToBeAnInstalledApk()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.records.RecordsRunContractComponentTest]/[method:aVisibleLabelNeedsOneObservationAndKeepsTheActualUiSpelling()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.records.RecordsRunContractComponentTest]/[method:observationAndRevealKeepTheirOriginalExceptionIdentity()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.records.RecordsRunContractComponentTest]/[method:manifestRejectsTraversalDuplicatesAndMissingDigestsBeforeRestoration()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.driver.AndroidUiDriverComponentTest]/[method:lateAchievementNoticeIsDismissedBeforeTheNextScroll(java.nio.file.Path)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.driver.AndroidUiDriverComponentTest]/[method:screenshotPointScalesLogicalBoundsToPhysicalCapturePixels()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.driver.AndroidUiDriverComponentTest]/[method:nonScrollableViewportRejectsNestedContentBeyondItsBounds()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.driver.AndroidUiDriverComponentTest]/[method:completeNonScrollableContentPassesTheFirstViewportContract()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.driver.AndroidUiDriverComponentTest]/[method:fixedHeaderSiblingsDoNotEnterTheScrollViewportContract()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.driver.AndroidUiDriverComponentTest]/[method:clippedScrollViewDoesNotPassAsACompleteFirstViewport()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.driver.AndroidUiDriverComponentTest]/[method:symmetricSeriesSelectorRetainsItsStableIdentityAndLegacyAlias()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.driver.AndroidUiDriverComponentTest]/[method:enabledNumericBidsAreResolvedAsButtonsDespiteRepeatedSeatLabels()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.driver.AndroidUiDriverComponentTest]/[method:nextHandAlreadyVisibleNeedsNoGesture(java.nio.file.Path)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.driver.AndroidUiDriverComponentTest]/[method:nextHandIsRevealedInsideTheScoreViewport(java.nio.file.Path)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.driver.AndroidUiDriverComponentTest]/[nested-class:Waiting]/[method:spinnerMustSettleAfterItsPopupDisappears(java.nio.file.Path)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.driver.AndroidUiDriverComponentTest]/[nested-class:Waiting]/[method:interruptedPollingDoesNotRetryOrReplaceTheCause(java.nio.file.Path)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.driver.AndroidUiDriverComponentTest]/[nested-class:Waiting]/[method:applicationTextAndResourceIdsDoNotProveASystemAnr(java.nio.file.Path)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.driver.AndroidUiDriverComponentTest]/[nested-class:Waiting]/[method:localizedHomeWaitsForAnObservedLanguage(java.nio.file.Path)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.driver.AndroidUiDriverComponentTest]/[nested-class:Waiting]/[method:timeoutUsesTheLastObservationWithoutReadingTheStateAtTheDeadline(java.nio.file.Path)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.driver.AndroidUiDriverComponentTest]/[nested-class:Waiting]/[method:androidSystemAnrPreservesItsTitleAndStopsTheWait(java.nio.file.Path)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.driver.AndroidUiDriverComponentTest]/[nested-class:Waiting]/[method:zeroTimeoutStillObservesOneNonmatchingStateAndUsesItsOriginalPoll(java.nio.file.Path)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.driver.AndroidUiDriverComponentTest]/[nested-class:Waiting]/[method:pollingReturnsTheFreshMatchingHierarchy(java.nio.file.Path)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.display.component.ScreenGeometryComponentTest]/[method:centeringNeedsOneContainedCardAndAllowsOnlyTheDeclaredOffset()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.display.component.ScreenGeometryComponentTest]/[method:strictAndPixelRoundingOverlapContractsRemainDifferent()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.oracle.recorded.OriginalWhistStateTest]/[method:rejectsTruncationAndEncryptedBackup()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.oracle.recorded.OriginalWhistStateTest]/[method:decodesARealVersion145BiddingCheckpoint()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.oracle.recorded.OriginalWhistStateTest]/[method:recognizesCompletedScoreTableEvenWhenTheAnimationFlagWasCleared()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.oracle.recorded.OriginalWhistStateTest]/[method:resumedScoreMaySerializeNextHandSizeWithoutChangingTheCompletedDeal()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.oracle.recorded.OriginalWhistStateTest]/[method:readsTheOriginalCompletionFlagWithoutExportingOtherPreferences()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.oracle.recorded.OriginalWhistStateTest]/[method:extractsOnlyTheTargetSaveFromCompressedPackageBackup()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.display.component.FrameFillAuditComponentTest]/[method:logicalBoundsMapToThePhysicalCaptureBeforeSampling()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.display.component.FrameFillAuditComponentTest]/[method:textAtTheFormerSinglePixelDoesNotChangeTheBackgroundVerdict()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.display.component.FrameFillAuditComponentTest]/[method:differentFrameBackgroundsRemainDifferent()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.driver.AndroidHierarchyFreshnessTest]/[method:retryOnlyPullsAConfirmedFreshHierarchy()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.driver.AndroidHierarchyFreshnessTest]/[method:zeroExitNullRootMustNeverReturnThePreviousScreensHierarchy()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.oracle.recorded.OriginalMatchOracleTest]/[method:independentlyChecksLedSuitTrumpWinnerAndCumulativeBonus()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.oracle.recorded.OriginalMatchOracleTest]/[method:detectsOffSuitPlayWhileHoldingTheLedSuitAndAlteredHistory()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.oracle.recorded.OriginalMatchOracleTest]/[method:rejectsABiddingPrefixThatDoesNotStartAfterTheDealer()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.oracle.recorded.OriginalMatchOracleTest]/[method:detectsWrongScoreAndWrongWinnerCounter()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.oracle.recorded.OriginalMatchOracleTest]/[method:detectsChangedBidsAndPrematureMidHandScoring()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.records.legend.HistoryLegendAuditComponentTest]/[method:missingDuplicateOrMalformedEvidenceCannotProduceImplicitPass(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.records.legend.HistoryLegendAuditComponentTest]/[method:clippedEmptyOverlappingAndOverwideCaptionsCannotPass(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.records.legend.HistoryLegendAuditComponentTest]/[method:theOriginalHorizontalOwnershipFailsEvenWithFullAccessibleText(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.records.legend.HistoryLegendAuditComponentTest]/[method:fixedWrappingCaptionHasIndependentOwnershipAndGeometry(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.driver.hierarchy.HierarchyContractComponentTest]/[method:turnedTrumpRequiresOneTileAndItsMatchingVisibleChild()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.driver.hierarchy.HierarchyContractComponentTest]/[method:onlyCardNotationMayLoseItsSpacesAndLineBreaks()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.driver.hierarchy.HierarchyContractComponentTest]/[method:bottomRowIncludesTheExactToleranceAndKeepsLabelAndFaceGeometryDistinct()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.driver.hierarchy.HierarchyContractComponentTest]/[method:noClickableLegalCardIsARefusalRatherThanAnInventedChoice()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.driver.hierarchy.HierarchyContractComponentTest]/[method:duplicateAccessibleSlotsCannotResolveAnAmbiguousCard()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.driver.hierarchy.HierarchyContractComponentTest]/[method:documentTypeDeclarationsAreRejectedBeforeReadingEntities()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.driver.hierarchy.HierarchyContractComponentTest]/[method:legalCardsKeepObservedOrderAndDistinctDescriptions()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.support.replay.CapturedAndroidFlowComponentTest]/[method:escapingArtifactsAndForeignTimingOwnersAreRefused()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.support.replay.CapturedAndroidFlowComponentTest]/[method:missingOrMalformedVerdictsCannotAcquireImplicitPass()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.support.replay.CapturedAndroidFlowComponentTest]/[method:immutableReplayRetainsOriginalOwnersValuesVerdictsActionsAndTiming()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.evidence.frames.TrickFrameAnalysisComponentTest]/[method:cardStabilityAndWholeViewportIdentityHaveDifferentScopes(java.nio.file.Path)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.evidence.frames.TrickFrameAnalysisComponentTest]/[method:aPauseNeedsVisibleFacesStablePixelsAndTheAuditedTimeWindow(java.nio.file.Path)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.evidence.frames.TrickFrameAnalysisComponentTest]/[method:plainCardSurfacesCannotPretendThatTheirHeartMarksWereRendered(java.nio.file.Path)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.AdbClientContractTest]/[method:requiresAnExplicitNonBlankDeviceSerial()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.AdbClientContractTest]/[method:resultExposesImmutableCommandAndExplicitExitSemantics()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.AdbClientContractTest]/[method:binaryResultPreservesScreenshotBytesAndDefensivelyCopiesPayload()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.AdbClientContractTest]/[method:acceptsTheExplicitNoDeadlineValueAndRejectsNegativeTimeouts()]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.records.legend.LegendProfilesComponentTest]/[method:duplicatesAreRejectedAfterNormalizationAndTheRunHasAHardCardinalityBound(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.records.legend.LegendProfilesComponentTest]/[method:invalidProfilesScalesAndLanguagesCannotStartAnUnintendedRun(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.records.legend.LegendProfilesComponentTest]/[method:aParsedPlanIsImmutableAndDoesNotLeakSelectionState(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.records.legend.LegendProfilesComponentTest]/[method:defaultsPreserveTheFiveDeclaredNativeCasesAndBothLanguagesAtTheExtremes(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "NOT_EXECUTED"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.android.suites.AndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.android.e2e.records.legend.LegendProfilesComponentTest]/[method:aFocusedSampleKeepsItsCanonicalIdentityAndPixelBudget(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "NOT_EXECUTED"
+  } ]
+}

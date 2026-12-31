@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "status": "READY",
+  "scope": "ANDROID_SECONDARY_USER",
+  "applicationId": "ro.whistlab.app",
+  "originalUserId": 10,
+  "testUserId": 24,
+  "createdByRun": true,
+  "packageWasInstalledBefore": false,
+  "cleanupRequired": true,
+  "accountsAdded": false,
+  "originalPackageWasInstalledBefore": false,
+  "screenOffTimeoutMs": 2147483647,
+  "screenUnlocked": true,
+  "backgroundPackagesDisabled": [
+    "com.google.android.gms",
+    "com.google.android.gsf",
+    "com.android.vending",
+    "com.google.android.apps.messaging",
+    "com.google.android.googlequicksearchbox",
+    "com.google.android.apps.docs",
+    "com.google.android.apps.maps",
+    "com.google.android.calendar",
+    "com.google.android.setupwizard",
+    "com.google.android.sdksetup",
+    "com.google.android.apps.photos",
+    "com.google.android.gm",
+    "com.google.android.youtube",
+    "com.google.android.videos",
+    "com.google.android.apps.wallpaper"
+  ],
+  "lockScreenDisabledForFreshUser": true,
+  "packageRegistration": {
+    "path": "/data/app/ro.whistlab.app-SDH6YIYib2QIVIXSrYhaJw==/base.apk",
+    "sha256": "1b27f0a2cbae07a70a889ca39b77a19de33ee307de72959a7287461a8d4a2e45",
+    "commandRecovered": false,
+    "commandDiagnostic": ""
+  },
+  "userReadiness": {
+    "state": "RUNNING_UNLOCKED",
+    "observations": 5,
+    "unlockRequested": true
+  },
+  "userName": "ATFWhist-3d6e363067b941f2935628d0a532e594",
+  "observedApi": 28,
+  "displayProfile": "1080x1920@440",
+  "installedPath": "/data/app/ro.whistlab.app-SDH6YIYib2QIVIXSrYhaJw==/base.apk",
+  "installedApkSha256": "1b27f0a2cbae07a70a889ca39b77a19de33ee307de72959a7287461a8d4a2e45",
+  "observedUtc": "2026-12-31T16:16:17.2829293Z"
+}
