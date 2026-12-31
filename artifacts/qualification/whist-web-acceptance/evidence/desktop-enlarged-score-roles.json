@@ -1,0 +1,194 @@
+{
+  "status": "PASS_SCOPED",
+  "criterion": "WEB-16 normal desktop score layout at 130% root text",
+  "sourceCommit": "8fb03b14ab2e0a77463c2ad72f184923b30495eb",
+  "sourceTree": "4ddd56a733d6e71766f03c08869d249ee9aef758",
+  "build": {
+    "launcher": "atf-ui-browser/Start-WhistBrowser.ps1 -BuildOnly",
+    "browser": "Edg/159.0.4402.78",
+    "jsonJarSha256": "e89df61466f0807f8a86db0e8805a837e59462c8ca47c67786e432133c490aca",
+    "catalogueSourceCommit": "9afb5a9afa43c6d0aeeb5de9a9b7424c39615327",
+    "catalogueSha256": "cdb4095368822a0d0708abe1c8c06ed81914793e32d8adab3ee84e300f07390c",
+    "buildReceiptSha256": "7075d720541a2b13427a9a29d98a5240497c68d26bc62e4794395dfbed84f2d2"
+  },
+  "scope": {
+    "runtime": "Whist JVM launcher in desktop Edge, 130% root text at 100% page zoom",
+    "viewportPx": [
+      1920,
+      1080
+    ],
+    "deviceScaleFactor": 1,
+    "rootTextPercent": 130,
+    "rootFontPx": 20.8,
+    "seats": 4,
+    "variant": "ROMANIAN_WHIST",
+    "difficulty": "NORMAL",
+    "handsPerLanguage": 2,
+    "locales": [
+      "en",
+      "ro"
+    ],
+    "columns": [
+      "seat",
+      "bid",
+      "won",
+      "hand",
+      "total"
+    ],
+    "visibleThroughLastTotal": true,
+    "comparedScoreValues": 64,
+    "verifiedPaintedFields": 100
+  },
+  "remaining": "Pair the APK and Chrome on the same Android device and verify the open contrast roles",
+  "raw": {
+    "archive": {
+      "kind": "retained-local-workspace",
+      "root": "C:/work/2/whist/todo-next13-web16-score-proof",
+      "runId": "run-01",
+      "originals": 13
+    },
+    "scenario": {
+      "file": "scenario.json",
+      "bytes": 364,
+      "sha256": "4288df06a8f0c7d1d27ad3942cfe209a1719ceec7b86eb306cbed8d1e366c4d8"
+    },
+    "browser": {
+      "path": "run-01/result.json",
+      "sha256": "f45acc434b3c620ee0b322fb007157dafb490e9b033874bc7460d7c533b67ff4"
+    },
+    "pixelAudit": {
+      "path": "run-01/pixel-audit.json",
+      "sha256": "fb4f2f13f23a88ab6ee165aff347b8533c1296a06fc3609f7cadc2868ad470dc"
+    }
+  },
+  "cases": [
+    {
+      "language": "en",
+      "observedHands": [
+        {
+          "hand": 1,
+          "revision": 5,
+          "headingFontPx": 14.3,
+          "valueFontPx": 16.9,
+          "cumulativeTotals": [
+            "6",
+            "5",
+            "5",
+            "-1"
+          ],
+          "paintedFields": 25
+        },
+        {
+          "hand": 2,
+          "revision": 8,
+          "headingFontPx": 14.3,
+          "valueFontPx": 16.9,
+          "cumulativeTotals": [
+            "11",
+            "10",
+            "4",
+            "4"
+          ],
+          "paintedFields": 25
+        }
+      ],
+      "captures": [
+        {
+          "phase": "score-hand-1",
+          "png": {
+            "file": "en-score-hand-1.png",
+            "bytes": 61447,
+            "sha256": "17c39adff46a8bb5495eab84d5c79be65e96ef45b8709d73ee5c8d937b50531d"
+          },
+          "observation": {
+            "file": "en-score-hand-1.json",
+            "bytes": 25887,
+            "sha256": "7ad0b48687c76c529440765aec487b3ba1e2e78b401896fe357d8d17fec0f0e4"
+          }
+        },
+        {
+          "phase": "score-hand-2",
+          "png": {
+            "file": "en-score-hand-2.png",
+            "bytes": 62914,
+            "sha256": "014ea3e6ae6b06b9e1f8610f192c83392d51373bf613ba913f02ad5edfc32e36"
+          },
+          "observation": {
+            "file": "en-score-hand-2.json",
+            "bytes": 25898,
+            "sha256": "73d2f9eabee46110f7bc367efa374c17ce9deace16185817fd62a52abfd0d1ae"
+          }
+        }
+      ],
+      "engine": {
+        "file": "en-engine.json",
+        "bytes": 125134,
+        "sha256": "b46890a2cd22b231397c23a46a61df06125f78e634200c85289029060a6a766b"
+      }
+    },
+    {
+      "language": "ro",
+      "observedHands": [
+        {
+          "hand": 1,
+          "revision": 4,
+          "headingFontPx": 14.3,
+          "valueFontPx": 16.9,
+          "cumulativeTotals": [
+            "5",
+            "-1",
+            "5",
+            "5"
+          ],
+          "paintedFields": 25
+        },
+        {
+          "hand": 2,
+          "revision": 7,
+          "headingFontPx": 14.3,
+          "valueFontPx": 16.9,
+          "cumulativeTotals": [
+            "4",
+            "-2",
+            "10",
+            "4"
+          ],
+          "paintedFields": 25
+        }
+      ],
+      "captures": [
+        {
+          "phase": "score-hand-1",
+          "png": {
+            "file": "ro-score-hand-1.png",
+            "bytes": 65277,
+            "sha256": "9f4e17787afd649b6e6103d3fabcb15cc8c5388557eeba6e68ec22ca2538fa80"
+          },
+          "observation": {
+            "file": "ro-score-hand-1.json",
+            "bytes": 25918,
+            "sha256": "b032e6c94674d38e3b17c76aafaaf58e340ace349f16592339801bb167c95cc3"
+          }
+        },
+        {
+          "phase": "score-hand-2",
+          "png": {
+            "file": "ro-score-hand-2.png",
+            "bytes": 64932,
+            "sha256": "8f105f413a5096c544dbbf0eafcd22d78c6cadd137096bb704b96ebe0d0ea07b"
+          },
+          "observation": {
+            "file": "ro-score-hand-2.json",
+            "bytes": 25925,
+            "sha256": "4e89f0853a1c53b1b1e58eb7a98a6dfc31ceac9d394b7e86753d5619499e45ef"
+          }
+        }
+      ],
+      "engine": {
+        "file": "ro-engine.json",
+        "bytes": 129755,
+        "sha256": "5d3bdbb5e0228a44fa557ac55a1d0c4bcfb9791654c663ef45d61d4dde82a48e"
+      }
+    }
+  ]
+}
