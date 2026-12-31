@@ -34,22 +34,23 @@ Runnerul colecțiilor deține pregătirea izolată a surselor, admiterea depende
 | Valori din memorie, text tipizat, entități, ordinea fragmentelor, reguli de selecție și configurație capturată | Unitar | Păstrează fiecare caz JUnit pozitiv și negativ. |
 | Integrare cu sistemul de fișiere, randare efectivă, procese, publicare sau Android | Componentă | Păstrează observațiile care permit auditarea contractului exercitat. |
 
-- [Poarta de raportare](../../../atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java) execută 87 de cazuri unitare și înregistrează identitățile JUnit într-o singură invocare de componentă.
+- [Poarta de raportare](../../../atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java) execută 88 de cazuri unitare și înregistrează identitățile JUnit într-o singură invocare de componentă. [Proba AUTO cu un singur proprietar](../../../atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java) verifică ordinea grupurilor de aserțiuni și ambii operanzi originali ai comparației eșuate.
 - [Testele unitare pentru rapoarte detașate](../../../atf-tests/src/test/java/atf/tests/reporting/autonomy/StandaloneReportReferencesUnitTest.java) verifică amprenta înainte de citirea unui fișier și resping valorile originale alterate. [Componenta Reporting](../../../atf-tests/src/test/java/atf/tests/reporting/autonomy/StandaloneReportContractComponentTest.java) admite raportul detașat real, refuză raportul cu o legătură externă și verifică fișierul detașat lipsă.
 - [Cazurile unitare pentru inventarul rezultatelor native](../../../atf-tests/src/test/java/atf/tests/reporting/acceptance/NativeModuleResultsUnitTest.java) verifică XML-uri Surefire sintetice, includerea diagnosticului și refuzul DOCTYPE. [Publicarea raportului combinat de acceptanță](../../../atf-tests/src/test/java/atf/tests/reporting/acceptance/CombinedAcceptanceReport.java) folosește în continuare rezultatele reale ale modulelor.
-- [Comparația curentă de raportare](../../../artifacts/0.37.0/reports/diagnostics/reporting-shift-left.json) a trecut 28/28 înainte și 27/27 după mutarea conversiei PNG la unitar. Componenta de reluare verifică în continuare PNG-ul integrat, sub titlul punctului de control.
+- [Comparația locală Reporting](../../../artifacts/qualification/reporting-auto-single-owner-unit-shift.json) a trecut 27/27 pe referința publicată 0.37.0 și 26/26 după mutarea aserțiunilor AUTO cu un singur proprietar la unitar. Proba cu doi proprietari verifică randarea reală și PNG-ul exact. Suita unitară a trecut 191/191.
 - Structura și resursele comune respectă [contractul de prezentare](../reporting/ATF_Presentation.md).
 - Măsurarea compactă include șablonul, locatorul, indexul și corpurile raportului împachetat separat. Fiecare raport păstrează timpii și probele propriei execuții.
 - Compară HTML-ul canonic și recipisele execuției conform [contractului de retenție](../../platform/ATF_ReleaseRetention.md). Păstrează capturile Android lângă scenarii și verifică exact mutațiile rapoartelor sintetice.
 
 | Rezultat Extent | Înainte (B) | După (B) | Diferență (B) |
 |---|---:|---:|---:|
-| HTML | 3.220.622 | 3.134.836 | -85.786 |
-| Stocare compactă | 2.557.680 | 2.537.204 | -20.476 |
+| HTML | 3.134.909 | 3.119.640 | -15.269 |
+| Stocare compactă | 2.537.614 | 2.536.102 | -1.512 |
 
 <details>
 <summary><strong>Comparații Extent focalizate și calificări anterioare</strong></summary>
 
+- [Comparația publicată pentru conversia PNG](../../../artifacts/0.37.0/reports/diagnostics/reporting-shift-left.json) a trecut 28/28 înainte și 27/27 după mutarea conversiei la unitar. Componenta de reluare păstrează PNG-ul exact sub titlul punctului de control.
 - [Comparația anterioară a inventarului nativ](../../../artifacts/qualification/reporting-native-results-unit-shift.json) a trecut 29/29 pentru referința publicată 0.36.1 și 28/28 după mutarea unui caz. Suita unitară principală a trecut 190/190. Ambele originale Extent s-au restaurat offline octet cu octet.
 
 | Rezultat Extent | Înainte (B) | După (B) | Diferență (B) |

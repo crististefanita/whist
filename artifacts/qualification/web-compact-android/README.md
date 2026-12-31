@@ -59,12 +59,11 @@ flowchart LR
 | Realizări | Calificat / Calificat |
 | Setări joc | Calificat / Calificat |
 | Reguli și program | Calificat / Calificat |
-| Trecere la AI · 3 locuri | Geometrie observată / Geometrie observată |
+| Predarea turei · 3 locuri | Blocat / Blocat ([APK publicat și Chrome](#compact-three-seat-0370)) |
 | Trecere la AI · 4 locuri | Calificat / Calificat |
 | Trecere la AI · 5 locuri | Calificat / Calificat ([APK candidat](#compact-five-fresh)) |
 | Trecere la AI · 6 locuri | Calificat / Calificat |
 
-- Înainte de joc, starea identică la trei locuri afișează aceleași nume lizibile în APK și Chrome. Derularea mâinii de 17 cărți și trecerea la AI încă necesită o probă pereche.
 - La cinci locuri în Coborâre și urcare, antetul din APK-ul semnat 0.35.2 este complet deasupra ecranului înainte și după joc, în EN și RO. Chrome afișează antetul. Ambele aplicații au jucat aceeași carte și au ajuns în aceeași stare de joc. [Dovada la cinci locuri](evidence/five-seat-header.json)
 - În APK-ul semnat 0.35.2, titlul pe două rânduri din Whist românesc lung la șase locuri taie primii 62 px logici din detaliile mâinii și din chenarul atuului. Dovezile acoperă EN și RO înainte și după depunerea cărții.
 - Recipisa identifică ambii utilizatori temporari când o pereche folosește sesiuni separate pe același boot Android, proces System Server și profil compact.
@@ -110,3 +109,38 @@ APK-ul candidat și Chrome au folosit aceeași stare de joc Coborâre și urcare
 - PNG-urile fizice au 1080 × 1920. Măsurătorile folosesc profilul logic Android 720 × 1280 și viewportul CSS separat al Chrome.
 
 [APK-ul semnat 0.37.0 și Chrome](../../0.37.0/reports/diagnostics/web16-compact-home.json) au trecut proba aceluiași meniu compact în EN și RO. Verificările de joc compact și de contrast rămân în registrul WEB-16. [Testele unitare pentru alegerea aspectului](../../../whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/menu/HomeMenuLayoutTest.java)
+
+<a id="compact-three-seat-0370"></a>
+
+## Predarea turei la trei locuri pe Android compact
+
+APK-ul publicat 0.37.0 și Chrome 101 au folosit același dispozitiv Android API 28 la 720 × 1280 și 440 dpi, cu dimensiunea implicită a textului. Distribuția inițială în Coborâre și urcare avea 17 cărți pe loc și seed-ul `370012`.
+
+| Client | Observație în EN și RO |
+|---|---|
+| APK semnat 0.37.0 | Reluarea jocului salvat se oprește când se deschide licitația. Lățimea disponibilă a mesei scade sub 240 dp. |
+| Chrome 101 | Apar toate cele 17 cărți. Cu licitația 6 selectată, mâna interceptează toate atingerile măsurate pe butonul de confirmare. |
+
+[Recipisa pereche](evidence/signed-0370-three-seat.json) identifică 77 de fișiere originale prin SHA-256 și înregistrează restaurarea profilului Android. [Verificările WEB-16 rămase](../../../docs/feedback/ATF_Platform.md#web-16-suprafața-de-joc-responsivă-și-tipografia-meniurilor)
+
+### Comparația cu APK-ul semnat local
+
+- **Predarea turei.** APK-ul local montează masa compactă și ajunge la predarea turei cu 3♠ în ambele limbi. Checkpointul RO confirmă cartea și următoarea depunere.
+- **Vizibilitate.** În EN, prima zonă vizibilă arată doar o parte din evantai. În RO, fețele cărților sunt sub marginea acestei zone. Derularea până la întreaga mână taie locurile de sus.
+
+Chrome 101 a afișat mâna cu 17 cărți și interval de derulare orizontală. Proba s-a oprit la comanda de derulare înainte de trimiterea licitației. Calificarea pereche rămâne deschisă. [Recipisa QA locală și 99 de originale verificate](evidence/0370-local-qa.json)
+
+<a id="oh-hell-private-hand"></a>
+
+## Derularea mâinii în Oh Hell
+
+Evantaiul de opt cărți stabilește lățimea și spațierea la aceeași lățime disponibilă. Mâinile mai mari se extind pe orizontală în zona cărților proprii, cu masa în aceeași poziție.
+
+Rularea Chromium desktop a trecut 18/18 cu jocul Oh Hell real. La 414 × 896, mâinile cu zece cărți au păstrat cărțile la 63 px în EN și RO, cu 85 px de derulare și ambele capete accesibile. Pagina a rămas fixă. [Recipisă QA locală](evidence/0370-local-qa.json)
+
+APK-ul semnat local și Chrome 101 au folosit același profil Android API 28, la 720 × 1280 și 440 dpi.
+
+- **APK** — Mâinile cu opt și zece cărți au păstrat fața la 173 px și pasul la 69 px. Ultima carte a fost accesibilă, iar masa a rămas fixă în timpul derulării orizontale.
+- **Chrome** — Ambele mâini au păstrat fețele la 37,12 px CSS și pasul la 14,73 px CSS. Gestul orizontal a expus integral ultima carte din mâna de zece, iar gestul invers a revenit la prima vedere. Masa și pagina au rămas fixe.
+
+[Recipisa QA locală și indexul capturilor](evidence/0370-local-qa.json)

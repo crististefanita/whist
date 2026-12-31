@@ -21,6 +21,7 @@ flowchart LR
 - Jocul deține acțiunile legale, punctajul și proiecțiile publice.
 - Core deține modelele și calculele independente de platformă.
 - Adaptoarele aplică unitățile, măsurătorile, intrarea și ciclul de viață rendererului propriu; planurile egale nu demonstrează egalitatea pixelilor desenați.
+- [Geometria comună a mâinii](src/main/java/ro/cardtable/ui/hand/HandLayoutMetrics.java) păstrează spațierea de la opt cărți pentru orice mână mai mare, la aceeași lățime disponibilă. Când cărțile depășesc zona lor, adaptorul derulează mâna pe orizontală și păstrează masa fixă.
 
 </details>
 
@@ -37,7 +38,7 @@ Folosiți directorul extern de construire și cache-urile configurate în proiec
 | `src/main/java` | Modele, geometrie, tipografie și efecte deterministe. | JAR de execuție. |
 | `src/test/java` | Contracte publice de componentă, precondiții, comparații și controale negative. | Extent canonic reconciliat cu JUnit; fără poze de continuitate. |
 | `src/testFixtures/java` | Măsurători imuabile și oracol neutru de continuitate; fără importuri din joc sau raportare. | JAR de fixture-uri pentru componentele adaptoarelor. |
-| `src/unitTest/java` | Praguri de viewport, potrivirea textului din atu, calcule izolate și proprietatea snapshoturilor. | Diagnostice JUnit; fără Extent. |
+| `src/unitTest/java` | Praguri de viewport, potrivirea textului din atu, proprietatea snapshoturilor și [spațierea de la opt cărți în mâinile mai lungi](src/unitTest/java/ro/cardtable/ui/hand/HandLayoutMetricsTest.java). | Diagnostice JUnit; fără Extent. |
 
 Rulați `:card-table-core:test` pentru componente și `:card-table-core:unitTest` pentru unitare. `:card-table-core:check` le selectează pe ambele.
 

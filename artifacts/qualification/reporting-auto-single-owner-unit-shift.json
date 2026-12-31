@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "scope": "Native Reporting comparison and isolated compact projection",
+  "comparisonSha256": "dd6473d737b69da8a1646d1d7b8219617b52a3d0661d7dd683114c843957e75c",
+  "baseline": {
+    "sourceCommit": "8eea49489634c5278ea07ca447424f5b52db2215",
+    "count": 27,
+    "canonicalBytes": 3134909,
+    "canonicalSha256": "a4a88060ccad2850a3c51f19eb9b98bd185c08bd9baa279d393081e3a49473bc",
+    "executionSha256": "a70ead084b67deeb4e0a39c83e94fecef60069b07dab7adbf955e37aebc1c2aa",
+    "runSha256": "ae7d6f27a629b2e076b94eeb2d8afbe9c79798594bfbf09917a4b4e99ca4cf1c",
+    "compact": {
+      "kind": "ISOLATED_PUBLISHED_REPORT_STORE",
+      "restore": "BYTE_EXACT",
+      "physicalBytes": 2537614
+    }
+  },
+  "candidate": {
+    "sourceCommit": "c71cbd60920b1d9a610b278dc51af1af2309f0b7",
+    "count": 26,
+    "canonicalBytes": 3119640,
+    "canonicalSha256": "4473bb09e1ce4e1a3fb63cbe1b02a561be72247d0d62ac047e971c13d95ec8e3",
+    "executionSha256": "fcd33fe3353342a4067f1895c859d4ea8e643659ddac1895eef02d029cab7585",
+    "runSha256": "605abcb0c324efc704ca1a8de7d23ff0de52dfd9106fbfa30bfc2569be263d81",
+    "compact": {
+      "kind": "ISOLATED_PUBLISHED_REPORT_STORE",
+      "restore": "BYTE_EXACT",
+      "physicalBytes": 2536102
+    }
+  },
+  "removedComponentInvocations": [
+    {
+      "owner": "atf.tests.reporting.GameReportPublicationContractTest#individualAndSuiteRetainEveryComparisonAndPng",
+      "arguments": "AUTO, false, 1",
+      "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfReportingComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.reporting.GameReportPublicationContractTest]/[test-template:individualAndSuiteRetainEveryComparisonAndPng(atf.tests.learning.EvidencePolicy$DetailLevel, boolean, int)]/[test-template-invocation:#3]",
+      "display": "[3] AUTO, false, 1",
+      "captureSha256": "29b8625e792484ca09a5b94ec06c1e58322af040033b0ba1fa714215ae02684d"
+    }
+  ],
+  "renumberedComponentInvocations": [
+    {
+      "owner": "atf.tests.reporting.GameReportPublicationContractTest#individualAndSuiteRetainEveryComparisonAndPng",
+      "arguments": "AUTO, false, 2",
+      "baselineId": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfReportingComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.reporting.GameReportPublicationContractTest]/[test-template:individualAndSuiteRetainEveryComparisonAndPng(atf.tests.learning.EvidencePolicy$DetailLevel, boolean, int)]/[test-template-invocation:#4]",
+      "candidateId": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfReportingComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.reporting.GameReportPublicationContractTest]/[test-template:individualAndSuiteRetainEveryComparisonAndPng(atf.tests.learning.EvidencePolicy$DetailLevel, boolean, int)]/[test-template-invocation:#3]",
+      "baselineCaptureSha256": "74da0768e890b17a41fc230bc9686a9f6e6f66569fbaa4184079c963c8fe06aa",
+      "candidateCaptureSha256": "62f5ff75b4e0a4452bcaf71773bf35891b0374b4d13dded0bc823a9f6a296b16"
+    },
+    {
+      "owner": "atf.tests.reporting.GameReportPublicationContractTest#individualAndSuiteRetainEveryComparisonAndPng",
+      "arguments": "SUMMARY, true, 2",
+      "baselineId": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfReportingComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.reporting.GameReportPublicationContractTest]/[test-template:individualAndSuiteRetainEveryComparisonAndPng(atf.tests.learning.EvidencePolicy$DetailLevel, boolean, int)]/[test-template-invocation:#5]",
+      "candidateId": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfReportingComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.reporting.GameReportPublicationContractTest]/[test-template:individualAndSuiteRetainEveryComparisonAndPng(atf.tests.learning.EvidencePolicy$DetailLevel, boolean, int)]/[test-template-invocation:#4]",
+      "baselineCaptureSha256": "8a9b43d0bc3c67b4ddeb42d66bafe772166905fc4da7a27e04cc54b12c111da2",
+      "candidateCaptureSha256": "768e40984ab87704f4d763017f4d9ddbac497f73472448330667d1985283dc23"
+    },
+    {
+      "owner": "atf.tests.reporting.GameReportPublicationContractTest#individualAndSuiteRetainEveryComparisonAndPng",
+      "arguments": "SUMMARY, false, 1",
+      "baselineId": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfReportingComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.reporting.GameReportPublicationContractTest]/[test-template:individualAndSuiteRetainEveryComparisonAndPng(atf.tests.learning.EvidencePolicy$DetailLevel, boolean, int)]/[test-template-invocation:#6]",
+      "candidateId": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfReportingComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.reporting.GameReportPublicationContractTest]/[test-template:individualAndSuiteRetainEveryComparisonAndPng(atf.tests.learning.EvidencePolicy$DetailLevel, boolean, int)]/[test-template-invocation:#5]",
+      "baselineCaptureSha256": "2e33657b49a708c6c18547aa8365fe167c467ee0c3e922ab4236ed208ad7bc4e",
+      "candidateCaptureSha256": "8a335c68fc92b379a65d7826f83f88117698d0913bffbde619bf9ca133bf98a6"
+    },
+    {
+      "owner": "atf.tests.reporting.GameReportPublicationContractTest#individualAndSuiteRetainEveryComparisonAndPng",
+      "arguments": "FULL, true, 2",
+      "baselineId": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfReportingComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.reporting.GameReportPublicationContractTest]/[test-template:individualAndSuiteRetainEveryComparisonAndPng(atf.tests.learning.EvidencePolicy$DetailLevel, boolean, int)]/[test-template-invocation:#7]",
+      "candidateId": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfReportingComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.reporting.GameReportPublicationContractTest]/[test-template:individualAndSuiteRetainEveryComparisonAndPng(atf.tests.learning.EvidencePolicy$DetailLevel, boolean, int)]/[test-template-invocation:#6]",
+      "baselineCaptureSha256": "2f2b11547e6321ed7617f6cecb01dcf65ffba5e2e0cb3b23a5d2c7d5209ecf6d",
+      "candidateCaptureSha256": "2a9f714648696c3cf41b333af79add50b150b74a4ee5b482ff6869b6550f84e3"
+    },
+    {
+      "owner": "atf.tests.reporting.GameReportPublicationContractTest#individualAndSuiteRetainEveryComparisonAndPng",
+      "arguments": "FULL, false, 1",
+      "baselineId": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfReportingComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.reporting.GameReportPublicationContractTest]/[test-template:individualAndSuiteRetainEveryComparisonAndPng(atf.tests.learning.EvidencePolicy$DetailLevel, boolean, int)]/[test-template-invocation:#8]",
+      "candidateId": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfReportingComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.reporting.GameReportPublicationContractTest]/[test-template:individualAndSuiteRetainEveryComparisonAndPng(atf.tests.learning.EvidencePolicy$DetailLevel, boolean, int)]/[test-template-invocation:#7]",
+      "baselineCaptureSha256": "0f5e7277d6709dfafce004478a53d856400ce9b639e1fde7c301c6b5517fede5",
+      "candidateCaptureSha256": "966b94c191e50d0c23efcf00c14b2f7ed8ad1b0312142b8590d1f909ea5a9ceb"
+    }
+  ],
+  "savedBytes": 15269,
+  "savedPercent": 0.49,
+  "compactSavedBytes": 1512,
+  "format": [
+    {
+      "project": "ATF-J1",
+      "commit": "25d622253e4c778149179b455bdd055a538613ea"
+    },
+    {
+      "project": "ATF-J8",
+      "commit": "d9c18aeffac58e4e0ca2eef64aeeff9839cc505c"
+    }
+  ],
+  "mavenProofSha256": "f95540651eb75a2767620a706beddaef758c5f3adc3ae294742c40f793055ec8"
+}
