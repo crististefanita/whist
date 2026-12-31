@@ -104,13 +104,37 @@
     "sha256": "a8ca5552fa06d2e7603d67baaca4c6ac972b7094c17923fbaa9debe689596ed2"
   },
   "androidJvm": {
-    "path": "C:/work/2/whist/display-many-android-proof/android-long-hand-proof.json",
-    "bytes": 2066,
-    "sha256": "f66965aeb4d9f5f70db64baf4a96731c59e7e630a8abbfbeb6826f90d61df274"
+    "path": "C:/work/2/whist/display-many-proof/android-terminal/android-long-hand-proof.json",
+    "bytes": 2056,
+    "sha256": "4e460e24dd42a556ee5201ed0e0a5c15d3f4c258646c32c038b99095058fdc78"
   },
   "sameAndroid8And10": {
     "path": "C:/work/2/whist/web16-0370-three-seat/oh-hell-8-10-same-android-local-qa.json",
     "bytes": 3300,
     "sha256": "5ddd46aedcc4690869b0b5747aadcd70e25f279025345ab125a9f1603e9b5580"
+  },
+  "androidAdapter": {
+    "passed": 10,
+    "log": {
+      "path": "C:/work/2/whist/display-many-proof/android-adapter-gradle.log",
+      "bytes": 2934,
+      "sha256": "531f60eab8d524a7d09a024edae88a07427377bac048e174fc6bbec05e36ef55"
+    }
+  },
+  "ownershipGovernance": {
+    "passed": 14,
+    "log": {
+      "path": "C:/work/2/whist/display-many-proof/governance/maven.log",
+      "bytes": 11165,
+      "sha256": "1adb1fb92234227cb594b24fc836f5ee9bc6b23b4a6cb5779dcabafd65cdb984"
+    }
+  },
+  "browserFocused": {
+    "passed": 6,
+    "log": {
+      "path": "C:/work/2/whist/display-many-proof/web-focused-node-rerun.log",
+      "bytes": 220242,
+      "sha256": "bfece0a702d5c8ef702a4471cdc4be2e780d9e151cdfe5ab1684fe416605e02d"
+    }
   }
 }
