@@ -4562,3 +4562,49 @@ testChanges:
       - config/atf-component-dependencies.json
       - config/atf-component-reader-seals.json
 ```
+
+## Controlul surselor JVM pentru calificarea release-ului
+
+```yaml
+testChanges:
+  - id: WHIST-RELEASE-SOURCE-GOVERNANCE-REMOVE-EN
+    status: ACTIVE
+    base: 9644a024aca5ce134e20d85dfe8ecf88a4ba85f4
+    expires: 2027-01-31
+    reason: Mută integrarea opțională a raportului în pachetul de publicare și îi păstrează activarea explicită.
+    allowDelete: true
+    proof: 'mvn -o -pl atf-tests -am -Dtest=AtfSourceQualityGovernanceTest,GameReportPresentationUnitTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/learning/LearningRunReportTest.java
+  - id: WHIST-RELEASE-SOURCE-GOVERNANCE-OWNER-EN
+    status: ACTIVE
+    base: 9644a024aca5ce134e20d85dfe8ecf88a4ba85f4
+    expires: 2027-01-31
+    reason: Verifică delimitarea pachetului de învățare, spațierea sursei și aserțiunile din proba unitară Reporting.
+    proof: 'mvn -o -pl atf-tests -am -Dtest=AtfSourceQualityGovernanceTest,GameReportPresentationUnitTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/learning/publication/LearningRunReportTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+  - id: WHIST-RELEASE-SOURCE-GOVERNANCE-REMOVE-RO
+    status: ACTIVE
+    base: 08bdbc58595657fc3f7d655375883b075a69489a
+    expires: 2027-01-31
+    reason: Mută integrarea opțională a raportului în pachetul de publicare și îi păstrează activarea explicită.
+    allowDelete: true
+    proof: 'mvn -o -pl atf-tests -am -Dtest=AtfSourceQualityGovernanceTest,GameReportPresentationUnitTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/learning/LearningRunReportTest.java
+  - id: WHIST-RELEASE-SOURCE-GOVERNANCE-OWNER-RO
+    status: ACTIVE
+    base: 08bdbc58595657fc3f7d655375883b075a69489a
+    expires: 2027-01-31
+    reason: Verifică delimitarea pachetului de învățare, spațierea sursei și aserțiunile din proba unitară Reporting.
+    proof: 'mvn -o -pl atf-tests -am -Dtest=AtfSourceQualityGovernanceTest,GameReportPresentationUnitTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/learning/publication/LearningRunReportTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+```
