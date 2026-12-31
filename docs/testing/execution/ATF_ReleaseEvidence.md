@@ -86,6 +86,8 @@ Configurați căile specifice mașinii pentru fiecare stație de lucru și păst
 | Cale de produs ori intrare partajată neclasificată | Selectează toate probele de flux prevăzute de selector și verifică perimetrele de componentă. |
 | Creștere a versiunii Android | Excepția de E2E se aplică dacă înlocuirea celor două valori `versionName` și `versionCode` reproduce exact hash-ul fișierului de build publicat. Dovezile de componentă se verifică separat pe intrările lor. Mentenanța crește `y`; schimbările de comportament sau de structură cresc `x` și resetează `y` la zero. Majorul `1` cere o actualizare explicită a politicii. |
 
+Sursele testelor unitare din browser rămân în calificarea de componentă. O adăugare în `.gitattributes` se califică drept mentenanță a rapoartelor numai dacă eliminarea regulilor binare gestionate reproduce exact amprenta SHA-256 publicată.
+
 În planul calificării cu `schemaVersion: 2`, păstrați `releaseVersion`, `scope`, `componentGroups` și `userFlowChanged` din selecție.
 
 - Completați `channel`, `declaredPlatforms`, `changeRisk` și `e2e`. Planul poate cere probe suplimentare.

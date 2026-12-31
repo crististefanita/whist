@@ -19,7 +19,7 @@ import {evidenceFreshness} from './release-evidence-freshness.mjs';
 import {androidAppBuild, componentEvidenceScope, gameCoreBuild, rulesTestInputsBaseline} from './component-evidence-scope.mjs';
 import {createAtfDependencySelection} from './atf-component-dependencies.mjs';
 import {sourceCheckFiles, verifyDocumentationDrift} from './component-source-check.mjs';
-import {deriveReleaseTestScope, isOnlyAndroidVersionChange} from './release-test-scope.mjs';
+import {deriveReleaseTestScope, gitAttributesPath, isOnlyAndroidVersionChange} from './release-test-scope.mjs';
 import {readVisualContractSources} from './visual-contract-sources.mjs';
 import {catalogVersions, expectedEdition, githubRetentionPolicy, githubRetentionProblems} from './github-release-retention.mjs';
 import {catalogPathOf, catalogPrefix, commitId} from './git-snapshot-blobs.mjs';
@@ -429,12 +429,15 @@ async function readTestScope(project, source, version, candidateInputs, policy, 
     : undefined;
   const groups = [...new Set([...componentGroupsRequiredForVersion(policy, 'android', version), ...atfComponentGroups(candidateInputs)])];
   if (!REQUIRED_ANDROID_COMPONENT_GROUPS.every(group => groups.includes(group))) throw Error('REQUIRED_COMPONENT_GROUPS_MISSING');
+  const attributesText = previous.has(gitAttributesPath) && candidateInputs.has(gitAttributesPath)
+      && previous.get(gitAttributesPath) !== candidateInputs.get(gitAttributesPath)
+    ? await fs.readFile(await regularFile(source, gitAttributesPath), 'utf8') : null;
   const visualSources = await readVisualContractSources(project, source, baseline.source.sourceCommit, previous, candidateInputs);
   return {
     schemaVersion: 2, releaseVersion: version, catalogued: index >= 0,
     scope: {baselineVersion, baselineCommit: baseline.source.sourceCommit, baselineFingerprint,
       candidateFingerprint: inputFingerprint(candidateInputs)},
-    ...deriveReleaseTestScope(previous, candidateInputs, groups, metadataOnly, visualSources, selectDependencies, rulesBaselineSha256),
+    ...deriveReleaseTestScope(previous, candidateInputs, groups, metadataOnly, visualSources, selectDependencies, rulesBaselineSha256, attributesText),
     ...(metadataOnly ? {androidVersionBaselineSha256: previous.get(buildPath),
       androidVersionComponentEvidence: publishedComponentBindings(baseline)} : {}),
     ...(rulesBaselineSha256 ? {rulesBaselineSha256} : {}),

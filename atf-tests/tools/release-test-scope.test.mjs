@@ -46,6 +46,44 @@ test('browser-only input changes preserve native journeys while shared game chan
     'signed-release-auto-game', 'signed-release-bidding']);
 });
 
+test('browser reporting unit sources stay in component qualification', () => {
+  const browserTest = 'atf-ui-browser/src/test/java/ro/cardtable/testing/browser/reporting/BrowserEvidenceShapeUnitTest.java';
+  const before = new Map([[browserTest, 'previous']]);
+  const candidate = new Map([[browserTest, 'next']]);
+  const selected = deriveReleaseTestScope(before, candidate, groups);
+  assert.equal(selected.kind, 'MAINTENANCE');
+  assert.equal(selected.changes[0].rule, 'non-runtime');
+  assert.deepEqual(selected.requiredE2eGroups, []);
+  assert.ok(selected.runComponentGroups.includes('atf-tests'));
+  const mixed = deriveReleaseTestScope(before, new Map(candidate).set(bid, 'changed'), groups);
+  assert.deepEqual(mixed.requiredE2eGroups, ['signed-release-auto-game', 'signed-release-bidding']);
+});
+
+test('only exact managed report storage additions can narrow the attributes change', () => {
+  const file = '.gitattributes', original = 'artifacts/** -text\r\n*.java text\r\n';
+  const pool = 'artifacts/*/reports/compact/report-bodies.bin binary\r\n';
+  const templates = 'artifacts/*/reports/compact/templates/**/*.br binary\r\n';
+  const added = original.replace('*.java', pool + templates + '*.java');
+  const plan = (before, text, pinned = text) => deriveReleaseTestScope(
+    new Map(before === null ? [] : [[file, digest(before)]]), new Map(pinned === null ? [] : [[file, digest(pinned)]]),
+    groups, false, new Map(), undefined, undefined, text);
+  const selected = plan(original, added);
+  assert.equal(selected.kind, 'MAINTENANCE');
+  assert.equal(selected.changes[0].rule, 'report-storage-attributes');
+  assert.deepEqual(selected.requiredE2eGroups, []);
+  assert.ok(selected.runComponentGroups.includes('atf-tests'));
+  assert.deepEqual(plan(original + pool, original + pool + templates).requiredE2eGroups, []);
+
+  for (const result of [plan(original, null, added), plan(null, added), plan(original, null),
+    plan(original, added.replace('*.java text', '*.java -text')),
+    plan(original, added + 'artifacts/*/reports/compact/other.bin binary\r\n'),
+    plan(original, added.replaceAll('\r\n','\n')),
+    plan(original, added + '*.java -text\r\n', added)]) {
+    assert.equal(result.kind, 'USER_FLOW');
+    assert.deepEqual(result.requiredE2eGroups, [...allFlows].sort());
+  }
+});
+
 test('Reporting test fixture packages leave native flows unchanged while application changes still select consumers', () => {
   const versions = version => ['jar', 'pom'].map(ext => ['lib/atf-reporting-1.0.0-j' + version + '.' + ext, 'bytes']);
   const before = new Map(versions(34));
