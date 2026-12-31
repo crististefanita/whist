@@ -15,6 +15,7 @@ public class PlayerSeatView extends ViewGroup {
     private final LinearLayout frame;
     private final boolean compact;
     private final int reservedBadgeHeightPx;
+    private final boolean fitFrameToContent;
     private PlayerSeatMetrics.Plan plan;
 
     public PlayerSeatView(Context context, LinearLayout frame, String label, boolean active, int seat,
@@ -25,11 +26,18 @@ public class PlayerSeatView extends ViewGroup {
     /** Reserves a common badge slot so phase-specific text cannot move the seat frame. */
     public PlayerSeatView(Context context, LinearLayout frame, String label, boolean active, int seat,
             boolean compact, int reservedBadgeHeightPx) {
+        this(context, frame, label, active, seat, compact, reservedBadgeHeightPx, false);
+    }
+
+    /** Uses the measured frame when the table needs to reclaim decorative vertical space. */
+    public PlayerSeatView(Context context, LinearLayout frame, String label, boolean active, int seat,
+            boolean compact, int reservedBadgeHeightPx, boolean fitFrameToContent) {
         super(context);
         if (reservedBadgeHeightPx < 0) throw new IllegalArgumentException("Reserved badge height cannot be negative");
         this.frame = frame;
         this.compact = compact;
         this.reservedBadgeHeightPx = reservedBadgeHeightPx;
+        this.fitFrameToContent = fitFrameToContent;
         setTag("table-seat-region:" + seat);
         setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
         action = actionView(context, label);
@@ -73,12 +81,14 @@ public class PlayerSeatView extends ViewGroup {
         int reservedHeight = MeasureSpec.getMode(heightSpec) == MeasureSpec.EXACTLY
                 ? MeasureSpec.getSize(heightSpec) : 0;
         int nameHeight = frame.getChildAt(0).getMeasuredHeight();
-        int headingHeight = compact ? dp(PlayerSeatMetrics.COMPACT_NAME_REGION_DP)
+        int headingHeight = fitFrameToContent ? nameHeight
+                : compact ? dp(PlayerSeatMetrics.COMPACT_NAME_REGION_DP)
                 : nameHeight + dp(PlayerSeatMetrics.ROOMY_HEADING_RESERVE_DP);
         int referenceHeight = PlayerSeatMetrics.referenceFrameHeightPx(
                 frame.getMeasuredHeight(), nameHeight, headingHeight);
         int badgeHeight = Math.max(action.getMeasuredHeight(), reservedBadgeHeightPx);
-        plan = PlayerSeatMetrics.arrange(referenceHeight, badgeHeight, dp(3), reservedHeight);
+        plan = PlayerSeatMetrics.arrange(referenceHeight, badgeHeight,
+                dp(fitFrameToContent ? 1 : 3), reservedHeight, !fitFrameToContent);
         frame.measure(exactWidth, MeasureSpec.makeMeasureSpec(plan.frameHeightPx(), MeasureSpec.EXACTLY));
         setMeasuredDimension(width, resolveSize(plan.heightPx(), heightSpec));
     }

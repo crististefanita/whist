@@ -33,11 +33,17 @@ public final class PlayerSeatMetrics {
 
     public static Plan arrange(int naturalFrameHeightPx, int measuredBadgeHeightPx, int gapPx,
             int reservedHeightPx) {
-        if (measuredBadgeHeightPx < 1 || gapPx < 1 || reservedHeightPx < 0) {
-            throw new IllegalArgumentException("Invalid action measurements");
+        return arrange(naturalFrameHeightPx, measuredBadgeHeightPx, gapPx, reservedHeightPx, true);
+    }
+
+    public static Plan arrange(int naturalFrameHeightPx, int measuredBadgeHeightPx, int gapPx,
+            int reservedHeightPx, boolean useDecorativeFrameHeight) {
+        if (naturalFrameHeightPx < 1 || measuredBadgeHeightPx < 1 || gapPx < 1 || reservedHeightPx < 0) {
+            throw new IllegalArgumentException("Invalid action or frame measurements");
         }
         int frameTop = measuredBadgeHeightPx + gapPx;
-        int frameHeight = Math.max(frameHeightPx(naturalFrameHeightPx), reservedHeightPx - frameTop);
+        int preferredFrameHeight = useDecorativeFrameHeight ? frameHeightPx(naturalFrameHeightPx) : naturalFrameHeightPx;
+        int frameHeight = Math.max(preferredFrameHeight, reservedHeightPx - frameTop);
         return new Plan(measuredBadgeHeightPx, frameTop, frameHeight, frameTop + frameHeight);
     }
 

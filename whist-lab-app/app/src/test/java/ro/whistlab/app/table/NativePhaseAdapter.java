@@ -8,8 +8,10 @@ import ro.cardtable.ui.table.TableViewportPolicy;
 public final class NativePhaseAdapter implements TablePhaseContract.Adapter {
     @Override public TableGeometry.Plan measure(TablePhaseContract.Case fixture, TablePhaseContract.State state) {
         var viewport = new TableViewportPolicy(fixture.viewport(), fixture.font());
-        var reservation = TableLayoutMetrics.matchCenterReservation(fixture.mode(), fixture.players(),
-                fixture.width(), fixture.font(), viewport);
+        var reservation = TableLayoutMetrics.compactHandReservation(fixture.players(), fixture.cards(),
+                fixture.width(), fixture.font(), viewport).orElseGet(
+                        () -> TableLayoutMetrics.matchCenterReservation(fixture.mode(), fixture.players(),
+                                fixture.width(), fixture.font(), viewport));
         boolean bidding = state.phase() == TablePhaseContract.Phase.BIDDING;
         var center = reservation.center(fixture.width(), fixture.font(), bidding, bidding ? fixture.cards() + 1 : 0);
         var board = new TableGeometry.BoardSpec(fixture.players(), TableSizing.seatWidthDp(fixture.width(), viewport.isCompact()),

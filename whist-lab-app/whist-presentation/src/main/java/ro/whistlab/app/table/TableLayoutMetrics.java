@@ -1,5 +1,6 @@
 package ro.whistlab.app.table;
 
+import java.util.Optional;
 import ro.cardtable.ui.table.TableSizing;
 import ro.whistlab.app.bidding.BidGridMetrics;
 import ro.whistlab.core.rules.GameMode;
@@ -10,6 +11,7 @@ public final class TableLayoutMetrics {
     private static final int PAGE_GUTTER_DP = 12;
     private static final int PANEL_GUTTER_DP = 8;
     private static final int MAX_BOARD_WIDTH_DP = 760;
+    static final int INLINE_BID_GAP_DP = 4;
 
     public record HorizontalFrame(int pageGutterDp, int panelGutterDp, int boardWidthDp) { }
 
@@ -52,6 +54,21 @@ public final class TableLayoutMetrics {
         var trick = useBidStrip ? TrickCardMetrics.compactThreePlayer(tableWidthDp, fontScale, viewport)
                 : TrickCardMetrics.forTable(players, tableWidthDp, fontScale, viewport);
         return new CenterReservation(biddingHeight, Math.max(biddingHeight, trick.centerHeightDp()), useBidStrip, trick);
+    }
+
+    /** Keeps one center band for compact dense bidding and play, with full-size touch targets and cards. */
+    static Optional<CenterReservation> compactHandReservation(int players, int dealtCards, int tableWidthDp,
+            float fontScale, ro.cardtable.ui.table.TableViewportPolicy viewport) {
+        if (!viewport.isCompact() || dealtCards <= 8 || inlineBidStripWidthDp(tableWidthDp) < BidGridMetrics.CHOICE_ROW_DP) {
+            return Optional.empty();
+        }
+        return TrickCardMetrics.compactRowIfFits(players, tableWidthDp, fontScale, viewport)
+                .map(trick -> new CenterReservation(BidGridMetrics.CHOICE_ROW_DP,
+                        Math.max(BidGridMetrics.CHOICE_ROW_DP, trick.centerHeightDp()), true, trick));
+    }
+
+    static int inlineBidStripWidthDp(int tableWidthDp) {
+        return tableWidthDp - BidGridMetrics.SUBMIT_WIDTH_DP - INLINE_BID_GAP_DP;
     }
 
     /** Reserves the same center band for every hand in the selected match schedule. */

@@ -11,4 +11,9 @@ public final class PlayerSeatView extends ro.cardtable.ui.seat.PlayerSeatView {
             boolean compact, int reservedBadgeHeightPx) {
         super(context, frame, label, active, seat, compact, reservedBadgeHeightPx);
     }
+
+    public PlayerSeatView(Context context, LinearLayout frame, String label, boolean active, int seat,
+            boolean compact, int reservedBadgeHeightPx, boolean fitFrameToContent) {
+        super(context, frame, label, active, seat, compact, reservedBadgeHeightPx, fitFrameToContent);
+    }
 }

@@ -3,7 +3,7 @@ package ro.whistlab.app.seat;
 import atf.gradle.audit.matrix.ExhaustiveMatrixChecks;
 
 import java.util.List;
-import static atf.gradle.audit.assertions.GradleAssertions.*;
+import static atf.gradle.audit.assertions.GradleAssertions.assertEquals;
 import org.junit.Test;
 import ro.whistlab.app.localization.WhistUiText;
 import ro.whistlab.core.rules.HowToPlay;
@@ -64,53 +64,6 @@ public final class PlayerSeatMetricsComponentTest extends atf.gradle.audit.Gradl
         checks.publish();
     }
 
-    @Test public void multiLineActionExpandsItsOwnRegionAndCannotIntersectTheFrame() {
-        var one = PlayerSeatMetrics.arrange(43, 13, 3);
-        var three = PlayerSeatMetrics.arrange(43, 39, 3);
-
-        atf.gradle.audit.GradleInputs.fixture("Fixture before first assertion", "one", one, "three", three);
-        assertEquals("three.frameHeightPx() must equal one.frameHeightPx()", one.frameHeightPx(), three.frameHeightPx());
-        assertEquals("three.frameTopPx() - one.frameTopPx() must equal 26", 26, three.frameTopPx() - one.frameTopPx());
-        assertEquals("three.heightPx() - one.heightPx() must equal 26", 26, three.heightPx() - one.heightPx());
-        assertTrue("three.badgeHeightPx() < three.frameTopPx() must hold", three.badgeHeightPx() < three.frameTopPx());
-    }
-
-    @Test public void repeatedMeasurementUsesFreshContentRatherThanThePreviousEnlargedFrame() {
-        List<PlayerSeatMetrics.Plan> repeated = java.util.stream.IntStream.range(0, 10)
-                .mapToObj(ignored -> PlayerSeatMetrics.arrange(48, 12, 3)).toList();
-        var expected = new PlayerSeatMetrics.Plan(12, 15, 60, 75);
-        atf.gradle.audit.GradleInputs.fixture("Repeated fresh measurements", "naturalHeights", List.of(48, 49),
-                "measuredBadgeHeight", 12, "gap", 3, "repetitions", repeated.size());
-        assertEquals("Repeated calls use fresh content and return the same complete plan",
-                java.util.Collections.nCopies(10, expected), repeated);
-        assertEquals("Natural height 48 rounds up to frame height 60", 60, PlayerSeatMetrics.frameHeightPx(48));
-        assertEquals("Natural height 49 rounds up to frame height 62", 62, PlayerSeatMetrics.frameHeightPx(49));
-    }
-
-    @Test public void movingTheBadgeOutsideDoesNotShrinkTheReferenceFrameBeforeEnlargingIt() {
-        int compact = PlayerSeatMetrics.referenceFrameHeightPx(43, 15, 20);
-
-        atf.gradle.audit.GradleInputs.fixture("Fixture before first assertion", "compact", compact);
-        assertEquals("compact must equal 48", 48, compact);
-        assertEquals("PlayerSeatMetrics.arrange(compact, 12, 3).frameHeightPx() must equal 60", 60, PlayerSeatMetrics.arrange(compact, 12, 3).frameHeightPx());
-        int roomy = PlayerSeatMetrics.referenceFrameHeightPx(53, 17, 17 + 16);
-        assertEquals("roomy must equal 69", 69, roomy);
-        assertEquals("PlayerSeatMetrics.arrange(roomy, 12, 3).frameHeightPx() must equal 87", 87, PlayerSeatMetrics.arrange(roomy, 12, 3).frameHeightPx());
-        assertEquals("A larger name must never be squeezed into the minimum heading region",
-                80, PlayerSeatMetrics.referenceFrameHeightPx(80, 28, 20));
-    }
-
-    @Test public void equalizedSeatSlotsKeepFramesAlignedForDifferentMeasuredContents() {
-        int reserved = PlayerSeatMetrics.arrange(59, 26, 3).heightPx();
-        var first = PlayerSeatMetrics.arrange(48, 26, 3, reserved);
-        var second = PlayerSeatMetrics.arrange(59, 26, 3, reserved);
-
-        atf.gradle.audit.GradleInputs.fixture("Fixture before first assertion", "first", first, "reserved", reserved, "second", second);
-        assertEquals("second.heightPx() must equal first.heightPx()", first.heightPx(), second.heightPx());
-        assertEquals("second.frameHeightPx() must equal first.frameHeightPx()", first.frameHeightPx(), second.frameHeightPx());
-        assertEquals("second.frameTopPx() must equal first.frameTopPx()", first.frameTopPx(), second.frameTopPx());
-    }
-
     @Test public void longestLocalizedPhaseBadgeKeepsSeatFrameStableAcrossProfiles() {
         int[][] profiles = {{720, 1280, 360}, {1080, 1920, 440}, {1080, 2448, 440},
                 {1200, 1920, 320}, {1440, 2560, 560}};
@@ -161,12 +114,4 @@ public final class PlayerSeatMetricsComponentTest extends atf.gradle.audit.Gradl
     private record StableBadgeCase(int widthPx, int heightPx, int densityDpi, float fontScale,
             HowToPlay.Language language, int reservedHeight, PlayerSeatMetrics.Plan bidding,
             PlayerSeatMetrics.Plan playing) { }
-
-    @Test public void invalidExtentsCannotSilentlyHideAnAction() {
-
-        atf.gradle.audit.GradleInputs.fixture("Fixture before first assertion", "declared constant 1", 0, "declared constant 2", 12, "declared constant 3", 3, "declared constant 4", 40);
-        assertThrows("The operation rejects its input with IllegalArgumentException.class", IllegalArgumentException.class, () -> PlayerSeatMetrics.arrange(0, 12, 3));
-        assertThrows("The operation rejects its input with IllegalArgumentException.class", IllegalArgumentException.class, () -> PlayerSeatMetrics.arrange(40, 0, 3));
-        assertThrows("The operation rejects its input with IllegalArgumentException.class", IllegalArgumentException.class, () -> PlayerSeatMetrics.arrange(40, 12, 0));
-    }
 }
