@@ -34,6 +34,16 @@ flowchart LR
 - [Browser execution paths](../../../atf-ui-browser/README.md#web-execution-paths)
 - [Existing desktop score history](../web-score-history-desktop/README.md)
 
+<a id="verify-retained-web-originals"></a>
+
+## Verify retained Web originals
+
+- Run each command from the checkout root.
+- An authorized relocated copy uses `--archive-root <run-directory>` with the folder containing `result.json`.
+- For legal-card feedback and AutoGame, keep `scenario.json` beside the run folder. For trump handoff, keep it inside the run folder.
+
+The audit checks the original files against the hashes, declared sizes and PNG dimensions in the receipt. The recorded measurement or qualification status stays visible in the audit result.
+
 <a id="standard-shared-card-layout"></a>
 
 ## Standard shared-card layout
@@ -64,6 +74,10 @@ The desktop JVM launcher opened the same four-seat Romanian Whist Normal hand in
 
 The [qualification receipt](evidence/desktop-forced-card-feedback.json) binds the painted hints to the engine responses. Blocked taps kept the same game state and card positions. Each accepted tap played one eligible card.
 
+```sh
+node atf-tests/tools/audit-web-contrast-archive.mjs --receipt artifacts/qualification/whist-web-acceptance/evidence/desktop-forced-card-feedback.json
+```
+
 <a id="desktop-autogame-menu-pause"></a>
 
 ## AutoGame menu pause on desktop
@@ -75,6 +89,10 @@ The [qualification receipt](evidence/desktop-autogame-menu-pause.json) covers th
 | Manual play | The label and checkbox were reachable. The control had its own space beside the title, menu and trump. |
 | Menu open | AutoGame stayed checked and the hand and revision remained unchanged. |
 | Menu closed | The first automatic step played an eligible card from the paused state. The hand settled with AutoGame cleared. |
+
+```sh
+node atf-tests/tools/audit-web-contrast-archive.mjs --receipt artifacts/qualification/whist-web-acceptance/evidence/desktop-autogame-menu-pause.json
+```
 
 <a id="desktop-trump-handoff"></a>
 
@@ -89,6 +107,10 @@ The [desktop receipt](evidence/desktop-trump-handoff.json) follows one four-seat
 | 15, seven cards | A♥ is the new turned trump. |
 
 The score-page Next control performed both transitions. The tile stayed inside the header and its accessible description matched the visible state.
+
+```sh
+node atf-tests/tools/audit-web-contrast-archive.mjs --receipt artifacts/qualification/whist-web-acceptance/evidence/desktop-trump-handoff.json
+```
 
 <a id="desktop-score-text-roles"></a>
 
@@ -116,7 +138,7 @@ The retained external workspace owns the 18 originals for `run-02`. Authorized r
 node atf-tests/tools/audit-web-contrast-archive.mjs
 ```
 
-Run the audit from the checkout. For another authorized copy, pass `--archive-root <run-directory>` with the folder that contains `result.json`.
+[Run the audit from the checkout root](#verify-retained-web-originals).
 
 | Paint sample | Lowest ratio | Audit floor | Result |
 | --- | ---: | ---: | --- |
