@@ -4656,3 +4656,53 @@ testChanges:
     paths:
       - whist-lab-app/app/build.gradle
 ```
+
+## Inventarul rezultatelor native la nivel unitar
+
+```yaml
+testChanges:
+  - id: WHIST-NATIVE-RESULT-INVENTORY-REMOVE-EN
+    status: ACTIVE
+    base: a95cb4d9e7dd57a6d2ede597ce4158f65066e250
+    expires: 2027-01-31
+    reason: Mută inventarul fișierelor Surefire sintetice și aserțiunile de refuz în clasa unitară a rezultatelor native.
+    allowDelete: true
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfUnitSuite,AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/acceptance/NativeModuleResultsComponentTest.java
+  - id: WHIST-NATIVE-RESULT-INVENTORY-OWNER-EN
+    status: ACTIVE
+    base: a95cb4d9e7dd57a6d2ede597ce4158f65066e250
+    expires: 2027-01-31
+    reason: Descoperă cazul mutat în suita unitară și păstrează în Extent verificările de componentă pentru publicare.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfUnitSuite,AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/acceptance/NativeModuleResultsUnitTest.java
+      - atf-tests/src/test/java/atf/tests/suites/components/AtfReportingComponentSuite.java
+      - config/atf-component-collections.json
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+  - id: WHIST-NATIVE-RESULT-INVENTORY-REMOVE-RO
+    status: ACTIVE
+    base: 3fe10c0acf1fd0bd588eea1409f2a822ed155329
+    expires: 2027-01-31
+    reason: Mută inventarul fișierelor Surefire sintetice și aserțiunile de refuz în clasa unitară a rezultatelor native.
+    allowDelete: true
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfUnitSuite,AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/acceptance/NativeModuleResultsComponentTest.java
+  - id: WHIST-NATIVE-RESULT-INVENTORY-OWNER-RO
+    status: ACTIVE
+    base: 3fe10c0acf1fd0bd588eea1409f2a822ed155329
+    expires: 2027-01-31
+    reason: Descoperă cazul mutat în suita unitară și păstrează în Extent verificările de componentă pentru publicare.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfUnitSuite,AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/acceptance/NativeModuleResultsUnitTest.java
+      - atf-tests/src/test/java/atf/tests/suites/components/AtfReportingComponentSuite.java
+      - config/atf-component-collections.json
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+```
