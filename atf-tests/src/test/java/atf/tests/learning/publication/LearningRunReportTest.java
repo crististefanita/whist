@@ -1,14 +1,16 @@
-package atf.tests.learning;
-
-import atf.testkit.assertions.AuditedAssertions;
+package atf.tests.learning.publication;
 
 import atf.testkit.AtfIntegrationTest;
-
-import static org.junit.jupiter.api.Assertions.*;
-import static org.junit.jupiter.api.Assumptions.assumeTrue;
-import java.nio.file.*;
-import java.util.*;
+import atf.testkit.assertions.AuditedAssertions;
+import atf.tests.learning.EvidencePolicyYaml;
+import atf.tests.learning.EvidenceSelection;
+import atf.tests.learning.LearningReportHtmlAudit;
+import atf.tests.learning.LearningRunReport;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Properties;
 import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 @AtfIntegrationTest
 class LearningRunReportTest {
