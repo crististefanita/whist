@@ -93,3 +93,19 @@ The original header fix qualification captured Chrome at six seats and used earl
 The candidate APK and Chrome used the same Down and Up checkpoint on Android API 28 at 720 × 1280, 360 dpi and 100% text scale. Both clients played the legal 2♠ in EN and RO.
 
 The [pair receipt](evidence/compact-five-fresh.json) binds both languages and both clients to their PNG/XML captures and records restoration of the Android profile.
+
+<a id="compact-home-0361"></a>
+
+## Compact home · signed 0.36.1 and Chrome
+
+The [signed 0.36.1 APK](https://github.com/crististefanita/whist/releases/tag/v0.36.1), Chrome 101 and the local Android qualification build used one API 28 Android at 720 × 1280, 440 dpi and default text scale. EN and RO were captured separately.
+
+| Client | First viewport in EN and RO | Rules reader |
+|---|---|---|
+| Signed 0.36.1 | Rules showed 33 of its 132 logical Android px. | Opened after scrolling and touching the button. |
+| Chrome 101 | All six actions and the dedication fit. The smallest enabled action measured 28.88 CSS px. | Opened by touch from the first viewport. |
+| Local Android qualification build | All six actions and the dedication fit. Rules retained its 132 logical Android px target. | Opened by touch from the first viewport. |
+
+The [paired receipt](evidence/signed-0361-compact-home.json) identifies the APKs, Chrome, browser source and cached JAR. It maps the original PNG and XML pairs in the `web16-0361-menu` evidence directory by SHA-256. The physical PNGs are 1080 × 1920. Measurements use the logical 720 × 1280 Android profile and Chrome’s separate CSS viewport.
+
+The corrected native layout awaits qualification in a published APK. The compact gameplay and contrast checks stay in the WEB-16 register. [Unit coverage for layout selection](../../../whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/menu/HomeMenuLayoutTest.java)

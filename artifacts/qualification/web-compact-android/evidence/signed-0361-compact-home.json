@@ -1,0 +1,860 @@
+{
+  "schemaVersion": 1,
+  "id": "WEB-16",
+  "status": "PASS",
+  "scope": "SIGNED_0.36.1_CHROME_AND_CANDIDATE",
+  "observations": {
+    "signed0_36_1": "RULES_BUTTON_33_OF_132_PX_IN_FIRST_VIEWPORT",
+    "chrome": "FULL_MENU_AND_DEDICATION_IN_FIRST_VIEWPORT",
+    "candidate": "RULES_BUTTON_FULLY_IN_FIRST_VIEWPORT"
+  },
+  "android": {
+    "api": 28,
+    "serial": "127.0.0.1:5555",
+    "bootId": "d00304f2-6bfe-4d88-a8e9-06a8b5192ae2",
+    "originalUser": 10,
+    "disposableUser": 13,
+    "profile": "720x1280@440",
+    "fontScale": 1,
+    "physicalCaptureMayDifferFromLogicalViewport": true
+  },
+  "release": {
+    "version": "0.36.1",
+    "apkSha256": "3b02e6da25e9eac85a6e228a84bcb000417d9ad3badb328c3b61ae0bed015a9c",
+    "sourceCommit": "3b574a1964388626b06af6d70d65fa559cf1884e"
+  },
+  "chrome": {
+    "build": "Chrome/101.0.4951.61",
+    "webSource": "3b574a1964388626b06af6d70d65fa559cf1884e",
+    "launcher": "atf-ui-browser/Start-WhistBrowser.ps1",
+    "jarSha256": "e89df61466f0807f8a86db0e8805a837e59462c8ca47c67786e432133c490aca",
+    "packageComponents": [
+      {
+        "name": "base.apk",
+        "sha256": "619decf444afdd20804deff95c60af8928e1ce0c62523ca04bd2a76756958a7f"
+      },
+      {
+        "name": "split_cablev2_authenticator.apk",
+        "sha256": "1547808e3c6a036499393c1eb7195414e73d193b6be0228df70868c8b1b9b7dd"
+      },
+      {
+        "name": "split_chime.apk",
+        "sha256": "74b38722eafda19df9edb2084c3517cca6505bea20e1cd7428279f16fcd68955"
+      },
+      {
+        "name": "split_chrome.apk",
+        "sha256": "2af125d56010a222bc6c94ccb8f39e9dc5961a24dd21ade2c7cd931ec714c9db"
+      },
+      {
+        "name": "split_config.en.apk",
+        "sha256": "acb3eb089a87233a2828364fab7eeb6373a9b9fe7db02902554d8ceb004ff192"
+      },
+      {
+        "name": "split_extra_icu.apk",
+        "sha256": "671208b627c45d19c169fdcf957bdd877d65d0e92f2b8c04ddf3c06dd9bb0c59"
+      },
+      {
+        "name": "split_feedv2.apk",
+        "sha256": "84e0553750432c4349b30dea7df5c1065b5b46621a0aefe8a3b1705d88725da4"
+      },
+      {
+        "name": "split_survey.apk",
+        "sha256": "954fcdf76ac38c285a8304dc878c9227099f9dcbb9390880230174c18a7e7cf5"
+      },
+      {
+        "name": "split_weblayer.apk",
+        "sha256": "e2c9d86031a40b784e6206b7c8342635ee6757a613e5110e238d7ad21608e391"
+      }
+    ]
+  },
+  "candidate": {
+    "sourceCommit": "9ecc746f1ddf19ce1b1b6648f3a185cabddacd6d",
+    "apkSha256": "cc58cfb0353b358178bf791abb0d74b4f460365704eaef2e652767785ed05661",
+    "signedWithSameTestCertificate": "b80c45a9b52ef0c83dcb929ba4aeb8775c836e5e6d587324d7ec725c079fb4c3",
+    "restoredApkSha256": "3b02e6da25e9eac85a6e228a84bcb000417d9ad3badb328c3b61ae0bed015a9c"
+  },
+  "restoration": {
+    "status": "PASS",
+    "opaqueDeviceLeaseReleased": true,
+    "restoredOriginalUser": 10,
+    "removedDisposableUser": 13
+  },
+  "languages": {
+    "EN": {
+      "signedApk": {
+        "rules": {
+          "text": "How to play",
+          "visiblePx": 33,
+          "targetPx": 132,
+          "bounds": [
+            61,
+            1115,
+            659,
+            1148
+          ],
+          "firstViewport": "CLIPPED",
+          "openedWithTouch": true
+        },
+        "viewport": [
+          0,
+          66,
+          720,
+          1148
+        ],
+        "dedicationVisible": false,
+        "captures": {
+          "top": {
+            "png": "signed-r2/en-home-top.png",
+            "xml": "signed-r2/en-home-top.xml",
+            "pngDimensions": [
+              1080,
+              1920
+            ]
+          },
+          "after": {
+            "png": "signed-r2/en-help-action-reachable.png",
+            "xml": "signed-r2/en-help-action-reachable.xml",
+            "pngDimensions": [
+              1080,
+              1920
+            ]
+          },
+          "reader": {
+            "png": "signed-r2/en-help-reader.png",
+            "xml": "signed-r2/en-help-reader.xml",
+            "pngDimensions": [
+              1080,
+              1920
+            ]
+          }
+        }
+      },
+      "chrome": {
+        "rules": {
+          "text": "How to play",
+          "firstViewport": "FULLY_VISIBLE",
+          "openedWithTouch": true,
+          "actualTargetCssPx": 28.88385581970215
+        },
+        "viewport": {
+          "width": 262.18182373046875,
+          "height": 338.18182373046875,
+          "left": 0,
+          "top": 0,
+          "dpr": 2.75
+        },
+        "allSixActionsFullyVisible": true,
+        "dedicationFullyVisible": true,
+        "minEnabledTarget": {
+          "cssPx": 28.88385581970215,
+          "devicePx": 79.43060350418091,
+          "dp": 28.88385581970215
+        },
+        "captures": {
+          "top": {
+            "png": "chrome-retry/en-home-top.png",
+            "xml": "chrome-retry/en-home-top.xml",
+            "pngDimensions": [
+              1080,
+              1920
+            ]
+          },
+          "after": {
+            "png": "chrome-retry/en-help-action-reachable.png",
+            "xml": "chrome-retry/en-help-action-reachable.xml",
+            "pngDimensions": [
+              1080,
+              1920
+            ]
+          },
+          "reader": {
+            "png": "chrome-retry/en-help-reader.png",
+            "xml": "chrome-retry/en-help-reader.xml",
+            "pngDimensions": [
+              1080,
+              1920
+            ]
+          }
+        }
+      },
+      "candidate": {
+        "rules": {
+          "text": "How to play",
+          "firstViewport": "FULLY_VISIBLE",
+          "openedWithTouch": true,
+          "actualTargetPx": 132,
+          "actualTargetDp": 48
+        },
+        "actions": [
+          {
+            "text": "Your name: You",
+            "enabled": true,
+            "bounds": [
+              33,
+              220,
+              687,
+              352
+            ]
+          },
+          {
+            "text": "New game",
+            "enabled": true,
+            "bounds": [
+              33,
+              352,
+              687,
+              484
+            ]
+          },
+          {
+            "text": "Resume game",
+            "enabled": false,
+            "bounds": [
+              33,
+              484,
+              687,
+              616
+            ]
+          },
+          {
+            "text": "High scores",
+            "enabled": true,
+            "bounds": [
+              33,
+              616,
+              687,
+              748
+            ]
+          },
+          {
+            "text": "Achievements",
+            "enabled": true,
+            "bounds": [
+              33,
+              748,
+              687,
+              880
+            ]
+          },
+          {
+            "text": "How to play",
+            "enabled": true,
+            "bounds": [
+              33,
+              880,
+              687,
+              1012
+            ]
+          }
+        ],
+        "dedication": {
+          "firstViewport": {
+            "image": {
+              "name": "Cat",
+              "bounds": [
+                33,
+                1018,
+                121,
+                1100
+              ],
+              "widget": "android.widget.ImageView"
+            },
+            "caption": {
+              "name": "For Teo.. from St. Nicholas :)",
+              "bounds": [
+                138,
+                1031,
+                687,
+                1087
+              ],
+              "widget": "android.widget.TextView"
+            }
+          },
+          "reachable": {
+            "image": {
+              "name": "Cat",
+              "bounds": [
+                33,
+                1018,
+                121,
+                1100
+              ],
+              "widget": "android.widget.ImageView"
+            },
+            "caption": {
+              "name": "For Teo.. from St. Nicholas :)",
+              "bounds": [
+                138,
+                1031,
+                687,
+                1087
+              ],
+              "widget": "android.widget.TextView"
+            }
+          }
+        },
+        "scrollable": false,
+        "captures": {
+          "top": {
+            "png": "candidate-r3/en-home-top.png",
+            "xml": "candidate-r3/en-home-top.xml",
+            "pngDimensions": [
+              1080,
+              1920
+            ]
+          },
+          "reader": {
+            "png": "candidate-r3/en-help-reader.png",
+            "xml": "candidate-r3/en-help-reader.xml",
+            "pngDimensions": [
+              1080,
+              1920
+            ]
+          }
+        }
+      }
+    },
+    "RO": {
+      "signedApk": {
+        "rules": {
+          "text": "Reguli de joc",
+          "visiblePx": 33,
+          "targetPx": 132,
+          "bounds": [
+            61,
+            1115,
+            659,
+            1148
+          ],
+          "firstViewport": "CLIPPED",
+          "openedWithTouch": true
+        },
+        "viewport": [
+          0,
+          66,
+          720,
+          1148
+        ],
+        "dedicationVisible": false,
+        "captures": {
+          "top": {
+            "png": "signed-r2/ro-home-top.png",
+            "xml": "signed-r2/ro-home-top.xml",
+            "pngDimensions": [
+              1080,
+              1920
+            ]
+          },
+          "after": {
+            "png": "signed-r2/ro-help-action-reachable.png",
+            "xml": "signed-r2/ro-help-action-reachable.xml",
+            "pngDimensions": [
+              1080,
+              1920
+            ]
+          },
+          "reader": {
+            "png": "signed-r2/ro-help-reader.png",
+            "xml": "signed-r2/ro-help-reader.xml",
+            "pngDimensions": [
+              1080,
+              1920
+            ]
+          }
+        }
+      },
+      "chrome": {
+        "rules": {
+          "text": "Reguli de joc",
+          "firstViewport": "FULLY_VISIBLE",
+          "openedWithTouch": true,
+          "actualTargetCssPx": 28.88385581970215
+        },
+        "viewport": {
+          "width": 262.18182373046875,
+          "height": 338.18182373046875,
+          "left": 0,
+          "top": 0,
+          "dpr": 2.75
+        },
+        "allSixActionsFullyVisible": true,
+        "dedicationFullyVisible": true,
+        "minEnabledTarget": {
+          "cssPx": 28.88385581970215,
+          "devicePx": 79.43060350418091,
+          "dp": 28.88385581970215
+        },
+        "captures": {
+          "top": {
+            "png": "chrome-retry/ro-home-top.png",
+            "xml": "chrome-retry/ro-home-top.xml",
+            "pngDimensions": [
+              1080,
+              1920
+            ]
+          },
+          "after": {
+            "png": "chrome-retry/ro-help-action-reachable.png",
+            "xml": "chrome-retry/ro-help-action-reachable.xml",
+            "pngDimensions": [
+              1080,
+              1920
+            ]
+          },
+          "reader": {
+            "png": "chrome-retry/ro-help-reader.png",
+            "xml": "chrome-retry/ro-help-reader.xml",
+            "pngDimensions": [
+              1080,
+              1920
+            ]
+          }
+        }
+      },
+      "candidate": {
+        "rules": {
+          "text": "Reguli de joc",
+          "firstViewport": "FULLY_VISIBLE",
+          "openedWithTouch": true,
+          "actualTargetPx": 132,
+          "actualTargetDp": 48
+        },
+        "actions": [
+          {
+            "text": "Numele tău: Tu",
+            "enabled": true,
+            "bounds": [
+              33,
+              220,
+              687,
+              352
+            ]
+          },
+          {
+            "text": "Joc nou",
+            "enabled": true,
+            "bounds": [
+              33,
+              352,
+              687,
+              484
+            ]
+          },
+          {
+            "text": "Reia partida",
+            "enabled": false,
+            "bounds": [
+              33,
+              484,
+              687,
+              616
+            ]
+          },
+          {
+            "text": "Clasamente",
+            "enabled": true,
+            "bounds": [
+              33,
+              616,
+              687,
+              748
+            ]
+          },
+          {
+            "text": "Realizări",
+            "enabled": true,
+            "bounds": [
+              33,
+              748,
+              687,
+              880
+            ]
+          },
+          {
+            "text": "Reguli de joc",
+            "enabled": true,
+            "bounds": [
+              33,
+              880,
+              687,
+              1012
+            ]
+          }
+        ],
+        "dedication": {
+          "firstViewport": {
+            "image": {
+              "name": "Pisică",
+              "bounds": [
+                33,
+                1018,
+                121,
+                1100
+              ],
+              "widget": "android.widget.ImageView"
+            },
+            "caption": {
+              "name": "Pentru Teo.. de Moș Nicolae :)",
+              "bounds": [
+                138,
+                1031,
+                687,
+                1087
+              ],
+              "widget": "android.widget.TextView"
+            }
+          },
+          "reachable": {
+            "image": {
+              "name": "Pisică",
+              "bounds": [
+                33,
+                1018,
+                121,
+                1100
+              ],
+              "widget": "android.widget.ImageView"
+            },
+            "caption": {
+              "name": "Pentru Teo.. de Moș Nicolae :)",
+              "bounds": [
+                138,
+                1031,
+                687,
+                1087
+              ],
+              "widget": "android.widget.TextView"
+            }
+          }
+        },
+        "scrollable": false,
+        "captures": {
+          "top": {
+            "png": "candidate-r3/ro-home-top.png",
+            "xml": "candidate-r3/ro-home-top.xml",
+            "pngDimensions": [
+              1080,
+              1920
+            ]
+          },
+          "reader": {
+            "png": "candidate-r3/ro-help-reader.png",
+            "xml": "candidate-r3/ro-help-reader.xml",
+            "pngDimensions": [
+              1080,
+              1920
+            ]
+          }
+        }
+      }
+    }
+  },
+  "files": [
+    {
+      "path": "apk-signature.txt",
+      "sha256": "03131ea329b33f2cb4202a31b8546d18bd8383a904f25daff72cea5040b55291",
+      "bytes": 972,
+      "role": "signed-apk-signature"
+    },
+    {
+      "path": "browser-source.json",
+      "sha256": "5f10eea38593b8cda40dca4b096087ffeee936baaba8ef79b006d0b6255659d3",
+      "bytes": 426,
+      "role": "exact-browser-source"
+    },
+    {
+      "path": "candidate-device-input.json",
+      "sha256": "07ef4c371236c7c225b27ba4fbd67be916f37d29e7c4fe880e76d7118d75506f",
+      "bytes": 459,
+      "role": "candidate-build-provenance"
+    },
+    {
+      "path": "candidate-r3-qualification.json",
+      "sha256": "b5c03aac8ffd24f4130e9d67dccba5680a163f96f0e6feae93cac6fdb13615ef",
+      "bytes": 532,
+      "role": "candidate-apk-verification"
+    },
+    {
+      "path": "candidate-r3-signature.txt",
+      "sha256": "03131ea329b33f2cb4202a31b8546d18bd8383a904f25daff72cea5040b55291",
+      "bytes": 972,
+      "role": "candidate-apk-signature"
+    },
+    {
+      "path": "candidate-r3/en-help-reader.png",
+      "sha256": "5d9feed2dc0224c1aa10682cae5d5490aaf32c89c5aa5162c3161b5e1e15fa91",
+      "bytes": 365838,
+      "role": "reader-physical-png"
+    },
+    {
+      "path": "candidate-r3/en-help-reader.xml",
+      "sha256": "2b773357b36973305c379a0173a5087df03090d8ad2c0247d6a438966c2f0a53",
+      "bytes": 4135,
+      "role": "reader-xml"
+    },
+    {
+      "path": "candidate-r3/en-home-top.png",
+      "sha256": "fd0824cea33cc0e0363777d70ae6265727c4ea2d97aa0099265b79d95920df98",
+      "bytes": 245865,
+      "role": "top-physical-png"
+    },
+    {
+      "path": "candidate-r3/en-home-top.xml",
+      "sha256": "6db63dbeec77ab0760aae160f93039f3f052c23420a7cdba32ef1ba590e4fe75",
+      "bytes": 4766,
+      "role": "top-xml"
+    },
+    {
+      "path": "candidate-r3/native-menu.json",
+      "sha256": "662397aaa651aff6de44f7e4674fb6601595c7eb782d2f1c85aa78887bf12a2f",
+      "bytes": 8245,
+      "role": "candidate-native-menu"
+    },
+    {
+      "path": "candidate-r3/ro-help-reader.png",
+      "sha256": "1344bf938e9504a2c470c34c8c62cce3b1cecc6a43621c6ccd5a51fcef3d5aac",
+      "bytes": 386630,
+      "role": "reader-physical-png"
+    },
+    {
+      "path": "candidate-r3/ro-help-reader.xml",
+      "sha256": "65ef652e61db80edb97dbb2ee67dca3bfdd0066e14ccb1864037d662166d7d2c",
+      "bytes": 4245,
+      "role": "reader-xml"
+    },
+    {
+      "path": "candidate-r3/ro-home-top.png",
+      "sha256": "31c90bd6b922fb8168497aee2a88c87533e87e53feb25b8091286cf3074cf25f",
+      "bytes": 227805,
+      "role": "top-physical-png"
+    },
+    {
+      "path": "candidate-r3/ro-home-top.xml",
+      "sha256": "e45b267485fb266a4120c7289b049f6d129d93d05c5ccd59db72a51bd8866fc0",
+      "bytes": 4766,
+      "role": "top-xml"
+    },
+    {
+      "path": "chrome-prerequisite.json",
+      "sha256": "ad20aff2cad5985725669c5d7198c91e26dca7a9d5a377bc920e4d33d60a0c5b",
+      "bytes": 189,
+      "role": "owned-stock-chrome-dependency"
+    },
+    {
+      "path": "chrome-retry/chrome-menu.json",
+      "sha256": "f500bfee6cb97c5654161c9c7cdd2c5ab97f9b23413f343e0d1a99fc27a85b76",
+      "bytes": 37822,
+      "role": "chrome-geometry-and-static-assets"
+    },
+    {
+      "path": "chrome-retry/chrome-runtime.json",
+      "sha256": "0635703238dfbd0f3610b470d1a6736b0944a75ce7605cb5f5d7cf4c22abbd42",
+      "bytes": 414,
+      "role": "stock-chrome-runtime"
+    },
+    {
+      "path": "chrome-retry/en-help-action-reachable.png",
+      "sha256": "1bcbd6cce029e5281e8ac6c93905982037c72413693e2713bccb9cd8026ada7b",
+      "bytes": 218701,
+      "role": "after-physical-png"
+    },
+    {
+      "path": "chrome-retry/en-help-action-reachable.xml",
+      "sha256": "191e7d93dddcf909d0d5ea40040b9b5c6c2df1999af4a1179f50175ab5ad3548",
+      "bytes": 717,
+      "role": "after-xml"
+    },
+    {
+      "path": "chrome-retry/en-help-reader.png",
+      "sha256": "e42817dabc9434e2fc7d70c5752f81b4c40b3a294a8f8fbbeb89eef151b62ac5",
+      "bytes": 305615,
+      "role": "reader-physical-png"
+    },
+    {
+      "path": "chrome-retry/en-help-reader.xml",
+      "sha256": "1676b16b8f0546de10f4a25593911866d037323ddb97de6675e9ed4692bca799",
+      "bytes": 4467,
+      "role": "reader-xml"
+    },
+    {
+      "path": "chrome-retry/en-home-top.png",
+      "sha256": "1bcbd6cce029e5281e8ac6c93905982037c72413693e2713bccb9cd8026ada7b",
+      "bytes": 218701,
+      "role": "top-physical-png"
+    },
+    {
+      "path": "chrome-retry/en-home-top.xml",
+      "sha256": "191e7d93dddcf909d0d5ea40040b9b5c6c2df1999af4a1179f50175ab5ad3548",
+      "bytes": 717,
+      "role": "top-xml"
+    },
+    {
+      "path": "chrome-retry/ro-help-action-reachable.png",
+      "sha256": "db38cb9ff70fd79ecce2495e7206ff459749e17abb79a2c56516e379a350b311",
+      "bytes": 212371,
+      "role": "after-physical-png"
+    },
+    {
+      "path": "chrome-retry/ro-help-action-reachable.xml",
+      "sha256": "de40ba337f2347e26a5a8eebeabc7335ea12a6da9a26a4c9b1d96bf259c05050",
+      "bytes": 719,
+      "role": "after-xml"
+    },
+    {
+      "path": "chrome-retry/ro-help-reader.png",
+      "sha256": "f99f791f4f762eb4297099beef89cd480e9f57cd7af9dd495121c68bc48e2358",
+      "bytes": 350580,
+      "role": "reader-physical-png"
+    },
+    {
+      "path": "chrome-retry/ro-help-reader.xml",
+      "sha256": "1fffc385ca66aadcfa21945b0dcb977fd4e8a96256a42d856f4774a1b1a0559b",
+      "bytes": 4985,
+      "role": "reader-xml"
+    },
+    {
+      "path": "chrome-retry/ro-home-top.png",
+      "sha256": "db38cb9ff70fd79ecce2495e7206ff459749e17abb79a2c56516e379a350b311",
+      "bytes": 212371,
+      "role": "top-physical-png"
+    },
+    {
+      "path": "chrome-retry/ro-home-top.xml",
+      "sha256": "de40ba337f2347e26a5a8eebeabc7335ea12a6da9a26a4c9b1d96bf259c05050",
+      "bytes": 719,
+      "role": "top-xml"
+    },
+    {
+      "path": "device-lease-released.json",
+      "sha256": "b531e790bfe1992d4438ba485d9732200c3693d7bc5d509657329dc2567d872e",
+      "bytes": 126,
+      "role": "android-restoration"
+    },
+    {
+      "path": "device-ready.json",
+      "sha256": "cecd738dde9482130646688e1af982559bea71578f0aeaedec683bfbed817fa1",
+      "bytes": 1677,
+      "role": "disposable-profile"
+    },
+    {
+      "path": "device/data-isolation-cleanup.json",
+      "sha256": "bd1b482ea5daae207ead4ef84b0c7945326c47b95b4748fb24f821367e259082",
+      "bytes": 549,
+      "role": "android-restoration"
+    },
+    {
+      "path": "device/data-isolation-ready.json",
+      "sha256": "a0b40fb8de433bc5ed170fb23ccbd0c160194174c0437c590461e13d8524fe37",
+      "bytes": 1745,
+      "role": "android-original-isolation"
+    },
+    {
+      "path": "initial-device.json",
+      "sha256": "9e33b4d855597b73e6e7bedc42797e44f49ed00b2a40bb6393ab8e155322f569",
+      "bytes": 623,
+      "role": "initial-android"
+    },
+    {
+      "path": "lease-run-binding.json",
+      "sha256": "edcaedb656a2eae717f21cd094dd2a6b67b70f6216bccb24058e7670e50b51a8",
+      "bytes": 298,
+      "role": "android-restoration"
+    },
+    {
+      "path": "owned-candidate.apk",
+      "sha256": "cc58cfb0353b358178bf791abb0d74b4f460365704eaef2e652767785ed05661",
+      "bytes": 2270009,
+      "role": "locally-qualified-candidate-apk"
+    },
+    {
+      "path": "restored-device.json",
+      "sha256": "5dab60f3ba12a75b7fa9276e2c47f2d68ab8c9ed0cc4f495884b2d6ed652864c",
+      "bytes": 612,
+      "role": "android-restoration"
+    },
+    {
+      "path": "signed-r2/en-help-action-reachable.png",
+      "sha256": "b6cb7e2e3595cb2a0cfe5489b3a43171111537112ef653bb83bc4ddfbb42c5a2",
+      "bytes": 296037,
+      "role": "after-physical-png"
+    },
+    {
+      "path": "signed-r2/en-help-action-reachable.xml",
+      "sha256": "3b88631e16aa0f20f4a75fa0d01ab3594c16591250d186195ab599cf507bcc2d",
+      "bytes": 4772,
+      "role": "after-xml"
+    },
+    {
+      "path": "signed-r2/en-help-reader.png",
+      "sha256": "74830abac1db70de450f5f6ddfb87a250df8cada5e34826e39c1aa34a6cb790e",
+      "bytes": 366360,
+      "role": "reader-physical-png"
+    },
+    {
+      "path": "signed-r2/en-help-reader.xml",
+      "sha256": "b3db0f66cf948855aff659cae762165018aba15909cf989da9f242eceec972ef",
+      "bytes": 6138,
+      "role": "reader-xml"
+    },
+    {
+      "path": "signed-r2/en-home-top.png",
+      "sha256": "2f1d15e14921c48b24acc8f3739e0cf943d3c5da5ca5017c28274a5193d2c092",
+      "bytes": 186265,
+      "role": "top-physical-png"
+    },
+    {
+      "path": "signed-r2/en-home-top.xml",
+      "sha256": "8ca9469f142dc4d9e9720b7b9ba025e674fe2c09f156c53231491877f77af67b",
+      "bytes": 6093,
+      "role": "top-xml"
+    },
+    {
+      "path": "signed-r2/native-menu.json",
+      "sha256": "232f34b246ac8f6719092a74d630ba89b5b5965e27df1e7395d763cde4966628",
+      "bytes": 7691,
+      "role": "signed-apk-menu"
+    },
+    {
+      "path": "signed-r2/ro-help-action-reachable.png",
+      "sha256": "67b14d19f6aab9e985169adacef4988b4a519d28639ad12da6d9970d6b0744ae",
+      "bytes": 289424,
+      "role": "after-physical-png"
+    },
+    {
+      "path": "signed-r2/ro-help-action-reachable.xml",
+      "sha256": "2b8a44a188af697494d20b67c3ea27161896c04906438c1fb34cde7dca5ab149",
+      "bytes": 4775,
+      "role": "after-xml"
+    },
+    {
+      "path": "signed-r2/ro-help-reader.png",
+      "sha256": "54b589098db04a31d9fd21aeeebb57136dce0aa7b5fd6f12815cf1b4d97fbe9c",
+      "bytes": 388071,
+      "role": "reader-physical-png"
+    },
+    {
+      "path": "signed-r2/ro-help-reader.xml",
+      "sha256": "2f4bf25c6175a6d2f75e29e1cd65e5a0b842e7d6cc8d340c4b1f6078dd5d637f",
+      "bytes": 6248,
+      "role": "reader-xml"
+    },
+    {
+      "path": "signed-r2/ro-home-top.png",
+      "sha256": "8478cd67160970efdd87d709e59673fa336d201ef78f656234932bec9ac1735e",
+      "bytes": 166875,
+      "role": "top-physical-png"
+    },
+    {
+      "path": "signed-r2/ro-home-top.xml",
+      "sha256": "771a5172e0074fe87ebd45814783d6cc08658b9c6e7afa551619cbc33b5cb627",
+      "bytes": 6088,
+      "role": "top-xml"
+    },
+    {
+      "path": "WhistLab-0.36.1.apk",
+      "sha256": "3b02e6da25e9eac85a6e228a84bcb000417d9ad3badb328c3b61ae0bed015a9c",
+      "bytes": 2269037,
+      "role": "qualified-release-apk"
+    }
+  ]
+}
