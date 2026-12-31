@@ -14,6 +14,7 @@ const select = (inputs, predicate) => new Map([...inputs].filter(([file]) => pre
 const runtimeInput = file => !editorial(file) && !validatorInput(file) && !scenarioInput(file);
 const browserOnly = file => file.startsWith('atf-ui-browser/');
 const verificationOnly = file => /^atf-(?:tests|validation)\/src\/test\//.test(file)
+  || /^atf-tests\/src\/main\/java\/atf\/tests\/documentation\/.+\.java$/.test(file)
   || /^release-tools\/(?:scripts\/[A-Za-z0-9-]+\.ps1|src\/test\/)/.test(file)
   || ['config/atf-catalog-repair-profile.json', 'config/atf-component-collections.json', 'config/atf-component-dependencies.json', 'config/atf-component-reader-seals.json'].includes(file);
 

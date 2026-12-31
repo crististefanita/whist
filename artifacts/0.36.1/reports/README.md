@@ -7,9 +7,17 @@ flowchart LR
     S["Pinned source"] -->|selects| C["Component collections"]
     S -->|builds| A["Signed APK"]
     A -->|binds| E["Android smoke"]
-    C --> Q["RAG qualification"]
-    E --> Q
+    C -->|supports| Q["RAG qualification"]
+    E -->|supports| Q
 ```
+
+<details>
+<summary><strong>Legend: qualification evidence</strong></summary>
+
+- Component collections verify the selected scope and retain Extent results.
+- The Android probe binds the signed APK to the device result.
+
+</details>
 
 <a id="component-collections"></a>
 

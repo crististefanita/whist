@@ -75,7 +75,7 @@ class DocumentationPolicyGovernanceTest {
         DocumentationAssertions.assertNoViolations("local documentation content", result.violations());
     }
 
-    @Test void sealedReportIndexesStayOutsideOwnerProseAndLanguageRules() throws Exception {
+    @Test void sealedReportIndexesStayOutsideOwnerProseAndLanguageRules(@TempDir Path fixture) throws Exception {
         var root = GovernanceProject.locateProjectRoot();
         String version = new com.fasterxml.jackson.databind.ObjectMapper().readTree(
                 root.resolve("artifacts/index.json").toFile()).required("currentVersion").asText();
@@ -85,6 +85,17 @@ class DocumentationPolicyGovernanceTest {
         var result = DocumentationGovernance.scanFile(root, reportIndex,
                 DocumentationGovernance.Rule.CONTENT, DocumentationGovernance.Rule.PROSE);
         DocumentationAssertions.assertNoViolations("sealed report index metadata", result.violations());
+
+        Path companion = fixture.resolve("artifacts/0.1.0/reports/README.ro.md");
+        Files.createDirectories(companion.getParent());
+        Files.writeString(companion, "# Rapoarte de calificare\n");
+        AuditedAssertions.assertFalse(DocumentationInventory.isReleaseReportIndex(fixture, companion));
+        Files.writeString(fixture.resolve("artifacts/0.1.0/release-validation.json"), """
+                {"integrity":{"files":[{"path":"reports/README.ro.md"}]}}
+                """);
+        AuditedAssertions.assertTrue(DocumentationInventory.isReleaseReportIndex(fixture, companion));
+        AuditedAssertions.assertFalse(DocumentationInventory.isReleaseReportIndex(fixture,
+                companion.resolveSibling("README.other.md")));
     }
 
     @Test void historicalReleaseReadmeRecognizesOnlyItsOwnTaggedUrisAsTechnicalData() {

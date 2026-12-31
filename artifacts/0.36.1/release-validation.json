@@ -264,12 +264,12 @@
   "integrity": {
     "schemaVersion": 1,
     "kind": "OBSERVED_PAYLOAD_HASHES",
-    "observedUtc": "2026-12-31T12:29:46.160Z",
+    "observedUtc": "2026-12-31T16:35:01.178Z",
     "files": [
       {
         "path": "README.md",
-        "bytes": 574,
-        "sha256": "fcb633bda661a6859734ef946a75f162d82e52ee822f2e0a1aa0eacaeb56cf5e"
+        "bytes": 563,
+        "sha256": "9c91445e5c4a6628b42fb3b54c221de58b655b77b83617974bf7075f4a36eb0c"
       },
       {
         "path": "WhistLab-0.36.1.apk",
@@ -298,13 +298,13 @@
       },
       {
         "path": "reports/README.md",
-        "bytes": 4087,
-        "sha256": "f7a9947962b2c172cc6852b8311ab55f3146aa0a261a314fc5cd50703d13efe8"
+        "bytes": 4338,
+        "sha256": "8b2132e29c320f0ef014d444630abceb1a11a947e0de3d8c63844595130e2944"
       },
       {
         "path": "reports/README.ro.md",
-        "bytes": 4114,
-        "sha256": "afb41c07f217c30b709d7e0b0593523011f977d05c7c01e1e688f49c80add979"
+        "bytes": 4375,
+        "sha256": "8f81a5add0299099d57adb4d3b898847d8ade0ba76643a2cc70e271b6704e392"
       },
       {
         "path": "reports/apk-alignment.txt",

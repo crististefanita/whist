@@ -4824,3 +4824,41 @@ testChanges:
     paths:
       - config/gradle-audit-collections.properties
 ```
+
+## Indexurile sigilate ale rapoartelor Android
+
+```yaml
+testChanges:
+  - id: WHIST-0370-REPORT-INDEX-EN
+    status: ACTIVE
+    base: a956783f8874b5e174a1fdce5e360130b03ee3b8
+    expires: 2027-01-31
+    reason: Verify that the sealed Romanian report index is recognized alongside the English index.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=DocumentationPolicyGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationPolicyGovernanceTest.java
+  - id: WHIST-0370-REPORT-INDEX-RO
+    status: ACTIVE
+    base: c5ec1c16911d3e74a2819d1648778e8b6bda83b7
+    expires: 2027-01-31
+    reason: Verify that the sealed Romanian report index is recognized alongside the English index.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=DocumentationPolicyGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationPolicyGovernanceTest.java
+  - id: WHIST-0370-NATIVE-DOCUMENTATION-EN
+    status: ACTIVE
+    base: a956783f8874b5e174a1fdce5e360130b03ee3b8
+    expires: 2027-01-31
+    reason: Verify readmission of an unchanged native build after host documentation checks change.
+    proof: 'node --test atf-tests/tools/android-e2e-runtime-scope.test.mjs'
+    paths:
+      - atf-tests/tools/android-e2e-runtime-scope.test.mjs
+  - id: WHIST-0370-NATIVE-DOCUMENTATION-RO
+    status: ACTIVE
+    base: c5ec1c16911d3e74a2819d1648778e8b6bda83b7
+    expires: 2027-01-31
+    reason: Verify readmission of an unchanged native build after host documentation checks change.
+    proof: 'node --test atf-tests/tools/android-e2e-runtime-scope.test.mjs'
+    paths:
+      - atf-tests/tools/android-e2e-runtime-scope.test.mjs
+```
