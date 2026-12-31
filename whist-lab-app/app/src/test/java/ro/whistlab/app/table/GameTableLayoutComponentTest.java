@@ -34,6 +34,21 @@ public final class GameTableLayoutComponentTest extends atf.gradle.audit.GradleA
         }
         assertEquals("The same bands keep horizontal panning on a narrow screen", 0,
                 MeasuredHandLayout.fit(700, cardWidth, minimumAdvance, bands).length);
+
+        int referenceCount = 8;
+        int viewportWithReferenceOnly = 700;
+        int[] reference = MeasuredHandLayout.fit(viewportWithReferenceOnly, cardWidth, minimumAdvance,
+                java.util.Arrays.copyOf(bands, referenceCount));
+        int[] extended = MeasuredHandLayout.fit(viewportWithReferenceOnly, cardWidth, minimumAdvance, bands, referenceCount);
+        assertEquals("The measured reference still fits", referenceCount, reference.length);
+        assertEquals("The remaining cards extend the measured eight-card reference", bands.length, extended.length);
+        for (int i = 1; i < referenceCount; i++) {
+            assertEquals("Panning preserves each gap of the measured reference",
+                    reference[i] - reference[i - 1], extended[i] - extended[i - 1]);
+        }
+        assertEquals("An overflowing measured hand begins at the scroll origin", 0, extended[0]);
+        assertTrue("The last face extends the private hand past the viewport",
+                extended[bands.length - 1] + cardWidth > viewportWithReferenceOnly);
     }
 
     @Test public void cardHeightsApplyTheTenPercentReductionOnceWithOnePortraitProportion() {
@@ -49,7 +64,7 @@ public final class GameTableLayoutComponentTest extends atf.gradle.audit.GradleA
         assertEquals("HandLayoutMetrics.reservedHandHeightDp() must equal 116", 116, HandLayoutMetrics.reservedHandHeightDp());
         for (int width : new int[]{280, 313, 353, 560}) for (int cards=1;cards<=13;cards++) {
             for (float scale : new float[]{1f,1.3f,1.5f,2f}) {
-                assertEquals("Only overlap changes with the hand size",63,HandLayoutMetrics.cardWidthDp(cards,width,scale));
+                assertEquals("Card faces keep a fixed width across hand sizes",63,HandLayoutMetrics.cardWidthDp(cards,width,scale));
             }
         }
         assertEquals("HandLayoutMetrics.cardHeightDp() must equal 88", 88, HandLayoutMetrics.cardHeightDp());
@@ -82,21 +97,29 @@ public final class GameTableLayoutComponentTest extends atf.gradle.audit.GradleA
         checks.publish();
     }
 
-    @Test public void thirteenStandardFacesFitWithoutAccumulatingFractionalPixelAdvanceRounding() {
+    @Test public void longerHandsPreserveTheEightCardPitchAtFractionalDensities() {
         var matrixChecks = new ExhaustiveMatrixChecks();
-        atf.gradle.audit.GradleInputs.fixture("Exhaustive matrix scope", "scenario", "thirteenStandardFacesFitWithoutAccumulatingFractionalPixelAdvanceRounding", "expected pairs", 384);
-        for (int width : new int[]{280,313,353,560}) for (float density : new float[]{1f,1.5f,2.25f,2.625f,2.75f,3.5f}) {
-            int viewport=Math.round(width*density),glyph=Math.round(17*density);
-            var fan=HandLayoutMetrics.fan(13,viewport,density,1f,glyph);
-
-            matrixChecks.at(CapturedValue.text(new Object[]{"Fixture before first assertion", "density", density, "fan", fan, "glyph", glyph, "viewport", viewport, "width", width}));
-            matrixChecks.equal("All thirteen faces fit the first viewport", viewport, fan.width());
-            matrixChecks.equal("fan.cardWidth() must equal Math.round(63 * density)", Math.round(63*density), fan.cardWidth());
-            matrixChecks.equal("fan.first() >= 0 must hold", true, fan.first()>=0);
-            matrixChecks.equal("fan.left(12) + fan.cardWidth() <= viewport must hold", true, fan.left(12)+fan.cardWidth()<=viewport);
-            for(int card=1;card<13;card++)matrixChecks.equal("fan.left(card) - fan.left(card - 1) >= glyph must hold", true, fan.left(card)-fan.left(card-1)>=glyph);
+        atf.gradle.audit.GradleInputs.fixture("Fixed pitch and full private hand width", "hand sizes", new int[]{10, 13, 17},
+                "reference cards", 8, "expected pairs", 1176);
+        for (int width : new int[]{280, 313, 353, 560}) for (float density : new float[]{1f, 1.5f, 2.25f, 2.625f, 2.75f, 3.5f}) {
+            int viewport = Math.round(width * density);
+            int glyph = Math.round(17 * density);
+            var reference = HandLayoutMetrics.fan(8, viewport, density, 1f, glyph);
+            for (int count : new int[]{10, 13, 17}) {
+                var fan = HandLayoutMetrics.fan(count, viewport, density, 1f, glyph);
+                int content = reference.cardWidth() + (count - 1) * reference.advance();
+                matrixChecks.at("width=" + width + ", density=" + density + ", cards=" + count + ", viewport=" + viewport);
+                matrixChecks.equal("Longer hands keep the eight-card face width", reference.cardWidth(), fan.cardWidth());
+                matrixChecks.equal("Longer hands keep the eight-card pitch", reference.advance(), fan.advance());
+                matrixChecks.equal("The full hand width is available to the viewport", Math.max(viewport, content), fan.width());
+                matrixChecks.equal("The complete last face fits within the scrollable hand", true,
+                        fan.left(count - 1) + fan.cardWidth() <= fan.width());
+                for (int card = 1; card < count; card++) {
+                    matrixChecks.equal("The exposed hand index remains readable", true, fan.left(card) - fan.left(card - 1) >= glyph);
+                }
+            }
         }
-        assertEquals("The original matrix population remains complete", 384L, matrixChecks.checkedPairs());
+        assertEquals("The hand size and density matrix remains complete", 1176L, matrixChecks.checkedPairs());
         matrixChecks.publish();
     }
 
@@ -212,7 +235,7 @@ public final class GameTableLayoutComponentTest extends atf.gradle.audit.GradleA
                     matrixChecks.equal("advance >= measuredIndex must hold", true, advance >= measuredIndex);
                 }
             }
-            matrixChecks.equal("HandLayoutMetrics.requiresHorizontalScroll(13, width, 1.0F) must remain false", false, HandLayoutMetrics.requiresHorizontalScroll(13, width, 1f));
+            matrixChecks.equal("Eight cards fit the normal viewport", false, HandLayoutMetrics.requiresHorizontalScroll(8, width, 1f));
         }
         matrixChecks.equal("HandLayoutMetrics.requiresHorizontalScroll(17, 280, 1.0F) must hold", true, HandLayoutMetrics.requiresHorizontalScroll(17, 280, 1f));
         matrixChecks.equal("HandLayoutMetrics.horizontalAdvanceDp(13, 280, 1.5F, 31) >= 31 must hold", true, HandLayoutMetrics.horizontalAdvanceDp(13, 280, 1.5f, 31) >= 31);
@@ -253,7 +276,8 @@ public final class GameTableLayoutComponentTest extends atf.gradle.audit.GradleA
         assertEquals("fan.cardWidth() must equal 142", 142, fan.cardWidth());
         assertTrue("fan.advance() >= measured must hold", fan.advance() >= measured);
         assertTrue("fan.first() >= 0 must hold", fan.first() >= 0);
-        assertTrue("fan.left(12) + fan.cardWidth() <= 630 must hold", fan.left(12) + fan.cardWidth() <= 630);
+        assertTrue("The hand scrolls past the first viewport at the reference pitch", fan.width() > 630);
+        assertEquals("The last face reaches the end of the private scroll range", fan.width(), fan.left(12) + fan.cardWidth());
     }
 
     @Test public void invalidMeasuredGlyphsDoNotCreateAReadableBand() {

@@ -4916,3 +4916,27 @@ testChanges:
       - whist-lab-app/app/src/test/java/ro/whistlab/app/table/GameTablePhaseGeometryComponentTest.java
       - config/atf-component-dependencies.json
 ```
+
+## Eight-card reference for private hand scrolling
+
+```yaml
+testChanges:
+  - id: WHIST-HAND-EIGHT-CARD-PITCH-EN
+    status: ACTIVE
+    base: 8eea49489634c5278ea07ca447424f5b52db2215
+    expires: 2027-01-31
+    reason: Preserve the eight-card pitch and readable ranks in longer private hands, with horizontal scrolling for the extra content.
+    proof: 'gradlew.bat --offline :app:testDebugUnitTest --tests ro.whistlab.app.table.GameTableLayoutComponentTest --tests ro.whistlab.app.localization.WhistUiTextTest'
+    paths:
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/localization/WhistUiTextTest.java
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/table/GameTableLayoutComponentTest.java
+  - id: WHIST-HAND-EIGHT-CARD-PITCH-RO
+    status: ACTIVE
+    base: 2d65b53c73eba1b75bea66aa32444fed21d4fb9e
+    expires: 2027-01-31
+    reason: Preserve the eight-card pitch and readable ranks in longer private hands, with horizontal scrolling for the extra content.
+    proof: 'gradlew.bat --offline :app:testDebugUnitTest --tests ro.whistlab.app.table.GameTableLayoutComponentTest --tests ro.whistlab.app.localization.WhistUiTextTest'
+    paths:
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/localization/WhistUiTextTest.java
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/table/GameTableLayoutComponentTest.java
+```

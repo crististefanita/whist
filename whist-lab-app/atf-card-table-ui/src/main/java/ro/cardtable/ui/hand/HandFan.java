@@ -55,17 +55,19 @@ public final class HandFan {
         float density = context.getResources().getDisplayMetrics().density;
         HandLayoutMetrics.Fan layout = HandLayoutMetrics.fan(cardCount, widthPx,
                 density, fontScale, indexWidthPx);
+        int referenceCount = Math.min(cardCount, HandLayoutMetrics.MAX_FITTED_CARD_COUNT);
+        int referenceWidth = layout.cardWidth() + (referenceCount - 1) * layout.advance();
         int[] indexWidths = new int[cardCount];
         int[] fitted = new int[0];
-        if (layout.width() > widthPx && cardCount > 1) {
+        if (referenceWidth > widthPx && referenceCount > 1) {
             for (int i = 0; i < cardCount; i++) {
                 indexWidths[i] = CardFaceView.indexBandWidthPx(context, metrics, cards.get(i).face());
             }
             fitted = MeasuredHandLayout.fit(widthPx, layout.cardWidth(),
-                    dp(HandLayoutMetrics.DENSE_HAND_MIN_ADVANCE_DP), indexWidths);
+                    dp(HandLayoutMetrics.DENSE_HAND_MIN_ADVANCE_DP), indexWidths, referenceCount);
         }
         boolean measured = fitted.length > 0;
-        fan.setMinimumWidth(measured ? widthPx : layout.width());
+        fan.setMinimumWidth(measured ? Math.max(widthPx, fitted[cardCount - 1] + layout.cardWidth()) : layout.width());
         int cardHeightDp = HandLayoutMetrics.cardHeightDp();
         int liftClearanceDp = clearanceDp;
         fan.setTag("player-hand-fan");
