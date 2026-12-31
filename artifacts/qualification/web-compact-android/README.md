@@ -106,6 +106,7 @@ The [signed 0.36.1 APK](https://github.com/crististefanita/whist/releases/tag/v0
 | Chrome 101 | All six actions and the dedication fit. The smallest enabled action measured 28.88 CSS px. | Opened by touch from the first viewport. |
 | Local Android qualification build | All six actions and the dedication fit. Rules retained its 132 logical Android px target. | Opened by touch from the first viewport. |
 
-The [paired receipt](evidence/signed-0361-compact-home.json) identifies the APKs, Chrome, browser source and cached JAR. It maps the original PNG and XML pairs in the `web16-0361-menu` evidence directory by SHA-256. The physical PNGs are 1080 × 1920. Measurements use the logical 720 × 1280 Android profile and Chrome’s separate CSS viewport.
+- The [paired receipt](evidence/signed-0361-compact-home.json) identifies the APKs, Chrome, browser source and cached JAR. It maps the original PNG and XML pairs in the `web16-0361-menu` evidence directory by SHA-256.
+- The physical PNGs are 1080 × 1920. Measurements use the logical 720 × 1280 Android profile and Chrome’s separate CSS viewport.
 
 The corrected native layout awaits qualification in a published APK. The compact gameplay and contrast checks stay in the WEB-16 register. [Unit coverage for layout selection](../../../whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/menu/HomeMenuLayoutTest.java)
