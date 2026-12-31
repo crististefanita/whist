@@ -4802,3 +4802,25 @@ testChanges:
       - config/atf-component-dependencies.json
       - config/atf-component-reader-seals.json
 ```
+
+## Responsabilitatea testului unitar pentru meniul compact
+
+```yaml
+testChanges:
+  - id: WHIST-0370-HOME-MENU-UNIT-OWNER-EN
+    status: ACTIVE
+    base: a956783f8874b5e174a1fdce5e360130b03ee3b8
+    expires: 2027-01-31
+    reason: Declară HomeMenuLayoutTest în inventarul unitar Gradle pentru verificarea proprietarului.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=GradleAuditGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - config/gradle-audit-collections.properties
+  - id: WHIST-0370-HOME-MENU-UNIT-OWNER-RO
+    status: ACTIVE
+    base: c5ec1c16911d3e74a2819d1648778e8b6bda83b7
+    expires: 2027-01-31
+    reason: Declară HomeMenuLayoutTest în inventarul unitar Gradle pentru verificarea proprietarului.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=GradleAuditGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - config/gradle-audit-collections.properties
+```
