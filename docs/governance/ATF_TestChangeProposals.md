@@ -4504,3 +4504,31 @@ testChanges:
       - config/atf-component-dependencies.json
       - config/atf-component-reader-seals.json
 ```
+
+## Verificarea amprentei raportului detașat
+
+```yaml
+testChanges:
+  - id: WHIST-STANDALONE-REPORT-SEAL-UNIT-OWNER-EN
+    status: ACTIVE
+    base: 8fb03b14ab2e0a77463c2ad72f184923b30495eb
+    expires: 2027-01-31
+    reason: Verifică forma și precedența amprentei la nivel unitar. Păstrează raportul detașat real, fișierul lipsă și refuzul legăturii externe în probele de componentă.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfUnitSuite,AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/autonomy/StandaloneReportReferencesUnitTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/autonomy/StandaloneReportContractComponentTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - config/atf-component-reader-seals.json
+  - id: WHIST-STANDALONE-REPORT-SEAL-UNIT-OWNER-RO
+    status: ACTIVE
+    base: 264b83991f6d74f1d34863df1084b19fe48232a8
+    expires: 2027-01-31
+    reason: Verifică forma și precedența amprentei la nivel unitar. Păstrează raportul detașat real, fișierul lipsă și refuzul legăturii externe în probele de componentă.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfUnitSuite,AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/autonomy/StandaloneReportReferencesUnitTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/autonomy/StandaloneReportContractComponentTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - config/atf-component-reader-seals.json
+```
