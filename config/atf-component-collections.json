@@ -169,7 +169,6 @@
       "owner": "reporting",
       "releaseSnapshot": false,
       "classes": [
-        "atf.tests.contracts.AndroidInlineScreenshotReportContractTest",
         "atf.tests.contracts.AndroidPhaseTraceReplayContractTest",
         "atf.tests.contracts.LegacyUiMediaReportContractTest",
         "atf.tests.learning.EvidenceSelectionContractTest",

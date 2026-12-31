@@ -49,8 +49,11 @@ class LegacyUiMediaReportContractTest {
         AuditedAssertions.assertTrue(labels.contains("THEN Captured instruction panel 0"));AuditedAssertions.assertTrue(labels.contains("THEN Captured instruction panel 1"));
         AuditedAssertions.assertTrue(labels.stream().noneMatch(label->label.startsWith("THEN THEN ")));
         AuditedAssertions.assertEquals(0,canonical.select("table.helm-validation-table > tbody > tr").size());
-        AuditedAssertions.assertEquals(2,canonical.select("a[data-atf-screenshot=base64],a[data-atf-screenshot-ref]").size());
-        AuditedAssertions.assertTrue(html.contains(Base64.getEncoder().encodeToString(png)));
+        var screenshotLinks = canonical.select("a[data-atf-screenshot=base64],a[data-atf-screenshot-ref]");
+        AuditedAssertions.assertEquals(2, screenshotLinks.size());
+        String inlinePng = "data:image/png;base64," + Base64.getEncoder().encodeToString(png);
+        AuditedAssertions.assertTrue(canonical.first().outerHtml().contains(inlinePng),
+                "The original PNG stays inline within its checkpoint owner");
         AuditedAssertions.assertTrue(canonical.first().text().contains("Read captured instructions"));
         AuditedAssertions.assertTrue(new GameReportTextAudit(html).contains("first\r\nlast & &#13; <literal>"));
     }

@@ -4728,3 +4728,77 @@ testChanges:
     paths:
       - whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/menu/HomeMenuLayoutTest.java
 ```
+
+## Whist Lab 0.37.0 release metadata
+
+```yaml
+testChanges:
+  - id: WHIST-0370-RELEASE-VERSION-EN
+    status: ACTIVE
+    base: a956783f8874b5e174a1fdce5e360130b03ee3b8
+    expires: 2027-01-31
+    reason: Bind version 0.37.0 and code 94 to the compact home behavior change and signed candidate.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ReleaseMetadataComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - whist-lab-app/app/build.gradle
+  - id: WHIST-0370-RELEASE-VERSION-RO
+    status: ACTIVE
+    base: c5ec1c16911d3e74a2819d1648778e8b6bda83b7
+    expires: 2027-01-31
+    reason: Bind version 0.37.0 and code 94 to the compact home behavior change and signed candidate.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ReleaseMetadataComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - whist-lab-app/app/build.gradle
+```
+
+## Android PNG evidence at unit level
+
+```yaml
+testChanges:
+  - id: WHIST-REPORT-ANDROID-PNG-UNIT-REMOVE-EN
+    status: ACTIVE
+    base: a956783f8874b5e174a1fdce5e360130b03ee3b8
+    expires: 2027-01-31
+    reason: Control the real PNG bytes and source filename in AndroidScreenshotEvidenceUnitTest and retain inline HTML evidence in the media replay.
+    allowDelete: true
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AndroidScreenshotEvidenceUnitTest,AtfUnitSuite,AtfReportingComponentSuite,ReportProducerInventoryComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/contracts/AndroidInlineScreenshotReportContractTest.java
+  - id: WHIST-REPORT-ANDROID-PNG-UNIT-OWNER-EN
+    status: ACTIVE
+    base: a956783f8874b5e174a1fdce5e360130b03ee3b8
+    expires: 2027-01-31
+    reason: Bind the unit, retained component witness and producer inventory to their exact declared owners.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AndroidScreenshotEvidenceUnitTest,AtfUnitSuite,AtfReportingComponentSuite,ReportProducerInventoryComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-test-android/src/test/java/atf/android/evidence/AndroidScreenshotEvidenceUnitTest.java
+      - atf-tests/src/test/java/atf/tests/contracts/LegacyUiMediaReportContractTest.java
+      - atf-tests/src/test/java/atf/tests/suites/components/AtfReportingComponentSuite.java
+      - config/atf-component-collections.json
+      - config/report-producers.json
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+  - id: WHIST-REPORT-ANDROID-PNG-UNIT-REMOVE-RO
+    status: ACTIVE
+    base: c5ec1c16911d3e74a2819d1648778e8b6bda83b7
+    expires: 2027-01-31
+    reason: Control the real PNG bytes and source filename in AndroidScreenshotEvidenceUnitTest and retain inline HTML evidence in the media replay.
+    allowDelete: true
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AndroidScreenshotEvidenceUnitTest,AtfUnitSuite,AtfReportingComponentSuite,ReportProducerInventoryComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/contracts/AndroidInlineScreenshotReportContractTest.java
+  - id: WHIST-REPORT-ANDROID-PNG-UNIT-OWNER-RO
+    status: ACTIVE
+    base: c5ec1c16911d3e74a2819d1648778e8b6bda83b7
+    expires: 2027-01-31
+    reason: Bind the unit, retained component witness and producer inventory to their exact declared owners.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AndroidScreenshotEvidenceUnitTest,AtfUnitSuite,AtfReportingComponentSuite,ReportProducerInventoryComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-test-android/src/test/java/atf/android/evidence/AndroidScreenshotEvidenceUnitTest.java
+      - atf-tests/src/test/java/atf/tests/contracts/LegacyUiMediaReportContractTest.java
+      - atf-tests/src/test/java/atf/tests/suites/components/AtfReportingComponentSuite.java
+      - config/atf-component-collections.json
+      - config/report-producers.json
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+```

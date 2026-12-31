@@ -52,7 +52,7 @@ The implementation of the verification shall be linked to the contract exercised
 
 - [LearningReportHtmlAudit](../../../atf-tests/src/main/java/atf/tests/learning/LearningReportHtmlAudit.java) confronts the data and purpose of HTML with selected records.
 - [LearningRunReportContractTest](../../../atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractTest.java) checks the publication and deliberate data mutations.
-- [AndroidInlineScreenshotReportContractTest](../../../atf-tests/src/test/java/atf/tests/contracts/AndroidInlineScreenshotReportContractTest.java) verifies the incorporation of PNG through the public contract.
+- [Android PNG conversion](../../../atf-test-android/src/test/java/atf/android/evidence/AndroidScreenshotEvidenceUnitTest.java) verifies the filename and exact bytes. [Observation-only media replay](../../../atf-tests/src/test/java/atf/tests/contracts/LegacyUiMediaReportContractTest.java) verifies inline publication and checkpoint ownership.
 
 ## Qualification of a producer
 
