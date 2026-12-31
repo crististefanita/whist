@@ -56,10 +56,11 @@ public final class TableLayoutMetrics {
         return new CenterReservation(biddingHeight, Math.max(biddingHeight, trick.centerHeightDp()), useBidStrip, trick);
     }
 
-    /** Keeps one center band for compact dense bidding and play, with full-size touch targets and cards. */
-    static Optional<CenterReservation> compactHandReservation(int players, int dealtCards, int tableWidthDp,
+    /** Keeps one compact band throughout a dense match, with full-size touch targets and cards. */
+    static Optional<CenterReservation> compactMatchReservation(GameMode mode, int players, int tableWidthDp,
             float fontScale, ro.cardtable.ui.table.TableViewportPolicy viewport) {
-        if (!viewport.isCompact() || dealtCards <= 8 || inlineBidStripWidthDp(tableWidthDp) < BidGridMetrics.CHOICE_ROW_DP) {
+        if (!viewport.isCompact() || largestHand(mode, players) <= 8
+                || inlineBidStripWidthDp(tableWidthDp) < BidGridMetrics.CHOICE_TARGET_DP + 4) {
             return Optional.empty();
         }
         return TrickCardMetrics.compactRowIfFits(players, tableWidthDp, fontScale, viewport)
@@ -74,11 +75,12 @@ public final class TableLayoutMetrics {
     /** Reserves the same center band for every hand in the selected match schedule. */
     public static CenterReservation matchCenterReservation(GameMode mode, int players, int tableWidthDp,
             float fontScale, ro.cardtable.ui.table.TableViewportPolicy viewport) {
-        int largestHand = GameRules.handSizes(mode, players).stream()
-                .mapToInt(Integer::intValue)
-                .max()
+        return centerReservation(players, largestHand(mode, players), tableWidthDp, fontScale, viewport);
+    }
+
+    private static int largestHand(GameMode mode, int players) {
+        return GameRules.handSizes(mode, players).stream().mapToInt(Integer::intValue).max()
                 .orElseThrow(() -> new IllegalArgumentException("A table schedule must contain a hand"));
-        return centerReservation(players, largestHand, tableWidthDp, fontScale, viewport);
     }
 
     /** The bid and play screens reserve one full face plus its complete lift region. */
