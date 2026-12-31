@@ -1,7 +1,5 @@
 package ro.whistlab.app.table;
 
-import atf.gradle.audit.input.CapturedValue;
-
 import atf.gradle.audit.matrix.ExhaustiveMatrixChecks;
 
 import ro.cardtable.ui.hand.MeasuredHandLayout;
@@ -53,7 +51,9 @@ public final class GameTableLayoutComponentTest extends atf.gradle.audit.GradleA
 
     @Test public void cardHeightsApplyTheTenPercentReductionOnceWithOnePortraitProportion() {
 
-        atf.gradle.audit.GradleInputs.fixture("Fixture before first assertion", "declared constant 1", 98, "declared constant 2", 0.9f, "declared constant 3", 78, "declared constant 4", 63, "declared constant 5", 1f, "declared constant 6", 1.3f, "declared constant 7", 1.5f, "declared constant 8", 2f, "declared constant 9", 71, "declared constant 10", 599, "declared constant 11", 600, "declared constant 12", 116, "declared constant 13", 280, "declared constant 14", 313, "declared constant 15", 353, "declared constant 16", 560, "declared constant 17", 1, "declared constant 18", 13, "declared constant 19", "Card-face width is fixed across hand sizes", "declared constant 20", 88, "declared constant 21", 0);
+        atf.gradle.audit.GradleInputs.fixture("Hand and played-card dimensions",
+                "handReference", 98, "playedReference", 78, "portraitScale", 0.9f,
+                "viewportBoundaryDp", 600, "textScales", new float[]{1f, 1.3f, 1.5f, 2f});
         assertEquals("HandLayoutMetrics.cardHeightDp() must equal Math.round(98 * 0.9F)", Math.round(98 * 0.9f), HandLayoutMetrics.cardHeightDp());
         assertEquals("TrickCardMetrics.CARD_HEIGHT_DP must equal Math.round(78 * 0.9F)", Math.round(78 * 0.9f), TrickCardMetrics.CARD_HEIGHT_DP);
         assertEquals("HandLayoutMetrics.cardWidthDp(1.0F) must equal 63", 63, HandLayoutMetrics.cardWidthDp(1f));
@@ -62,52 +62,10 @@ public final class GameTableLayoutComponentTest extends atf.gradle.audit.GradleA
             assertEquals("new TableViewportPolicy(600, scale).playedCardFaceHeightDp() must equal Math.round(78 * 0.9F)", Math.round(78 * 0.9f), new TableViewportPolicy(600, scale).playedCardFaceHeightDp());
         }
         assertEquals("HandLayoutMetrics.reservedHandHeightDp() must equal 116", 116, HandLayoutMetrics.reservedHandHeightDp());
-        for (int width : new int[]{280, 313, 353, 560}) for (int cards=1;cards<=13;cards++) {
-            for (float scale : new float[]{1f,1.3f,1.5f,2f}) {
-                assertEquals("Card faces keep a fixed width across hand sizes",63,HandLayoutMetrics.cardWidthDp(cards,width,scale));
-            }
-        }
         assertEquals("HandLayoutMetrics.cardHeightDp() must equal 88", 88, HandLayoutMetrics.cardHeightDp());
         assertThrows("The operation rejects its input with IllegalArgumentException.class", IllegalArgumentException.class,()->ro.whistlab.app.cards.CardFaceMetrics.atHeight(0));
-    }
-
-    @Test public void allHandCountsRemainCenteredWithoutGapsAtActualWindowDensities() {
-        var checks = new ExhaustiveMatrixChecks();
-        atf.gradle.audit.GradleInputs.fixture("Private fan matrix", "widthsDp", new int[]{280, 313, 353, 560, 760},
-                "densities", new float[]{1, 2, 2.625f, 2.75f}, "fontScales", new float[]{1, 1.3f, 1.5f},
-                "cards", "1–17", "expectedPairs", 3300);
-        for (int width : new int[]{280, 313, 353, 560, 760}) for (float density : new float[]{1, 2, 2.625f, 2.75f}) {
-            int pixels = Math.round(width * density);
-            for (float scale : new float[]{1, 1.3f, 1.5f}) for (int count = 1; count <= 17; count++) {
-                int index = Math.round(19 * scale * density);
-                var fan = HandLayoutMetrics.fan(count, pixels, density, scale, index);
-                int end = fan.left(count - 1) + fan.cardWidth();
-                checks.at("width=" + width + ", density=" + density + ", font=" + scale
-                        + ", cards=" + count + ", index=" + index + ", fan=" + fan);
-                checks.within("The fan is centered within one pixel", fan.first(), fan.width() - end, 1);
-                checks.equal("Adjacent faces have no gap", true, fan.advance() <= fan.cardWidth());
-                if (count > 1) checks.equal("Every exposed index remains readable", true, fan.advance() >= index);
-                if (count <= 3) {
-                    checks.equal("Short hands retain the full viewport width", pixels, fan.width());
-                    if (count > 1) checks.equal("Short hands retain their intended overlap", true, fan.advance() < fan.cardWidth());
-                }
-            }
-        }
-        assertEquals("All 1020 fans retain every conditional invariant", 3300L, checks.checkedPairs());
-        checks.publish();
-    }
-
-    @Test public void invalidScalesAndMeasuredExtentsCannotInventAValidHand() {
-        for(float invalid:new float[]{0,-1,Float.NaN,Float.POSITIVE_INFINITY}) {
-
-            atf.gradle.audit.GradleInputs.fixture("Fixture before first assertion", "invalid", invalid);
-            assertThrows("The operation rejects its input with IllegalArgumentException.class", IllegalArgumentException.class,()->HandLayoutMetrics.fan(13,630,invalid,1f,38));
-            assertThrows("The operation rejects its input with IllegalArgumentException.class", IllegalArgumentException.class,()->HandLayoutMetrics.cardWidthDp(invalid));
-            assertThrows("The operation rejects its input with IllegalArgumentException.class", IllegalArgumentException.class,()->HandLayoutMetrics.minVisibleAdvanceDp(invalid));
-        }
-        assertThrows("The operation rejects its input with IllegalArgumentException.class", IllegalArgumentException.class,()->HandLayoutMetrics.fan(13,0,2.25f,1f,38));
-        assertThrows("The operation rejects its input with IllegalArgumentException.class", IllegalArgumentException.class,()->HandLayoutMetrics.fan(13,630,2.25f,1f,0));
-        assertThrows("The operation rejects its input with IllegalArgumentException.class", IllegalArgumentException.class,()->new ro.whistlab.app.cards.CardFaceMetrics(-1));
+        assertThrows("The app rejects a negative card face", IllegalArgumentException.class,
+                () -> new ro.whistlab.app.cards.CardFaceMetrics(-1));
     }
 
     @Test public void newGameListsSixModesWithStableSelectionInBothLanguages() {
@@ -195,71 +153,6 @@ public final class GameTableLayoutComponentTest extends atf.gradle.audit.GradleA
         assertThrows("The operation rejects its input with IllegalArgumentException.class", IllegalArgumentException.class, () -> TableGeometry.arrange(353, 100, 4, 102, 70, 260, 148, 8));
         assertThrows("The operation rejects its input with IllegalArgumentException.class", IllegalArgumentException.class, () -> TableGeometry.arrange(200, 400, 4, 102, 70, 160, 148, 8));
         assertThrows("The operation rejects its input with IllegalArgumentException.class", IllegalArgumentException.class, () -> TableGeometry.arrange(353, 400, 7, 102, 70, 160, 148, 8));
-    }
-
-    @Test public void handIndicesReserveTheMeasuredGlyphBandAtEverySupportedWidth() {
-        var matrixChecks = new ExhaustiveMatrixChecks();
-        atf.gradle.audit.GradleInputs.fixture("Exhaustive matrix scope", "scenario", "handIndicesReserveTheMeasuredGlyphBandAtEverySupportedWidth", "expected pairs", 198);
-        for (int width : new int[]{280, 313, 353, 560}) {
-            for (int count = 2; count <= 17; count++) {
-                for (int measuredIndex : new int[]{19, 25, 31}) {
-                    int advance = HandLayoutMetrics.horizontalAdvanceDp(count, width, 1f, measuredIndex);
-
-                    matrixChecks.at(CapturedValue.text(new Object[]{"Fixture before first assertion", "advance", advance, "count", count, "measuredIndex", measuredIndex, "width", width}));
-                    matrixChecks.equal("advance >= measuredIndex must hold", true, advance >= measuredIndex);
-                }
-            }
-            matrixChecks.equal("Eight cards fit the normal viewport", false, HandLayoutMetrics.requiresHorizontalScroll(8, width, 1f));
-        }
-        matrixChecks.equal("HandLayoutMetrics.requiresHorizontalScroll(17, 280, 1.0F) must hold", true, HandLayoutMetrics.requiresHorizontalScroll(17, 280, 1f));
-        matrixChecks.equal("HandLayoutMetrics.horizontalAdvanceDp(13, 280, 1.5F, 31) >= 31 must hold", true, HandLayoutMetrics.horizontalAdvanceDp(13, 280, 1.5f, 31) >= 31);
-        assertEquals("The original matrix population remains complete", 198L, matrixChecks.checkedPairs());
-        matrixChecks.publish();
-    }
-
-    @Test public void oneCardHasNoArtificialNeighbourOffsetAndEmptyHandsAreSeparate() {
-
-        atf.gradle.audit.GradleInputs.fixture("Fixture before first assertion", "declared constant 1", 1, "declared constant 2", 353, "declared constant 3", 1f, "declared constant 4", 0, "declared constant 5", 18, "declared constant 6", 13, "declared constant 7", 280);
-        assertEquals("HandLayoutMetrics.contentWidthDp(1, 353, 1.0F) must equal HandLayoutMetrics.cardWidthDp(1, 353, 1.0F)", HandLayoutMetrics.cardWidthDp(1, 353, 1f), HandLayoutMetrics.contentWidthDp(1, 353, 1f));
-        assertFalse("HandLayoutMetrics.usesSingleRow(0) must remain false", HandLayoutMetrics.usesSingleRow(0));
-        assertFalse("HandLayoutMetrics.usesSingleRow(18) must remain false", HandLayoutMetrics.usesSingleRow(18));
-        assertThrows("The operation rejects its input with IllegalArgumentException.class", IllegalArgumentException.class, () -> HandLayoutMetrics.horizontalAdvanceDp(13, 280, 1f, 0));
-    }
-
-    @Test public void liftedCardKeepsItsClearanceAndRemainsBehindItsNeighbours() {
-
-        atf.gradle.audit.GradleInputs.fixture("Fixture before first assertion", "declared constant 1", 88, "declared constant 2", 1, "declared constant 3", 2, "declared constant 4", 1f, "declared constant 5", 1.5f, "declared constant 6", 2.25f, "declared constant 7", 2.625f, "declared constant 8", 2.75f, "declared constant 9", 3.5f);
-        assertEquals("HandLayoutMetrics.cardHeightDp() must equal 88", 88, HandLayoutMetrics.cardHeightDp());
-        assertTrue("HandLayoutMetrics.LIFT_CLEARANCE_DP >= HandLayoutMetrics.CARD_LIFT_DP + (int)Math.ceil(HandLayoutMetrics.CARD_HEIGHT_DP * (HandLayoutMetrics.CARD_LIFT_SCALE - 1) / 2) must hold", HandLayoutMetrics.LIFT_CLEARANCE_DP >= HandLayoutMetrics.CARD_LIFT_DP
-                + (int) Math.ceil(HandLayoutMetrics.CARD_HEIGHT_DP * (HandLayoutMetrics.CARD_LIFT_SCALE - 1) / 2));
-        assertTrue("HandLayoutMetrics.SELECTED_Z_DP < HandLayoutMetrics.NEIGHBOR_Z_DP must hold", HandLayoutMetrics.SELECTED_Z_DP < HandLayoutMetrics.NEIGHBOR_Z_DP);
-        for (float density : new float[]{1f, 1.5f, 2.25f, 2.625f, 2.75f, 3.5f}) {
-            int scaledFace = Math.round(88 * density);
-            int liftedExtra = (int) Math.ceil(scaledFace * (HandLayoutMetrics.CARD_LIFT_SCALE - 1) / 2);
-            assertTrue("Math.round(HandLayoutMetrics.LIFT_CLEARANCE_DP * density) >= Math.round(HandLayoutMetrics.CARD_LIFT_DP * density) + liftedExtra must hold", Math.round(HandLayoutMetrics.LIFT_CLEARANCE_DP * density)
-                    >= Math.round(HandLayoutMetrics.CARD_LIFT_DP * density) + liftedExtra);
-        }
-    }
-
-    @Test public void fractionalDensityMeasuresTheIndexOnceInPixelsWithoutClippingEitherEnd() {
-        int measured = HandLayoutMetrics.indexBandWidthPx(35.6f, 2);
-
-        atf.gradle.audit.GradleInputs.fixture("Fixture before first assertion", "measured", measured);
-        assertEquals("measured must equal 40", 40, measured);
-        var fan = HandLayoutMetrics.fan(13, 630, 2.25f, 1f, measured);
-        assertEquals("fan.cardWidth() must equal 142", 142, fan.cardWidth());
-        assertTrue("fan.advance() >= measured must hold", fan.advance() >= measured);
-        assertTrue("fan.first() >= 0 must hold", fan.first() >= 0);
-        assertTrue("The hand scrolls past the first viewport at the reference pitch", fan.width() > 630);
-        assertEquals("The last face reaches the end of the private scroll range", fan.width(), fan.left(12) + fan.cardWidth());
-    }
-
-    @Test public void invalidMeasuredGlyphsDoNotCreateAReadableBand() {
-        for (float width : new float[]{0, -1, Float.NaN, Float.POSITIVE_INFINITY})
-            {
-atf.gradle.audit.GradleInputs.fixture("Fixture before first assertion", "width", width);
-assertThrows("The operation rejects its input with IllegalArgumentException.class", IllegalArgumentException.class, () -> HandLayoutMetrics.indexBandWidthPx(width, 2)); }
-        assertThrows("The operation rejects its input with IllegalArgumentException.class", IllegalArgumentException.class, () -> HandLayoutMetrics.indexBandWidthPx(30, -1));
     }
 
     @Test public void denseBidsUseAvailableColumnsWithoutShrinkingTouchTargets() {

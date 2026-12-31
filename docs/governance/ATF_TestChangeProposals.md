@@ -4972,3 +4972,111 @@ testChanges:
       - atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ThirteenCardHandScroll.java
       - atf-test-android/src/test/java/atf/android/e2e/gameplay/presentation/ThirteenCardBiddingCheck.java
 ```
+
+## Dense hand test ownership and horizontal reachability
+
+```yaml
+testChanges:
+  - id: WHIST-DENSE-HAND-COVERAGE-EN-LOCAL
+    status: ACTIVE
+    base: f6400c3cc5dc584eea50c1093e75d2154962c6a4
+    expires: 2027-01-31
+    reason: Exercise private hand geometry in the Gradle unit task and keep horizontal reachability at the renderer or device owner.
+    proof: 'gradlew.bat --offline :app:testDebugDisplayComponents :card-table-core:test'
+    paths:
+      - atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ThirteenCardHandScroll.java
+      - atf-test-android/src/test/java/atf/android/e2e/gameplay/presentation/fan/FanSetupPhase.java
+      - atf-test-android/src/test/java/atf/android/e2e/gameplay/presentation/fan/ThirteenCardFanFlow.java
+      - atf-ui-browser/tests/hand-reachability.mjs
+      - atf-ui-browser/tests/responsive-game.mjs
+      - atf-ui-browser/tests/run-components.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - config/gradle-audit-collections.properties
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/table/GameTableLayoutComponentTest.java
+      - whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/hand/HandLayoutMetricsTest.java
+  - id: WHIST-DENSE-HAND-UNIT-MOVE-EN-LOCAL
+    status: ACTIVE
+    base: f6400c3cc5dc584eea50c1093e75d2154962c6a4
+    expires: 2027-01-31
+    allowDelete: true
+    reason: Replace the single audited hand geometry class with its equivalent raw JUnit class in the portable unit source set.
+    proof: 'gradlew.bat --offline -Pcardui.only=core :card-table-core:unitTest'
+    paths:
+      - whist-lab-app/card-table-core/src/test/java/ro/cardtable/ui/hand/HandGeometryComponentTest.java
+      - whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/hand/HandGeometryTest.java
+  - id: WHIST-DENSE-HAND-COVERAGE-EN-RANGE
+    status: ACTIVE
+    base: 8eea49489634c5278ea07ca447424f5b52db2215
+    expires: 2027-01-31
+    reason: Exercise private hand geometry in the Gradle unit task and keep horizontal reachability at the renderer or device owner.
+    proof: 'gradlew.bat --offline :app:testDebugDisplayComponents :card-table-core:test'
+    paths:
+      - atf-test-android/src/test/java/atf/android/e2e/gameplay/presentation/fan/FanSetupPhase.java
+      - atf-test-android/src/test/java/atf/android/e2e/gameplay/presentation/fan/ThirteenCardFanFlow.java
+      - atf-ui-browser/tests/hand-reachability.mjs
+      - atf-ui-browser/tests/responsive-game.mjs
+      - atf-ui-browser/tests/run-components.mjs
+      - config/gradle-audit-collections.properties
+  - id: WHIST-DENSE-HAND-UNIT-MOVE-EN-RANGE
+    status: ACTIVE
+    base: 8eea49489634c5278ea07ca447424f5b52db2215
+    expires: 2027-01-31
+    allowDelete: true
+    reason: Replace the single audited hand geometry class with its equivalent raw JUnit class in the portable unit source set.
+    proof: 'gradlew.bat --offline -Pcardui.only=core :card-table-core:unitTest'
+    paths:
+      - whist-lab-app/card-table-core/src/test/java/ro/cardtable/ui/hand/HandGeometryComponentTest.java
+      - whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/hand/HandGeometryTest.java
+  - id: WHIST-DENSE-HAND-COVERAGE-RO-LOCAL
+    status: ACTIVE
+    base: da7c0f9e0a115e660d2f77da79c4e6b03071d733
+    expires: 2027-01-31
+    reason: Exercise private hand geometry in the Gradle unit task and keep horizontal reachability at the renderer or device owner.
+    proof: 'gradlew.bat --offline :app:testDebugDisplayComponents :card-table-core:test'
+    paths:
+      - atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ThirteenCardHandScroll.java
+      - atf-test-android/src/test/java/atf/android/e2e/gameplay/presentation/fan/FanSetupPhase.java
+      - atf-test-android/src/test/java/atf/android/e2e/gameplay/presentation/fan/ThirteenCardFanFlow.java
+      - atf-ui-browser/tests/hand-reachability.mjs
+      - atf-ui-browser/tests/responsive-game.mjs
+      - atf-ui-browser/tests/run-components.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - config/gradle-audit-collections.properties
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/table/GameTableLayoutComponentTest.java
+      - whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/hand/HandLayoutMetricsTest.java
+  - id: WHIST-DENSE-HAND-UNIT-MOVE-RO-LOCAL
+    status: ACTIVE
+    base: da7c0f9e0a115e660d2f77da79c4e6b03071d733
+    expires: 2027-01-31
+    allowDelete: true
+    reason: Replace the single audited hand geometry class with its equivalent raw JUnit class in the portable unit source set.
+    proof: 'gradlew.bat --offline -Pcardui.only=core :card-table-core:unitTest'
+    paths:
+      - whist-lab-app/card-table-core/src/test/java/ro/cardtable/ui/hand/HandGeometryComponentTest.java
+      - whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/hand/HandGeometryTest.java
+  - id: WHIST-DENSE-HAND-COVERAGE-RO-RANGE
+    status: ACTIVE
+    base: 2d65b53c73eba1b75bea66aa32444fed21d4fb9e
+    expires: 2027-01-31
+    reason: Exercise private hand geometry in the Gradle unit task and keep horizontal reachability at the renderer or device owner.
+    proof: 'gradlew.bat --offline :app:testDebugDisplayComponents :card-table-core:test'
+    paths:
+      - atf-test-android/src/test/java/atf/android/e2e/gameplay/presentation/fan/FanSetupPhase.java
+      - atf-test-android/src/test/java/atf/android/e2e/gameplay/presentation/fan/ThirteenCardFanFlow.java
+      - atf-ui-browser/tests/hand-reachability.mjs
+      - atf-ui-browser/tests/responsive-game.mjs
+      - atf-ui-browser/tests/run-components.mjs
+      - config/gradle-audit-collections.properties
+  - id: WHIST-DENSE-HAND-UNIT-MOVE-RO-RANGE
+    status: ACTIVE
+    base: 2d65b53c73eba1b75bea66aa32444fed21d4fb9e
+    expires: 2027-01-31
+    allowDelete: true
+    reason: Replace the single audited hand geometry class with its equivalent raw JUnit class in the portable unit source set.
+    proof: 'gradlew.bat --offline -Pcardui.only=core :card-table-core:unitTest'
+    paths:
+      - whist-lab-app/card-table-core/src/test/java/ro/cardtable/ui/hand/HandGeometryComponentTest.java
+      - whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/hand/HandGeometryTest.java
+```

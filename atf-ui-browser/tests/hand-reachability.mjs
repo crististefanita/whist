@@ -1,4 +1,4 @@
-/** Evaluated inside the browser so viewport transforms and the actual hit target are used. */
+/** Tests programmatic access against the rendered card bounds and browser hit targets. */
 export function measureHandReachability() {
   const hand = document.querySelector('.hand');
   const cards = [...hand.querySelectorAll('.fan .card')];
@@ -26,4 +26,25 @@ export function measureHandReachability() {
   } finally {
     hand.scrollLeft = originalScroll;
   }
+}
+
+/** Snapshots scroll and presentation anchors before and after the browser handles pointer input. */
+export function measureHandScrollState() {
+  const stage = document.querySelector('#table');
+  const hand = stage.querySelector('.hand');
+  const cards = hand.querySelectorAll('.fan .card');
+  const bounds = hand.getBoundingClientRect();
+  const inside = card => {
+    const box = card.getBoundingClientRect();
+    return box.left >= bounds.left - 1 && box.right <= bounds.right + 1;
+  };
+  return {
+    offset: hand.scrollLeft,
+    range: hand.scrollWidth - hand.clientWidth,
+    first: inside(cards[0]),
+    last: inside(cards[cards.length - 1]),
+    frame: [...stage.querySelectorAll('.whist-header,.whist-trump,.board,.seat,.hand')]
+      .map(node => node.getBoundingClientRect().toJSON()),
+    otherScroll: [scrollX, scrollY, stage.scrollLeft, stage.scrollTop, hand.scrollTop]
+  };
 }

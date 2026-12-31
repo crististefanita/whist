@@ -37,12 +37,19 @@ public final class ThirteenCardHandScroll {
 
     public static void inspect(AdbClient adb, AndroidUiDriver ui, String initial, int expectedFaceHeight,
             String capturePrefix, Set<String> requiredCards, Checkpoint observer) throws Exception {
+        inspect(adb, ui, initial, expectedFaceHeight, 0, capturePrefix, requiredCards, observer);
+    }
+
+    public static void inspect(AdbClient adb, AndroidUiDriver ui, String initial, int expectedFaceHeight,
+            int expectedTerminalWidth, String capturePrefix, Set<String> requiredCards,
+            Checkpoint observer) throws Exception {
         var viewport = ui.boundsForDescription(initial, HAND);
         var board = ui.boundsForDescription(initial, "Playing surface");
         var seats = seatBounds(ui, initial);
         int[] display = AndroidUiDriver.displayDimensions(adb.run("shell", "wm", "size").output());
         Set<String> audited = new LinkedHashSet<>();
         Set<Integer> baselines = new LinkedHashSet<>();
+        boolean terminalFaceSeen = expectedTerminalWidth == 0;
         for (int page = 0; page <= LAST_VIEW; page++) {
             if (page > 0) scrollHand(adb, ui, viewport, page > 1);
             List<Path> capture = ui.capture(capturePrefix + "-" + (page + 1));
@@ -81,9 +88,19 @@ public final class ThirteenCardHandScroll {
                 double centerError = Math.abs(left + right - viewport.left() - viewport.right()) / 2.0;
                 checks.add(check("Fully visible hand is centered", "within one pixel", centerError, centerError <= 1));
             }
-            boolean complete = audited.size() == 13;
+            if (!terminalFaceSeen) {
+                terminalFaceSeen = ui.handCardFaceBounds(xml).stream()
+                        .anyMatch(face -> contains(viewport, face)
+                                && Math.abs(ScreenGeometry.height(face) - expectedFaceHeight) <= 1
+                                && Math.abs(ScreenGeometry.width(face) - expectedTerminalWidth) <= 1);
+            }
+            boolean complete = audited.size() == 13 && terminalFaceSeen;
             if (complete || page == LAST_VIEW) {
                 checks.add(check("All thirteen card indices are reachable", 13, audited.size()));
+                if (expectedTerminalWidth > 0) {
+                    checks.add(check("The final face is fully visible", expectedTerminalWidth + " px",
+                            terminalFaceSeen));
+                }
             }
             if (!requiredCards.isEmpty() && (complete || page == LAST_VIEW)) {
                 checks.add(check("Required card indices are reachable", requiredCards,
