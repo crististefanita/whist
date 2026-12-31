@@ -4567,7 +4567,7 @@ testChanges:
 
 ```yaml
 testChanges:
-  - id: WHIST-RELEASE-SOURCE-GOVERNANCE-REMOVE-EN
+  - id: WHIST-RELEASE-SOURCE-GOVERNANCE-REMOVE-EN-CANDIDATE
     status: ACTIVE
     base: 9644a024aca5ce134e20d85dfe8ecf88a4ba85f4
     expires: 2027-01-31
@@ -4576,11 +4576,33 @@ testChanges:
     proof: 'mvn -o -pl atf-tests -am -Dtest=AtfSourceQualityGovernanceTest,GameReportPresentationUnitTest,AtfCollectionOwnershipComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
       - atf-tests/src/test/java/atf/tests/learning/LearningRunReportTest.java
-  - id: WHIST-RELEASE-SOURCE-GOVERNANCE-OWNER-EN
+  - id: WHIST-RELEASE-SOURCE-GOVERNANCE-OWNER-EN-CANDIDATE
     status: ACTIVE
     base: 9644a024aca5ce134e20d85dfe8ecf88a4ba85f4
     expires: 2027-01-31
-    reason: Verifică sursele de învățare și Reporting, inclusiv cititorii Java ai publicării Browser.
+    reason: Restabilește delimitarea pachetului de învățare și spațierea surselor de test. Verifică cititorii publicării Browser și reutilizarea probelor independente.
+    proof: 'mvn -o -pl atf-tests -am -Dtest=AtfSourceQualityGovernanceTest,GameReportPresentationUnitTest,AtfCollectionOwnershipComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/learning/publication/LearningRunReportTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java
+      - atf-tests/tools/atf-component-dependencies.test.mjs
+      - atf-tests/tools/atf-component-ownership.test.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+  - id: WHIST-RELEASE-SOURCE-GOVERNANCE-REMOVE-EN-PUBLISHED
+    status: ACTIVE
+    base: b7ad52806609372d5af50134328a40768348d778
+    expires: 2027-01-31
+    reason: Mută integrarea opțională a raportului în pachetul de publicare și îi păstrează activarea explicită.
+    allowDelete: true
+    proof: 'mvn -o -pl atf-tests -am -Dtest=AtfSourceQualityGovernanceTest,GameReportPresentationUnitTest,AtfCollectionOwnershipComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/learning/LearningRunReportTest.java
+  - id: WHIST-RELEASE-SOURCE-GOVERNANCE-OWNER-EN-PUBLISHED
+    status: ACTIVE
+    base: b7ad52806609372d5af50134328a40768348d778
+    expires: 2027-01-31
+    reason: Restabilește delimitarea pachetului de învățare și spațierea surselor de test. Verifică cititorii publicării Browser și reutilizarea probelor independente.
     proof: 'mvn -o -pl atf-tests -am -Dtest=AtfSourceQualityGovernanceTest,GameReportPresentationUnitTest,AtfCollectionOwnershipComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
       - atf-tests/src/test/java/atf/tests/learning/publication/LearningRunReportTest.java
@@ -4591,7 +4613,7 @@ testChanges:
       - config/atf-component-reader-seals.json
   - id: WHIST-RELEASE-SOURCE-GOVERNANCE-REMOVE-RO
     status: ACTIVE
-    base: 08bdbc58595657fc3f7d655375883b075a69489a
+    base: 6bbb1360d7b0a8d8adf7802f2f624e6bb4b2d9ce
     expires: 2027-01-31
     reason: Mută integrarea opțională a raportului în pachetul de publicare și îi păstrează activarea explicită.
     allowDelete: true
@@ -4600,53 +4622,9 @@ testChanges:
       - atf-tests/src/test/java/atf/tests/learning/LearningRunReportTest.java
   - id: WHIST-RELEASE-SOURCE-GOVERNANCE-OWNER-RO
     status: ACTIVE
-    base: 08bdbc58595657fc3f7d655375883b075a69489a
-    expires: 2027-01-31
-    reason: Verifică sursele de învățare și Reporting, inclusiv cititorii Java ai publicării Browser.
-    proof: 'mvn -o -pl atf-tests -am -Dtest=AtfSourceQualityGovernanceTest,GameReportPresentationUnitTest,AtfCollectionOwnershipComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
-    paths:
-      - atf-tests/src/test/java/atf/tests/learning/publication/LearningRunReportTest.java
-      - atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java
-      - atf-tests/tools/atf-component-dependencies.test.mjs
-      - atf-tests/tools/atf-component-ownership.test.mjs
-      - config/atf-component-dependencies.json
-      - config/atf-component-reader-seals.json
-  - id: WHIST-RELEASE-SOURCE-GOVERNANCE-REMOVE-PUBLISH-EN
-    status: ACTIVE
-    base: b7ad52806609372d5af50134328a40768348d778
-    expires: 2027-01-31
-    reason: Mută integrarea opțională a raportului în pachetul de publicare și îi păstrează activarea explicită.
-    allowDelete: true
-    proof: 'mvn -o -pl atf-tests -am -Dtest=AtfSourceQualityGovernanceTest,GameReportPresentationUnitTest,AtfCollectionOwnershipComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
-    paths:
-      - atf-tests/src/test/java/atf/tests/learning/LearningRunReportTest.java
-  - id: WHIST-RELEASE-SOURCE-GOVERNANCE-OWNER-PUBLISH-EN
-    status: ACTIVE
-    base: b7ad52806609372d5af50134328a40768348d778
-    expires: 2027-01-31
-    reason: Verifică sursele de învățare și Reporting, inclusiv cititorii Java ai publicării Browser.
-    proof: 'mvn -o -pl atf-tests -am -Dtest=AtfSourceQualityGovernanceTest,GameReportPresentationUnitTest,AtfCollectionOwnershipComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
-    paths:
-      - atf-tests/src/test/java/atf/tests/learning/publication/LearningRunReportTest.java
-      - atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java
-      - atf-tests/tools/atf-component-dependencies.test.mjs
-      - atf-tests/tools/atf-component-ownership.test.mjs
-      - config/atf-component-dependencies.json
-      - config/atf-component-reader-seals.json
-  - id: WHIST-RELEASE-SOURCE-GOVERNANCE-REMOVE-PUBLISH-RO
-    status: ACTIVE
     base: 6bbb1360d7b0a8d8adf7802f2f624e6bb4b2d9ce
     expires: 2027-01-31
-    reason: Mută integrarea opțională a raportului în pachetul de publicare și îi păstrează activarea explicită.
-    allowDelete: true
-    proof: 'mvn -o -pl atf-tests -am -Dtest=AtfSourceQualityGovernanceTest,GameReportPresentationUnitTest,AtfCollectionOwnershipComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
-    paths:
-      - atf-tests/src/test/java/atf/tests/learning/LearningRunReportTest.java
-  - id: WHIST-RELEASE-SOURCE-GOVERNANCE-OWNER-PUBLISH-RO
-    status: ACTIVE
-    base: 6bbb1360d7b0a8d8adf7802f2f624e6bb4b2d9ce
-    expires: 2027-01-31
-    reason: Verifică sursele de învățare și Reporting, inclusiv cititorii Java ai publicării Browser.
+    reason: Restabilește delimitarea pachetului de învățare și spațierea surselor de test. Verifică cititorii publicării Browser și reutilizarea probelor independente.
     proof: 'mvn -o -pl atf-tests -am -Dtest=AtfSourceQualityGovernanceTest,GameReportPresentationUnitTest,AtfCollectionOwnershipComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
       - atf-tests/src/test/java/atf/tests/learning/publication/LearningRunReportTest.java
@@ -4655,20 +4633,26 @@ testChanges:
       - atf-tests/tools/atf-component-ownership.test.mjs
       - config/atf-component-dependencies.json
       - config/atf-component-reader-seals.json
-  - id: WHIST-0361-RELEASE-VERSION-PUBLISH-EN
+```
+
+## Identitatea release-ului Android 0.36.1
+
+```yaml
+testChanges:
+  - id: WHIST-0361-RELEASE-VERSION-EN
     status: ACTIVE
     base: b7ad52806609372d5af50134328a40768348d778
     expires: 2027-01-31
-    reason: Fixează versiunea 0.36.1 și codul Android 93 pentru APK-ul semnat.
-    proof: 'mvn -o -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary -Dsurefire.failIfNoSpecifiedTests=false test'
+    reason: Leagă versiunea 0.36.1 și codul Android 93 de candidatul de mentenanță semnat.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ReleaseMetadataComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
       - whist-lab-app/app/build.gradle
-  - id: WHIST-0361-RELEASE-VERSION-PUBLISH-RO
+  - id: WHIST-0361-RELEASE-VERSION-RO
     status: ACTIVE
     base: 6bbb1360d7b0a8d8adf7802f2f624e6bb4b2d9ce
     expires: 2027-01-31
-    reason: Fixează versiunea 0.36.1 și codul Android 93 pentru APK-ul semnat.
-    proof: 'mvn -o -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary -Dsurefire.failIfNoSpecifiedTests=false test'
+    reason: Leagă versiunea 0.36.1 și codul Android 93 de candidatul de mentenanță semnat.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ReleaseMetadataComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
       - whist-lab-app/app/build.gradle
 ```
