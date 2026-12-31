@@ -1,6 +1,7 @@
 package atf.tests.learning;
 
 import atf.testkit.AtfUnitTest;
+import atf.tests.governance.support.GovernanceProject;
 import com.fasterxml.jackson.core.JsonParseException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.exc.MismatchedInputException;
@@ -30,6 +31,33 @@ public class EvidenceSelectionPolicyUnitTest {
             passingExamplesPerFamily: 2
             optionalContextBudgetCharacters: 90
             """;
+
+    @Test void selectorCostProfilePinsTheDeclaredWorkloadAndChildLimits() throws IOException {
+        var file = GovernanceProject.locateProjectRoot().resolve("config/report-selection-profile.json");
+        var declared = JSON.readTree(file.toFile());
+        var expected = JSON.readTree("""
+                {
+                    "kind": "WHIST_SELECTION_COST_QUALIFICATION",
+                    "childHeapMiB": 128,
+                    "childActiveProcessors": 2,
+                    "timeoutSeconds": 45,
+                    "populations": [64, 512, 2048],
+                    "compositions": ["mixed", "mostly-failed"],
+                    "checkpointContextCharacters": 256
+                }
+                """);
+        for (var field : expected.properties()) {
+            assertEquals(field.getValue(), declared.path(field.getKey()), field.getKey());
+        }
+    }
+
+    @Test void duplicateInvocationAtDifferentSourcePathsCannotInflatePopulation() throws Exception {
+        var original = input("duplicate", "PASS", "expert");
+        var copy = new LearningRunReport.Input(Path.of("separate-copy.json"), original.receipt(), original.sha256());
+        var full = policy(EvidencePolicy.DetailLevel.FULL, 2, 3, 40, 100);
+        var refusal = assertThrows(IllegalArgumentException.class, () -> EvidenceSelection.choose(List.of(original, copy), full));
+        assertEquals("Repeated population invocation", refusal.getMessage());
+    }
 
     @Test void autoThresholdsAreInclusiveAtMinusExactAndPlusOne() throws Exception {
         var all = List.of(input("a", "PASS", "expert"), input("b", "PASS", "expert"), input("c", "PASS", "expert"));

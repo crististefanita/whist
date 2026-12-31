@@ -11,7 +11,9 @@ import atf.tests.reporting.acceptance.heap.ReportHeapProfileUnitTest;
 import atf.tests.reporting.autonomy.DetachedReviewUnitTest;
 import atf.tests.reporting.autonomy.StandaloneReportReferencesUnitTest;
 import atf.tests.reporting.text.ReportTextValueMatcherTest;
+import java.util.List;
 import java.util.Map;
+import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 import org.junit.platform.engine.discovery.DiscoverySelectors;
@@ -43,7 +45,7 @@ class GameEvidenceBodiesContractTest {
                 entry(GameEvidenceBodiesUnitTest.class, 8L),
                 entry(ReportTextValueMatcherTest.class, 3L),
                 entry(GameReportTextAuditContractTest.class, 3L),
-                entry(EvidenceSelectionPolicyUnitTest.class, 13L),
+                entry(EvidenceSelectionPolicyUnitTest.class, 15L),
                 entry(GameReportPresentationUnitTest.class, 9L),
                 entry(DetachedReviewUnitTest.class, 1L),
                 entry(StandaloneReportReferencesUnitTest.class, 6L),
@@ -87,7 +89,12 @@ class GameEvidenceBodiesContractTest {
         }
         var expectedCounts = unitPopulation.entrySet().stream().collect(
                 toMap(row -> row.getKey().getName(), Map.Entry::getValue));
-        assertEquals(expectedCounts, counts, "Discover every report unit case");
+        var discrepancies = Stream.concat(expectedCounts.keySet().stream(), counts.keySet().stream()).distinct().sorted()
+                .filter(owner -> !expectedCounts.getOrDefault(owner, 0L).equals(counts.getOrDefault(owner, 0L)))
+                .map(owner -> "%s: expected %d, discovered %d".formatted(owner,
+                        expectedCounts.getOrDefault(owner, 0L), counts.getOrDefault(owner, 0L)))
+                .toList();
+        assertEquals(List.of(), discrepancies, "Discover every report unit case under its declared owner");
 
         long discovered = identities.size();
         assertEquals(discovered, summary.getTestsFoundCount(), "Execute the discovered report unit population");
