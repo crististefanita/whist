@@ -14,6 +14,9 @@ final class CardLabelText {
 
     static String normalize(String text) {
         String compact = text.replace("\n", "").replace(" ", "");
+        if (compact.endsWith("\uFE0E") || compact.endsWith("\uFE0F")) {
+            compact = compact.substring(0, compact.length() - 1);
+        }
         return isPlayingCard(compact) ? compact : text;
     }
 

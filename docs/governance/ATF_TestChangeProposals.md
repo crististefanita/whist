@@ -5080,3 +5080,57 @@ testChanges:
       - whist-lab-app/card-table-core/src/test/java/ro/cardtable/ui/hand/HandGeometryComponentTest.java
       - whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/hand/HandGeometryTest.java
 ```
+
+## Measured table regions and native card labels
+
+```yaml
+testChanges:
+  - id: WHIST-THIRTEEN-CARD-WITNESS-EN-LOCAL
+    status: ACTIVE
+    base: 4ca38a63d543b68917bf63f6f0e7fad5e31cd8f9
+    expires: 2027-01-31
+    reason: Verify measured table geometry in portable units and recognize exact card identities from native captures.
+    proof: 'gradlew.bat --offline :app:testDebugDisplayComponents :card-table-core:unitTest'
+    paths:
+      - atf-test-android/src/test/java/atf/android/e2e/driver/hierarchy/CardLabelText.java
+      - atf-test-android/src/test/java/atf/android/e2e/driver/hierarchy/HierarchyContractComponentTest.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - config/gradle-audit-collections.properties
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/table/GameTableLayoutComponentTest.java
+      - whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/table/TableGeometryTest.java
+  - id: WHIST-THIRTEEN-CARD-WITNESS-EN-RANGE
+    status: ACTIVE
+    base: 8eea49489634c5278ea07ca447424f5b52db2215
+    expires: 2027-01-31
+    reason: Verify measured table geometry in portable units and recognize exact card identities from native captures.
+    proof: 'gradlew.bat --offline :app:testDebugDisplayComponents :card-table-core:unitTest'
+    paths:
+      - atf-test-android/src/test/java/atf/android/e2e/driver/hierarchy/CardLabelText.java
+      - atf-test-android/src/test/java/atf/android/e2e/driver/hierarchy/HierarchyContractComponentTest.java
+      - whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/table/TableGeometryTest.java
+  - id: WHIST-THIRTEEN-CARD-WITNESS-RO-LOCAL
+    status: ACTIVE
+    base: 3ef2018091a4046f994a3ed4c9c61c1947559826
+    expires: 2027-01-31
+    reason: Verify measured table geometry in portable units and recognize exact card identities from native captures.
+    proof: 'gradlew.bat --offline :app:testDebugDisplayComponents :card-table-core:unitTest'
+    paths:
+      - atf-test-android/src/test/java/atf/android/e2e/driver/hierarchy/CardLabelText.java
+      - atf-test-android/src/test/java/atf/android/e2e/driver/hierarchy/HierarchyContractComponentTest.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - config/gradle-audit-collections.properties
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/table/GameTableLayoutComponentTest.java
+      - whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/table/TableGeometryTest.java
+  - id: WHIST-THIRTEEN-CARD-WITNESS-RO-RANGE
+    status: ACTIVE
+    base: 2d65b53c73eba1b75bea66aa32444fed21d4fb9e
+    expires: 2027-01-31
+    reason: Verify measured table geometry in portable units and recognize exact card identities from native captures.
+    proof: 'gradlew.bat --offline :app:testDebugDisplayComponents :card-table-core:unitTest'
+    paths:
+      - atf-test-android/src/test/java/atf/android/e2e/driver/hierarchy/CardLabelText.java
+      - atf-test-android/src/test/java/atf/android/e2e/driver/hierarchy/HierarchyContractComponentTest.java
+      - whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/table/TableGeometryTest.java
+```
