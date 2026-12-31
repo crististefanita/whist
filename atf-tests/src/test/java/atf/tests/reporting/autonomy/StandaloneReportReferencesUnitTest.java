@@ -2,6 +2,8 @@ package atf.tests.reporting.autonomy;
 
 import atf.testkit.AtfUnitTest;
 import java.io.IOException;
+import java.nio.file.Path;
+import java.util.Arrays;
 import java.util.List;
 import org.jsoup.Jsoup;
 import org.junit.jupiter.api.Test;
@@ -35,6 +37,14 @@ public class StandaloneReportReferencesUnitTest {
 
     @Test void frameContentCannotIntroduceAnIndirectResource() {
         assertRefusal("<iframe srcdoc='remote content'></iframe>", "REPORT_INDIRECT_RESOURCE");
+    }
+
+    @Test void untrustedSealIsRejectedBeforeLookingForDetachedBytes() {
+        Path directory = Path.of(".");
+        for (String seal : Arrays.asList(null, "", "a".repeat(63), "g".repeat(64), "A".repeat(64))) {
+            var refusal = assertThrows(IOException.class, () -> StandaloneReportContract.verify(directory, seal));
+            assertEquals("REPORT_ORIGINAL_SEAL_REQUIRED", refusal.getMessage());
+        }
     }
 
     @Test void sealedBytesRejectChangedValuesOwnersAndFreshExternalLinks() throws IOException {

@@ -22,29 +22,28 @@ class StandaloneReportContractComponentTest {
 
     @Test void detachedBytesRemainAuditableWithoutTheirFormerDirectory(ComponentInputs inputs) throws Exception {
         Path original = Files.writeString(root.resolve("source.html"), SOURCE);
-        String sha = hash(original); Path detached = Files.copy(original, Files.createDirectory(root.resolve("alone")).resolve("report.html"));
+        String sha = hash(original);
+        Path directory = Files.createDirectory(root.resolve("alone"));
+        Path detached = Files.copy(original, directory.resolve("report.html"));
         Files.delete(original);
-        inputs.add("Preconditions", "One HTML copied alone; original removed; no network or auxiliary inputs in the handoff verifier.");
+        inputs.add("Preconditions", "The original report was removed after copying its sealed HTML into a separate directory.");
+
         var result = StandaloneReportContract.verify(detached, sha);
-        assertEquals(sha, result.sha256(), "The accepted detached report retains its qualified source hash");
+        assertEquals(sha, result.sha256(), "The detached report retains its original seal");
         assertTrue(Files.readString(detached).contains("actual: 42; FINAL_♠"), "The original last value is retained");
-        assertEquals(0, result.inlineReferences(), "A text-only component has no invented screenshots");
+        assertEquals(0, result.inlineReferences(), "Expected inline references for the detached text fixture");
 
-        Files.writeString(detached, SOURCE.replace("actual: 42", "actual: 41"));
-        assertEquals("REPORT_BYTES_CHANGED",
-                assertThrows(IOException.class, () -> StandaloneReportContract.verify(detached, sha)).getMessage());
-        assertEquals("REPORT_ORIGINAL_SEAL_REQUIRED",
-                assertThrows(IOException.class, () -> StandaloneReportContract.verify(detached, null)).getMessage());
-
-        Files.writeString(detached, SOURCE.replace("</body>", "<a href='details.xml'>Original input</a></body>"));
-        String freshSeal = hash(detached);
+        Path linked = Files.writeString(directory.resolve("linked-report.html"),
+                SOURCE.replace("</body>", "<a href='details.xml'>Original input</a></body>"));
+        String freshSeal = hash(linked);
+        inputs.add("Refused linked report SHA-256", freshSeal);
         assertEquals("REPORT_EXTERNAL_EVIDENCE_LINK: details.xml",
-                assertThrows(IOException.class, () -> StandaloneReportContract.verify(detached, freshSeal)).getMessage(),
-                "Matching the current bytes cannot authorize external evidence");
+                assertThrows(IOException.class, () -> StandaloneReportContract.verify(linked, freshSeal)).getMessage(),
+                "The linked report is refused with its own matching seal");
 
-        Files.delete(detached);
+        Path missing = directory.resolve("missing.html");
         assertEquals("REPORT_DETACHED_FILE_REQUIRED",
-                assertThrows(IOException.class, () -> StandaloneReportContract.verify(detached, sha)).getMessage());
+                assertThrows(IOException.class, () -> StandaloneReportContract.verify(missing, sha)).getMessage());
     }
 
     private static String hash(Path file) throws Exception {
