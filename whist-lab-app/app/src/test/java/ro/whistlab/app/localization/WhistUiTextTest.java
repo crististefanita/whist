@@ -87,9 +87,10 @@ public final class WhistUiTextTest extends atf.gradle.audit.GradleAuditedTest {
 
     @Test public void cardFanStaysSingleRowAndScrollsOnlyWhenItsVisibleAdvanceCannotFit() {
 
-        atf.gradle.audit.GradleInputs.fixture("Fixture before first assertion", "declared constant 1", 8, "declared constant 2", 13, "declared constant 3", 353, "declared constant 4", 1f, "declared constant 5", 17, "declared constant 6", 1.5f, "declared constant 7", 116, "declared constant 8", 760);
+        atf.gradle.audit.GradleInputs.fixture("Fixture before first assertion", "declared constant 1", 8, "declared constant 2", 13, "declared constant 3", 353, "declared constant 4", 1f, "declared constant 5", 17, "declared constant 6", 1.5f, "declared constant 7", 116, "declared constant 8", 760, "declared constant 9", 10);
         assertTrue("HandLayoutMetrics.usesSingleRow(8) must hold", HandLayoutMetrics.usesSingleRow(8));
-        assertFalse("HandLayoutMetrics.requiresHorizontalScroll(13, 353, 1.0F) must remain false", HandLayoutMetrics.requiresHorizontalScroll(13, 353, 1f));
+        assertFalse("The eight-card reference fits the normal viewport", HandLayoutMetrics.requiresHorizontalScroll(8, 353, 1f));
+        assertTrue("The same pitch puts ten cards in the private scroll region", HandLayoutMetrics.requiresHorizontalScroll(10, 353, 1f));
         assertTrue("HandLayoutMetrics.requiresHorizontalScroll(17, 353, 1.0F) must hold", HandLayoutMetrics.requiresHorizontalScroll(17, 353, 1f));
         assertTrue("HandLayoutMetrics.requiresHorizontalScroll(13, 353, 1.5F) must hold", HandLayoutMetrics.requiresHorizontalScroll(13, 353, 1.5f));
         assertEquals("HandLayoutMetrics.reservedHandHeightDp() must equal 116", 116, HandLayoutMetrics.reservedHandHeightDp());

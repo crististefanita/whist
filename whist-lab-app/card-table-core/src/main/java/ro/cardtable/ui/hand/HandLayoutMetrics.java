@@ -12,7 +12,7 @@ public final class HandLayoutMetrics {
     public static final int NEIGHBOR_Z_DP = 1;
     public static final int SELECTED_Z_DP = -1;
     public static final float CARD_LIFT_SCALE = 1.12f;
-    private static final int MAX_PLAYABLE_HAND_SIZE = 13;
+    static final int MAX_FITTED_CARD_COUNT = 8;
     public static final int DENSE_HAND_MIN_ADVANCE_DP = 18;
     private static final int MIN_CARD_COUNT = 1;
     private static final int MAX_CARD_COUNT = 17;
@@ -57,10 +57,8 @@ public final class HandLayoutMetrics {
         if (measuredIndexWidthDp < 1) throw new IllegalArgumentException("Card index must have a measured width");
         int cardWidth = cardWidthDp(cardCount, availableWidthDp, fontScale);
         if (cardCount == 1) return cardWidth;
-        int fitAdvance = (availableWidthDp - cardWidth) / (cardCount - 1);
-        int minimumAdvance = cardCount <= MAX_PLAYABLE_HAND_SIZE
-                ? Math.round(DENSE_HAND_MIN_ADVANCE_DP * Math.min(fontScale, 1.5f))
-                : minVisibleAdvanceDp(fontScale);
+        int fitAdvance = (availableWidthDp - cardWidth) / fittedGapCount(cardCount);
+        int minimumAdvance = Math.round(denseMinimumAdvance(fontScale));
         return Math.max(measuredIndexWidthDp, Math.max(minimumAdvance, Math.min(fitAdvance, Math.round(cardWidth * 0.72f))));
     }
 
@@ -76,9 +74,8 @@ public final class HandLayoutMetrics {
         int indexDp = (int) Math.ceil(indexWidthPx / density);
         int advance = Math.round(horizontalAdvanceDp(count, widthDp, fontScale, indexDp) * density);
         if (count > 1) {
-            int minimum = Math.max(indexWidthPx, (int) Math.floor((count > MAX_PLAYABLE_HAND_SIZE
-                    ? minVisibleAdvanceDp(fontScale) : DENSE_HAND_MIN_ADVANCE_DP * Math.min(fontScale, 1.5f)) * density));
-            advance = Math.max(minimum, Math.min(advance, (viewportPx - card) / (count - 1)));
+            int minimum = Math.max(indexWidthPx, (int) Math.floor(denseMinimumAdvance(fontScale) * density));
+            advance = Math.max(minimum, Math.min(advance, (viewportPx - card) / fittedGapCount(count)));
         }
         int content = card + (count - 1) * advance;
         int width = Math.max(content, viewportPx);
@@ -119,6 +116,14 @@ public final class HandLayoutMetrics {
 
     public static int maxViewportWidthDp() {
         return 760;
+    }
+
+    private static int fittedGapCount(int cardCount) {
+        return Math.min(cardCount, MAX_FITTED_CARD_COUNT) - 1;
+    }
+
+    private static float denseMinimumAdvance(float fontScale) {
+        return DENSE_HAND_MIN_ADVANCE_DP * Math.min(fontScale, 1.5f);
     }
 
     private static void requireHand(int cardCount, int availableWidthDp, float fontScale) {
