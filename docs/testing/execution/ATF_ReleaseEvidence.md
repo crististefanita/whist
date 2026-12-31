@@ -86,6 +86,8 @@ Configure machine-specific paths per workstation and keep generated files outsid
 | Product path or unclassified shared entry | Select all the flow samples provided by the selector and check the component perimeter. |
 | Android version increment | E2E exemption applies only if replacing exactly `versionName` and `versionCode` reproduces the published build-file hash. Check component evidence against its own inputs separately. Maintenance increments `y`; behavior or structural changes increment `x` and reset `y` to zero. Major `1` requires an explicit policy change. |
 
+Browser unit sources stay in component qualification. An addition to `.gitattributes` qualifies as report storage maintenance only when removing the exact managed binary report rules reproduces the published SHA-256.
+
 In the `schemaVersion: 2` qualification plan, keep `releaseVersion`, `scope`, `componentGroups` and `userFlowChanged` from the selection.
 
 - Complete `channel`, `declaredPlatforms`, `changeRisk` and `e2e`. The plan may require further evidence.
