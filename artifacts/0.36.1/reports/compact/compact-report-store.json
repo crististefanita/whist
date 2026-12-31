@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "kind": "ATF_PUBLISHED_COMPACT_REPORT_STORE",
-  "manifestSha256": "38b5e890d4e972e1771a04ccd57beda804c5dfaf4c13bf30b73e0d170fbfc4d7",
+  "manifestSha256": "45362e8bcbf259c31aa588ad496fe94cdf5da6f759383ff5a645a03dcfddc664",
   "pooledBytes": 19128185,
   "poolSha256": "28ebeb5560fda3c12822f8d48797edd1ca96d8a6e4b38debe4eafc6b33f8d4cf",
   "bodies": [
