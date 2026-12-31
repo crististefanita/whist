@@ -4656,3 +4656,53 @@ testChanges:
     paths:
       - whist-lab-app/app/build.gradle
 ```
+
+## Native result inventory at unit level
+
+```yaml
+testChanges:
+  - id: WHIST-NATIVE-RESULT-INVENTORY-REMOVE-EN
+    status: ACTIVE
+    base: a95cb4d9e7dd57a6d2ede597ce4158f65066e250
+    expires: 2027-01-31
+    reason: Move the synthetic Surefire file inventory and refusal assertions to the existing native results unit class.
+    allowDelete: true
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfUnitSuite,AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/acceptance/NativeModuleResultsComponentTest.java
+  - id: WHIST-NATIVE-RESULT-INVENTORY-OWNER-EN
+    status: ACTIVE
+    base: a95cb4d9e7dd57a6d2ede597ce4158f65066e250
+    expires: 2027-01-31
+    reason: Discover the moved case under the unit owner and keep only publication boundaries in reporting component Extent.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfUnitSuite,AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/acceptance/NativeModuleResultsUnitTest.java
+      - atf-tests/src/test/java/atf/tests/suites/components/AtfReportingComponentSuite.java
+      - config/atf-component-collections.json
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+  - id: WHIST-NATIVE-RESULT-INVENTORY-REMOVE-RO
+    status: ACTIVE
+    base: 3fe10c0acf1fd0bd588eea1409f2a822ed155329
+    expires: 2027-01-31
+    reason: Move the synthetic Surefire file inventory and refusal assertions to the existing native results unit class.
+    allowDelete: true
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfUnitSuite,AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/acceptance/NativeModuleResultsComponentTest.java
+  - id: WHIST-NATIVE-RESULT-INVENTORY-OWNER-RO
+    status: ACTIVE
+    base: 3fe10c0acf1fd0bd588eea1409f2a822ed155329
+    expires: 2027-01-31
+    reason: Discover the moved case under the unit owner and keep only publication boundaries in reporting component Extent.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfUnitSuite,AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/acceptance/NativeModuleResultsUnitTest.java
+      - atf-tests/src/test/java/atf/tests/suites/components/AtfReportingComponentSuite.java
+      - config/atf-component-collections.json
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+```
