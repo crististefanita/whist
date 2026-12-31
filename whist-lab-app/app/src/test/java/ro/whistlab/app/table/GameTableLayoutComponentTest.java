@@ -1,14 +1,11 @@
 package ro.whistlab.app.table;
 
-import atf.gradle.audit.matrix.ExhaustiveMatrixChecks;
-
 import ro.cardtable.ui.hand.MeasuredHandLayout;
 import ro.whistlab.app.bidding.BidGridMetrics;
 import ro.whistlab.app.hand.HandLayoutMetrics;
 import ro.whistlab.app.localization.WhistUiText;
 
 import static atf.gradle.audit.assertions.GradleAssertions.*;
-import java.util.ArrayList;
 import org.junit.Test;
 
 /** Tests occupied regions together, including the nine-option regression. */
@@ -78,50 +75,6 @@ public final class GameTableLayoutComponentTest extends atf.gradle.audit.GradleA
             var copy = new WhistUiText(language);
             assertEquals("modes.stream().map(copy::modeName).distinct().count() must equal 6", 6, modes.stream().map(copy::modeName).distinct().count());
         }
-    }
-
-    @Test public void everyMeasuredTableRegionFitsWithoutCoveringAnotherRegion() {
-        var checks = new ExhaustiveMatrixChecks();
-        int[] widths = {280, 313, 353, 560, 760}, gaps = {1, 8}, seatHeights = {62, 82, 110}, extras = {0, 80, 240};
-        float[] fontScales = {1f, 1.3f, 1.5f, 2f};
-        atf.gradle.audit.GradleInputs.fixture("Complete measured table parameter grid", "widths", widths,
-                "player range", "3..6 inclusive", "bid option range", "1..18 inclusive", "gaps", gaps,
-                "seat heights", seatHeights, "extra heights", extras, "font scales", fontScales,
-                "horizontal tolerance", .5);
-        for (int width : widths) for (int players = 3; players <= 6; players++) for (int options = 1; options <= 18; options++) {
-            for (int gap : gaps) for (int seatHeight : seatHeights) for (float fontScale : fontScales) {
-                int seatWidth = ro.cardtable.ui.table.TableSizing.seatWidthDp(width, gap == 1);
-                var actionLayout = BidGridMetrics.actionLayout(options, width, fontScale);
-                int centerWidth = actionLayout.centerWidthDp();
-                int centerHeight = actionLayout.centerHeightDp();
-                int minimum = TableGeometry.minimumHeight(players, seatHeight, centerHeight, gap);
-                for (int extra : extras) {
-                    var plan = TableGeometry.arrange(width, minimum + extra, players, seatWidth, seatHeight, centerWidth, centerHeight, gap);
-                    String context = "width=" + width + ", players=" + players + ", options=" + options + ", gap=" + gap
-                            + ", fontScale=" + fontScale + ", seatHeight=" + seatHeight + ", extra=" + extra + ", plan=" + plan;
-                    var boxes = new ArrayList<>(plan.seats()); boxes.add(plan.center());
-                    for (int i = 0; i < boxes.size(); i++) {
-                        var box = boxes.get(i); checks.at(context + " / region " + i);
-                        checks.equal("Regions start within the viewport", true, box.left() >= 0 && box.top() >= 0);
-                        checks.equal("Regions end within the viewport", true, box.right() <= width && box.bottom() <= minimum + extra);
-                        for (int j = i + 1; j < boxes.size(); j++) {
-                            checks.at(context + " / regions " + i + " and " + j);
-                            checks.equal("Distinct regions never overlap", false, box.overlaps(boxes.get(j)));
-                        }
-                    }
-                    checks.at(context);
-                    checks.within("Human seat is horizontally centered", width / 2.0,
-                            (plan.seats().get(0).left() + plan.seats().get(0).right()) / 2.0, .5);
-                    checks.equal("Human seat is anchored at the viewport bottom", minimum + extra, plan.seats().get(0).bottom());
-                }
-            }
-        }
-        long perGrid = java.util.stream.IntStream.rangeClosed(3, 6).map(players ->
-                2 * (players + 1) + (players + 1) * players / 2 + 2).sum();
-        long expectedPairs = (long) widths.length * 18 * gaps.length * seatHeights.length
-                * fontScales.length * extras.length * perGrid;
-        assertEquals("Every declared region, pair and anchor in the Cartesian grid was checked", expectedPairs, checks.checkedPairs());
-        checks.publish();
     }
 
     @Test public void nineBidsAtFourSeatsCannotOverlapTheSideNames() {

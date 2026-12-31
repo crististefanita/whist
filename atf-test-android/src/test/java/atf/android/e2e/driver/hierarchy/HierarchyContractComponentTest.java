@@ -84,6 +84,21 @@ class HierarchyContractComponentTest {
     }
 
     @ParameterizedTest
+    @ValueSource(strings = {"\uFE0E", "\uFE0F"})
+    void nativeCardFacesKeepTheirIdentityAndBoundsWithASuitPresentationSelector(String selector) throws Exception {
+        String outOfRange = "11\n♦" + selector;
+        String malformed = "1" + selector + "0♦";
+        String otherText = "Other ♦" + selector;
+        String xml = hierarchy(face("10&#10;♦" + selector, 100, 30)
+                + face(outOfRange.replace("\n", "&#10;"), 100, 45)
+                + "<node text=\"" + malformed + "\"/><node text=\"" + otherText + "\"/>");
+        var ui = driver();
+        assertEquals(List.of(new CardLabel("10♦", 100)), ui.bottomRowCardLabels(xml));
+        assertEquals(List.of(new Bounds(30, 80, 45, 160)), ui.handCardFaceBounds(xml));
+        assertEquals(List.of("10♦", outOfRange, malformed, otherText), ui.texts(xml));
+    }
+
+    @ParameterizedTest
     @ValueSource(strings = {"[-1,0][2,2]", "[1,2][3]", "not bounds"})
     void malformedBoundsRemainExplicitFailures(String bounds) throws Exception {
         String xml = hierarchy("<node text=\"Target\" bounds=\"" + bounds + "\"/>");
