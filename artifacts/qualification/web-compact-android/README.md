@@ -59,12 +59,11 @@ flowchart LR
 | Achievements | Qualified / Qualified |
 | Setup | Qualified / Qualified |
 | Rules and schedule | Qualified / Qualified |
-| Table handoff · 3 seats | Layout observed / Layout observed |
+| Table handoff · 3 seats | Blocked / Blocked ([published APK and Chrome](#compact-three-seat-0370)) |
 | Table handoff · 4 seats | Qualified / Qualified |
 | Table handoff · 5 seats | Qualified / Qualified ([candidate APK](#compact-five-fresh)) |
 | Table handoff · 6 seats | Qualified / Qualified |
 
-- Before play, the identical three-seat checkpoint shows the same readable player names in the APK and Chrome. The 17-card hand reveal and handoff still need a paired result.
 - At five seats in Down and Up, the header of the signed 0.35.2 APK is entirely above the display before and after play in EN and RO. Chrome shows the header. The two clients played the same card and reached the same checkpoint. [Five-seat evidence](evidence/five-seat-header.json)
 - Signed APK 0.35.2 clips the upper 62 logical pixels of the hand details and trump tile when the six-seat Long Romanian title wraps. The evidence records EN and RO before and after the played card.
 - The receipt identifies both disposable users when a pair spans leases on the same Android boot, System Server and compact profile.
@@ -110,3 +109,38 @@ The [signed 0.36.1 APK](https://github.com/crististefanita/whist/releases/tag/v0
 - The physical PNGs are 1080 × 1920. Measurements use the logical 720 × 1280 Android profile and Chrome’s separate CSS viewport.
 
 The [signed 0.37.0 APK and Chrome](../../0.37.0/reports/diagnostics/web16-compact-home.json) passed the same compact home check in EN and RO. The compact gameplay and contrast checks stay in the WEB-16 register. [Unit coverage for layout selection](../../../whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/menu/HomeMenuLayoutTest.java)
+
+<a id="compact-three-seat-0370"></a>
+
+## Three-seat handoff on compact Android
+
+The published 0.37.0 APK and Chrome 101 used the same Android API 28 device at 720 × 1280 and 440 dpi with default text size. The starting deal was Down & Up with 17 cards per seat and seed `370012`.
+
+| Client | Observation in EN and RO |
+|---|---|
+| Signed 0.37.0 | Resuming the saved deal exits when bidding opens. The available table width falls below 240 dp. |
+| Chrome 101 | All 17 cards appear. With bid 6 selected, the hand intercepts every sampled touch on the confirmation button. |
+
+The [paired receipt](evidence/signed-0370-three-seat.json) identifies 77 original files by SHA-256 and records the restoration of the Android profile. [Remaining WEB-16 checks](../../../docs/feedback/ATF_Platform.md#web-16-responsive-game-surface-and-menu-typography)
+
+### The locally signed comparison
+
+- **Handoff.** The local APK mounts the compact table and reaches the legal 3♠ handoff in both languages. The RO saved checkpoint confirms the move and the next lead.
+- **Visibility.** The first viewport shows part of the fan in EN and places the faces below the fold in RO. Exposing the full fan clips the upper seats.
+
+Chrome 101 displayed the 17-card hand with a horizontal range. The probe stopped at its scroll command before submitting the bid. The paired verdict remains open. [Local QA receipt and 99 verified originals](evidence/0370-local-qa.json)
+
+<a id="oh-hell-private-hand"></a>
+
+## Private hand scrolling in Oh Hell
+
+The eight-card fan sets the card width and spacing at the same viewport width. Larger hands extend horizontally in the private card area while the table stays in place.
+
+The desktop Chromium run passed 18/18 with the real Oh Hell game. At 414 × 896, the EN and RO ten-card hands kept 63 px cards, with an 85 px scroll range and both ends reachable. The page stayed fixed. [Local QA receipt](evidence/0370-local-qa.json)
+
+The same Android API 28 profile used the locally signed APK and Chrome 101 at 720 × 1280 and 440 dpi.
+
+- **APK** — Eight and ten cards kept a 173 px face and 69 px advance. The last card was reachable and the table stayed fixed during horizontal scrolling.
+- **Chrome** — Both hands kept 37.12 CSS px faces and 14.73 CSS px spacing. A horizontal gesture exposed the full last card of the ten-card hand and the return gesture restored the first view. Table and page anchors stayed fixed.
+
+[Local QA receipt and capture index](evidence/0370-local-qa.json)

@@ -1,0 +1,472 @@
+{
+  "schemaVersion": 1,
+  "id": "WEB-16-0.37.0-three-seat",
+  "status": "BLOCKED",
+  "scope": "Same-device compact three-seat reveal and handoff, published Android TEST APK and stock Chrome, EN and RO",
+  "apk": {
+    "version": "0.37.0",
+    "sourceCommit": "a1def6be07c618fe99ad5e3781bb56da5e083583",
+    "apkSha256": "1b27f0a2cbae07a70a889ca39b77a19de33ee307de72959a7287461a8d4a2e45",
+    "manifestSha256": "367f82fc0ff15c883f217ce48c2a3be1a288102a6793aa3686aee1431eb829e9"
+  },
+  "browser": {
+    "version": "Chrome/101.0.4951.61",
+    "sourceCommit": "a1def6be07c618fe99ad5e3781bb56da5e083583",
+    "jsonJarSha256": "e89df61466f0807f8a86db0e8805a837e59462c8ca47c67786e432133c490aca"
+  },
+  "device": {
+    "serial": "127.0.0.1:5555",
+    "bootId": "d00304f2-6bfe-4d88-a8e9-06a8b5192ae2",
+    "api": 28,
+    "testUser": 30,
+    "profile": "720x1280@440",
+    "fontScale": 1,
+    "restoredUser": 10,
+    "leaseReleased": true
+  },
+  "deal": {
+    "seed": 370012,
+    "mode": "DOWN_AND_UP",
+    "difficulty": "NORMAL",
+    "seatCount": 3,
+    "cards": 17,
+    "expectedBid": 6,
+    "expectedPlay": "3♠",
+    "beforeSha256": "20c72cee2bde64202baa675356de93aea3318ba5b064755a9b535443fbf20925"
+  },
+  "languages": {
+    "en": {
+      "publishedApk": {
+        "status": "BLOCKED",
+        "phase": "BIDDING",
+        "reason": "Compact board reaches the generic 240 dp guard before rendering the native bid surface.",
+        "seededCheckpoint": "native/en/seed-checkpoint.json",
+        "screenshot": "native/en/last-native-window.png",
+        "hierarchy": "native/en/last-native-window.xml",
+        "crashLog": "native/published-apk-three-seat-crashes.log"
+      },
+      "stockChrome": {
+        "status": "BLOCKED",
+        "phase": "BID_CONFIRMATION",
+        "engineStarted": true,
+        "revealedCards": 17,
+        "selectedBid": 6,
+        "touchTest": "chrome-touch/en/confirmation-hit-map.json",
+        "capture": "chrome-touch/en/reveal.json",
+        "screenshot": "chrome-touch/en/reveal.png",
+        "dom": "chrome-touch/en/reveal.xml",
+        "error": "Chrome touch target unavailable: .bid-submit "
+      }
+    },
+    "ro": {
+      "publishedApk": {
+        "status": "BLOCKED",
+        "phase": "BIDDING",
+        "reason": "Compact board reaches the generic 240 dp guard before rendering the native bid surface.",
+        "seededCheckpoint": "native/ro/seed-checkpoint.json",
+        "screenshot": "native/ro/last-native-window.png",
+        "hierarchy": "native/ro/last-native-window.xml",
+        "crashLog": "native/published-apk-three-seat-crashes.log"
+      },
+      "stockChrome": {
+        "status": "BLOCKED",
+        "phase": "BID_CONFIRMATION",
+        "engineStarted": true,
+        "revealedCards": 17,
+        "selectedBid": 6,
+        "touchTest": "chrome-touch/ro/confirmation-hit-map.json",
+        "capture": "chrome-touch/ro/reveal.json",
+        "screenshot": "chrome-touch/ro/reveal.png",
+        "dom": "chrome-touch/ro/reveal.xml",
+        "error": "Chrome touch target unavailable: .bid-submit "
+      }
+    }
+  },
+  "files": [
+    {
+      "path": "candidate-inputs.json",
+      "bytes": 639,
+      "sha256": "e2f7033cd5b3280896812b3d4cbdd1c5ab81c71cee40106384841e1de40626a0"
+    },
+    {
+      "path": "prepared-manifest.json",
+      "bytes": 43150,
+      "sha256": "367f82fc0ff15c883f217ce48c2a3be1a288102a6793aa3686aee1431eb829e9"
+    },
+    {
+      "path": "browser-source.json",
+      "bytes": 1240,
+      "sha256": "9978952971d81b87b201049d61c427415a1689cb8ed31995ccfba3163de0b619"
+    },
+    {
+      "path": "apk-signature.txt",
+      "bytes": 972,
+      "sha256": "03131ea329b33f2cb4202a31b8546d18bd8383a904f25daff72cea5040b55291"
+    },
+    {
+      "path": "probe-signature.txt",
+      "bytes": 311,
+      "sha256": "bfa95b20b777f63c67a09b9c263111eeab33a05ddfe42364959d0390641a76ab"
+    },
+    {
+      "path": "source-3-playing.json",
+      "bytes": 2294,
+      "sha256": "20c72cee2bde64202baa675356de93aea3318ba5b064755a9b535443fbf20925"
+    },
+    {
+      "path": "source-3-oracle.json",
+      "bytes": 11530,
+      "sha256": "5b0534e92c21c68f08a07adec647204a9d51cb7613629411a8cc84143ba5ad55"
+    },
+    {
+      "path": "initial-bidding.json",
+      "bytes": 2327,
+      "sha256": "540def15f39cd1789b0aaf81aae056342a4211e3683f8422f5a777edec85f803"
+    },
+    {
+      "path": "device-ready.json",
+      "bytes": 1677,
+      "sha256": "5d7071df7ae32cf68dfd6ee882370f6df79a485df9af1595442144ce74e5f394"
+    },
+    {
+      "path": "initial-device.json",
+      "bytes": 623,
+      "sha256": "8bf914a0e4eeb21a672ba12acb1795301d9c605a296b7c14f1e17b5181fd6256"
+    },
+    {
+      "path": "restored-device.json",
+      "bytes": 612,
+      "sha256": "75b2d18ac2b19e13606145ca764f91a2504dad1bdd152acbae63a3e06bbd234e"
+    },
+    {
+      "path": "device-lease-released.json",
+      "bytes": 126,
+      "sha256": "e4fe562bfb4fdd460c826fc552ced80db7f0553bc3cce7c699b18db2e608ef9c"
+    },
+    {
+      "path": "native/en/last-native-window.png",
+      "bytes": 580904,
+      "sha256": "56b4bd78db82e57bfc9c359247a6e22131891b38392a4df98fa2523ebe55e549"
+    },
+    {
+      "path": "native/en/last-native-window.xml",
+      "bytes": 3909,
+      "sha256": "2a64182fd44b0caea0e40f6433194a965a2b6056cfbd1d0508e2f18038c14550"
+    },
+    {
+      "path": "native/en/result.json",
+      "bytes": 96,
+      "sha256": "c907435498ad7109df0c8f68d158d7bad4d58847ad91f1e315bacc6fb8f93b2e"
+    },
+    {
+      "path": "native/en/seed-checkpoint.json",
+      "bytes": 2327,
+      "sha256": "540def15f39cd1789b0aaf81aae056342a4211e3683f8422f5a777edec85f803"
+    },
+    {
+      "path": "native/en/seed-instrumentation.txt",
+      "bytes": 3203,
+      "sha256": "b3d09274cd16c69c0bdff451a88a2a9be7e9cb89e735e789c1b363034c0129ea"
+    },
+    {
+      "path": "native/native-observation.json",
+      "bytes": 293,
+      "sha256": "1f1efd6a3ff98a6426602950b757ca21e6c82401861f79d3264a17233f2d0f17"
+    },
+    {
+      "path": "native/owned-android-runtime.log",
+      "bytes": 60,
+      "sha256": "7967db58bb8ecb7e21c54983aa8bfdf538421f3815d5301160623fb9eb34eb2d"
+    },
+    {
+      "path": "native/probe-identity.json",
+      "bytes": 196,
+      "sha256": "c5276b27310352965d394b7551f34eadc4e9853b97f62145b93e1e8099b84134"
+    },
+    {
+      "path": "native/published-apk-three-seat-crashes.log",
+      "bytes": 3416,
+      "sha256": "f328b6e26a17013b297218d1c496a95540197d07c746fec5c33db72dd5df4e2c"
+    },
+    {
+      "path": "native/ro/last-native-window.png",
+      "bytes": 581892,
+      "sha256": "05355b79d04116cfb7688da48c9ecdce1487097fe8a2eeff83175d0d5876c2f1"
+    },
+    {
+      "path": "native/ro/last-native-window.xml",
+      "bytes": 3909,
+      "sha256": "2a64182fd44b0caea0e40f6433194a965a2b6056cfbd1d0508e2f18038c14550"
+    },
+    {
+      "path": "native/ro/result.json",
+      "bytes": 96,
+      "sha256": "c907435498ad7109df0c8f68d158d7bad4d58847ad91f1e315bacc6fb8f93b2e"
+    },
+    {
+      "path": "native/ro/seed-checkpoint.json",
+      "bytes": 2327,
+      "sha256": "540def15f39cd1789b0aaf81aae056342a4211e3683f8422f5a777edec85f803"
+    },
+    {
+      "path": "native/ro/seed-instrumentation.txt",
+      "bytes": 3203,
+      "sha256": "b3d09274cd16c69c0bdff451a88a2a9be7e9cb89e735e789c1b363034c0129ea"
+    },
+    {
+      "path": "chrome/chrome-observation.json",
+      "bytes": 272,
+      "sha256": "21bb8547fd63f5ec9a9a33640b2411b55c11147253fa65f495525230379967df"
+    },
+    {
+      "path": "chrome/chrome-runtime.json",
+      "bytes": 431,
+      "sha256": "8c8a7b06d2c3bbdce3adfc1d7c3be8f0fd11ce134f465942893e9ec6f6fc8172"
+    },
+    {
+      "path": "chrome/en/last-observation.json",
+      "bytes": 18798,
+      "sha256": "56ee19a78a8ff8a9a82d3705ca930f9fb8c7a1940e4d5bd8d499d42bd6ffca09"
+    },
+    {
+      "path": "chrome/en/last-window.png",
+      "bytes": 277978,
+      "sha256": "b46a4a83047244fb8eddef502701469a63f1b3269d444833b376e61b0ea9d9c7"
+    },
+    {
+      "path": "chrome/en/result.json",
+      "bytes": 92,
+      "sha256": "e519b5f7a0fa7a4d278611cb9df7e5c077284bfb2714cbdb8ebd4a76585e38c8"
+    },
+    {
+      "path": "chrome/en/reveal.json",
+      "bytes": 7024,
+      "sha256": "d3e64d6c295891a273afe1db9159df973a360382e60778dd2fe2778ef0b8bd2a"
+    },
+    {
+      "path": "chrome/en/reveal.png",
+      "bytes": 277978,
+      "sha256": "b46a4a83047244fb8eddef502701469a63f1b3269d444833b376e61b0ea9d9c7"
+    },
+    {
+      "path": "chrome/en/reveal.xml",
+      "bytes": 11546,
+      "sha256": "97319d36c6eab453d07719ceee03b4c7a8b3b5ac7d496da3027b37c61b05e724"
+    },
+    {
+      "path": "chrome/ro/last-observation.json",
+      "bytes": 18919,
+      "sha256": "e99d24bd27ce4df3efa6d991f4e29f7a8ee37bf46e9ceb1210fc8fecdde9f0e1"
+    },
+    {
+      "path": "chrome/ro/last-window.png",
+      "bytes": 282891,
+      "sha256": "e323835ae25ebe7f571ec0978b1f182c43a1623acf90443cff00f72b5efbd830"
+    },
+    {
+      "path": "chrome/ro/result.json",
+      "bytes": 92,
+      "sha256": "e519b5f7a0fa7a4d278611cb9df7e5c077284bfb2714cbdb8ebd4a76585e38c8"
+    },
+    {
+      "path": "chrome/ro/reveal.json",
+      "bytes": 7044,
+      "sha256": "06c73954fbf0f5cc057a686baccfd7e6fe02021d15a745b5b187d54c6e3ab1bc"
+    },
+    {
+      "path": "chrome/ro/reveal.png",
+      "bytes": 282891,
+      "sha256": "e323835ae25ebe7f571ec0978b1f182c43a1623acf90443cff00f72b5efbd830"
+    },
+    {
+      "path": "chrome/ro/reveal.xml",
+      "bytes": 11647,
+      "sha256": "f7bf83411ef710c384f31cd045eaeffa1ad43bfc6766e0b15cf922972b6155f8"
+    },
+    {
+      "path": "chrome/runtime-errors.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "chrome/served-assets.json",
+      "bytes": 2302,
+      "sha256": "e7f485760d2d25faa472bf03a8af24cbc63de681aa2df386c673375b7648a37b"
+    },
+    {
+      "path": "chrome/welcome-last.xml",
+      "bytes": 3147,
+      "sha256": "98e4b6a0e8ea01b5b105e979ebe283c383001033cbe48157330468a22f873ffb"
+    },
+    {
+      "path": "chrome-retry/chrome-observation.json",
+      "bytes": 254,
+      "sha256": "ffd7e6cce1aa57514a15257f67c9d890f3754816bca788984858a6801d58b602"
+    },
+    {
+      "path": "chrome-retry/chrome-runtime.json",
+      "bytes": 370,
+      "sha256": "e09da6e44564e6257c2d63e81faf18f485059ed7375914b3ffba7500f27ea9a5"
+    },
+    {
+      "path": "chrome-retry/en/last-observation.json",
+      "bytes": 18798,
+      "sha256": "56ee19a78a8ff8a9a82d3705ca930f9fb8c7a1940e4d5bd8d499d42bd6ffca09"
+    },
+    {
+      "path": "chrome-retry/en/last-window.png",
+      "bytes": 277252,
+      "sha256": "ca412547da2aed00442c7e439861e8b0ff7013409836e87deb51b04faa888e8d"
+    },
+    {
+      "path": "chrome-retry/en/result.json",
+      "bytes": 83,
+      "sha256": "b6eee068909d62dab61747dd319a4bc93221b401de0f5437677ec7882f7fa36e"
+    },
+    {
+      "path": "chrome-retry/en/reveal.json",
+      "bytes": 7024,
+      "sha256": "0df445f38c73ccfbc128301e8f5932882f20273ccd8082ddca6517da4af1b4b4"
+    },
+    {
+      "path": "chrome-retry/en/reveal.png",
+      "bytes": 277252,
+      "sha256": "ca412547da2aed00442c7e439861e8b0ff7013409836e87deb51b04faa888e8d"
+    },
+    {
+      "path": "chrome-retry/en/reveal.xml",
+      "bytes": 11546,
+      "sha256": "97319d36c6eab453d07719ceee03b4c7a8b3b5ac7d496da3027b37c61b05e724"
+    },
+    {
+      "path": "chrome-retry/ro/last-observation.json",
+      "bytes": 18919,
+      "sha256": "e99d24bd27ce4df3efa6d991f4e29f7a8ee37bf46e9ceb1210fc8fecdde9f0e1"
+    },
+    {
+      "path": "chrome-retry/ro/last-window.png",
+      "bytes": 282201,
+      "sha256": "03cc0af74d2647b550fb78bc9f4938652b9ead44c11639d628e03214f4ee1eac"
+    },
+    {
+      "path": "chrome-retry/ro/result.json",
+      "bytes": 83,
+      "sha256": "b6eee068909d62dab61747dd319a4bc93221b401de0f5437677ec7882f7fa36e"
+    },
+    {
+      "path": "chrome-retry/ro/reveal.json",
+      "bytes": 7044,
+      "sha256": "8c3c11f2f9cd094bbb219a0cd550963c5a6a4ca70249775445a6a475f6872e5f"
+    },
+    {
+      "path": "chrome-retry/ro/reveal.png",
+      "bytes": 282201,
+      "sha256": "03cc0af74d2647b550fb78bc9f4938652b9ead44c11639d628e03214f4ee1eac"
+    },
+    {
+      "path": "chrome-retry/ro/reveal.xml",
+      "bytes": 11647,
+      "sha256": "f7bf83411ef710c384f31cd045eaeffa1ad43bfc6766e0b15cf922972b6155f8"
+    },
+    {
+      "path": "chrome-retry/runtime-errors.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "chrome-retry/served-assets.json",
+      "bytes": 2302,
+      "sha256": "e7f485760d2d25faa472bf03a8af24cbc63de681aa2df386c673375b7648a37b"
+    },
+    {
+      "path": "chrome-touch/chrome-observation.json",
+      "bytes": 254,
+      "sha256": "ffd7e6cce1aa57514a15257f67c9d890f3754816bca788984858a6801d58b602"
+    },
+    {
+      "path": "chrome-touch/chrome-runtime.json",
+      "bytes": 370,
+      "sha256": "e09da6e44564e6257c2d63e81faf18f485059ed7375914b3ffba7500f27ea9a5"
+    },
+    {
+      "path": "chrome-touch/en/confirmation-hit-map.json",
+      "bytes": 1121,
+      "sha256": "5617ae6d38004a2f22c10e0816b03108e1f732601f21355b77dff4588d85a4df"
+    },
+    {
+      "path": "chrome-touch/en/last-observation.json",
+      "bytes": 18798,
+      "sha256": "56ee19a78a8ff8a9a82d3705ca930f9fb8c7a1940e4d5bd8d499d42bd6ffca09"
+    },
+    {
+      "path": "chrome-touch/en/last-window.png",
+      "bytes": 278071,
+      "sha256": "71116776ef1cbbdf431f276cc8cf4d4f748fc076467bc7e1d462b84736c643fb"
+    },
+    {
+      "path": "chrome-touch/en/result.json",
+      "bytes": 83,
+      "sha256": "b6eee068909d62dab61747dd319a4bc93221b401de0f5437677ec7882f7fa36e"
+    },
+    {
+      "path": "chrome-touch/en/reveal.json",
+      "bytes": 7024,
+      "sha256": "5734fa8722e2a6089cb636701baaeecf774128dc0b20d457963983b4cb5c9280"
+    },
+    {
+      "path": "chrome-touch/en/reveal.png",
+      "bytes": 278071,
+      "sha256": "71116776ef1cbbdf431f276cc8cf4d4f748fc076467bc7e1d462b84736c643fb"
+    },
+    {
+      "path": "chrome-touch/en/reveal.xml",
+      "bytes": 11546,
+      "sha256": "97319d36c6eab453d07719ceee03b4c7a8b3b5ac7d496da3027b37c61b05e724"
+    },
+    {
+      "path": "chrome-touch/ro/confirmation-hit-map.json",
+      "bytes": 1121,
+      "sha256": "5617ae6d38004a2f22c10e0816b03108e1f732601f21355b77dff4588d85a4df"
+    },
+    {
+      "path": "chrome-touch/ro/last-observation.json",
+      "bytes": 18919,
+      "sha256": "e99d24bd27ce4df3efa6d991f4e29f7a8ee37bf46e9ceb1210fc8fecdde9f0e1"
+    },
+    {
+      "path": "chrome-touch/ro/last-window.png",
+      "bytes": 282986,
+      "sha256": "ae32bd4dfb5f594d0df47c1be7f9dc014747a84ec1d213a6fa1a983bf7a2eb05"
+    },
+    {
+      "path": "chrome-touch/ro/result.json",
+      "bytes": 83,
+      "sha256": "b6eee068909d62dab61747dd319a4bc93221b401de0f5437677ec7882f7fa36e"
+    },
+    {
+      "path": "chrome-touch/ro/reveal.json",
+      "bytes": 7044,
+      "sha256": "b5ee2ec55485120287653ad3375da802056dcd82af32b5703158445e870148e6"
+    },
+    {
+      "path": "chrome-touch/ro/reveal.png",
+      "bytes": 282986,
+      "sha256": "ae32bd4dfb5f594d0df47c1be7f9dc014747a84ec1d213a6fa1a983bf7a2eb05"
+    },
+    {
+      "path": "chrome-touch/ro/reveal.xml",
+      "bytes": 11647,
+      "sha256": "f7bf83411ef710c384f31cd045eaeffa1ad43bfc6766e0b15cf922972b6155f8"
+    },
+    {
+      "path": "chrome-touch/runtime-errors.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "chrome-touch/served-assets.json",
+      "bytes": 2302,
+      "sha256": "e7f485760d2d25faa472bf03a8af24cbc63de681aa2df386c673375b7648a37b"
+    }
+  ]
+}

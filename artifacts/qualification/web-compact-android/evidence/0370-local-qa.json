@@ -1,0 +1,297 @@
+{
+  "schemaVersion": 1,
+  "scope": "Local QA only",
+  "sourceCommit": "53b83b27c6bda34e94197ceebe77f762ec30d406",
+  "androidBuild": {
+    "apkSha256": "181ac9214b30dc0e0950c053a9bc9e739b018ff3dc3a2308d52b9fd413a1af25",
+    "version": "0.37.0",
+    "versionCode": 94,
+    "signerSha256": "b80c45a9b52ef0c83dcb929ba4aeb8775c836e5e6d587324d7ec725c079fb4c3",
+    "buildReceipt": {
+      "path": "C:/work/2/whist/web16-0370-combined-qa/local-qa-build.json",
+      "sha256": "2b01d102f70d8fee39835ee083b377324d9a78a165cf4072dee09c0191fda424"
+    }
+  },
+  "geometryUnit": {
+    "status": "PASS",
+    "matrix": {
+      "widthsDp": [
+        280,
+        313,
+        353,
+        560
+      ],
+      "densities": [
+        1,
+        1.5,
+        2.25,
+        2.625,
+        2.75,
+        3.5
+      ],
+      "handCounts": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "comparisons": 3456
+    },
+    "gradle": {
+      "task": ":card-table-core:unitTest",
+      "passed": 1,
+      "path": "C:/work/2/whist/hand-pitch-unit-2207-proof/unit-shift-gradle.json",
+      "sha256": "c52ef1e1b55a346fd15196c4e2525f387ad690d65e897d3ea1ada453e88de63a"
+    },
+    "priorFailure": "31 px expected, 27 px observed for nine cards at viewport 280 dp and density 1",
+    "receipt": {
+      "path": "C:/work/2/whist/hand-pitch-unit-2207-proof/unit-shift-direct.json",
+      "sha256": "f7162b567e13dcc102297c5092f2c0389728d7dffbf806f6e0f2dd56a11d7169"
+    }
+  },
+  "deviceAuditJvm": {
+    "status": "PASS",
+    "cases": 73,
+    "scope": "JVM component verification and compilation of three opt-in device flows",
+    "receipt": {
+      "path": "C:/work/2/whist/hand-layout-eight-reference/legacy-hand-scroll-maven.json",
+      "sha256": "f6a8069310ac91839a7076d3b199e975b846a5462857b4ade45602f0d49a6475"
+    }
+  },
+  "ohHellDesktop": {
+    "status": "PASS",
+    "browser": "Edg/159.0.4402.78",
+    "mode": "OH_HELL",
+    "seats": 3,
+    "cases": 18,
+    "layoutHttp": {
+      "responses": 84,
+      "errors": 0
+    },
+    "profile414": [
+      {
+        "viewport": "414x896",
+        "language": "ro",
+        "cards": 10,
+        "cardWidth": 63,
+        "handViewportWidth": 374,
+        "handContentWidth": 459,
+        "scrollRange": 85,
+        "exactPageHeight": true,
+        "firstCardReachable": true,
+        "lastCardReachable": true
+      },
+      {
+        "viewport": "414x896",
+        "language": "en",
+        "cards": 10,
+        "cardWidth": 63,
+        "handViewportWidth": 374,
+        "handContentWidth": 459,
+        "scrollRange": 85,
+        "exactPageHeight": true,
+        "firstCardReachable": true,
+        "lastCardReachable": true
+      }
+    ],
+    "originals": 7,
+    "receipt": {
+      "path": "C:/work/2/whist/web16-0370-three-seat/desktop-responsive-220448-oh-hell/desktop-responsive-oh-hell.json",
+      "sha256": "7ab7f9f225d3ae422310d15503ccf3552a720b2af7841a54e536ab6eeb7316b8"
+    }
+  },
+  "sameAndroid": {
+    "status": "OPEN",
+    "api": 28,
+    "profile": "720x1280@440",
+    "chrome": {
+      "version": "Chrome/101.0.4951.61",
+      "sourceCommit": "53b83b27c6bda34e94197ceebe77f762ec30d406",
+      "jsonJarSha256": "e89df61466f0807f8a86db0e8805a837e59462c8ca47c67786e432133c490aca"
+    },
+    "web16": {
+      "status": "OPEN",
+      "languages": {
+        "en": {
+          "status": "OPEN",
+          "android": {
+            "status": "OPEN",
+            "errors": [],
+            "error": "Expected native condition did not settle. Game menu | Whist · Down & Up | Auto play | Hand 1 / 33 | Bids submitted 3/3\nBid total 12/17 | Trump suit only, no turned card: spades | Game table, 3 players. | Playing surface | Vlad. Bid 3. Tricks won 0. Score 0 pts | Toma. Bid 3. Tricks won 1. Score 0 pts. DEALER | Current trick | Toma played King of spades | PLAY NOW | Probe. Bid 6. Tricks won 0. Score 0 pts. Current turn. PLAY NOW | Your hand, 16 cards. | 6 of hearts. Not legal now | 6\n♥︎ | 7 of hearts. Not legal now | 7\n♥︎ | 10 of hearts. Not legal now",
+            "receipt": "native/en/result.json"
+          },
+          "chrome": {
+            "status": "OPEN",
+            "errors": [],
+            "error": "The hand did not advance after the actual Chrome touch, from 0.",
+            "receipt": "chrome/en/result.json"
+          }
+        },
+        "ro": {
+          "status": "OPEN",
+          "android": {
+            "status": "OPEN",
+            "errors": [
+              "Private card faces are below the initial compact fold",
+              "Vlad clipped or missing",
+              "Toma clipped or missing",
+              "Vlad clipped or missing",
+              "Toma clipped or missing",
+              "Vlad clipped or missing",
+              "Toma clipped or missing"
+            ],
+            "error": "Settled opposing lead is not visible on the native table",
+            "receipt": "native/ro/result.json"
+          },
+          "chrome": {
+            "status": "OPEN",
+            "errors": [],
+            "error": "Chrome method timed out: Input.synthesizeScrollGesture",
+            "receipt": "chrome/ro/result.json"
+          }
+        }
+      }
+    },
+    "restoration": {
+      "user": 10,
+      "leaseReleased": true
+    },
+    "originals": 99,
+    "receipt": {
+      "path": "C:/work/2/whist/web16-0370-three-seat/run-04-qa/WEB-16-local-qa.json",
+      "sha256": "c2b5a9c5882c527a3a2ce49c55335379dfca8d7a491fa4055e819594a3c531a3"
+    }
+  },
+  "ohHellSameAndroid": {
+    "status": "PASS",
+    "api": "28",
+    "profile": "720x1280@440",
+    "game": {
+      "mode": "OH_HELL",
+      "seats": 4,
+      "seed": 370012,
+      "handCounts": [
+        8,
+        10
+      ]
+    },
+    "surfaces": {
+      "android": {
+        "status": "PASS",
+        "cases": {
+          "8": {
+            "checkpointSha256": "cb363851012bd9c0340e46aa726b1224d82bea54a6599ce2efb4a85790c517b5",
+            "faceWidth": 173,
+            "advance": 69,
+            "lastFace": "10♥",
+            "seen": [
+              "8♠",
+              "Q♠",
+              "K♠",
+              "2♥",
+              "3♥",
+              "6♥",
+              "9♥",
+              "10♥"
+            ],
+            "phase": "PLAYING",
+            "visibleSeats": [
+              "Probe"
+            ],
+            "frameFixedAcrossHorizontalInput": true
+          },
+          "10": {
+            "checkpointSha256": "eb159d3c1ebab06f86210a95d77ba63bcc54549020b610422918696c96a4d1c8",
+            "faceWidth": 173,
+            "advance": 69,
+            "lastFace": "10♦",
+            "seen": [
+              "4♠",
+              "4♥",
+              "10♥",
+              "Q♥",
+              "9♣",
+              "Q♣",
+              "2♦",
+              "6♦",
+              "7♦",
+              "10♦"
+            ],
+            "phase": "PLAYING",
+            "visibleSeats": [
+              "Probe"
+            ],
+            "frameFixedAcrossHorizontalInput": true
+          }
+        },
+        "receipt": "oh-hell/oh-hell-android/result.json"
+      },
+      "chrome": {
+        "status": "PASS",
+        "cases": {
+          "8": {
+            "checkpointSha256": "cb363851012bd9c0340e46aa726b1224d82bea54a6599ce2efb4a85790c517b5",
+            "faceWidth": 37.117523193359375,
+            "advance": 14.729171752929688,
+            "lastFace": "10♥",
+            "seen": [
+              "8♠",
+              "Q♠",
+              "K♠",
+              "2♥",
+              "3♥",
+              "6♥",
+              "9♥",
+              "10♥"
+            ],
+            "phase": "BIDDING",
+            "frameFixedAcrossHorizontalInput": true
+          },
+          "10": {
+            "checkpointSha256": "eb159d3c1ebab06f86210a95d77ba63bcc54549020b610422918696c96a4d1c8",
+            "faceWidth": 37.117523193359375,
+            "advance": 14.729175567626953,
+            "lastFace": "10♦",
+            "seen": [
+              "4♠",
+              "4♥",
+              "10♥",
+              "Q♥",
+              "9♣",
+              "Q♣",
+              "2♦",
+              "6♦",
+              "7♦",
+              "10♦"
+            ],
+            "phase": "BIDDING",
+            "frameFixedAcrossHorizontalInput": true
+          }
+        },
+        "receipt": "oh-hell/oh-hell-chrome/result.json"
+      }
+    },
+    "restoration": {
+      "status": "PASS",
+      "user": "10",
+      "leaseReleased": true
+    },
+    "originals": 98,
+    "receipt": {
+      "path": "C:/work/2/whist/web16-0370-three-seat/run-07-qa/oh-hell-local-qa.json",
+      "sha256": "09bb19d818fc28693eab0c1927e71173eb5bb4ba7e914bf2fffd526231e13169"
+    },
+    "chromeRetry": {
+      "originals": 73,
+      "receipt": {
+        "path": "C:/work/2/whist/web16-0370-three-seat/run-08-qa/oh-hell-local-qa.json",
+        "sha256": "c03cfec4f9e834d509834f79ebbb1141649415d1257737100b4ee19408785d87"
+      }
+    }
+  }
+}

@@ -21,6 +21,7 @@ flowchart LR
 - The game owns legal actions, scoring and public projections.
 - Core owns platform-neutral models and calculations.
 - Adapters apply units, measurements, input and lifecycle to their own renderer; an equal plan does not establish equal painted pixels.
+- The [shared hand geometry](src/main/java/ro/cardtable/ui/hand/HandLayoutMetrics.java) uses the eight-card spacing for every larger hand at the same viewport width. When cards overflow, the adapter scrolls the hand horizontally and keeps the table in place.
 
 </details>
 
@@ -37,7 +38,7 @@ Use the repository's configured external build directory and caches. [Execution 
 | `src/main/java` | Models, geometry, typography and deterministic effects. | Runtime JAR. |
 | `src/test/java` | Public component contracts, preconditions, comparisons and negative controls. | Canonical Extent reconciled with JUnit; no continuity pictures. |
 | `src/testFixtures/java` | Immutable measurements and a neutral continuity oracle; no game or reporting imports. | Test-fixtures JAR for adapter components. |
-| `src/unitTest/java` | Viewport boundaries, trump text fitting, isolated calculations and snapshot ownership. | JUnit diagnostics; no Extent. |
+| `src/unitTest/java` | Viewport boundaries, trump text fitting, snapshot ownership and [eight-card spacing in longer hands](src/unitTest/java/ro/cardtable/ui/hand/HandLayoutMetricsTest.java). | JUnit diagnostics; no Extent. |
 
 Run `:card-table-core:test` for components and `:card-table-core:unitTest` for units. `:card-table-core:check` selects both.
 
