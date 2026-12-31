@@ -158,3 +158,19 @@ Unitarele acoperă toate mâinile cu 9–17 cărți la 240, 262, 280, 313, 353, 
 | Dispozitiv Android | Comparația APK–Chrome la 8/10 cărți verifică gestul în zona mâinii și ancorele fixe. Fluxul revizuit pentru 13 cărți a fost compilat și își păstrează proba pe dispozitiv. |
 
 Suita Web a trecut 114/114 și verificările JVM Android au trecut 88/88. Rapoartele de componentă pentru afișajul aplicației și core păstrează identitățile exacte ale cazurilor rămase. [Comparația Extent și indexul dovezilor](../hand-display-coverage.json)
+
+<a id="thirteen-card-android"></a>
+
+## Mâna de 13 cărți pe Android compact
+
+APK-ul semnat local 0.37.0 a încărcat fixture-ul nativ de Whist Descending la patru locuri pe Android API 28, la 720 × 1280 și 440 dpi.
+
+| Captură | Observație |
+|---|---|
+| Început | 2♠ identifică marginea stângă a mâinii. |
+| După derularea orizontală | Au fost observate toate cele 13 cărți. 10♦ a ajuns la marginea dreaptă, complet expusă, la lățimea de 173 px. |
+| După revenire | 2♠ și pozițiile cărților din zona vizibilă coincid cu începutul. |
+
+O derulare verticală inițială a expus mâna pe profilul compact. În timpul gesturilor orizontale, tabla vizibilă, antetul, atuul și locul jucătorului au rămas fixe, cu deplasare de 0 px. Am restaurat profilul Android original.
+
+Matricea celor 2.376 de aranjamente distincte ale mesei rulează acum în JUnit. Raportul Display din fluxul Gradle normal a trecut de la 105 la 104 cazuri, cu toate celelalte identități păstrate. Extent a scăzut cu 16.724 B. [Recipisa de calificare și indexul capturilor originale](../fan13-display-qualification.json)
