@@ -81,6 +81,17 @@
     "bytes": 979,
     "sha256": "40024bad1a35c28b1dd58d6f2ed15028bb6ec55b20883879739950496d0fc34e"
   },
+  "biddingDevice": {
+    "first": 0,
+    "last": 13,
+    "placed": 13,
+    "originalsVerified": 37,
+    "receipt": {
+      "path": "C:/work/2/whist/fan13-all-seats-device-20261231/bidding-run-04/bid-smoke-proof.json",
+      "bytes": 10621,
+      "sha256": "9f1648ddf68f560862a18d474bb044de4c6ace4b38b18cd6ca42e9576fa13987"
+    }
+  },
   "display": {
     "componentBefore": 101,
     "componentAfter": 97,
