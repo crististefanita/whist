@@ -19,16 +19,13 @@ import atf.android.e2e.display.profile.ResponsiveDisplayProfile;
 import atf.android.e2e.display.support.ScreenGeometry;
 import atf.android.e2e.driver.AndroidUiDriver;
 import atf.android.e2e.support.AndroidUiFlowTrace;
-import atf.android.whist.evidence.HandIndexAudit;
 import atf.reporting.contract.AtfAssertion;
 
-import java.awt.image.BufferedImage;
 import java.nio.file.Path;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
+import java.util.Set;
 
-import javax.imageio.ImageIO;
 
 /** Inspects menus, the visible hand and bidding controls. */
 public final class ResponsiveMenuChecks {
@@ -132,94 +129,15 @@ public final class ResponsiveMenuChecks {
                 "Check the game title before revealing the hand",
                 List.of(check("Fixture title", "Whist · Descending",
                         ui.hasText(initial, "Whist · Descending"))));
-        String xml = ui.awaitDescriptionContaining("Your hand, 13 cards.", WAIT);
-        List<Path> capture = ui.capture(profile.id() + "-thirteen-card-fan");
-        evidence.addAll(capture);
-        var faces =
-                ui.handCardFaceBounds(xml).stream()
-                        .sorted(Comparator.comparingInt(AndroidUiDriver.Bounds::left))
-                        .toList();
-        var labels = ui.bottomRowCardLabels(xml);
-        var viewport = ui.boundsForDescriptionContaining(xml, "Your hand,");
-        int centerError =
-                faces.size() == 13
-                        ? Math.abs(
-                                faces.getFirst().left()
-                                        + faces.getLast().right()
-                                        - viewport.left()
-                                        - viewport.right())
-                        : Integer.MAX_VALUE;
-        int expectedFaceHeight =
-                (int) Math.round(HAND_CARD_FACE_HEIGHT_DP * profile.density() / 160.0);
-        int shortestFaceHeight = faces.stream().mapToInt(ScreenGeometry::height).min().orElse(0);
-        boolean fullFacesVisible =
-                faces.size() == 13
-                        && faces.stream()
-                                .allMatch(
-                                        face ->
-                                                face.top() >= viewport.top()
-                                                        && face.bottom() <= viewport.bottom()
-                                                        && Math.abs(ScreenGeometry.height(face)
-                                                                - expectedFaceHeight) <= 1);
-        long labelBaselines =
-                labels.stream().map(AndroidUiDriver.CardLabel::top).distinct().count();
-        List<AtfAssertion> checks =
-                new ArrayList<>(
-                        List.of(
-                                check(
-                                        "All thirteen cards fit on one row",
-                                        "13",
-                                        faces.size(),
-                                        faces.size() == 13 && labels.size() == 13),
-                                check(
-                                        "All thirteen card faces are fully visible without scrolling",
-                                        expectedFaceHeight + " px minimum",
-                                        shortestFaceHeight + " px minimum; full faces="
-                                                + fullFacesVisible,
-                                        fullFacesVisible),
-                                check(
-                                        "Dense hand is centered",
-                                        "within one pixel",
-                                        centerError / 2.0,
-                                        centerError <= 2),
-                                check(
-                                        "Indices share one baseline",
-                                        "one row",
-                                        labelBaselines,
-                                        labels.size() == 13 && labelBaselines == 1)));
-        Path screenshot =
-                capture.stream()
-                        .filter(path -> path.toString().endsWith(".png"))
-                        .findFirst()
-                        .orElseThrow();
-        BufferedImage image = ImageIO.read(screenshot.toFile());
-        int[] display = AndroidUiDriver.displayDimensions(adb.run("shell", "wm", "size").output());
-        List<AndroidUiDriver.Bounds> indices =
-                ui.playingCardLabelBounds(xml).stream()
-                        .sorted(Comparator.comparingInt(AndroidUiDriver.Bounds::left))
-                        .toList();
-        for (int i = 0; i < Math.min(indices.size(), faces.size()); i++) {
-            HandIndexAudit.Result pixelAudit =
-                    HandIndexAudit.inspect(
-                            image, display[0], display[1], box(indices.get(i)), box(faces.get(i)));
-            checks.add(
-                    check(
-                            "Rank and suit remain exposed " + (i + 1),
-                            "readable",
-                            pixelAudit.readable(),
-                            pixelAudit.readable()));
-        }
-        if (indices.size() != 13 || faces.size() != 13) {
-            checks.add(
-                    check(
-                            "Thirteen card rank and suit pixels are auditable",
-                            "13 visible indices",
-                            "only " + Math.min(indices.size(), faces.size()) + " complete cards",
-                            false));
-        }
-        checkCaptureSize(adb, capture, profile, checks);
-        publishCheckpoint(
-                ui, trace, profile, "Inspect the full thirteen-card fan", capture, checks);
+        String hand = ui.awaitDescriptionContaining("Your hand, 13 cards.", WAIT);
+        int faceHeight = (int) Math.round(HAND_CARD_FACE_HEIGHT_DP * profile.density() / 160.0);
+        ThirteenCardHandScroll.inspect(adb, ui, hand, faceHeight, profile.id() + "-thirteen-card-fan",
+                Set.of(), (view, capture, checks) -> {
+                    evidence.addAll(capture);
+                    checkCaptureSize(adb, capture, profile, checks);
+                    publishCheckpoint(ui, trace, profile, "Inspect the thirteen-card hand, view " + view,
+                            capture, checks);
+                });
     }
 
     public static void inspectHardAiBid(

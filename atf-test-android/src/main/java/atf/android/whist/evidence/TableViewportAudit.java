@@ -33,6 +33,10 @@ public final class TableViewportAudit {
     private TableViewportAudit() {}
 
     public static List<AtfAssertion> inspect(Snapshot state, Requirements expected) {
+        return inspect(state, expected, false);
+    }
+
+    public static List<AtfAssertion> inspect(Snapshot state, Requirements expected, boolean scrollingHand) {
         var checks = new ArrayList<AtfAssertion>();
         checks.add(check("Game table has no vertical scroll container", "absent", !state.verticalScroll(), !state.verticalScroll()));
         checks.add(check("Game title and trump remain visible with the hand", "visible", state.headerVisible(), state.headerVisible()));
@@ -43,16 +47,25 @@ public final class TableViewportAudit {
         checks.add(check("Complete seat frames in the same viewport", expected.players() + " complete frames",
                 "frames=" + state.seats().size() + "; heights=" + heights(state.seats()), frames));
         long rows = state.handFaces().stream().map(Box::top).distinct().count();
-        boolean hand = state.handFaces().size() == expected.handCards() && rows == 1
+        int visibleFaces = state.handFaces().size();
+        boolean handCount = scrollingHand ? visibleFaces > 0 && visibleFaces <= expected.handCards()
+                : visibleFaces == expected.handCards();
+        boolean hand = handCount && rows == 1
                 && state.handFaces().stream().allMatch(face -> positive(face) && height(face) >= expected.handFaceHeight()
                         && state.hand().contains(face) && state.viewport().contains(face));
-        checks.add(check("Whole hand retains complete faces on one row", expected.handCards() + " complete faces",
-                "faces=" + state.handFaces().size() + "; heights=" + heights(state.handFaces()) + "; rows=" + rows, hand));
-        int handLeft = state.handFaces().stream().mapToInt(Box::left).min().orElse(0);
-        int handRight = state.handFaces().stream().mapToInt(Box::right).max().orElse(0);
-        long centerError = Math.abs((long) handLeft + handRight - state.hand().left() - state.hand().right());
-        checks.add(check("Hand row remains horizontally centered", "center delta <=1 px", centerError / 2.0 + " px",
-                !state.handFaces().isEmpty() && centerError <= 2));
+        String handComparison = scrollingHand ? "Visible hand retains full-height faces on one row"
+                : "Whole hand retains complete faces on one row";
+        String expectedFaces = scrollingHand ? "one to " + expected.handCards() + " full-height faces"
+                : expected.handCards() + " complete faces";
+        checks.add(check(handComparison, expectedFaces,
+                "faces=" + visibleFaces + "; heights=" + heights(state.handFaces()) + "; rows=" + rows, hand));
+        if (!scrollingHand) {
+            int handLeft = state.handFaces().stream().mapToInt(Box::left).min().orElse(0);
+            int handRight = state.handFaces().stream().mapToInt(Box::right).max().orElse(0);
+            long centerError = Math.abs((long) handLeft + handRight - state.hand().left() - state.hand().right());
+            checks.add(check("Hand row remains horizontally centered", "center delta <=1 px",
+                    centerError / 2.0 + " px", visibleFaces > 0 && centerError <= 2));
+        }
         boolean separate = positive(state.board()) && positive(state.hand())
                 && state.viewport().contains(state.board()) && state.viewport().contains(state.hand())
                 && state.board().bottom() <= state.hand().top();

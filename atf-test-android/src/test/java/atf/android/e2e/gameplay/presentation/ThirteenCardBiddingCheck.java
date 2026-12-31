@@ -1,5 +1,7 @@
 package atf.android.e2e.gameplay.presentation;
 
+import static atf.android.e2e.display.flow.responsive.ResponsiveEvidence.checkCaptureSize;
+import static atf.android.e2e.display.flow.responsive.ResponsiveEvidence.publishCheckpoint;
 import static atf.android.e2e.display.support.GameplayDisplay.effectiveDensityScale;
 import static atf.android.e2e.display.support.GameplayDisplay.effectiveDisplaySize;
 import static atf.android.e2e.display.support.GameplayDisplay.overrideDisplay;
@@ -8,8 +10,9 @@ import static atf.android.e2e.support.flow.UiFlowCheckpoint.checkpoint;
 import static atf.android.e2e.support.flow.WhistLabScenario.PACKAGE;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import atf.android.AdbClient;
+import atf.android.e2e.display.flow.responsive.ThirteenCardHandScroll;
+import atf.android.e2e.display.profile.ResponsiveDisplayProfile;
 import atf.android.e2e.display.support.GameplayDisplay.DisplayProfile;
-import atf.android.e2e.display.support.ScreenGeometry;
 import atf.android.e2e.driver.AndroidUiDriver;
 import atf.android.e2e.support.AndroidUiFlowTrace;
 import atf.reporting.contract.AtfAssertion;
@@ -20,6 +23,7 @@ import java.time.Duration;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 
 /** Verifies one thirteen-card bidding configuration. */
 final class ThirteenCardBiddingCheck {
@@ -63,33 +67,6 @@ final class ThirteenCardBiddingCheck {
                         "android.widget.HorizontalScrollView");
         double densityScale =
                 effectiveDensityScale(adb.run("shell", "wm", "density").output());
-        List<AndroidUiDriver.CardLabel> cardLabels = ui.bottomRowCardLabels(bidding);
-        List<AndroidUiDriver.Bounds> cardBounds = ui.handCardFaceBounds(bidding);
-        long handRows =
-                cardLabels.stream().map(AndroidUiDriver.CardLabel::top).distinct().count();
-        boolean fullHandVisible =
-                cardLabels.size() == 13
-                        && cardBounds.size() == 13
-                        && cardBounds.stream()
-                                .allMatch(
-                                        card ->
-                                                card.left() >= handBounds.left()
-                                                        && card.right()
-                                                                <= handBounds.right()
-                                                        && card.top() >= handBounds.top()
-                                                        && card.bottom()
-                                                                <= handBounds.bottom());
-        int minimumCardFaceHeight =
-                cardBounds.stream().mapToInt(ScreenGeometry::height).min().orElse(0);
-        boolean fullCardFacesVisible =
-                cardBounds.size() == 13
-                        && minimumCardFaceHeight >= Math.round(98 * densityScale * 0.95);
-        boolean handIsOneRow =
-                cardLabels.size() == 13
-                        && handRows == 1
-                        && fullHandVisible
-                        && fullCardFacesVisible;
-
         List<Integer> expectedBids =
                 java.util.stream.IntStream.rangeClosed(0, 13).boxed().toList();
         List<Integer> visibleBids = ui.numericButtonValues(bidding);
@@ -213,13 +190,8 @@ final class ThirteenCardBiddingCheck {
                         + displayOutput
                         + "; logicalProfileApplied="
                         + logicalDisplayApplied
-                        + "; hand labels="
-                        + cardLabels
                         + "; hand bounds="
                         + handBounds
-                        + "; minimum card-face height="
-                        + minimumCardFaceHeight
-                        + " px"
                         + "; bid values="
                         + visibleBids
                         + "; bid bounds="
@@ -235,8 +207,7 @@ final class ThirteenCardBiddingCheck {
                                 ? "unreadable"
                                 : captured.getWidth() + "x" + captured.getHeight());
         boolean profilePass =
-                handIsOneRow
-                        && allBidsVisible
+                allBidsVisible
                         && bidTargetsRemainAccessible
                         && submitRemainsCompact
                         && submitAboveHand
@@ -251,26 +222,14 @@ final class ThirteenCardBiddingCheck {
                 trace,
                 "TEST BODY",
                 index == 0 ? AtfGherkinKeyword.GIVEN : AtfGherkinKeyword.AND,
-                "Show and audit the full thirteen-card bidding table at " + profile.name(),
+                "Show and audit the bidding table for a thirteen-card hand at " + profile.name(),
                 "Four-player Descending · hand 13 · legal bids 0–13",
                 checkpointEvidence,
-                "Inspect rendered hand, bid grid, fixed player seats, header, and physical display capture",
-                "13 card faces in one visible row; bids 0–13 stay visible; all targets remain usable and within the table",
+                "Inspect the bid grid, fixed player seats, header and physical display capture",
+                "Bids 0–13 stay visible; all targets remain usable and within the table",
                 diagnostic,
                 Duration.ofNanos(System.nanoTime() - started).toMillis(),
                 List.of(
-                        new AtfAssertion(
-                                "All thirteen card faces remain in one visible row",
-                                "13 cards; 1 row; complete 98 dp faces inside viewport",
-                                cardLabels.size()
-                                        + " cards; rows="
-                                        + handRows
-                                        + "; inside="
-                                        + fullHandVisible
-                                        + "; min face="
-                                        + minimumCardFaceHeight
-                                        + " px",
-                                handIsOneRow),
                         new AtfAssertion(
                                 "The complete bid domain remains visible",
                                 "0 through 13",
@@ -341,16 +300,6 @@ final class ThirteenCardBiddingCheck {
                                 fullResolutionCapture)),
                 profilePass ? AtfReportStatus.PASS : AtfReportStatus.FAIL);
         assertTrue(
-                handIsOneRow,
-                "13-card bidding hand is clipped, hidden, or wrapped at "
-                        + profile.name()
-                        + "; labels="
-                        + cardLabels
-                        + "; card bounds="
-                        + cardBounds
-                        + "; viewport="
-                        + handBounds);
-        assertTrue(
                 allBidsVisible,
                 "The complete 0–13 bid domain is not visible at "
                         + profile.name()
@@ -410,5 +359,15 @@ final class ThirteenCardBiddingCheck {
                         + (captured == null
                                 ? "unreadable"
                                 : captured.getWidth() + "x" + captured.getHeight()));
+
+        int faceHeight = (int) Math.round(ResponsiveDisplayProfile.HAND_CARD_FACE_HEIGHT_DP * densityScale);
+        var captureProfile = new ResponsiveDisplayProfile(profile.width(), profile.height(), profile.density());
+        ThirteenCardHandScroll.inspect(adb, ui, bidding, faceHeight,
+                "whist-lab-thirteen-card-hand-" + profile.fileKey(), Set.of(), (view, capture, checks) -> {
+                    evidence.addAll(capture);
+                    checkCaptureSize(adb, capture, captureProfile, checks);
+                    publishCheckpoint(ui, trace, captureProfile, "Inspect the thirteen-card hand, view " + view,
+                            capture, checks);
+                });
     }
 }

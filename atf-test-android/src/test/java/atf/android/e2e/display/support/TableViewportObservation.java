@@ -1,6 +1,7 @@
 package atf.android.e2e.display.support;
 
 import atf.android.e2e.driver.AndroidUiDriver;
+import atf.android.e2e.driver.hierarchy.HierarchyDocument;
 import atf.android.e2e.display.profile.ResponsiveDisplayProfile;
 import atf.android.whist.evidence.HandIndexAudit.Box;
 import atf.android.whist.evidence.TableViewportAudit;
@@ -18,13 +19,27 @@ public final class TableViewportObservation {
 
     public static List<AtfAssertion> inspect(AndroidUiDriver ui,String xml,ResponsiveDisplayProfile profile,
             int handCards,boolean completeTrick) throws Exception {
+        return inspect(ui, xml, profile, handCards, completeTrick, false);
+    }
+
+    public static List<AtfAssertion> inspectVisibleHand(AndroidUiDriver ui, String xml,
+            ResponsiveDisplayProfile profile, int handCards, boolean completeTrick) throws Exception {
+        String hand = "Your hand, " + handCards + " cards.";
+        boolean scrollingHand = HierarchyDocument.nodes(xml).stream().anyMatch(node ->
+                node.description().equals(hand) && node.scrollable()
+                        && node.className().equals("android.widget.HorizontalScrollView"));
+        return inspect(ui, xml, profile, handCards, completeTrick, scrollingHand);
+    }
+
+    private static List<AtfAssertion> inspect(AndroidUiDriver ui, String xml, ResponsiveDisplayProfile profile,
+            int handCards, boolean completeTrick, boolean scrollingHand) throws Exception {
         double density=profile.density()/160.0;
         var expected=new TableViewportAudit.Requirements(4,handCards,completeTrick?4:0,
                 (int)Math.round(ResponsiveDisplayProfile.HAND_CARD_FACE_HEIGHT_DP*density),
                 (int)Math.round(profile.playedCardFaceHeightDp()*density),
                 (int)Math.floor(44*density));
         var snapshot = decode(ui,xml,profile);
-        var checks = new ArrayList<>(TableViewportAudit.inspect(snapshot,expected));
+        var checks = new ArrayList<>(TableViewportAudit.inspect(snapshot, expected, scrollingHand));
         checks.addAll(inspectActions(ui,xml,profile,completeTrick ? 0 : 1));
         var trump = ui.descriptions(xml).stream().filter(value -> value.startsWith("Trump")).findFirst();
         int trumpWidth = trump.isPresent() ? box(ui.boundsForDescription(xml,trump.get())).right()
@@ -38,7 +53,7 @@ public final class TableViewportObservation {
                     expected.handFaceHeight()+" px",height+" px",Math.abs(height-expected.handFaceHeight())<=1));
             int width=face.right()-face.left();
             int expectedWidth=(int)Math.round(ResponsiveDisplayProfile.HAND_CARD_FACE_WIDTH_DP*density);
-            boolean trailing=index==snapshot.handFaces().size()-1;
+            boolean trailing = !scrollingHand && index == snapshot.handFaces().size() - 1;
             checks.add(new AtfAssertion(trailing?"Requested trailing hand-card width":"Exposed hand-card band: "+index,
                     trailing?expectedWidth+" px":"positive exposed band, at most "+expectedWidth+" px",
                     width+" px",trailing?Math.abs(width-expectedWidth)<=1:width>0&&width<=expectedWidth+1));

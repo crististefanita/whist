@@ -25,14 +25,14 @@ public final class SimultaneousTableChecks {
             String xml = ui.awaitDescriptionContaining("Your hand, " + handSize + " cards.", WAIT);
             var checks = auditSnapshot(ui, xml, profile, handSize, completeTrick);
             record(ui, adb, trace, evidence, profile,
-                    completeTrick ? "See all four trick cards, twelve hand cards and four seats without scrolling"
-                            : "See thirteen hand cards and every seat without scrolling", checks);
+                    completeTrick ? "See the header, four seats, four trick cards and the visible hand together"
+                            : "See the header, four seats and the visible hand together", checks);
         }
     }
 
     /** Decodes a recorded hierarchy without sending device commands. */
     public static List<atf.reporting.contract.AtfAssertion> auditSnapshot(AndroidUiDriver ui, String xml,
             ResponsiveDisplayProfile profile, int handSize, boolean completeTrick) throws Exception {
-        return TableViewportObservation.inspect(ui,xml,profile,handSize,completeTrick);
+        return TableViewportObservation.inspectVisibleHand(ui, xml, profile, handSize, completeTrick);
     }
 }

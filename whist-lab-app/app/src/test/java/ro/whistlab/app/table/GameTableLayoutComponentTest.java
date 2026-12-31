@@ -53,7 +53,7 @@ public final class GameTableLayoutComponentTest extends atf.gradle.audit.GradleA
 
     @Test public void cardHeightsApplyTheTenPercentReductionOnceWithOnePortraitProportion() {
 
-        atf.gradle.audit.GradleInputs.fixture("Fixture before first assertion", "declared constant 1", 98, "declared constant 2", 0.9f, "declared constant 3", 78, "declared constant 4", 63, "declared constant 5", 1f, "declared constant 6", 1.3f, "declared constant 7", 1.5f, "declared constant 8", 2f, "declared constant 9", 71, "declared constant 10", 599, "declared constant 11", 600, "declared constant 12", 116, "declared constant 13", 280, "declared constant 14", 313, "declared constant 15", 353, "declared constant 16", 560, "declared constant 17", 1, "declared constant 18", 13, "declared constant 19", "Only overlap changes with the hand size", "declared constant 20", 88, "declared constant 21", 0);
+        atf.gradle.audit.GradleInputs.fixture("Fixture before first assertion", "declared constant 1", 98, "declared constant 2", 0.9f, "declared constant 3", 78, "declared constant 4", 63, "declared constant 5", 1f, "declared constant 6", 1.3f, "declared constant 7", 1.5f, "declared constant 8", 2f, "declared constant 9", 71, "declared constant 10", 599, "declared constant 11", 600, "declared constant 12", 116, "declared constant 13", 280, "declared constant 14", 313, "declared constant 15", 353, "declared constant 16", 560, "declared constant 17", 1, "declared constant 18", 13, "declared constant 19", "Card-face width is fixed across hand sizes", "declared constant 20", 88, "declared constant 21", 0);
         assertEquals("HandLayoutMetrics.cardHeightDp() must equal Math.round(98 * 0.9F)", Math.round(98 * 0.9f), HandLayoutMetrics.cardHeightDp());
         assertEquals("TrickCardMetrics.CARD_HEIGHT_DP must equal Math.round(78 * 0.9F)", Math.round(78 * 0.9f), TrickCardMetrics.CARD_HEIGHT_DP);
         assertEquals("HandLayoutMetrics.cardWidthDp(1.0F) must equal 63", 63, HandLayoutMetrics.cardWidthDp(1f));
@@ -95,32 +95,6 @@ public final class GameTableLayoutComponentTest extends atf.gradle.audit.GradleA
         }
         assertEquals("All 1020 fans retain every conditional invariant", 3300L, checks.checkedPairs());
         checks.publish();
-    }
-
-    @Test public void longerHandsPreserveTheEightCardPitchAtFractionalDensities() {
-        var matrixChecks = new ExhaustiveMatrixChecks();
-        atf.gradle.audit.GradleInputs.fixture("Fixed pitch and full private hand width", "hand sizes", new int[]{10, 13, 17},
-                "reference cards", 8, "expected pairs", 1176);
-        for (int width : new int[]{280, 313, 353, 560}) for (float density : new float[]{1f, 1.5f, 2.25f, 2.625f, 2.75f, 3.5f}) {
-            int viewport = Math.round(width * density);
-            int glyph = Math.round(17 * density);
-            var reference = HandLayoutMetrics.fan(8, viewport, density, 1f, glyph);
-            for (int count : new int[]{10, 13, 17}) {
-                var fan = HandLayoutMetrics.fan(count, viewport, density, 1f, glyph);
-                int content = reference.cardWidth() + (count - 1) * reference.advance();
-                matrixChecks.at("width=" + width + ", density=" + density + ", cards=" + count + ", viewport=" + viewport);
-                matrixChecks.equal("Longer hands keep the eight-card face width", reference.cardWidth(), fan.cardWidth());
-                matrixChecks.equal("Longer hands keep the eight-card pitch", reference.advance(), fan.advance());
-                matrixChecks.equal("The full hand width is available to the viewport", Math.max(viewport, content), fan.width());
-                matrixChecks.equal("The complete last face fits within the scrollable hand", true,
-                        fan.left(count - 1) + fan.cardWidth() <= fan.width());
-                for (int card = 1; card < count; card++) {
-                    matrixChecks.equal("The exposed hand index remains readable", true, fan.left(card) - fan.left(card - 1) >= glyph);
-                }
-            }
-        }
-        assertEquals("The hand size and density matrix remains complete", 1176L, matrixChecks.checkedPairs());
-        matrixChecks.publish();
     }
 
     @Test public void invalidScalesAndMeasuredExtentsCannotInventAValidHand() {

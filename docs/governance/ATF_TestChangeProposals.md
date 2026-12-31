@@ -4925,18 +4925,50 @@ testChanges:
     status: ACTIVE
     base: 8eea49489634c5278ea07ca447424f5b52db2215
     expires: 2027-01-31
-    reason: Preserve the eight-card pitch and readable ranks in longer private hands, with horizontal scrolling for the extra content.
-    proof: 'gradlew.bat --offline :app:testDebugUnitTest --tests ro.whistlab.app.table.GameTableLayoutComponentTest --tests ro.whistlab.app.localization.WhistUiTextTest'
+    reason: Verify the eight-card pitch and rank width in portable unit tests. Retain the measured Android fan and localised menu checks at component level.
+    proof: 'gradlew.bat --offline -Pcardui.only=core :card-table-core:unitTest --tests ro.cardtable.ui.hand.HandLayoutMetricsTest'
     paths:
       - whist-lab-app/app/src/test/java/ro/whistlab/app/localization/WhistUiTextTest.java
       - whist-lab-app/app/src/test/java/ro/whistlab/app/table/GameTableLayoutComponentTest.java
+      - whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/hand/HandLayoutMetricsTest.java
   - id: WHIST-HAND-EIGHT-CARD-PITCH-RO
     status: ACTIVE
     base: 2d65b53c73eba1b75bea66aa32444fed21d4fb9e
     expires: 2027-01-31
-    reason: Preserve the eight-card pitch and readable ranks in longer private hands, with horizontal scrolling for the extra content.
-    proof: 'gradlew.bat --offline :app:testDebugUnitTest --tests ro.whistlab.app.table.GameTableLayoutComponentTest --tests ro.whistlab.app.localization.WhistUiTextTest'
+    reason: Verify the eight-card pitch and rank width in portable unit tests. Retain the measured Android fan and localised menu checks at component level.
+    proof: 'gradlew.bat --offline -Pcardui.only=core :card-table-core:unitTest --tests ro.cardtable.ui.hand.HandLayoutMetricsTest'
     paths:
       - whist-lab-app/app/src/test/java/ro/whistlab/app/localization/WhistUiTextTest.java
       - whist-lab-app/app/src/test/java/ro/whistlab/app/table/GameTableLayoutComponentTest.java
+      - whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/hand/HandLayoutMetricsTest.java
+  - id: WHIST-HAND-SCROLL-RESPONSIVE-EN
+    status: ACTIVE
+    base: 8eea49489634c5278ea07ca447424f5b52db2215
+    expires: 2027-01-31
+    reason: Verify the visible hand with the header and seats in one frame, and audit all thirteen card indices across paired captures after horizontal gestures.
+    proof: 'mvn -o -B -ntp -pl atf-test-android -am -Dtest=TableViewportAuditComponentTest,TableViewportObservationComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-test-android/src/main/java/atf/android/whist/evidence/TableViewportAudit.java
+      - atf-test-android/src/test/java/atf/android/e2e/display/component/TableViewportObservationComponentTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ResponsiveMenuChecks.java
+      - atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/SimultaneousTableChecks.java
+      - atf-test-android/src/test/java/atf/android/e2e/display/support/TableViewportObservation.java
+      - atf-test-android/src/test/java/atf/android/e2e/display/flow/WhistDenseLayoutE2eTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ThirteenCardHandScroll.java
+      - atf-test-android/src/test/java/atf/android/e2e/gameplay/presentation/ThirteenCardBiddingCheck.java
+  - id: WHIST-HAND-SCROLL-RESPONSIVE-RO
+    status: ACTIVE
+    base: 2d65b53c73eba1b75bea66aa32444fed21d4fb9e
+    expires: 2027-01-31
+    reason: Verify the visible hand with the header and seats in one frame, and audit all thirteen card indices across paired captures after horizontal gestures.
+    proof: 'mvn -o -B -ntp -pl atf-test-android -am -Dtest=TableViewportAuditComponentTest,TableViewportObservationComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-test-android/src/main/java/atf/android/whist/evidence/TableViewportAudit.java
+      - atf-test-android/src/test/java/atf/android/e2e/display/component/TableViewportObservationComponentTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ResponsiveMenuChecks.java
+      - atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/SimultaneousTableChecks.java
+      - atf-test-android/src/test/java/atf/android/e2e/display/support/TableViewportObservation.java
+      - atf-test-android/src/test/java/atf/android/e2e/display/flow/WhistDenseLayoutE2eTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ThirteenCardHandScroll.java
+      - atf-test-android/src/test/java/atf/android/e2e/gameplay/presentation/ThirteenCardBiddingCheck.java
 ```
