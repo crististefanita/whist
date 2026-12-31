@@ -163,16 +163,20 @@ Suita Web a trecut 114/114 și verificările JVM Android au trecut 88/88. Rapoar
 
 <a id="thirteen-card-first-fold"></a>
 
+<a id="thirteen-card-all-seats"></a>
+
 ## Mâna de 13 cărți pe Android compact
 
 APK-ul QA 0.37.0 semnat local a rulat Whist Descending la patru locuri pe același emulator Android API 28, la 720 × 1280 și 440 dpi.
 
 | Pereche PNG și XML | Observație |
 |---|---|
-| Prima tură manuală de joc, înainte de orice gest | Mâna este vizibilă pe toți cei 319 px ai înălțimii, cu nouă indici de carte complet lizibili. |
-| Derulare orizontală, de la stânga la dreapta | Toate cele 13 cărți sunt accesibile. 2♠ marchează capătul stâng, iar 10♦ se vede complet la dreapta, la lățimea de 173 px. |
-| Derulare orizontală înapoi | Vederea inițială cu 2♠ revine. Antetul, atuul, masa vizibilă și locul jucătorului rămân fixe în toate capturile. |
+| Prima tură manuală de joc, înainte de orice gest | Toate cele patru locuri și mâna pe toți cei 319 px ai înălțimii sunt vizibile. |
+| Derulare orizontală până la capătul din dreapta | Toate cele 13 cărți sunt accesibile, iar 10♦ se vede complet la lățimea de 173 px. |
+| Derulare orizontală înapoi la capătul din stânga | 2♠ revine în aceeași poziție. Antetul, atuul, masa și toate cele patru locuri rămân fixe. |
 
-- **Vedere compactă.** La prima afișare, cele trei locuri adverse sunt deasupra zonei vizibile și se văd prin derularea mesei. [Calificarea locală și indexul capturilor](../fan13-first-fold-qualification.json)
-- **Display.** Trei verificări de geometrie și încadrare a textului pentru atu au trecut la JUnit portabil. Gradle a validat referința 104/104, apoi 101/101 Display și 33/33 unitare pe candidat. În același format Extent, raportul a scăzut cu 287.373 B.
-- **Referință.** Proba anterioară pe dispozitiv cerea o derulare verticală inițială. Ea păstrează capturile originale și mutarea separată la unitar a geometriei mesei. [Recipisa de referință](../fan13-display-qualification.json)
+[Calificarea locală și indexul PNG/XML](../fan13-all-seats-qualification.json)
+
+- **Masa compactă.** Meciul păstrează același aranjament la licitație și joc. Opțiunile de licitație se derulează lângă butonul fix de confirmare.
+- **Display.** Cinci verificări izolate de geometrie a locurilor au trecut la [JUnit portabil](../../../whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/seat/PlayerSeatMetricsTest.java). Gradle a validat referința 101/101, apoi 97/97 Display și 38/38 unitare. Extent a scăzut cu 56.054 B.
+- **Referințe.** Prima probă cerea derulare verticală. Proba următoare afișa mâna din prima tură, cu locurile adverse deasupra zonei vizibile. [Proba gestului](../fan13-display-qualification.json) · [Prima afișare a mâinii](../fan13-first-fold-qualification.json)

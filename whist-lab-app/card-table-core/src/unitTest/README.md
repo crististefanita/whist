@@ -10,6 +10,7 @@ Rulați `:card-table-core:unitTest` pentru a verifica deciziile portabile izolat
 - [Matricea mâinilor dense](java/ro/cardtable/ui/hand/HandLayoutMetricsTest.java) acoperă 9–17 cărți, șapte lățimi logice și șapte densități. Verifică spațierea de la opt cărți, indicii lizibili și expunerea completă a cărților de la ambele capete. [Geometria mâinii](java/ro/cardtable/ui/hand/HandGeometryTest.java) verifică rotunjirea și spațiul pentru ridicare.
 - [Geometria regiunilor mesei](java/ro/cardtable/ui/table/TableGeometryTest.java) verifică 2.376 de aranjamente distincte, încadrarea, suprapunerile și poziția locului jucătorului. Display păstrează probele care compun masa cu licitația și tranzițiile între faze.
 - [Încadrarea textului pentru atu](java/ro/cardtable/ui/table/TrumpTileTextFitTest.java) verifică spațiul pentru două rânduri, încadrarea valorilor și validarea măsurătorilor. Display păstrează probele pentru cartea redată și adaptoarele de joc.
+- [Măsurarea locurilor](java/ro/cardtable/ui/seat/PlayerSeatMetricsTest.java) verifică poziția indicatoarelor pe mai multe rânduri, recalcularea dimensiunilor, spațiul rezervat și alinierea. Display păstrează verificările etichetelor localizate și ale schimbărilor de fază.
 - Componentele compară profilurile măsurate de aranjare și verifică în Extent comportamentul adaptoarelor de joc.
 - Acceptanța pe platformă observă interfața redată.
 
