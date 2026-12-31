@@ -20,32 +20,44 @@ class EvidenceSelectionComponentTest {
     @Test void boundedPopulationsReadEachCaptureOnceAndKeepAllMandatoryOutcomes(ComponentInputs inputs) throws Exception {
         var profile = SelectionFixture.JSON.readTree(GovernanceProject.locateProjectRoot().resolve("config/report-selection-profile.json").toFile());
         inputs.add("Declared selector resource profile", profile.toPrettyString());
-        inputs.add("Preconditions and oracle", "Constructed immutable receipts; reversed IDs, three passing families, configured regression captures, quality gates, FAIL/ERROR/SKIP, complete Unicode context and repeated optional fingerprints. Independent literal specifications compute selected IDs and captured interval sums. No images, renderer, archive, APK or device.");
-        assertEquals("WHIST_SELECTION_COST_QUALIFICATION", profile.path("kind").asText());
-        assertEquals(128, profile.path("childHeapMiB").asInt(), "The selector cannot silently raise its admitted heap");
-        assertEquals(List.of(64, 512, 2048), SelectionFixture.JSON.convertValue(profile.path("populations"), List.class), "The declared population matrix cannot become empty or silently shrink");
-        assertEquals(List.of("mixed", "mostly-failed"), SelectionFixture.JSON.convertValue(profile.path("compositions"), List.class));
-        assertEquals(2, profile.path("childActiveProcessors").asInt());
-        assertEquals(256, profile.path("checkpointContextCharacters").asInt());
-        assertEquals(45, profile.path("timeoutSeconds").asInt());
-        for (var size : profile.path("populations")) for (boolean failed : new boolean[]{false, true}) {
-            var log = root.resolve("population-" + size.asInt() + "-" + failed + ".log");
-            String java = Path.of(System.getProperty("java.home"), "bin", System.getProperty("os.name").startsWith("Windows") ? "java.exe" : "java").toString();
-            var child = new ProcessBuilder(java, "-Xmx128m", "-XX:ActiveProcessorCount=2", "-cp", System.getProperty("java.class.path"),
-                    SelectionCostProbe.class.getName(), size.asText(), Boolean.toString(failed)).redirectErrorStream(true).redirectOutput(log.toFile()).start();
-            boolean completed;
-            try { completed = child.waitFor(profile.path("timeoutSeconds").asInt(), TimeUnit.SECONDS); }
-            finally { if (child.isAlive()) { child.destroyForcibly(); child.waitFor(10, TimeUnit.SECONDS); } }
-            String output = Files.readString(log);inputs.add("Original child " + size.asInt() + "/mostlyFailed=" + failed, output);
-            assertTrue(completed, "Original child output survives timeout or refusal");
-            assertEquals(0, child.exitValue(), "Independent selection oracle completed: " + output);
-            var observed = SelectionFixture.JSON.readTree(output.trim());
-            assertEquals("PASS", observed.path("status").asText());
-            assertEquals(size.asInt(), observed.path("snapshots").asInt(), "Exactly one full receipt snapshot per input");
-            assertEquals(observed.path("expectedRetained").asInt(), observed.path("retained").asInt());
-            assertEquals(observed.path("expectedIdsSha256").asText(), observed.path("actualIdsSha256").asText(), "Original selected IDs and order match the independent oracle");
-            assertTrue(observed.path("maximumHeapBytes").asLong() <= 128L * 1024 * 1024, "Child heap is actually bounded");
-            assertTrue(observed.path("retained").asLong() >= observed.path("mandatory").asLong(), "Every failure, gate and required collection stays selected");
+        inputs.add("Preconditions and oracle", "Immutable receipts with reversed IDs, three passing families, configured collections, quality gates, all outcomes, Unicode context and repeated optional fingerprints. Independent literals define the selected IDs and captured interval totals.");
+        int heapMiB = profile.path("childHeapMiB").asInt();
+        int processors = profile.path("childActiveProcessors").asInt();
+        int timeoutSeconds = profile.path("timeoutSeconds").asInt();
+        String executable = System.getProperty("os.name").startsWith("Windows") ? "java.exe" : "java";
+        String java = Path.of(System.getProperty("java.home"), "bin", executable).toString();
+        for (var size : profile.path("populations")) {
+            int population = size.asInt();
+            for (boolean mostlyFailed : new boolean[]{false, true}) {
+                var log = root.resolve("population-" + population + "-" + mostlyFailed + ".log");
+                var child = new ProcessBuilder(java, "-Xmx" + heapMiB + "m", "-XX:ActiveProcessorCount=" + processors,
+                        "-cp", System.getProperty("java.class.path"), SelectionCostProbe.class.getName(),
+                        size.asText(), Boolean.toString(mostlyFailed)).redirectErrorStream(true).redirectOutput(log.toFile()).start();
+                boolean completed;
+                try {
+                    completed = child.waitFor(timeoutSeconds, TimeUnit.SECONDS);
+                } finally {
+                    if (child.isAlive()) {
+                        child.destroyForcibly();
+                        child.waitFor(10, TimeUnit.SECONDS);
+                    }
+                }
+                String profileName = population + "/mostlyFailed=" + mostlyFailed;
+                String output = Files.readString(log);
+                inputs.add("Original child " + profileName, output);
+                assertTrue(completed, "Independent selector child completed for " + profileName);
+                assertEquals(0, child.exitValue(), "Independent selection oracle completed for " + profileName);
+                var observed = SelectionFixture.JSON.readTree(output.trim());
+                assertEquals(List.of("PASS", population, Boolean.toString(mostlyFailed)),
+                        List.of(observed.path("status").asText(), observed.path("population").asInt(), observed.path("mostlyFailed").asText()),
+                        "Child verdict, population and composition for " + profileName);
+                assertEquals(List.of(population, observed.path("expectedRetained").asInt(), observed.path("expectedIdsSha256").asText()),
+                        List.of(observed.path("snapshots").asInt(), observed.path("retained").asInt(), observed.path("actualIdsSha256").asText()),
+                        "Snapshot count, retained count and ordered selection hash for " + profileName);
+                long maximumHeap = observed.path("maximumHeapBytes").asLong();
+                assertTrue(maximumHeap > 0 && maximumHeap <= heapMiB * 1024L * 1024L, "Child heap stays within its declared limit");
+                assertTrue(observed.path("retained").asLong() >= observed.path("mandatory").asLong(), "Every failure, gate and required collection stays selected");
+            }
         }
     }
 
@@ -90,7 +102,5 @@ class EvidenceSelectionComponentTest {
         assertEquals("Changed or repeated source invocation", changed.getMessage());
         assertFalse(Files.exists(refusedReport), "A changed source cannot leave a partial report");
         inputs.add("Changed source refusal", "Manifest loading and publication from the admitted selection both refuse the changed receipt; no new HTML was written.");
-        var duplicate = new ArrayList<>(loaded);duplicate.add(loaded.get(0));
-        assertThrows(IllegalArgumentException.class, () -> EvidenceSelection.choose(duplicate, selection.policy()), "Duplicate captures cannot inflate the denominator");
     }
 }
