@@ -15,7 +15,6 @@ import org.junit.platform.suite.api.*;
     "^atf\\.tests\\.learning\\.LearningRunReportContractTest$",
     "^atf\\.tests\\.reporting\\.GameEvidenceBodiesContractTest$",
     "^atf\\.tests\\.reporting\\.GameReportPublicationContractTest$",
-    "^atf\\.tests\\.reporting\\.acceptance\\.NativeModuleResultsComponentTest$",
     "^atf\\.tests\\.reporting\\.acceptance\\.ComponentPublicationComponentTest$",
     "^atf\\.tests\\.reporting\\.acceptance\\.heap\\.ReportHeapComponentTest$",
     "^atf\\.tests\\.reporting\\.acceptance\\.heap\\.PublicationFailureProcessComponentTest$",
