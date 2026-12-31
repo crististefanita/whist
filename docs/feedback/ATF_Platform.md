@@ -68,7 +68,8 @@ Extinde [probele de istoric păstrate](../game/ATF_ScoreHistory.md#verificarea-m
 - APK-ul candidat păstrează antetul, detaliile mâinii și atuul vizibile înainte și după depunerea cărții la cinci și șase locuri, în EN și RO. [Calificarea pereche a antetului](../../artifacts/qualification/web-compact-android/README.md#compact-header-fix)
 - La cinci locuri, capturile noi ale APK-ului și Chrome în EN și RO folosesc aceeași sesiune Android compactă și aceeași stare de joc validă. [Calificarea la cinci locuri](../../artifacts/qualification/web-compact-android/README.md#compact-five-fresh)
 - Reluările anterioare cu APK-ul semnat 0.36.0 s-au oprit în serviciile Android înainte de capturile de joc pe profilul compact. [Recipisa reluării cu APK semnat](../../artifacts/qualification/web-compact-android/evidence/signed-0360-compact-retry.json) · [Starea după repornire](../../artifacts/qualification/web-compact-android/evidence/signed-0360-post-restart-health.json) · [Recipisa ultimei verificări](../../artifacts/qualification/web-compact-android/evidence/signed-0360-latest-health.json)
-- La 720 × 1280 și 440 dpi, APK-ul semnat 0.36.1 a afișat parțial comanda de reguli în primul ecran, în EN și RO. Toate cele șase comenzi și dedicația încap în Chrome și în buildul Android local de calificare. Reverifică remedierea în următorul APK semnat. [Calificarea meniului pe același Android](../../artifacts/qualification/web-compact-android/README.md#compact-home-0361)
+- [Referința semnată 0.36.1 și remedierea locală](../../artifacts/qualification/web-compact-android/README.md#compact-home-0361) păstrează capturile originale.
+- APK-ul semnat 0.37.0 și Chrome au afișat toate cele șase comenzi și dedicația la 720 × 1280 și 440 dpi, în EN și RO. Atingerea a deschis cititorul de reguli în ambii clienți. [Calificarea pe același Android](../../artifacts/0.37.0/reports/diagnostics/web16-compact-home.json)
 
 | Suprafață | Verificare rămasă |
 |---|---|

@@ -1,0 +1,1129 @@
+{
+  "schemaVersion": 2,
+  "releaseVersion": "0.37.0",
+  "catalogued": false,
+  "scope": {
+    "baselineVersion": "0.36.1",
+    "baselineCommit": "3b574a1964388626b06af6d70d65fa559cf1884e",
+    "baselineFingerprint": "1834c6d8a4c40c3e161bb205e4c987febbed7ac911f79c01057ce1c7d13148c0",
+    "candidateFingerprint": "84194b7c94a6abc33770e029ec582623ae1138af9693c4f30cf1cc91f5c61930"
+  },
+  "kind": "USER_FLOW",
+  "userFlowChanged": true,
+  "androidVersionMetadataOnly": true,
+  "changes": [
+    {
+      "path": "README.md",
+      "kind": "MODIFIED",
+      "rule": "documentation",
+      "e2eGroups": []
+    },
+    {
+      "path": "atf-test-android/src/test/java/atf/android/evidence/AndroidScreenshotEvidenceUnitTest.java",
+      "kind": "MODIFIED",
+      "rule": "non-runtime",
+      "e2eGroups": []
+    },
+    {
+      "path": "atf-tests/README.md",
+      "kind": "MODIFIED",
+      "rule": "documentation",
+      "e2eGroups": []
+    },
+    {
+      "path": "atf-tests/src/main/java/atf/tests/documentation/DocumentationInventory.java",
+      "kind": "MODIFIED",
+      "rule": "non-runtime",
+      "e2eGroups": []
+    },
+    {
+      "path": "atf-tests/src/test/java/atf/tests/contracts/AndroidInlineScreenshotReportContractTest.java",
+      "kind": "DELETED",
+      "rule": "non-runtime",
+      "e2eGroups": []
+    },
+    {
+      "path": "atf-tests/src/test/java/atf/tests/contracts/LegacyUiMediaReportContractTest.java",
+      "kind": "MODIFIED",
+      "rule": "non-runtime",
+      "e2eGroups": []
+    },
+    {
+      "path": "atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationPolicyGovernanceTest.java",
+      "kind": "MODIFIED",
+      "rule": "non-runtime",
+      "e2eGroups": []
+    },
+    {
+      "path": "atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java",
+      "kind": "MODIFIED",
+      "rule": "non-runtime",
+      "e2eGroups": []
+    },
+    {
+      "path": "atf-tests/src/test/java/atf/tests/reporting/acceptance/NativeModuleResultsComponentTest.java",
+      "kind": "DELETED",
+      "rule": "non-runtime",
+      "e2eGroups": []
+    },
+    {
+      "path": "atf-tests/src/test/java/atf/tests/reporting/acceptance/NativeModuleResultsUnitTest.java",
+      "kind": "MODIFIED",
+      "rule": "non-runtime",
+      "e2eGroups": []
+    },
+    {
+      "path": "atf-tests/src/test/java/atf/tests/suites/components/AtfReportingComponentSuite.java",
+      "kind": "MODIFIED",
+      "rule": "non-runtime",
+      "e2eGroups": []
+    },
+    {
+      "path": "atf-tests/tools/android-e2e-provenance.mjs",
+      "kind": "MODIFIED",
+      "rule": "non-runtime",
+      "e2eGroups": []
+    },
+    {
+      "path": "atf-tests/tools/android-e2e-runtime-scope.test.mjs",
+      "kind": "MODIFIED",
+      "rule": "non-runtime",
+      "e2eGroups": []
+    },
+    {
+      "path": "config/atf-component-collections.json",
+      "kind": "MODIFIED",
+      "rule": "non-runtime",
+      "e2eGroups": []
+    },
+    {
+      "path": "config/atf-component-dependencies.json",
+      "kind": "MODIFIED",
+      "rule": "non-runtime",
+      "e2eGroups": []
+    },
+    {
+      "path": "config/atf-component-reader-seals.json",
+      "kind": "MODIFIED",
+      "rule": "non-runtime",
+      "e2eGroups": []
+    },
+    {
+      "path": "config/documentation-editions.json",
+      "kind": "MODIFIED",
+      "rule": "non-runtime",
+      "e2eGroups": []
+    },
+    {
+      "path": "config/gradle-audit-collections.properties",
+      "kind": "MODIFIED",
+      "rule": "non-runtime",
+      "e2eGroups": []
+    },
+    {
+      "path": "config/report-producers.json",
+      "kind": "MODIFIED",
+      "rule": "non-runtime",
+      "e2eGroups": []
+    },
+    {
+      "path": "docs/feedback/ATF_Platform.md",
+      "kind": "MODIFIED",
+      "rule": "documentation",
+      "e2eGroups": []
+    },
+    {
+      "path": "docs/feedback/README.md",
+      "kind": "MODIFIED",
+      "rule": "documentation",
+      "e2eGroups": []
+    },
+    {
+      "path": "docs/governance/ATF_TestChangeProposals.md",
+      "kind": "MODIFIED",
+      "rule": "documentation",
+      "e2eGroups": []
+    },
+    {
+      "path": "docs/testing/execution/ATF_CollectionExecution.md",
+      "kind": "MODIFIED",
+      "rule": "documentation",
+      "e2eGroups": []
+    },
+    {
+      "path": "docs/testing/reporting/ATF_Audit.md",
+      "kind": "MODIFIED",
+      "rule": "documentation",
+      "e2eGroups": []
+    },
+    {
+      "path": "docs/testing/reporting/README.md",
+      "kind": "MODIFIED",
+      "rule": "documentation",
+      "e2eGroups": []
+    },
+    {
+      "path": "whist-lab-app/app/build.gradle",
+      "kind": "MODIFIED",
+      "rule": "android-version-metadata",
+      "e2eGroups": []
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/screens/MenuScreens.java",
+      "kind": "MODIFIED",
+      "rule": "unclassified-or-shared-runtime",
+      "e2eGroups": [
+        "signed-release-smoke",
+        "signed-release-bidding",
+        "signed-release-auto-game",
+        "history-release-sanity",
+        "signed-release-achievements",
+        "signed-release-home-profile",
+        "responsive-ui-sanity"
+      ]
+    },
+    {
+      "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/menu/HomeMenu.java",
+      "kind": "MODIFIED",
+      "rule": "card-table-ui",
+      "e2eGroups": [
+        "signed-release-home-profile",
+        "responsive-ui-sanity",
+        "signed-release-auto-game",
+        "signed-release-achievements"
+      ]
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/menu/HomeMenuLayout.java",
+      "kind": "ADDED",
+      "rule": "card-table-core",
+      "e2eGroups": [
+        "signed-release-home-profile",
+        "responsive-ui-sanity",
+        "signed-release-auto-game",
+        "history-release-sanity",
+        "signed-release-achievements"
+      ]
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/menu/HomeMenuLayoutTest.java",
+      "kind": "ADDED",
+      "rule": "non-runtime",
+      "e2eGroups": []
+    }
+  ],
+  "componentGroups": [
+    "atf-validation",
+    "atf-test-android",
+    "atf-tests",
+    "whist-lab-app-bidding",
+    "whist-lab-app-commands",
+    "whist-lab-app-display",
+    "whist-lab-app-history",
+    "whist-lab-app-achievements",
+    "whist-lab-app-atf-card-table-ui",
+    "whist-lab-app-ai",
+    "whist-lab-app-rules",
+    "whist-lab-app-card-table-core",
+    "release-tools",
+    "atf-tests-documentation",
+    "atf-tests-provenance",
+    "atf-tests-android",
+    "atf-tests-github",
+    "atf-tests-orchestration",
+    "atf-tests-reporting"
+  ],
+  "components": [
+    {
+      "group": "atf-validation",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY",
+      "affectedGroups": [
+        "atf-test-android",
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting",
+        "whist-lab-app-achievements",
+        "whist-lab-app-ai",
+        "whist-lab-app-atf-card-table-ui",
+        "whist-lab-app-bidding",
+        "whist-lab-app-card-table-core",
+        "whist-lab-app-commands",
+        "whist-lab-app-display",
+        "whist-lab-app-history",
+        "whist-lab-app-rules"
+      ],
+      "affectedInputs": []
+    },
+    {
+      "group": "atf-test-android",
+      "decision": "RUN",
+      "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+      "affectedGroups": [
+        "atf-test-android",
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting",
+        "whist-lab-app-achievements",
+        "whist-lab-app-ai",
+        "whist-lab-app-atf-card-table-ui",
+        "whist-lab-app-bidding",
+        "whist-lab-app-card-table-core",
+        "whist-lab-app-commands",
+        "whist-lab-app-display",
+        "whist-lab-app-history",
+        "whist-lab-app-rules"
+      ],
+      "affectedInputs": [
+        "atf-test-android/src/test/java/atf/android/evidence/AndroidScreenshotEvidenceUnitTest.java"
+      ]
+    },
+    {
+      "group": "atf-tests",
+      "decision": "RUN",
+      "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+      "affectedGroups": [
+        "atf-test-android",
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting",
+        "whist-lab-app-achievements",
+        "whist-lab-app-ai",
+        "whist-lab-app-atf-card-table-ui",
+        "whist-lab-app-bidding",
+        "whist-lab-app-card-table-core",
+        "whist-lab-app-commands",
+        "whist-lab-app-display",
+        "whist-lab-app-history",
+        "whist-lab-app-rules"
+      ],
+      "affectedInputs": [
+        "README.md",
+        "atf-test-android/src/test/java/atf/android/evidence/AndroidScreenshotEvidenceUnitTest.java",
+        "atf-tests/README.md",
+        "atf-tests/src/main/java/atf/tests/documentation/DocumentationInventory.java",
+        "atf-tests/src/test/java/atf/tests/contracts/AndroidInlineScreenshotReportContractTest.java",
+        "atf-tests/src/test/java/atf/tests/contracts/LegacyUiMediaReportContractTest.java",
+        "atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationPolicyGovernanceTest.java",
+        "atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java",
+        "atf-tests/src/test/java/atf/tests/reporting/acceptance/NativeModuleResultsComponentTest.java",
+        "atf-tests/src/test/java/atf/tests/reporting/acceptance/NativeModuleResultsUnitTest.java",
+        "atf-tests/src/test/java/atf/tests/suites/components/AtfReportingComponentSuite.java",
+        "atf-tests/tools/android-e2e-provenance.mjs",
+        "atf-tests/tools/android-e2e-runtime-scope.test.mjs",
+        "config/atf-component-collections.json",
+        "config/atf-component-dependencies.json",
+        "config/atf-component-reader-seals.json",
+        "config/documentation-editions.json",
+        "config/gradle-audit-collections.properties",
+        "config/report-producers.json",
+        "docs/feedback/ATF_Platform.md",
+        "docs/feedback/README.md",
+        "docs/governance/ATF_TestChangeProposals.md",
+        "docs/testing/execution/ATF_CollectionExecution.md",
+        "docs/testing/reporting/ATF_Audit.md",
+        "docs/testing/reporting/README.md",
+        "whist-lab-app/app/src/main/java/ro/whistlab/app/screens/MenuScreens.java",
+        "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/menu/HomeMenu.java",
+        "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/menu/HomeMenuLayout.java",
+        "whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/menu/HomeMenuLayoutTest.java"
+      ]
+    },
+    {
+      "group": "whist-lab-app-bidding",
+      "decision": "RUN",
+      "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+      "affectedGroups": [
+        "atf-test-android",
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting",
+        "whist-lab-app-achievements",
+        "whist-lab-app-ai",
+        "whist-lab-app-atf-card-table-ui",
+        "whist-lab-app-bidding",
+        "whist-lab-app-card-table-core",
+        "whist-lab-app-commands",
+        "whist-lab-app-display",
+        "whist-lab-app-history",
+        "whist-lab-app-rules"
+      ],
+      "affectedInputs": [
+        "config/gradle-audit-collections.properties",
+        "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/menu/HomeMenu.java",
+        "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/menu/HomeMenuLayout.java"
+      ]
+    },
+    {
+      "group": "whist-lab-app-commands",
+      "decision": "RUN",
+      "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+      "affectedGroups": [
+        "atf-test-android",
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting",
+        "whist-lab-app-achievements",
+        "whist-lab-app-ai",
+        "whist-lab-app-atf-card-table-ui",
+        "whist-lab-app-bidding",
+        "whist-lab-app-card-table-core",
+        "whist-lab-app-commands",
+        "whist-lab-app-display",
+        "whist-lab-app-history",
+        "whist-lab-app-rules"
+      ],
+      "affectedInputs": [
+        "config/gradle-audit-collections.properties",
+        "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/menu/HomeMenu.java",
+        "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/menu/HomeMenuLayout.java"
+      ]
+    },
+    {
+      "group": "whist-lab-app-display",
+      "decision": "RUN",
+      "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+      "affectedGroups": [
+        "atf-test-android",
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting",
+        "whist-lab-app-achievements",
+        "whist-lab-app-ai",
+        "whist-lab-app-atf-card-table-ui",
+        "whist-lab-app-bidding",
+        "whist-lab-app-card-table-core",
+        "whist-lab-app-commands",
+        "whist-lab-app-display",
+        "whist-lab-app-history",
+        "whist-lab-app-rules"
+      ],
+      "affectedInputs": [
+        "config/gradle-audit-collections.properties",
+        "whist-lab-app/app/src/main/java/ro/whistlab/app/screens/MenuScreens.java",
+        "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/menu/HomeMenu.java",
+        "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/menu/HomeMenuLayout.java"
+      ]
+    },
+    {
+      "group": "whist-lab-app-history",
+      "decision": "RUN",
+      "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+      "affectedGroups": [
+        "atf-test-android",
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting",
+        "whist-lab-app-achievements",
+        "whist-lab-app-ai",
+        "whist-lab-app-atf-card-table-ui",
+        "whist-lab-app-bidding",
+        "whist-lab-app-card-table-core",
+        "whist-lab-app-commands",
+        "whist-lab-app-display",
+        "whist-lab-app-history",
+        "whist-lab-app-rules"
+      ],
+      "affectedInputs": [
+        "config/gradle-audit-collections.properties",
+        "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/menu/HomeMenu.java",
+        "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/menu/HomeMenuLayout.java"
+      ]
+    },
+    {
+      "group": "whist-lab-app-achievements",
+      "decision": "RUN",
+      "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+      "affectedGroups": [
+        "atf-test-android",
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting",
+        "whist-lab-app-achievements",
+        "whist-lab-app-ai",
+        "whist-lab-app-atf-card-table-ui",
+        "whist-lab-app-bidding",
+        "whist-lab-app-card-table-core",
+        "whist-lab-app-commands",
+        "whist-lab-app-display",
+        "whist-lab-app-history",
+        "whist-lab-app-rules"
+      ],
+      "affectedInputs": [
+        "config/gradle-audit-collections.properties",
+        "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/menu/HomeMenu.java",
+        "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/menu/HomeMenuLayout.java"
+      ]
+    },
+    {
+      "group": "whist-lab-app-atf-card-table-ui",
+      "decision": "RUN",
+      "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+      "affectedGroups": [
+        "atf-test-android",
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting",
+        "whist-lab-app-achievements",
+        "whist-lab-app-ai",
+        "whist-lab-app-atf-card-table-ui",
+        "whist-lab-app-bidding",
+        "whist-lab-app-card-table-core",
+        "whist-lab-app-commands",
+        "whist-lab-app-display",
+        "whist-lab-app-history",
+        "whist-lab-app-rules"
+      ],
+      "affectedInputs": [
+        "config/gradle-audit-collections.properties",
+        "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/menu/HomeMenu.java",
+        "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/menu/HomeMenuLayout.java"
+      ]
+    },
+    {
+      "group": "whist-lab-app-ai",
+      "decision": "RUN",
+      "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+      "affectedGroups": [
+        "atf-test-android",
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting",
+        "whist-lab-app-achievements",
+        "whist-lab-app-ai",
+        "whist-lab-app-atf-card-table-ui",
+        "whist-lab-app-bidding",
+        "whist-lab-app-card-table-core",
+        "whist-lab-app-commands",
+        "whist-lab-app-display",
+        "whist-lab-app-history",
+        "whist-lab-app-rules"
+      ],
+      "affectedInputs": [
+        "config/gradle-audit-collections.properties"
+      ]
+    },
+    {
+      "group": "whist-lab-app-rules",
+      "decision": "RUN",
+      "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+      "affectedGroups": [
+        "atf-test-android",
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting",
+        "whist-lab-app-achievements",
+        "whist-lab-app-ai",
+        "whist-lab-app-atf-card-table-ui",
+        "whist-lab-app-bidding",
+        "whist-lab-app-card-table-core",
+        "whist-lab-app-commands",
+        "whist-lab-app-display",
+        "whist-lab-app-history",
+        "whist-lab-app-rules"
+      ],
+      "affectedInputs": [
+        "config/gradle-audit-collections.properties"
+      ]
+    },
+    {
+      "group": "whist-lab-app-card-table-core",
+      "decision": "RUN",
+      "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+      "affectedGroups": [
+        "atf-test-android",
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting",
+        "whist-lab-app-achievements",
+        "whist-lab-app-ai",
+        "whist-lab-app-atf-card-table-ui",
+        "whist-lab-app-bidding",
+        "whist-lab-app-card-table-core",
+        "whist-lab-app-commands",
+        "whist-lab-app-display",
+        "whist-lab-app-history",
+        "whist-lab-app-rules"
+      ],
+      "affectedInputs": [
+        "config/gradle-audit-collections.properties",
+        "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/menu/HomeMenuLayout.java",
+        "whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/menu/HomeMenuLayoutTest.java"
+      ]
+    },
+    {
+      "group": "release-tools",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY",
+      "affectedGroups": [
+        "atf-test-android",
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting",
+        "whist-lab-app-achievements",
+        "whist-lab-app-ai",
+        "whist-lab-app-atf-card-table-ui",
+        "whist-lab-app-bidding",
+        "whist-lab-app-card-table-core",
+        "whist-lab-app-commands",
+        "whist-lab-app-display",
+        "whist-lab-app-history",
+        "whist-lab-app-rules"
+      ],
+      "affectedInputs": []
+    },
+    {
+      "group": "atf-tests-documentation",
+      "decision": "RUN",
+      "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+      "affectedGroups": [
+        "atf-test-android",
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting",
+        "whist-lab-app-achievements",
+        "whist-lab-app-ai",
+        "whist-lab-app-atf-card-table-ui",
+        "whist-lab-app-bidding",
+        "whist-lab-app-card-table-core",
+        "whist-lab-app-commands",
+        "whist-lab-app-display",
+        "whist-lab-app-history",
+        "whist-lab-app-rules"
+      ],
+      "affectedInputs": [
+        "README.md",
+        "atf-test-android/src/test/java/atf/android/evidence/AndroidScreenshotEvidenceUnitTest.java",
+        "atf-tests/README.md",
+        "atf-tests/src/main/java/atf/tests/documentation/DocumentationInventory.java",
+        "atf-tests/src/test/java/atf/tests/contracts/AndroidInlineScreenshotReportContractTest.java",
+        "atf-tests/src/test/java/atf/tests/contracts/LegacyUiMediaReportContractTest.java",
+        "atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationPolicyGovernanceTest.java",
+        "atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java",
+        "atf-tests/src/test/java/atf/tests/reporting/acceptance/NativeModuleResultsComponentTest.java",
+        "atf-tests/src/test/java/atf/tests/reporting/acceptance/NativeModuleResultsUnitTest.java",
+        "atf-tests/src/test/java/atf/tests/suites/components/AtfReportingComponentSuite.java",
+        "atf-tests/tools/android-e2e-provenance.mjs",
+        "atf-tests/tools/android-e2e-runtime-scope.test.mjs",
+        "config/atf-component-collections.json",
+        "config/atf-component-dependencies.json",
+        "config/atf-component-reader-seals.json",
+        "config/documentation-editions.json",
+        "config/gradle-audit-collections.properties",
+        "config/report-producers.json",
+        "docs/feedback/ATF_Platform.md",
+        "docs/feedback/README.md",
+        "docs/governance/ATF_TestChangeProposals.md",
+        "docs/testing/execution/ATF_CollectionExecution.md",
+        "docs/testing/reporting/ATF_Audit.md",
+        "docs/testing/reporting/README.md",
+        "whist-lab-app/app/src/main/java/ro/whistlab/app/screens/MenuScreens.java",
+        "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/menu/HomeMenu.java",
+        "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/menu/HomeMenuLayout.java",
+        "whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/menu/HomeMenuLayoutTest.java"
+      ]
+    },
+    {
+      "group": "atf-tests-provenance",
+      "decision": "RUN",
+      "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+      "affectedGroups": [
+        "atf-test-android",
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting",
+        "whist-lab-app-achievements",
+        "whist-lab-app-ai",
+        "whist-lab-app-atf-card-table-ui",
+        "whist-lab-app-bidding",
+        "whist-lab-app-card-table-core",
+        "whist-lab-app-commands",
+        "whist-lab-app-display",
+        "whist-lab-app-history",
+        "whist-lab-app-rules"
+      ],
+      "affectedInputs": [
+        "README.md",
+        "atf-test-android/src/test/java/atf/android/evidence/AndroidScreenshotEvidenceUnitTest.java",
+        "atf-tests/README.md",
+        "atf-tests/src/main/java/atf/tests/documentation/DocumentationInventory.java",
+        "atf-tests/src/test/java/atf/tests/contracts/AndroidInlineScreenshotReportContractTest.java",
+        "atf-tests/src/test/java/atf/tests/contracts/LegacyUiMediaReportContractTest.java",
+        "atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationPolicyGovernanceTest.java",
+        "atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java",
+        "atf-tests/src/test/java/atf/tests/reporting/acceptance/NativeModuleResultsComponentTest.java",
+        "atf-tests/src/test/java/atf/tests/reporting/acceptance/NativeModuleResultsUnitTest.java",
+        "atf-tests/src/test/java/atf/tests/suites/components/AtfReportingComponentSuite.java",
+        "atf-tests/tools/android-e2e-provenance.mjs",
+        "atf-tests/tools/android-e2e-runtime-scope.test.mjs",
+        "config/atf-component-collections.json",
+        "config/atf-component-dependencies.json",
+        "config/atf-component-reader-seals.json",
+        "config/documentation-editions.json",
+        "config/gradle-audit-collections.properties",
+        "config/report-producers.json",
+        "docs/feedback/ATF_Platform.md",
+        "docs/feedback/README.md",
+        "docs/governance/ATF_TestChangeProposals.md",
+        "docs/testing/execution/ATF_CollectionExecution.md",
+        "docs/testing/reporting/ATF_Audit.md",
+        "docs/testing/reporting/README.md",
+        "whist-lab-app/app/src/main/java/ro/whistlab/app/screens/MenuScreens.java",
+        "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/menu/HomeMenu.java",
+        "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/menu/HomeMenuLayout.java",
+        "whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/menu/HomeMenuLayoutTest.java"
+      ]
+    },
+    {
+      "group": "atf-tests-android",
+      "decision": "RUN",
+      "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+      "affectedGroups": [
+        "atf-test-android",
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting",
+        "whist-lab-app-achievements",
+        "whist-lab-app-ai",
+        "whist-lab-app-atf-card-table-ui",
+        "whist-lab-app-bidding",
+        "whist-lab-app-card-table-core",
+        "whist-lab-app-commands",
+        "whist-lab-app-display",
+        "whist-lab-app-history",
+        "whist-lab-app-rules"
+      ],
+      "affectedInputs": [
+        "README.md",
+        "atf-test-android/src/test/java/atf/android/evidence/AndroidScreenshotEvidenceUnitTest.java",
+        "atf-tests/README.md",
+        "atf-tests/src/main/java/atf/tests/documentation/DocumentationInventory.java",
+        "atf-tests/src/test/java/atf/tests/contracts/AndroidInlineScreenshotReportContractTest.java",
+        "atf-tests/src/test/java/atf/tests/contracts/LegacyUiMediaReportContractTest.java",
+        "atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationPolicyGovernanceTest.java",
+        "atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java",
+        "atf-tests/src/test/java/atf/tests/reporting/acceptance/NativeModuleResultsComponentTest.java",
+        "atf-tests/src/test/java/atf/tests/reporting/acceptance/NativeModuleResultsUnitTest.java",
+        "atf-tests/src/test/java/atf/tests/suites/components/AtfReportingComponentSuite.java",
+        "atf-tests/tools/android-e2e-provenance.mjs",
+        "atf-tests/tools/android-e2e-runtime-scope.test.mjs",
+        "config/atf-component-collections.json",
+        "config/atf-component-dependencies.json",
+        "config/atf-component-reader-seals.json",
+        "config/documentation-editions.json",
+        "config/gradle-audit-collections.properties",
+        "config/report-producers.json",
+        "docs/feedback/ATF_Platform.md",
+        "docs/feedback/README.md",
+        "docs/governance/ATF_TestChangeProposals.md",
+        "docs/testing/execution/ATF_CollectionExecution.md",
+        "docs/testing/reporting/ATF_Audit.md",
+        "docs/testing/reporting/README.md",
+        "whist-lab-app/app/src/main/java/ro/whistlab/app/screens/MenuScreens.java",
+        "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/menu/HomeMenu.java",
+        "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/menu/HomeMenuLayout.java",
+        "whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/menu/HomeMenuLayoutTest.java"
+      ]
+    },
+    {
+      "group": "atf-tests-github",
+      "decision": "RUN",
+      "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+      "affectedGroups": [
+        "atf-test-android",
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting",
+        "whist-lab-app-achievements",
+        "whist-lab-app-ai",
+        "whist-lab-app-atf-card-table-ui",
+        "whist-lab-app-bidding",
+        "whist-lab-app-card-table-core",
+        "whist-lab-app-commands",
+        "whist-lab-app-display",
+        "whist-lab-app-history",
+        "whist-lab-app-rules"
+      ],
+      "affectedInputs": [
+        "README.md",
+        "atf-test-android/src/test/java/atf/android/evidence/AndroidScreenshotEvidenceUnitTest.java",
+        "atf-tests/README.md",
+        "atf-tests/src/main/java/atf/tests/documentation/DocumentationInventory.java",
+        "atf-tests/src/test/java/atf/tests/contracts/AndroidInlineScreenshotReportContractTest.java",
+        "atf-tests/src/test/java/atf/tests/contracts/LegacyUiMediaReportContractTest.java",
+        "atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationPolicyGovernanceTest.java",
+        "atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java",
+        "atf-tests/src/test/java/atf/tests/reporting/acceptance/NativeModuleResultsComponentTest.java",
+        "atf-tests/src/test/java/atf/tests/reporting/acceptance/NativeModuleResultsUnitTest.java",
+        "atf-tests/src/test/java/atf/tests/suites/components/AtfReportingComponentSuite.java",
+        "atf-tests/tools/android-e2e-provenance.mjs",
+        "atf-tests/tools/android-e2e-runtime-scope.test.mjs",
+        "config/atf-component-collections.json",
+        "config/atf-component-dependencies.json",
+        "config/atf-component-reader-seals.json",
+        "config/documentation-editions.json",
+        "config/gradle-audit-collections.properties",
+        "config/report-producers.json",
+        "docs/feedback/ATF_Platform.md",
+        "docs/feedback/README.md",
+        "docs/governance/ATF_TestChangeProposals.md",
+        "docs/testing/execution/ATF_CollectionExecution.md",
+        "docs/testing/reporting/ATF_Audit.md",
+        "docs/testing/reporting/README.md",
+        "whist-lab-app/app/src/main/java/ro/whistlab/app/screens/MenuScreens.java",
+        "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/menu/HomeMenu.java",
+        "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/menu/HomeMenuLayout.java",
+        "whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/menu/HomeMenuLayoutTest.java"
+      ]
+    },
+    {
+      "group": "atf-tests-orchestration",
+      "decision": "RUN",
+      "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+      "affectedGroups": [
+        "atf-test-android",
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting",
+        "whist-lab-app-achievements",
+        "whist-lab-app-ai",
+        "whist-lab-app-atf-card-table-ui",
+        "whist-lab-app-bidding",
+        "whist-lab-app-card-table-core",
+        "whist-lab-app-commands",
+        "whist-lab-app-display",
+        "whist-lab-app-history",
+        "whist-lab-app-rules"
+      ],
+      "affectedInputs": [
+        "README.md",
+        "atf-test-android/src/test/java/atf/android/evidence/AndroidScreenshotEvidenceUnitTest.java",
+        "atf-tests/README.md",
+        "atf-tests/src/main/java/atf/tests/documentation/DocumentationInventory.java",
+        "atf-tests/src/test/java/atf/tests/contracts/AndroidInlineScreenshotReportContractTest.java",
+        "atf-tests/src/test/java/atf/tests/contracts/LegacyUiMediaReportContractTest.java",
+        "atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationPolicyGovernanceTest.java",
+        "atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java",
+        "atf-tests/src/test/java/atf/tests/reporting/acceptance/NativeModuleResultsComponentTest.java",
+        "atf-tests/src/test/java/atf/tests/reporting/acceptance/NativeModuleResultsUnitTest.java",
+        "atf-tests/src/test/java/atf/tests/suites/components/AtfReportingComponentSuite.java",
+        "atf-tests/tools/android-e2e-provenance.mjs",
+        "atf-tests/tools/android-e2e-runtime-scope.test.mjs",
+        "config/atf-component-collections.json",
+        "config/atf-component-dependencies.json",
+        "config/atf-component-reader-seals.json",
+        "config/documentation-editions.json",
+        "config/gradle-audit-collections.properties",
+        "config/report-producers.json",
+        "docs/feedback/ATF_Platform.md",
+        "docs/feedback/README.md",
+        "docs/governance/ATF_TestChangeProposals.md",
+        "docs/testing/execution/ATF_CollectionExecution.md",
+        "docs/testing/reporting/ATF_Audit.md",
+        "docs/testing/reporting/README.md",
+        "whist-lab-app/app/src/main/java/ro/whistlab/app/screens/MenuScreens.java",
+        "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/menu/HomeMenu.java",
+        "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/menu/HomeMenuLayout.java",
+        "whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/menu/HomeMenuLayoutTest.java"
+      ]
+    },
+    {
+      "group": "atf-tests-reporting",
+      "decision": "RUN",
+      "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+      "affectedGroups": [
+        "atf-test-android",
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting",
+        "whist-lab-app-achievements",
+        "whist-lab-app-ai",
+        "whist-lab-app-atf-card-table-ui",
+        "whist-lab-app-bidding",
+        "whist-lab-app-card-table-core",
+        "whist-lab-app-commands",
+        "whist-lab-app-display",
+        "whist-lab-app-history",
+        "whist-lab-app-rules"
+      ],
+      "affectedInputs": [
+        "README.md",
+        "atf-test-android/src/test/java/atf/android/evidence/AndroidScreenshotEvidenceUnitTest.java",
+        "atf-tests/README.md",
+        "atf-tests/src/main/java/atf/tests/documentation/DocumentationInventory.java",
+        "atf-tests/src/test/java/atf/tests/contracts/AndroidInlineScreenshotReportContractTest.java",
+        "atf-tests/src/test/java/atf/tests/contracts/LegacyUiMediaReportContractTest.java",
+        "atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationPolicyGovernanceTest.java",
+        "atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java",
+        "atf-tests/src/test/java/atf/tests/reporting/acceptance/NativeModuleResultsComponentTest.java",
+        "atf-tests/src/test/java/atf/tests/reporting/acceptance/NativeModuleResultsUnitTest.java",
+        "atf-tests/src/test/java/atf/tests/suites/components/AtfReportingComponentSuite.java",
+        "atf-tests/tools/android-e2e-provenance.mjs",
+        "atf-tests/tools/android-e2e-runtime-scope.test.mjs",
+        "config/atf-component-collections.json",
+        "config/atf-component-dependencies.json",
+        "config/atf-component-reader-seals.json",
+        "config/documentation-editions.json",
+        "config/gradle-audit-collections.properties",
+        "config/report-producers.json",
+        "docs/feedback/ATF_Platform.md",
+        "docs/feedback/README.md",
+        "docs/governance/ATF_TestChangeProposals.md",
+        "docs/testing/execution/ATF_CollectionExecution.md",
+        "docs/testing/reporting/ATF_Audit.md",
+        "docs/testing/reporting/README.md",
+        "whist-lab-app/app/src/main/java/ro/whistlab/app/screens/MenuScreens.java",
+        "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/menu/HomeMenu.java",
+        "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/menu/HomeMenuLayout.java",
+        "whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/menu/HomeMenuLayoutTest.java"
+      ]
+    }
+  ],
+  "runComponentGroups": [
+    "atf-test-android",
+    "atf-tests",
+    "whist-lab-app-bidding",
+    "whist-lab-app-commands",
+    "whist-lab-app-display",
+    "whist-lab-app-history",
+    "whist-lab-app-achievements",
+    "whist-lab-app-atf-card-table-ui",
+    "whist-lab-app-ai",
+    "whist-lab-app-rules",
+    "whist-lab-app-card-table-core",
+    "atf-tests-documentation",
+    "atf-tests-provenance",
+    "atf-tests-android",
+    "atf-tests-github",
+    "atf-tests-orchestration",
+    "atf-tests-reporting"
+  ],
+  "requiredE2eGroups": [
+    "history-release-sanity",
+    "responsive-ui-sanity",
+    "signed-release-achievements",
+    "signed-release-auto-game",
+    "signed-release-bidding",
+    "signed-release-home-profile",
+    "signed-release-smoke"
+  ],
+  "androidVersionBaselineSha256": "b172cea1a0f599cc77ea5501ede011763ea247eabc9c5b246ebfa0611b9ca6cb",
+  "androidVersionComponentEvidence": {
+    "atf-validation": {
+      "provenance": "9cc0f63ba22d97309393447c47eb92b0dbbde1d49d84582f9100b0c0f3f14913",
+      "inputs": "64edd9256939886517a7950c2be638cef08ecf6037b600a29a27741607f22864",
+      "execution": "9eeaf8f68a8e1817b7b3c4f03c17b08babab42dcd945a2d85378002eb163248a",
+      "report": "c38a9b8933f9511fce9bec977856f0d2c6754c98a4f45a71a5fc6e641f8d6fa7",
+      "tests": 19
+    },
+    "atf-test-android": {
+      "provenance": "9cc0f63ba22d97309393447c47eb92b0dbbde1d49d84582f9100b0c0f3f14913",
+      "inputs": "64edd9256939886517a7950c2be638cef08ecf6037b600a29a27741607f22864",
+      "execution": "17f6b900e1c61b85ce20eb89a5cbdfad194ae6eb507c0cae40f22302415edac4",
+      "report": "7c4e50282e49ce3ec6f8b9b88dd2c367934b5a0276c04353131eccff88c21749",
+      "tests": 323
+    },
+    "atf-tests": {
+      "provenance": "d70d55c7a874207068bc9409b85809e0b7ef5868b9b3c743100e7d935c403c18",
+      "inputs": "6344b94a6efd35dd72f85a5624c07743698aee8357324b924ed74f0326b0e854",
+      "execution": "6a9e008ae5a578f34489dfb0af8150d8138c93805441871a7bbb9ac11ad2e9fb",
+      "report": "b7a9abda0bffe34e69e8f66b1020c17f45fc27c284a714cd85572185eab0e231",
+      "tests": 158
+    },
+    "whist-lab-app-bidding": {
+      "provenance": "9cc0f63ba22d97309393447c47eb92b0dbbde1d49d84582f9100b0c0f3f14913",
+      "inputs": "64edd9256939886517a7950c2be638cef08ecf6037b600a29a27741607f22864",
+      "execution": "d02495c0bbb7b5a5e23975c88eb1ed082eb95ffd9b7a05232d385b5f6d5957b9",
+      "report": "2ed28c63234fd655c2f4f2bde7d48ee69be2033b2658dba6d2ce5cd8e1313083",
+      "tests": 255
+    },
+    "whist-lab-app-commands": {
+      "provenance": "9cc0f63ba22d97309393447c47eb92b0dbbde1d49d84582f9100b0c0f3f14913",
+      "inputs": "64edd9256939886517a7950c2be638cef08ecf6037b600a29a27741607f22864",
+      "execution": "d697d91b7738862211189c3fbe49b6d94856a7a4d9c45c6fe326106235f78e99",
+      "report": "05b8865bda11145797213ddbb42dcf5ac14528ffa07726f47fc7d174de3ef355",
+      "tests": 128
+    },
+    "whist-lab-app-display": {
+      "provenance": "9cc0f63ba22d97309393447c47eb92b0dbbde1d49d84582f9100b0c0f3f14913",
+      "inputs": "64edd9256939886517a7950c2be638cef08ecf6037b600a29a27741607f22864",
+      "execution": "384c423b2010d5a9d640de6f3f9f6cc72cbf0351e735a6cb5d16131693562dfb",
+      "report": "6b00a572614b0eeb4635f013862fe62933f520e1e43f24d68a8186801772f3a5",
+      "tests": 112
+    },
+    "whist-lab-app-history": {
+      "provenance": "9cc0f63ba22d97309393447c47eb92b0dbbde1d49d84582f9100b0c0f3f14913",
+      "inputs": "64edd9256939886517a7950c2be638cef08ecf6037b600a29a27741607f22864",
+      "execution": "50d4348514ebf7fd27e6d67db6ba61d501fae2a1b4248ac21328edd20a61de84",
+      "report": "f04bab6d327980064cadbc7f5502e11eb8c94567d8a3c1264c5d9fe3d89ad061",
+      "tests": 71
+    },
+    "whist-lab-app-achievements": {
+      "provenance": "9cc0f63ba22d97309393447c47eb92b0dbbde1d49d84582f9100b0c0f3f14913",
+      "inputs": "64edd9256939886517a7950c2be638cef08ecf6037b600a29a27741607f22864",
+      "execution": "ca1f33b9757e3aa01a6193fe11cd277fbdc74f0648773ab55b301721ea1a0742",
+      "report": "1ab1daa91c31632c580ed222cdc036b21525f5f9121928d89dcf22f5213391c6",
+      "tests": 28
+    },
+    "whist-lab-app-atf-card-table-ui": {
+      "provenance": "9cc0f63ba22d97309393447c47eb92b0dbbde1d49d84582f9100b0c0f3f14913",
+      "inputs": "64edd9256939886517a7950c2be638cef08ecf6037b600a29a27741607f22864",
+      "execution": "fc997380e9e5684c041fa6b919d4a4f03886fd752fbbd8f39eda989a7929b414",
+      "report": "609c2d1aed5ee6c468d0678abe6c4517c446a852cf40c69e78f7ba58ce1fb0e8",
+      "tests": 10
+    },
+    "whist-lab-app-ai": {
+      "provenance": "9cc0f63ba22d97309393447c47eb92b0dbbde1d49d84582f9100b0c0f3f14913",
+      "inputs": "64edd9256939886517a7950c2be638cef08ecf6037b600a29a27741607f22864",
+      "execution": "e38861b778ce2a25a7a568c058e9476c860caafe8cc0f7577e3f04ec2f208e2c",
+      "report": "1492c06df5a123f15b12305f5c4dc009ba693e7aa21c326cc757e222fb354b15",
+      "tests": 1
+    },
+    "whist-lab-app-rules": {
+      "provenance": "9cc0f63ba22d97309393447c47eb92b0dbbde1d49d84582f9100b0c0f3f14913",
+      "inputs": "64edd9256939886517a7950c2be638cef08ecf6037b600a29a27741607f22864",
+      "execution": "b92def244397251670f5432754ec43c9a8a2774848246ad8646b8b25f65b0146",
+      "report": "8b8c87d890fd141ed405a9f321d985b7d4304bbff320bf7f6221864f40000358",
+      "tests": 40
+    },
+    "whist-lab-app-card-table-core": {
+      "provenance": "9cc0f63ba22d97309393447c47eb92b0dbbde1d49d84582f9100b0c0f3f14913",
+      "inputs": "64edd9256939886517a7950c2be638cef08ecf6037b600a29a27741607f22864",
+      "execution": "ed46f9e654c5baa63fabe4fca6121bc697d13efacfa1cab8ffd85e15f95c4598",
+      "report": "f6b2e255c61a5db9943331c819481261c57e1246b3d11ff3013fc1ec7a5e5124",
+      "tests": 48
+    },
+    "release-tools": {
+      "provenance": "9cc0f63ba22d97309393447c47eb92b0dbbde1d49d84582f9100b0c0f3f14913",
+      "inputs": "64edd9256939886517a7950c2be638cef08ecf6037b600a29a27741607f22864",
+      "execution": "18a897406d97f9391de2af7fb6826ef114bacd06216a43b96cd6a9713957fa72",
+      "report": "b2c8c2b7a2d3ef78686563652d170314b2ac5aefd473cd58676da54d85cd31b8",
+      "tests": 24
+    },
+    "atf-tests-documentation": {
+      "provenance": "d70d55c7a874207068bc9409b85809e0b7ef5868b9b3c743100e7d935c403c18",
+      "inputs": "6344b94a6efd35dd72f85a5624c07743698aee8357324b924ed74f0326b0e854",
+      "execution": "7f17e02178e4122d4cf4c9e3e4c2f90706120cf2db792fdf273503687308a492",
+      "report": "417c02da8d6dc484a805f37a789a9a0ef04805878ff43cf49f7be636d586f1d6",
+      "tests": 215
+    },
+    "atf-tests-provenance": {
+      "provenance": "d70d55c7a874207068bc9409b85809e0b7ef5868b9b3c743100e7d935c403c18",
+      "inputs": "6344b94a6efd35dd72f85a5624c07743698aee8357324b924ed74f0326b0e854",
+      "execution": "e264d71978f60fe76ece064a90948f2c4a4dee73477e50d1f1cd80b5cbaec22b",
+      "report": "e2e5b8a42e85969ab8ee2bd66c69093d4ec68cf71cefae2432d9efbc51615bad",
+      "tests": 127
+    },
+    "atf-tests-android": {
+      "provenance": "d70d55c7a874207068bc9409b85809e0b7ef5868b9b3c743100e7d935c403c18",
+      "inputs": "6344b94a6efd35dd72f85a5624c07743698aee8357324b924ed74f0326b0e854",
+      "execution": "516fc5c20d51136c127b722fc346d24014e7cf3b01c4b1000173d5e3c4214422",
+      "report": "72845438668c035d1a246a377c5356ad475c90b67b3f11a9a0b40584a1498458",
+      "tests": 55
+    },
+    "atf-tests-github": {
+      "provenance": "d70d55c7a874207068bc9409b85809e0b7ef5868b9b3c743100e7d935c403c18",
+      "inputs": "6344b94a6efd35dd72f85a5624c07743698aee8357324b924ed74f0326b0e854",
+      "execution": "8388c2fe87f8af10eb3197114bb833af8cdb597bb1af27a18d41b4ab04d12653",
+      "report": "0f218473af2aa92c049107752c41b92ffe94ade682133b0cb4092fb5a0992ca9",
+      "tests": 37
+    }
+  },
+  "rulesBaselineSha256": "f97774d95b1de8a5b65432c95ee9dcca58d9a820cdf2bfa0c994a0e665bc14d2",
+  "evidence": [
+    {
+      "path": "artifacts/index.json",
+      "sha256": "c0ec81333fd8aa6dd0455634a339c2e41f20e20a1fc32add23f12d136f4b2afa",
+      "jsonPointer": "/versions",
+      "line": 4
+    },
+    {
+      "path": "artifacts/0.36.1/release-validation.json",
+      "sha256": "45362e8bcbf259c31aa588ad496fe94cdf5da6f759383ff5a645a03dcfddc664",
+      "jsonPointer": "/source",
+      "line": 30
+    },
+    {
+      "path": "artifacts/0.36.1/reports/apk-inputs.json",
+      "sha256": "f74df7754d8f917d82a523268f716f39a0578f4dd42f9815e246ee1944885119",
+      "jsonPointer": "/fingerprint",
+      "line": 4
+    }
+  ]
+}
