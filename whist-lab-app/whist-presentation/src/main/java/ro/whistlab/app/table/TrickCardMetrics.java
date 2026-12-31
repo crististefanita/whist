@@ -3,6 +3,7 @@ package ro.whistlab.app.table;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import ro.whistlab.app.cards.CardFaceMetrics;
 
 /** Stable, seat-oriented trick slots; the full number of rows is reserved before play. */
@@ -78,18 +79,27 @@ final class TrickCardMetrics {
 
     /** A single public row fits the compact three-player table without shortening any cards. */
     static Layout compactThreePlayer(int tableWidthDp, float fontScale, ro.cardtable.ui.table.TableViewportPolicy viewport) {
-        var standard = forTable(3, tableWidthDp, fontScale, viewport);
-        int cardWidth = standard.cardWidthDp();
-        List<Slot> slots = List.of(
-                new Slot(0, 0, centeredLeft(tableWidthDp, cardWidth, 3)),
-                new Slot(1, 0, centeredLeft(tableWidthDp, cardWidth, 1)),
-                new Slot(2, 0, centeredLeft(tableWidthDp, cardWidth, 5)));
-        return new Layout(3, 1, cardWidth, standard.cardHeightDp(), standard.playerLabelHeightDp(),
-                standard.itemVerticalPaddingDp(), standard.centerWidthDp(), standard.safeCenterWidthDp(),
-                standard.cellHeightDp(), standard.cellHeightDp(), standard.cellHeightDp(), slots);
+        return singleRow(forTable(3, tableWidthDp, fontScale, viewport), 3, tableWidthDp);
     }
 
-    private static int centeredLeft(int tableWidthDp, int cardWidthDp, int sixths) {
-        return (int) Math.round(tableWidthDp * sixths / 6.0 - cardWidthDp / 2.0);
+    static Optional<Layout> compactRowIfFits(int players, int tableWidthDp, float fontScale,
+            ro.cardtable.ui.table.TableViewportPolicy viewport) {
+        var standard = forTable(players, tableWidthDp, fontScale, viewport);
+        if (tableWidthDp / players < standard.cardWidthDp() + viewport.regionGapDp()) return Optional.empty();
+        return Optional.of(singleRow(standard, players, tableWidthDp));
+    }
+
+    private static Layout singleRow(Layout standard, int players, int tableWidthDp) {
+        int cardWidth = standard.cardWidthDp();
+        int middle = players / 2;
+        List<Slot> slots = new ArrayList<>();
+        for (int seat = 0; seat < players; seat++) {
+            int column = seat == 0 ? middle : (seat <= middle ? seat - 1 : seat);
+            double center = tableWidthDp * (column + 0.5) / players;
+            slots.add(new Slot(seat, 0, (int) Math.round(center - cardWidth / 2.0)));
+        }
+        return new Layout(players, 1, cardWidth, standard.cardHeightDp(), standard.playerLabelHeightDp(),
+                standard.itemVerticalPaddingDp(), standard.centerWidthDp(), standard.safeCenterWidthDp(),
+                standard.cellHeightDp(), standard.cellHeightDp(), standard.cellHeightDp(), slots);
     }
 }

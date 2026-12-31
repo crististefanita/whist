@@ -214,8 +214,11 @@ public final class GameTablePanel extends LinearLayout {
 
     private ViewGroup buildRoundTable(int tableWidthDp) {
         float fontScale = getResources().getConfiguration().fontScale;
-        var reservation = TableLayoutMetrics.matchCenterReservation(state.mode(),
-                state.players().size(), tableWidthDp, fontScale, viewport);
+        int players = state.players().size();
+        var compactHand = TableLayoutMetrics.compactHandReservation(
+                players, state.handSize(), tableWidthDp, fontScale, viewport);
+        var reservation = compactHand.orElseGet(
+                () -> TableLayoutMetrics.matchCenterReservation(state.mode(), players, tableWidthDp, fontScale, viewport));
         var trickLayout = reservation.trickLayout();
         var centerSpec = reservation.center(tableWidthDp, fontScale, bidding, bidOptions.size());
         float density = getResources().getDisplayMetrics().density;
@@ -231,18 +234,19 @@ public final class GameTablePanel extends LinearLayout {
         board.setTag("game-board");
         board.setClipChildren(false);
 
+        boolean compactDense = compactHand.isPresent();
         for (GameSession.PlayerSnapshot player : state.players()) {
-            board.addView(buildSeat(player, stableBadgeHeightPx));
+            board.addView(buildSeat(player, stableBadgeHeightPx, compactDense));
         }
-        View center = bidding ? buildBiddingCenter(tableWidthDp, reservation.useBidStrip())
+        View center = bidding ? buildBiddingCenter(tableWidthDp, reservation.useBidStrip(), compactDense)
                 : buildCurrentTrick(trickLayout);
         board.addView(center);
         return board;
     }
 
-    private View buildBiddingCenter(int tableWidthDp, boolean useStrip) {
+    private View buildBiddingCenter(int tableWidthDp, boolean useStrip, boolean inlineSubmit) {
         LinearLayout center = new LinearLayout(context);
-        center.setOrientation(VERTICAL);
+        center.setOrientation(inlineSubmit ? HORIZONTAL : VERTICAL);
         center.setGravity(Gravity.CENTER);
         int columns = useStrip ? bidOptions.size() : BidGridMetrics.columnCount(bidOptions.size(), tableWidthDp);
 
@@ -277,11 +281,14 @@ public final class GameTablePanel extends LinearLayout {
                 params.setMargins(dp(2), dp(1), dp(2), dp(1));
                 row.addView(choice, params);
             }
-            center.addView(useStrip ? scrollableBidRow(row) : row, new LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, dp(BidGridMetrics.CHOICE_ROW_DP)));
+            int rowHeight = dp(BidGridMetrics.CHOICE_ROW_DP);
+            LayoutParams rowParams = inlineSubmit ? new LayoutParams(0, rowHeight, 1f)
+                    : new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, rowHeight);
+            center.addView(useStrip ? scrollableBidRow(row) : row, rowParams);
         }
-        center.addView(buildBidSubmission(), new LayoutParams(dp(BidGridMetrics.SUBMIT_WIDTH_DP),
-                dp(BidGridMetrics.SUBMIT_TARGET_DP)));
+        LayoutParams submit = new LayoutParams(dp(BidGridMetrics.SUBMIT_WIDTH_DP), dp(BidGridMetrics.SUBMIT_TARGET_DP));
+        if (inlineSubmit) submit.leftMargin = dp(TableLayoutMetrics.INLINE_BID_GAP_DP);
+        center.addView(buildBidSubmission(), submit);
         return center;
     }
 
@@ -357,13 +364,13 @@ public final class GameTablePanel extends LinearLayout {
         choice.setContentDescription(copy.bidChoiceDescription(bid, selected));
     }
 
-    private View buildSeat(GameSession.PlayerSnapshot player, int stableBadgeHeightPx) {
+    private View buildSeat(GameSession.PlayerSnapshot player, int stableBadgeHeightPx, boolean fitFrameToContent) {
         var content = WhistTableContent.seat(player, turn.seat(), state.dealerSeat(), bidding, copy);
         LinearLayout frame = new PlayerSeatFrame(context, viewport.isCompact())
                 .buildInlineFacts(content, viewport.seatVerticalPaddingDp());
         return new PlayerSeatView(context, frame, copy.seatTurnBadge(bidding),
                 WhistTableContent.showsTurnBadge(content, bidding),
-                player.seat(), viewport.isCompact(), stableBadgeHeightPx);
+                player.seat(), viewport.isCompact(), stableBadgeHeightPx, fitFrameToContent);
     }
 
     private View buildCurrentTrick(TrickCardMetrics.Layout layout) {

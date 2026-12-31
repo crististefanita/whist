@@ -22,13 +22,16 @@ final class GameBoardLayout extends ro.cardtable.ui.table.android.BoardLayout {
 
     static int renderedCenterHeightPx(TableLayoutMetrics.CenterReservation reservation, float density) {
         // Match the rounded individual bid rows and the rounded last trick row and offset.
+        var trick = reservation.trickLayout();
+        int playing = Math.round((trick.rows() - 1) * trick.rowStrideDp() * density)
+                + Math.round(trick.cellHeightDp() * density);
+        if (reservation.biddingHeightDp() <= BidGridMetrics.CHOICE_ROW_DP) {
+            return Math.max(playing, Math.round(reservation.biddingHeightDp() * density));
+        }
         int bidRows = (reservation.biddingHeightDp() - BidGridMetrics.SUBMIT_TARGET_DP)
                 / BidGridMetrics.CHOICE_ROW_DP;
         int bidding = bidRows * Math.round(BidGridMetrics.CHOICE_ROW_DP * density)
                 + Math.round(BidGridMetrics.SUBMIT_TARGET_DP * density);
-        var trick = reservation.trickLayout();
-        int playing = Math.round((trick.rows() - 1) * trick.rowStrideDp() * density)
-                + Math.round(trick.cellHeightDp() * density);
         return Math.max(bidding, playing);
     }
 }
