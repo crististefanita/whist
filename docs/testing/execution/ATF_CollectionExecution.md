@@ -37,19 +37,26 @@ The [Maven suite catalog](../../../config/atf-test-suites.json) binds each prima
 - The [reporting gate](../../../atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java) runs 87 unit cases and records their JUnit identities in one component invocation.
 - The [standalone report unit cases](../../../atf-tests/src/test/java/atf/tests/reporting/autonomy/StandaloneReportReferencesUnitTest.java) check the seal before reading a file and reject altered original values. The [Reporting component](../../../atf-tests/src/test/java/atf/tests/reporting/autonomy/StandaloneReportContractComponentTest.java) accepts the real detached report, refuses a report with an external link and checks the absent detached path.
 - The [native result inventory unit cases](../../../atf-tests/src/test/java/atf/tests/reporting/acceptance/NativeModuleResultsUnitTest.java) check synthetic Surefire XML, diagnostic inclusion and DOCTYPE refusal. The [combined acceptance publisher](../../../atf-tests/src/test/java/atf/tests/reporting/acceptance/CombinedAcceptanceReport.java) still reads the actual module results and publishes the aggregate.
-- The [current Reporting comparison](../../../artifacts/qualification/reporting-native-results-unit-shift.json) passed 29/29 at the published 0.36.1 baseline and 28/28 after moving one case. The primary unit suite passed 190/190. Both Extent originals restored offline byte for byte.
+- The [current Reporting comparison](../../../artifacts/0.37.0/reports/diagnostics/reporting-shift-left.json) passed 28/28 before and 27/27 after moving PNG conversion coverage to the unit suite. Component replay still checks the exact inline PNG under its checkpoint title.
 - The structure and shared assets match the [Reporting presentation contract](../reporting/ATF_Presentation.md).
 - The compact measurements include the template, locator, index and body pool for each report packed on its own. Each report retains the timing and evidence from its execution.
 - Compare canonical HTML and execution receipts using the [retention contract](../../platform/ATF_ReleaseRetention.md). Keep admitted Android captures with their scenarios and compare synthetic report mutations exactly.
 
 | Extent output | Before (B) | After (B) | Change (B) |
 |---|---:|---:|---:|
-| HTML | 3 165 741 | 3 149 986 | -15 755 |
-| Compact template | 21 117 | 21 410 | +293 |
-| Compact store | 2 540 061 | 2 539 061 | -1 000 |
+| HTML | 3 220 622 | 3 134 836 | -85 786 |
+| Compact store | 2 557 680 | 2 537 204 | -20 476 |
 
 <details>
 <summary><strong>Focused Extent comparisons and earlier qualifications</strong></summary>
+
+- The [Earlier native result inventory comparison](../../../artifacts/qualification/reporting-native-results-unit-shift.json) passed 29/29 at the published 0.36.1 baseline and 28/28 after moving one case. The primary unit suite passed 190/190. Both Extent originals restored offline byte for byte.
+
+| Extent output | Before (B) | After (B) | Change (B) |
+|---|---:|---:|---:|
+| HTML | 3 165 741 | 3 149 986 | -15 755 |
+| Compact template | 21 117 | 21 410 | +293 |
+| Compact store | 2 540 061 | 2 539 061 | -1 000 |
 
 - The [standalone seal comparison](../../../artifacts/qualification/reporting-standalone-seal-unit-shift.json) passed 29/29 on both sides. Controlled replay replaced the standalone component and unit-gate captures. Both HTML reports were restored offline byte for byte.
 

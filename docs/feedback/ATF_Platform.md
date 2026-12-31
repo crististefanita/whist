@@ -68,7 +68,8 @@ Extend the [retained history samples](../game/ATF_ScoreHistory.md#verification-o
 - The candidate APK keeps the header, hand details and trump visible before and after the played card at five and six seats in EN and RO. [Paired header qualification](../../artifacts/qualification/web-compact-android/README.md#compact-header-fix)
 - At five seats, fresh APK and Chrome captures in EN and RO use the same compact Android session and legal checkpoint. [Five-seat qualification](../../artifacts/qualification/web-compact-android/README.md#compact-five-fresh)
 - Earlier signed 0.36.0 retries stopped in Android framework services before the compact gameplay captures. [Signed retry receipt](../../artifacts/qualification/web-compact-android/evidence/signed-0360-compact-retry.json) · [Health after restart](../../artifacts/qualification/web-compact-android/evidence/signed-0360-post-restart-health.json) · [Latest health receipt](../../artifacts/qualification/web-compact-android/evidence/signed-0360-latest-health.json)
-- At 720 × 1280 and 440 dpi, signed 0.36.1 clipped the Rules action in the first viewport in EN and RO. Chrome and the local Android qualification build fit all six actions and the dedication. Retest the native fix in the next signed APK. [Same-device menu qualification](../../artifacts/qualification/web-compact-android/README.md#compact-home-0361)
+- [Signed 0.36.1 baseline and local repair](../../artifacts/qualification/web-compact-android/README.md#compact-home-0361) retain the original compact captures.
+- Signed 0.37.0 and Chrome showed all six home actions and the dedication at 720 × 1280 and 440 dpi in EN and RO. Touch opened the rules reader in both clients. [Same-device qualification](../../artifacts/0.37.0/reports/diagnostics/web16-compact-home.json)
 
 | Surface | Open check |
 |---|---|
