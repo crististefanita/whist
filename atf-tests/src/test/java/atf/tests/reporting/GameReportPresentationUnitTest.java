@@ -194,10 +194,13 @@ class GameReportPresentationUnitTest {
 
     private record RecordingPhase(List<ReportObservation> observations) implements AtfReportPorts.Phase {
         @Override public void observation(ReportObservation observation) { observations.add(observation); }
+
         @Override public AtfReportPorts.Request startRequest(String title, String method, String path) {
             throw new UnsupportedOperationException("The phase records observations only");
         }
+
         @Override public void complete(AtfReportStatus status) { }
+
         @Override public void close() { }
     }
 

@@ -65,7 +65,7 @@ Alegeți verificarea după contractul schimbat:
 | Linkul versiunii și refuzul unui APK incomplet | [Componentele distribuției](src/test/java/atf/tests/governance/documentation/release/download/ApkDownloadComponentTest.java), fără acces GitHub. |
 | Descărcarea GitHub reală | [Acceptanța explicită](src/test/java/atf/tests/governance/documentation/release/download/PublishedApkDownloadAcceptanceTest.java), separată de suita offline prin tag. |
 
-[LearningRunReportTest](src/test/java/atf/tests/learning/LearningRunReportTest.java) publică o selecție explicită prin activarea sa dedicată. [DeepSuiteExtentReportTest](src/test/java/atf/tests/publishing/DeepSuiteExtentReportTest.java) compune o publicare agregată, cu precondiții și activare separate.
+[LearningRunReportTest](src/test/java/atf/tests/learning/publication/LearningRunReportTest.java) publică o selecție explicită prin activarea sa dedicată. [DeepSuiteExtentReportTest](src/test/java/atf/tests/publishing/DeepSuiteExtentReportTest.java) compune o publicare agregată, cu precondiții și activare separate.
 
 ## Intervalele Android la republicare
 
