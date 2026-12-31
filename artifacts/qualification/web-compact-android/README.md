@@ -144,3 +144,17 @@ The same Android API 28 profile used the locally signed APK and Chrome 101 at 72
 - **Chrome** — Both hands kept 37.12 CSS px faces and 14.73 CSS px spacing. A horizontal gesture exposed the full last card of the ten-card hand and the return gesture restored the first view. Table and page anchors stayed fixed.
 
 [Local QA receipt and capture index](evidence/0370-local-qa.json)
+
+<a id="dense-hand-test-coverage"></a>
+
+## Dense hand test coverage
+
+Unit tests cover all 9–17 card counts at 240, 262, 280, 313, 353, 560 and 760 dp, at seven densities. At each width, card spacing comes from the eight-card fan. A hand that overflows can expose each full end card by scrolling its own area.
+
+| Layer | Verification |
+|---|---|
+| Unit JUnit | Geometry, readable rank bands, centering and both scroll endpoints across 441 dense hand combinations. |
+| Display components | Measured Android fallback and composed table layout. Chrome checks visible card identities and real horizontal wheel input in one desktop case. |
+| Android device | The 8/10-card APK–Chrome comparison verifies the hand gesture and fixed table anchors. The updated 13-card flow was compiled and keeps its native acceptance. |
+
+The Web suite passed 114/114 and the Android JVM checks passed 88/88. The app display and core component reports retain the exact remaining cases. [Extent comparison and raw evidence index](../hand-display-coverage.json)

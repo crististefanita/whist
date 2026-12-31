@@ -6,9 +6,9 @@ Components exercise the real portable implementation using explicit content, dim
 
 ## Organization
 
-The original Java test identities remain unchanged after extraction. Package ownership follows the production responsibility: cards, hands, menus, score, seats, table and turn pacing. Boundary components reject cross-module coupling and invalid observations.
+Packages follow the production responsibilities for cards, hands, menus, score, seats, table and turn pacing. Boundary components reject cross-module coupling and invalid observations.
 
-The separate `unitTest` source set checks isolated normalization and immutable ownership with JUnit only. Its cases are declared as units in the same inventory and do not become Extent component invocations.
+The [isolated units](../unitTest/README.md) own the width, density and hand-size calculations, with JUnit diagnostics.
 
 ## Adapter contracts
 
