@@ -1,0 +1,11 @@
+{
+  "version": "0.36.1",
+  "mode": "changes",
+  "previousVersion": "0.36.0",
+  "points": [
+    "Move isolated reporting checks into unit coverage and retain process and restoration evidence in the component suites.",
+    "Archive the English and Romanian desktop score comparison with enlarged text.",
+    "Classify browser test sources and verified report storage changes as maintenance in release selection."
+  ],
+  "evidenceUrl": "https://github.com/crististefanita/whist/blob/92e987b8f469c4acabac10872f7f56d2c33a5284/artifacts/0.36.1/reports/README.md"
+}
