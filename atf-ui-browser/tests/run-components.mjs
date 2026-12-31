@@ -129,17 +129,16 @@ await withServer(games[0], web, async url => {
       seatHeight: 64, bidOptions: 18, cards: 17, handWidth: 390 };
     const initial = await request("/api/state");
     const compact = await request("/api/layout", layout);
-    const wide = await request("/api/layout", { ...layout, width: 760, handWidth: 760, bidOptions: 0 });
-    const lastEdge = plan => plan.hand.first + 16 * plan.hand.advance + plan.hand.cardWidth;
-    assert.ok(compact.hand.width > layout.handWidth);
-    assert.ok(lastEdge(compact) <= compact.hand.width);
-    assert.equal(wide.hand.width, 760);
-    assert.ok(lastEdge(wide) <= wide.hand.width);
+    const tablet = await request("/api/layout", { ...layout, width: 760, handWidth: 760, bidOptions: 0 });
+    const roomy = await request("/api/layout", { ...layout, width: 1240, handWidth: 1240, bidOptions: 0 });
+    assert.deepEqual(compact.hand, { width: 783, first: 0, advance: 45, cardWidth: 63 });
+    assert.deepEqual(tablet.hand, compact.hand);
+    assert.equal(roomy.hand.width, 1240);
     await request("/api/layout", { ...layout, cards: 18 }, 400);
     await request("/api/layout", { ...layout, handWidth: 0 }, 400);
     assert.deepEqual(await request("/api/state"), initial);
-    return { expected: "The last card fits the fan. Narrow screens may scroll the fan; invalid requests do not change the game.",
-      observed: { compact: compact.hand, wide: wide.hand, revision: initial.revision, invalidMeasurements: 400 } };
+    return { expected: "The HTTP layout retains the reference spacing on narrow and tablet viewports and fills the roomier viewport. Invalid requests preserve the game.",
+      observed: { compact: compact.hand, tablet: tablet.hand, roomy: roomy.hand, revision: initial.revision, invalidMeasurements: 400 } };
   });
 
   await audit("Whist: complete four-seat Romanian 1-8-1 match", async () => {

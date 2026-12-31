@@ -3,7 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {withServer,withBrowser,until} from './fixtures.mjs';
-import {measureHandReachability} from './hand-reachability.mjs';
+import {measureHandReachability,measureHandScrollState} from './hand-reachability.mjs';
 
 // Real JVM engine and rendered DOM; portable/native comparisons remain separate component evidence.
 const [classpath,output,executable='C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',modeFilter]=process.argv.slice(2);
@@ -35,9 +35,9 @@ function validate(o,profile,cards){
     assert.match(seat.family,/WhistRoboto/,'Seat text uses the bundled Android reference font');
   }
   assert.ok(o.cards.every(n=>n.left>=o.fan.left-1&&n.right<=o.fan.right+1),'Every dealt card remains inside the native-style fan');
-  assert.ok(o.handReach.first&&o.handReach.last,'The first and last card remain reachable through the native horizontal hand gesture');
-  if(cards.length===17)assert.deepEqual(o.handReach.cards.filter(card=>card.visible&&card.hit).map(card=>card.face),
-    cards,'Every card in the maximum hand can be reached and hit individually');
+  assert.ok(o.handReach.first&&o.handReach.last,'Browser scrolling can fully expose the first and last cards');
+  if(cards.length>=9)assert.deepEqual(o.handReach.cards.filter(card=>card.visible&&card.hit).map(card=>card.face),
+    cards,'Browser scrolling can expose a hit target for every card in the dense hand');
 }
 await withServer({classes:classpath,main:'ro.whistlab.browser.WhistBrowser',arguments:[path.join(output,'device-profile'),footer]},web,async url=>{
   for(const file of ['table.mjs','viewport.mjs','seat-presentation.mjs','surface-fit.mjs'])assert.equal((await fetch(new URL(file,url))).status,200,'Production module '+file);
@@ -63,11 +63,42 @@ await withServer({classes:classpath,main:'ro.whistlab.browser.WhistBrowser',argu
       await evaluate("document.querySelector('.whist-navigation summary')?.click();document.querySelector('[data-menu-action=home]')?.click()");
       await until(()=>evaluate('!!document.querySelector(".whist-home button.primary")'));
     };
-    async function record(id,profile,language,font,cards,phase,capture){
+    async function checkHandWheel({left,top,width,height}){
+      const measure=()=>evaluate(`(${measureHandScrollState})()`);
+      const wheel=deltaX=>send('Input.dispatchMouseEvent',{type:'mouseWheel',
+        x:left+width/2,y:top+height/2,deltaX,deltaY:0});
+      const initial=await measure();
+      assert.ok(initial.range>0,'The selected dense hand has a horizontal scroll range');
+      const distance=initial.range*3;
+      if(initial.offset!==0)await wheel(-distance);
+      const first=await until(async()=>{
+        const state=await measure();
+        return state.offset===0&&state.first&&state;
+      });
+      await wheel(distance);
+      const last=await until(async()=>{
+        const state=await measure();
+        return state.offset>=state.range-1&&state.last&&state;
+      });
+      await wheel(-distance);
+      const returned=await until(async()=>{
+        const state=await measure();
+        return state.offset===0&&state.first&&state;
+      });
+      for(const state of [first,last,returned]){
+        assert.deepEqual(state.frame,initial.frame,'Horizontal wheel input keeps the table anchors fixed');
+        assert.deepEqual(state.otherScroll,initial.otherScroll,'Horizontal wheel input scrolls only the hand');
+      }
+      return {from:first.offset,to:last.offset,back:returned.offset,range:last.range,first:first.first,last:last.last};
+    }
+    async function record(id,profile,language,font,cards,phase,capture,checkWheel=false){
       await new Promise(resolve=>setTimeout(resolve,80));
       const observed=await inspect();const images=[];
       observed.handReach=await evaluate(`(${measureHandReachability})()`);
-      try { validate(observed,profile,cards); }
+      try {
+        validate(observed,profile,cards);
+        if(checkWheel)observed.handWheel=await checkHandWheel(observed.hand);
+      }
       catch(failure){
         const file=id+'-FAIL.png',png=await send('Page.captureScreenshot',{format:'png'});
         await fs.writeFile(path.join(output,file),Buffer.from(png.data,'base64'));
@@ -107,7 +138,9 @@ await withServer({classes:classpath,main:'ro.whistlab.browser.WhistBrowser',argu
         await until(()=>evaluate(`document.documentElement.lang==='${language}'&&document.querySelector('#table').getAttribute('aria-busy')==='false'`));
         await evaluate("[...document.querySelectorAll('.whist-home button')].find(n=>/Reia partida|Resume game/.test(n.textContent)).click()");
         await until(()=>evaluate('!!document.querySelector(".board[data-layout=ready] .seat")'));
-        last=await record(`GAME-${mode}-${players}-${profile.width}-${language}-${font}`,profile,language,font,cards,'Bidding',profile.width===414&&font===20.8);
+        const checkWheel=mode==='OH_HELL'&&!profile.mobile&&language==='en'&&font===16;
+        last=await record(`GAME-${mode}-${players}-${profile.width}-${language}-${font}`,profile,language,font,cards,'Bidding',
+          profile.width===414&&font===20.8,checkWheel);
       }
       await evaluate("document.querySelector('.bid-submit').click()");
       await until(()=>evaluate('!document.querySelector(".bid-submit")&&document.querySelector("#table").getAttribute("aria-busy")==="false"'),30000);

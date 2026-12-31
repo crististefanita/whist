@@ -13,7 +13,7 @@ public final class ThirteenCardFanFlow {
 
     public static void run(AdbClient adb, AndroidUiDriver ui, AndroidUiFlowTrace trace,
             List<Path> evidence, List<AtfAssertion> assertions) throws Exception {
-        var initial = FanSetupPhase.open(ui, trace, evidence, assertions);
+        var initial = FanSetupPhase.open(adb, ui, trace, evidence, assertions);
         FanPlayPhase.verify(adb, ui, trace, evidence, assertions, initial);
     }
 }

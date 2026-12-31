@@ -1,21 +1,30 @@
 package atf.android.e2e.gameplay.presentation.fan;
 
+import static atf.android.e2e.display.profile.ResponsiveDisplayProfile.HAND_CARD_FACE_HEIGHT_DP;
+import static atf.android.e2e.display.profile.ResponsiveDisplayProfile.HAND_CARD_FACE_WIDTH_DP;
+import static atf.android.e2e.display.support.GameplayDisplay.effectiveDensityScale;
 import static atf.android.e2e.display.support.ScreenGeometry.centerX;
 import static atf.android.e2e.display.support.ScreenGeometry.centerY;
 import static atf.android.e2e.display.support.ScreenGeometry.height;
 import static atf.android.e2e.display.support.ScreenGeometry.width;
 import static atf.android.e2e.support.flow.UiFlowCheckpoint.checkpoint;
 import static atf.android.e2e.support.flow.WhistLabScenario.PACKAGE;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import atf.android.AdbClient;
+import atf.android.e2e.display.flow.responsive.ThirteenCardHandScroll;
 import atf.android.e2e.driver.AndroidUiDriver;
 import atf.android.e2e.support.AndroidUiFlowTrace;
 import atf.reporting.contract.AtfAssertion;
 import atf.reporting.contract.AtfGherkinKeyword;
 import atf.reporting.contract.AtfReportStatus;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 
 /** Prepares the deterministic hand and verifies geometry before a tap. */
 final class FanSetupPhase {
@@ -23,7 +32,7 @@ final class FanSetupPhase {
 
     private FanSetupPhase() {}
 
-    static InitialState open(AndroidUiDriver ui, AndroidUiFlowTrace trace, List<Path> evidence,
+    static InitialState open(AdbClient adb, AndroidUiDriver ui, AndroidUiFlowTrace trace, List<Path> evidence,
             List<AtfAssertion> assertions) throws Exception {
         long started = System.nanoTime();
         String before =
@@ -40,24 +49,9 @@ final class FanSetupPhase {
                         "debug_language",
                         "EN");
         before = ui.awaitDescriptionContaining("Your hand, 13 cards.", Duration.ofSeconds(12));
-        List<String> legalCards = ui.legalCardDescriptions(before);
-        List<AndroidUiDriver.Bounds> cardSlots = new ArrayList<>();
-        for (String description : legalCards)
-            cardSlots.add(ui.boundsForDescription(before, description));
-        boolean oneVisibleRow =
-                legalCards.size() == 13
-                        && cardSlots.stream()
-                                        .map(AndroidUiDriver.Bounds::top)
-                                        .distinct()
-                                        .count()
-                                == 1;
         AndroidUiDriver.Bounds handBoundsBefore =
                 ui.boundsForDescription(
                         before, "Your hand, 13 cards.", "android.widget.HorizontalScrollView");
-        boolean finalCardFitsViewport =
-                cardSlots.size() == 13
-                        && cardSlots.getLast().right() <= handBoundsBefore.right()
-                        && width(cardSlots.getLast()) > width(cardSlots.getFirst());
         String trumpDescription =
                 ui.descriptions(before).stream()
                         .filter(value -> value.startsWith("Trump"))
@@ -147,33 +141,6 @@ final class FanSetupPhase {
                         && northSeats == 1
                         && westSeats == 1
                         && eastSeats == 1;
-        List<Path> beforeEvidence = ui.capture("whist-lab-thirteen-card-fan-before-play");
-        evidence.addAll(beforeEvidence);
-        assertions.add(
-                new AtfAssertion(
-                        "All thirteen cards are exposed on one row",
-                        "13 clickable cards; 1 y-coordinate",
-                        legalCards.size()
-                                + " cards; rows="
-                                + cardSlots.stream()
-                                        .map(AndroidUiDriver.Bounds::top)
-                                        .distinct()
-                                        .count(),
-                        oneVisibleRow));
-        assertions.add(
-                new AtfAssertion(
-                        "The final card face is not clipped by the hand viewport",
-                        "last slot fits viewport and remains wider than overlap",
-                        "last width="
-                                + width(cardSlots.getLast())
-                                + " px; first width="
-                                + width(cardSlots.getFirst())
-                                + " px; right="
-                                + cardSlots.getLast().right()
-                                + "/"
-                                + handBoundsBefore.right()
-                                + " px",
-                        finalCardFitsViewport));
         assertions.add(
                 new AtfAssertion(
                         "Variant and trump stay visible in the header",
@@ -230,63 +197,37 @@ final class FanSetupPhase {
                                 + Math.round(verticalBalanceTolerance)
                                 + " px",
                         tableAndHandVerticallyBalanced));
-        checkpoint(
-                trace,
-                "SETUP",
-                AtfGherkinKeyword.GIVEN,
-                "Open a deterministic thirteen-card hand with the human on lead",
-                "debug_hand_fan_fixture; AI turns held",
-                beforeEvidence,
-                "launch the debug deal and inspect each clickable card bound",
-                "13 cards on one row; four seats match N/W/E/S anchors; PLAY NOW and Bid/Won facts visible; header identity and trump persist",
-                "legal cards="
-                        + legalCards
-                        + "; seat="
-                        + humanSeatBefore
-                        + "; seat positions="
-                        + fourPlayerSeats
-                        + "; hand viewport="
-                        + handBoundsBefore
-                        + "; final slot="
-                        + cardSlots.getLast()
-                        + "; descriptions="
-                        + ui.descriptions(before),
-                Duration.ofNanos(System.nanoTime() - started).toMillis(),
-                List.copyOf(assertions),
-                oneVisibleRow
-                                && finalCardFitsViewport
-                                && identityAndTrump
-                                && fourPlayerMockRingRendered
-                                && tableAndHandVerticallyBalanced
-                        ? AtfReportStatus.PASS
-                        : AtfReportStatus.FAIL);
+        double density = effectiveDensityScale(adb.run("shell", "wm", "density").output());
+        int faceHeight = (int) Math.round(HAND_CARD_FACE_HEIGHT_DP * density);
+        int faceWidth = (int) Math.round(HAND_CARD_FACE_WIDTH_DP * density);
+        Set<String> legalCards = new LinkedHashSet<>();
+        ThirteenCardHandScroll.inspect(adb, ui, before, faceHeight, faceWidth,
+                "whist-lab-thirteen-card-fan-before-play", Set.of(), (view, capture, checks) -> {
+                    Path hierarchy = capture.stream()
+                            .filter(path -> path.toString().endsWith(".xml"))
+                            .findFirst().orElseThrow();
+                    legalCards.addAll(ui.legalCardDescriptions(Files.readString(hierarchy)));
+                    evidence.addAll(capture);
+                    var recorded = new ArrayList<>(checks);
+                    if (view == 1) recorded.addAll(assertions);
+                    boolean passed = recorded.stream().allMatch(AtfAssertion::passed);
+                    checkpoint(trace, "SETUP",
+                            view == 1 ? AtfGherkinKeyword.GIVEN : AtfGherkinKeyword.WHEN,
+                            "Inspect the thirteen-card hand, view " + view,
+                            "debug_hand_fan_fixture; AI turns held", capture,
+                            "capture the hand and table inside the same viewport",
+                            "one readable row; every card reachable; fixed seats and table",
+                            legalCards.size() + " distinct legal cards observed",
+                            Duration.ofNanos(System.nanoTime() - started).toMillis(),
+                            recorded, passed ? AtfReportStatus.PASS : AtfReportStatus.FAIL);
+                    assertions.addAll(checks);
+                    for (AtfAssertion check : recorded) {
+                        assertTrue(check.passed(), check.name() + ": " + check.actual());
+                    }
+                });
+        assertEquals(13, legalCards.size(),
+                "Expected thirteen distinct clickable cards across hand views: " + legalCards);
         trace.beginPhase("TEST BODY");
-        assertTrue(
-                oneVisibleRow,
-                "Expected thirteen accessible card slots in one row: " + legalCards);
-        assertTrue(
-                finalCardFitsViewport,
-                "The terminal card is clipped by the hand viewport: "
-                        + cardSlots.getLast()
-                        + " in "
-                        + handBoundsBefore);
-        assertTrue(identityAndTrump, "Variant title or trump indicator was missing");
-        assertTrue(seatSignalsAreVisible, "Turn badge or seat bid/result facts were missing");
-        assertTrue(
-                fourPlayerMockRingRendered,
-                "Four player seats differ from the approved oval: "
-                        + fourPlayerSeats
-                        + "; human south="
-                        + humanSeatIsSouth);
-        assertTrue(
-                tableAndHandVerticallyBalanced,
-                "The table and hand are unbalanced vertically: surface="
-                        + playingSurfaceBefore
-                        + "; hand="
-                        + handBoundsBefore
-                        + "; panel="
-                        + gamePanelBefore);
-
-        return new InitialState(before, humanSeatBefore);
+        return new InitialState(ui.dump(), humanSeatBefore);
     }
 }
