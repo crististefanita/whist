@@ -52,7 +52,7 @@ Implementarea verificării este legată de contractul exercitat:
 
 - [LearningReportHtmlAudit](../../../atf-tests/src/main/java/atf/tests/learning/LearningReportHtmlAudit.java) confruntă datele și scopul HTML-ului cu înregistrările selectate.
 - [LearningRunReportContractTest](../../../atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractTest.java) verifică publicarea și mutațiile deliberate ale datelor.
-- [AndroidInlineScreenshotReportContractTest](../../../atf-tests/src/test/java/atf/tests/contracts/AndroidInlineScreenshotReportContractTest.java) verifică încorporarea PNG prin contractul public.
+- [Conversia PNG pe Android](../../../atf-test-android/src/test/java/atf/android/evidence/AndroidScreenshotEvidenceUnitTest.java) verifică numele și octeții originali. [Reluarea observației](../../../atf-tests/src/test/java/atf/tests/contracts/LegacyUiMediaReportContractTest.java) verifică încorporarea în raport și asocierea cu punctul de control.
 
 ## Calificarea unui producător
 

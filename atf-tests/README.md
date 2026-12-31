@@ -60,7 +60,7 @@ Alegeți verificarea după contractul schimbat:
 | Proprietatea valorilor și mutații deliberate ale datelor publicate | [LearningRunReportContractTest](src/test/java/atf/tests/learning/LearningRunReportContractTest.java). |
 | Populație, praguri și selecție | [EvidenceSelectionContractTest](src/test/java/atf/tests/learning/EvidenceSelectionContractTest.java). |
 | Binare și compoziția modulelor | [CoreReportingConsumerContractTest](src/test/java/atf/tests/publishing/CoreReportingConsumerContractTest.java). |
-| Capturi PNG prin API | [AndroidInlineScreenshotReportContractTest](src/test/java/atf/tests/contracts/AndroidInlineScreenshotReportContractTest.java). |
+| Capturi PNG prin API | [Conversia PNG pe Android](../atf-test-android/src/test/java/atf/android/evidence/AndroidScreenshotEvidenceUnitTest.java) păstrează numele și octeții originali. [Reluarea capturilor](src/test/java/atf/tests/contracts/LegacyUiMediaReportContractTest.java) verifică încorporarea în Extent. |
 | Fragmentele ghidurilor pe JAR-urile fizice | [LibraryReadmeExamplesIntegrationTest](src/test/java/atf/libraries/LibraryReadmeExamplesIntegrationTest.java). |
 | Linkul versiunii și refuzul unui APK incomplet | [Componentele distribuției](src/test/java/atf/tests/governance/documentation/release/download/ApkDownloadComponentTest.java), fără acces GitHub. |
 | Descărcarea GitHub reală | [Acceptanța explicită](src/test/java/atf/tests/governance/documentation/release/download/PublishedApkDownloadAcceptanceTest.java), separată de suita offline prin tag. |
