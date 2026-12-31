@@ -4532,3 +4532,33 @@ testChanges:
       - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
       - config/atf-component-reader-seals.json
 ```
+
+## Selecția fluxurilor pentru release Android
+
+```yaml
+testChanges:
+  - id: WHIST-ANDROID-RELEASE-SCOPE-OWNER-EN
+    status: ACTIVE
+    base: f95b6fd32ddfa638247561c2ef466c43053dd061
+    expires: 2027-01-31
+    reason: Păstrează sursele testelor browser și atributele verificate ale rapoartelor în calificarea de componentă. Menține selecția Android conservatoare pentru celelalte căi partajate.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/evaluate-release-rag.mjs
+      - atf-tests/tools/release-test-scope.mjs
+      - atf-tests/tools/release-test-scope.test.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+  - id: WHIST-ANDROID-RELEASE-SCOPE-OWNER-RO
+    status: ACTIVE
+    base: 4cfebb986b46137ec0357666fd45469ec3a391eb
+    expires: 2027-01-31
+    reason: Păstrează sursele testelor browser și atributele verificate ale rapoartelor în calificarea de componentă. Menține selecția Android conservatoare pentru celelalte căi partajate.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/evaluate-release-rag.mjs
+      - atf-tests/tools/release-test-scope.mjs
+      - atf-tests/tools/release-test-scope.test.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+```
