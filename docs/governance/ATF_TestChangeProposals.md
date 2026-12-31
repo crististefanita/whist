@@ -4567,24 +4567,48 @@ testChanges:
 
 ```yaml
 testChanges:
-  - id: WHIST-RELEASE-SOURCE-GOVERNANCE-REMOVE-EN
+  - id: WHIST-RELEASE-SOURCE-GOVERNANCE-REMOVE-EN-CANDIDATE
     status: ACTIVE
     base: 9644a024aca5ce134e20d85dfe8ecf88a4ba85f4
     expires: 2027-01-31
     reason: Move the existing opt-in publication integration class to the publication package and preserve its activation.
     allowDelete: true
-    proof: 'mvn -o -pl atf-tests -am -Dtest=AtfSourceQualityGovernanceTest,GameReportPresentationUnitTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    proof: 'mvn -o -pl atf-tests -am -Dtest=AtfSourceQualityGovernanceTest,GameReportPresentationUnitTest,AtfCollectionOwnershipComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
       - atf-tests/src/test/java/atf/tests/learning/LearningRunReportTest.java
-  - id: WHIST-RELEASE-SOURCE-GOVERNANCE-OWNER-EN
+  - id: WHIST-RELEASE-SOURCE-GOVERNANCE-OWNER-EN-CANDIDATE
     status: ACTIVE
     base: 9644a024aca5ce134e20d85dfe8ecf88a4ba85f4
     expires: 2027-01-31
-    reason: Restore the learning package boundary and source spacing in the Reporting unit fixture while preserving every test assertion.
-    proof: 'mvn -o -pl atf-tests -am -Dtest=AtfSourceQualityGovernanceTest,GameReportPresentationUnitTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    reason: Restore the learning package boundary and test source spacing. Verify the browser publisher reader scope and preserve independent reuse.
+    proof: 'mvn -o -pl atf-tests -am -Dtest=AtfSourceQualityGovernanceTest,GameReportPresentationUnitTest,AtfCollectionOwnershipComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
       - atf-tests/src/test/java/atf/tests/learning/publication/LearningRunReportTest.java
       - atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java
+      - atf-tests/tools/atf-component-dependencies.test.mjs
+      - atf-tests/tools/atf-component-ownership.test.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+  - id: WHIST-RELEASE-SOURCE-GOVERNANCE-REMOVE-EN-PUBLISHED
+    status: ACTIVE
+    base: b7ad52806609372d5af50134328a40768348d778
+    expires: 2027-01-31
+    reason: Move the existing opt-in publication integration class to the publication package and preserve its activation.
+    allowDelete: true
+    proof: 'mvn -o -pl atf-tests -am -Dtest=AtfSourceQualityGovernanceTest,GameReportPresentationUnitTest,AtfCollectionOwnershipComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/learning/LearningRunReportTest.java
+  - id: WHIST-RELEASE-SOURCE-GOVERNANCE-OWNER-EN-PUBLISHED
+    status: ACTIVE
+    base: b7ad52806609372d5af50134328a40768348d778
+    expires: 2027-01-31
+    reason: Restore the learning package boundary and test source spacing. Verify the browser publisher reader scope and preserve independent reuse.
+    proof: 'mvn -o -pl atf-tests -am -Dtest=AtfSourceQualityGovernanceTest,GameReportPresentationUnitTest,AtfCollectionOwnershipComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/learning/publication/LearningRunReportTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java
+      - atf-tests/tools/atf-component-dependencies.test.mjs
+      - atf-tests/tools/atf-component-ownership.test.mjs
       - config/atf-component-dependencies.json
       - config/atf-component-reader-seals.json
   - id: WHIST-RELEASE-SOURCE-GOVERNANCE-REMOVE-RO
@@ -4593,18 +4617,20 @@ testChanges:
     expires: 2027-01-31
     reason: Move the existing opt-in publication integration class to the publication package and preserve its activation.
     allowDelete: true
-    proof: 'mvn -o -pl atf-tests -am -Dtest=AtfSourceQualityGovernanceTest,GameReportPresentationUnitTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    proof: 'mvn -o -pl atf-tests -am -Dtest=AtfSourceQualityGovernanceTest,GameReportPresentationUnitTest,AtfCollectionOwnershipComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
       - atf-tests/src/test/java/atf/tests/learning/LearningRunReportTest.java
   - id: WHIST-RELEASE-SOURCE-GOVERNANCE-OWNER-RO
     status: ACTIVE
     base: 6bbb1360d7b0a8d8adf7802f2f624e6bb4b2d9ce
     expires: 2027-01-31
-    reason: Restore the learning package boundary and source spacing in the Reporting unit fixture while preserving every test assertion.
-    proof: 'mvn -o -pl atf-tests -am -Dtest=AtfSourceQualityGovernanceTest,GameReportPresentationUnitTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    reason: Restore the learning package boundary and test source spacing. Verify the browser publisher reader scope and preserve independent reuse.
+    proof: 'mvn -o -pl atf-tests -am -Dtest=AtfSourceQualityGovernanceTest,GameReportPresentationUnitTest,AtfCollectionOwnershipComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
       - atf-tests/src/test/java/atf/tests/learning/publication/LearningRunReportTest.java
       - atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java
+      - atf-tests/tools/atf-component-dependencies.test.mjs
+      - atf-tests/tools/atf-component-ownership.test.mjs
       - config/atf-component-dependencies.json
       - config/atf-component-reader-seals.json
 ```
