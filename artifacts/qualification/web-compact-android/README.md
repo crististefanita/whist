@@ -93,3 +93,19 @@ Calificarea inițială a antetului a capturat Chrome la șase locuri și a folos
 APK-ul candidat și Chrome au folosit aceeași stare de joc Coborâre și urcare pe Android API 28, la 720 × 1280, 360 dpi și scară de text 100%. Ambele aplicații au jucat cartea legală 2♠ în EN și RO.
 
 [Recipisa perechii](evidence/compact-five-fresh.json) leagă ambele limbi și ambele aplicații de capturile PNG/XML și consemnează restaurarea profilului Android.
+
+<a id="compact-home-0361"></a>
+
+## Meniul compact · APK semnat 0.36.1 și Chrome
+
+[APK-ul semnat 0.36.1](https://github.com/crististefanita/whist/releases/tag/v0.36.1), Chrome 101 și buildul Android local de calificare au folosit același Android API 28 la 720 × 1280, 440 dpi și scara implicită a textului. Capturile sunt separate pentru EN și RO.
+
+| Client | Primul ecran în EN și RO | Cititorul de reguli |
+|---|---|---|
+| APK semnat 0.36.1 | Se văd 33 din cei 132 px logici ai comenzii de reguli. | Se deschide prin atingere după derulare. |
+| Chrome 101 | Încap toate cele șase comenzi și dedicația. Cea mai mică țintă activă măsoară 28,88 px CSS. | Se deschide prin atingere din primul ecran. |
+| Build Android local de calificare | Încap toate cele șase comenzi și dedicația. Comanda de reguli păstrează ținta de 132 px logici. | Se deschide prin atingere din primul ecran. |
+
+[Recipisa pereche](evidence/signed-0361-compact-home.json) identifică APK-urile, Chrome, sursa Web și JAR-ul din cache. SHA-256 leagă fiecare pereche PNG și XML originală din dosarul de probe `web16-0361-menu`. PNG-urile fizice au 1080 × 1920. Măsurătorile folosesc profilul logic Android 720 × 1280 și viewportul CSS separat al Chrome.
+
+Aspectul nativ corectat așteaptă calificarea într-un APK publicat. Verificările de joc compact și de contrast rămân în registrul WEB-16. [Testele unitare pentru alegerea aspectului](../../../whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/menu/HomeMenuLayoutTest.java)
