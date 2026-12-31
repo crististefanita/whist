@@ -3,6 +3,7 @@ package atf.android.e2e.display.flow;
 import atf.android.e2e.activation.AndroidE2eTest;
 import atf.android.e2e.driver.AndroidUiDriver;
 import atf.android.e2e.display.profile.ResponsiveDisplayProfile;
+import atf.android.e2e.display.flow.responsive.ThirteenCardHandScroll;
 import static atf.android.e2e.display.profile.ResponsiveDisplayProfile.HAND_CARD_FACE_HEIGHT_DP;
 
 import atf.android.AdbClient;
@@ -14,10 +15,9 @@ import atf.reporting.contract.AtfReportStatus;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
+import java.util.Set;
 import java.util.regex.Pattern;
-import javax.imageio.ImageIO;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 import static atf.android.e2e.display.flow.responsive.ResponsiveEvidence.checkCaptureSize;
@@ -58,44 +58,23 @@ class WhistDenseLayoutE2eTest {
                                 ui.hasText(xml, "Whist · Descending"),
                                 ui.hasText(xml, "Whist · Descending"))));
                 xml = ui.awaitDescriptionContaining("Your hand, 13 cards.", Duration.ofSeconds(15));
-                var capture = ui.capture(profile.id() + "-13-indices"); evidence.addAll(capture);
-                var screenshot = capture.stream().filter(path -> path.toString().endsWith(".png")).findFirst().orElseThrow();
-                var image = ImageIO.read(screenshot.toFile());
-                int[] display = AndroidUiDriver.displayDimensions(adb.run("shell", "wm", "size").output());
-                var labels = ui.bottomRowCardLabels(xml);
-                var indices = ui.playingCardLabelBounds(xml).stream().sorted(Comparator.comparingInt(AndroidUiDriver.Bounds::left)).toList();
-                var faces = ui.handCardFaceBounds(xml).stream().sorted(Comparator.comparingInt(AndroidUiDriver.Bounds::left)).toList();
-                var checks = new ArrayList<AtfAssertion>();
-                checks.add(check("Effective display profile", profileSize + "@" + profile.density(),
-                        display[0] + "x" + display[1] + "@" + effectiveDensity(adb),
-                        profileSize.equals(display[0] + "x" + display[1])
-                                && effectiveDensity(adb) == profile.density()));
-                checks.add(check("13 indices include all four tens", "13; 10♠,10♥,10♣,10♦",
-                        labels.stream().map(AndroidUiDriver.CardLabel::text).toList().toString(), labels.size() == 13 && labels.stream().map(AndroidUiDriver.CardLabel::text).toList()
-                                .containsAll(List.of("10♠", "10♥", "10♣", "10♦"))));
-                assertEquals(13, indices.size(), "Missing index geometry"); assertEquals(13, faces.size(), "Missing face geometry");
-                for (int i = 0; i < indices.size(); i++) {
-                    var result = HandIndexAudit.inspect(image, display[0], display[1], box(indices.get(i)), box(faces.get(i)));
-                    checks.add(check("Exposed rank and suit " + labels.get(i).text(), "both glyphs; clear right padding; inside exposed face",
-                            result.toString(), result.readable()));
-                }
-                checks.add(check("Complete card height inside viewport", HAND_CARD_FACE_HEIGHT_DP + " dp", "minimum px=" + faces.stream().mapToInt(b -> b.bottom() - b.top()).min().orElse(0),
-                        faces.stream().allMatch(face -> Math.abs(face.bottom() - face.top()
-                                - Math.round(HAND_CARD_FACE_HEIGHT_DP * profile.density() / 160.0)) <= 1)));
-                checks.add(check("Single row", "one top coordinate", labels.stream().map(AndroidUiDriver.CardLabel::top).distinct().toList().toString(),
-                        labels.stream().map(AndroidUiDriver.CardLabel::top).distinct().count() == 1));
-                boolean faceRowVisible = faces.size() == 13 && faces.stream().allMatch(face ->
-                        face.top() >= 0 && face.bottom() <= display[1]
-                                && Math.abs(face.bottom() - face.top() - Math.round(HAND_CARD_FACE_HEIGHT_DP * profile.density() / 160.0)) <= 1);
-                checks.add(check("Thirteen full card faces are visible after recorded scrolling",
-                        "13 complete " + HAND_CARD_FACE_HEIGHT_DP + " dp faces", "fullFaces=" + faceRowVisible,
-                        faceRowVisible));
-                record(adb, profile, trace, profile.id() + " — all thirteen indices", capture, checks);
+                int faceHeight = (int) Math.round(HAND_CARD_FACE_HEIGHT_DP * profile.density() / 160.0);
+                ThirteenCardHandScroll.inspect(adb, ui, xml, faceHeight, profile.id() + "-13-indices",
+                        Set.of("10♠", "10♥", "10♣", "10♦"), (view, capture, checks) -> {
+                            evidence.addAll(capture);
+                            int[] display = AndroidUiDriver.displayDimensions(adb.run("shell", "wm", "size").output());
+                            int densityDpi = effectiveDensity(adb);
+                            checks.add(check("Effective display profile", profileSize + "@" + profile.density(),
+                                    display[0] + "x" + display[1] + "@" + densityDpi,
+                                    profileSize.equals(display[0] + "x" + display[1]) && densityDpi == profile.density()));
+                            record(adb, profile, trace, profile.id() + " — thirteen indices, view " + view,
+                                    capture, checks);
+                        });
 
                 xml = ui.restartToActivity(PACKAGE, ".MainActivity", "--ez", "debug_nine_bids_fixture", "true",
                         "--ez", "debug_hold_ai_turns", "true", "--es", "debug_language", "EN");
                 xml = ui.awaitText("Place bid", Duration.ofSeconds(15));
-                capture = ui.capture(profile.id() + "-9-bids"); evidence.addAll(capture);
+                var capture = ui.capture(profile.id() + "-9-bids"); evidence.addAll(capture);
                 var seats = seats(ui, xml);
                 var bidZone = ui.boundsForDescriptionContaining(xml, "Choose your bid");
                 var controls = new ArrayList<AndroidUiDriver.Bounds>();
@@ -116,7 +95,7 @@ class WhistDenseLayoutE2eTest {
                 int upperGap = seats.stream().filter(seat -> !seat.equals(human)
                                 && seat.bottom() <= bidZone.top())
                         .mapToInt(seat -> bidZone.top() - seat.bottom()).min().orElse(Integer.MIN_VALUE);
-                checks = new ArrayList<>(List.of(
+                var checks = new ArrayList<AtfAssertion>(List.of(
                         check("Complete legal bid domain", "0..8", bids.toString(), bids.equals(java.util.stream.IntStream.rangeClosed(0, 8).boxed().toList())),
                         check("Four distinct seats", "4", seats.size(), seats.size() == 4),
                         check("No seat/control or control/control overlap", "0", collisions, collisions == 0),

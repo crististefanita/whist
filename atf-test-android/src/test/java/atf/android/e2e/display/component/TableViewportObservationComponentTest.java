@@ -61,6 +61,20 @@ class TableViewportObservationComponentTest {
         assertTrue(checks.stream().allMatch(check->check.passed()),checks.toString());
     }
 
+    @Test void visibleCardBandsAreAcceptedOnlyForTheScrollablePrivateHand() throws Exception {
+        var profile = profiles().getFirst();
+        String visibleHand = new SyntheticTableHierarchy(profile).xml(8, false, 1f, Fault.THIN_HAND_FACE)
+                .replace("Your hand, 8 cards.", "Your hand, 13 cards.");
+        String scrollableHand = visibleHand.replace("class=\"android.widget.FrameLayout\" content-desc=\"Your hand,",
+                "class=\"android.widget.HorizontalScrollView\" scrollable=\"true\" content-desc=\"Your hand,");
+        var checks = TableViewportObservation.inspectVisibleHand(driver(), scrollableHand, profile, 13, false);
+        assertTrue(checks.stream().allMatch(check -> check.passed()), checks.toString());
+
+        var missingCards = TableViewportObservation.inspectVisibleHand(driver(), visibleHand, profile, 13, false);
+        assertFalse(missingCards.stream().filter(check -> check.name().equals("Whole hand retains complete faces on one row"))
+                .findFirst().orElseThrow().passed());
+    }
+
     @ParameterizedTest(name="reject {0}") @MethodSource("faults")
     void controlledDefectsCannotBeHiddenByAValidProfile(Fault fault,String comparison) throws Exception {
         var profile=profiles().getFirst();var fixture=new SyntheticTableHierarchy(profile);
