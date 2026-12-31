@@ -4674,7 +4674,7 @@ testChanges:
     status: ACTIVE
     base: a95cb4d9e7dd57a6d2ede597ce4158f65066e250
     expires: 2027-01-31
-    reason: Discover the moved case under the unit owner and keep only publication boundaries in reporting component Extent.
+    reason: Discover the moved unit case, keep publication boundaries in Extent and seal the topology for both reviewed source changes.
     proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfUnitSuite,AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
       - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
@@ -4696,7 +4696,7 @@ testChanges:
     status: ACTIVE
     base: 3fe10c0acf1fd0bd588eea1409f2a822ed155329
     expires: 2027-01-31
-    reason: Discover the moved case under the unit owner and keep only publication boundaries in reporting component Extent.
+    reason: Discover the moved unit case, keep publication boundaries in Extent and seal the topology for both reviewed source changes.
     proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfUnitSuite,AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
       - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
@@ -4719,7 +4719,6 @@ testChanges:
     proof: 'gradlew.bat --offline :card-table-core:unitTest --tests ro.cardtable.ui.menu.HomeMenuLayoutTest'
     paths:
       - whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/menu/HomeMenuLayoutTest.java
-      - config/atf-component-dependencies.json
   - id: WHIST-COMPACT-HOME-GEOMETRY-RO
     status: ACTIVE
     base: 3fe10c0acf1fd0bd588eea1409f2a822ed155329
@@ -4728,5 +4727,4 @@ testChanges:
     proof: 'gradlew.bat --offline :card-table-core:unitTest --tests ro.cardtable.ui.menu.HomeMenuLayoutTest'
     paths:
       - whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/menu/HomeMenuLayoutTest.java
-      - config/atf-component-dependencies.json
 ```
