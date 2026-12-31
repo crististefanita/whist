@@ -1,6 +1,7 @@
 package atf.tests.reporting;
 
 import atf.reporting.configuration.ReportingSettings;
+import atf.reporting.contract.AtfAssertion;
 import atf.reporting.contract.AtfReportPorts;
 import atf.reporting.contract.AtfReportStatus;
 import atf.reporting.model.ReportField;
@@ -10,6 +11,7 @@ import atf.tests.learning.EvidencePolicy;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -136,6 +138,38 @@ class GameReportPresentationUnitTest {
         assertOwner(observeOwner(summary, "East", "-3"), "East", "-3", false, "2 / 0 / 2", "9 / 0 / 9");
     }
 
+    @Test void singleOwnerKeepsOrderedAssertionGroupsAndCompleteFailureOperands() {
+        var observations = new ArrayList<ReportObservation>();
+        var groups = new ArrayList<RecordedGroup>();
+        var projection = new GameReportPresentation(new GameReportPolicy(
+                EvidencePolicy.DetailLevel.AUTO, 2, 20, 512, 10, 32));
+        String expected = "x".repeat(300) + "expected-final";
+        String actual = "x".repeat(300) + "actual-final";
+        var rows = List.of(new AtfAssertion("First", "0", "0", true),
+                new AtfAssertion("Second", "-1", "-1", true),
+                new AtfAssertion("Third", "-2", "-2", true),
+                new AtfAssertion("Fourth", "-3", "-3", true),
+                new AtfAssertion("Final comparison", expected, actual, false));
+        String title = "Captured game comparisons";
+        try (var phase = new GameReportPhase(new RecordingPhase(observations, groups), projection);
+             var step = phase.startAssertionStep(title)) {
+            step.assertions(rows);
+            step.complete(AtfReportStatus.FAIL);
+        }
+
+        assertEquals(List.of(
+                new RecordedGroup(rows.subList(0, 2), AtfReportStatus.PASS),
+                new RecordedGroup(rows.subList(2, 4), AtfReportStatus.PASS),
+                new RecordedGroup(rows.subList(4, 5), AtfReportStatus.FAIL)), groups);
+        assertEquals(1, observations.size());
+        var completeValues = observations.getFirst();
+        assertEquals(List.of(new ReportField("Original assertion group", title)), completeValues.fields());
+        assertEquals(List.of(
+                new ReportObservation.Body("Comparison 5 · expected", expected, ReportObservation.Format.TEXT),
+                new ReportObservation.Body("Comparison 5 · actual", actual, ReportObservation.Format.TEXT)),
+                completeValues.bodies());
+    }
+
     @Test void fullKeepsBothOwnersWithOneRunBudget() {
         var presentation = new GameReportPresentation(new GameReportPolicy(
                 EvidencePolicy.DetailLevel.FULL, 2, 20, 512, 3, 9));
@@ -169,7 +203,7 @@ class GameReportPresentationUnitTest {
 
     private static List<ReportObservation> observeOwner(GameReportPresentation presentation, String owner, String score) {
         var observations = new ArrayList<ReportObservation>();
-        try (var phase = new GameReportPhase(new RecordingPhase(observations), presentation)) {
+        try (var phase = new GameReportPhase(new RecordingPhase(observations, new ArrayList<>()), presentation)) {
             phase.observation(new ReportObservation(owner + " state",
                     List.of(new ReportField("Score", score)), List.of(), List.of()));
             GameReportPhase.optional(phase, observation(owner));
@@ -192,11 +226,24 @@ class GameReportPresentationUnitTest {
                 .limit(2).map(ReportField::value).toList());
     }
 
-    private record RecordingPhase(List<ReportObservation> observations) implements AtfReportPorts.Phase {
+    private record RecordedGroup(List<AtfAssertion> rows, AtfReportStatus status) { }
+
+    private record RecordingPhase(List<ReportObservation> observations, List<RecordedGroup> groups)
+            implements AtfReportPorts.Phase {
         @Override public void observation(ReportObservation observation) { observations.add(observation); }
 
+        @Override public AtfReportPorts.AssertionStep startAssertionStep(String title) {
+            return new AtfReportPorts.AssertionStep() {
+                private final List<AtfAssertion> rows = new ArrayList<>();
+
+                @Override public void assertions(Collection<AtfAssertion> values) { rows.addAll(values); }
+                @Override public void complete(AtfReportStatus status) { groups.add(new RecordedGroup(List.copyOf(rows), status)); }
+                @Override public void close() { }
+            };
+        }
+
         @Override public AtfReportPorts.Request startRequest(String title, String method, String path) {
-            throw new UnsupportedOperationException("The phase records observations only");
+            throw new UnsupportedOperationException("The phase records observations and assertions only");
         }
 
         @Override public void complete(AtfReportStatus status) { }

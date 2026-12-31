@@ -37,12 +37,11 @@ class GameReportPublicationContractTest {
     private static final String LAST_FIELD = "x".repeat(300) + "LAST-FIELD-TAIL";
     @TempDir Path folder;
     static Stream<Arguments> selections() {
-        // AUTO covers captured selection and multi-owner fallback. SUMMARY and FULL cover both
-        // renderers, with the multi-owner witness in Extent.
+        // The two-owner AUTO fallback includes the first standalone scenario. Ordered assertion
+        // groups and full comparison values also have an independent unit witness.
         return Stream.of(
                 Arguments.of(AUTO, true, 1),
                 Arguments.of(AUTO, true, 2),
-                Arguments.of(AUTO, false, 1),
                 Arguments.of(AUTO, false, 2),
                 Arguments.of(SUMMARY, true, 2),
                 Arguments.of(SUMMARY, false, 1),
