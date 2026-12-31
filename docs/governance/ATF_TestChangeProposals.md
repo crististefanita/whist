@@ -4470,3 +4470,37 @@ testChanges:
       - atf-tests/src/test/java/atf/tests/reporting/browser/BrowserReportFixture.java
       - config/atf-component-reader-seals.json
 ```
+
+## Selection test ownership and original Web evidence
+
+```yaml
+testChanges:
+  - id: WHIST-REPORT-SELECTION-AND-WEB-RECEIPTS-OWNER-EN
+    status: ACTIVE
+    base: 85a2df169cae4769247d429570c0cfd23b7c1f63
+    expires: 2027-01-31
+    reason: Check profile declarations and duplicate invocation identities at unit level. Keep real process and HTML witnesses and verify the four Web evidence archives offline.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfUnitSuite,AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test && node --test atf-tests/tools/audit-web-contrast-archive.test.mjs'
+    paths:
+      - atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionPolicyUnitTest.java
+      - atf-tests/src/test/java/atf/tests/learning/selection/EvidenceSelectionComponentTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - atf-tests/tools/audit-web-contrast-archive.mjs
+      - atf-tests/tools/audit-web-contrast-archive.test.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+  - id: WHIST-REPORT-SELECTION-AND-WEB-RECEIPTS-OWNER-RO
+    status: ACTIVE
+    base: c13f59236a67b5909e5c362438bbc2276a422646
+    expires: 2027-01-31
+    reason: Check profile declarations and duplicate invocation identities at unit level. Keep real process and HTML witnesses and verify the four Web evidence archives offline.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfUnitSuite,AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test && node --test atf-tests/tools/audit-web-contrast-archive.test.mjs'
+    paths:
+      - atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionPolicyUnitTest.java
+      - atf-tests/src/test/java/atf/tests/learning/selection/EvidenceSelectionComponentTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - atf-tests/tools/audit-web-contrast-archive.mjs
+      - atf-tests/tools/audit-web-contrast-archive.test.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+```
