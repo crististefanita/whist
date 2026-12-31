@@ -40,7 +40,7 @@ flowchart LR
 
 - Run each command from the checkout root.
 - An authorized relocated copy uses `--archive-root <run-directory>` with the folder containing `result.json`.
-- For legal-card feedback and AutoGame, keep `scenario.json` beside the run folder. For trump handoff, keep it inside the run folder.
+- For legal-card feedback and AutoGame, keep `scenario.json` beside the run folder. For trump handoff and enlarged scores, keep it inside the run folder.
 
 The audit checks the original files against the hashes, declared sizes and PNG dimensions in the receipt. The recorded measurement or qualification status stays visible in the audit result.
 
@@ -125,6 +125,19 @@ The JVM launcher ran in Edge at 1920 × 1080, DPR 1 and 100%. Four players settl
 | Rules and history | The rules dialog uses the default body, heading and action sizes. Confirmed bids and totals agree with the score in both languages. |
 
 [Desktop text and score receipt](evidence/desktop-score-text-roles.json) · [Remaining Web checks](../../../docs/feedback/ATF_Platform.md#web-adapter-qualification)
+
+<a id="desktop-enlarged-score-roles"></a>
+
+## Desktop scores at 130% text
+
+The [desktop receipt](evidence/desktop-enlarged-score-roles.json) covers two settled hands per language in four-seat Romanian Whist Normal. Edge used the JVM launcher at 1920 × 1080 with 130% root text.
+
+- Every player name and score column remained visible through the last total.
+- All 64 displayed bids, tricks, hand points and cumulative totals matched the engine. A raster check verified the painted headings and cells.
+
+```sh
+node atf-tests/tools/audit-web-contrast-archive.mjs --receipt artifacts/qualification/whist-web-acceptance/evidence/desktop-enlarged-score-roles.json
+```
 
 <a id="desktop-normal-contrast"></a>
 

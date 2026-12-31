@@ -72,7 +72,7 @@ Extend the [retained history samples](../game/ATF_ScoreHistory.md#verification-o
 
 | Surface | Open check |
 |---|---|
-| Layout and text | Compare visible bounds, scroll ranges, heading and frame reserves, option typography and score values on the remaining compact and enlarged-text profiles. Keep a desktop reference for those surfaces. |
+| Layout and text | Compare visible bounds, scroll ranges, heading and frame reserves, option typography and score values on the remaining compact and enlarged-text profiles. Keep a desktop reference for those surfaces. [Score layout at 130% text](../../artifacts/qualification/whist-web-acceptance/README.md#desktop-enlarged-score-roles) |
 | Paging and paint | Verify compact dismissal of player name (EN) and rankings (RO), outlines and contrast. In the remaining handoffs, compare headers, trump, seat rows, painted labels, scroll position and deposited faces. |
 | Paired evidence | In Extent, bind the original captures to the viewport, density, APK, Chrome and test artifact identities. A missing comparison or a widget error keeps acceptance open. |
 
