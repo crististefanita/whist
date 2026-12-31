@@ -81,10 +81,12 @@ public final class DocumentationInventory {
     /** Machine-produced indexes inside a sealed release report are evidence metadata, not owner guides. */
     public static boolean isReleaseReportIndex(Path root, Path file) throws IOException {
         Path relative = root.relativize(file);
+        boolean romanianCompanion = relative.getNameCount() == 4
+                && relative.getFileName().toString().equals("README.ro.md");
         return relative.getNameCount() >= 4
                 && relative.getName(0).toString().equals("artifacts")
                 && relative.getName(2).toString().equals("reports")
-                && isReadme(file)
+                && (isReadme(file) || romanianCompanion)
                 && isReleaseEvidence(root, file);
     }
 

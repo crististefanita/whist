@@ -7,9 +7,17 @@ flowchart LR
     S["Sursă fixată"] -->|selectează| C["Componente"]
     S -->|construiește| A["APK semnat"]
     A -->|leagă| E["Probă Android"]
-    C --> Q["Calificare RAG"]
-    E --> Q
+    C -->|susține| Q["Calificare RAG"]
+    E -->|susține| Q
 ```
+
+<details>
+<summary><strong>Legendă: dosarul calificării</strong></summary>
+
+- Colecțiile verifică selecția componentelor și păstrează rezultatele Extent.
+- Proba Android leagă APK-ul semnat de rezultatul pe dispozitiv.
+
+</details>
 
 <a id="component-collections"></a>
 
