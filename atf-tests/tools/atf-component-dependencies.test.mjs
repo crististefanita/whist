@@ -196,7 +196,13 @@ test('live dependency graph admits the complete catalog and keeps unrelated docu
   assert.equal(model.closures.size, atfCollections.length);
   const file = 'atf-tests/src/main/java/atf/tests/documentation/links/DocumentationLocalLinks.java';
   assert(inputs.has(file), 'The live documentation adapter must be part of the governed source inventory');
-  assert.deepEqual(model.owners(file), ['atf-tests', 'atf-tests-documentation', 'atf-tests-orchestration']);
+  assert.deepEqual(model.owners(file), ['atf-tests', 'atf-tests-documentation', 'atf-tests-orchestration', 'atf-tests-reporting']);
+  const reporting = model.explain(file).find(row => row.group === 'atf-tests-reporting');
+  assert.deepEqual(reporting?.chain, [
+    'atf-tests/src/test/java/atf/tests/reporting/browser/BrowserExtentPublicationComponentTest.java',
+    'atf-tests/src/test/java/atf/tests/reporting/browser/BrowserReportFixture.java'
+  ]);
+  assert.match(file, new RegExp(reporting.observer), 'The isolated publisher class loader conservatively observes Java inputs');
   const zeroMatch = 'whist-lab-app/ai-lab/tools/qualification/zero-match-summary.mjs';
   const zeroMatchOwner = model.explain(zeroMatch).find(row => row.group === 'atf-tests-provenance');
   assert(zeroMatchOwner.chain.includes(zeroMatch.replace('.mjs', '.test.mjs')));
