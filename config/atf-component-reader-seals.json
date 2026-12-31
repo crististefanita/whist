@@ -675,7 +675,7 @@
     "whist-lab-app/app/src/test/java/ro/whistlab/app/screens/WhistMenuContentComponentTest.java": "9f2f73fcf7fef4c3aa88fa24a8ecf288c1fddd36b72a65ed10c20a6e1ea1bd54",
     "whist-lab-app/app/src/test/java/ro/whistlab/app/seat/PlayerSeatMetricsComponentTest.java": "5b90ee9bc6607cbe1c4a0d9dd78cc48e4bf2eb76a6e400effeddab0b36d5117e",
     "whist-lab-app/app/src/test/java/ro/whistlab/app/table/GameTableLayoutComponentTest.java": "1caefa9237cfb8bd2b042f3f589e6023911b3f2d227ad7a5146f49ce81cf7ded",
-    "whist-lab-app/app/src/test/java/ro/whistlab/app/table/GameTablePhaseGeometryComponentTest.java": "f60705251622b7a786d34d26890a6ffde145f04488c16aee4070fb9834b26ccb",
+    "whist-lab-app/app/src/test/java/ro/whistlab/app/table/GameTablePhaseGeometryComponentTest.java": "9707c5c4cc21b5dbc81467ec77d0f170e2d66370fffd6a191a17b36e0e87ddb9",
     "whist-lab-app/app/src/test/java/ro/whistlab/app/table/TableSeatOrderComponentTest.java": "47fc9abd3843f9651b33e0998c264cbc5636effad0710834320e4548a9278e13",
     "whist-lab-app/app/src/test/java/ro/whistlab/app/table/TableViewportPolicyTest.java": "6cb144c06b8c366629c139462ad23338f595f827d1ec75de275a84b2709649a1",
     "whist-lab-app/app/src/test/java/ro/whistlab/app/table/TrickCardMetricsComponentTest.java": "739abc3c16bc8c62c8bba55c661758e1743420dc086f4c1fc7b42d4b2fef00cd",

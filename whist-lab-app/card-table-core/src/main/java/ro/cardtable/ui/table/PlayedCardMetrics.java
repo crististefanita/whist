@@ -67,7 +67,7 @@ public final class PlayedCardMetrics {
         if (players < 3 || players > 6) {
             throw new IllegalArgumentException("A trick requires 3–6 players");
         }
-        if (tableWidthDp < 240) {
+        if (tableWidthDp < TableSizing.MIN_TABLE_WIDTH_DP) {
             throw new IllegalArgumentException("Table width must be at least 240 dp");
         }
         if (!Float.isFinite(fontScale) || fontScale <= 0) {

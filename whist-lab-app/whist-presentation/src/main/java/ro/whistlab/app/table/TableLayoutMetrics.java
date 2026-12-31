@@ -1,11 +1,18 @@
 package ro.whistlab.app.table;
 
+import ro.cardtable.ui.table.TableSizing;
 import ro.whistlab.app.bidding.BidGridMetrics;
 import ro.whistlab.core.rules.GameMode;
 import ro.whistlab.core.rules.GameRules;
 
 /** Seat dimensions; played-card sizing belongs to TrickCardMetrics. */
 public final class TableLayoutMetrics {
+    private static final int PAGE_GUTTER_DP = 12;
+    private static final int PANEL_GUTTER_DP = 8;
+    private static final int MAX_BOARD_WIDTH_DP = 760;
+
+    public record HorizontalFrame(int pageGutterDp, int panelGutterDp, int boardWidthDp) { }
+
     public record CenterReservation(int biddingHeightDp, int reservedHeightDp, boolean useBidStrip,
                              TrickCardMetrics.Layout trickLayout) {
         int playingHeightDp() { return trickLayout.centerHeightDp(); }
@@ -22,6 +29,15 @@ public final class TableLayoutMetrics {
         }
     }
     public static final int HUMAN_HAND_CLEARANCE_DP = 28;
+
+    /** Keeps the normal edge gutters where space allows and spends the panel gutter first. */
+    public static HorizontalFrame horizontalFrame(int windowWidthDp) {
+        int sideBudget = Math.max(0, Math.min(PAGE_GUTTER_DP + PANEL_GUTTER_DP,
+                (windowWidthDp - TableSizing.MIN_TABLE_WIDTH_DP) / 2));
+        int pageGutter = Math.min(PAGE_GUTTER_DP, sideBudget);
+        int boardWidth = Math.max(1, Math.min(MAX_BOARD_WIDTH_DP, windowWidthDp - 2 * sideBudget));
+        return new HorizontalFrame(pageGutter, sideBudget - pageGutter, boardWidth);
+    }
 
     static int topInsetPx(int boardHeightPx) { return ro.cardtable.ui.table.TableSizing.topInsetPx(boardHeightPx); }
 

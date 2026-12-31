@@ -4892,3 +4892,27 @@ testChanges:
       - atf-tests/src/test/java/atf/tests/reporting/GameReportPublicationContractTest.java
       - config/atf-component-reader-seals.json
 ```
+
+## Three-seat compact Android board width
+
+```yaml
+testChanges:
+  - id: WHIST-WEB16-COMPACT-BOARD-EN
+    status: ACTIVE
+    base: 8eea49489634c5278ea07ca447424f5b52db2215
+    expires: 2027-01-31
+    reason: Prove the observed three-seat Android viewport can mount a real board within the window and preserve seat anchors across bidding and play.
+    proof: 'gradlew.bat --offline :app:testDebugDisplayComponents --tests ro.whistlab.app.table.GameTablePhaseGeometryComponentTest.compactThreeSeatBoardFitsThePhysicalWindowAndKeepsItsPhaseAnchors'
+    paths:
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/table/GameTablePhaseGeometryComponentTest.java
+      - config/atf-component-dependencies.json
+  - id: WHIST-WEB16-COMPACT-BOARD-RO
+    status: ACTIVE
+    base: 2d65b53c73eba1b75bea66aa32444fed21d4fb9e
+    expires: 2027-01-31
+    reason: Prove the observed three-seat Android viewport can mount a real board within the window and preserve seat anchors across bidding and play.
+    proof: 'gradlew.bat --offline :app:testDebugDisplayComponents --tests ro.whistlab.app.table.GameTablePhaseGeometryComponentTest.compactThreeSeatBoardFitsThePhysicalWindowAndKeepsItsPhaseAnchors'
+    paths:
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/table/GameTablePhaseGeometryComponentTest.java
+      - config/atf-component-dependencies.json
+```

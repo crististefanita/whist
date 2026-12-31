@@ -2,6 +2,7 @@ package ro.whistlab.app.screens;
 
 import ro.whistlab.app.localization.WhistUiText;
 import ro.whistlab.app.table.GameTablePanel;
+import ro.whistlab.app.table.TableLayoutMetrics;
 import ro.whistlab.app.table.content.WhistTableContent;
 import ro.whistlab.app.theme.GameHeaderTypography;
 import ro.whistlab.app.table.TrumpIndicatorView;
@@ -78,7 +79,8 @@ public final class GameScreen {
     public record MenuActions(Runnable scoreboard, Runnable history, Runnable settings, Runnable scores, Runnable home,
                               Runnable autoGame, boolean autoGameActive,
                               java.util.function.Supplier<Runnable> opened) { }
-    private record TablePage(LinearLayout root, LinearLayout content, ScrollView viewport, boolean compact) {
+    private record TablePage(LinearLayout root, LinearLayout content, ScrollView viewport, boolean compact,
+                             TableLayoutMetrics.HorizontalFrame frame) {
         View observationRoot() { return compact ? root : content; }
     }
 
@@ -89,7 +91,7 @@ public final class GameScreen {
         TablePage page = tablePage(state, copy, actions);
         var turn = WhistTableContent.turn(state, false, autoGame);
         GameTablePanel table = GameTablePanel.bidding(activity, state, choices, selectedBid, selected, submitted,
-                turn, copy);
+                turn, copy, page.frame());
         mountTable(page, table, false);
         observe(page.observationRoot(), state);
     }
@@ -107,7 +109,7 @@ public final class GameScreen {
         String instruction = humanTurn ? copy.playHint(state) : null;
         GameTablePanel table = GameTablePanel.playing(activity, state,
                 humanTurn ? legal : Collections.emptyList(),
-                selected, instruction, completedTrick, turn, pauseActive, copy);
+                selected, instruction, completedTrick, turn, pauseActive, copy, page.frame());
         mountTable(page, table, humanTurn);
         if (pauseActive && startCollection != null) attachAtFirstDraw(page, table, startCollection, resized);
         observe(page.observationRoot(), state);
@@ -133,7 +135,8 @@ public final class GameScreen {
         }
         boolean compact = new TableViewportPolicy(WindowContent.heightDp(activity),
                 activity.getResources().getConfiguration().fontScale).isCompact();
-        LinearLayout root = views.gamePage();
+        var frame = TableLayoutMetrics.horizontalFrame(WindowContent.widthDp(activity));
+        LinearLayout root = views.gamePage(frame.pageGutterDp());
         var scroll = new ScrollView(activity);
         scroll.setFillViewport(true);
         scroll.setOverScrollMode(View.OVER_SCROLL_IF_CONTENT_SCROLLS);
@@ -156,7 +159,7 @@ public final class GameScreen {
                 }
             });
         }
-        return new TablePage(root, page, scroll, compact);
+        return new TablePage(root, page, scroll, compact, frame);
     }
 
     static int retainedScrollY(int previousHand, int currentHand, int offset, boolean viewportAttached) {
