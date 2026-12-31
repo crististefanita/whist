@@ -4634,3 +4634,25 @@ testChanges:
       - config/atf-component-dependencies.json
       - config/atf-component-reader-seals.json
 ```
+
+## Android release identity for 0.36.1
+
+```yaml
+testChanges:
+  - id: WHIST-0361-RELEASE-VERSION-EN
+    status: ACTIVE
+    base: b7ad52806609372d5af50134328a40768348d778
+    expires: 2027-01-31
+    reason: Bind the 0.36.1 version name and code 93 to the signed maintenance candidate.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ReleaseMetadataComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - whist-lab-app/app/build.gradle
+  - id: WHIST-0361-RELEASE-VERSION-RO
+    status: ACTIVE
+    base: 6bbb1360d7b0a8d8adf7802f2f624e6bb4b2d9ce
+    expires: 2027-01-31
+    reason: Bind the 0.36.1 version name and code 93 to the signed maintenance candidate.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ReleaseMetadataComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - whist-lab-app/app/build.gradle
+```
