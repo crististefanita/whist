@@ -16,6 +16,40 @@ public final class GameTablePhaseGeometryComponentTest extends atf.gradle.audit.
         assertTrue("Every actor and collection winner retains every seat", result.seatComparisons() > 100000);
     }
 
+    @Test public void compactThreeSeatBoardFitsThePhysicalWindowAndKeepsItsPhaseAnchors() {
+        int widthPx = 720;
+        int heightPx = 1280;
+        float density = 2.75f;
+        var viewport = new TableViewportPolicy((int) (heightPx / density));
+        var frame = TableLayoutMetrics.horizontalFrame((int) (widthPx / density));
+        int boardWidth = frame.boardWidthDp();
+        int mountedWidthPx = Math.round(boardWidth * density)
+                + 2 * (Math.round(frame.pageGutterDp() * density) + Math.round(frame.panelGutterDp() * density));
+        atf.gradle.audit.GradleInputs.fixture("Three-seat compact Android frame", "widthPx", widthPx,
+                "heightPx", heightPx, "density", density, "frame", frame, "mountedWidthPx", mountedWidthPx);
+        assertEquals("Only the needed decorative gutters are reclaimed",
+                new TableLayoutMetrics.HorizontalFrame(10, 0, 241), frame);
+        assertTrue("The board and both rounded gutters fit the physical window", mountedWidthPx <= widthPx);
+        assertEquals("A regular window keeps its existing gutters", new TableLayoutMetrics.HorizontalFrame(12, 8, 320),
+                TableLayoutMetrics.horizontalFrame(360));
+
+        var reservation = TableLayoutMetrics.matchCenterReservation(GameMode.DOWN_AND_UP, 3, boardWidth, 1f, viewport);
+        assertTrue("The 17-card schedule retains the compact bid strip", reservation.useBidStrip());
+        assertEquals("The compact trick keeps three fixed slots", 3, reservation.playedCards().slots().size());
+        int seatWidth = ro.cardtable.ui.table.TableSizing.seatWidthDp(boardWidth, true);
+        int seatHeight = 64;
+        int gap = viewport.regionGapDp();
+        int centerHeight = reservation.reservedHeightDp();
+        int minHeight = TableGeometry.minimumHeight(3, seatHeight, centerHeight, gap);
+        var bidding = TableGeometry.arrangeDisplay(boardWidth, minHeight, 3, seatWidth, seatHeight,
+                reservation.center(boardWidth, 1f, true, 18).width(), centerHeight, gap, true,
+                TableGeometry.CenterAlignment.TOWARD_HUMAN, TableLayoutMetrics.humanHandClearanceDp());
+        var playing = TableGeometry.arrangeDisplay(boardWidth, minHeight, 3, seatWidth, seatHeight,
+                reservation.center(boardWidth, 1f, false, 0).width(), centerHeight, gap, true,
+                TableGeometry.CenterAlignment.BALANCED, TableLayoutMetrics.humanHandClearanceDp());
+        assertEquals("Bidding and play keep all three anchors at the mounted board width", bidding.seats(), playing.seats());
+    }
+
     @Test public void fourCardTableKeepsTheHumanHandClearanceAcrossViewportAndDensityChanges() {
         int[] widths = {280, 313, 353, 560, 760};
         int[] spareHeightsDp = {0, 8, 24, 72};

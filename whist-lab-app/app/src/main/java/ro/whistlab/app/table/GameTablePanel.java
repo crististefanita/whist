@@ -88,9 +88,17 @@ public final class GameTablePanel extends LinearLayout {
     public static GameTablePanel bidding(Context context, GameSession.Snapshot state,
             List<Integer> bidOptions, int selectedBid, IntConsumer onBidSelected,
             Runnable onBidSubmitted, WhistTableContent.Turn turn, WhistUiText copy) {
+        return bidding(context, state, bidOptions, selectedBid, onBidSelected, onBidSubmitted, turn, copy,
+                TableLayoutMetrics.horizontalFrame(WindowContent.widthDp(context)));
+    }
+
+    public static GameTablePanel bidding(Context context, GameSession.Snapshot state,
+            List<Integer> bidOptions, int selectedBid, IntConsumer onBidSelected,
+            Runnable onBidSubmitted, WhistTableContent.Turn turn, WhistUiText copy,
+            TableLayoutMetrics.HorizontalFrame frame) {
         return new GameTablePanel(context, state, true, Collections.emptyList(), null,
                 null, bidOptions, selectedBid, onBidSelected, onBidSubmitted, copy,
-                Collections.emptyList(), turn, false);
+                Collections.emptyList(), turn, false, frame);
     }
 
     public static GameTablePanel playing(Context context, GameSession.Snapshot state,
@@ -102,9 +110,8 @@ public final class GameTablePanel extends LinearLayout {
     public static GameTablePanel playing(Context context, GameSession.Snapshot state,
             List<Card> legalCards, Consumer<Card> onCardSelected, String hint,
             List<PlayedCard> completedTrickToDisplay, WhistUiText copy) {
-        return new GameTablePanel(context, state, false, legalCards, onCardSelected, hint,
-                Collections.emptyList(), 0, null, null, copy, completedTrickToDisplay,
-                WhistTableContent.turn(state, false, false), false);
+        return playing(context, state, legalCards, onCardSelected, hint, completedTrickToDisplay,
+                WhistTableContent.turn(state, false, false), false, copy);
     }
 
     public static GameTablePanel playing(Context context, GameSession.Snapshot state,
@@ -118,9 +125,17 @@ public final class GameTablePanel extends LinearLayout {
             List<Card> legalCards, Consumer<Card> onCardSelected, String hint,
             List<PlayedCard> completedTrickToDisplay, WhistTableContent.Turn turn,
             boolean collecting, WhistUiText copy) {
+        return playing(context, state, legalCards, onCardSelected, hint, completedTrickToDisplay, turn,
+                collecting, copy, TableLayoutMetrics.horizontalFrame(WindowContent.widthDp(context)));
+    }
+
+    public static GameTablePanel playing(Context context, GameSession.Snapshot state,
+            List<Card> legalCards, Consumer<Card> onCardSelected, String hint,
+            List<PlayedCard> completedTrickToDisplay, WhistTableContent.Turn turn,
+            boolean collecting, WhistUiText copy, TableLayoutMetrics.HorizontalFrame frame) {
         return new GameTablePanel(context, state, false, legalCards, onCardSelected, hint,
                 Collections.emptyList(), 0, null, null, copy, completedTrickToDisplay,
-                turn, collecting);
+                turn, collecting, frame);
     }
 
     private GameTablePanel(Context context, GameSession.Snapshot state, boolean bidding,
@@ -128,7 +143,7 @@ public final class GameTablePanel extends LinearLayout {
             List<Integer> bidOptions, int selectedBid, IntConsumer onBidSelected,
             Runnable onBidSubmitted,
             WhistUiText copy, List<PlayedCard> completedTrickToDisplay,
-            WhistTableContent.Turn turn, boolean collecting) {
+            WhistTableContent.Turn turn, boolean collecting, TableLayoutMetrics.HorizontalFrame frame) {
         super(context);
         this.context = context;
         this.viewport = new TableViewportPolicy(WindowContent.heightDp(context),
@@ -148,13 +163,15 @@ public final class GameTablePanel extends LinearLayout {
 
         setOrientation(VERTICAL);
         setGravity(Gravity.BOTTOM);
-        setPadding(dp(8), dp(viewport.outerVerticalPaddingDp()), dp(8), dp(viewport.outerVerticalPaddingDp()));
+        int horizontalPaddingPx = dp(frame.panelGutterDp());
+        setPadding(horizontalPaddingPx, dp(viewport.outerVerticalPaddingDp()),
+                horizontalPaddingPx, dp(viewport.outerVerticalPaddingDp()));
         setBackgroundColor(Color.TRANSPARENT);
         setClipChildren(false);
         setContentDescription(copy.tableAccessibility(state.players().size()));
 
-        tableBoard = buildRoundTable();
-        LayoutParams boardParams = new LayoutParams(dp(Math.min(availableContentWidthDp(), 760)),
+        tableBoard = buildRoundTable(frame.boardWidthDp());
+        LayoutParams boardParams = new LayoutParams(dp(frame.boardWidthDp()),
                 ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         boardParams.gravity = Gravity.CENTER_HORIZONTAL;
         addView(tableBoard, boardParams);
@@ -191,8 +208,7 @@ public final class GameTablePanel extends LinearLayout {
         return tableBoard.getTop() + top;
     }
 
-    private ViewGroup buildRoundTable() {
-        int tableWidthDp = Math.min(availableContentWidthDp(), 760);
+    private ViewGroup buildRoundTable(int tableWidthDp) {
         float fontScale = getResources().getConfiguration().fontScale;
         var reservation = TableLayoutMetrics.matchCenterReservation(state.mode(),
                 state.players().size(), tableWidthDp, fontScale, viewport);
@@ -390,10 +406,6 @@ public final class GameTablePanel extends LinearLayout {
 
     private int dp(int value) {
         return Math.round(value * getResources().getDisplayMetrics().density);
-    }
-
-    private int availableContentWidthDp() {
-        return Math.max(1, WindowContent.widthDp(context) - 40);
     }
 
 }

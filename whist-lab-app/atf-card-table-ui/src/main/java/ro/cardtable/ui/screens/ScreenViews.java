@@ -64,9 +64,13 @@ public class ScreenViews {
     }
 
     public LinearLayout gamePage() {
+        return gamePage(12);
+    }
+
+    public LinearLayout gamePage(int horizontalPadding) {
         LinearLayout content = new LinearLayout(activity);
         content.setOrientation(LinearLayout.VERTICAL);
-        content.setPadding(dp(12), dp(2), dp(12), dp(2));
+        content.setPadding(dp(horizontalPadding), dp(2), dp(horizontalPadding), dp(2));
         content.setBackgroundColor(TablePalette.TABLE_FELT);
         activity.setContentView(content);
         protection.accept(content);
