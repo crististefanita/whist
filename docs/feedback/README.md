@@ -9,7 +9,7 @@ Open priorities and closure criteria. [Current release dossier](../../artifacts/
 | Area | Ownership and criteria |
 |---|---|
 | [AI players](ATF_Ai.md) | Hard inference, empirical calibration, playing strength and transfer to a second adapter. |
-| [Android and Web](ATF_Platform.md) | Native score history and navigation, shared table presentation and APK–Chrome comparisons. |
+| [Android and Web](ATF_Platform.md) | Native score history and navigation, shared table presentation and APK–Chrome comparisons. [Offline audit of Web originals](../../artifacts/qualification/whist-web-acceptance/README.md) |
 
 ## Prioritized ToDos
 
