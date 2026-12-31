@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "kind": "WHIST_STANDALONE_SEAL_UNIT_SHIFT",
+  "status": "PASS",
+  "scope": "Same Extent renderer and unaffected captures. Replace the standalone component and nested unit-gate captures. Keep every component invocation identity and verify the added unit identity.",
+  "measurement": {
+    "baselineCaptureSource": "8fb03b14ab2e0a77463c2ad72f184923b30495eb",
+    "candidateReceiptSource": "e1abfbe2fb0321707af10ca3c0d8c46bde734589",
+    "sameUnaffectedCaptures": true,
+    "replacedCaptures": [
+      {
+        "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfReportingComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.reporting.GameEvidenceBodiesContractTest]/[method:reportBodyUnitsPass(atf.android.evidence.component.ComponentInputs)]",
+        "beforeSha256": "a66fa4e986b7afd89cc6153947166e3f3aeb2163b417997beb6ef023fa170b9a",
+        "afterSha256": "06cdcbe61da69a8b573775ab8bd46c239ccaf1e56c73a93b7e618f8f22c5872b"
+      },
+      {
+        "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfReportingComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.reporting.autonomy.StandaloneReportContractComponentTest]/[method:detachedBytesRemainAuditableWithoutTheirFormerDirectory(atf.android.evidence.component.ComponentInputs)]",
+        "beforeSha256": "54296c0f2a08b210525b25b5dfa41f91d070e7a54aabd25660fda9e9762c639e",
+        "afterSha256": "dc77194e8eb791371f0468453362b83d1d1a4f7e7a45cd69e7d1727181c1d1d4"
+      }
+    ],
+    "recoveryLineageExcludedFromBoth": true,
+    "controlSha256": "c966e7a6cdcbe7c859fd52248b52e1c9063353135cb62ad48b54fa223b478e07"
+  },
+  "comparison": {
+    "releaseFingerprint": "7a79a233d446caace20b8cb91c532bb66b3624cc07bfcf400da10f095da8d0d8",
+    "launchContractSha256": "15473033f143280eba1add9400e1f58ad096a677df0e567453951ee89857cc7e",
+    "warmCompilerSha256": "eb502aa610719ba189bcde6fde4d4a4c73cf6e5d607ad3f9c7108da45bd7448d",
+    "before": {
+      "source": "8fb03b14ab2e0a77463c2ad72f184923b30495eb",
+      "componentsPassed": 29,
+      "nestedUnitsPassed": 85,
+      "nativeCanonicalBytes": 3163347,
+      "nativeCanonicalSha256": "7df4cead361ec6735e390ce3f3cef345f92413fea44ed6026c0726288aa56f2d",
+      "recovery": null,
+      "executionSha256": "809f64fff82c1f208064543ed26d60269a6d0a4a1099fbc5b6bec28f31d63eb5",
+      "nativeReceiptSha256": "d86e7f48c09fe3fd88430561a3ad936e8bd4a0580febd80e01411001e67ba7b8",
+      "provenanceSha256": "fd79277cbe1a4c817c0b2c32cf97d560f654c7fd08c9a72c894cc1a9fafbbe10",
+      "nestedCaptureSha256": "a66fa4e986b7afd89cc6153947166e3f3aeb2163b417997beb6ef023fa170b9a",
+      "nestedCountCorrection": null,
+      "canonicalBytes": 3163101,
+      "canonicalSha256": "f88a97e591380d5b283916124398b7368bf6f29426e8c4ebb8fbd49870e6c62d",
+      "templateBytes": 21606,
+      "reportStorageBytes": 2539583,
+      "uniqueBodies": 141,
+      "restoredSha256": "f88a97e591380d5b283916124398b7368bf6f29426e8c4ebb8fbd49870e6c62d",
+      "storedParts": {
+        "template": {
+          "bytes": 21606,
+          "sha256": "00c6fced9c8d0c45c494a277bb4b898b1fe003bafb6833fe55d99150de125b14"
+        },
+        "pool": {
+          "bytes": 2486010,
+          "sha256": "03a61bd0a123ff173f95765f3dbfa73a9abbf3c7ccd2309b97ce95b4cb7de0dc"
+        },
+        "index": {
+          "bytes": 31524,
+          "sha256": "07186cfe9d84da3668970469ffcb5eeed7e7ebf0ecc4e3f8b81ae64f656042d3"
+        },
+        "bootstrap": {
+          "bytes": 443,
+          "sha256": "30ec5587409b08fd6e56225567b556cbf399428223958caf4459d5bd9d7b952d"
+        }
+      }
+    },
+    "after": {
+      "source": "e1abfbe2fb0321707af10ca3c0d8c46bde734589",
+      "componentsPassed": 29,
+      "nestedUnitsPassed": 86,
+      "nativeCanonicalBytes": 3166802,
+      "nativeCanonicalSha256": "ac0a17cbed950659ac9bc776ab9e629836bc8366fa90375f0e3146bbf955d1ff",
+      "recovery": null,
+      "executionSha256": "0535d1883284c7c948819d0c163eb7f85ad2b45db8863b4fce001204d79ec3bc",
+      "nativeReceiptSha256": "c820e8652057fa2a33b80fa0e5282410a0df0adcb2c39202c7fe8144d221f390",
+      "provenanceSha256": "fecf8c64343c92db3d060173b4e7572203c19129c82c2ff96cfd62a553d8aa08",
+      "nestedCaptureSha256": "06cdcbe61da69a8b573775ab8bd46c239ccaf1e56c73a93b7e618f8f22c5872b",
+      "nestedCountCorrection": null,
+      "canonicalBytes": 3165276,
+      "canonicalSha256": "16a484a2ac8719c4715c32a01be75123051fffe9907e6dc6764aaa4e89293605",
+      "templateBytes": 21206,
+      "reportStorageBytes": 2539613,
+      "uniqueBodies": 142,
+      "restoredSha256": "16a484a2ac8719c4715c32a01be75123051fffe9907e6dc6764aaa4e89293605",
+      "storedParts": {
+        "template": {
+          "bytes": 21206,
+          "sha256": "d80e9ea4fb5be3f3f5f468bf07f4a3a60b35eb7ba0a5f47c08a9b1627843e1ef"
+        },
+        "pool": {
+          "bytes": 2486224,
+          "sha256": "e9c2cbf51e859992b501a542ec3921dbfedd5b27a6c3df6669fc4d2e94ca0412"
+        },
+        "index": {
+          "bytes": 31740,
+          "sha256": "0182af33fb7463b5a772b537612b32cb402f464b12d215f1147f93a63e115b16"
+        },
+        "bootstrap": {
+          "bytes": 443,
+          "sha256": "30ec5587409b08fd6e56225567b556cbf399428223958caf4459d5bd9d7b952d"
+        }
+      }
+    },
+    "removedCaptures": [],
+    "addedCaptures": [],
+    "addedUnitInvocations": [
+      "[engine:junit-jupiter]/[class:atf.tests.reporting.autonomy.StandaloneReportReferencesUnitTest]/[method:untrustedSealIsRejectedBeforeLookingForDetachedBytes()]"
+    ],
+    "canonical": {
+      "savedBytes": -2175,
+      "percent": -0.069
+    },
+    "template": {
+      "savedBytes": 400,
+      "percent": 1.851
+    },
+    "store": {
+      "savedBytes": -30,
+      "percent": -0.001
+    }
+  },
+  "focused": {
+    "status": "PASS",
+    "baseline": "8fb03b14ab2e0a77463c2ad72f184923b30495eb",
+    "sourceCommit": "e1abfbe2fb0321707af10ca3c0d8c46bde734589",
+    "unitPassed": 2,
+    "componentPassed": 2,
+    "nestedUnitsPassed": 86,
+    "primaryUnitDiscovery": true,
+    "addedUnitIds": [
+      "[engine:junit-jupiter]/[class:atf.tests.reporting.autonomy.StandaloneReportReferencesUnitTest]/[method:untrustedSealIsRejectedBeforeLookingForDetachedBytes()]"
+    ],
+    "jarCacheCount": 30,
+    "standalone": {
+      "originalSourceRemoved": true,
+      "verifiedDetachedSha256": "16add7150a1cf4b814c029cdba78673c73808c24be16f906988e47e42690d8fa",
+      "lastOriginalValue": "actual: 42; FINAL_♠",
+      "linkedArtifactSha256": "9f81c98783f5d45815d3f71778df1711ee195a725eda7e25088afbce814edd47",
+      "linkedArtifactRefusal": "REPORT_EXTERNAL_EVIDENCE_LINK: details.xml",
+      "missingDetachedRefusal": "REPORT_DETACHED_FILE_REQUIRED",
+      "missingOrMalformedSealRefusal": "REPORT_ORIGINAL_SEAL_REQUIRED"
+    },
+    "captureComparison": {
+      "gate": {
+        "previousNative": {
+          "bytes": 14550,
+          "checks": 4,
+          "sha256": "37161ddb2a8e6e8f43279eb20fe465db37170f85939e4a2aa6b2452d3234edcd"
+        },
+        "focusedCandidate": {
+          "bytes": 14618,
+          "checks": 4,
+          "sha256": "78bdcc19f8025f7e2e556bed9b658170edbc1350af9682d3c41047848757b84b"
+        }
+      },
+      "detached": {
+        "previousNative": {
+          "bytes": 3845,
+          "checks": 11,
+          "sha256": "7dfc0c0d13202515b77d7a2b187d4a77b6e1c6b21d1af24de1a7fb062aab4283"
+        },
+        "focusedCandidate": {
+          "bytes": 3051,
+          "checks": 7,
+          "sha256": "59a851e77080b58293fe3acc0c3a43cefef3f8832efe56b7acf675de4076777a"
+        }
+      }
+    },
+    "receiptSha256": "90aa431bec6ea124d3fc2d3d5f26a4473c6e22035466a88f86d9f12fe12f8e0f"
+  },
+  "formatParity": {
+    "status": "PASS",
+    "title": "ATF Report",
+    "auditTool": {
+      "inspectorSha256": "9511d84f33cabff88a9bb22394b0d9b6669dbd8167c885b8520ca5b2c8cfd352",
+      "driverSha256": "85dfac636670013da7b92d58c1dfa6461014bcefc2eb06c37ff9f881adfa42fd",
+      "jsoupVersion": "1.23.2",
+      "jsoupJarSha256": "e9d8c856856680427f096d156f02a414289985c930998fcb519ce5be39b42003"
+    },
+    "layout": [
+      "Tests and details",
+      "Overview",
+      "Failures",
+      "Tags",
+      "Expected, actual and result",
+      "Evidence ownership and verdict",
+      "Execution timing"
+    ],
+    "offlineCssAndScripts": true,
+    "references": [
+      {
+        "project": "ATF-J1",
+        "commit": "25d622253e4c778149179b455bdd055a538613ea",
+        "path": "release/test-evidence/autoex-report-inspection/extent-1.html",
+        "sha256": "573c98bbde897c1013233d3e2456a4fd3b5a95492fdbdb7f530c2c68e2b1b4bf",
+        "themeSha256": "a95c7a7dc18ea3f7971092a00d43a8b76d8a316b0602a5f67e45a50ad2b9846a",
+        "behaviorSha256": "92e34d0555ae5ee7fa5e2e9bf94170291bd96df3a87037a58309503804e1627b"
+      },
+      {
+        "project": "ATF-J8",
+        "commit": "d9c18aeffac58e4e0ca2eef64aeeff9839cc505c",
+        "path": "artifacts/after/extent-report.html",
+        "sha256": "ec7d40b74004267f82a1bbce1d5104e94483582ec44b4acf75e60df4d38b2179",
+        "themeSha256": "9a417596a99b9d73ad01b4d9df3c9909c7b83597f1210d1e06c9b1089c78af9d",
+        "behaviorSha256": "86b61dab78c25960a80f52bb9145e3ea1b9b128a2880abe8f33d33333a15b46d"
+      }
+    ],
+    "sharedAssets": {
+      "sparkStyle": "0864f30c727f20b404a7a595a509b81ce88aaadf4d003e7ed3e9d67c8342e54c",
+      "icons": "016cf6f8fbced1898c24e06569dca672c7871574137171a2fda572ccd4b541d7",
+      "jsonTree": "264ded05867476684979c23f14dbfa465cb2d4de04fe31b6ebe0984598926fe7",
+      "sparkScript": "a115f904de0e2a12d4df1b3ee5bdd3a8af4f255d4129131ea6f59bbabb0913a8"
+    },
+    "candidateThemeAndBehavior": "Byte-identical to ATF-J8 and unchanged from the Reporting baseline",
+    "beforeHtmlSha256": "f88a97e591380d5b283916124398b7368bf6f29426e8c4ebb8fbd49870e6c62d",
+    "afterHtmlSha256": "16a484a2ac8719c4715c32a01be75123051fffe9907e6dc6764aaa4e89293605",
+    "nativeBeforeHtmlSha256": "7df4cead361ec6735e390ce3f3cef345f92413fea44ed6026c0726288aa56f2d",
+    "nativeAfterHtmlSha256": "ac0a17cbed950659ac9bc776ab9e629836bc8366fa90375f0e3146bbf955d1ff"
+  }
+}
