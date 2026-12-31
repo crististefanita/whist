@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "scope": "Local Android first visibility and Display test ownership",
+  "signed": {
+    "path": "C:/work/2/whist/fan13-first-fold-proof/local-qa-build.json",
+    "bytes": 786,
+    "sha256": "4b892074de165f25255ae97b8365eb8674eddc895c2d9da653f6f2dd90409f74"
+  },
+  "sourceEquivalence": {
+    "path": "C:/work/2/whist/fan13-first-fold-proof/source-equivalence.json",
+    "bytes": 1019,
+    "sha256": "3c2db34d4f453107586965f51ee33555b305106ab7719ab4b169338f4e3389e8"
+  },
+  "device": {
+    "api": 28,
+    "profile": "720x1280@440",
+    "sameBootAsPrior": true,
+    "firstFrameWithoutInput": true,
+    "handHeightPx": 319,
+    "visibleInitialIndices": [
+      "5♠",
+      "6♠",
+      "7♠",
+      "8♠",
+      "9♠",
+      "10♠",
+      "J♠",
+      "10♥",
+      "10♣"
+    ],
+    "visibleSeatNames": [
+      "You"
+    ],
+    "absentSeatNames": [
+      "Iris",
+      "Radu",
+      "Toma"
+    ],
+    "first": "2♠",
+    "last": "10♦",
+    "return": "2♠",
+    "lastFaceWidthPx": 173,
+    "captures": {
+      "untouched": {
+        "png": "physical-gestures/untouched.png",
+        "xml": "physical-gestures/untouched.xml",
+        "observation": "physical-gestures/untouched.json"
+      },
+      "first": {
+        "png": "physical-gestures/first-2.png",
+        "xml": "physical-gestures/first-2.xml",
+        "observation": "physical-gestures/first-2.json"
+      },
+      "last": {
+        "png": "physical-gestures/last-3.png",
+        "xml": "physical-gestures/last-3.xml",
+        "observation": "physical-gestures/last-3.json"
+      },
+      "return": {
+        "png": "physical-gestures/return-3.png",
+        "xml": "physical-gestures/return-3.xml",
+        "observation": "physical-gestures/return-3.json"
+      }
+    },
+    "pixelComparison": {
+      "path": "C:/work/2/whist/fan13-first-fold-device-20261231/run-01/visual-stability.json",
+      "bytes": 430,
+      "sha256": "5257323fc46fc33b2de22f8324be12909426a2bd97606f18a1c992d0dcf1c231"
+    },
+    "originalsVerified": 55,
+    "restoration": "PASS",
+    "receipt": {
+      "path": "C:/work/2/whist/fan13-first-fold-device-20261231/run-01/fan13-first-fold-device-proof.json",
+      "bytes": 12281,
+      "sha256": "e9abee29165aff3dac89cf20220fdd3b4ecb507354b0484895e2b4b8bce3b39d"
+    }
+  },
+  "display": {
+    "componentBefore": 104,
+    "componentAfter": 101,
+    "portableUnitBefore": 30,
+    "portableUnitAfter": 33,
+    "savedExtentBytes": 287373,
+    "comparison": {
+      "path": "C:/work/2/whist/fan13-first-fold-proof/display-shift-comparison.json",
+      "bytes": 2228,
+      "sha256": "2404471f812e3a7dfc3a186bee8c0ac852fb21e2eb13271228caff46ea730f7e"
+    },
+    "unit": {
+      "path": "C:/work/2/whist/fan13-first-fold-shift-proof/trump-display-unit.json",
+      "bytes": 1295,
+      "sha256": "d735d297986610df74e19623ae055b95fd6aa5d20ac8139a5d51a8537ae78d14"
+    }
+  }
+}

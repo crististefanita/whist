@@ -155,22 +155,24 @@ Unitarele acoperă toate mâinile cu 9–17 cărți la 240, 262, 280, 313, 353, 
 |---|---|
 | JUnit unitar | Geometrie, indici lizibili, centrare și ambele capete ale derulării în 441 de combinații cu mâini dense. |
 | Componente de afișaj | Ramura Android cu indici măsurați și aranjarea completă a mesei. Chrome verifică identitățile vizibile ale cărților și gestul real cu rotița într-un caz desktop. |
-| Dispozitiv Android | Comparația APK–Chrome la 8/10 cărți verifică gestul în zona mâinii și ancorele fixe. Fluxul revizuit pentru 13 cărți a fost compilat și își păstrează proba pe dispozitiv. |
+| Dispozitiv Android | Comparația APK–Chrome la 8/10 cărți verifică gestul în zona mâinii și ancorele fixe. Prima afișare nativă și gestul pentru 13 cărți au o probă separată pe dispozitiv. |
 
 Suita Web a trecut 114/114 și verificările JVM Android au trecut 88/88. Rapoartele de componentă pentru afișajul aplicației și core păstrează identitățile exacte ale cazurilor rămase. [Comparația Extent și indexul dovezilor](../hand-display-coverage.json)
 
 <a id="thirteen-card-android"></a>
 
+<a id="thirteen-card-first-fold"></a>
+
 ## Mâna de 13 cărți pe Android compact
 
-APK-ul semnat local 0.37.0 a încărcat fixture-ul nativ de Whist Descending la patru locuri pe Android API 28, la 720 × 1280 și 440 dpi.
+APK-ul QA 0.37.0 semnat local a rulat Whist Descending la patru locuri pe același emulator Android API 28, la 720 × 1280 și 440 dpi.
 
-| Captură | Observație |
+| Pereche PNG și XML | Observație |
 |---|---|
-| Început | 2♠ identifică marginea stângă a mâinii. |
-| După derularea orizontală | Au fost observate toate cele 13 cărți. 10♦ a ajuns la marginea dreaptă, complet expusă, la lățimea de 173 px. |
-| După revenire | 2♠ și pozițiile cărților din zona vizibilă coincid cu începutul. |
+| Prima tură manuală de joc, înainte de orice gest | Mâna este vizibilă pe toți cei 319 px ai înălțimii, cu nouă indici de carte complet lizibili. |
+| Derulare orizontală, de la stânga la dreapta | Toate cele 13 cărți sunt accesibile. 2♠ marchează capătul stâng, iar 10♦ se vede complet la dreapta, la lățimea de 173 px. |
+| Derulare orizontală înapoi | Vederea inițială cu 2♠ revine. Antetul, atuul, masa vizibilă și locul jucătorului rămân fixe în toate capturile. |
 
-O derulare verticală inițială a expus mâna pe profilul compact. În timpul gesturilor orizontale, tabla vizibilă, antetul, atuul și locul jucătorului au rămas fixe, cu deplasare de 0 px. Am restaurat profilul Android original.
-
-Matricea celor 2.376 de aranjamente distincte ale mesei rulează acum în JUnit. Raportul Display din fluxul Gradle normal a trecut de la 105 la 104 cazuri, cu toate celelalte identități păstrate. Extent a scăzut cu 16.724 B. [Recipisa de calificare și indexul capturilor originale](../fan13-display-qualification.json)
+- **Vedere compactă.** La prima afișare, cele trei locuri adverse sunt deasupra zonei vizibile și se văd prin derularea mesei. [Calificarea locală și indexul capturilor](../fan13-first-fold-qualification.json)
+- **Display.** Trei verificări de geometrie și încadrare a textului pentru atu au trecut la JUnit portabil. Gradle a validat referința 104/104, apoi 101/101 Display și 33/33 unitare pe candidat. În același format Extent, raportul a scăzut cu 287.373 B.
+- **Referință.** Proba anterioară pe dispozitiv cerea o derulare verticală inițială. Ea păstrează capturile originale și mutarea separată la unitar a geometriei mesei. [Recipisa de referință](../fan13-display-qualification.json)
