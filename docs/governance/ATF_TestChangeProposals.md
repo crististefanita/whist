@@ -5202,73 +5202,49 @@ testChanges:
     base: 181f581e569fba7acb51d66742054f60ded5ca5f
     expires: 2027-01-31
     reason: Qualify the initial compact viewport with every seat and the private hand, and run isolated Display calculations in JUnit.
-    proof: 'gradlew.bat --offline :app:testDebugDisplayComponents :card-table-core:unitTest'
+    proof: 'gradlew.bat --offline :app:testDebugDisplayComponents :card-table-core:unitTest && mvn -o -pl atf-test-android -am test-compile'
     paths:
+      - atf-test-android/src/test/java/atf/android/e2e/gameplay/presentation/ThirteenCardBiddingCheck.java
       - config/atf-component-dependencies.json
       - config/atf-component-reader-seals.json
       - config/gradle-audit-collections.properties
-      - whist-lab-app/app/src/main/java/ro/whistlab/app/seat/PlayerSeatView.java
-      - whist-lab-app/app/src/main/java/ro/whistlab/app/table/GameBoardLayout.java
-      - whist-lab-app/app/src/main/java/ro/whistlab/app/table/GameTablePanel.java
       - whist-lab-app/app/src/test/java/ro/whistlab/app/seat/PlayerSeatMetricsComponentTest.java
       - whist-lab-app/app/src/test/java/ro/whistlab/app/table/GameTablePhaseGeometryComponentTest.java
       - whist-lab-app/app/src/test/java/ro/whistlab/app/table/NativePhaseAdapter.java
-      - whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/seat/PlayerSeatView.java
-      - whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/seat/PlayerSeatMetrics.java
       - whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/seat/PlayerSeatMetricsTest.java
-      - whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/table/TableLayoutMetrics.java
-      - whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/table/TrickCardMetrics.java
   - id: WHIST-COMPACT-ALL-SEATS-EN-RANGE
     status: ACTIVE
     base: 8eea49489634c5278ea07ca447424f5b52db2215
     expires: 2027-01-31
     reason: Qualify the initial compact viewport with every seat and the private hand, and run isolated Display calculations in JUnit.
-    proof: 'gradlew.bat --offline :app:testDebugDisplayComponents :card-table-core:unitTest'
+    proof: 'gradlew.bat --offline :app:testDebugDisplayComponents :card-table-core:unitTest && mvn -o -pl atf-test-android -am test-compile'
     paths:
-      - whist-lab-app/app/src/main/java/ro/whistlab/app/seat/PlayerSeatView.java
-      - whist-lab-app/app/src/main/java/ro/whistlab/app/table/GameBoardLayout.java
       - whist-lab-app/app/src/test/java/ro/whistlab/app/seat/PlayerSeatMetricsComponentTest.java
       - whist-lab-app/app/src/test/java/ro/whistlab/app/table/NativePhaseAdapter.java
-      - whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/seat/PlayerSeatView.java
-      - whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/seat/PlayerSeatMetrics.java
       - whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/seat/PlayerSeatMetricsTest.java
-      - whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/table/TableLayoutMetrics.java
-      - whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/table/TrickCardMetrics.java
   - id: WHIST-COMPACT-ALL-SEATS-RO-LOCAL
     status: ACTIVE
     base: ca81caeb34f40f3e56baba6162e290a6e71a8bc0
     expires: 2027-01-31
     reason: Qualify the initial compact viewport with every seat and the private hand, and run isolated Display calculations in JUnit.
-    proof: 'gradlew.bat --offline :app:testDebugDisplayComponents :card-table-core:unitTest'
+    proof: 'gradlew.bat --offline :app:testDebugDisplayComponents :card-table-core:unitTest && mvn -o -pl atf-test-android -am test-compile'
     paths:
+      - atf-test-android/src/test/java/atf/android/e2e/gameplay/presentation/ThirteenCardBiddingCheck.java
       - config/atf-component-dependencies.json
       - config/atf-component-reader-seals.json
       - config/gradle-audit-collections.properties
-      - whist-lab-app/app/src/main/java/ro/whistlab/app/seat/PlayerSeatView.java
-      - whist-lab-app/app/src/main/java/ro/whistlab/app/table/GameBoardLayout.java
-      - whist-lab-app/app/src/main/java/ro/whistlab/app/table/GameTablePanel.java
       - whist-lab-app/app/src/test/java/ro/whistlab/app/seat/PlayerSeatMetricsComponentTest.java
       - whist-lab-app/app/src/test/java/ro/whistlab/app/table/GameTablePhaseGeometryComponentTest.java
       - whist-lab-app/app/src/test/java/ro/whistlab/app/table/NativePhaseAdapter.java
-      - whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/seat/PlayerSeatView.java
-      - whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/seat/PlayerSeatMetrics.java
       - whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/seat/PlayerSeatMetricsTest.java
-      - whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/table/TableLayoutMetrics.java
-      - whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/table/TrickCardMetrics.java
   - id: WHIST-COMPACT-ALL-SEATS-RO-RANGE
     status: ACTIVE
     base: 2d65b53c73eba1b75bea66aa32444fed21d4fb9e
     expires: 2027-01-31
     reason: Qualify the initial compact viewport with every seat and the private hand, and run isolated Display calculations in JUnit.
-    proof: 'gradlew.bat --offline :app:testDebugDisplayComponents :card-table-core:unitTest'
+    proof: 'gradlew.bat --offline :app:testDebugDisplayComponents :card-table-core:unitTest && mvn -o -pl atf-test-android -am test-compile'
     paths:
-      - whist-lab-app/app/src/main/java/ro/whistlab/app/seat/PlayerSeatView.java
-      - whist-lab-app/app/src/main/java/ro/whistlab/app/table/GameBoardLayout.java
       - whist-lab-app/app/src/test/java/ro/whistlab/app/seat/PlayerSeatMetricsComponentTest.java
       - whist-lab-app/app/src/test/java/ro/whistlab/app/table/NativePhaseAdapter.java
-      - whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/seat/PlayerSeatView.java
-      - whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/seat/PlayerSeatMetrics.java
       - whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/seat/PlayerSeatMetricsTest.java
-      - whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/table/TableLayoutMetrics.java
-      - whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/table/TrickCardMetrics.java
 ```
