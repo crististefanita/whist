@@ -4864,3 +4864,31 @@ testChanges:
       - atf-tests/tools/android-e2e-provenance.mjs
       - atf-tests/tools/android-e2e-runtime-scope.test.mjs
 ```
+
+## Verificările AUTO pentru un singur proprietar la nivel unitar
+
+```yaml
+testChanges:
+  - id: WHIST-REPORT-AUTO-SINGLE-UNIT-EN
+    status: ACTIVE
+    base: 8eea49489634c5278ea07ca447424f5b52db2215
+    expires: 2027-01-31
+    reason: Verify single-owner AUTO assertion grouping and original failure operands in memory, while the two-owner fallback keeps the same physical rendering witness.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfUnitSuite,AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameReportPublicationContractTest.java
+      - config/atf-component-reader-seals.json
+  - id: WHIST-REPORT-AUTO-SINGLE-UNIT-RO
+    status: ACTIVE
+    base: 2d65b53c73eba1b75bea66aa32444fed21d4fb9e
+    expires: 2027-01-31
+    reason: Verify single-owner AUTO assertion grouping and original failure operands in memory, while the two-owner fallback keeps the same physical rendering witness.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfUnitSuite,AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameReportPublicationContractTest.java
+      - config/atf-component-reader-seals.json
+```
