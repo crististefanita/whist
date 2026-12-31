@@ -148,6 +148,15 @@ public final class AutoGameHeaderComponentTest extends atf.gradle.audit.GradleAu
         assertEquals("Retain a player-selected offset", 180, GameScreen.initialManualHandOffset(180, 1167, 1315));
         assertEquals("A fitting hand leaves the header at the top", 0,
                 GameScreen.initialManualHandOffset(0, 1400, 1315));
+
+        atf.gradle.audit.GradleInputs.fixture("Compact viewport with a full slot below its first fold",
+                "viewportHeight", 791, "handBottom", 1151, "firstSeatTop", 40);
+        assertEquals("The initial seat cap remains for bidding and fitting fans", 40,
+                GameScreen.initialCompactHandOffset(0, 791, 1151, 40, false));
+        assertEquals("First manual play reveals the complete horizontally scrollable hand", 360,
+                GameScreen.initialCompactHandOffset(40, 791, 1151, 40, true));
+        assertEquals("A horizontally scrollable fan that fits vertically needs no offset", 0,
+                GameScreen.initialCompactHandOffset(0, 791, 770, 40, true));
     }
 
     @Test public void headerControlIsVisibleAndMirrorsTheHandLeaseDuringBiddingAndPlay() {

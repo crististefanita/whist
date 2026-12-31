@@ -60,6 +60,7 @@ public final class GameScreen {
     private ScrollView tableViewport;
     private int viewportHand;
     private boolean initialHandRevealed;
+    private boolean compactPlayHandPositioned;
     private CollectionBinding collectionBinding;
     private ro.whistlab.app.observation.WhistSurfaceObservation observation;
 
@@ -118,7 +119,10 @@ public final class GameScreen {
     private void mountTable(TablePage page, GameTablePanel table, boolean manualPlay) {
         currentTable = table;
         page.content().addView(table, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
-        if (!initialHandRevealed && (page.compact() || manualPlay)) revealInitialHand(page, table);
+        boolean firstCompactPlay = page.compact() && manualPlay && !compactPlayHandPositioned;
+        if (firstCompactPlay || (!initialHandRevealed && (page.compact() || manualPlay))) {
+            revealInitialHand(page, table, firstCompactPlay);
+        }
     }
 
     private void observe(View page, GameSession.Snapshot state) {
@@ -132,6 +136,7 @@ public final class GameScreen {
         int scrollY = attached ? retainedScrollY(viewportHand, handNumber, tableViewport.getScrollY(), true) : 0;
         if (!attached || viewportHand != handNumber) {
             initialHandRevealed = false;
+            compactPlayHandPositioned = false;
         }
         boolean compact = new TableViewportPolicy(WindowContent.heightDp(activity),
                 activity.getResources().getConfiguration().fontScale).isCompact();
@@ -166,21 +171,25 @@ public final class GameScreen {
         return viewportAttached && previousHand == currentHand ? offset : 0;
     }
 
-    private void revealInitialHand(TablePage page, GameTablePanel table) {
+    private void revealInitialHand(TablePage page, GameTablePanel table, boolean firstCompactPlay) {
         ScrollView viewport = page.viewport();
         var observer = viewport.getViewTreeObserver();
         observer.addOnPreDrawListener(new ViewTreeObserver.OnPreDrawListener() {
             @Override public boolean onPreDraw() {
                 if (tableViewport == viewport && currentTable == table) {
-                    int visibleHeight = viewport.getHeight() - viewport.getPaddingTop() - viewport.getPaddingBottom();
-                    int handBottom = table.getTop() + table.privateHandBottom();
-                    int offset = initialManualHandOffset(viewport.getScrollY(), visibleHeight, handBottom);
-                    if (page.compact()) {
-                        int firstSeat = table.getTop() + table.firstSeatTop();
-                        offset = Math.min(offset, firstSeat);
+                    boolean prioritizeHand = firstCompactPlay && table.privateHandCanScrollHorizontally();
+                    if (!initialHandRevealed || prioritizeHand) {
+                        int visibleHeight = viewport.getHeight() - viewport.getPaddingTop() - viewport.getPaddingBottom();
+                        int handBottom = table.getTop() + table.privateHandBottom();
+                        int scrollY = viewport.getScrollY();
+                        int offset = page.compact()
+                                ? initialCompactHandOffset(scrollY, visibleHeight, handBottom,
+                                        table.getTop() + table.firstSeatTop(), prioritizeHand)
+                                : initialManualHandOffset(scrollY, visibleHeight, handBottom);
+                        viewport.scrollTo(0, offset);
+                        initialHandRevealed = true;
                     }
-                    viewport.scrollTo(0, offset);
-                    initialHandRevealed = true;
+                    if (firstCompactPlay) compactPlayHandPositioned = true;
                 }
                 (observer.isAlive() ? observer : viewport.getViewTreeObserver()).removeOnPreDrawListener(this);
                 return true;
@@ -190,6 +199,12 @@ public final class GameScreen {
 
     static int initialManualHandOffset(int offset, int visibleHeight, int handBottom) {
         return Math.max(offset, handBottom - visibleHeight);
+    }
+
+    static int initialCompactHandOffset(int offset, int visibleHeight, int handBottom, int firstSeat,
+            boolean prioritizeHand) {
+        int revealOffset = initialManualHandOffset(offset, visibleHeight, handBottom);
+        return prioritizeHand ? revealOffset : Math.min(revealOffset, firstSeat);
     }
 
     private void attachAtFirstDraw(TablePage page, GameTablePanel table, LongSupplier startCollection, Runnable resized) {
