@@ -106,6 +106,7 @@ APK-ul candidat și Chrome au folosit aceeași stare de joc Coborâre și urcare
 | Chrome 101 | Încap toate cele șase comenzi și dedicația. Cea mai mică țintă activă măsoară 28,88 px CSS. | Se deschide prin atingere din primul ecran. |
 | Build Android local de calificare | Încap toate cele șase comenzi și dedicația. Comanda de reguli păstrează ținta de 132 px logici. | Se deschide prin atingere din primul ecran. |
 
-[Recipisa pereche](evidence/signed-0361-compact-home.json) identifică APK-urile, Chrome, sursa Web și JAR-ul din cache. SHA-256 leagă fiecare pereche PNG și XML originală din dosarul de probe `web16-0361-menu`. PNG-urile fizice au 1080 × 1920. Măsurătorile folosesc profilul logic Android 720 × 1280 și viewportul CSS separat al Chrome.
+- [Recipisa pereche](evidence/signed-0361-compact-home.json) identifică APK-urile, Chrome, sursa Web și JAR-ul din cache. SHA-256 leagă fiecare pereche PNG și XML originală din dosarul de probe `web16-0361-menu`.
+- PNG-urile fizice au 1080 × 1920. Măsurătorile folosesc profilul logic Android 720 × 1280 și viewportul CSS separat al Chrome.
 
 Aspectul nativ corectat așteaptă calificarea într-un APK publicat. Verificările de joc compact și de contrast rămân în registrul WEB-16. [Testele unitare pentru alegerea aspectului](../../../whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/menu/HomeMenuLayoutTest.java)
