@@ -4706,3 +4706,27 @@ testChanges:
       - config/atf-component-dependencies.json
       - config/atf-component-reader-seals.json
 ```
+
+## Geometria meniului Android compact
+
+```yaml
+testChanges:
+  - id: WHIST-COMPACT-HOME-GEOMETRY-EN
+    status: ACTIVE
+    base: a95cb4d9e7dd57a6d2ede597ce4158f65066e250
+    expires: 2027-01-31
+    reason: Verifică alegerea meniului compact la scara implicită și păstrează alegerea aspectului standard pe ecrane mai înalte sau la text mărit.
+    proof: 'gradlew.bat --offline :card-table-core:unitTest --tests ro.cardtable.ui.menu.HomeMenuLayoutTest'
+    paths:
+      - whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/menu/HomeMenuLayoutTest.java
+      - config/atf-component-dependencies.json
+  - id: WHIST-COMPACT-HOME-GEOMETRY-RO
+    status: ACTIVE
+    base: 3fe10c0acf1fd0bd588eea1409f2a822ed155329
+    expires: 2027-01-31
+    reason: Verifică alegerea meniului compact la scara implicită și păstrează alegerea aspectului standard pe ecrane mai înalte sau la text mărit.
+    proof: 'gradlew.bat --offline :card-table-core:unitTest --tests ro.cardtable.ui.menu.HomeMenuLayoutTest'
+    paths:
+      - whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/menu/HomeMenuLayoutTest.java
+      - config/atf-component-dependencies.json
+```
