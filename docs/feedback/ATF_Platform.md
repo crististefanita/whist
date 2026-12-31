@@ -72,7 +72,7 @@ Extinde [probele de istoric păstrate](../game/ATF_ScoreHistory.md#verificarea-m
 
 | Suprafață | Verificare rămasă |
 |---|---|
-| Geometrie și text | Compară limitele vizibile, intervalele de derulare, spațiul rezervat titlului și chenarelor, tipografia opțiunilor și valorile scorului pe profilurile compacte și cu text mărit rămase. Păstrează o referință desktop pentru acele suprafețe. |
+| Geometrie și text | Compară limitele vizibile, intervalele de derulare, spațiul rezervat titlului și chenarelor, tipografia opțiunilor și valorile scorului pe profilurile compacte și cu text mărit rămase. Păstrează o referință desktop pentru acele suprafețe. [Scorul la text 130%](../../artifacts/qualification/whist-web-acceptance/README.md#desktop-enlarged-score-roles) |
 | Paginare și desenare | Verifică pe compact închiderea editorului numelui (EN) și a clasamentelor (RO), contururile și contrastul. La trecerile dintre jucători rămase compară antetele, atuul, rândurile jucătorilor, etichetele randate, poziția de derulare și fețele cărților depuse. |
 | Dovezi pereche | Leagă în Extent capturile originale de viewport, densitate și identitățile APK-ului, browserului Chrome și artefactului testului. O comparație lipsă sau o eroare de widget păstrează acceptanța deschisă. |
 

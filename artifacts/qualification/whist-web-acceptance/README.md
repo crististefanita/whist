@@ -40,7 +40,7 @@ flowchart LR
 
 - Rulează fiecare comandă din rădăcina checkoutului.
 - Pentru o copie autorizată, folosește `--archive-root <directorul-rulării>` cu directorul care conține `result.json`.
-- Pentru cartea permisă și jocul automat, păstrează `scenario.json` lângă directorul rulării. Pentru trecerea între stările de atu, păstrează-l în directorul rulării.
+- Pentru cartea permisă și jocul automat, păstrează `scenario.json` lângă directorul rulării. Pentru trecerea între stările de atu și scorul la text mărit, păstrează-l în directorul rulării.
 
 Auditul verifică amprentele fișierelor originale, dimensiunile declarate și dimensiunile PNG din recipisă. Rezultatul afișează și starea măsurării sau calificării consemnate în recipisă.
 
@@ -125,6 +125,19 @@ Lansator JVM în Edge la 1920 × 1080, DPR 1 și 100%. Proba a încheiat primele
 | Reguli și istoric | Dialogul regulilor folosește dimensiunile implicite pentru text, titlu și comandă. Licitatul confirmat și totalurile din istoric corespund scorului, în ambele limbi. |
 
 [Dovada pentru text și scor pe desktop](evidence/desktop-score-text-roles.json) · [Verificări Web rămase](../../../docs/feedback/ATF_Platform.md#web-adapter-qualification)
+
+<a id="desktop-enlarged-score-roles"></a>
+
+## Scorul pe desktop la text 130%
+
+[Recipisa desktop](evidence/desktop-enlarged-score-roles.json) acoperă două mâini încheiate în fiecare limbă în Whist românesc la patru locuri, cu dificultate Normală. Edge a folosit lansatorul JVM la 1920 × 1080 și text de bază 130%.
+
+- Numele jucătorilor și coloanele scorului au fost vizibile până la ultimul total.
+- Toate cele 64 de valori afișate pentru licitații, levate, punctele mâinii și totaluri au corespuns motorului. Verificarea rasterului a confirmat randarea anteturilor și a celulelor.
+
+```sh
+node atf-tests/tools/audit-web-contrast-archive.mjs --receipt artifacts/qualification/whist-web-acceptance/evidence/desktop-enlarged-score-roles.json
+```
 
 <a id="desktop-normal-contrast"></a>
 
