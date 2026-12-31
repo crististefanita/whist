@@ -6,9 +6,9 @@ Componentele exercită implementarea portabilă reală cu conținut, dimensiuni 
 
 ## Organizare
 
-Identitățile Java originale ale testelor rămân neschimbate după extragere. Pachetele urmează responsabilitatea de producție: cărți, mâini, meniuri, punctaj, locuri, masă și ritmul turelor. Componentele de graniță resping cuplarea între module și observațiile invalide.
+Pachetele urmează responsabilitățile de producție pentru cărți, mâini, meniuri, punctaj, locuri, masă și ritmul turelor. Componentele de graniță resping cuplarea între module și observațiile invalide.
 
-Setul separat `unitTest` verifică normalizarea izolată și proprietatea imuabilă numai prin JUnit. Cazurile sale sunt declarate unitare în același inventar și nu devin invocări de componentă Extent.
+[Unitarele izolate](../unitTest/README.md) verifică lățimea, densitatea și numărul cărților, cu diagnostice JUnit.
 
 ## Contractele adaptoarelor
 

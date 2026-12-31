@@ -144,3 +144,17 @@ APK-ul semnat local și Chrome 101 au folosit același profil Android API 28, la
 - **Chrome** — Ambele mâini au păstrat fețele la 37,12 px CSS și pasul la 14,73 px CSS. Gestul orizontal a expus integral ultima carte din mâna de zece, iar gestul invers a revenit la prima vedere. Masa și pagina au rămas fixe.
 
 [Recipisa QA locală și indexul capturilor](evidence/0370-local-qa.json)
+
+<a id="dense-hand-test-coverage"></a>
+
+## Testele mâinilor dense
+
+Unitarele acoperă toate mâinile cu 9–17 cărți la 240, 262, 280, 313, 353, 560 și 760 dp, la șapte densități. Pentru fiecare lățime, evantaiul de opt cărți dă spațierea de referință. O mână care depășește lățimea disponibilă își poate expune complet ambele capete prin derulare în propria zonă.
+
+| Nivel | Verificare |
+|---|---|
+| JUnit unitar | Geometrie, indici lizibili, centrare și ambele capete ale derulării în 441 de combinații cu mâini dense. |
+| Componente de afișaj | Ramura Android cu indici măsurați și aranjarea completă a mesei. Chrome verifică identitățile vizibile ale cărților și gestul real cu rotița într-un caz desktop. |
+| Dispozitiv Android | Comparația APK–Chrome la 8/10 cărți verifică gestul în zona mâinii și ancorele fixe. Fluxul revizuit pentru 13 cărți a fost compilat și își păstrează proba pe dispozitiv. |
+
+Suita Web a trecut 114/114 și verificările JVM Android au trecut 88/88. Rapoartele de componentă pentru afișajul aplicației și core păstrează identitățile exacte ale cazurilor rămase. [Comparația Extent și indexul dovezilor](../hand-display-coverage.json)

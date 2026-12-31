@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "baseline": {
+    "revision": "f6400c3cc5dc584eea50c1093e75d2154962c6a4",
+    "appDisplay": 112,
+    "cardTableCore": 48,
+    "portableUnit": 18,
+    "log": {
+      "path": "C:/work/2/whist/display-many-proof/baseline/gradle.log",
+      "bytes": 21965,
+      "sha256": "400985db6bff0232ff02bfd22f4cf1b5fdbe41b74e910046cdf18b3401f201ae"
+    }
+  },
+  "candidate": {
+    "revision": "d76b1127b66dd1d4a259573557e333cc5b67798f",
+    "appDisplay": 105,
+    "cardTableCore": 44,
+    "portableUnit": 29,
+    "log": {
+      "path": "C:/work/2/whist/display-many-proof/candidate/gradle.log",
+      "bytes": 21796,
+      "sha256": "a02dd357a37ac941026f1b413fadb461806cbb27b3b44a7177d490caffc315dc"
+    }
+  },
+  "extent": [
+    {
+      "collection": "app-testDebugDisplayComponents",
+      "before": {
+        "path": "C:/work/2/whist/display-many-proof/baseline/extent/whist-lab-app-app-testDebugDisplayComponents.html",
+        "bytes": 6719740,
+        "sha256": "693e1a8eea75cd9cba34eab254ab1775e072180861bfcfb8eb0c4c98c31aba62"
+      },
+      "after": {
+        "path": "C:/work/2/whist/display-many-proof/candidate/extent/whist-lab-app-app-testDebugDisplayComponents.html",
+        "bytes": 6509396,
+        "sha256": "dc890c11997b74b378ad1c6809e68e343e6958338c5508fd5a264e22e6c056c6"
+      },
+      "savedBytes": 210344
+    },
+    {
+      "collection": "card-table-core-test",
+      "before": {
+        "path": "C:/work/2/whist/display-many-proof/baseline/extent/whist-lab-app-card-table-core-test.html",
+        "bytes": 4152967,
+        "sha256": "5570f6c6a64aabb86960a18a19ef078be9f1f2fbd24ce1e7095fb1f86d3f831d"
+      },
+      "after": {
+        "path": "C:/work/2/whist/display-many-proof/candidate/extent/whist-lab-app-card-table-core-test.html",
+        "bytes": 3995343,
+        "sha256": "49d35c34708f0180eca9cde9bfa4f4d5ce77642650ec66a06be6aa55a81b38d5"
+      },
+      "savedBytes": 157624
+    }
+  ],
+  "comparison": {
+    "unrelatedComponentIdentityChanges": 0,
+    "appMoved": [
+      "ro.whistlab.app.table.GameTableLayoutComponentTest#allHandCountsRemainCenteredWithoutGapsAtActualWindowDensities",
+      "ro.whistlab.app.table.GameTableLayoutComponentTest#invalidScalesAndMeasuredExtentsCannotInventAValidHand",
+      "ro.whistlab.app.table.GameTableLayoutComponentTest#handIndicesReserveTheMeasuredGlyphBandAtEverySupportedWidth",
+      "ro.whistlab.app.table.GameTableLayoutComponentTest#oneCardHasNoArtificialNeighbourOffsetAndEmptyHandsAreSeparate",
+      "ro.whistlab.app.table.GameTableLayoutComponentTest#liftedCardKeepsItsClearanceAndRemainsBehindItsNeighbours",
+      "ro.whistlab.app.table.GameTableLayoutComponentTest#fractionalDensityMeasuresTheIndexOnceInPixelsWithoutClippingEitherEnd",
+      "ro.whistlab.app.table.GameTableLayoutComponentTest#invalidMeasuredGlyphsDoNotCreateAReadableBand"
+    ],
+    "coreMoved": 4
+  },
+  "widthMatrix": {
+    "handCounts": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "logicalWidthsDp": [
+      240,
+      262,
+      280,
+      313,
+      353,
+      560,
+      760
+    ],
+    "densities": [
+      1,
+      1.5,
+      2,
+      2.25,
+      2.625,
+      2.75,
+      3.5
+    ],
+    "geometryCombinations": 441
+  },
+  "browser": {
+    "path": "C:/work/2/whist/display-many-web-proof/web-display-many.json",
+    "bytes": 3344,
+    "sha256": "a8ca5552fa06d2e7603d67baaca4c6ac972b7094c17923fbaa9debe689596ed2"
+  },
+  "androidJvm": {
+    "path": "C:/work/2/whist/display-many-android-proof/android-long-hand-proof.json",
+    "bytes": 2066,
+    "sha256": "f66965aeb4d9f5f70db64baf4a96731c59e7e630a8abbfbeb6826f90d61df274"
+  },
+  "sameAndroid8And10": {
+    "path": "C:/work/2/whist/web16-0370-three-seat/oh-hell-8-10-same-android-local-qa.json",
+    "bytes": 3300,
+    "sha256": "5ddd46aedcc4690869b0b5747aadcd70e25f279025345ab125a9f1603e9b5580"
+  }
+}
