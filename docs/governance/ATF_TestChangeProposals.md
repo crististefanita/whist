@@ -4562,3 +4562,49 @@ testChanges:
       - config/atf-component-dependencies.json
       - config/atf-component-reader-seals.json
 ```
+
+## JVM source governance for release qualification
+
+```yaml
+testChanges:
+  - id: WHIST-RELEASE-SOURCE-GOVERNANCE-REMOVE-EN
+    status: ACTIVE
+    base: 9644a024aca5ce134e20d85dfe8ecf88a4ba85f4
+    expires: 2027-01-31
+    reason: Move the existing opt-in publication integration class to the publication package and preserve its activation.
+    allowDelete: true
+    proof: 'mvn -o -pl atf-tests -am -Dtest=AtfSourceQualityGovernanceTest,GameReportPresentationUnitTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/learning/LearningRunReportTest.java
+  - id: WHIST-RELEASE-SOURCE-GOVERNANCE-OWNER-EN
+    status: ACTIVE
+    base: 9644a024aca5ce134e20d85dfe8ecf88a4ba85f4
+    expires: 2027-01-31
+    reason: Restore the learning package boundary and source spacing in the Reporting unit fixture while preserving every test assertion.
+    proof: 'mvn -o -pl atf-tests -am -Dtest=AtfSourceQualityGovernanceTest,GameReportPresentationUnitTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/learning/publication/LearningRunReportTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+  - id: WHIST-RELEASE-SOURCE-GOVERNANCE-REMOVE-RO
+    status: ACTIVE
+    base: 6bbb1360d7b0a8d8adf7802f2f624e6bb4b2d9ce
+    expires: 2027-01-31
+    reason: Move the existing opt-in publication integration class to the publication package and preserve its activation.
+    allowDelete: true
+    proof: 'mvn -o -pl atf-tests -am -Dtest=AtfSourceQualityGovernanceTest,GameReportPresentationUnitTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/learning/LearningRunReportTest.java
+  - id: WHIST-RELEASE-SOURCE-GOVERNANCE-OWNER-RO
+    status: ACTIVE
+    base: 6bbb1360d7b0a8d8adf7802f2f624e6bb4b2d9ce
+    expires: 2027-01-31
+    reason: Restore the learning package boundary and source spacing in the Reporting unit fixture while preserving every test assertion.
+    proof: 'mvn -o -pl atf-tests -am -Dtest=AtfSourceQualityGovernanceTest,GameReportPresentationUnitTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/learning/publication/LearningRunReportTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+```
