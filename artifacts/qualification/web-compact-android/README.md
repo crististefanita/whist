@@ -155,22 +155,24 @@ Unit tests cover all 9–17 card counts at 240, 262, 280, 313, 353, 560 and 760 
 |---|---|
 | Unit JUnit | Geometry, readable rank bands, centering and both scroll endpoints across 441 dense hand combinations. |
 | Display components | Measured Android fallback and composed table layout. Chrome checks visible card identities and real horizontal wheel input in one desktop case. |
-| Android device | The 8/10-card APK–Chrome comparison verifies the hand gesture and fixed table anchors. The updated 13-card flow was compiled and keeps its native acceptance. |
+| Android device | The 8/10-card APK–Chrome comparison verifies the hand gesture and fixed table anchors. The native first-view and 13-card gesture have a separate device proof. |
 
 The Web suite passed 114/114 and the Android JVM checks passed 88/88. The app display and core component reports retain the exact remaining cases. [Extent comparison and raw evidence index](../hand-display-coverage.json)
 
 <a id="thirteen-card-android"></a>
 
+<a id="thirteen-card-first-fold"></a>
+
 ## Thirteen-card hand on compact Android
 
-The signed local 0.37.0 APK loaded the native four-seat Descending fixture on Android API 28 at 720 × 1280 and 440 dpi.
+The signed local 0.37.0 QA APK loaded four-seat Whist Descending on the same Android API 28 emulator at 720 × 1280 and 440 dpi.
 
-| Capture | Observation |
+| Paired PNG and XML | Observation |
 |---|---|
-| Start | 2♠ identifies the left end of the hand. |
-| After horizontal travel | All 13 cards were observed. 10♦ reached the right edge at its full 173 px width. |
-| After returning | 2♠ and the first viewport card bounds matched the start. |
+| First manual play turn, before input | The full 319 px hand height is visible with nine complete card indices. |
+| Horizontal scroll, left to right | All 13 cards are reachable. 2♠ identifies the left end and 10♦ is fully exposed at 173 px on the right. |
+| Horizontal scroll back | The first 2♠ viewport is restored. The header, trump, visible table and player seat stay fixed across all captures. |
 
-A vertical reveal exposed the hand in the compact viewport. During the horizontal gestures, the visible board, header, trump and human seat moved 0 px. The original Android profile was restored.
-
-The matrix of 2,376 distinct table arrangements now runs in JUnit. The normal Gradle Display report went from 105 to 104 cases, with every other identity preserved. Extent decreased by 16,724 B. [Qualification receipt and original capture index](../fan13-display-qualification.json)
+- **Compact view.** The first view puts the other three seats above the visible area. The table scroll exposes them. [Local qualification and capture index](../fan13-first-fold-qualification.json)
+- **Display.** Three trump geometry and text checks moved to the portable JUnit suite. Normal Gradle passed 104/104 on the baseline, then 101/101 Display and 33/33 portable units on the candidate. The same Extent report format used 287,373 fewer bytes.
+- **Baseline.** The previous device run needed a vertical reveal. It preserves the separate table geometry shift and original gesture captures. [Baseline receipt](../fan13-display-qualification.json)
