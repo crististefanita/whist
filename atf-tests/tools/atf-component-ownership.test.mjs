@@ -150,7 +150,7 @@ test('unchanged receipts preserve original JUnit identities, Extent bytes and ha
 
 test('reviewed reader updates reuse unrelated original receipts through the live graph and release planner', async t => {
   const targetInputs = liveDependencyInputs(path.resolve(fileURLToPath(new URL('../../', import.meta.url))));
-  const affected = ['atf-tests', 'atf-tests-documentation', 'atf-tests-orchestration'];
+  const affected = ['atf-tests', 'atf-tests-documentation', 'atf-tests-orchestration', 'atf-tests-reporting'];
 
   const unsealed = 'atf-test-android/src/main/java/atf/android/AdbClient.java';
   const unsealedInputs = new Map(targetInputs);
