@@ -201,7 +201,8 @@ final class FanSetupPhase {
         int faceHeight = (int) Math.round(HAND_CARD_FACE_HEIGHT_DP * density);
         int faceWidth = (int) Math.round(HAND_CARD_FACE_WIDTH_DP * density);
         Set<String> legalCards = new LinkedHashSet<>();
-        ThirteenCardHandScroll.inspect(adb, ui, before, faceHeight, faceWidth,
+        var terminalFace = new ThirteenCardHandScroll.TerminalFace("10♦", faceWidth);
+        ThirteenCardHandScroll.inspect(adb, ui, before, faceHeight, terminalFace,
                 "whist-lab-thirteen-card-fan-before-play", Set.of(), (view, capture, checks) -> {
                     Path hierarchy = capture.stream()
                             .filter(path -> path.toString().endsWith(".xml"))
