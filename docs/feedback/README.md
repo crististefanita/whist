@@ -9,7 +9,7 @@ Priorități deschise și criterii de închidere. [Dosarul versiunii curente](..
 | Arie | Responsabilitate și criterii |
 |---|---|
 | [Jucători AI](ATF_Ai.md) | Inferența Hard, calibrarea pe date observate, progresul strategic și transferul la al doilea adaptor. |
-| [Android și Web](ATF_Platform.md) | Istoricul și navigarea nativă, afișarea comună a mesei și comparațiile APK–Chrome. |
+| [Android și Web](ATF_Platform.md) | Istoricul și navigarea nativă, afișarea comună a mesei și comparațiile APK–Chrome. [Verificarea offline a originalelor Web](../../artifacts/qualification/whist-web-acceptance/README.md) |
 
 ## ToDo-uri prioritizate
 

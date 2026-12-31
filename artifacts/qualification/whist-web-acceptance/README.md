@@ -34,6 +34,16 @@ flowchart LR
 - [Traseele de execuție Web](../../../atf-ui-browser/README.md#traseele-de-execuție-web)
 - [Istoricul scorului pe desktop](../web-score-history-desktop/README.md)
 
+<a id="verify-retained-web-originals"></a>
+
+## Verificarea originalelor Web păstrate
+
+- Rulează fiecare comandă din rădăcina checkoutului.
+- Pentru o copie autorizată, folosește `--archive-root <directorul-rulării>` cu directorul care conține `result.json`.
+- Pentru cartea permisă și jocul automat, păstrează `scenario.json` lângă directorul rulării. Pentru trecerea între stările de atu, păstrează-l în directorul rulării.
+
+Auditul verifică amprentele fișierelor originale, dimensiunile declarate și dimensiunile PNG din recipisă. Rezultatul afișează și starea măsurării sau calificării consemnate în recipisă.
+
 <a id="standard-shared-card-layout"></a>
 
 ## Dispunerea standard a interfeței comune de cărți
@@ -64,6 +74,10 @@ Lansatorul JVM a deschis aceeași mână de Whist românesc la patru locuri, cu 
 
 [Recipisa de calificare](evidence/desktop-forced-card-feedback.json) leagă indiciile randate de răspunsurile motorului. Clicurile refuzate au păstrat starea jocului și pozițiile cărților. Fiecare clic acceptat a depus o singură carte permisă.
 
+```sh
+node atf-tests/tools/audit-web-contrast-archive.mjs --receipt artifacts/qualification/whist-web-acceptance/evidence/desktop-forced-card-feedback.json
+```
+
 <a id="desktop-autogame-menu-pause"></a>
 
 ## Pauza jocului automat în meniul desktop
@@ -75,6 +89,10 @@ Lansatorul JVM a deschis aceeași mână de Whist românesc la patru locuri, cu 
 | Joc manual | Eticheta și caseta erau accesibile. Comanda avea spațiu propriu lângă titlu, meniu și atu. |
 | Meniu deschis | Comanda „Automat” a rămas bifată. Mâna și revizia au rămas neschimbate. |
 | Meniu închis | Prima comandă automată a jucat o carte permisă din starea pusă în pauză. Mâna s-a încheiat cu jocul automat oprit. |
+
+```sh
+node atf-tests/tools/audit-web-contrast-archive.mjs --receipt artifacts/qualification/whist-web-acceptance/evidence/desktop-autogame-menu-pause.json
+```
 
 <a id="desktop-trump-handoff"></a>
 
@@ -89,6 +107,10 @@ Lansatorul JVM a deschis aceeași mână de Whist românesc la patru locuri, cu 
 | 15, șapte cărți | Cartea întoarsă A♥ stabilește noul atu. |
 
 Comanda „Mâna următoare” din scor a declanșat ambele treceri. Indicatorul a rămas în antet, iar descrierea accesibilă a corespuns stării vizibile.
+
+```sh
+node atf-tests/tools/audit-web-contrast-archive.mjs --receipt artifacts/qualification/whist-web-acceptance/evidence/desktop-trump-handoff.json
+```
 
 <a id="desktop-score-text-roles"></a>
 
@@ -116,7 +138,7 @@ Arhiva externă păstrează cele 18 originale ale rulării `run-02`. Cititorii c
 node atf-tests/tools/audit-web-contrast-archive.mjs
 ```
 
-Rulează auditul din checkout. Pentru o altă copie autorizată, transmite directorul care conține `result.json` prin `--archive-root <directorul-rulării>`.
+[Rulează auditul din rădăcina checkoutului](#verify-retained-web-originals).
 
 | Element măsurat | Raport minim | Pragul auditului | Rezultat |
 | --- | ---: | ---: | --- |
