@@ -8,6 +8,8 @@ import ro.whistlab.app.R;
 import ro.whistlab.app.localization.WhistUiText;
 import ro.cardtable.ui.menu.HomeMenu;
 import ro.cardtable.ui.menu.HomeMenuContent;
+import ro.cardtable.ui.menu.HomeMenuLayout;
+import ro.cardtable.ui.menu.MenuTypography;
 import ro.whistlab.core.rules.HowToPlay;
 
 
@@ -22,23 +24,45 @@ public final class MenuScreens {
         var content=WhistMenuContent.from(copy);
         var callbacks=new HomeMenuContent.Actions(actions.settings(),actions.setup(),
                 actions.resume(),actions.scores(),actions.achievements(),actions.help());
+        boolean compact = useCompactHome();
         var page = home.homePage(content, preferredName, canResume, callbacks,
-                index -> actions.language().accept(index == 0 ? HowToPlay.Language.EN : HowToPlay.Language.RO));
-        addDedication(page, copy);
+                index -> actions.language().accept(index == 0 ? HowToPlay.Language.EN : HowToPlay.Language.RO),
+                compact);
+        addDedication(page, copy, compact);
     }
 
-    private void addDedication(LinearLayout page, WhistUiText copy) {
+    private boolean useCompactHome() {
+        var configuration = views.activity().getResources().getConfiguration();
+        return HomeMenuLayout.useCompactHeader(configuration.screenWidthDp, configuration.screenHeightDp,
+                configuration.fontScale);
+    }
+
+    private void addDedication(LinearLayout page, WhistUiText copy, boolean compact) {
         var photo = new ImageView(views.activity());
         photo.setImageResource(R.drawable.teo_dedication);
         photo.setAdjustViewBounds(true);
         photo.setContentDescription(copy.homeDedicationPhoto());
+        var caption = views.text(copy.homeDedication(), MenuTypography.DEDICATION.logicalPixels(),
+                ScreenViews.MUTED, false);
+        caption.setGravity(Gravity.CENTER);
+        if (compact) {
+            var row = new LinearLayout(views.activity());
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.addView(photo, new LinearLayout.LayoutParams(views.dp(32), LinearLayout.LayoutParams.WRAP_CONTENT));
+            var captionLayout = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+            captionLayout.setMarginStart(views.dp(6));
+            row.addView(caption, captionLayout);
+            var rowLayout = views.matchWrap();
+            rowLayout.topMargin = views.dp(2);
+            page.addView(row, rowLayout);
+            return;
+        }
+
         var photoLayout = new LinearLayout.LayoutParams(views.dp(112), LinearLayout.LayoutParams.WRAP_CONTENT);
         photoLayout.gravity = Gravity.CENTER_HORIZONTAL;
         photoLayout.topMargin = views.dp(12);
         page.addView(photo, photoLayout);
 
-        var caption = views.text(copy.homeDedication(), 15, ScreenViews.MUTED, false);
-        caption.setGravity(Gravity.CENTER);
         var captionLayout = views.matchWrap();
         captionLayout.topMargin = views.dp(8);
         page.addView(caption, captionLayout);
