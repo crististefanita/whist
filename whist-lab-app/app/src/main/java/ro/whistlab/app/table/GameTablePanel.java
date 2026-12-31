@@ -199,6 +199,10 @@ public final class GameTablePanel extends LinearLayout {
 
     public int privateHandBottom() { return privateHand.getBottom(); }
 
+    public boolean privateHandCanScrollHorizontally() {
+        return privateHand.canScrollHorizontally(-1) || privateHand.canScrollHorizontally(1);
+    }
+
     /** Top of the highest seat, including its reserved turn badge. */
     public int firstSeatTop() {
         int top = tableBoard.getChildAt(0).getTop();

@@ -5134,3 +5134,61 @@ testChanges:
       - atf-test-android/src/test/java/atf/android/e2e/driver/hierarchy/HierarchyContractComponentTest.java
       - whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/table/TableGeometryTest.java
 ```
+
+## Prima afișare compactă a mâinii și geometria atuului
+
+```yaml
+testChanges:
+  - id: WHIST-COMPACT-INITIAL-HAND-EN-LOCAL
+    status: ACTIVE
+    base: 625f052c3fd69f8143745241bf19fdba8a209863
+    expires: 2027-01-31
+    reason: Confirm initial compact hand visibility without changing bidding ownership, and verify deterministic trump geometry in JUnit.
+    proof: 'gradlew.bat --offline :app:testDebugDisplayComponents :card-table-core:unitTest'
+    paths:
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - whist-lab-app/app/src/main/java/ro/whistlab/app/screens/GameScreen.java
+      - whist-lab-app/app/src/main/java/ro/whistlab/app/table/GameTablePanel.java
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/screens/AutoGameHeaderComponentTest.java
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/table/TrumpIndicatorComponentTest.java
+      - whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/table/TrumpTileTextFitTest.java
+  - id: WHIST-COMPACT-INITIAL-HAND-EN-RANGE
+    status: ACTIVE
+    base: 8eea49489634c5278ea07ca447424f5b52db2215
+    expires: 2027-01-31
+    reason: Confirm initial compact hand visibility without changing bidding ownership, and verify deterministic trump geometry in JUnit.
+    proof: 'gradlew.bat --offline :app:testDebugDisplayComponents :card-table-core:unitTest'
+    paths:
+      - whist-lab-app/app/src/main/java/ro/whistlab/app/screens/GameScreen.java
+      - whist-lab-app/app/src/main/java/ro/whistlab/app/table/GameTablePanel.java
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/screens/AutoGameHeaderComponentTest.java
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/table/TrumpIndicatorComponentTest.java
+      - whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/table/TrumpTileTextFitTest.java
+  - id: WHIST-COMPACT-INITIAL-HAND-RO-LOCAL
+    status: ACTIVE
+    base: abc83ad3fbe55d40b763c6e5beb399ba78bb1948
+    expires: 2027-01-31
+    reason: Confirm initial compact hand visibility without changing bidding ownership, and verify deterministic trump geometry in JUnit.
+    proof: 'gradlew.bat --offline :app:testDebugDisplayComponents :card-table-core:unitTest'
+    paths:
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - whist-lab-app/app/src/main/java/ro/whistlab/app/screens/GameScreen.java
+      - whist-lab-app/app/src/main/java/ro/whistlab/app/table/GameTablePanel.java
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/screens/AutoGameHeaderComponentTest.java
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/table/TrumpIndicatorComponentTest.java
+      - whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/table/TrumpTileTextFitTest.java
+  - id: WHIST-COMPACT-INITIAL-HAND-RO-RANGE
+    status: ACTIVE
+    base: 2d65b53c73eba1b75bea66aa32444fed21d4fb9e
+    expires: 2027-01-31
+    reason: Confirm initial compact hand visibility without changing bidding ownership, and verify deterministic trump geometry in JUnit.
+    proof: 'gradlew.bat --offline :app:testDebugDisplayComponents :card-table-core:unitTest'
+    paths:
+      - whist-lab-app/app/src/main/java/ro/whistlab/app/screens/GameScreen.java
+      - whist-lab-app/app/src/main/java/ro/whistlab/app/table/GameTablePanel.java
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/screens/AutoGameHeaderComponentTest.java
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/table/TrumpIndicatorComponentTest.java
+      - whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/table/TrumpTileTextFitTest.java
+```
