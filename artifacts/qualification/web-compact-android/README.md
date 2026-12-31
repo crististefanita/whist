@@ -163,16 +163,20 @@ The Web suite passed 114/114 and the Android JVM checks passed 88/88. The app di
 
 <a id="thirteen-card-first-fold"></a>
 
+<a id="thirteen-card-all-seats"></a>
+
 ## Thirteen-card hand on compact Android
 
 The signed local 0.37.0 QA APK loaded four-seat Whist Descending on the same Android API 28 emulator at 720 × 1280 and 440 dpi.
 
 | Paired PNG and XML | Observation |
 |---|---|
-| First manual play turn, before input | The full 319 px hand height is visible with nine complete card indices. |
-| Horizontal scroll, left to right | All 13 cards are reachable. 2♠ identifies the left end and 10♦ is fully exposed at 173 px on the right. |
-| Horizontal scroll back | The first 2♠ viewport is restored. The header, trump, visible table and player seat stay fixed across all captures. |
+| First manual play turn, before input | All four seats and the full 319 px hand height are visible. |
+| Horizontal scroll to the right end | The sweep reaches all 13 cards, with 10♦ fully exposed at 173 px. |
+| Horizontal scroll back to the left end | 2♠ returns to the same viewport. Header, trump, table and all four seats stay fixed. |
 
-- **Compact view.** The first view puts the other three seats above the visible area. The table scroll exposes them. [Local qualification and capture index](../fan13-first-fold-qualification.json)
-- **Display.** Three trump geometry and text checks moved to the portable JUnit suite. Normal Gradle passed 104/104 on the baseline, then 101/101 Display and 33/33 portable units on the candidate. The same Extent report format used 287,373 fewer bytes.
-- **Baseline.** The previous device run needed a vertical reveal. It preserves the separate table geometry shift and original gesture captures. [Baseline receipt](../fan13-display-qualification.json)
+[Local qualification and PNG/XML index](../fan13-all-seats-qualification.json)
+
+- **Compact table.** The match keeps the same layout through bidding and play. Bid choices scroll beside the fixed confirmation button.
+- **Display.** Five isolated seat geometry checks moved to [portable JUnit](../../../whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/seat/PlayerSeatMetricsTest.java). Gradle passed 101/101 on the baseline, and 97/97 Display with 38/38 portable units on the candidate. Extent shrunk by 56,054 B.
+- **Baseline.** Earlier runs first required a vertical gesture and then revealed the hand before input. [Gesture baseline](../fan13-display-qualification.json) · [First-view hand baseline](../fan13-first-fold-qualification.json)

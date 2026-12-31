@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "scope": "Local Android first view of the hand and every seat, and Display test ownership",
+  "signed": {
+    "path": "C:/work/2/whist/fan13-all-seats-proof/final-signing/local-qa-build.json",
+    "bytes": 809,
+    "sha256": "9f333ac522a4b670a6d6411da2bba434a41814b9f26494c0d57277a20cead116"
+  },
+  "sourceEquivalence": {
+    "path": "C:/work/2/whist/fan13-all-seats-proof/source-equivalence.json",
+    "bytes": 1280,
+    "sha256": "1a04c1e626560c98e603e2a643daaa28a3066cb80bb2884dd77d775dd5eaca39"
+  },
+  "device": {
+    "api": 28,
+    "profile": "720x1280@440",
+    "sameBootAsPrior": true,
+    "firstFrameWithoutInput": true,
+    "allSeatsInitiallyVisible": true,
+    "handHeightPx": 319,
+    "visibleInitialIndices": [
+      "5♠",
+      "6♠",
+      "7♠",
+      "8♠",
+      "9♠",
+      "10♠",
+      "J♠",
+      "10♥",
+      "10♣"
+    ],
+    "visibleSeatNames": [
+      "Iris",
+      "Radu",
+      "Toma",
+      "You"
+    ],
+    "absentSeatNames": [],
+    "first": "2♠",
+    "last": "10♦",
+    "return": "2♠",
+    "lastFaceWidthPx": 173,
+    "captures": {
+      "untouched": {
+        "png": "physical-gestures/untouched.png",
+        "xml": "physical-gestures/untouched.xml",
+        "observation": "physical-gestures/untouched.json"
+      },
+      "first": {
+        "png": "physical-gestures/first-2.png",
+        "xml": "physical-gestures/first-2.xml",
+        "observation": "physical-gestures/first-2.json"
+      },
+      "last": {
+        "png": "physical-gestures/last-3.png",
+        "xml": "physical-gestures/last-3.xml",
+        "observation": "physical-gestures/last-3.json"
+      },
+      "return": {
+        "png": "physical-gestures/return-2.png",
+        "xml": "physical-gestures/return-2.xml",
+        "observation": "physical-gestures/return-2.json"
+      }
+    },
+    "pixelComparison": {
+      "path": "C:/work/2/whist/fan13-all-seats-device-20261231/run-02/visual-stability.json",
+      "bytes": 1352,
+      "sha256": "de86f52fe906a6e49383a0a4e05eb8c1d4c7ad8ecffc9abf85742b623b9d3f1b"
+    },
+    "originalsVerified": 56,
+    "restoration": "PASS",
+    "receipt": {
+      "path": "C:/work/2/whist/fan13-all-seats-device-20261231/run-02/fan13-all-seats-device-proof.json",
+      "bytes": 13562,
+      "sha256": "5abe4ebf6063ca04f30824d638ce29c68f24d99c9da15fddec0cd2cdbc1d4c46"
+    }
+  },
+  "biddingCheckCompile": {
+    "path": "C:/work/2/whist/fan13-all-seats-shift-proof/bidding-compile-proof.json",
+    "bytes": 979,
+    "sha256": "40024bad1a35c28b1dd58d6f2ed15028bb6ec55b20883879739950496d0fc34e"
+  },
+  "display": {
+    "componentBefore": 101,
+    "componentAfter": 97,
+    "portableUnitBefore": 33,
+    "portableUnitAfter": 38,
+    "savedExtentBytes": 56054,
+    "comparison": {
+      "path": "C:/work/2/whist/fan13-all-seats-proof/display-shift-comparison.json",
+      "bytes": 2706,
+      "sha256": "4e48e2e22d16764fa6c554e09170f5b03d12c96a60d8c74d713ac30009549c27"
+    },
+    "unit": {
+      "path": "C:/work/2/whist/fan13-all-seats-shift-proof/seat-display-unit.json",
+      "bytes": 2299,
+      "sha256": "0a28d0d2fb078503bcb507c67eba13c3b2b07d1c6f194bc1aae5f721618c478d"
+    }
+  }
+}
