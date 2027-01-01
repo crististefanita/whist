@@ -134,16 +134,17 @@ Chrome 101 a afișat mâna cu 17 cărți și interval de derulare orizontală. P
 
 ## Predarea turei la trei locuri · APK semnat 0.38.0 și Chrome
 
-Ambele aplicații au rulat pe același Android API 28, fără repornire, la 720 × 1280, 360 dpi și font implicit. Capturile de calificare au folosit utilizatori Android temporari separați. Chrome a rulat pachetul Web construit din commitul sursă al APK-ului semnat. Distribuția „Jos și sus” are trei locuri, 17 cărți pe loc și seed 370012.
+Proba a rulat pe același Android API 28, fără repornire, la 720 × 1280, 360 dpi și font implicit. Fiecare aplicație a folosit un utilizator Android temporar.
 
 | Limbă | APK publicat | Chrome |
 |---|---|---|
 | EN | Calificat | Calificat |
 | RO | Calificat | Calificat |
 
-Ambele aplicații au acceptat licitația 6 și cartea legală 3♠. Mâna a trecut de la 17 la 16 cărți, iar J♠ și Q♠ au completat levata. Locul 2 a colectat levata și a deschis cu K♠, apoi tura a revenit locului 0.
-
-[Recipisa pereche](evidence/signed-0380-three-seat.json) leagă APK-ul semnat și sursa Web de 148 fișiere originale prin SHA-256, inclusiv perechile PNG/XML sincronizate și observațiile stării de joc. Recipisa confirmă restaurarea profilului Android.
+- **Starea inițială.** „Jos și sus”, trei locuri, 17 cărți pe loc și seed 370012. Chrome a folosit pachetul Web construit din commitul sursă al APK-ului semnat.
+- **Predarea turei.** Ambele aplicații au acceptat licitația 6 și cartea legală 3♠. Mâna a trecut de la 17 la 16 cărți, iar J♠ și Q♠ au completat levata. Locul 2 a colectat levata și a deschis cu K♠, apoi tura a revenit locului 0.
+- **Zona vizibilă a mâinii.** După colectare, mâna din APK a rămas derulată dincolo de cărțile legale de pică. În Chrome acestea erau vizibile.
+- **Dovezi.** [Recipisa pereche](evidence/signed-0380-three-seat.json) identifică 148 de fișiere originale prin SHA-256, inclusiv 12 perechi PNG/XML sincronizate. Recipisa consemnează sursa celor două aplicații și restaurarea profilului Android.
 
 <a id="oh-hell-private-hand"></a>
 

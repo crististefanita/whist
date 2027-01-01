@@ -4945,7 +4945,7 @@ testChanges:
     status: ACTIVE
     base: 8eea49489634c5278ea07ca447424f5b52db2215
     expires: 2027-01-31
-    reason: Verify the visible hand with the header and seats in one frame, and audit all thirteen card indices across paired captures after horizontal gestures.
+    reason: Verificăm mâna vizibilă, antetul și locurile în același cadru. Audităm indicii celor 13 cărți în perechile de capturi de după derularea orizontală.
     proof: 'mvn -o -B -ntp -pl atf-test-android -am -Dtest=TableViewportAuditComponentTest,TableViewportObservationComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
       - atf-test-android/src/main/java/atf/android/whist/evidence/TableViewportAudit.java
@@ -4960,7 +4960,7 @@ testChanges:
     status: ACTIVE
     base: 2d65b53c73eba1b75bea66aa32444fed21d4fb9e
     expires: 2027-01-31
-    reason: Verify the visible hand with the header and seats in one frame, and audit all thirteen card indices across paired captures after horizontal gestures.
+    reason: Verificăm mâna vizibilă, antetul și locurile în același cadru. Audităm indicii celor 13 cărți în perechile de capturi de după derularea orizontală.
     proof: 'mvn -o -B -ntp -pl atf-test-android -am -Dtest=TableViewportAuditComponentTest,TableViewportObservationComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
       - atf-test-android/src/main/java/atf/android/whist/evidence/TableViewportAudit.java
@@ -5587,7 +5587,7 @@ testChanges:
     status: ACTIVE
     base: 8e1eee4d00f8b87b028c0f228a27808ac40a8bbc
     expires: 2027-01-31
-    reason: Verify capture admission directly and keep the real Extent scenarios and publication refusal in the component suite.
+    reason: Verificăm admiterea capturilor la nivel unitar. Probele de componentă păstrează scenariile Extent și refuzul publicării.
     proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfUnitSuite,AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
       - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
@@ -5601,7 +5601,7 @@ testChanges:
     status: ACTIVE
     base: 938dd516286a8ac9cf8f47021a6f2d5e49ee47a7
     expires: 2027-01-31
-    reason: Verify capture admission directly and keep the real Extent scenarios and publication refusal in the component suite.
+    reason: Verificăm admiterea capturilor la nivel unitar. Probele de componentă păstrează scenariile Extent și refuzul publicării.
     proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfUnitSuite,AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
       - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
