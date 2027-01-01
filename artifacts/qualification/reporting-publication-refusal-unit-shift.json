@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "kind": "ATF_REPORTING_SHIFT_LEFT_MEASUREMENT",
+  "status": "PASS",
+  "comparison": "QUALIFIED_PREVIOUS_OWNER_VS_FRESH_CANDIDATE",
+  "baselineEquivalence": {
+    "currentBase": "5c9abbcd428ab3e3c9c660063acafd7bf5866070",
+    "nonExecutableDifferences": [
+      "artifacts/qualification/reporting-browser-capture-admission-shift.json",
+      "artifacts/qualification/web-compact-android/README.md",
+      "artifacts/qualification/web-compact-android/evidence/signed-0380-three-seat.json",
+      "config/documentation-editions.json",
+      "docs/feedback/ATF_Platform.md",
+      "docs/feedback/README.md",
+      "docs/testing/execution/ATF_CollectionExecution.md",
+      "docs/testing/reporting/README.md"
+    ]
+  },
+  "scope": "One real atf-tests-reporting Extent owner before and after the shift. Compact figures use the release pack/restore functions on each single owner in isolation.",
+  "removedComponentInvocation": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfReportingComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.reporting.acceptance.ComponentPublicationComponentTest]/[method:failedVerificationLimitsAndOriginalErrorsPreserveThePreviousReportAndJUnit(atf.android.evidence.component.ComponentInputs)]",
+  "before": {
+    "revision": "8179d69d37b00caa18ed61dda4849c1c2e367dae",
+    "provenance": {
+      "path": "w16-report-shift/candidate-recovered/source-provenance.json",
+      "sha256": "81316a53eb757c147f7e9b2212b24876a5e0a4bec22faad36bc9290ac57d2552"
+    },
+    "admission": {
+      "path": "w16-report-shift/candidate-recovered/test-change-admission.json",
+      "sha256": "7632aa0d17f28b20638341bb2c38e87ebc9f636dc5b10406cf6dfe2ae3120849",
+      "base": "8e1eee4d00f8b87b028c0f228a27808ac40a8bbc",
+      "protectedPaths": 7
+    },
+    "execution": {
+      "path": "w16-report-shift/candidate-recovered/atf-tests-reporting/execution.json",
+      "sha256": "3cd47d0c14073a02698c97b929ffffeee1156b68f433e5aa73b761a05ef58412",
+      "junitIdentitySha256": "bb802fd81b4ece1d60cd46c0b440b8b1649cbc3ca7e872919b825e73b7ccc1af",
+      "passed": 25
+    },
+    "extent": {
+      "path": "w16-report-shift/candidate-recovered/atf-tests-reporting/component-report.html",
+      "bytes": 3104842,
+      "sha256": "3672f78fe6d16491290b187b873e06be56c859ef81f102d007e63fa7c2fd9ce1"
+    },
+    "compact": {
+      "templateBytes": 20312,
+      "templateSha256": "fdd9b3c732e5818ea092e3a2d0c95b0b82ebec13113472d5d18a9a19cd748ebc",
+      "encoding": "br",
+      "poolBytes": 2485967,
+      "physicalReportBytes": 2535648,
+      "restoredSha256": "3672f78fe6d16491290b187b873e06be56c859ef81f102d007e63fa7c2fd9ce1"
+    }
+  },
+  "after": {
+    "revision": "ea1acbc574b51ace61b71f75d5c9411f360b90e5",
+    "provenance": {
+      "path": "w16d-report-proof/candidate-resumed/source-provenance.json",
+      "sha256": "429a7dcc690fbf6c399128447301747ed2fb2b02095d7ab7ce82f730c32cba73"
+    },
+    "admission": {
+      "path": "w16d-report-proof/candidate-resumed/test-change-admission.json",
+      "sha256": "69982c5366e855cacf96bc6e6ea6a1d6644427b982b60136ceef663fc53bac4a",
+      "base": "5c9abbcd428ab3e3c9c660063acafd7bf5866070",
+      "protectedPaths": 5
+    },
+    "execution": {
+      "path": "w16d-report-proof/candidate-resumed/atf-tests-reporting/execution.json",
+      "sha256": "5c759bf57c078f4f437adc925f0faada9a09197edad265fffebdaa0b19d20b84",
+      "junitIdentitySha256": "a724016848a17e6b144bb8304f9171dc0e11d87714f406f5e7eb79cdb59ecf4d",
+      "passed": 24
+    },
+    "extent": {
+      "path": "w16d-report-proof/candidate-resumed/atf-tests-reporting/component-report.html",
+      "bytes": 3096363,
+      "sha256": "ad723b14f3ab7ee778fd7ffbd69af41acc016acdaef791ed1dd7254dedf0da5c"
+    },
+    "compact": {
+      "templateBytes": 20023,
+      "templateSha256": "e5f7226f647cd5ed5d9201aa41f6de4f16cb3002a1aed441ef2362a4813b3a4f",
+      "encoding": "br",
+      "poolBytes": 2485824,
+      "physicalReportBytes": 2535429,
+      "restoredSha256": "ad723b14f3ab7ee778fd7ffbd69af41acc016acdaef791ed1dd7254dedf0da5c"
+    }
+  },
+  "saved": {
+    "invocations": 1,
+    "extentBytes": 8479,
+    "compactTemplateBytes": 289,
+    "compactPhysicalReportBytes": 219
+  },
+  "originals": {
+    "workspace": "C:/work/2/whist",
+    "baseline": "w16-report-shift/candidate-recovered",
+    "candidate": "w16d-report-proof/candidate-resumed"
+  }
+}

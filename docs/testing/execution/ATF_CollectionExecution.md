@@ -202,6 +202,17 @@ Runnerul colecțiilor deține pregătirea izolată a surselor, admiterea depende
 | HTML Extent | 3 119 665 | 3 104 842 |
 | Stocare compactă pentru această colecție | 2 535 237 | 2 535 648 |
 
+#### Refuzurile la publicarea rapoartelor
+
+[Comparația refuzurilor la publicare](../../../artifacts/qualification/reporting-publication-refusal-unit-shift.json) consemnează 25/25 probe de componentă înainte și 24/24 după mutarea a cinci refuzuri deterministe în teste unitare. Componenta verifică refuzul, păstrarea raportului acceptat și promovarea unei versiuni verificate.
+
+| Colecția de raportare | Înainte (B) | După (B) |
+|---|---:|---:|
+| HTML Extent | 3 104 842 | 3 096 363 |
+| Stocare compactă pentru această colecție | 2 535 648 | 2 535 429 |
+
+Ambele rapoarte HTML Extent au fost restaurate offline octet cu octet.
+
 ### Selecția după dependențe executabile
 
 Graful candidatului selectează responsabilii care rulează și identifică dovezile originale care pot fi reutilizate.
