@@ -231,3 +231,19 @@ The signed local 0.37.0 QA APK started a normal six-seat Descending game on the 
 
 - **Compact table.** Public cards use a single row of proportionally sized faces. Private-card dimensions and the bid confirmation target keep their existing size.
 - **Display.** Two numerical table-geometry checks moved to portable JUnit. The normal Gradle flow passed 93/93 on the baseline, then 92/92 Display and 45/45 portable units. Extent shrunk by 9,342 B.
+
+<a id="compact-six-seat-first-trick"></a>
+
+### Bidding and the first trick
+
+Paired PNG and XML follow the bid and first trick in a normal Descending game on the same APK and Android profile.
+
+| Checkpoint | Observation |
+|---|---|
+| Bidding | The player confirmed a bid of 1. The first play frame records all six bids. |
+| First manual play | Six seats and eight cards were visible. The player chose the legal 9♦. |
+| First trick collected | The hand showed seven cards, and Radu was credited the only trick. The settled frame retained that count. |
+
+[Local qualification and PNG/XML index](../fan8-six-first-trick-qualification.json)
+
+Two standard played-card slot cases moved to portable JUnit. The normal Gradle flow passed 92/92 on the baseline, then 90/90 Display and 47/47 portable units. Extent shrunk by 54,515 B.

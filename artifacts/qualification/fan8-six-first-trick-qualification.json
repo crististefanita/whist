@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "scope": "Local native compact six-seat bid handoff and first completed trick",
+  "signed": {
+    "path": "C:/work/2/whist/fan8-six-display-proof/local-qa-build.json",
+    "bytes": 778,
+    "sha256": "a031e5f981f493d424c5e4331269427c87b525f9bc5576e108b6d2b7aa3fb63c"
+  },
+  "sourceEquivalence": {
+    "path": "C:/work/2/whist/fan8-six-first-trick-proof/source-equivalence.json",
+    "bytes": 770,
+    "sha256": "d2dc56c3a9a9908127c5dba38ad7a2d5ac9f9617c9a80162a465537c42f32207"
+  },
+  "device": {
+    "api": 28,
+    "profile": "720x1280@440",
+    "seats": [
+      "Lia",
+      "Nora",
+      "Oana",
+      "Radu",
+      "Teo",
+      "You"
+    ],
+    "bid": 1,
+    "bidCount": 6,
+    "handHeightBidding": 308,
+    "handHeightPlaying": 319,
+    "revealPx": 11,
+    "playedCard": "9♦",
+    "handBefore": 8,
+    "handAfter": 7,
+    "winner": "Radu",
+    "tricksWonBefore": 0,
+    "tricksWonAfter": 1,
+    "tricksWonConfirmed": 1,
+    "completeTrickSynchronized": false,
+    "captures": {
+      "bidding": {
+        "png": "physical-gestures/bidding.png",
+        "xml": "physical-gestures/bidding.xml",
+        "observation": {
+          "file": "physical-gestures/bidding.json",
+          "bytes": 5430,
+          "sha256": "55d975d35989d666be502559b7437d63a5e7e613bf2e200f52de2f77b4e35fc6"
+        },
+        "synchronized": true,
+        "synchronization": "app-pixel-bracket"
+      },
+      "firstManual": {
+        "png": "physical-gestures/untouched-playing.png",
+        "xml": "physical-gestures/untouched-playing.xml",
+        "observation": {
+          "file": "physical-gestures/untouched-playing.json",
+          "bytes": 6747,
+          "sha256": "0881891b718e2e67788fe8c49d49ab42513262268b75229cf951d0b4af99ea74"
+        },
+        "synchronized": true,
+        "synchronization": "app-pixel-bracket"
+      },
+      "firstSynchronizedAfterCard": {
+        "png": "physical-gestures/observation-02.png",
+        "xml": "physical-gestures/observation-02.xml",
+        "observation": {
+          "file": "physical-gestures/observation-02.json",
+          "bytes": 6431,
+          "sha256": "fdfa0c90cd747cb437a0745411e8422461629c25ab75b09b666e673aac9380bc"
+        },
+        "synchronized": true,
+        "synchronization": "app-hierarchy-bracket"
+      },
+      "afterCollection": {
+        "png": "physical-gestures/observation-02.png",
+        "xml": "physical-gestures/observation-02.xml",
+        "observation": {
+          "file": "physical-gestures/observation-02.json",
+          "bytes": 6431,
+          "sha256": "fdfa0c90cd747cb437a0745411e8422461629c25ab75b09b666e673aac9380bc"
+        },
+        "synchronized": true,
+        "synchronization": "app-hierarchy-bracket"
+      },
+      "confirmedAfterCollection": {
+        "png": "physical-gestures/observation-03.png",
+        "xml": "physical-gestures/observation-03.xml",
+        "observation": {
+          "file": "physical-gestures/observation-03.json",
+          "bytes": 6215,
+          "sha256": "1269be974297830c82a47a5270b71f5f89b1db8363ddc3ecd55d0638e996bbef"
+        },
+        "synchronized": true,
+        "synchronization": "app-pixel-bracket"
+      }
+    },
+    "originalsVerified": 61,
+    "restoration": "PASS",
+    "receipt": {
+      "path": "C:/work/2/whist/fan8-six-first-trick-device-20270101/run-06/fan8-six-first-trick-device-proof.json",
+      "bytes": 15970,
+      "sha256": "657ae6988c4ea1000a3c4067030cd793ad7315df6b0701ed7fccb8c69f2c31e6"
+    }
+  },
+  "display": {
+    "componentBefore": 92,
+    "componentAfter": 90,
+    "portableUnitBefore": 45,
+    "portableUnitAfter": 47,
+    "savedExtentBytes": 54515,
+    "comparison": {
+      "path": "C:/work/2/whist/fan8-six-first-trick-proof/display-shift-comparison.json",
+      "bytes": 2063,
+      "sha256": "1183a25fd48eba2df6be7c55084be538a0c88b58ac20803b069cfaf991f7ef31"
+    }
+  }
+}
