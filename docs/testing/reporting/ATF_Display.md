@@ -123,7 +123,7 @@ flowchart LR
 | Etichetă de acțiune | Rezervă pentru toate locurile înălțimea măsurată mai mare dintre eticheta de licitație și cea de joc. Împarte textul pe rânduri la lățimea reală, fără elipsă. Păstrează actorul vizibil în AutoGame până la colectare sau ecranul de scor. |
 | Fețele cărților | Folosește proporția comună de aproximativ 5:7. Mâna folosește 63×88 dp. Masa folosește 46×64 sau 50×70 dp în funcție de înălțime. Cărțile suplimentare modifică suprapunerea; mâinile înguste păstrează accesul orizontal. Rezervă fața completă și ridicarea în ambele faze. |
 | Mâini dense și maxime | La trei locuri poate fi necesar spațiu pentru 17 cărți. Cazul compact separat verifică 13 fețe complete și grila cu 9 licitații; al doilea caz prezintă o levată completă de patru cărți cu 12 cărți rămase în mână. |
-| Licitație | Păstrează grila în afara zonelor complete ale locurilor. Compară contururile după selecție și deosebește semantic etichetele repetate. Menține ținte tactile de cel puțin 48 dp. |
+| Licitație | Păstrează grila în afara locurilor și distinge etichetele, contururile de selecție și țintele tactile. Dimensiunea standard a țintelor este de 48 dp. Pe Android compact, așază toate opțiunile legale în grila fixă cu ținte mai mici și păstrează derularea orizontală în mână. |
 | Buget de spațiu | Rezervă 25% în plus pentru antetul locului activ, rotunjit în sus. Spațiul cerut de 28 dp deasupra mâinii și distanțele preferate la masă sunt limitate la spațiul rămas. Modul compact ține cont de scara textului înainte să elimine decorul. |
 
 ### Antet și afișarea scorului
