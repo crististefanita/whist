@@ -5364,3 +5364,45 @@ testChanges:
       - whist-lab-app/app/src/test/java/ro/whistlab/app/table/GameTablePhaseGeometryComponentTest.java
       - whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/table/TableGeometryTest.java
 ```
+
+## Licitația la șase locuri pe Android compact
+
+```yaml
+testChanges:
+  - id: WHIST-COMPACT-SIX-BIDS-EN-LOCAL
+    status: ACTIVE
+    base: b4f7caf2df0c77fd1713cefd91a7f5eae8f6007f
+    expires: 2027-01-31
+    reason: Exercise the native compact bid strip and keep the original grid and confirmation checks.
+    proof: 'mvn -o -pl atf-test-android -am test-compile'
+    paths:
+      - atf-test-android/src/test/java/atf/android/e2e/gameplay/presentation/SixPlayerBiddingCheck.java
+      - atf-test-android/src/test/java/atf/android/e2e/gameplay/presentation/SixPlayerTableScenario.java
+  - id: WHIST-COMPACT-SIX-BIDS-EN-RANGE
+    status: ACTIVE
+    base: 8eea49489634c5278ea07ca447424f5b52db2215
+    expires: 2027-01-31
+    reason: Exercise the native compact bid strip and keep the original grid and confirmation checks.
+    proof: 'mvn -o -pl atf-test-android -am test-compile'
+    paths:
+      - atf-test-android/src/test/java/atf/android/e2e/gameplay/presentation/SixPlayerBiddingCheck.java
+      - atf-test-android/src/test/java/atf/android/e2e/gameplay/presentation/SixPlayerTableScenario.java
+  - id: WHIST-COMPACT-SIX-BIDS-RO-LOCAL
+    status: ACTIVE
+    base: be1b8b0470e0090966a02237af3d4aa9872a975b
+    expires: 2027-01-31
+    reason: Exercise the native compact bid strip and keep the original grid and confirmation checks.
+    proof: 'mvn -o -pl atf-test-android -am test-compile'
+    paths:
+      - atf-test-android/src/test/java/atf/android/e2e/gameplay/presentation/SixPlayerBiddingCheck.java
+      - atf-test-android/src/test/java/atf/android/e2e/gameplay/presentation/SixPlayerTableScenario.java
+  - id: WHIST-COMPACT-SIX-BIDS-RO-RANGE
+    status: ACTIVE
+    base: 2d65b53c73eba1b75bea66aa32444fed21d4fb9e
+    expires: 2027-01-31
+    reason: Exercise the native compact bid strip and keep the original grid and confirmation checks.
+    proof: 'mvn -o -pl atf-test-android -am test-compile'
+    paths:
+      - atf-test-android/src/test/java/atf/android/e2e/gameplay/presentation/SixPlayerBiddingCheck.java
+      - atf-test-android/src/test/java/atf/android/e2e/gameplay/presentation/SixPlayerTableScenario.java
+```

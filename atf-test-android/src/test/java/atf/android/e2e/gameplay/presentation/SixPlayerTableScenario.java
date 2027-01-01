@@ -45,7 +45,7 @@ public final class SixPlayerTableScenario {
             var biddingState = SixPlayerBiddingCheck.run(adb, ui, trace, evidence, setup);
             SixPlayerNavigationCheck.run(ui, trace, evidence, biddingState);
             checks =
-                    "Six-player Oh Hell opened an eight-card human hand. All eight cards rendered on one row; every bid permitted by the current final-bid rule remained visible and each hit target measured at least 48 dp. The hamburger exposed Score sheet and Main menu. A selected but unconfirmed bid remained unsubmitted in the score view. The flow returned home without submitting a bid or playing a card.";
+                    "Six-player Oh Hell opened an eight-card human hand. All eight cards rendered on one row; every bid permitted by the current final-bid rule was reachable and each hit target measured at least 48 dp. The hamburger exposed Score sheet and Main menu. A selected but unconfirmed bid remained unsubmitted in the score view. The flow returned home without submitting a bid or playing a card.";
             outcome = AtfReportStatus.PASS;
             trace.finish(outcome);
         } catch (Throwable failure) {
