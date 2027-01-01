@@ -11,7 +11,7 @@ These dossiers retain scoped Android, Web, game and RAG observations across vers
 | Android interaction | [Score history](android-full-history-resume/README.md) · [Trick collection](collection-interruption/README.md) · [Storage recovery](android-storage-recovery/README.md) |
 | Whist rules and strategy | [Engine regression](whist-engine-regression/README.md) · [Hard calibration](hard-four-card-calibration/README.md) |
 | Web and shared presentation | [Whist Web acceptance](whist-web-acceptance/README.md) · [APK and Chrome score history](../../docs/game/ATF_ScoreHistory.md#score-history-verification) · [Card table consumers](card-table-consumer-adoption/README.md) |
-| Release and reporting workflow | [Release recovery](whist-release-recovery/README.md) · [Report consumer recovery](report-consumer-recovery/README.md) |
+| Release and reporting workflow | [Release recovery](whist-release-recovery/README.md) · [Report consumer recovery](report-consumer-recovery/README.md) · [Local Android 0.38.0 qualification and RAG verdict](release-rag-0380.json) |
 | Delivery checks | [Native APK distribution](../../docs/platform/ATF_AndroidDelivery.md#whist-distribution-native-evidence) · [Browser download audit](browser-download-audit/evidence/qualification.json) |
 
 <a id="reporting-png-conversion"></a>

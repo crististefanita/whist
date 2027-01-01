@@ -4,6 +4,8 @@
 
 Open priorities and closure criteria. [Current release dossier](../../artifacts/README.md)
 
+[Local Android 0.38.0 qualification and RAG verdict](../../artifacts/qualification/release-rag-0380.json)
+
 ## Active registers
 
 | Area | Ownership and criteria |

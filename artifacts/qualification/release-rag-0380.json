@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "kind": "ATF_LOCAL_RELEASE_QUALIFICATION",
+  "run": "w0380-g",
+  "evaluatedAtUtc": "2027-01-01T18:44:19.162Z",
+  "release": {
+    "version": "0.38.0",
+    "code": 95,
+    "channel": "TEST",
+    "publicationState": "PREPARED",
+    "apkBytes": 2274589,
+    "apkSha256": "542e905f529a2f90fa538faf204a789c93ccc630501d6120408040d8524fa799",
+    "certificateSha256": "b80c45a9b52ef0c83dcb929ba4aeb8775c836e5e6d587324d7ec725c079fb4c3"
+  },
+  "source": {
+    "englishCommit": "1ceda870b7860512790fc0d17732931135b09499",
+    "romanianCommit": "346ae546f814a7a0a07d5defbf32487233f2e412",
+    "inputInventorySha256": "767114152a8ca25b989eff2061aebaf5aec0f45778c32c2557cb585dc84b7bf3",
+    "fingerprint": "7da307ebaa78cd6e875e4c70e213432e1e1e642e26798e357fb9658440029957"
+  },
+  "qualification": {
+    "state": "PASS",
+    "components": {
+      "required": 19,
+      "admitted": 19,
+      "passed": 19,
+      "invocations": 1808
+    },
+    "androidE2e": {
+      "required": 7,
+      "admitted": 7,
+      "status": "PASS",
+      "groups": [
+        "history-release-sanity",
+        "responsive-ui-sanity",
+        "signed-release-achievements",
+        "signed-release-auto-game",
+        "signed-release-bidding",
+        "signed-release-home-profile",
+        "signed-release-smoke"
+      ],
+      "profile": {
+        "api": 28,
+        "displayProfile": "1080x1920@440",
+        "responsiveProfiles": "720x1280@360"
+      }
+    }
+  },
+  "rag": {
+    "verdict": "BLOCKED",
+    "blockingChecks": [
+      "DOCUMENTATION_EDITIONS"
+    ]
+  },
+  "evidence": {
+    "manifest": {
+      "path": "0.38.0/release-validation.json",
+      "bytes": 37698,
+      "sha256": "98df7c3e1ade66bc783c53f48ead9f198a53faeaac57d5ba7fe3ec55352453ce"
+    },
+    "advisory": {
+      "path": "rag-verdict-local.json",
+      "bytes": 336766,
+      "sha256": "d3c6522457c582bc289c7fe0dd2a5868e14134eb9c550bcdc220c9e02585e1ff"
+    },
+    "plan": {
+      "path": "qualification-plan.json",
+      "bytes": 1468,
+      "sha256": "2b84911e2672a494d51572b4eb526d5df7c2192b980a93c470c00bff5df40abc"
+    },
+    "audit": [
+      {
+        "path": "components/source-component-run.json",
+        "bytes": 1953,
+        "sha256": "53637c43ee8c6e57379cd9fb550504c51d012aa360e62fbc2113bbee54274bca"
+      },
+      {
+        "path": "android-e2e-admission.json",
+        "bytes": 124206,
+        "sha256": "f8d193cac838474538515adabfaac19b861f0dc8072219247c6d3ce58be9d13f"
+      },
+      {
+        "path": "editorial-native-partitions.json",
+        "bytes": 726,
+        "sha256": "bf6ee2e5ec67d4078f58f0ac7640d184de1c0ab4561569d8b1162f1da424362f"
+      },
+      {
+        "path": "compact-offline-verification.json",
+        "bytes": 368,
+        "sha256": "49ef35a4d5a2916fb64b9eec5b5e3b63a711328042081f217f7371c778fb3fda"
+      },
+      {
+        "path": "build-receipt.json",
+        "bytes": 923,
+        "sha256": "53fd6df7ba766796a5e4aa2492a0e9c251a617e6f93000c344212814922e25ad"
+      }
+    ]
+  }
+}
