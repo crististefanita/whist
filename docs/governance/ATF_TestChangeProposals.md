@@ -5578,3 +5578,35 @@ testChanges:
       - config/atf-component-dependencies.json
       - config/atf-component-reader-seals.json
 ```
+
+## Browser Extent capture admission
+
+```yaml
+testChanges:
+  - id: WEB-EXTENT-CAPTURE-UNIT-EN
+    status: ACTIVE
+    base: 8e1eee4d00f8b87b028c0f228a27808ac40a8bbc
+    expires: 2027-01-31
+    reason: Verify capture admission directly and keep the real Extent scenarios and publication refusal in the component suite.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfUnitSuite,AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/browser/BrowserExtentPublicationComponentTest.java
+      - atf-ui-browser/src/test/java/ro/cardtable/testing/browser/reporting/BrowserEvidenceShape.java
+      - atf-ui-browser/src/test/java/ro/cardtable/testing/browser/reporting/BrowserEvidenceShapeUnitTest.java
+      - atf-ui-browser/tests/BrowserExtent.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+  - id: WEB-EXTENT-CAPTURE-UNIT-RO
+    status: ACTIVE
+    base: 938dd516286a8ac9cf8f47021a6f2d5e49ee47a7
+    expires: 2027-01-31
+    reason: Verify capture admission directly and keep the real Extent scenarios and publication refusal in the component suite.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfUnitSuite,AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/browser/BrowserExtentPublicationComponentTest.java
+      - atf-ui-browser/src/test/java/ro/cardtable/testing/browser/reporting/BrowserEvidenceShape.java
+      - atf-ui-browser/src/test/java/ro/cardtable/testing/browser/reporting/BrowserEvidenceShapeUnitTest.java
+      - atf-ui-browser/tests/BrowserExtent.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+```

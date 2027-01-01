@@ -18,10 +18,10 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
-import java.util.Base64;
 import java.util.List;
 import java.util.HashSet;
 
+import static ro.cardtable.testing.browser.reporting.BrowserEvidenceShape.captures;
 import static ro.cardtable.testing.browser.reporting.BrowserEvidenceShape.display;
 import static ro.cardtable.testing.browser.reporting.BrowserEvidenceShape.text;
 
@@ -126,18 +126,6 @@ class BrowserExtent {
                 step.assertions(), List.of(action), step.status());
         for (var capture : step.captures()) phase.uiValidationAsMedia(capture.title(), name, capture.base64Png(),
                 List.of(), List.of(), step.status());
-    }
-
-    private static List<ReportScreenshot> captures(JsonNode test, Path directory) throws Exception {
-        var captures = new ArrayList<ReportScreenshot>();
-        for (var image : BrowserEvidenceShape.images(test)) {
-            Path png = directory.resolve(image.required("file").asText()).toRealPath();
-            if (!png.getParent().equals(directory)) throw new IllegalArgumentException("Image escaped evidence root");
-            String payload = Base64.getEncoder().encodeToString(Files.readAllBytes(png));
-            if (!ReportScreenshot.hasPngSignature(payload)) throw new IllegalArgumentException("Invalid PNG: " + png.getFileName());
-            captures.add(new ReportScreenshot(image.required("title").asText(), payload));
-        }
-        return List.copyOf(captures);
     }
 
     private static ReportObservation.Body body(String label, JsonNode value) {

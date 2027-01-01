@@ -4,8 +4,13 @@ import atf.testkit.AtfUnitTest;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import java.nio.file.Files;
+import java.nio.file.NoSuchFileException;
+import java.nio.file.Path;
+import java.util.Base64;
 import java.util.HashSet;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -15,6 +20,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @AtfUnitTest
 public class BrowserEvidenceShapeUnitTest {
     private static final ObjectMapper JSON = new ObjectMapper();
+    private static final String PNG = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=";
 
     @Test void knownOwnersUseTheirExistingReportSuites() {
         assertEquals("Browser components", BrowserEvidenceShape.suite("component"));
@@ -43,6 +49,47 @@ public class BrowserEvidenceShapeUnitTest {
         assertImageRefusal(recorded);
         recorded.putNull("images");
         assertImageRefusal(recorded);
+    }
+
+    @Test void originalCaptureKeepsItsTitleAndBytes(@TempDir Path directory) throws Exception {
+        Path evidence = directory.toRealPath();
+        Files.write(evidence.resolve("first.png"), Base64.getDecoder().decode(PNG));
+
+        var captures = BrowserEvidenceShape.captures(recordedImages("first.png"), evidence);
+
+        assertEquals(1, captures.size());
+        assertEquals("Capture first.png", captures.getFirst().title());
+        assertEquals(PNG, captures.getFirst().base64Png());
+    }
+
+    @Test void missingLateCaptureCannotEnterPublication(@TempDir Path directory) throws Exception {
+        Path evidence = directory.toRealPath();
+        Files.write(evidence.resolve("first.png"), Base64.getDecoder().decode(PNG));
+
+        var refusal = assertThrows(NoSuchFileException.class,
+                () -> BrowserEvidenceShape.captures(recordedImages("first.png", "missing.png"), evidence));
+
+        assertEquals("missing.png", Path.of(refusal.getFile()).getFileName().toString());
+    }
+
+    @Test void existingCaptureOutsideEvidenceCannotEnterPublication(@TempDir Path directory) throws Exception {
+        Path evidence = Files.createDirectory(directory.resolve("evidence")).toRealPath();
+        Files.write(directory.resolve("outside.png"), Base64.getDecoder().decode(PNG));
+
+        var refusal = assertThrows(IllegalArgumentException.class,
+                () -> BrowserEvidenceShape.captures(recordedImages("../outside.png"), evidence));
+
+        assertEquals("Image escaped evidence root", refusal.getMessage());
+    }
+
+    @Test void invalidLocalPngCannotEnterPublication(@TempDir Path directory) throws Exception {
+        Path evidence = directory.toRealPath();
+        Files.writeString(evidence.resolve("invalid.png"), "not a PNG");
+
+        var refusal = assertThrows(IllegalArgumentException.class,
+                () -> BrowserEvidenceShape.captures(recordedImages("invalid.png"), evidence));
+
+        assertEquals("Invalid PNG: invalid.png", refusal.getMessage());
     }
 
     @Test void emptyStepAssertionsCannotEnterPublication() {
@@ -95,6 +142,13 @@ public class BrowserEvidenceShapeUnitTest {
         var step = recordedStep();
         step.put("durationMillis", -1);
         assertStepRefusal(step, "Observed step duration is required");
+    }
+
+    private static ObjectNode recordedImages(String... files) {
+        var recorded = JSON.createObjectNode();
+        var images = recorded.putArray("images");
+        for (String file : files) images.addObject().put("file", file).put("title", "Capture " + file);
+        return recorded;
     }
 
     private static ObjectNode recordedStep() {
