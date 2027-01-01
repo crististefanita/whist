@@ -21,6 +21,7 @@ The table tracks remaining acceptance in score order. The iOS criteria are defer
 
 | ID | Priority | Score | Closure criterion |
 |---|---:|---:|---|
+| UI-02 | P1 | 95 | Restore a fixed bid grid on compact Android at the default text size. Compare button size with the earlier grid and keep horizontal scrolling in the hand. [Register](ATF_Platform.md#compact-bidding-controls) |
 | WEB-07 | P1 | 92 | Compare settings, Achievements, Play again and reopening in the APK and Chrome on the same Android device at the default text size in EN and RO. [Register and desktop evidence](ATF_Platform.md#qualification-on-the-same-device) |
 | WEB-16 | P1 | 90 | Check contrast for the active Achievements paging outline, the settled score summary and the column headings. [Register and paired evidence](ATF_Platform.md#web-16-responsive-game-surface-and-menu-typography) |
 | AND-03 | P1 | 89 | Qualify API 37 system navigation, resumption and memory on an identified device. [Register](ATF_Platform.md#native-acceptance-on-android-17) |
