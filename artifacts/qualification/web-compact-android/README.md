@@ -155,7 +155,7 @@ Unit tests cover all 9–17 card counts at 240, 262, 280, 313, 353, 560 and 760 
 |---|---|
 | Unit JUnit | Geometry, readable rank bands, centering and both scroll endpoints across 441 dense hand combinations. |
 | Display components | Measured Android fallback and composed table layout. Chrome checks visible card identities and real horizontal wheel input in one desktop case. |
-| Android device | The 8/10-card APK–Chrome comparison verifies the hand gesture and fixed table anchors. Native first-view and horizontal hand proofs cover [13 cards at four seats](#thirteen-card-all-seats), [17 cards at three seats](#seventeen-card-three-seat-android) and [10 cards at five seats](#ten-card-five-seat-android). |
+| Android device | The 8/10-card APK–Chrome comparison verifies the hand gesture and fixed table anchors. Native first-view and horizontal hand proofs cover [13 cards at four seats](#thirteen-card-all-seats), [17 cards at three seats](#seventeen-card-three-seat-android), [10 cards at five seats](#ten-card-five-seat-android) and [eight cards at six seats](#eight-card-six-seat-android). |
 
 The Web suite passed 114/114 and the Android JVM checks passed 88/88. The app display and core component reports retain the exact remaining cases. [Extent comparison and raw evidence index](../hand-display-coverage.json)
 
@@ -214,3 +214,20 @@ The signed local 0.37.0 APK started a normal five-seat Descending game on the sa
 [Local qualification and PNG/XML index](../fan10-five-seat-qualification.json)
 
 Two private-hand dimension checks moved to portable JUnit. The normal Gradle flow passed 94/94 on the baseline, then 93/93 Display and 43/43 portable units. Extent shrunk by 16,057 B.
+
+<a id="eight-card-six-seat-android"></a>
+
+## Eight-card hand at six seats
+
+The signed local 0.37.0 QA APK started a normal six-seat Descending game on the same Android API 28 emulator at 720 × 1280 and 440 dpi.
+
+| Paired PNG and XML | Observation |
+|---|---|
+| Bidding | All six seats are visible. The hand viewport measures 308 px. |
+| First manual play turn | All six seats and the 319 px hand height appear before any hand or table scroll. |
+| Horizontal gestures | All eight indices fit. Swipes in both directions keep the same hand pixels. The header, trump, visible table and the seats stay fixed. |
+
+[Local qualification and PNG/XML index](../fan8-six-seat-qualification.json)
+
+- **Compact table.** Public cards use a single row of proportionally sized faces. Private-card dimensions and the bid confirmation target keep their existing size.
+- **Display.** Two numerical table-geometry checks moved to portable JUnit. The normal Gradle flow passed 93/93 on the baseline, then 92/92 Display and 45/45 portable units. Extent shrunk by 9,342 B.
