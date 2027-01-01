@@ -4,7 +4,7 @@
 
 Priorități deschise și criterii de închidere. [Dosarul versiunii curente](../../artifacts/README.md)
 
-[Calificarea locală Android 0.38.0 și verdictul RAG](../../artifacts/qualification/release-rag-0380.json)
+[Whist Lab 0.38.0 publicat și dovezile calificării](../../artifacts/0.38.0/README.md) · [Calificarea locală înainte de publicare](../../artifacts/qualification/release-rag-0380.json)
 
 ## Registre active
 

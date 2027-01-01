@@ -1,0 +1,11 @@
+{
+  "version": "0.38.0",
+  "mode": "changes",
+  "previousVersion": "0.37.0",
+  "points": [
+    "Keep long hands readable with horizontal scrolling in the card strip.",
+    "Keep all ten cards visible during Oh Hell bidding.",
+    "Retain the original component and Android flow evidence in a compact dossier that can be restored offline."
+  ],
+  "evidenceUrl": "https://github.com/crististefanita/whist/blob/ac46ef2e545abc393e60ad4470608fe19c22b278/artifacts/0.38.0/reports/README.md"
+}

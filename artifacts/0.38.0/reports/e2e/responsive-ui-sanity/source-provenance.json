@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "kind": "android-e2e-execution-source",
+  "releaseVersion": "0.38.0",
+  "installedApkSha256": "542e905f529a2f90fa538faf204a789c93ccc630501d6120408040d8524fa799",
+  "executionReceiptSha256": "c75b6c0381ba49dc37287868d425e61c9f37b7700bccc84c4b5242dcfb490b80",
+  "reportSha256": "c97c924d1845fa6275bff0bb5aa00738040cbbaae049979eb10b0d3a4f2713cb",
+  "sourceCommit": "f344b3a1282000134f9c634714677ecd28c79d67",
+  "sourceFingerprint": "a9e27cdb7927cd169587b7dd09f7e5e5cbd02e5e66f9f3286d3530c9df279391",
+  "sourceInputManifest": "reports/e2e/sources/a9e27cdb7927cd169587b7dd09f7e5e5cbd02e5e66f9f3286d3530c9df279391/source-inputs.json",
+  "sourceInputManifestSha256": "132e1cd905687bfe9f1b707d9db15f29b861792aa192b68c01eba7d5f74c7d13",
+  "runtimeFingerprint": "d8eff1bf9d34d17eeb5fdf5cbbb393288fc391012899f5a65a9dd980e4efcc62",
+  "scenarioFingerprint": "19b2fa87f0c5444ee3115923ebb3619e6051ac4a62fdd4caddff4622c8d67363",
+  "snapshotValidatorFingerprint": "7235dff12951b492b2d133f3f30fc0ba5149d061ff849d4a1f413d70c699ff95"
+}
