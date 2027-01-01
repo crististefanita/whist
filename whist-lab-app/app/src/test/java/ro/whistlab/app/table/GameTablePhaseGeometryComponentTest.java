@@ -51,6 +51,9 @@ public final class GameTablePhaseGeometryComponentTest extends atf.gradle.audit.
         int tableWidth = TableLayoutMetrics.horizontalFrame((int) (720 / density)).boardWidthDp();
         var viewport = new TableViewportPolicy((int) (1280 / density));
         assertDenseCompactFirstView(5, 10, density, tableWidth, viewport);
+        var grid = TableLayoutMetrics.compactMatchReservation(GameMode.DESCENDING, 5, tableWidth, 1f, viewport)
+                .orElseThrow().compactBidGrid();
+        assertEquals("Eleven choices fit in two rows within the center band", 2, grid.rows());
     }
 
     @Test public void compactSixSeatEightCardHandFitsWithoutHidingSeatFramesOrBidConfirm() {

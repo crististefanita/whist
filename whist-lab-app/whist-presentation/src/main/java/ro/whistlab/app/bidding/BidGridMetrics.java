@@ -60,7 +60,7 @@ public final class BidGridMetrics {
         int preferredChoiceWidth = Math.max(PREFERRED_COMPACT_CHOICE_DP, minimumChoiceWidth);
         int maxColumns = Math.max(1, widthDp / (minimumChoiceWidth + COMPACT_GRID_GAP_DP));
         int preferredColumns = widthDp / (preferredChoiceWidth + COMPACT_GRID_GAP_DP);
-        int desiredRows = optionCount <= 10 ? 2 : 3;
+        int desiredRows = optionCount <= 2 * WIDE_COLUMNS ? 2 : 3;
         int desiredColumns = (optionCount + desiredRows - 1) / desiredRows;
         int columns = Math.min(optionCount, Math.min(maxColumns, Math.max(preferredColumns, desiredColumns)));
         int rows = (optionCount + columns - 1) / columns;
