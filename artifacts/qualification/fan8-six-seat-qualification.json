@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "scope": "Local native first play at six seats and Display test ownership",
+  "signed": {
+    "path": "C:/work/2/whist/fan8-six-display-proof/local-qa-build.json",
+    "bytes": 778,
+    "sha256": "a031e5f981f493d424c5e4331269427c87b525f9bc5576e108b6d2b7aa3fb63c"
+  },
+  "sourceEquivalence": {
+    "path": "C:/work/2/whist/fan8-six-display-proof/source-equivalence.json",
+    "bytes": 1228,
+    "sha256": "786a8d35fa284fb1f8442af04a4f5de7ad9ae76cb91c42490c936b52c5c43ddd"
+  },
+  "previousDevice": {
+    "receipt": {
+      "path": "C:/work/2/whist/fan8-six-seats-device-20270101/run-01/fan8-six-seats-original-open.json",
+      "bytes": 2431,
+      "sha256": "0411eeda94acfeac37b7852aa4601940c558d060062e95262123d0043d29969d"
+    },
+    "initialPng": {
+      "path": "C:/work/2/whist/fan8-six-seats-device-20270101/run-01/physical-gestures/untouched.png",
+      "bytes": 194945,
+      "sha256": "28371eca41955f54b4c212870c3b35662289b4f553e9017d5a80be7859f89658"
+    },
+    "initialXml": {
+      "path": "C:/work/2/whist/fan8-six-seats-device-20270101/run-01/physical-gestures/untouched.xml",
+      "bytes": 15364,
+      "sha256": "009df00564361cc6b90d1c476750f74fd029d2d8be5ca24d0fb7cb011dc318a8"
+    }
+  },
+  "biddingTestCompile": {
+    "path": "C:/work/2/whist/fan6-bid-e2e-proof/six-seat-bid-compile-proof.json",
+    "bytes": 1978,
+    "sha256": "9d2e8fa0cfdf8335d8f79ad7bad8a60c2f046af38a8411d2454e743633e01774"
+  },
+  "device": {
+    "api": 28,
+    "profile": "720x1280@440",
+    "sameBootAsPrior": true,
+    "firstFrameWithoutInput": true,
+    "handHeightPx": 319,
+    "visibleInitialIndices": [
+      "A♠",
+      "8♥",
+      "10♥",
+      "K♥",
+      "2♣",
+      "6♣",
+      "4♦",
+      "6♦"
+    ],
+    "seats": [
+      "Dinu",
+      "Iris",
+      "Mara",
+      "Paul",
+      "Radu",
+      "You"
+    ],
+    "cardCount": 8,
+    "scrollMode": "fits",
+    "first": "A♠",
+    "last": "6♦",
+    "return": "A♠",
+    "lastFaceWidthPx": 173,
+    "captures": {
+      "untouched": {
+        "png": "physical-gestures/untouched.png",
+        "xml": "physical-gestures/untouched.xml",
+        "observation": "physical-gestures/untouched.json"
+      },
+      "first": {
+        "png": "physical-gestures/untouched.png",
+        "xml": "physical-gestures/untouched.xml",
+        "observation": "physical-gestures/untouched.json"
+      },
+      "last": {
+        "png": "physical-gestures/no-op-last.png",
+        "xml": "physical-gestures/no-op-last.xml",
+        "observation": "physical-gestures/no-op-last.json"
+      },
+      "return": {
+        "png": "physical-gestures/no-op-return.png",
+        "xml": "physical-gestures/no-op-return.xml",
+        "observation": "physical-gestures/no-op-return.json"
+      }
+    },
+    "originalsVerified": 44,
+    "horizontalGesture": {
+      "mode": "fully-visible-no-op",
+      "xmlScrollable": false,
+      "gestures": 2,
+      "handChangedRows": {
+        "firstToLast": 0,
+        "firstToReturn": 0
+      },
+      "fixedAreaChangedRows": {
+        "untouchedToFirst": 0,
+        "firstToLast": 0,
+        "lastToReturn": 0
+      },
+      "noOpVerified": true
+    },
+    "bidding": {
+      "handHeightPx": 308,
+      "seats": [
+        "Dinu",
+        "Iris",
+        "Mara",
+        "Paul",
+        "Radu",
+        "You"
+      ],
+      "png": "physical-gestures/bidding.png",
+      "xml": "physical-gestures/bidding.xml",
+      "frame": {
+        "path": "C:/work/2/whist/fan8-six-seats-device-20270101/run-02/physical-gestures/bidding.json",
+        "bytes": 2627,
+        "sha256": "29acfb6669d10a9ea932f5349c5e9ed3f78c6f43a01eceb05e1d3197d14aff17"
+      }
+    },
+    "restoration": "PASS",
+    "pixelComparison": {
+      "path": "C:/work/2/whist/fan8-six-seats-device-20270101/run-02/visual-stability.json",
+      "bytes": 1802,
+      "sha256": "59dc8391b280f04ad11ab47aaed1b9c31cd954e834925bc4507421040e06c5b5"
+    },
+    "receipt": {
+      "path": "C:/work/2/whist/fan8-six-seats-device-20270101/run-02/fan8-six-seats-device-proof.json",
+      "bytes": 13163,
+      "sha256": "5a3454f480da9b01b6c87eef38367ca6ffb268f69a836a2a1ad54fa6a8a6dd80"
+    }
+  },
+  "display": {
+    "componentBefore": 93,
+    "componentAfter": 92,
+    "portableUnitBefore": 43,
+    "portableUnitAfter": 45,
+    "savedExtentBytes": 9342,
+    "comparison": {
+      "path": "C:/work/2/whist/fan8-six-display-proof/display-shift-comparison.json",
+      "bytes": 2304,
+      "sha256": "813e4e0aa627191edd7159beeb9f7c8b9e22c5a0748c44d1154ddecf88f262b2"
+    }
+  }
+}
