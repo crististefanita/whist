@@ -134,16 +134,17 @@ Chrome 101 displayed the 17-card hand with a horizontal range. The probe stopped
 
 ## Compact three-seat handoff · signed 0.38.0 and Chrome
 
-Both clients used the same Android API 28 boot at 720 × 1280, 360 dpi and default text size. The qualifying captures used separate disposable Android users. Chrome served the browser bundle built from the signed APK’s source commit. The Down & Up deal has three seats, 17 cards per seat and seed 370012.
+Both clients used the same Android API 28 boot at 720 × 1280, 360 dpi and default text size. The qualifying captures used separate disposable Android users.
 
 | Language | Published APK | Chrome |
 |---|---|---|
 | EN | Qualified | Qualified |
 | RO | Qualified | Qualified |
 
-Both clients accepted bid 6 and the legal 3♠. The hand went from 17 to 16 cards as J♠ and Q♠ completed the trick. Seat 2 collected it and led K♠, then the turn returned to seat 0.
-
-The [pair receipt](evidence/signed-0380-three-seat.json) binds the signed APK and browser source to 148 originals by SHA-256, including the synchronized PNG/XML and game-state observations. It records restoration of the Android profile.
+- **Starting point.** Down & Up, three seats, 17 cards per seat and seed 370012. Chrome used the browser bundle built from the signed APK’s source commit.
+- **Handoff.** Both clients accepted bid 6 and the legal 3♠. The hand went from 17 to 16 cards as J♠ and Q♠ completed the trick. Seat 2 collected it and led K♠, then the turn returned to seat 0.
+- **Hand viewport.** After collection, the APK hand was scrolled past the playable spades. Chrome kept them in view.
+- **Evidence.** The [pair receipt](evidence/signed-0380-three-seat.json) identifies 148 originals by SHA-256, including 12 synchronized PNG/XML pairs. It records both clients’ source and restoration of the Android profile.
 
 <a id="oh-hell-private-hand"></a>
 
