@@ -155,7 +155,7 @@ Unitarele acoperă toate mâinile cu 9–17 cărți la 240, 262, 280, 313, 353, 
 |---|---|
 | JUnit unitar | Geometrie, indici lizibili, centrare și ambele capete ale derulării în 441 de combinații cu mâini dense. |
 | Componente de afișaj | Ramura Android cu indici măsurați și aranjarea completă a mesei. Chrome verifică identitățile vizibile ale cărților și gestul real cu rotița într-un caz desktop. |
-| Dispozitiv Android | Comparația APK–Chrome la 8/10 cărți verifică gestul în zona mâinii și ancorele fixe. Prima afișare nativă și gestul pentru 13 cărți au o probă separată pe dispozitiv. |
+| Dispozitiv Android | Comparația APK–Chrome la 8/10 cărți verifică gestul în zona mâinii și ancorele fixe. Probele native pentru prima afișare și derularea mâinii acoperă [13 cărți la patru locuri](#thirteen-card-all-seats) și [17 cărți la trei locuri](#seventeen-card-three-seat-android). |
 
 Suita Web a trecut 114/114 și verificările JVM Android au trecut 88/88. Rapoartele de componentă pentru afișajul aplicației și core păstrează identitățile exacte ale cazurilor rămase. [Comparația Extent și indexul dovezilor](../hand-display-coverage.json)
 
@@ -180,3 +180,20 @@ APK-ul QA 0.37.0 semnat local a rulat Whist Descending la patru locuri pe acela�
 - **Masa compactă.** Meciul păstrează același aranjament la licitație și joc. Opțiunile de licitație se derulează lângă butonul fix de confirmare.
 - **Display.** Cinci verificări izolate de geometrie a locurilor au trecut la [JUnit portabil](../../../whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/seat/PlayerSeatMetricsTest.java). Gradle a validat referința 101/101, apoi 97/97 Display și 38/38 unitare. Extent a scăzut cu 56.054 B.
 - **Referințe.** Prima probă cerea derulare verticală. Proba următoare afișa mâna din prima tură, cu locurile adverse deasupra zonei vizibile. [Proba gestului](../fan13-display-qualification.json) · [Prima afișare a mâinii](../fan13-first-fold-qualification.json)
+
+<a id="seventeen-card-three-seat-android"></a>
+
+## Mâna de 17 cărți la trei locuri
+
+APK-ul 0.37.0 semnat local a pornit un joc normal Descending la trei locuri pe același emulator Android API 28, la 720 × 1280 și 440 dpi.
+
+| Pereche PNG și XML | Observație |
+|---|---|
+| Licitație | Toate cele trei locuri și mâna sunt vizibile. Zona vizibilă a mâinii măsoară 289 px. |
+| Prima tură manuală | Toate cele trei locuri și mâna pe toți cei 319 px ai înălțimii apar înainte de orice derulare a mâinii sau a mesei. |
+| Derulare orizontală în mână | Toate cele 17 cărți sunt accesibile. Capturile confirmă traseul 7♠ → 9♦ → 7♠, cu indicele primei cărți lizibil și ultima carte expusă complet. |
+| Revenire | Derularea revine la capătul de pornire. Antetul, atuul, masa vizibilă și cele trei locuri rămân fixe. |
+
+[Calificarea locală și indexul PNG/XML](../fan17-three-seat-qualification.json)
+
+Trei verificări ale geometriei cărților jucate au trecut la JUnit portabil. Gradle a validat referința 97/97, apoi 94/94 Display și 41/41 unitare. Extent a scăzut cu 73.407 B.
