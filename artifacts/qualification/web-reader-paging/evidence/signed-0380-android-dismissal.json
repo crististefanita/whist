@@ -1,0 +1,803 @@
+{
+  "schemaVersion": 1,
+  "id": "WEB-16-0.38.0-menu-dismissal",
+  "status": "PASS",
+  "scope": "Dismiss the EN player-name editor and RO Rankings by touch, reopen to verify state, and open New game setup followed by Back on the restored home menu.",
+  "originals": "web16-0380-dismissal",
+  "apk": {
+    "version": "0.38.0",
+    "apkSha256": "542e905f529a2f90fa538faf204a789c93ccc630501d6120408040d8524fa799",
+    "certificateSha256": "b80c45a9b52ef0c83dcb929ba4aeb8775c836e5e6d587324d7ec725c079fb4c3",
+    "manifestSha256": "cfc17ce0448ca546b6805f47e2f447bb87e3f5a32b7875b4b4652074e24785e2",
+    "sourceCommit": "1ceda870b7860512790fc0d17732931135b09499",
+    "sourceFingerprint": "7da307ebaa78cd6e875e4c70e213432e1e1e642e26798e357fb9658440029957",
+    "publishedDownload": "https://github.com/crististefanita/whist/releases/download/v0.38.0/WhistLab-0.38.0.apk",
+    "signature": "run-01/apk-signature.txt"
+  },
+  "browser": {
+    "version": "Chrome/101.0.4951.61",
+    "sourceCommit": "1ceda870b7860512790fc0d17732931135b09499",
+    "launcher": "ro.whistlab.browser.WhistBrowser",
+    "renderer": "run-01/chrome/chrome-observation.json"
+  },
+  "libraries": [
+    {
+      "coordinate": "org.json:json:20240205",
+      "sha256": "e89df61466f0807f8a86db0e8805a837e59462c8ca47c67786e432133c490aca",
+      "cacheRelativePath": "maven-repository/org/json/json/20240205/json-20240205.jar"
+    }
+  ],
+  "device": {
+    "serial": "127.0.0.1:5555",
+    "bootId": "d00304f2-6bfe-4d88-a8e9-06a8b5192ae2",
+    "api": 28,
+    "profile": "720x1280@360",
+    "fontScale": 1,
+    "user": 25,
+    "restoredUser": 10,
+    "restoration": "run-01/restored-device.json",
+    "leaseRelease": "run-01/device-lease-released.json"
+  },
+  "passed": 4,
+  "clients": {
+    "publishedApk": {
+      "en": {
+        "status": "PASS",
+        "result": "run-01/native/en/result.json",
+        "actions": {
+          "open": {
+            "label": "Your name: You",
+            "bounds": [
+              50,
+              306,
+              670,
+              414
+            ],
+            "pixel": [
+              360,
+              360
+            ]
+          },
+          "hideKeyboard": "ADB Back key with visible input method",
+          "dismiss": {
+            "label": "CLOSE",
+            "bounds": [
+              345,
+              664,
+              495,
+              772
+            ],
+            "pixel": [
+              420,
+              718
+            ]
+          },
+          "reopen": {
+            "label": "Your name: You",
+            "bounds": [
+              50,
+              306,
+              670,
+              414
+            ],
+            "pixel": [
+              360,
+              360
+            ]
+          },
+          "closeAgain": {
+            "label": "CLOSE",
+            "bounds": [
+              345,
+              664,
+              495,
+              772
+            ],
+            "pixel": [
+              420,
+              718
+            ]
+          },
+          "newGame": {
+            "label": "New game",
+            "bounds": [
+              50,
+              432,
+              670,
+              540
+            ],
+            "pixel": [
+              360,
+              486
+            ]
+          },
+          "back": {
+            "label": "Back",
+            "bounds": [
+              50,
+              916,
+              670,
+              1024
+            ],
+            "pixel": [
+              360,
+              970
+            ]
+          }
+        },
+        "homeAfterSetup": true,
+        "captures": {
+          "open": {
+            "png": "run-01/native/en/open.png",
+            "xml": "run-01/native/en/open.xml",
+            "synchronization": "identical screen SHA-256 before and after fresh UIAutomator XML"
+          },
+          "dismissed": {
+            "png": "run-01/native/en/dismissed.png",
+            "xml": "run-01/native/en/dismissed.xml",
+            "synchronization": "identical screen SHA-256 before and after fresh UIAutomator XML"
+          },
+          "reopened": {
+            "png": "run-01/native/en/reopened.png",
+            "xml": "run-01/native/en/reopened.xml",
+            "synchronization": "identical screen SHA-256 before and after fresh UIAutomator XML"
+          },
+          "setup": {
+            "png": "run-01/native/en/setup.png",
+            "xml": "run-01/native/en/setup.xml",
+            "synchronization": "identical screen SHA-256 before and after fresh UIAutomator XML"
+          }
+        },
+        "editedName": "Probe76",
+        "focusAfterDismissal": {
+          "opener": "Your name: You",
+          "focusable": true,
+          "focused": false
+        },
+        "reopenedName": "1–10 letters or digits"
+      },
+      "ro": {
+        "status": "PASS",
+        "result": "run-01/native-ro-retry/ro/result.json",
+        "actions": {
+          "open": {
+            "label": "Clasamente",
+            "bounds": [
+              50,
+              680,
+              670,
+              788
+            ],
+            "pixel": [
+              360,
+              734
+            ]
+          },
+          "dismiss": {
+            "label": "ÎNCHIDE",
+            "bounds": [
+              479,
+              956,
+              657,
+              1064
+            ],
+            "pixel": [
+              568,
+              1010
+            ]
+          },
+          "reopen": {
+            "label": "Clasamente",
+            "bounds": [
+              50,
+              680,
+              670,
+              788
+            ],
+            "pixel": [
+              360,
+              734
+            ]
+          },
+          "closeAgain": {
+            "label": "ÎNCHIDE",
+            "bounds": [
+              479,
+              956,
+              657,
+              1064
+            ],
+            "pixel": [
+              568,
+              1010
+            ]
+          },
+          "newGame": {
+            "label": "Joc nou",
+            "bounds": [
+              50,
+              432,
+              670,
+              540
+            ],
+            "pixel": [
+              360,
+              486
+            ]
+          },
+          "back": {
+            "label": "Înapoi",
+            "bounds": [
+              50,
+              916,
+              670,
+              1024
+            ],
+            "pixel": [
+              360,
+              970
+            ]
+          }
+        },
+        "homeAfterSetup": true,
+        "captures": {
+          "open": {
+            "png": "run-01/native-ro-retry/ro/open.png",
+            "xml": "run-01/native-ro-retry/ro/open.xml",
+            "synchronization": "identical screen SHA-256 before and after fresh UIAutomator XML"
+          },
+          "dismissed": {
+            "png": "run-01/native-ro-retry/ro/dismissed.png",
+            "xml": "run-01/native-ro-retry/ro/dismissed.xml",
+            "synchronization": "identical screen SHA-256 before and after fresh UIAutomator XML"
+          },
+          "reopened": {
+            "png": "run-01/native-ro-retry/ro/reopened.png",
+            "xml": "run-01/native-ro-retry/ro/reopened.xml",
+            "synchronization": "identical screen SHA-256 before and after fresh UIAutomator XML"
+          },
+          "setup": {
+            "png": "run-01/native-ro-retry/ro/setup.png",
+            "xml": "run-01/native-ro-retry/ro/setup.xml",
+            "synchronization": "identical screen SHA-256 before and after fresh UIAutomator XML"
+          }
+        },
+        "rankingRows": {
+          "kind": "UIAutomator exposed row descriptions",
+          "count": 5
+        },
+        "focusAfterDismissal": {
+          "opener": "Clasamente",
+          "focusable": true,
+          "focused": false
+        }
+      }
+    },
+    "stockChrome": {
+      "en": {
+        "status": "PASS",
+        "result": "run-01/chrome/en/result.json",
+        "actions": {
+          "open": {
+            "x": 160.00066375732422,
+            "y": 106.60320854187012,
+            "label": "Your name: You",
+            "bounds": [
+              51.63056182861328,
+              87.75623321533203,
+              268.37076568603516,
+              125.4501838684082
+            ],
+            "input": "CDP touch gesture"
+          },
+          "dismiss": {
+            "x": 172.04415702819824,
+            "y": 130.20377254486084,
+            "label": "Cancel",
+            "bounds": [
+              158.33729553222656,
+              122.86489868164062,
+              185.75101852416992,
+              137.54264640808105
+            ],
+            "input": "CDP touch gesture"
+          },
+          "reopen": {
+            "x": 160.00066375732422,
+            "y": 106.60320854187012,
+            "label": "Your name: You",
+            "bounds": [
+              51.63056182861328,
+              87.75623321533203,
+              268.37076568603516,
+              125.4501838684082
+            ],
+            "input": "CDP touch gesture"
+          },
+          "closeAgain": {
+            "x": 172.04415702819824,
+            "y": 130.20377254486084,
+            "label": "Cancel",
+            "bounds": [
+              158.33729553222656,
+              122.86489868164062,
+              185.75101852416992,
+              137.54264640808105
+            ],
+            "input": "CDP touch gesture"
+          },
+          "newGame": {
+            "x": 160.00066375732422,
+            "y": 150.57947731018066,
+            "label": "New game",
+            "bounds": [
+              51.63056182861328,
+              131.7324981689453,
+              268.37076568603516,
+              169.42645645141602
+            ],
+            "input": "CDP touch gesture"
+          },
+          "back": {
+            "x": 160.00036239624023,
+            "y": 405.56852531433105,
+            "label": "Back",
+            "bounds": [
+              30.96645736694336,
+              383.1278381347656,
+              289.0342674255371,
+              428.0092124938965
+            ],
+            "input": "CDP touch gesture"
+          }
+        },
+        "homeAfterSetup": true,
+        "captures": {
+          "open": {
+            "png": "run-01/chrome/en/open.png",
+            "xml": "run-01/chrome/en/open.xml",
+            "synchronization": "identical screen SHA-256 and DOM before/after"
+          },
+          "dismissed": {
+            "png": "run-01/chrome/en/dismissed.png",
+            "xml": "run-01/chrome/en/dismissed.xml",
+            "synchronization": "identical screen SHA-256 and DOM before/after"
+          },
+          "reopened": {
+            "png": "run-01/chrome/en/reopened.png",
+            "xml": "run-01/chrome/en/reopened.xml",
+            "synchronization": "identical screen SHA-256 and DOM before/after"
+          },
+          "setup": {
+            "png": "run-01/chrome/en/setup.png",
+            "xml": "run-01/chrome/en/setup.xml",
+            "synchronization": "identical screen SHA-256 and DOM before/after"
+          }
+        },
+        "editedName": "Probe76",
+        "focusAfterDismissal": {
+          "tag": "BUTTON",
+          "text": "Your name: You",
+          "name": null,
+          "isHomeControl": true,
+          "returnedToOpener": true
+        },
+        "reopenedName": "You"
+      },
+      "ro": {
+        "status": "PASS",
+        "result": "run-01/chrome/ro/result.json",
+        "actions": {
+          "open": {
+            "x": 160.00066375732422,
+            "y": 232.24971199035645,
+            "label": "Clasamente",
+            "bounds": [
+              51.63056182861328,
+              213.40274047851562,
+              268.37076568603516,
+              251.09668350219727
+            ],
+            "input": "CDP touch gesture"
+          },
+          "dismiss": {
+            "x": 232.7402687072754,
+            "y": 414.6334533691406,
+            "label": "Închide",
+            "bounds": [
+              198.36744689941406,
+              398.9276428222656,
+              267.1130905151367,
+              430.3392639160156
+            ],
+            "input": "CDP touch gesture"
+          },
+          "reopen": {
+            "x": 160.00066375732422,
+            "y": 232.24971199035645,
+            "label": "Clasamente",
+            "bounds": [
+              51.63056182861328,
+              213.40274047851562,
+              268.37076568603516,
+              251.09668350219727
+            ],
+            "input": "CDP touch gesture"
+          },
+          "closeAgain": {
+            "x": 232.7402687072754,
+            "y": 414.6334533691406,
+            "label": "Închide",
+            "bounds": [
+              198.36744689941406,
+              398.9276428222656,
+              267.1130905151367,
+              430.3392639160156
+            ],
+            "input": "CDP touch gesture"
+          },
+          "newGame": {
+            "x": 160.00066375732422,
+            "y": 150.57947731018066,
+            "label": "Joc nou",
+            "bounds": [
+              51.63056182861328,
+              131.7324981689453,
+              268.37076568603516,
+              169.42645645141602
+            ],
+            "input": "CDP touch gesture"
+          },
+          "back": {
+            "x": 160.00036239624023,
+            "y": 405.56852531433105,
+            "label": "Înapoi",
+            "bounds": [
+              30.96645736694336,
+              383.1278381347656,
+              289.0342674255371,
+              428.0092124938965
+            ],
+            "input": "CDP touch gesture"
+          }
+        },
+        "homeAfterSetup": true,
+        "captures": {
+          "open": {
+            "png": "run-01/chrome/ro/open.png",
+            "xml": "run-01/chrome/ro/open.xml",
+            "synchronization": "identical screen SHA-256 and DOM before/after"
+          },
+          "dismissed": {
+            "png": "run-01/chrome/ro/dismissed.png",
+            "xml": "run-01/chrome/ro/dismissed.xml",
+            "synchronization": "identical screen SHA-256 and DOM before/after"
+          },
+          "reopened": {
+            "png": "run-01/chrome/ro/reopened.png",
+            "xml": "run-01/chrome/ro/reopened.xml",
+            "synchronization": "identical screen SHA-256 and DOM before/after"
+          },
+          "setup": {
+            "png": "run-01/chrome/ro/setup.png",
+            "xml": "run-01/chrome/ro/setup.xml",
+            "synchronization": "identical screen SHA-256 and DOM before/after"
+          }
+        },
+        "rankingRows": {
+          "kind": "DOM row inventory",
+          "count": 10
+        },
+        "focusAfterDismissal": {
+          "tag": "BUTTON",
+          "text": "Clasamente",
+          "name": null,
+          "isHomeControl": true,
+          "returnedToOpener": true
+        }
+      }
+    }
+  },
+  "files": [
+    {
+      "path": "run-01/AdbChrome.mjs",
+      "bytes": 9861,
+      "sha256": "c8759859e81c3cbbbcfaa2e01dbda9840a3f46429f674a19fa1ad286b710d4dd"
+    },
+    {
+      "path": "run-01/apk-signature.txt",
+      "bytes": 972,
+      "sha256": "03131ea329b33f2cb4202a31b8546d18bd8383a904f25daff72cea5040b55291"
+    },
+    {
+      "path": "run-01/browser-source.json",
+      "bytes": 1131,
+      "sha256": "08b5dc1091a13a64f2f04e698869f447312642c6c4685e731fde57c75f858927"
+    },
+    {
+      "path": "run-01/candidate-inputs.json",
+      "bytes": 833,
+      "sha256": "e036afd19a4e5167b808df84d4d9fee54a08b0f5cfb522d611c4cc78279f3fed"
+    },
+    {
+      "path": "run-01/chrome-prerequisite.json",
+      "bytes": 189,
+      "sha256": "601e152c5c1be065ba456b83b85510da6f2caaee5aae0e933072d422d5660a5f"
+    },
+    {
+      "path": "run-01/chrome/browser-launch.log",
+      "bytes": 74,
+      "sha256": "c42505614827e24878aa4e8b2b0199241ecbdf50f41e44bdc1f34408e19f7ba5"
+    },
+    {
+      "path": "run-01/chrome/chrome-observation.json",
+      "bytes": 44781,
+      "sha256": "2b7d9a88c21102c30c4231f4b34893aa72ec550f9e16ddc80e5fc9df36a6a037"
+    },
+    {
+      "path": "run-01/chrome/chrome-runtime.json",
+      "bytes": 431,
+      "sha256": "3421d20d25c669dd42505c350c4a585270bbb7e7dafdc2993bdfb08fefd2cb90"
+    },
+    {
+      "path": "run-01/chrome/en/dismissed.png",
+      "bytes": 230539,
+      "sha256": "ed3f40ec08b07f3a4311975902d57b95d6ce1beeed0914fb9eeba80da2d71abb"
+    },
+    {
+      "path": "run-01/chrome/en/dismissed.xml",
+      "bytes": 5319,
+      "sha256": "571803dbc69aa6b3ed9b685a10d4473a3288ddca919342c90e681df12742c65d"
+    },
+    {
+      "path": "run-01/chrome/en/open.png",
+      "bytes": 249974,
+      "sha256": "e27134ac3862ef9c24ea17f43334b1f4dc05ff71ea801f75326d188f3fc28356"
+    },
+    {
+      "path": "run-01/chrome/en/open.xml",
+      "bytes": 5328,
+      "sha256": "2cdefc467354f900756545c0ec9b588975b88a047369ca6840a738d540d3f992"
+    },
+    {
+      "path": "run-01/chrome/en/reopened.png",
+      "bytes": 247804,
+      "sha256": "b0f9a98130302ed16fbded00bb277ca8622f443da80764da8227aa4be20ca437"
+    },
+    {
+      "path": "run-01/chrome/en/reopened.xml",
+      "bytes": 5328,
+      "sha256": "262448ddbbd73408d5b7410d8963e8552c256d247aed5eb6153d282d70cfe640"
+    },
+    {
+      "path": "run-01/chrome/en/result.json",
+      "bytes": 6482,
+      "sha256": "aa704eefd386c522bca13c1a8050af56e514449bf25300d757eb727d691c48df"
+    },
+    {
+      "path": "run-01/chrome/en/setup.png",
+      "bytes": 174308,
+      "sha256": "2bf9cd7e916b34b228e50d4aad3f2574ad9af2cc80220b031f837f7fa6e5b94d"
+    },
+    {
+      "path": "run-01/chrome/en/setup.xml",
+      "bytes": 6163,
+      "sha256": "1c188901d312ad684a7b2e99d80f6c8bb2ba3d720f3e6501b6e2423c5c9f7723"
+    },
+    {
+      "path": "run-01/chrome/ro/dismissed.png",
+      "bytes": 222919,
+      "sha256": "646c5408c639792f8ea2295f05f37c0e2cc03d629f31efe767b27dfcf48b55a5"
+    },
+    {
+      "path": "run-01/chrome/ro/dismissed.xml",
+      "bytes": 6841,
+      "sha256": "7d8d2a17e132af385be6a8d247265057231b460a5ba86f53549fb3a0a432ef54"
+    },
+    {
+      "path": "run-01/chrome/ro/open.png",
+      "bytes": 229872,
+      "sha256": "ae21fdf9519f638067e6ecbb526d816adb29602fcbfca7c3f0923271d4c1d83a"
+    },
+    {
+      "path": "run-01/chrome/ro/open.xml",
+      "bytes": 6849,
+      "sha256": "a838588a246ecea32c8d8f3977dd43ea3fbd21bb470ec67a7fcc580d860bca11"
+    },
+    {
+      "path": "run-01/chrome/ro/reopened.png",
+      "bytes": 229872,
+      "sha256": "ae21fdf9519f638067e6ecbb526d816adb29602fcbfca7c3f0923271d4c1d83a"
+    },
+    {
+      "path": "run-01/chrome/ro/reopened.xml",
+      "bytes": 6849,
+      "sha256": "eb25e12e26135f84d67b9bd0e4514b9a0340a6a3c25cbfe80a5d337c9590da40"
+    },
+    {
+      "path": "run-01/chrome/ro/result.json",
+      "bytes": 9700,
+      "sha256": "22fd6fc637bf1930f813b09879850ef44b1c800d2149a9920c43116840d9a337"
+    },
+    {
+      "path": "run-01/chrome/ro/setup.png",
+      "bytes": 183072,
+      "sha256": "05de75bb2ef6f8da62c1a706fb0273231f197ec12be6e9286a7736fd92d1aa9a"
+    },
+    {
+      "path": "run-01/chrome/ro/setup.xml",
+      "bytes": 7742,
+      "sha256": "18f743a30650766f8521c2d9f60fa5042fad50430a111bc58d6c94edf33399b8"
+    },
+    {
+      "path": "run-01/ChromeDismissal.mjs",
+      "bytes": 14460,
+      "sha256": "9e718731557563299235c364967cb27bb9def5fdaa851bc4701cdf5341f5da97"
+    },
+    {
+      "path": "run-01/device-lease-released.json",
+      "bytes": 126,
+      "sha256": "6b48f9c30ce64a57cba14961785552c6d778b3b33c1b45d34946878b8226c794"
+    },
+    {
+      "path": "run-01/device-ready.json",
+      "bytes": 1677,
+      "sha256": "9636ff91676ab279b1b7ede4da28c09f08e229db59bc26096d590afbd2f3de82"
+    },
+    {
+      "path": "run-01/device/data-isolation-ready.json",
+      "bytes": 1744,
+      "sha256": "2fa428f3786223524dfff4b03eb80ec2af761660e3322fae7d141a817626fd38"
+    },
+    {
+      "path": "run-01/Finish-MenuAndroid.ps1",
+      "bytes": 3103,
+      "sha256": "b8bb5f068a42da85b594d1df821b9f0746db7cf83c1a296ab9f3d3da230787b3"
+    },
+    {
+      "path": "run-01/initial-device.json",
+      "bytes": 623,
+      "sha256": "a479068b3412aefc7bf252d1e43365ba96bc39e97899a15974713de2db8afe04"
+    },
+    {
+      "path": "run-01/MenuDevice.mjs",
+      "bytes": 5607,
+      "sha256": "afbb3eec3564ce97b6d19af070ccc409c584131fdcb8caa161a9d22a5ea4fe64"
+    },
+    {
+      "path": "run-01/native-ro-retry/native-observation.json",
+      "bytes": 7982,
+      "sha256": "9b5462eebbadc11831c6a1195a09ad49d80017b8c463955e12d803a4c7247c01"
+    },
+    {
+      "path": "run-01/native-ro-retry/ro/dismissed.png",
+      "bytes": 211021,
+      "sha256": "72f33277c17e3d49ff57fd409eb22e500b72589c9e16d17ea0df3bf321681590"
+    },
+    {
+      "path": "run-01/native-ro-retry/ro/dismissed.xml",
+      "bytes": 4412,
+      "sha256": "6cf6bfe33894057135c9b826f734cd1dd4bfc87c0d24e724464461f1f092a53b"
+    },
+    {
+      "path": "run-01/native-ro-retry/ro/open.png",
+      "bytes": 258005,
+      "sha256": "86027e55ec2a2391bdb919fa6b37ad8cc340909306137e9cdf797276bfa37126"
+    },
+    {
+      "path": "run-01/native-ro-retry/ro/open.xml",
+      "bytes": 10258,
+      "sha256": "86d444b1181db27b2ae946bd892ad6dd7c1a7df760c04f8e11b42e5001ed1bb7"
+    },
+    {
+      "path": "run-01/native-ro-retry/ro/reopened.png",
+      "bytes": 258005,
+      "sha256": "86027e55ec2a2391bdb919fa6b37ad8cc340909306137e9cdf797276bfa37126"
+    },
+    {
+      "path": "run-01/native-ro-retry/ro/reopened.xml",
+      "bytes": 10258,
+      "sha256": "86d444b1181db27b2ae946bd892ad6dd7c1a7df760c04f8e11b42e5001ed1bb7"
+    },
+    {
+      "path": "run-01/native-ro-retry/ro/result.json",
+      "bytes": 6684,
+      "sha256": "febc306af30bf05b22844d3ab24e51e1f09b7fcbbf9350ae916e4e9f494ddd84"
+    },
+    {
+      "path": "run-01/native-ro-retry/ro/setup.png",
+      "bytes": 171941,
+      "sha256": "76561c459b950f6b1eae8875d1b7ebef405b72bac19dc3099614f3ede01c4c68"
+    },
+    {
+      "path": "run-01/native-ro-retry/ro/setup.xml",
+      "bytes": 5781,
+      "sha256": "ff629452cefeb21385fefb62e703bbfdbee84dc435b663f7bac58efd50563d86"
+    },
+    {
+      "path": "run-01/native/en/dismissed.png",
+      "bytes": 224557,
+      "sha256": "848ad6d048abbf41205cf87348079630a092375aea6d671a5e6e76d50daae98b"
+    },
+    {
+      "path": "run-01/native/en/dismissed.xml",
+      "bytes": 4413,
+      "sha256": "3df041e1dcb8e53f3b65780ce6ad6ffd966b6b3ca90f3b4a25d39d668f9a19df"
+    },
+    {
+      "path": "run-01/native/en/open.png",
+      "bytes": 201004,
+      "sha256": "16ec95f51d4097fd8457c1122d93d18842664959fe176c05cd0f93781cefd28e"
+    },
+    {
+      "path": "run-01/native/en/open.xml",
+      "bytes": 2467,
+      "sha256": "126aadc6347316a853ac26c2725699790624693e274aaaa25d0e97abd8cc81fd"
+    },
+    {
+      "path": "run-01/native/en/reopened.png",
+      "bytes": 203643,
+      "sha256": "c9308267237c77cb13a01cea91fe149eb341f579a997b9cb003ee74803bf123c"
+    },
+    {
+      "path": "run-01/native/en/reopened.xml",
+      "bytes": 2485,
+      "sha256": "b097d9767b5d27c76d5cce684ac08935d6102e13763bcac094f94fe873f0dd20"
+    },
+    {
+      "path": "run-01/native/en/result.json",
+      "bytes": 4920,
+      "sha256": "d8049657614f0d98378ab03c2e5af11e9bf7858d6563939cb9de68c44e1d8c1c"
+    },
+    {
+      "path": "run-01/native/en/setup.png",
+      "bytes": 166667,
+      "sha256": "2c3d2c8762c06b590504e9d1ae438ef4820cdc4a50d688a25e497900a98a8606"
+    },
+    {
+      "path": "run-01/native/en/setup.xml",
+      "bytes": 5739,
+      "sha256": "786551dec2e5e01894dc3d2d234d5a7a9ac7c6284bb14b5a3e894336fdd7f187"
+    },
+    {
+      "path": "run-01/native/native-observation.json",
+      "bytes": 6191,
+      "sha256": "4d6930908018559676bf1afd6ec259fad2518ea1f9671822a7a37f8fe2db967c"
+    },
+    {
+      "path": "run-01/native/ro/last.png",
+      "bytes": 240060,
+      "sha256": "50d51c492257b6ab41bd13f1b93bd6a46f63108384cfce7863dfc851a3df47ee"
+    },
+    {
+      "path": "run-01/native/ro/last.xml",
+      "bytes": 1441,
+      "sha256": "4f9d2d4779399d54e91b057b6d1fbe45f6b51474c8b6b7389ca4940b5527f917"
+    },
+    {
+      "path": "run-01/native/ro/result.json",
+      "bytes": 156,
+      "sha256": "d07e25a5fe222fbd22f61341b9734be703e8e65147435189879ade38a7b1d24d"
+    },
+    {
+      "path": "run-01/NativeDismissal.mjs",
+      "bytes": 10691,
+      "sha256": "1c372577504795be4f2d0c96afbe5cc9d70b15f405f8f29d75c918d4bde5b529"
+    },
+    {
+      "path": "run-01/Prepare-MenuAndroid.ps1",
+      "bytes": 6376,
+      "sha256": "92ec7d8481236dc7b5f5ea288b8fd9661da94d9d46fef713f2478a746591aaa3"
+    },
+    {
+      "path": "run-01/prepared-manifest.json",
+      "bytes": 39354,
+      "sha256": "cfc17ce0448ca546b6805f47e2f447bb87e3f5a32b7875b4b4652074e24785e2"
+    },
+    {
+      "path": "run-01/restored-device.json",
+      "bytes": 612,
+      "sha256": "bcb31d55d2846c57bf6426244dc4afa890c0e95491361e370981250c83aa43ab"
+    }
+  ]
+}

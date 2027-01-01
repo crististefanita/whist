@@ -68,6 +68,7 @@ Extend the [retained history samples](../game/ATF_ScoreHistory.md#verification-o
 
 - The signed 0.38.0 APK and Chrome confirmed the three-seat handoff in EN and RO on the same compact Android at default text size. [Paired Android evidence](../../artifacts/qualification/web-compact-android/README.md#compact-three-seat-0380)
 - The desktop reference checks Cancel in the EN name editor and Close in RO Rankings. Both return to a working home menu with focus restored. [Desktop dismissal reference](../../artifacts/qualification/web-reader-paging/README.md#desktop-dismissal)
+- The signed 0.38.0 APK and Chrome closed the EN name editor and RO Rankings by touch, then reopened both from the working home menu. [Paired Android dismissal evidence](../../artifacts/qualification/web-reader-paging/README.md#android-dismissal-0380)
 - The normal desktop reference follows the turned trump, the full-deck hand without trump and the next turned card. [Desktop trump handoff](../../artifacts/qualification/whist-web-acceptance/README.md#desktop-trump-handoff)
 - The normal desktop audit leaves contrast open for the active Achievements paging outline, the settled score summary and the column headings. [Measurements in EN and RO](../../artifacts/qualification/whist-web-acceptance/README.md#desktop-normal-contrast)
 - The candidate APK keeps the header, hand details and trump visible before and after the played card at five and six seats in EN and RO. [Paired header qualification](../../artifacts/qualification/web-compact-android/README.md#compact-header-fix)
@@ -79,7 +80,7 @@ Extend the [retained history samples](../game/ATF_ScoreHistory.md#verification-o
 | Surface | Open check |
 |---|---|
 | Layout and text | Compare visible bounds, scroll ranges, heading and frame reserves, option typography and score values on the normal and compact profiles at the default text size. Keep a desktop reference for those surfaces. [Retained desktop score evidence](../../artifacts/qualification/whist-web-acceptance/README.md#desktop-enlarged-score-roles) |
-| Paging and paint | Verify compact dismissal of player name (EN) and rankings (RO), outlines and contrast. In the remaining handoffs, compare headers, trump, seat rows, painted labels, scroll position and deposited faces. |
+| Paging and paint | Check outlines and contrast. In the remaining handoffs, compare headers, trump, seat rows, painted labels, scroll position and deposited faces. |
 | Paired evidence | In Extent, bind the original captures to the viewport, density, APK, Chrome and test artifact identities. A missing comparison or a widget error keeps acceptance open. |
 
 [Parent index](README.md).

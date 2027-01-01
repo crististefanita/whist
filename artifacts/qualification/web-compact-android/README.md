@@ -53,9 +53,9 @@ flowchart LR
 
 | Widget | EN / RO |
 |---|---|
-| Player name | Open / Qualified |
+| Player name | Qualified / Qualified ([EN APK and Chrome](../web-reader-paging/README.md#android-dismissal-0380)) |
 | Game rules | Qualified / Qualified |
-| Rankings | Qualified / Open |
+| Rankings | Qualified / Qualified ([RO APK and Chrome](../web-reader-paging/README.md#android-dismissal-0380)) |
 | Achievements | Qualified / Qualified |
 | Setup | Qualified / Qualified |
 | Rules and schedule | Qualified / Qualified |
