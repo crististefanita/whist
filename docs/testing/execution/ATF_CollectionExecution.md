@@ -50,7 +50,7 @@ Runnerul colecțiilor deține pregătirea izolată a surselor, admiterea depende
 <details>
 <summary><strong>Comparații Extent focalizate și calificări anterioare</strong></summary>
 
-- [Comparația publicată pentru conversia PNG](../../../artifacts/0.37.0/reports/diagnostics/reporting-shift-left.json) a trecut 28/28 înainte și 27/27 după mutarea conversiei la unitar. Componenta de reluare păstrează PNG-ul exact sub titlul punctului de control.
+- Componenta de reluare păstrează PNG-ul exact sub titlul punctului de control. [Calificarea conversiei](../../../artifacts/qualification/README.md#reporting-png-conversion)
 - [Comparația anterioară a inventarului nativ](../../../artifacts/qualification/reporting-native-results-unit-shift.json) a trecut 29/29 pentru referința publicată 0.36.1 și 28/28 după mutarea unui caz. Suita unitară principală a trecut 190/190. Ambele originale Extent s-au restaurat offline octet cu octet.
 
 | Rezultat Extent | Înainte (B) | După (B) | Diferență (B) |
