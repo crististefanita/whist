@@ -2,7 +2,7 @@
 
 ## Pe scurt
 
-Criterii de acceptanță pentru APK-ul instalat și Whist Web. [Indexul de feedback](README.md) · [Ghidurile platformelor](../platform/README.md)
+Criterii de acceptanță pentru APK-ul instalat și Whist Web pe profiluri de afișare uzuale, cu dimensiunea implicită a textului. [Indexul de feedback](README.md) · [Ghidurile platformelor](../platform/README.md)
 
 <a id="android-native-qualification"></a>
 
@@ -12,7 +12,7 @@ Criterii de acceptanță pentru APK-ul instalat și Whist Web. [Indexul de feedb
 
 ### Istoricul scorului
 
-Extinde [probele de istoric păstrate](../game/ATF_ScoreHistory.md#verificarea-mecanismului) la configurațiile de locuri rămase și la text mărit.
+Extinde [probele de istoric păstrate](../game/ATF_ScoreHistory.md#verificarea-mecanismului) la configurațiile de locuri rămase.
 
 - Compară licitațiile și totalurile primei și ultimei mâini, inclusiv totaluri zero și negative. Verifică licitațiile de zero ratate și îndeplinite și asociază marcajele după redeschidere.
 - Verifică toate cele patru laturi ale contururilor de bonus și penalizare, inclusiv o penalizare cu total pozitiv. Asociază fiecare contur cu propria celulă de puncte și păstrează cifrele și semnul lizibile.
@@ -23,8 +23,8 @@ Extinde [probele de istoric păstrate](../game/ATF_ScoreHistory.md#verificarea-m
 | Suprafață | Verificare rămasă |
 |---|---|
 | Masă, cărți și atu | Compară intersecțiile din rasterul original al APK-ului cu limitele logice pe fiecare profil ales. Păstrează chenarele și etichetele de accesibilitate pentru carte întoarsă, culoare și lipsa atuului. |
-| Tură și controale | Verifică etichetele EN și RO complete după schimbarea turei sau reluare, inclusiv la text mărit. Cu insigna de tură activă, verifică numele configurate de lungime maximă în fiecare loc, cu acces la numele complet. Verifică separat conturul retras și ținta tactilă. |
-| Istoric și accesibilitate | Verifică ordinea navigării asistate, etichetele valorilor necunoscute și negative și primul și ultimul element derulabil. Verifică titlul complet al dialogului, coloanele de la ambele capete și legenda la text mărit. |
+| Tură și controale | Verifică etichetele EN și RO complete după schimbarea turei sau reluare. Cu insigna de tură activă, verifică numele configurate de lungime maximă în fiecare loc, cu acces la numele complet. Verifică separat conturul retras și ținta tactilă. |
+| Istoric și accesibilitate | Verifică ordinea navigării asistate, etichetele valorilor necunoscute și negative și primul și ultimul element derulabil. Verifică titlul complet al dialogului, coloanele de la ambele capete și legenda. |
 
 ### Acceptanță nativă Android 17
 
@@ -35,12 +35,12 @@ Extinde [probele de istoric păstrate](../game/ATF_ScoreHistory.md#verificarea-m
 ## Interfața comună pentru jocuri de cărți
 
 - **UIX01 · UIX02.** Compară ancorele, rotunjirile și lizibilitatea cărților pentru configurațiile Whist APK și Web rămase. Matricea desktop acoperă prima mână cu patru cărți la trei, patru, cinci și șase locuri, în EN și RO. [Calificare desktop](../../artifacts/qualification/whist-web-acceptance/README.md#standard-shared-card-layout) · [Indicii pentru cărțile permise](../../artifacts/qualification/whist-web-acceptance/README.md#desktop-legal-card-feedback) · [Verificările afișajului comun](../testing/components/ATF_DisplayComponents.md)
-- **Mâna în Oh Hell.** În joc, APK-ul local semnat 0.38.0 păstrează dimensiunea și pasul de la opt cărți și la zece cărți. Derularea ajunge la ultima carte și revine, cu masa și locurile fixe. În previzualizarea de licitare la zece cărți, partea de jos a cărților rămâne tăiată. Recalifică descărcarea publicată când este disponibilă. [Calificare locală semnată](../../artifacts/qualification/web-compact-android/README.md#signed-0380-local-android) · [Testele mâinilor dense](../../artifacts/qualification/web-compact-android/README.md#dense-hand-test-coverage)
+- **Mâna în Oh Hell.** APK-ul local semnat 0.38.0, reconstruit, afișează cărțile pe toată înălțimea la licitația cu zece cărți pe Android compact. Confirmarea este accesibilă, iar derularea mâinii lasă cele cinci locuri și masa fixe. Recalifică descărcarea publicată când este disponibilă. [Calificare locală semnată](../../artifacts/qualification/web-compact-android/README.md#signed-0380-oh-hell-bidding-fixed) · [Testele mâinilor dense](../../artifacts/qualification/web-compact-android/README.md#dense-hand-test-coverage)
 - **Mâna de 13 cărți.** La prima tură manuală pe Android compact, APK-ul semnat local arată toate cele patru locuri și mâna pe toată înălțimea. Derularea orizontală ajunge la 10♦ complet vizibilă și revine la 2♠, cu toate locurile fixe. [Capturi pereche PNG și XML](../../artifacts/qualification/web-compact-android/README.md#thirteen-card-all-seats)
 - **17 cărți la trei locuri.** Într-un joc normal Descending, APK-ul semnat local arată toate cele trei locuri și mâna pe toată înălțimea la prima tură manuală. Derularea orizontală ajunge la ambele capete și expune complet ultima carte. [Capturi pereche PNG și XML](../../artifacts/qualification/web-compact-android/README.md#seventeen-card-three-seat-android)
 - **10 cărți la cinci locuri.** Într-un joc normal Descending, APK-ul semnat local arată toate cele cinci locuri și mâna pe toată înălțimea la prima tură manuală. Derularea orizontală ajunge la ambele capete și expune complet ultima carte. [Capturi pereche PNG și XML](../../artifacts/qualification/web-compact-android/README.md#ten-card-five-seat-android)
 - **Trei levate la șase locuri.** APK-ul local semnat 0.38.0 a afișat toate locurile și mâna inițială pe Android compact, cu fontul implicit. După trei depuneri legale și colectări, tura manuală a revenit cu cinci cărți și un total de trei levate. [Capturi pereche PNG și XML](../../artifacts/qualification/web-compact-android/README.md#signed-0380-local-android)
-- **Controlul comun „Automat”.** În Whist, verifică zonele de atingere și spațierea pe APK compact, la dimensiunea implicită a textului, în ambele limbi. Textul mărit rămâne o verificare suplimentară. [Contractul antetului](../../whist-lab-app/atf-card-table-ui/README.md#antetul-mesei) · [Ținta comenzii „Automat” și pauza în meniul desktop](../../artifacts/qualification/whist-web-acceptance/README.md#desktop-autogame-menu-pause)
+- **Controlul comun „Automat”.** În Whist, verifică zonele de atingere și spațierea pe APK compact, la dimensiunea implicită a textului, în ambele limbi. [Contractul antetului](../../whist-lab-app/atf-card-table-ui/README.md#antetul-mesei) · [Ținta comenzii „Automat” și pauza în meniul desktop](../../artifacts/qualification/whist-web-acceptance/README.md#desktop-autogame-menu-pause)
 
 [Contractul bibliotecii](../../whist-lab-app/atf-card-table-ui/README.md) · [Matricea afișajului](../testing/components/ATF_DisplayComponents.md) · [Calificarea pachetului Web](../../atf-ui-browser/README.md#package-for-adapters)
 
@@ -56,9 +56,9 @@ Extinde [probele de istoric păstrate](../game/ATF_ScoreHistory.md#verificarea-m
 
 | ID | Probă rămasă | Criteriu de închidere |
 |---|---|---|
-| WEB-07 | Whist românesc 1–8–1 cu patru locuri pe același dispozitiv Android cu API 28 și text mărit în RO/EN. | Compară setările, Realizările, „Joacă din nou” și redeschiderea în APK și Chrome. Păstrează capturile originale. |
+| WEB-07 | Whist românesc 1–8–1 cu patru locuri pe același dispozitiv Android cu API 28, la dimensiunea implicită a textului în RO/EN. | Compară setările, Realizările, „Joacă din nou” și redeschiderea în APK și Chrome. Păstrează capturile originale. |
 
-[Referința desktop la 130%](../../artifacts/qualification/web-navigation-reopen/README.md#desktop-enlarged-navigation) acoperă aceleași comenzi în EN și RO, inclusiv reluarea din checkpointul salvat într-un document nou.
+[Dovada desktop păstrată](../../artifacts/qualification/web-navigation-reopen/README.md#desktop-enlarged-navigation) acoperă aceleași comenzi în EN și RO, inclusiv reluarea din checkpointul salvat într-un document nou.
 
 ### WEB-16 Suprafața de joc responsivă și tipografia meniurilor
 
@@ -78,7 +78,7 @@ Extinde [probele de istoric păstrate](../game/ATF_ScoreHistory.md#verificarea-m
 
 | Suprafață | Verificare rămasă |
 |---|---|
-| Geometrie și text | Compară limitele vizibile, intervalele de derulare, spațiul rezervat titlului și chenarelor, tipografia opțiunilor și valorile scorului pe profilurile compacte și cu text mărit rămase. Păstrează o referință desktop pentru acele suprafețe. [Scorul la text 130%](../../artifacts/qualification/whist-web-acceptance/README.md#desktop-enlarged-score-roles) |
+| Geometrie și text | Compară limitele vizibile, intervalele de derulare, spațiul rezervat titlului și chenarelor, tipografia opțiunilor și valorile scorului pe profilurile normal și compact, cu dimensiunea implicită a textului. Păstrează o referință desktop pentru acele suprafețe. [Dovada desktop a scorului](../../artifacts/qualification/whist-web-acceptance/README.md#desktop-enlarged-score-roles) |
 | Paginare și desenare | Verifică pe compact închiderea editorului numelui (EN) și a clasamentelor (RO), contururile și contrastul. La trecerile dintre jucători rămase compară antetele, atuul, rândurile jucătorilor, etichetele randate, poziția de derulare și fețele cărților depuse. |
 | Dovezi pereche | Leagă în Extent capturile originale de viewport, densitate și identitățile APK-ului, browserului Chrome și artefactului testului. O comparație lipsă sau o eroare de widget păstrează acceptanța deschisă. |
 

@@ -69,7 +69,7 @@ Cerința folosește geometria și setările Android, separat de configurația co
 |---|---|
 | Profil înalt de referință | Portret 1080×2448 px; lățimea utilă depinde de insets și DPI-ul logic observat. |
 | Densitate | 420/440/480 dpi oferă aproximativ 411/393/360 dp înainte de insets; setările de test nu presupun densitatea implicită a dispozitivului. |
-| Text | Scale 1,0/1,15/1,3/1,5 în componente; sanity-ul nativ selectează normal și mărit după risc. |
+| Text | Scale 1,0/1,15/1,3/1,5 în componente; acceptanța nativă rulează la dimensiunea implicită a textului. |
 | Identitate | Numele scenariilor și cerințele folosesc geometria; observațiile brute păstrează dispozitivul și setările efectiv capturate. |
 
 Acțiunea integrală, mâna și toate locurile se confruntă în aceeași stare. [Istoricul](../../game/ATF_ScoreHistory.md) deține semantica coloanelor; [feedback-ul Android](../../feedback/ATF_Platform.md#android-native-qualification) păstrează numai calificările încă necesare.

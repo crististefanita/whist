@@ -300,3 +300,18 @@ Candidatul semnat (cod 95, SHA-256 `6589b42cc0fd…`) a rulat prin fluxul normal
 [Recipisa candidatului și indexul originalelor PNG/XML](../local-0380-qualification.json)
 
 RAG a admis 386 de invocări din Bidding, Display și Card Table Core pe intrările exacte ale candidatului. Verdictul complet rămâne BLOCKED. Descărcarea Oh Hell publicată și comparația nativă APK–Chrome au propriile criterii de acceptanță.
+
+<a id="signed-0380-oh-hell-bidding-fixed"></a>
+
+### Mâna completă la licitația cu zece cărți pe APK-ul reconstruit
+
+APK-ul local reconstruit 0.38.0 (cod 95, SHA-256 542e905f529a…) a rulat pe același Android API 28 la 720 × 1280 și 440 dpi, cu fontul implicit.
+
+| Moment | Observație |
+|---|---|
+| Licitație la cinci locuri | Fereastra mâinii a crescut de la 283 la 319 px. Fețele cărților sunt vizibile pe toată înălțimea, toate cele cinci locuri sunt afișate, iar confirmarea este accesibilă. |
+| Joc | Fereastra mâinii a avut 319 px. Lățimea de 173 px și pasul de 69 px au rămas ca la opt cărți. Derularea a urmat traseul 7♠ → K♦ → 7♠, cu masa și locurile fixe. |
+
+[Recipisa candidatului și indexul originalelor PNG/XML](../oh-hell-0380-bidding-fixed.json)
+
+RAG a admis 386 de invocări de componentă pentru sursa reconstruită. Verdictul complet rămâne BLOCKED.
