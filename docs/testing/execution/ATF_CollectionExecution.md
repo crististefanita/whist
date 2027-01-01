@@ -76,7 +76,7 @@ Runnerul colecțiilor deține pregătirea izolată a surselor, admiterea depende
 | Șablon compact | 22 617 | 21 291 |
 | Stocare compactă | 2 542 447 | 2 539 274 |
 
-- Testele unitare verifică [bugetul capturilor și atribuirea lor la pas](../../../atf-ui-browser/src/test/java/ro/cardtable/testing/browser/reporting/BrowserFlowBudgetUnitTest.java), precum și [coerența verdictului](../../../atf-ui-browser/src/test/java/ro/cardtable/testing/browser/reporting/BrowserEvidenceShapeUnitTest.java). [Componenta Reporting](../../../atf-tests/src/test/java/atf/tests/reporting/browser/BrowserExtentPublicationComponentTest.java) publică două scenarii în același raport. Fiecare își păstrează PNG-urile originale, ordinea acțiunilor și aserțiunile. Probe separate pe fișiere verifică refuzul înainte de scrierea HTML.
+- Testele unitare verifică [bugetul capturilor și atribuirea lor la pas](../../../atf-ui-browser/src/test/java/ro/cardtable/testing/browser/reporting/BrowserFlowBudgetUnitTest.java), precum și [coerența verdictului](../../../atf-ui-browser/src/test/java/ro/cardtable/testing/browser/reporting/BrowserEvidenceShapeUnitTest.java). [Componenta Reporting](../../../atf-tests/src/test/java/atf/tests/reporting/browser/BrowserExtentPublicationComponentTest.java) publică două scenarii în același raport. Fiecare își păstrează PNG-urile originale, ordinea acțiunilor și aserțiunile. La publicare, proba cu o captură externă verifică absența unui raport HTML parțial.
 - [Comparația atribuirii dovezilor pe scenarii Web](../../../artifacts/qualification/reporting-browser-evidence-owner-shift.json) a trecut 30/30 înainte și 29/29 după. Cazul de memorie a fost reluat pe aceleași intrări, iar dovada timeoutului a fost păstrată. Reluarea controlată a păstrat capturile comune și a folosit captura raportului cu ambele scenarii. Ambele rapoarte HTML au fost restaurate offline octet cu octet.
 
 | Rezultat Extent | Înainte (B) | După (B) |
@@ -103,7 +103,7 @@ Runnerul colecțiilor deține pregătirea izolată a surselor, admiterea depende
 | Șablon compact | 22 866 | 22 312 |
 | Stocare compactă | 2 551 536 | 2 546 740 |
 
-- [Testele unitare pentru dovezile Web](../../../atf-ui-browser/src/test/java/ro/cardtable/testing/browser/reporting/BrowserEvidenceShapeUnitTest.java) resping inventarele de imagini incorecte. [Componenta Reporting](../../../atf-tests/src/test/java/atf/tests/reporting/browser/BrowserExtentPublicationComponentTest.java) verifică pe fișiere reale refuzul PNG-urilor lipsă, din afara directorului de dovezi ori invalide înainte de scrierea HTML.
+- [Testele unitare de admitere a capturilor](../../../atf-ui-browser/src/test/java/ro/cardtable/testing/browser/reporting/BrowserEvidenceShapeUnitTest.java) păstrează titlul și octeții PNG originali și refuză capturile lipsă, externe sau invalide. [Componenta de publicare Web](../../../atf-tests/src/test/java/atf/tests/reporting/browser/BrowserExtentPublicationComponentTest.java) verifică ordinea capturilor în Extent și confirmă că o captură externă nu lasă un raport HTML parțial.
 - [Comparația verificării preliminare a capturilor Web](../../../artifacts/qualification/reporting-browser-capture-preflight-shift.json) a trecut 35/35 înainte și 34/34 după. Reluarea controlată a păstrat capturile nemodificate și a folosit o singură verificare preliminară în locul celor două invocări de refuz. Verificarea offline a restaurat ambele rapoarte HTML octet cu octet.
 
 | Rezultat Extent | Înainte (B) | După (B) |
@@ -192,6 +192,15 @@ Runnerul colecțiilor deține pregătirea izolată a surselor, admiterea depende
 [Calificarea depășirii bugetului FULL](../../../artifacts/qualification/reporting-full-overflow-unit-shift.json) a trecut 50/50 pe referință și 49/49 după mutare. Testele unitare verifică limita exactă a valorii obligatorii după umplerea bugetului opțional. Componenta păstrează HTML-ul incomplet și comparația eșuată originală.
 
 </details>
+
+#### Admiterea capturilor Web
+
+[Comparația admiterii capturilor](../../../artifacts/qualification/reporting-browser-capture-admission-shift.json) consemnează 26/26 probe de componentă în referința publicată și 25/25 după mutarea regulilor de captură în teste unitare. Ambele rapoarte HTML Extent au fost restaurate offline octet cu octet.
+
+| Colecția de raportare | Înainte (B) | După (B) |
+|---|---:|---:|
+| HTML Extent | 3 119 665 | 3 104 842 |
+| Stocare compactă pentru această colecție | 2 535 237 | 2 535 648 |
 
 ### Selecția după dependențe executabile
 
