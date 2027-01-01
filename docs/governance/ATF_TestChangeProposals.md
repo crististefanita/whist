@@ -5652,7 +5652,7 @@ testChanges:
     base: 8190cbcd5fc246dea6d08b5c6b0b60e9121858c5
     expires: 2027-01-31
     reason: Verify all compact bid choices in the fixed grid and keep the hand as the horizontal scrolling area.
-    proof: 'gradlew.bat --offline --no-daemon :app:testDebugUnitTest -Pwhist.displayComponents=true --tests ro.whistlab.app.table.GameTablePhaseGeometryComponentTest'
+    proof: 'gradlew.bat --offline --no-daemon :app:testDebugDisplayComponents --tests ro.whistlab.app.table.GameTablePhaseGeometryComponentTest'
     paths:
       - atf-test-android/src/test/java/atf/android/e2e/gameplay/presentation/FixedBidGridObservation.java
       - atf-test-android/src/test/java/atf/android/e2e/gameplay/presentation/SixPlayerBiddingCheck.java
@@ -5665,7 +5665,7 @@ testChanges:
     base: 3f3605e1fff879b3ed89533027d3041c0a37d113
     expires: 2027-01-31
     reason: Verify all compact bid choices in the fixed grid and keep the hand as the horizontal scrolling area.
-    proof: 'gradlew.bat --offline --no-daemon :app:testDebugUnitTest -Pwhist.displayComponents=true --tests ro.whistlab.app.table.GameTablePhaseGeometryComponentTest'
+    proof: 'gradlew.bat --offline --no-daemon :app:testDebugDisplayComponents --tests ro.whistlab.app.table.GameTablePhaseGeometryComponentTest'
     paths:
       - atf-test-android/src/test/java/atf/android/e2e/gameplay/presentation/FixedBidGridObservation.java
       - atf-test-android/src/test/java/atf/android/e2e/gameplay/presentation/SixPlayerBiddingCheck.java

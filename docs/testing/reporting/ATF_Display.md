@@ -123,7 +123,7 @@ flowchart LR
 | Turn label | Reserve the greater measured height of the bidding or play label at every seat. Wrap at the true seat width without ellipsis. Keep the actor visible in AutoGame until collection or the score screen. |
 | Card faces | Use a shared ratio of approximately 5:7. The hand uses 63×88 dp. The table uses 46×64 or 50×70 dp according to window height. Additional cards change overlap; narrow hands preserve horizontal access. Reserve the full face and lift in both phases. |
 | Dense and maximum hands | Three seats can require room for 17 cards. The separate compact fixture checks 13 complete faces and a 9-bid grid; a second fixture shows a full four-card trick with 12 cards still in hand. |
-| Bidding | Keep the grid clear of the full seat regions. Check the contours after selection and distinguish repeated labels by semantics. Retain at least 48 dp for touch targets. |
+| Bidding | Keep the grid clear of the seats and preserve distinct labels, selection outlines and touch targets. The standard choice target is 48 dp. On compact Android, fit all legal choices in a fixed grid with smaller targets and keep horizontal scrolling in the hand. |
 | Layout budget | Allow 25% extra height for the active seat header, rounded up. Reserve the requested 28 dp above the hand and preferred table spacing only to the extent allowed by surplus height. Compact mode takes font scale into account before dropping decorative content. |
 
 ### Header and score displays
