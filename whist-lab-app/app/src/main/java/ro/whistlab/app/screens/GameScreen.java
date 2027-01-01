@@ -60,6 +60,7 @@ public final class GameScreen {
     private ScrollView tableViewport;
     private int viewportHand;
     private boolean initialHandRevealed;
+    private boolean compactBidHandPositioned;
     private boolean compactPlayHandPositioned;
     private CollectionBinding collectionBinding;
     private ro.whistlab.app.observation.WhistSurfaceObservation observation;
@@ -85,6 +86,8 @@ public final class GameScreen {
         View observationRoot() { return compact ? root : content; }
     }
 
+    enum CompactHandReveal { SEAT_REGIONS, VISIBLE_SEATS, FULL_HAND }
+
     public void bidding(WhistUiText copy, GameSession.Snapshot state, List<Integer> choices, int selectedBid,
             boolean autoGame, java.util.function.IntConsumer selected, Runnable submitted, MenuActions actions) {
         cancelCollection();
@@ -93,7 +96,7 @@ public final class GameScreen {
         var turn = WhistTableContent.turn(state, false, autoGame);
         GameTablePanel table = GameTablePanel.bidding(activity, state, choices, selectedBid, selected, submitted,
                 turn, copy, page.frame());
-        mountTable(page, table, false);
+        mountTable(page, table, GamePhase.BIDDING, turn.manual());
         observe(page.observationRoot(), state);
     }
 
@@ -111,17 +114,19 @@ public final class GameScreen {
         GameTablePanel table = GameTablePanel.playing(activity, state,
                 humanTurn ? legal : Collections.emptyList(),
                 selected, instruction, completedTrick, turn, pauseActive, copy, page.frame());
-        mountTable(page, table, humanTurn);
+        mountTable(page, table, GamePhase.PLAYING, humanTurn);
         if (pauseActive && startCollection != null) attachAtFirstDraw(page, table, startCollection, resized);
         observe(page.observationRoot(), state);
     }
 
-    private void mountTable(TablePage page, GameTablePanel table, boolean manualPlay) {
+    private void mountTable(TablePage page, GameTablePanel table, GamePhase phase, boolean manualTurn) {
         currentTable = table;
         page.content().addView(table, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        boolean manualPlay = manualTurn && phase == GamePhase.PLAYING;
+        boolean firstCompactBid = page.compact() && manualTurn && phase == GamePhase.BIDDING && !compactBidHandPositioned;
         boolean firstCompactPlay = page.compact() && manualPlay && !compactPlayHandPositioned;
-        if (firstCompactPlay || (!initialHandRevealed && (page.compact() || manualPlay))) {
-            revealInitialHand(page, table, firstCompactPlay);
+        if (firstCompactBid || firstCompactPlay || (!initialHandRevealed && (page.compact() || manualPlay))) {
+            revealInitialHand(page, table, firstCompactBid, firstCompactPlay);
         }
     }
 
@@ -136,6 +141,7 @@ public final class GameScreen {
         int scrollY = attached ? retainedScrollY(viewportHand, handNumber, tableViewport.getScrollY(), true) : 0;
         if (!attached || viewportHand != handNumber) {
             initialHandRevealed = false;
+            compactBidHandPositioned = false;
             compactPlayHandPositioned = false;
         }
         boolean compact = new TableViewportPolicy(WindowContent.heightDp(activity),
@@ -171,26 +177,29 @@ public final class GameScreen {
         return viewportAttached && previousHand == currentHand ? offset : 0;
     }
 
-    private void revealInitialHand(TablePage page, GameTablePanel table, boolean firstCompactPlay) {
+    private void revealInitialHand(TablePage page, GameTablePanel table, boolean firstCompactBid,
+            boolean firstCompactPlay) {
         ScrollView viewport = page.viewport();
         var observer = viewport.getViewTreeObserver();
         observer.addOnPreDrawListener(new ViewTreeObserver.OnPreDrawListener() {
             @Override public boolean onPreDraw() {
                 if (tableViewport == viewport && currentTable == table) {
-                    boolean revealBesideSeats = firstCompactPlay && table.usesCompactSixSeatLayout();
-                    boolean prioritizeHand = firstCompactPlay && !revealBesideSeats
-                            && table.privateHandCanScrollHorizontally();
-                    if (!initialHandRevealed || prioritizeHand || revealBesideSeats) {
+                    boolean handOverflows = (firstCompactBid || firstCompactPlay) && table.privateHandCanScrollHorizontally();
+                    CompactHandReveal reveal = compactHandReveal(firstCompactBid, firstCompactPlay, handOverflows,
+                            table.usesCompactSixSeatLayout());
+                    if (!initialHandRevealed || reveal != CompactHandReveal.SEAT_REGIONS) {
                         int visibleHeight = viewport.getHeight() - viewport.getPaddingTop() - viewport.getPaddingBottom();
                         int handBottom = table.getTop() + table.privateHandBottom();
                         int scrollY = viewport.getScrollY();
                         int offset = page.compact()
                                 ? initialCompactHandOffset(scrollY, visibleHeight, handBottom,
-                                        table.getTop() + table.firstSeatTop(revealBesideSeats), prioritizeHand)
+                                        table.getTop() + table.firstSeatTop(false),
+                                        table.getTop() + table.firstSeatTop(true), reveal)
                                 : initialManualHandOffset(scrollY, visibleHeight, handBottom);
                         viewport.scrollTo(0, offset);
                         initialHandRevealed = true;
                     }
+                    if (firstCompactBid) compactBidHandPositioned = true;
                     if (firstCompactPlay) compactPlayHandPositioned = true;
                 }
                 (observer.isAlive() ? observer : viewport.getViewTreeObserver()).removeOnPreDrawListener(this);
@@ -203,10 +212,22 @@ public final class GameScreen {
         return Math.max(offset, handBottom - visibleHeight);
     }
 
+    static CompactHandReveal compactHandReveal(boolean firstCompactBid, boolean firstCompactPlay,
+            boolean handOverflows, boolean compactSixSeatLayout) {
+        if ((firstCompactBid && handOverflows) || (firstCompactPlay && compactSixSeatLayout)) {
+            return CompactHandReveal.VISIBLE_SEATS;
+        }
+        return firstCompactPlay && handOverflows ? CompactHandReveal.FULL_HAND : CompactHandReveal.SEAT_REGIONS;
+    }
+
     static int initialCompactHandOffset(int offset, int visibleHeight, int handBottom, int firstSeat,
-            boolean prioritizeHand) {
+            int firstVisibleSeat, CompactHandReveal reveal) {
         int revealOffset = initialManualHandOffset(offset, visibleHeight, handBottom);
-        return prioritizeHand ? revealOffset : Math.min(revealOffset, firstSeat);
+        return switch (reveal) {
+            case SEAT_REGIONS -> Math.min(revealOffset, firstSeat);
+            case VISIBLE_SEATS -> Math.min(revealOffset, firstVisibleSeat);
+            case FULL_HAND -> revealOffset;
+        };
     }
 
     private void attachAtFirstDraw(TablePage page, GameTablePanel table, LongSupplier startCollection, Runnable resized) {
