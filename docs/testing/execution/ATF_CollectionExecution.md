@@ -202,6 +202,17 @@ The [capture admission comparison](../../../artifacts/qualification/reporting-br
 | Extent HTML | 3 119 665 | 3 104 842 |
 | Compact store for this owner | 2 535 237 | 2 535 648 |
 
+#### Report publication refusals
+
+The [publication refusal comparison](../../../artifacts/qualification/reporting-publication-refusal-unit-shift.json) records 25/25 component cases before and 24/24 after five deterministic refusals moved to unit tests. The component still checks refusal, preservation of the accepted report and promotion of a verified replacement.
+
+| Reporting owner | Before (B) | After (B) |
+|---|---:|---:|
+| Extent HTML | 3 104 842 | 3 096 363 |
+| Compact store for this owner | 2 535 648 | 2 535 429 |
+
+Both Extent HTML reports were restored offline byte for byte.
+
 ### Executable dependency selection
 
 The candidate graph selects owners to run and identifies original evidence that can be admitted for reuse.
