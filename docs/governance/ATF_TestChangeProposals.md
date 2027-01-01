@@ -5310,6 +5310,7 @@ testChanges:
     reason: Exercise the compact first view at five seats and verify isolated Display calculations in portable JUnit.
     proof: 'gradlew.bat --offline :app:testDebugDisplayComponents :card-table-core:unitTest'
     paths:
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/localization/WhistUiTextTest.java
       - config/atf-component-dependencies.json
       - config/atf-component-reader-seals.json
       - config/gradle-audit-collections.properties
@@ -5323,6 +5324,7 @@ testChanges:
     reason: Exercise the compact first view at five seats and verify isolated Display calculations in portable JUnit.
     proof: 'gradlew.bat --offline :app:testDebugDisplayComponents :card-table-core:unitTest'
     paths:
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/localization/WhistUiTextTest.java
       - config/atf-component-dependencies.json
       - config/atf-component-reader-seals.json
       - config/gradle-audit-collections.properties
