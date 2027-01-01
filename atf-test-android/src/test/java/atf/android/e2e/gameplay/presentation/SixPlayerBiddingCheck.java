@@ -2,28 +2,39 @@ package atf.android.e2e.gameplay.presentation;
 
 import static atf.android.e2e.display.support.GameplayDisplay.effectiveDensityScale;
 import static atf.android.e2e.display.support.GameplayGeometry.overlaps;
+import static atf.android.e2e.display.support.ResponsiveGeometry.contains;
 import static atf.android.e2e.display.support.ScreenGeometry.centerX;
 import static atf.android.e2e.display.support.ScreenGeometry.height;
 import static atf.android.e2e.display.support.ScreenGeometry.width;
 import static atf.android.e2e.support.flow.UiFlowCheckpoint.checkpoint;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import atf.android.AdbClient;
 import atf.android.e2e.driver.AndroidUiDriver;
+import atf.android.e2e.driver.AndroidUiDriver.Bounds;
+import atf.android.e2e.driver.hierarchy.HierarchyDocument;
 import atf.android.e2e.support.AndroidUiFlowTrace;
 import atf.reporting.contract.AtfAssertion;
 import atf.reporting.contract.AtfGherkinKeyword;
 import atf.reporting.contract.AtfReportStatus;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import java.util.Set;
 
 /** Verifies the hand, bids and table geometry before navigation. */
 final class SixPlayerBiddingCheck {
+    private static final String PLACE_BID = "Place bid";
+    private static final int MAX_STRIP_SWIPES = 24;
+
     private SixPlayerBiddingCheck() {}
 
     private static final Pattern SIX_PLAYER_EIGHT_CARD_BID_SUMMARY =
@@ -71,53 +82,35 @@ final class SixPlayerBiddingCheck {
             if (forbiddenFinalBid >= 0 && forbiddenFinalBid <= 8)
                 expectedBids.remove(forbiddenFinalBid);
         }
-        List<Integer> visibleBids = ui.numericButtonValues(bidding);
-        boolean allBidsVisible =
-                visibleBids.size() == expectedBids.size()
-                        && new LinkedHashSet<>(visibleBids).equals(expectedBids);
-        List<AndroidUiDriver.ElementSize> bidSizes = ui.numericButtonSizes(bidding);
+        BidAnchors anchors = bidAnchors(ui, bidding);
+        Bounds submitBounds = anchors.submit();
+        Bounds handBounds = anchors.hand();
+        Bounds boardBounds = anchors.board();
+        List<Bounds> seatBounds = anchors.seats();
         double densityScale = effectiveDensityScale(adb.run("shell", "wm", "density").output());
-        int minimumBidWidth =
-                bidSizes.stream()
-                        .mapToInt(AndroidUiDriver.ElementSize::widthPixels)
-                        .min()
-                        .orElse(0);
-        int minimumBidHeight =
-                bidSizes.stream()
-                        .mapToInt(AndroidUiDriver.ElementSize::heightPixels)
-                        .min()
-                        .orElse(0);
-        boolean touchTargetsRemain48Dp =
-                bidSizes.size() == expectedBids.size()
-                        && minimumBidWidth >= Math.round(48 * densityScale * 0.95)
-                        && minimumBidHeight >= Math.round(48 * densityScale * 0.95);
-        AndroidUiDriver.ElementSize submitBidSize = ui.buttonSize(bidding, "Place bid");
+        List<Path> stripEvidence = new ArrayList<>();
+        Optional<Bounds> strip = bidStrip(bidding, anchors);
+        BidTargets targets = strip.isPresent()
+                ? inspectBidStrip(adb, ui, bidding, anchors, strip.orElseThrow(), expectedBids, densityScale, stripEvidence)
+                : inspectBidGrid(ui, bidding);
+        evidence.addAll(stripEvidence);
+        boolean allBidsReachable = targets.bids().size() == expectedBids.size()
+                && new LinkedHashSet<>(targets.bids()).equals(expectedBids);
+        List<Bounds> choiceBounds = targets.bounds();
+        int minimumBidWidth = choiceBounds.stream().mapToInt(bounds -> width(bounds)).min().orElse(0);
+        int minimumBidHeight = choiceBounds.stream().mapToInt(bounds -> height(bounds)).min().orElse(0);
+        boolean touchTargetsRemain48Dp = choiceBounds.size() == expectedBids.size()
+                && minimumBidWidth >= Math.round(48 * densityScale * 0.95)
+                && minimumBidHeight >= Math.round(48 * densityScale * 0.95);
+        AndroidUiDriver.ElementSize submitBidSize = ui.buttonSize(bidding, PLACE_BID);
         boolean submitBidIsDiscreetAndAccessible =
                 Math.abs(submitBidSize.widthPixels() - Math.round(119 * densityScale)) <= 1
                         && submitBidSize.heightPixels() >= Math.round(48 * densityScale * 0.95);
-        AndroidUiDriver.Bounds submitBounds = ui.boundsForText(bidding, "Place bid");
-        AndroidUiDriver.Bounds handBounds =
-                ui.boundsForDescription(bidding, "Your hand, 8 cards.");
         boolean actionAnchoredAboveHand = submitBounds.bottom() < handBounds.top();
         boolean turnedTrumpCardVisible = ui.turnedTrumpIdentityMatchesVisibleCard(bidding);
         boolean gameIdentityAndTrumpVisible =
                 ui.hasText(bidding, "Whist · Oh Hell") && turnedTrumpCardVisible;
-        var boardBounds = ui.boundsForDescription(bidding, "Playing surface");
-        List<AndroidUiDriver.Bounds> seatBounds =
-                ui.descriptions(bidding).stream()
-                        .filter(value -> value.contains(". Bid ") && value.contains(". Score "))
-                        .map(
-                                description -> {
-                                    try {
-                                        return ui.boundsForDescription(bidding, description);
-                                    } catch (Exception failure) {
-                                        throw new IllegalStateException(failure);
-                                    }
-                                })
-                        .toList();
-        List<AndroidUiDriver.Bounds> biddingControlBounds = new ArrayList<>();
-        for (int bid : visibleBids)
-            biddingControlBounds.add(ui.buttonBounds(bidding, Integer.toString(bid)));
+        List<Bounds> biddingControlBounds = new ArrayList<>(choiceBounds);
         biddingControlBounds.add(submitBounds);
         long biddingSeatOverlaps =
                 biddingControlBounds.stream()
@@ -126,7 +119,8 @@ final class SixPlayerBiddingCheck {
                                         seatBounds.stream()
                                                 .filter(seat -> overlaps(control, seat)))
                         .count();
-        boolean biddingControlsAvoidSeats = biddingSeatOverlaps == 0;
+        boolean biddingControlsAvoidSeats = biddingSeatOverlaps == 0
+                && strip.filter(bounds -> seatBounds.stream().anyMatch(seat -> overlaps(bounds, seat))).isEmpty();
         List<String> seatPositions =
                 seatBounds.stream()
                         .map(
@@ -179,25 +173,20 @@ final class SixPlayerBiddingCheck {
                                     return y >= 0.55 && y <= 0.82 && (x <= 0.32 || x >= 0.68);
                                 })
                         .count();
-        boolean mockSeatRingRendered =
-                seatBounds.size() == 6
-                        && humanSeatIsSouth
-                        && northSeats == 1
-                        && upperFlankSeats == 2
-                        && lowerFlankSeats == 2;
+        boolean seatLayoutMatches = strip.isPresent()
+                ? compactSeatRows(anchors, strip.orElseThrow(), humanSeat)
+                : seatBounds.size() == 6 && humanSeatIsSouth
+                        && northSeats == 1 && upperFlankSeats == 2 && lowerFlankSeats == 2;
         assertTrue(
                 oneRow,
                 "Expected all eight hand cards on one row; visible bottom-row cards="
                         + handLabels);
         assertTrue(
-                allBidsVisible,
-                "Visible choices differ from the legal bid set "
-                        + expectedBids
-                        + "; actual="
-                        + visibleBids);
+                allBidsReachable,
+                "Reached choices differ from the legal bid set " + expectedBids + "; actual=" + targets.bids());
         assertTrue(
                 touchTargetsRemain48Dp,
-                "Bid choices fell below 48 x 48 dp touch bounds: " + bidSizes);
+                "Bid choices fell below 48 x 48 dp touch bounds: " + choiceBounds);
         assertTrue(
                 submitBidIsDiscreetAndAccessible,
                 "Place bid should stay compact (119 dp wide) with a 48 dp touch height: "
@@ -214,25 +203,23 @@ final class SixPlayerBiddingCheck {
                         + ui.texts(bidding)
                         + "; descriptions="
                         + ui.descriptions(bidding));
-        assertTrue(
-                mockSeatRingRendered,
-                "Six player seats must match the mock's north, upper flanks, lower flanks, and south positions: "
-                        + seatPositions
-                        + "; human south="
-                        + humanSeatIsSouth);
+        assertTrue(seatLayoutMatches,
+                "Six player seats must fit the " + (strip.isPresent() ? "compact two-row layout" : "roomy oval")
+                        + ": " + seatPositions);
         assertTrue(
                 biddingControlsAvoidSeats,
                 "Bidding controls overlap a player seat: controls="
                         + biddingControlBounds
                         + "; seats="
                         + seatBounds);
-        List<Path> biddingEvidence = ui.capture("whist-lab-presentation-eight-card-table");
+        List<Path> biddingEvidence = new ArrayList<>(ui.capture("whist-lab-presentation-eight-card-table"));
         evidence.addAll(biddingEvidence);
         Path biddingScreenshot =
                 biddingEvidence.stream()
                         .filter(path -> path.toString().endsWith(".png"))
                         .findFirst()
                         .orElseThrow();
+        biddingEvidence.addAll(stripEvidence);
         String biddingDisplaySize = adb.run("shell", "wm", "size").output();
         boolean feltContinuesBelowTable =
                 ui.sameBackgroundAcrossTableMargin(
@@ -254,19 +241,19 @@ final class SixPlayerBiddingCheck {
                 trace,
                 "TEST BODY",
                 AtfGherkinKeyword.THEN,
-                "Render all eight cards and the complete compact bidding grid",
+                "Render all eight cards and reach every legal bid",
                 "Six-player Oh Hell bidding table",
                 biddingEvidence,
-                "inspect all hand labels, legal bid values, and button bounds",
-                "eight cards share one row; legal bids and 48 dp targets remain visible; identity and trump remain in the header; Place bid sits in the table above the hand",
+                "inspect hand labels and bid controls, with horizontal gestures when the strip is present",
+                "eight cards share one row; every legal bid is reachable at 48 dp; the table and Place bid remain fixed during strip gestures",
                 "hand="
                         + handLabels
                         + "; expected bids="
                         + expectedBids
                         + "; actual bids="
-                        + visibleBids
+                        + targets.bids()
                         + "; bid button bounds px="
-                        + bidSizes
+                        + choiceBounds
                         + "; Place bid bounds px="
                         + submitBidSize
                         + "; table action bounds="
@@ -292,29 +279,20 @@ final class SixPlayerBiddingCheck {
                                                 .count(),
                                 oneRow),
                         new AtfAssertion(
-                                "Six player seats follow the approved oval",
-                                "N; NW/NE; SW/SE; S",
-                                "seats="
-                                        + seatBounds.size()
-                                        + "; N="
-                                        + northSeats
-                                        + "; upper="
-                                        + upperFlankSeats
-                                        + "; lower="
-                                        + lowerFlankSeats
-                                        + "; south="
-                                        + humanSeatIsSouth,
-                                mockSeatRingRendered),
+                                "All six seats fit the table layout",
+                                strip.isPresent() ? "NW/N/NE above the strip; SW/S/SE below" : "N; NW/NE; SW/SE; S",
+                                seatPositions.toString(),
+                                seatLayoutMatches),
                         new AtfAssertion(
                                 "Bidding controls stay clear of player seats",
                                 "0 intersections (1 px bounds tolerance)",
                                 "intersections=" + biddingSeatOverlaps,
                                 biddingControlsAvoidSeats),
                         new AtfAssertion(
-                                "All currently legal bids are visible",
+                                strip.isPresent() ? "All legal bids are reachable in the strip" : "All legal bids fit the grid",
                                 expectedBids.toString(),
-                                visibleBids.toString(),
-                                allBidsVisible),
+                                targets.bids().toString(),
+                                allBidsReachable),
                         new AtfAssertion(
                                 "Bid hit targets remain at least 48 dp",
                                 "48 dp minimum",
@@ -357,5 +335,129 @@ final class SixPlayerBiddingCheck {
                 AtfReportStatus.PASS);
 
         return new BiddingState(initialBidSummary, expectedBids);
+    }
+
+    private record BidAnchors(Bounds board, Bounds hand, Bounds submit, List<Bounds> seats) {}
+
+    private record BidTargets(List<Integer> bids, List<Bounds> bounds) {}
+
+    private record StripStage(int bid, boolean forward, String capture) {}
+
+    private static BidAnchors bidAnchors(AndroidUiDriver ui, String xml) throws Exception {
+        List<Bounds> seats = new ArrayList<>();
+        for (String description : ui.descriptions(xml)) {
+            if (description.contains(". Bid ") && description.contains(". Score ")) {
+                seats.add(ui.boundsForDescription(xml, description));
+            }
+        }
+        return new BidAnchors(ui.boundsForDescription(xml, "Playing surface"),
+                ui.boundsForDescription(xml, "Your hand, 8 cards."), ui.boundsForText(xml, PLACE_BID),
+                List.copyOf(seats));
+    }
+
+    private static boolean compactSeatRows(BidAnchors anchors, Bounds strip, Bounds humanSeat) {
+        List<Bounds> above = anchors.seats().stream().filter(seat -> seat.bottom() <= strip.top()).toList();
+        List<Bounds> below = anchors.seats().stream().filter(seat -> seat.top() >= strip.bottom()).toList();
+        Bounds board = anchors.board();
+        double middle = board.left() + width(board) / 2.0;
+        return anchors.seats().size() == 6 && anchors.seats().stream().allMatch(seat -> contains(board, seat))
+                && threeSeatRow(above, board) && threeSeatRow(below, board)
+                && below.contains(humanSeat) && Math.abs(centerX(humanSeat) - middle) <= width(board) * 0.16;
+    }
+
+    private static boolean threeSeatRow(List<Bounds> seats, Bounds board) {
+        if (seats.size() != 3) return false;
+        List<Double> centers = seats.stream()
+                .map(seat -> (centerX(seat) - board.left()) / (double) width(board)).sorted().toList();
+        return centers.getFirst() <= 0.32 && Math.abs(centers.get(1) - 0.5) <= 0.16
+                && centers.getLast() >= 0.68;
+    }
+
+    private static Optional<Bounds> bidStrip(String xml, BidAnchors anchors) throws Exception {
+        for (var node : HierarchyDocument.nodes(xml)) {
+            if (!node.className().equals("android.widget.HorizontalScrollView") || !node.scrollable()) continue;
+            Bounds bounds = HierarchyDocument.toBounds(node.bounds());
+            if (contains(anchors.board(), bounds) && bounds.right() <= anchors.submit().left()
+                    && bounds.top() <= anchors.submit().top() && bounds.bottom() >= anchors.submit().bottom()) {
+                return Optional.of(bounds);
+            }
+        }
+        return Optional.empty();
+    }
+
+    private static BidTargets inspectBidGrid(AndroidUiDriver ui, String xml) throws Exception {
+        List<Integer> bids = ui.numericButtonValues(xml);
+        List<Bounds> bounds = new ArrayList<>();
+        for (int bid : bids) bounds.add(ui.buttonBounds(xml, Integer.toString(bid)));
+        return new BidTargets(bids, bounds);
+    }
+
+    private static BidTargets inspectBidStrip(AdbClient adb, AndroidUiDriver ui, String xml, BidAnchors anchors,
+            Bounds strip, Set<Integer> expected, double density, List<Path> evidence) throws Exception {
+        int first = expected.stream().mapToInt(Integer::intValue).min().orElseThrow();
+        int last = expected.stream().mapToInt(Integer::intValue).max().orElseThrow();
+        // Leave the navigation probe's unconfirmed choice in view, without selecting it.
+        int pending = expected.contains(3) ? 3 : 2;
+        int target = (int) Math.round(48 * density);
+        Map<Integer, Bounds> witnessed = new LinkedHashMap<>();
+        Set<Integer> visible = new LinkedHashSet<>();
+        for (var stage : List.of(new StripStage(first, false, "start"),
+                new StripStage(last, true, "end"), new StripStage(pending, false, "navigation"))) {
+            boolean reached = false;
+            for (int swipes = 0; swipes <= MAX_STRIP_SWIPES; swipes++) {
+                verifyStripAnchors(ui, xml, anchors, strip);
+                var full = fullBidTargets(ui, xml, strip, target, visible);
+                witnessed.putAll(full);
+                if (full.containsKey(stage.bid())) {
+                    reached = true;
+                    break;
+                }
+                if (swipes < MAX_STRIP_SWIPES) xml = swipeStrip(adb, ui, strip, stage.forward());
+            }
+            List<Path> capture = ui.capture("whist-lab-presentation-bid-strip-" + stage.capture());
+            evidence.addAll(capture);
+            assertTrue(reached, "Bid " + stage.bid() + " never reached full 48 dp bounds in the strip");
+            xml = Files.readString(capture.stream().filter(path -> path.toString().endsWith(".xml"))
+                    .findFirst().orElseThrow());
+            verifyStripAnchors(ui, xml, anchors, strip);
+            var captured = fullBidTargets(ui, xml, strip, target, visible);
+            assertTrue(captured.containsKey(stage.bid()), "Captured strip does not fully expose bid " + stage.bid());
+            witnessed.putAll(captured);
+        }
+        return new BidTargets(visible.stream().sorted().toList(), List.copyOf(witnessed.values()));
+    }
+
+    private static Map<Integer, Bounds> fullBidTargets(AndroidUiDriver ui, String xml, Bounds strip,
+            int minimum, Set<Integer> visible) throws Exception {
+        Map<Integer, Bounds> full = new LinkedHashMap<>();
+        for (int bid : ui.numericButtonValues(xml)) {
+            Bounds bounds = ui.buttonBounds(xml, Integer.toString(bid));
+            if (contains(strip, bounds)) {
+                visible.add(bid);
+                if (width(bounds) >= minimum && height(bounds) >= minimum) full.put(bid, bounds);
+            }
+        }
+        return full;
+    }
+
+    private static void verifyStripAnchors(AndroidUiDriver ui, String xml, BidAnchors expected, Bounds strip)
+            throws Exception {
+        BidAnchors current = bidAnchors(ui, xml);
+        assertEquals(expected, current, "Only the bid strip content may move during horizontal gestures");
+        assertEquals(Optional.of(strip), bidStrip(xml, current), "The bid strip viewport must stay fixed");
+    }
+
+    private static String swipeStrip(AdbClient adb, AndroidUiDriver ui, Bounds strip, boolean forward)
+            throws Exception {
+        int left = strip.left() + width(strip) / 4;
+        int right = strip.right() - width(strip) / 4;
+        int y = strip.top() + height(strip) / 2;
+        long started = System.nanoTime();
+        adb.run("shell", "input", "swipe", Integer.toString(forward ? right : left), Integer.toString(y),
+                Integer.toString(forward ? left : right), Integer.toString(y), "450").requireSuccess();
+        ui.recordAction("Swipe", "Bid strip", forward ? "Expose higher bids" : "Expose lower bids",
+                "Horizontal gesture accepted", Duration.ofNanos(System.nanoTime() - started).toMillis(),
+                AtfReportStatus.PASS);
+        return ui.dump();
     }
 }
