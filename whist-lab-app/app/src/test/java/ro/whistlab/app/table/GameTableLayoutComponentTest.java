@@ -1,5 +1,6 @@
 package ro.whistlab.app.table;
 
+import ro.cardtable.ui.hand.MeasuredHandLayout;
 import ro.whistlab.app.bidding.BidGridMetrics;
 import ro.whistlab.app.localization.WhistUiText;
 
@@ -8,6 +9,42 @@ import org.junit.Test;
 
 /** Tests occupied regions together, including the nine-option regression. */
 public final class GameTableLayoutComponentTest extends atf.gradle.audit.GradleAuditedTest {
+    @Test public void fitsTheTallViewportAndKeepsNarrowHandsPannable() {
+        int[] bands = {54, 86, 56, 55, 86, 53, 56, 86, 55, 57, 55, 86, 54};
+        int viewport = 970;
+        int cardWidth = 173;
+        int minimumAdvance = 50;
+        atf.gradle.audit.GradleInputs.fixture("Tall native viewport with four double-digit ranks",
+                "viewportPx", viewport, "cardWidthPx", cardWidth, "minimumAdvancePx", minimumAdvance,
+                "indexBandsPx", bands);
+        int[] fitted = MeasuredHandLayout.fit(viewport, cardWidth, minimumAdvance, bands);
+        assertEquals("All thirteen positions fit", bands.length, fitted.length);
+        int rightInset = viewport - fitted[bands.length - 1] - cardWidth;
+        assertTrue("The whole hand fits with symmetric insets", fitted[0] >= 0
+                && rightInset >= fitted[0] && rightInset - fitted[0] <= 1);
+        for (int i = 0; i < fitted.length - 1; i++) {
+            assertEquals("Each card exposes the measured index and the minimum touch lane",
+                    Math.max(minimumAdvance, bands[i]), fitted[i + 1] - fitted[i]);
+        }
+        assertEquals("The same bands keep horizontal panning on a narrow screen", 0,
+                MeasuredHandLayout.fit(700, cardWidth, minimumAdvance, bands).length);
+
+        int referenceCount = 8;
+        int viewportWithReferenceOnly = 700;
+        int[] reference = MeasuredHandLayout.fit(viewportWithReferenceOnly, cardWidth, minimumAdvance,
+                java.util.Arrays.copyOf(bands, referenceCount));
+        int[] extended = MeasuredHandLayout.fit(viewportWithReferenceOnly, cardWidth, minimumAdvance, bands, referenceCount);
+        assertEquals("The measured reference still fits", referenceCount, reference.length);
+        assertEquals("The remaining cards extend the measured eight-card reference", bands.length, extended.length);
+        for (int i = 1; i < referenceCount; i++) {
+            assertEquals("Panning preserves each gap of the measured reference",
+                    reference[i] - reference[i - 1], extended[i] - extended[i - 1]);
+        }
+        assertEquals("An overflowing measured hand begins at the scroll origin", 0, extended[0]);
+        assertTrue("The last face extends the private hand past the viewport",
+                extended[bands.length - 1] + cardWidth > viewportWithReferenceOnly);
+    }
+
     @Test public void newGameListsSixModesWithStableSelectionInBothLanguages() {
         var modes = WhistUiText.MENU_MODES;
 
