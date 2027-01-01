@@ -152,11 +152,29 @@ public final class AutoGameHeaderComponentTest extends atf.gradle.audit.GradleAu
         atf.gradle.audit.GradleInputs.fixture("Compact viewport with a full slot below its first fold",
                 "viewportHeight", 791, "handBottom", 1151, "firstSeatTop", 40);
         assertEquals("The initial seat cap remains for bidding and fitting fans", 40,
-                GameScreen.initialCompactHandOffset(0, 791, 1151, 40, false));
+                GameScreen.initialCompactHandOffset(0, 791, 1151, 40, 76,
+                        GameScreen.CompactHandReveal.SEAT_REGIONS));
         assertEquals("First manual play reveals the complete horizontally scrollable hand", 360,
-                GameScreen.initialCompactHandOffset(40, 791, 1151, 40, true));
+                GameScreen.initialCompactHandOffset(40, 791, 1151, 40, 76,
+                        GameScreen.compactHandReveal(false, true, true, false)));
         assertEquals("A horizontally scrollable fan that fits vertically needs no offset", 0,
-                GameScreen.initialCompactHandOffset(0, 791, 770, 40, true));
+                GameScreen.initialCompactHandOffset(0, 791, 770, 40, 76,
+                        GameScreen.compactHandReveal(false, true, true, false)));
+
+        atf.gradle.audit.GradleInputs.fixture("Five-seat Oh Hell ten-card bidding on compact Android",
+                "viewportHeight", 791, "handBottom", 827, "handHeight", 319,
+                "firstSeatRegionTop", 0, "firstRenderedSeatTop", 36);
+        assertEquals("An initial bot bid keeps the region available for its action badge", 0,
+                GameScreen.initialCompactHandOffset(0, 791, 827, 0, 36,
+                        GameScreen.compactHandReveal(false, false, false, false)));
+        var humanBid = GameScreen.compactHandReveal(true, false, true, false);
+        assertEquals("The manual bid consumes only the unused badge space and reveals the full hand", 36,
+                GameScreen.initialCompactHandOffset(0, 791, 827, 0, 36, humanBid));
+        assertEquals("A visible upper badge still limits the reveal", 0,
+                GameScreen.initialCompactHandOffset(0, 791, 827, 0, 0, humanBid));
+        assertEquals("An eight-card hand without horizontal overflow keeps the original bidding rule", 0,
+                GameScreen.initialCompactHandOffset(0, 791, 827, 0, 36,
+                        GameScreen.compactHandReveal(true, false, false, false)));
     }
 
     @Test public void headerControlIsVisibleAndMirrorsTheHandLeaseDuringBiddingAndPlay() {

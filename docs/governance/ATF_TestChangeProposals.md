@@ -5512,3 +5512,31 @@ testChanges:
       - whist-lab-app/app/src/test/java/ro/whistlab/app/table/TableViewportPolicyTest.java
       - whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/table/TableGeometryTest.java
 ```
+
+## Mâna completă în licitația Oh Hell compactă
+
+```yaml
+testChanges:
+  - id: OH-HELL-TEN-BIDDING-EN-LOCAL
+    status: ACTIVE
+    base: bd958c033776f8133c616ebf20396a0b51faf3ae
+    expires: 2027-01-31
+    reason: Keep the ten-card Oh Hell bidding hand fully visible on compact Android and qualify the observer and normal input flow.
+    proof: 'gradlew.bat --offline :app:testDebugDisplayComponents :app:testDebugBiddingComponents'
+    paths:
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - config/gradle-audit-collections.properties
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/screens/AutoGameHeaderComponentTest.java
+  - id: OH-HELL-TEN-BIDDING-RO-LOCAL
+    status: ACTIVE
+    base: d6dac1cb92e902392bd4979fb01984dda3fde7e7
+    expires: 2027-01-31
+    reason: Keep the ten-card Oh Hell bidding hand fully visible on compact Android and qualify the observer and normal input flow.
+    proof: 'gradlew.bat --offline :app:testDebugDisplayComponents :app:testDebugBiddingComponents'
+    paths:
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - config/gradle-audit-collections.properties
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/screens/AutoGameHeaderComponentTest.java
+```
