@@ -265,3 +265,22 @@ PNG-urile suplimentare arată întâi cele șase cărți depuse, apoi cartea cu 
 [Calificarea locală și indexul PNG/XML](../fan8-six-second-trick-qualification.json)
 
 Banda de licitare și rotunjirea arcului advers au trecut la JUnit portabil. Gradle a validat referința 90/90, apoi 88/88 Display și 49/49 unitare. Extent a scăzut cu 188.904 B.
+
+<a id="compact-six-seat-third-trick"></a>
+
+### A treia levată și predarea turei
+
+Un joc normal pe același Android compact, cu fontul implicit, urmărește trei colectări consecutive. Toate cele șase locuri rămân fixe până la a patra tură manuală.
+
+| Moment | Depunere | Cărți în mână | Levate atribuite |
+|---|---|---:|---|
+| Prima tură manuală | Toate cele șase licitații înregistrate | 8 | 0 |
+| Prima colectare și predarea turei | J♦ | 7 | Dinu a primit prima levată |
+| A doua colectare și predarea turei | A♠ | 6 | Jucătorul a primit a doua levată |
+| A treia colectare și predarea turei | 5♦ | 5 | Teo a primit a treia levată. Totalul a rămas 3. |
+
+Un PNG intermediar arată cinci cărți depuse în a treia levată. Capturile pereche confirmă că acestea au fost colectate, Teo a deschis levata a patra cu 7♣, iar tura a revenit jucătorului.
+
+[Calificarea locală și indexul PNG/XML](../fan8-six-third-trick-qualification.json)
+
+Matricea de încadrare a mesei a trecut la JUnit portabil. Gradle a validat referința 88/88, apoi 87/87 Display și 50/50 unitare. Extent a scăzut cu 16.736 B.
