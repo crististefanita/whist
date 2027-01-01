@@ -190,7 +190,7 @@ final class ThirteenCardBiddingCheck {
                                 "fixed=" + gridAndAnchorsFixed, gridAndAnchorsFixed),
                         new AtfAssertion(
                                 "Each compact bid has a separate usable hit target",
-                                "minimum 20 dp with no overlap",
+                                "minimum 17 dp with no overlap, first and last choices selected by touch",
                                 minimumBidWidth
                                         + "x"
                                         + minimumBidHeight

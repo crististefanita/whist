@@ -14,7 +14,7 @@ public final class BidGridMetrics {
     private static final int LEGACY_SUBMIT_VERTICAL_INSET_DP = 2;
     private static final float SUBMIT_FACE_SCALE = .85f;
     public static final int COMPACT_GRID_GAP_DP = 2;
-    private static final int MIN_COMPACT_CHOICE_DP = 21;
+    private static final int MIN_COMPACT_CHOICE_DP = 17;
     private static final int PREFERRED_COMPACT_CHOICE_DP = 28;
     public static final int DENSE_MIN_WIDTH_DP = DENSE_COLUMNS * (CHOICE_TARGET_DP + 4);
     public static final int DENSE_MAX_WIDTH_DP = 400;
@@ -51,12 +51,12 @@ public final class BidGridMetrics {
     }
 
     /** Fixed Android grid beside the confirmation, sized for the largest hand of the match. */
-    public static CompactGrid compactGrid(int optionCount, int widthDp, float fontScale) {
-        if (optionCount < 1 || widthDp <= COMPACT_GRID_GAP_DP
+    public static CompactGrid compactGrid(int optionCount, int widthDp, int preferredHeightDp, float fontScale) {
+        if (optionCount < 1 || widthDp <= COMPACT_GRID_GAP_DP || preferredHeightDp < 1
                 || !Float.isFinite(fontScale) || fontScale <= 0) {
             throw new IllegalArgumentException("Compact bid choices need a valid size and font scale");
         }
-        int minimumChoiceWidth = Math.max(MIN_COMPACT_CHOICE_DP, 2 + (int) Math.ceil(18 * fontScale));
+        int minimumChoiceWidth = Math.max(MIN_COMPACT_CHOICE_DP, 2 + (int) Math.ceil(15 * fontScale));
         int preferredChoiceWidth = Math.max(PREFERRED_COMPACT_CHOICE_DP, minimumChoiceWidth);
         int maxColumns = Math.max(1, widthDp / (minimumChoiceWidth + COMPACT_GRID_GAP_DP));
         int preferredColumns = widthDp / (preferredChoiceWidth + COMPACT_GRID_GAP_DP);
@@ -65,7 +65,9 @@ public final class BidGridMetrics {
         int columns = Math.min(optionCount, Math.min(maxColumns, Math.max(preferredColumns, desiredColumns)));
         int rows = (optionCount + columns - 1) / columns;
         int width = Math.min(CHOICE_TARGET_DP, widthDp / columns - COMPACT_GRID_GAP_DP);
-        int height = Math.max(rows <= 2 ? 26 : 20, (int) Math.ceil(17 * fontScale));
+        int preferredChoiceHeight = rows <= 2 ? 26 : 20;
+        int height = Math.max((int) Math.ceil(17 * fontScale),
+                Math.min(preferredChoiceHeight, preferredHeightDp / rows - COMPACT_GRID_GAP_DP));
         return new CompactGrid(columns, rows, width, height);
     }
 

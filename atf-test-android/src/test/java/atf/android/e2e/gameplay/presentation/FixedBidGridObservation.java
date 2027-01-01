@@ -25,7 +25,7 @@ record FixedBidGridObservation(List<Integer> bids, List<Bounds> bounds, boolean 
     }
 
     boolean independentTargets(double density) {
-        int minimum = (int) Math.round(20 * density * 0.95);
+        int minimum = (int) Math.round(17 * density * 0.95);
         for (int index = 0; index < bounds.size(); index++) {
             Bounds button = bounds.get(index);
             if (width(button) < minimum || height(button) < minimum) return false;
