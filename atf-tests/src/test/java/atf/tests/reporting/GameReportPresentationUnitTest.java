@@ -237,7 +237,9 @@ class GameReportPresentationUnitTest {
                 private final List<AtfAssertion> rows = new ArrayList<>();
 
                 @Override public void assertions(Collection<AtfAssertion> values) { rows.addAll(values); }
+
                 @Override public void complete(AtfReportStatus status) { groups.add(new RecordedGroup(List.copyOf(rows), status)); }
+
                 @Override public void close() { }
             };
         }

@@ -133,7 +133,7 @@ public class WhistRecordsE2eTest {
         c.phase("TEST BODY — table "+profile.id()+", font "+scale);
         c.command("Select table font scale",scale,"shell","settings","put","system","font_scale",scale);
         var ui=c.scopedUi("table-"+profile.id()+"-font-"+scale);
-        atf.android.e2e.display.flow.responsive.ResponsiveDisplayActions.applyProfile(c.adb,ui,profile);
+        atf.android.e2e.display.support.ResponsiveDisplayActions.applyProfile(c.adb,ui,profile);
         atf.android.e2e.display.flow.responsive.SimultaneousTableChecks.inspect(c.adb,ui,c.trace,c.evidence,profile);
         atf.android.e2e.display.flow.responsive.ResponsiveMenuChecks.inspectNineBidTable(c.adb,ui,c.trace,c.evidence,profile);
     }

@@ -3,7 +3,7 @@ package atf.android.e2e.release;
 import atf.android.e2e.release.turn.BidChoiceObservation;
 import atf.android.e2e.release.turn.ReleaseTurnWaits;
 import atf.android.AdbClient;
-import atf.android.e2e.display.flow.responsive.ResponsiveDisplayActions;
+import atf.android.e2e.display.support.ResponsiveDisplayActions;
 import atf.android.e2e.display.profile.ResponsiveDisplayProfile;
 import atf.android.e2e.release.isolation.ReleaseDeviceHandoff;
 import atf.android.e2e.driver.AndroidUiDriver;
