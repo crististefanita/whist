@@ -46,6 +46,13 @@ public final class GameTablePhaseGeometryComponentTest extends atf.gradle.audit.
                 TableLayoutMetrics.compactMatchReservation(GameMode.ROMANIAN_WHIST, 4, tableWidth, 1f, viewport).isEmpty());
     }
 
+    @Test public void compactDenseFiveSeatHandKeepsAllFramesAndABidTargetInTheFirstViewport() {
+        float density = 2.75f;
+        int tableWidth = TableLayoutMetrics.horizontalFrame((int) (720 / density)).boardWidthDp();
+        var viewport = new TableViewportPolicy((int) (1280 / density));
+        assertDenseCompactFirstView(5, 10, density, tableWidth, viewport);
+    }
+
     private static void assertDenseCompactFirstView(int players, int cards, float density, int tableWidth,
             TableViewportPolicy viewport) {
         assertEquals("Descending begins with the requested maximum deal",
@@ -94,6 +101,12 @@ public final class GameTablePhaseGeometryComponentTest extends atf.gradle.audit.
                         && reservation.biddingHeightDp() >= BidGridMetrics.SUBMIT_TARGET_DP);
         assertEquals("Every full-size public face fits in the same row", 1, trick.rows());
         assertEquals("The public row has one slot per player", players, trick.slots().size());
+        var leftEdges = trick.slots().stream().mapToInt(ro.cardtable.ui.table.PlayedCardMetrics.Slot::leftDp)
+                .sorted().toArray();
+        assertTrue("The public faces stay inside the table and keep their minimum gap",
+                leftEdges[0] >= 0 && leftEdges[leftEdges.length - 1] + trick.cardWidthDp() <= tableWidth
+                        && java.util.stream.IntStream.range(1, leftEdges.length).allMatch(index ->
+                                leftEdges[index] - leftEdges[index - 1] >= trick.cardWidthDp() + viewport.regionGapDp()));
         assertEquals("The short-window public card face keeps its normal height",
                 viewport.playedCardFaceHeightDp(), trick.cardHeightDp());
     }
