@@ -155,7 +155,7 @@ Unitarele acoperă toate mâinile cu 9–17 cărți la 240, 262, 280, 313, 353, 
 |---|---|
 | JUnit unitar | Geometrie, indici lizibili, centrare și ambele capete ale derulării în 441 de combinații cu mâini dense. |
 | Componente de afișaj | Ramura Android cu indici măsurați și aranjarea completă a mesei. Chrome verifică identitățile vizibile ale cărților și gestul real cu rotița într-un caz desktop. |
-| Dispozitiv Android | Comparația APK–Chrome la 8/10 cărți verifică gestul în zona mâinii și ancorele fixe. Probele native pentru prima afișare și derularea mâinii acoperă [13 cărți la patru locuri](#thirteen-card-all-seats) și [17 cărți la trei locuri](#seventeen-card-three-seat-android). |
+| Dispozitiv Android | Comparația APK–Chrome la 8/10 cărți verifică gestul în zona mâinii și ancorele fixe. Probele native pentru prima afișare și derularea mâinii acoperă [13 cărți la patru locuri](#thirteen-card-all-seats), [17 cărți la trei locuri](#seventeen-card-three-seat-android) și [10 cărți la cinci locuri](#ten-card-five-seat-android). |
 
 Suita Web a trecut 114/114 și verificările JVM Android au trecut 88/88. Rapoartele de componentă pentru afișajul aplicației și core păstrează identitățile exacte ale cazurilor rămase. [Comparația Extent și indexul dovezilor](../hand-display-coverage.json)
 
@@ -197,3 +197,20 @@ APK-ul 0.37.0 semnat local a pornit un joc normal Descending la trei locuri pe a
 [Calificarea locală și indexul PNG/XML](../fan17-three-seat-qualification.json)
 
 Trei verificări ale geometriei cărților jucate au trecut la JUnit portabil. Gradle a validat referința 97/97, apoi 94/94 Display și 41/41 unitare. Extent a scăzut cu 73.407 B.
+
+<a id="ten-card-five-seat-android"></a>
+
+## Mâna de 10 cărți la cinci locuri
+
+APK-ul 0.37.0 semnat local a pornit un joc normal Descending la cinci locuri pe același emulator Android API 28, la 720 × 1280 și 440 dpi.
+
+| Pereche PNG și XML | Observație |
+|---|---|
+| Licitație | Toate cele cinci locuri sunt vizibile. Zona vizibilă a mâinii măsoară 283 px. |
+| Prima tură manuală | Toate cele cinci locuri și mâna pe toți cei 319 px ai înălțimii apar înainte de orice derulare a mâinii sau a mesei. |
+| Derulare orizontală în mână | Toate cele 10 cărți sunt accesibile. Capturile confirmă traseul 2♠ → 9♦ → 2♠, cu ultima carte expusă complet la 173 px. |
+| Revenire | Derularea revine la capătul din stânga. Antetul, atuul, masa vizibilă și locurile rămân fixe. |
+
+[Calificarea locală și indexul PNG/XML](../fan10-five-seat-qualification.json)
+
+Două verificări de dimensionare a mâinii au trecut la JUnit portabil. Gradle a validat referința 94/94, apoi 93/93 Display și 43/43 unitare. Extent a scăzut cu 16.057 B.

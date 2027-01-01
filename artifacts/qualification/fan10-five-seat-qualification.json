@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "scope": "Local native first play at five seats and Display test ownership",
+  "signed": {
+    "path": "C:/work/2/whist/fan13-all-seats-proof/final-signing/local-qa-build.json",
+    "bytes": 809,
+    "sha256": "9f333ac522a4b670a6d6411da2bba434a41814b9f26494c0d57277a20cead116"
+  },
+  "sourceEquivalence": {
+    "path": "C:/work/2/whist/fan10-five-display-proof/source-equivalence.json",
+    "bytes": 725,
+    "sha256": "6b0518a4e736377e65ae23ec805a03c28c5d61d30e9e7ece97f2bb05e522c17e"
+  },
+  "device": {
+    "api": 28,
+    "profile": "720x1280@440",
+    "sameBootAsPrior": true,
+    "firstFrameWithoutInput": true,
+    "handHeightPx": 319,
+    "visibleInitialIndices": [
+      "5♠",
+      "Q♠",
+      "4♥",
+      "5♣",
+      "6♣",
+      "9♣",
+      "2♦",
+      "6♦",
+      "9♦"
+    ],
+    "seats": [
+      "Dora",
+      "Ion",
+      "Iris",
+      "Nora",
+      "You"
+    ],
+    "cardCount": 10,
+    "first": "2♠",
+    "last": "9♦",
+    "return": "2♠",
+    "lastFaceWidthPx": 173,
+    "captures": {
+      "untouched": {
+        "png": "physical-gestures/untouched.png",
+        "xml": "physical-gestures/untouched.xml",
+        "observation": "physical-gestures/untouched.json"
+      },
+      "first": {
+        "png": "physical-gestures/first-3.png",
+        "xml": "physical-gestures/first-3.xml",
+        "observation": "physical-gestures/first-3.json"
+      },
+      "last": {
+        "png": "physical-gestures/last-3.png",
+        "xml": "physical-gestures/last-3.xml",
+        "observation": "physical-gestures/last-3.json"
+      },
+      "return": {
+        "png": "physical-gestures/return-3.png",
+        "xml": "physical-gestures/return-3.xml",
+        "observation": "physical-gestures/return-3.json"
+      }
+    },
+    "originalsVerified": 65,
+    "bidding": {
+      "handHeightPx": 283,
+      "seats": [
+        "Dora",
+        "Ion",
+        "Iris",
+        "Nora",
+        "You"
+      ],
+      "png": "physical-gestures/bidding.png",
+      "xml": "physical-gestures/bidding.xml",
+      "frame": {
+        "path": "C:/work/2/whist/fan10-five-seats-device-20270101/run-01/physical-gestures/bidding.json",
+        "bytes": 3038,
+        "sha256": "f8b2e7c27f4615a5d3a64014ff20b7f7d736d8a6ca601b142145c7b71cca15c1"
+      }
+    },
+    "restoration": "PASS",
+    "pixelComparison": {
+      "path": "C:/work/2/whist/fan10-five-seats-device-20270101/run-01/visual-stability.json",
+      "bytes": 1579,
+      "sha256": "93b657e8dc23a0a0fa00c901445536045a7387a7dd1bc3b0a0f739e10cbc0253"
+    },
+    "receipt": {
+      "path": "C:/work/2/whist/fan10-five-seats-device-20270101/run-01/fan10-five-seats-device-proof.json",
+      "bytes": 15869,
+      "sha256": "642fb83f778fa21f43f6a3da46df39fb5404891e2b52eee25af0f67981a8ed14"
+    }
+  },
+  "display": {
+    "componentBefore": 94,
+    "componentAfter": 93,
+    "portableUnitBefore": 41,
+    "portableUnitAfter": 43,
+    "savedExtentBytes": 16057,
+    "comparison": {
+      "path": "C:/work/2/whist/fan10-five-display-proof/display-shift-comparison.json",
+      "bytes": 2394,
+      "sha256": "08c6c96ae23c57f8f77ecbb275b7ff899965a0f5a1e5e901ea677ae3bbb05315"
+    }
+  }
+}
