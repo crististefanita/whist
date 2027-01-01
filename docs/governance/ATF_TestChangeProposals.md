@@ -5298,3 +5298,35 @@ testChanges:
       - whist-lab-app/app/src/test/java/ro/whistlab/app/table/TrickCardMetricsComponentTest.java
       - whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/table/PlayedCardMetricsTest.java
 ```
+
+## Compact five-seat hand and Display units
+
+```yaml
+testChanges:
+  - id: WHIST-COMPACT-FIVE-EN-LOCAL
+    status: ACTIVE
+    base: bf2fca5426bcc0998738765c03578d80da050a58
+    expires: 2027-01-31
+    reason: Exercise the compact first view at five seats and verify isolated Display calculations in portable JUnit.
+    proof: 'gradlew.bat --offline :app:testDebugDisplayComponents :card-table-core:unitTest'
+    paths:
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - config/gradle-audit-collections.properties
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/table/GameTableLayoutComponentTest.java
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/table/GameTablePhaseGeometryComponentTest.java
+      - whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/hand/HandLayoutMetricsTest.java
+  - id: WHIST-COMPACT-FIVE-RO-LOCAL
+    status: ACTIVE
+    base: a740c2cfc259af60ffe9e952e17edda638cc4234
+    expires: 2027-01-31
+    reason: Exercise the compact first view at five seats and verify isolated Display calculations in portable JUnit.
+    proof: 'gradlew.bat --offline :app:testDebugDisplayComponents :card-table-core:unitTest'
+    paths:
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - config/gradle-audit-collections.properties
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/table/GameTableLayoutComponentTest.java
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/table/GameTablePhaseGeometryComponentTest.java
+      - whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/hand/HandLayoutMetricsTest.java
+```

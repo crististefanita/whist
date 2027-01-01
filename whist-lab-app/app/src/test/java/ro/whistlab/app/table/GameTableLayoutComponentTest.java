@@ -1,8 +1,6 @@
 package ro.whistlab.app.table;
 
-import ro.cardtable.ui.hand.MeasuredHandLayout;
 import ro.whistlab.app.bidding.BidGridMetrics;
-import ro.whistlab.app.hand.HandLayoutMetrics;
 import ro.whistlab.app.localization.WhistUiText;
 
 import static atf.gradle.audit.assertions.GradleAssertions.*;
@@ -10,61 +8,6 @@ import org.junit.Test;
 
 /** Tests occupied regions together, including the nine-option regression. */
 public final class GameTableLayoutComponentTest extends atf.gradle.audit.GradleAuditedTest {
-    @Test public void fitsTheTallViewportAndKeepsNarrowHandsPannable() {
-        int[] bands = {54, 86, 56, 55, 86, 53, 56, 86, 55, 57, 55, 86, 54};
-        int viewport = 970;
-        int cardWidth = 173;
-        int minimumAdvance = 50;
-        atf.gradle.audit.GradleInputs.fixture("Tall native viewport with four double-digit ranks",
-                "viewportPx", viewport, "cardWidthPx", cardWidth, "minimumAdvancePx", minimumAdvance,
-                "indexBandsPx", bands);
-        int[] fitted = MeasuredHandLayout.fit(viewport, cardWidth, minimumAdvance, bands);
-        assertEquals("All thirteen positions fit", bands.length, fitted.length);
-        int rightInset = viewport - fitted[bands.length - 1] - cardWidth;
-        assertTrue("The whole hand fits with symmetric insets", fitted[0] >= 0
-                && rightInset >= fitted[0] && rightInset - fitted[0] <= 1);
-        for (int i = 0; i < fitted.length - 1; i++) {
-            assertEquals("Each card exposes the measured index and the minimum touch lane",
-                    Math.max(minimumAdvance, bands[i]), fitted[i + 1] - fitted[i]);
-        }
-        assertEquals("The same bands keep horizontal panning on a narrow screen", 0,
-                MeasuredHandLayout.fit(700, cardWidth, minimumAdvance, bands).length);
-
-        int referenceCount = 8;
-        int viewportWithReferenceOnly = 700;
-        int[] reference = MeasuredHandLayout.fit(viewportWithReferenceOnly, cardWidth, minimumAdvance,
-                java.util.Arrays.copyOf(bands, referenceCount));
-        int[] extended = MeasuredHandLayout.fit(viewportWithReferenceOnly, cardWidth, minimumAdvance, bands, referenceCount);
-        assertEquals("The measured reference still fits", referenceCount, reference.length);
-        assertEquals("The remaining cards extend the measured eight-card reference", bands.length, extended.length);
-        for (int i = 1; i < referenceCount; i++) {
-            assertEquals("Panning preserves each gap of the measured reference",
-                    reference[i] - reference[i - 1], extended[i] - extended[i - 1]);
-        }
-        assertEquals("An overflowing measured hand begins at the scroll origin", 0, extended[0]);
-        assertTrue("The last face extends the private hand past the viewport",
-                extended[bands.length - 1] + cardWidth > viewportWithReferenceOnly);
-    }
-
-    @Test public void cardHeightsApplyTheTenPercentReductionOnceWithOnePortraitProportion() {
-
-        atf.gradle.audit.GradleInputs.fixture("Hand and played-card dimensions",
-                "handReference", 98, "playedReference", 78, "portraitScale", 0.9f,
-                "viewportBoundaryDp", 600, "textScales", new float[]{1f, 1.3f, 1.5f, 2f});
-        assertEquals("HandLayoutMetrics.cardHeightDp() must equal Math.round(98 * 0.9F)", Math.round(98 * 0.9f), HandLayoutMetrics.cardHeightDp());
-        assertEquals("TrickCardMetrics.CARD_HEIGHT_DP must equal Math.round(78 * 0.9F)", Math.round(78 * 0.9f), TrickCardMetrics.CARD_HEIGHT_DP);
-        assertEquals("HandLayoutMetrics.cardWidthDp(1.0F) must equal 63", 63, HandLayoutMetrics.cardWidthDp(1f));
-        for (float scale : new float[]{1f, 1.3f, 1.5f, 2f}) {
-            assertEquals("new TableViewportPolicy(599, scale).playedCardFaceHeightDp() must equal Math.round(71 * 0.9F)", Math.round(71 * 0.9f), new TableViewportPolicy(599, scale).playedCardFaceHeightDp());
-            assertEquals("new TableViewportPolicy(600, scale).playedCardFaceHeightDp() must equal Math.round(78 * 0.9F)", Math.round(78 * 0.9f), new TableViewportPolicy(600, scale).playedCardFaceHeightDp());
-        }
-        assertEquals("HandLayoutMetrics.reservedHandHeightDp() must equal 116", 116, HandLayoutMetrics.reservedHandHeightDp());
-        assertEquals("HandLayoutMetrics.cardHeightDp() must equal 88", 88, HandLayoutMetrics.cardHeightDp());
-        assertThrows("The operation rejects its input with IllegalArgumentException.class", IllegalArgumentException.class,()->ro.whistlab.app.cards.CardFaceMetrics.atHeight(0));
-        assertThrows("The app rejects a negative card face", IllegalArgumentException.class,
-                () -> new ro.whistlab.app.cards.CardFaceMetrics(-1));
-    }
-
     @Test public void newGameListsSixModesWithStableSelectionInBothLanguages() {
         var modes = WhistUiText.MENU_MODES;
 
@@ -103,6 +46,10 @@ public final class GameTableLayoutComponentTest extends atf.gradle.audit.GradleA
     @Test public void undersizedRegionsFailInsteadOfInventingAValidLayout() {
 
         atf.gradle.audit.GradleInputs.fixture("Fixture before first assertion", "declared constant 1", 353, "declared constant 2", 100, "declared constant 3", 4, "declared constant 4", 102, "declared constant 5", 70, "declared constant 6", 260, "declared constant 7", 148, "declared constant 8", 8, "declared constant 9", 200, "declared constant 10", 400, "declared constant 11", 160, "declared constant 12", 7);
+        assertThrows("The app rejects a zero-height card face", IllegalArgumentException.class,
+                () -> ro.whistlab.app.cards.CardFaceMetrics.atHeight(0));
+        assertThrows("The app rejects a negative card face", IllegalArgumentException.class,
+                () -> new ro.whistlab.app.cards.CardFaceMetrics(-1));
         assertThrows("The operation rejects its input with IllegalArgumentException.class", IllegalArgumentException.class, () -> TableGeometry.arrange(353, 100, 4, 102, 70, 260, 148, 8));
         assertThrows("The operation rejects its input with IllegalArgumentException.class", IllegalArgumentException.class, () -> TableGeometry.arrange(200, 400, 4, 102, 70, 160, 148, 8));
         assertThrows("The operation rejects its input with IllegalArgumentException.class", IllegalArgumentException.class, () -> TableGeometry.arrange(353, 400, 7, 102, 70, 160, 148, 8));
