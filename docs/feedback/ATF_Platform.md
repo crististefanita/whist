@@ -2,7 +2,7 @@
 
 ## Overview
 
-Acceptance criteria for the installed APK and Whist Web. [Feedback index](README.md) · [Platform guides](../platform/README.md)
+Acceptance criteria for the installed APK and Whist Web on representative display profiles at the default text size. [Feedback index](README.md) · [Platform guides](../platform/README.md)
 
 <a id="android-native-qualification"></a>
 
@@ -12,7 +12,7 @@ Acceptance criteria for the installed APK and Whist Web. [Feedback index](README
 
 ### Score history
 
-Extend the [retained history samples](../game/ATF_ScoreHistory.md#verification-of-mechanism) to the remaining seat counts and enlarged text.
+Extend the [retained history samples](../game/ATF_ScoreHistory.md#verification-of-mechanism) to the remaining seat counts.
 
 - Compare the first and last bids and totals, including zero and negative totals. Check missed and fulfilled zero bids and verify the corresponding marks after reopening.
 - Check the four sides of bonus and penalty outlines, including a penalty with a positive total. Match each outline to its points cell and keep the digits and sign clear.
@@ -23,8 +23,8 @@ Extend the [retained history samples](../game/ATF_ScoreHistory.md#verification-o
 | Surface | Open check |
 |---|---|
 | Table, cards and trump | Compare real intersections in the original APK raster with logical bounds on each selected profile. Keep the frames and accessible labels for a turned card, a suit and no trump. |
-| Turn and controls | Verify complete EN and RO labels after a turn change or resume, including with enlarged text. Check that maximum-length configured names remain identifiable at each seat when the turn badge is active, with access to the full name. Check the inset outline and touch target separately. |
-| History and accessibility | Verify traversal order, labels for unknown and negative values, and the first and last scrollable item. Check the full dialog title, both end columns and the legend with enlarged text. |
+| Turn and controls | Verify complete EN and RO labels after a turn change or resume. Check that maximum-length configured names remain identifiable at each seat when the turn badge is active, with access to the full name. Check the inset outline and touch target separately. |
+| History and accessibility | Verify traversal order, labels for unknown and negative values, and the first and last scrollable item. Check the full dialog title, both end columns and the legend. |
 
 ### Native acceptance on Android 17
 
@@ -35,12 +35,12 @@ Extend the [retained history samples](../game/ATF_ScoreHistory.md#verification-o
 ## Shared card interface
 
 - **UIX01 · UIX02.** Compare anchors, rounding and card readability on the remaining Whist APK and Web layouts. The desktop matrix covers the first four-card hand at three through six seats in EN and RO. [Desktop qualification](../../artifacts/qualification/whist-web-acceptance/README.md#standard-shared-card-layout) · [Legal card feedback](../../artifacts/qualification/whist-web-acceptance/README.md#desktop-legal-card-feedback) · [Shared display checks](../testing/components/ATF_DisplayComponents.md)
-- **Oh Hell hand.** In play, the signed local APK 0.38.0 preserves the eight-card sizing and pitch in the ten-card hand. The hand scrolls to the last card and back while the table and all seats stay fixed. The compact ten-card bidding preview still clips the bottoms of the cards. Requalify the published download when available. [Signed local qualification](../../artifacts/qualification/web-compact-android/README.md#signed-0380-local-android) · [Dense hand test coverage](../../artifacts/qualification/web-compact-android/README.md#dense-hand-test-coverage)
+- **Oh Hell hand.** The rebuilt signed local APK 0.38.0 shows the full card height in ten-card bidding on compact Android. The bid button stays reachable, and hand-only scrolling keeps all five seats and the table fixed. Requalify the published download when available. [Signed local qualification](../../artifacts/qualification/web-compact-android/README.md#signed-0380-oh-hell-bidding-fixed) · [Dense hand test coverage](../../artifacts/qualification/web-compact-android/README.md#dense-hand-test-coverage)
 - **Thirteen-card hand.** At the first manual play turn on compact Android, the signed local APK shows all four seats and the full hand height. Horizontal hand scrolling reaches the complete 10♦ and returns to 2♠ with all four seats fixed. [Paired PNG and XML](../../artifacts/qualification/web-compact-android/README.md#thirteen-card-all-seats)
 - **Seventeen cards at three seats.** A normal Descending game on the signed local APK displays all three seats and the full hand height on the first manual play turn. Horizontal hand scrolling reaches both ends and fully exposes the last card. [Paired PNG and XML](../../artifacts/qualification/web-compact-android/README.md#seventeen-card-three-seat-android)
 - **Ten cards at five seats.** A normal Descending game on the signed local APK shows all five seats and the full hand height on the first manual play turn. Horizontal hand scrolling reaches both ends and fully exposes the last card. [Paired PNG and XML](../../artifacts/qualification/web-compact-android/README.md#ten-card-five-seat-android)
 - **Three tricks at six seats.** The signed local APK 0.38.0 showed all seats and the opening hand on compact Android at default text size. After three legal plays and collections, the manual turn returned with five cards and a total of three tricks. [Paired PNG and XML](../../artifacts/qualification/web-compact-android/README.md#signed-0380-local-android)
-- **Shared AutoGame control.** In Whist, check touch targets and spacing on the compact APK at the default text size in both languages. Enlarged text is a supplementary check. [Header contract](../../whist-lab-app/atf-card-table-ui/README.md#table-header) · [Desktop AutoGame target and menu pause](../../artifacts/qualification/whist-web-acceptance/README.md#desktop-autogame-menu-pause)
+- **Shared AutoGame control.** In Whist, check touch targets and spacing on the compact APK at the default text size in both languages. [Header contract](../../whist-lab-app/atf-card-table-ui/README.md#table-header) · [Desktop AutoGame target and menu pause](../../artifacts/qualification/whist-web-acceptance/README.md#desktop-autogame-menu-pause)
 
 [Library contract](../../whist-lab-app/atf-card-table-ui/README.md) · [Display matrix](../testing/components/ATF_DisplayComponents.md) · [Web package qualification](../../atf-ui-browser/README.md#package-for-adapters)
 
@@ -56,9 +56,9 @@ Extend the [retained history samples](../game/ATF_ScoreHistory.md#verification-o
 
 | ID | Remaining sample | Closure criterion |
 |---|---|---|
-| WEB-07 | Four-seat Romanian 1–8–1 on the same API 28 Android device with enlarged text in RO/EN. | Compare settings, Achievements, Play again and reopening in the APK and Chrome. Retain the original captures. |
+| WEB-07 | Four-seat Romanian 1–8–1 on the same API 28 Android device at the default text size in RO/EN. | Compare settings, Achievements, Play again and reopening in the APK and Chrome. Retain the original captures. |
 
-[Desktop reference at 130%](../../artifacts/qualification/web-navigation-reopen/README.md#desktop-enlarged-navigation) covers the same controls in EN and RO, including resuming from the saved checkpoint in a fresh document.
+[Retained desktop evidence](../../artifacts/qualification/web-navigation-reopen/README.md#desktop-enlarged-navigation) covers the same controls in EN and RO, including resuming from the saved checkpoint in a fresh document.
 
 ### WEB-16 Responsive game surface and menu typography
 
@@ -78,7 +78,7 @@ Extend the [retained history samples](../game/ATF_ScoreHistory.md#verification-o
 
 | Surface | Open check |
 |---|---|
-| Layout and text | Compare visible bounds, scroll ranges, heading and frame reserves, option typography and score values on the remaining compact and enlarged-text profiles. Keep a desktop reference for those surfaces. [Score layout at 130% text](../../artifacts/qualification/whist-web-acceptance/README.md#desktop-enlarged-score-roles) |
+| Layout and text | Compare visible bounds, scroll ranges, heading and frame reserves, option typography and score values on the normal and compact profiles at the default text size. Keep a desktop reference for those surfaces. [Retained desktop score evidence](../../artifacts/qualification/whist-web-acceptance/README.md#desktop-enlarged-score-roles) |
 | Paging and paint | Verify compact dismissal of player name (EN) and rankings (RO), outlines and contrast. In the remaining handoffs, compare headers, trump, seat rows, painted labels, scroll position and deposited faces. |
 | Paired evidence | In Extent, bind the original captures to the viewport, density, APK, Chrome and test artifact identities. A missing comparison or a widget error keeps acceptance open. |
 

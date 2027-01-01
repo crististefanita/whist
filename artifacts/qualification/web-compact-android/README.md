@@ -300,3 +300,18 @@ The exact signed candidate (version code 95, SHA-256 `6589b42cc0fd…`) ran norm
 [Candidate receipt and indexed PNG/XML originals](../local-0380-qualification.json)
 
 RAG admitted 386 invocations from Bidding, Display and Card Table Core on the exact candidate inputs. The full advisory is BLOCKED. The published Oh Hell download and the native APK–Chrome comparison have their own acceptance criteria.
+
+<a id="signed-0380-oh-hell-bidding-fixed"></a>
+
+### Full ten-card bidding hand on the rebuilt APK
+
+The rebuilt local APK 0.38.0 (version code 95, SHA-256 542e905f529a…) was exercised on the same Android API 28 compact profile at 720 × 1280 and 440 dpi with default text size.
+
+| Checkpoint | Observation |
+|---|---|
+| Bidding at five seats | The hand viewport grew from 283 to 319 px. The rendered cards show their full height, all five seats are visible and the confirmation button is reachable. |
+| Playing | The hand viewport measured 319 px. The 173 px card width and 69 px pitch matched the eight-card reference. Hand scroll followed 7♠ → K♦ → 7♠ with the table and seats fixed. |
+
+[Candidate receipt and indexed PNG/XML originals](../oh-hell-0380-bidding-fixed.json)
+
+RAG admitted 386 component invocations for the rebuilt source. The full advisory remains BLOCKED.

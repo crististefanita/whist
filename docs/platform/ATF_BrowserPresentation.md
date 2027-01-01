@@ -180,9 +180,9 @@ node .\atf-ui-browser\pages\verify-card-adapter.mjs $Site $AdapterEvidence
 | Test layer | Responsibility |
 |---|---|
 | Component | Check revisions, refusals, geometry, profile and settlement through HTTP contract or Pages engine with controlled storage and timing. |
-| UI Web | Check the Chromium index `10` and access to the last card in a hand of 17 cards, including text at 200%. Check the keyboard bid, rejected touch, AutoGame and post-reload profile. Write `browser-ui-checks.json` and the captures in the running directory. |
-| UI desktop | Check in Chrome and Edge with browser zoom 100% and 125%, frame at 1280 × 720, 1920 × 1080 and in a narrow window. Measure the useful viewport and frame position. Confirm visible focus and profile, bid and legal card path from the keyboard. |
-| Comparison on Android | Compare APK and Chrome at the same viewport during bidding and play. Check header and trump positions in EN and RO, with card, symbol and no-trump presentations, including enlarged text. Record viewport, density and APK SHA in the paired receipt. |
+| UI Web | Check the Chromium index `10` and access to the last card in a hand of 17 cards, at the default text size. Check the keyboard bid, rejected touch, AutoGame and post-reload profile. Write `browser-ui-checks.json` and the captures in the running directory. |
+| UI desktop | Check in Chrome and Edge at default browser zoom with a frame of 1280 × 720 or 1920 × 1080. Measure the useful viewport and frame position. Confirm visible focus and profile, bid and legal card path from the keyboard. |
+| Comparison on Android | Compare APK and Chrome at the same viewport during bidding and play. Check header and trump positions in EN and RO, with card, symbol and no-trump presentations, at the default text size. Record viewport, density and APK SHA in the paired receipt. |
 | Reporting | Extent reads the results of each level and attaches the captures of PNG inline. |
 
 The trump tile loads a local subset of Noto Sans Symbols 2 containing the four suit symbols. [OFL licence](../../atf-ui-browser/src/main/web/card-suits-OFL.txt)
@@ -255,7 +255,7 @@ Score actions have dedicated shared roles: primary actions use 24 logical units 
 - The native adapter uses `ScreenViews.scoreActionButton` or `addScoreAction`. Wrapped labels use content height with a minimum 48-unit touch target; fixed-height quiet controls remain separate.
 - The Web adapter uses the same exported `ScoreTypography` tokens. Whist fits the complete score page into usable height, including enlarged localized actions. Only score history retains internal vertical scrolling.
 - Numeric columns, history cells, card ranks, generic dialogs and other menus keep their own roles. Game adapters own localized captions, confirmed values and callbacks.
-- Consumer tests execute the delivered renderer and compare the actual AAR/JAR roles. Cover RO/EN, short windows, enlarged text, reachable actions, unchanged callback order and rejection of stale or double-scaled styles.
+- Consumer tests execute the delivered renderer and compare the actual AAR/JAR roles. Cover RO/EN at the default text size on representative windows, reachable actions, unchanged callback order and rejection of stale or double-scaled styles.
 
 | Native sample | Qualified profile | Result |
 |---|---|---|

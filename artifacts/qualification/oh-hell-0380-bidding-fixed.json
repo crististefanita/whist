@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "scope": "Ten-card Oh Hell bidding fit and normal hand-only scroll on the rebuilt signed Android candidate",
+  "apk": {
+    "status": "PASS",
+    "scope": "Independent local audit of the canonical TEST-signed APK",
+    "packageId": "ro.whistlab.app",
+    "versionName": "0.38.0",
+    "versionCode": 95,
+    "apkPath": "C:/work/2/whist/w0380-oh10-bidding-rag/0.38.0/WhistLab-0.38.0.apk",
+    "apkBytes": 2274589,
+    "apkSha256": "542e905f529a2f90fa538faf204a789c93ccc630501d6120408040d8524fa799",
+    "certificateSha256": "b80c45a9b52ef0c83dcb929ba4aeb8775c836e5e6d587324d7ec725c079fb4c3",
+    "previousPublishedSha256": "1b27f0a2cbae07a70a889ca39b77a19de33ee307de72959a7287461a8d4a2e45",
+    "alignment": "PASS",
+    "build": {
+      "path": "C:/work/2/whist/w0380-oh10-bidding-rag/build-receipt.json",
+      "bytes": 983,
+      "sha256": "d7119c38c785d73cdfbc08ed2155070f87b8c6a32bbb5badbc0e088a4b975f21"
+    },
+    "audit": {
+      "path": "C:/work/2/whist/oh10-bidding-fix-proof/apk-audit.json",
+      "bytes": 588,
+      "sha256": "fa60df5e0614d80fbc9a65f8daa814b169aece99d2d9b4379e28f6b7d22a61cf"
+    },
+    "versionedEnglish": "2b197ceb5ad9e86e1bd712a52c71c8a2265b891c",
+    "versionedRomanian": "852d22aafbdaf788407b72147acb472bea169b5c",
+    "sharedJarRepository": "C:/work/3/whist-jars/maven-repository",
+    "sourceParents": {
+      "english": "a2c1343ec5300b152ea9f505f9bcc251ca5b1bc3",
+      "romanian": "7a0b9ca8947f7268257f3208475eb31b782782c3"
+    }
+  },
+  "android": {
+    "serial": "127.0.0.1:5555",
+    "api": 28,
+    "profile": "720x1280@440",
+    "fontScale": "default",
+    "bootId": "d00304f2-6bfe-4d88-a8e9-06a8b5192ae2",
+    "sameBootAsPrior": true,
+    "sameBootAsBiddingBaseline": true,
+    "restoration": {
+      "status": "PASS",
+      "user": 10,
+      "leaseId": "270137eed5364ecfb29cba38d9b0111f",
+      "leaseReleased": true,
+      "scopedPackageRemoved": "ro.whistlab.app",
+      "isolatedTestUser": 10
+    },
+    "originalsVerified": 76,
+    "receipt": {
+      "path": "C:/work/2/whist/oh10-bidding-fix-device/run-01/oh-hell-0380-bidding-fixed.json",
+      "bytes": 26166,
+      "sha256": "ee00ab24aaa898314b4162d77fb5402fb1246b9a7ac12dae511ca2967ce11966"
+    }
+  },
+  "ohHell": {
+    "players": 5,
+    "cards": 10,
+    "seats": [
+      "Dinu",
+      "Dora",
+      "Luca",
+      "Nora",
+      "You"
+    ],
+    "handWidth": 664,
+    "faceWidth": 173,
+    "pitch": 69,
+    "previousBiddingHeight": 283,
+    "biddingHeight": 319,
+    "playingHeight": 319,
+    "previous": {
+      "path": "C:/work/2/whist/apk0380-device/run-03/oh-hell-0380-compact.json",
+      "bytes": 22260,
+      "sha256": "a3f391dcb3c1c46a53410baa0b6c6ace8a8ccd5fdb9e7d15bfe31f51d6982d10"
+    },
+    "biddingConfirm": {
+      "rect": [
+        364,
+        503,
+        691,
+        635
+      ],
+      "clickable": true,
+      "width": 327,
+      "height": 132
+    },
+    "renderedFace": {
+      "bidding": {
+        "face": "K♦",
+        "first": 1354,
+        "last": 1708,
+        "heightPx": 355,
+        "logicalHeight": 236.66666666666666,
+        "viewportBottom": 1713
+      },
+      "playing": {
+        "face": "K♦",
+        "first": 1355,
+        "last": 1707,
+        "heightPx": 353,
+        "logicalHeight": 235.33333333333334,
+        "viewportBottom": 1713
+      }
+    },
+    "scrollCards": [
+      "7♠",
+      "K♦",
+      "7♠"
+    ],
+    "captures": {
+      "bidding": {
+        "png": "oh-hell/10/bidding.png",
+        "xml": "oh-hell/10/bidding.xml",
+        "observation": {
+          "file": "oh-hell/10/bidding.json",
+          "bytes": 4652,
+          "sha256": "2a79a1887f10b7450c68d278c814e08560fe2408cd7f14a5952576ed94d65d6f"
+        },
+        "synchronized": true,
+        "synchronization": "app-pixel-bracket"
+      },
+      "biddingEnd": {
+        "png": "oh-hell/10/bidding-last.png",
+        "xml": "oh-hell/10/bidding-last.xml",
+        "observation": {
+          "file": "oh-hell/10/bidding-last.json",
+          "bytes": 4669,
+          "sha256": "913c18ea465b817d35c58c92173f78ff52ed9a4f1c6719dfc93e8e316cbb52bc"
+        },
+        "synchronized": true,
+        "synchronization": "app-hierarchy-bracket"
+      },
+      "untouched": {
+        "png": "oh-hell/10/untouched.png",
+        "xml": "oh-hell/10/untouched.xml",
+        "observation": {
+          "file": "oh-hell/10/untouched.json",
+          "bytes": 4709,
+          "sha256": "d716bfc490bed68ecc4249d014744c179faf9b5871eb633e15862fb5cf51f74f"
+        },
+        "synchronized": true,
+        "synchronization": "app-hierarchy-bracket"
+      },
+      "first": {
+        "png": "oh-hell/10/toward-first-2.png",
+        "xml": "oh-hell/10/toward-first-2.xml",
+        "observation": {
+          "file": "oh-hell/10/toward-first-2.json",
+          "bytes": 4333,
+          "sha256": "2ca2aa73df12f728e1ceb640fbbdf65f7014f313373fd19976675de74787a1c0"
+        },
+        "synchronized": true,
+        "synchronization": "app-pixel-bracket"
+      },
+      "end": {
+        "png": "oh-hell/10/toward-last-2.png",
+        "xml": "oh-hell/10/toward-last-2.xml",
+        "observation": {
+          "file": "oh-hell/10/toward-last-2.json",
+          "bytes": 4280,
+          "sha256": "0357e73cbbcce1e8519879d997bfe9a05cbbd201ef1727e40b46fbd3d78641f0"
+        },
+        "synchronized": true,
+        "synchronization": "app-pixel-bracket"
+      },
+      "returned": {
+        "png": "oh-hell/10/return-1.png",
+        "xml": "oh-hell/10/return-1.xml",
+        "observation": {
+          "file": "oh-hell/10/return-1.json",
+          "bytes": 4534,
+          "sha256": "0d9ee2623e7fda14ff9074b32ea43e476b8ee1c239a8af307ebcc2169bcc0c07"
+        },
+        "synchronized": true,
+        "synchronization": "app-hierarchy-bracket"
+      }
+    }
+  },
+  "rag": {
+    "verdict": "BLOCKED",
+    "checksBlocked": [
+      "QUALIFICATION_STATE",
+      "DOCUMENTATION_EDITIONS",
+      "COMPONENT_EXTENT",
+      "COMPONENT_SOURCE_BINDING",
+      "E2E_SCOPE"
+    ],
+    "adjudication": {
+      "path": "C:/work/2/whist/w0380-oh10-bidding-rag/rag-verdict-local.json",
+      "bytes": 130053,
+      "sha256": "1149a692887326887eb882a9d3e69e166d56f7a3b5b554b75f98a8b271f1a7d4"
+    },
+    "verification": {
+      "log": "C:/work/2/whist/w0380-oh10-bidding-rag/rag-verdict-local.log",
+      "receipt": {
+        "candidateManifestSha256": "1c953a55b9b5671f44a8166672e7b8c7802dc5ca047be2b8c777f0b531ecc9cd",
+        "verdictSha256": "1149a692887326887eb882a9d3e69e166d56f7a3b5b554b75f98a8b271f1a7d4",
+        "mayPromote": false,
+        "verdict": "BLOCKED",
+        "mayPublish": false,
+        "maySign": false,
+        "status": "PASS",
+        "releaseVersion": "0.38.0",
+        "checks": 19,
+        "humanReviewRequired": true
+      }
+    },
+    "components": [
+      {
+        "name": "whist-lab-app-bidding",
+        "invocations": 255
+      },
+      {
+        "name": "whist-lab-app-display",
+        "invocations": 87
+      },
+      {
+        "name": "whist-lab-app-card-table-core",
+        "invocations": 44
+      }
+    ],
+    "signedSourceDocumentation": {
+      "evidence": {
+        "path": "C:/work/2/whist/oh10-bidding-fix-proof/signed-source-doc-review.json",
+        "bytes": 432,
+        "sha256": "d3029ac00b66c4c255370957d9c4dcc5b80628140527b16b2269c80dfbc23ca2"
+      },
+      "problems": [
+        "Markdown structure differs: docs/governance/ATF_TestChangeProposals.md",
+        "The English review does not match the pinned pair.",
+        "The current Romanian documentation differs from the reviewed pair."
+      ]
+    }
+  }
+}

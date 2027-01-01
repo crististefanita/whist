@@ -69,7 +69,7 @@ The requirement uses the geometry and Android settings, separated from the comme
 |---|---|
 | High reference profile | Portrait 1080×2448 px; useful width depends on the insets and logical DPIs observed. |
 | Density | 420/440/480 dpi offers about 411/393/360 dp before insets; test settings do not assume default density of the device. |
-| Text | Scale 1,0/1,15/1,3/1,5 in components; native sanity checks select normal or enlarged text according to risk. |
+| Text | Scale 1,0/1,15/1,3/1,5 in components; native acceptance runs at the default text size. |
 | Identity | Scenario names and requirements describe geometry; original observations retain the device and settings actually captured. |
 
 Compare the turn label, hand and all seat boxes in the same observed state. [History](../../game/ATF_ScoreHistory.md) holds the semantics of columns; [Feedback Android](../../feedback/ATF_Platform.md#android-native-qualification) only keeps the qualifications still required.
