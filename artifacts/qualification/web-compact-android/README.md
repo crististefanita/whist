@@ -265,3 +265,22 @@ The supplementary PNGs show the six cards of the second trick, then the winner�
 [Local qualification and PNG/XML index](../fan8-six-second-trick-qualification.json)
 
 The bid band and rounded opponent arc moved to portable JUnit. The normal Gradle flow passed 90/90 on the baseline, then 88/88 Display and 49/49 portable units. Extent shrunk by 188,904 B.
+
+<a id="compact-six-seat-third-trick"></a>
+
+### Third trick and turn handoff
+
+A normal game on the same compact Android profile with default text size covers three consecutive collections. The six seats stayed fixed through the fourth manual turn.
+
+| Checkpoint | Play | Hand | Tricks credited |
+|---|---|---:|---|
+| First manual turn | All six bids recorded | 8 | 0 |
+| First collection and handoff | J♦ | 7 | Dinu received the first trick |
+| Second collection and handoff | A♠ | 6 | The player received the second trick |
+| Third collection and handoff | 5♦ | 5 | Teo received the third trick. The settled total stayed at 3. |
+
+A transient PNG shows five deposits in the third trick. The paired checkpoints confirm that those cards cleared, Teo opened the fourth trick with 7♣, and play returned to the human.
+
+[Local qualification and PNG/XML index](../fan8-six-third-trick-qualification.json)
+
+The table containment matrix moved to portable JUnit. The normal Gradle flow passed 88/88 on the baseline, then 87/87 Display and 50/50 portable units. Extent shrunk by 16,736 B.

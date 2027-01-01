@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "scope": "Local native compact six-seat handoff after three completed tricks",
+  "signed": {
+    "path": "C:/work/2/whist/fan8-six-display-proof/local-qa-build.json",
+    "bytes": 778,
+    "sha256": "a031e5f981f493d424c5e4331269427c87b525f9bc5576e108b6d2b7aa3fb63c"
+  },
+  "sourceEquivalence": {
+    "path": "C:/work/2/whist/fan8-six-third-trick-proof/source-equivalence.json",
+    "bytes": 775,
+    "sha256": "a15d481410f5a12c47a0024d45134fc606a6ba306e9730e4011672567699a7b5"
+  },
+  "device": {
+    "api": 28,
+    "profile": "720x1280@440",
+    "fontScale": "default",
+    "seats": [
+      "Alex",
+      "Dinu",
+      "Ion",
+      "Teo",
+      "Toma",
+      "You"
+    ],
+    "bidsRecorded": 6,
+    "playedCards": [
+      "J♦",
+      "A♠",
+      "5♦"
+    ],
+    "winners": [
+      "Dinu",
+      "You",
+      "Teo"
+    ],
+    "handSizes": [
+      8,
+      7,
+      6,
+      5
+    ],
+    "wonTotals": [
+      0,
+      1,
+      2,
+      3,
+      3
+    ],
+    "humanCardTaps": 3,
+    "gameplayScrollGestures": 0,
+    "nextManualTurn": true,
+    "nextTrickOpening": {
+      "player": "Teo",
+      "card": "7♣"
+    },
+    "captures": {
+      "bidding": {
+        "png": "physical-gestures/bidding.png",
+        "xml": "physical-gestures/bidding.xml",
+        "observation": {
+          "file": "physical-gestures/bidding.json",
+          "bytes": 5597,
+          "sha256": "cc73a627b2f7f8a3f5b7a907cd73a379ff7c0752fc0e180d13f48104fb5f848b"
+        },
+        "synchronized": true,
+        "synchronization": "app-pixel-bracket"
+      },
+      "firstManual": {
+        "png": "physical-gestures/untouched-playing.png",
+        "xml": "physical-gestures/untouched-playing.xml",
+        "observation": {
+          "file": "physical-gestures/untouched-playing.json",
+          "bytes": 6912,
+          "sha256": "d584a96fc6427e83b487a0d01f6da0473ac5a5f6227c52e7a492c921236ef3f5"
+        },
+        "synchronized": true,
+        "synchronization": "app-pixel-bracket"
+      },
+      "firstCollected": {
+        "png": "physical-gestures/trick-1-observation-02.png",
+        "xml": "physical-gestures/trick-1-observation-02.xml",
+        "observation": {
+          "file": "physical-gestures/trick-1-observation-02.json",
+          "bytes": 6567,
+          "sha256": "fcb28c400ed9b0aca5239459d087d94a1ff203fbed1752635ef635518f781d5e"
+        },
+        "synchronized": true,
+        "synchronization": "app-pixel-bracket"
+      },
+      "firstHandoffConfirmed": {
+        "png": "physical-gestures/trick-1-observation-03.png",
+        "xml": "physical-gestures/trick-1-observation-03.xml",
+        "observation": {
+          "file": "physical-gestures/trick-1-observation-03.json",
+          "bytes": 6566,
+          "sha256": "aa3d4b2fc94c6f724b3e61ab7eb7aaaa3f0b0d6aadee459b53bc5bea74b72cda"
+        },
+        "synchronized": true,
+        "synchronization": "app-pixel-bracket"
+      },
+      "secondCollected": {
+        "png": "physical-gestures/trick-2-observation-01.png",
+        "xml": "physical-gestures/trick-2-observation-01.xml",
+        "observation": {
+          "file": "physical-gestures/trick-2-observation-01.json",
+          "bytes": 6488,
+          "sha256": "571753e856d38db9cfa1e2cc08a78d8452a5f1f740b6ac7e29aa8f057616a868"
+        },
+        "synchronized": true,
+        "synchronization": "app-hierarchy-bracket"
+      },
+      "secondHandoffConfirmed": {
+        "png": "physical-gestures/trick-2-observation-02.png",
+        "xml": "physical-gestures/trick-2-observation-02.xml",
+        "observation": {
+          "file": "physical-gestures/trick-2-observation-02.json",
+          "bytes": 6264,
+          "sha256": "a3ca2095b9e3f91c1b99e451ed5455dc7047651cf50b53e17a6e518f235e60ce"
+        },
+        "synchronized": true,
+        "synchronization": "app-pixel-bracket"
+      },
+      "thirdCollected": {
+        "png": "physical-gestures/trick-3-observation-01.png",
+        "xml": "physical-gestures/trick-3-observation-01.xml",
+        "observation": {
+          "file": "physical-gestures/trick-3-observation-01.json",
+          "bytes": 5723,
+          "sha256": "b1e09b7fdf0cc14991cbd3bb4bbffb8986cbc5a1fdac411474e43d78f694e26a"
+        },
+        "synchronized": true,
+        "synchronization": "app-hierarchy-bracket"
+      },
+      "thirdHandoffConfirmed": {
+        "png": "physical-gestures/trick-3-observation-02.png",
+        "xml": "physical-gestures/trick-3-observation-02.xml",
+        "observation": {
+          "file": "physical-gestures/trick-3-observation-02.json",
+          "bytes": 5499,
+          "sha256": "270d7f589bfb9fe51055a4d274ea4d039e4f20f43e310a686308576c70fc7856"
+        },
+        "synchronized": true,
+        "synchronization": "app-pixel-bracket"
+      }
+    },
+    "thirdTransient": [
+      "physical-gestures/trick-3-transient-png/000.png",
+      "physical-gestures/trick-3-transient-png/001.png",
+      "physical-gestures/trick-3-transient-png/002.png"
+    ],
+    "originalsVerified": 89,
+    "restoration": "PASS",
+    "receipt": {
+      "path": "C:/work/2/whist/fan8-six-third-trick-device-20270101/run-01/fan8-six-third-trick-device-proof.json",
+      "bytes": 26278,
+      "sha256": "ad41a681ec4bf745999e387c07f29c42a55843aa1c5cd76d2ff0a328f282d42c"
+    }
+  },
+  "display": {
+    "componentBefore": 88,
+    "componentAfter": 87,
+    "portableUnitBefore": 49,
+    "portableUnitAfter": 50,
+    "savedExtentBytes": 16736,
+    "comparison": {
+      "path": "C:/work/2/whist/fan8-six-third-trick-proof/display-shift-comparison.json",
+      "bytes": 1820,
+      "sha256": "6da88166309a13e79bad92fd1b9d8ed8557f601c3865bdd26745e77a6f649409"
+    }
+  }
+}
