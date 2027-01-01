@@ -5612,3 +5612,33 @@ testChanges:
       - config/atf-component-dependencies.json
       - config/atf-component-reader-seals.json
 ```
+
+## Refuzurile la publicarea rapoartelor
+
+```yaml
+testChanges:
+  - id: REPORT-PUBLICATION-REFUSAL-UNIT-EN
+    status: ACTIVE
+    base: 5c9abbcd428ab3e3c9c660063acafd7bf5866070
+    expires: 2027-01-31
+    reason: Verificăm refuzurile controlate la nivel unitar. Extent păstrează proba cu respingerea și promovarea raportului din zona de pregătire.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfUnitSuite,AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/acceptance/ComponentPublicationComponentTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/acceptance/ComponentPublicationRefusalUnitTest.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+  - id: REPORT-PUBLICATION-REFUSAL-UNIT-RO
+    status: ACTIVE
+    base: ecf7beff73aef1385023c10a67ce7b7cb6cbfd20
+    expires: 2027-01-31
+    reason: Verificăm refuzurile controlate la nivel unitar. Extent păstrează proba cu respingerea și promovarea raportului din zona de pregătire.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfUnitSuite,AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/acceptance/ComponentPublicationComponentTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/acceptance/ComponentPublicationRefusalUnitTest.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+```

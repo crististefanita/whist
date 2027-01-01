@@ -6,6 +6,7 @@ import atf.tests.learning.EvidenceSelectionPolicyUnitTest;
 import atf.tests.learning.InlineComparisonValuesUnitTest;
 import atf.tests.learning.LearningReceiptAdmissionUnitTest;
 import atf.tests.learning.LearningReportHtmlAuditUnitTest;
+import atf.tests.reporting.acceptance.ComponentPublicationRefusalUnitTest;
 import atf.tests.reporting.acceptance.NativeModuleResultsUnitTest;
 import atf.tests.reporting.acceptance.heap.ReportHeapProfileUnitTest;
 import atf.tests.reporting.autonomy.DetachedReviewUnitTest;
@@ -54,6 +55,7 @@ class GameEvidenceBodiesContractTest {
                 entry(LearningReportHtmlAuditUnitTest.class, 7L),
                 entry(ReportHeapProfileUnitTest.class, 1L),
                 entry(NativeModuleResultsUnitTest.class, 4L),
+                entry(ComponentPublicationRefusalUnitTest.class, 5L),
                 entry(BrowserFlowBudgetUnitTest.class, 7L),
                 entry(BrowserEvidenceShapeUnitTest.class, 16L));
         var request = LauncherDiscoveryRequestBuilder.request()
