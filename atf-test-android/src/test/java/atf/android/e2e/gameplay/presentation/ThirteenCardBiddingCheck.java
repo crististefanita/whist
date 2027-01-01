@@ -18,7 +18,6 @@ import atf.android.e2e.display.profile.ResponsiveDisplayProfile;
 import atf.android.e2e.display.support.GameplayDisplay.DisplayProfile;
 import atf.android.e2e.driver.AndroidUiDriver;
 import atf.android.e2e.driver.AndroidUiDriver.Bounds;
-import atf.android.e2e.driver.hierarchy.HierarchyDocument;
 import atf.android.e2e.support.AndroidUiFlowTrace;
 import atf.reporting.contract.AtfAssertion;
 import atf.reporting.contract.AtfGherkinKeyword;
@@ -27,11 +26,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Map;
-import java.util.Optional;
 import java.util.Set;
 
 /** Verifies one thirteen-card bidding configuration. */
@@ -40,7 +36,6 @@ final class ThirteenCardBiddingCheck {
     private static final String SUBMIT = "Place bid";
     private static final String BOARD = "Playing surface";
     private static final String BIDDING_CAPTURE = "whist-lab-thirteen-card-bidding-";
-    private static final int MAX_STRIP_SWIPES = 24;
 
     private ThirteenCardBiddingCheck() {}
 
@@ -83,20 +78,21 @@ final class ThirteenCardBiddingCheck {
         List<Bounds> seats = anchors.seats();
         double densityScale = effectiveDensityScale(adb.run("shell", "wm", "density").output());
         List<Integer> expectedBids = java.util.stream.IntStream.rangeClosed(0, 13).boxed().toList();
-        Optional<Bounds> strip = bidStrip(bidding, anchors);
-        BidStripScan scan = strip.isPresent()
-                ? inspectBidStrip(adb, ui, bidding, strip.orElseThrow(), anchors, expectedBids, densityScale,
-                        captureKey, checkpointEvidence)
-                : inspectBidGrid(ui, bidding);
+        var grid = FixedBidGridObservation.read(ui, bidding, boardBounds);
+        boolean allBidsAccessible = !grid.scrolls() && grid.bids().size() == expectedBids.size()
+                && new LinkedHashSet<>(grid.bids()).equals(new LinkedHashSet<>(expectedBids));
+        String selected = FixedBidGridObservation.select(ui, bidding, expectedBids.getLast());
+        boolean gridAndAnchorsFixed = anchors.equals(anchors(ui, selected))
+                && grid.equals(FixedBidGridObservation.read(ui, selected, boardBounds));
+        FixedBidGridObservation.select(ui, selected, expectedBids.getFirst());
+        String afterChoiceChanges = captureHierarchy(ui, captureKey + "-selected-first", checkpointEvidence);
+        gridAndAnchorsFixed &= anchors.equals(anchors(ui, afterChoiceChanges))
+                && grid.equals(FixedBidGridObservation.read(ui, afterChoiceChanges, boardBounds));
         evidence.addAll(checkpointEvidence);
-        boolean allBidsAccessible = scan.bids().size() == expectedBids.size()
-                && new LinkedHashSet<>(scan.bids()).equals(new LinkedHashSet<>(expectedBids));
-        List<Bounds> bidBounds = scan.bounds();
+        List<Bounds> bidBounds = grid.bounds();
         int minimumBidWidth = bidBounds.stream().mapToInt(bid -> width(bid)).min().orElse(0);
         int minimumBidHeight = bidBounds.stream().mapToInt(bid -> height(bid)).min().orElse(0);
-        boolean bidTargetsRemainAccessible = allBidsAccessible
-                && minimumBidWidth >= Math.round(48 * densityScale * 0.95)
-                && minimumBidHeight >= Math.round(48 * densityScale * 0.95);
+        boolean bidTargetsRemainAccessible = allBidsAccessible && grid.independentTargets(densityScale);
         AndroidUiDriver.ElementSize submitSize = ui.buttonSize(bidding, SUBMIT);
         boolean submitRemainsCompact =
                 Math.abs(submitSize.widthPixels() - Math.round(119 * densityScale)) <= 1
@@ -107,7 +103,7 @@ final class ThirteenCardBiddingCheck {
         boolean allControlsInsideTable = controls.stream().allMatch(control -> contains(boardBounds, control));
         boolean controlsAvoidSeats = controls.stream()
                 .noneMatch(control -> seats.stream().anyMatch(seat -> overlaps(control, seat)))
-                && strip.filter(bounds -> seats.stream().anyMatch(seat -> overlaps(bounds, seat))).isEmpty();
+                && bidBounds.stream().noneMatch(control -> overlaps(control, submitBounds));
         boolean submitAboveHand = submitBounds.bottom() < handBounds.top();
         boolean headerVisible =
                 ui.hasText(bidding, "Whist · Descending")
@@ -146,9 +142,8 @@ final class ThirteenCardBiddingCheck {
                         + "; hand bounds="
                         + handBounds
                         + "; bid values="
-                        + scan.bids()
-                        + "; layout="
-                        + (strip.isPresent() ? "horizontal strip" : "grid")
+                        + grid.bids()
+                        + "; horizontal bid scrolling=" + grid.scrolls()
                         + "; bid bounds="
                         + bidBounds
                         + "; submit="
@@ -163,8 +158,7 @@ final class ThirteenCardBiddingCheck {
                                 : captured.getWidth() + "x" + captured.getHeight());
         boolean profilePass =
                 allBidsAccessible
-                        && scan.fixed()
-                        && scan.returned()
+                        && gridAndAnchorsFixed
                         && bidTargetsRemainAccessible
                         && submitRemainsCompact
                         && submitAboveHand
@@ -183,22 +177,20 @@ final class ThirteenCardBiddingCheck {
                 "Four-player Descending · hand 13 · legal bids 0–13",
                 checkpointEvidence,
                 "Inspect the bid controls, fixed player seats, header and physical display capture",
-                "Bids 0–13 can be fully exposed; targets and seat geometry stay within the table",
+                "Bids 0–13 fit immediately; selection leaves the grid, seats and confirmation fixed",
                 diagnostic,
                 Duration.ofNanos(System.nanoTime() - started).toMillis(),
                 List.of(
                         new AtfAssertion(
-                                strip.isPresent() ? "The complete bid strip is reachable" : "The entire bid grid fits",
-                                "0 through 13 fully visible", scan.bids().toString(), allBidsAccessible),
+                                "The entire fixed bid grid fits",
+                                "0 through 13 visible without scrolling", grid.bids().toString(), allBidsAccessible),
                         new AtfAssertion(
-                                "Bid strip restores its initial position with fixed table geometry",
-                                "Fixed Confirm, seats, table and hand; return to bid 0 within the strip",
-                                strip.isPresent() ? "fixed=" + scan.fixed() + "; returned=" + scan.returned()
-                                        : "Grid uses no horizontal strip",
-                                scan.fixed() && scan.returned()),
+                                "Selecting bids 13 and 0 preserves table anchors",
+                                "Fixed confirmation, grid, seats, board and hand",
+                                "fixed=" + gridAndAnchorsFixed, gridAndAnchorsFixed),
                         new AtfAssertion(
-                                "All bid choices preserve 48 dp hit targets",
-                                "minimum 48 dp",
+                                "Each compact bid has a separate usable hit target",
+                                "minimum 20 dp with no overlap",
                                 minimumBidWidth
                                         + "x"
                                         + minimumBidHeight
@@ -261,13 +253,12 @@ final class ThirteenCardBiddingCheck {
                                 fullResolutionCapture)),
                 profilePass ? AtfReportStatus.PASS : AtfReportStatus.FAIL);
         assertTrue(
-                allBidsAccessible && scan.fixed() && scan.returned(),
-                "The complete 0–13 bid domain and stable anchors could not be verified at "
-                        + profile.name() + "; " + diagnostic + "; fixed=" + scan.fixed()
-                        + "; returned=" + scan.returned());
+                allBidsAccessible && gridAndAnchorsFixed,
+                "The complete fixed 0–13 grid and stable anchors could not be verified at "
+                        + profile.name() + "; " + diagnostic + "; fixed=" + gridAndAnchorsFixed);
         assertTrue(
                 bidTargetsRemainAccessible,
-                "A bid target is below 48 dp at "
+                "Bid targets overlap or fall below the compact minimum at "
                         + profile.name()
                         + "; min="
                         + minimumBidWidth
@@ -322,7 +313,7 @@ final class ThirteenCardBiddingCheck {
 
         int faceHeight = (int) Math.round(ResponsiveDisplayProfile.HAND_CARD_FACE_HEIGHT_DP * densityScale);
         var captureProfile = new ResponsiveDisplayProfile(profile.width(), profile.height(), profile.density());
-        ThirteenCardHandScroll.inspect(adb, ui, scan.hierarchy(), faceHeight,
+        ThirteenCardHandScroll.inspect(adb, ui, afterChoiceChanges, faceHeight,
                 "whist-lab-thirteen-card-hand-" + profile.fileKey(), Set.of(), (view, capture, checks) -> {
                     evidence.addAll(capture);
                     checkCaptureSize(adb, capture, captureProfile, checks);
@@ -332,9 +323,6 @@ final class ThirteenCardBiddingCheck {
     }
 
     private record BidAnchors(Bounds board, Bounds hand, Bounds submit, List<Bounds> seats) {}
-
-    private record BidStripScan(List<Integer> bids, List<Bounds> bounds, boolean fixed, boolean returned,
-            String hierarchy) {}
 
     private static BidAnchors anchors(AndroidUiDriver ui, String xml) throws Exception {
         var board = ui.boundsForDescription(xml, BOARD);
@@ -347,91 +335,6 @@ final class ThirteenCardBiddingCheck {
             }
         }
         return new BidAnchors(board, hand, submit, List.copyOf(seats));
-    }
-
-    private static Optional<Bounds> bidStrip(String xml, BidAnchors anchors) throws Exception {
-        for (var node : HierarchyDocument.nodes(xml)) {
-            if (!node.className().equals("android.widget.HorizontalScrollView") || !node.scrollable()) continue;
-            var strip = HierarchyDocument.toBounds(node.bounds());
-            if (contains(anchors.board(), strip) && strip.right() <= anchors.submit().left()
-                    && strip.top() <= anchors.submit().top() && strip.bottom() >= anchors.submit().bottom()) {
-                return Optional.of(strip);
-            }
-        }
-        return Optional.empty();
-    }
-
-    private static BidStripScan inspectBidGrid(AndroidUiDriver ui, String xml) throws Exception {
-        List<Integer> visible = ui.numericButtonValues(xml);
-        List<Bounds> bounds = new ArrayList<>();
-        for (int bid : visible) bounds.add(ui.buttonBounds(xml, Integer.toString(bid)));
-        return new BidStripScan(visible, bounds, true, true, xml);
-    }
-
-    private static BidStripScan inspectBidStrip(AdbClient adb, AndroidUiDriver ui, String initial, Bounds strip,
-            BidAnchors anchors, List<Integer> expected, double density, String key, List<Path> evidence)
-            throws Exception {
-        Map<Integer, Bounds> witnessed = new LinkedHashMap<>();
-        boolean fixed = true;
-        String xml = initial;
-        int first = expected.getFirst(), last = expected.getLast();
-        int fullTarget = (int) Math.round(48 * density);
-        for (int swipe = 0; swipe < MAX_STRIP_SWIPES && !fullBids(xml, strip, fullTarget).containsKey(first); swipe++) {
-            xml = swipeStrip(adb, ui, strip, false);
-            fixed &= fixedStrip(ui, xml, anchors, strip);
-        }
-        if (!xml.equals(initial)) xml = captureHierarchy(ui, key + "-strip-start", evidence);
-        fixed &= fixedStrip(ui, xml, anchors, strip);
-        Map<Integer, Bounds> start = fullBids(xml, strip, fullTarget);
-        witnessed.putAll(start);
-        for (int swipe = 0; swipe < MAX_STRIP_SWIPES && !witnessed.containsKey(last); swipe++) {
-            xml = swipeStrip(adb, ui, strip, true);
-            fixed &= fixedStrip(ui, xml, anchors, strip);
-            witnessed.putAll(fullBids(xml, strip, fullTarget));
-        }
-        xml = captureHierarchy(ui, key + "-strip-end", evidence);
-        fixed &= fixedStrip(ui, xml, anchors, strip);
-        witnessed.putAll(fullBids(xml, strip, fullTarget));
-        for (int swipe = 0; swipe < MAX_STRIP_SWIPES && !start.equals(fullBids(xml, strip, fullTarget)); swipe++) {
-            xml = swipeStrip(adb, ui, strip, false);
-            fixed &= fixedStrip(ui, xml, anchors, strip);
-        }
-        xml = captureHierarchy(ui, key + "-strip-return", evidence);
-        fixed &= fixedStrip(ui, xml, anchors, strip);
-        boolean returned = start.containsKey(first) && start.equals(fullBids(xml, strip, fullTarget));
-        return new BidStripScan(witnessed.keySet().stream().sorted().toList(), List.copyOf(witnessed.values()),
-                fixed, returned, xml);
-    }
-
-    private static Map<Integer, Bounds> fullBids(String xml, Bounds strip, int target) throws Exception {
-        Map<Integer, Bounds> bids = new LinkedHashMap<>();
-        for (var node : HierarchyDocument.nodes(xml)) {
-            if (!node.className().equals("android.widget.Button") || !node.text().matches("[0-9]{1,2}")) continue;
-            var button = HierarchyDocument.toBounds(node.bounds());
-            if (contains(strip, button) && width(button) >= target && height(button) >= target) {
-                bids.put(Integer.parseInt(node.text()), button);
-            }
-        }
-        return bids;
-    }
-
-    private static boolean fixedStrip(AndroidUiDriver ui, String xml, BidAnchors expected, Bounds strip)
-            throws Exception {
-        BidAnchors current = anchors(ui, xml);
-        return expected.equals(current) && bidStrip(xml, current).filter(strip::equals).isPresent();
-    }
-
-    private static String swipeStrip(AdbClient adb, AndroidUiDriver ui, Bounds strip, boolean forward) throws Exception {
-        int left = strip.left() + width(strip) / 4;
-        int right = strip.right() - width(strip) / 4;
-        int y = strip.top() + height(strip) / 2;
-        long started = System.nanoTime();
-        adb.run("shell", "input", "swipe", Integer.toString(forward ? right : left), Integer.toString(y),
-                Integer.toString(forward ? left : right), Integer.toString(y), "450").requireSuccess();
-        ui.recordAction("Swipe", "Bid strip", forward ? "Expose higher bids" : "Return to the first bid",
-                "Horizontal gesture accepted", Duration.ofNanos(System.nanoTime() - started).toMillis(),
-                AtfReportStatus.PASS);
-        return ui.dump();
     }
 
     private static String captureHierarchy(AndroidUiDriver ui, String key, List<Path> evidence) throws Exception {
