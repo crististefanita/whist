@@ -1,0 +1,2000 @@
+{
+  "schemaVersion": 3,
+  "attempt": {
+    "id": "4ede04aa-461f-436b-9534-74c093d366dd",
+    "provenanceSha256": "54f92c54c1c4ec709031570f32a0cccb7e9b8dbf364575cb47fb3e5c6eba1aa4"
+  },
+  "comparison": {
+    "baselineRelease": null,
+    "androidVersionMetadataOnly": false,
+    "fallbackRelease": null,
+    "fallbackMetadataOnly": false
+  },
+  "decisions": [
+    {
+      "group": "atf-validation",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY",
+      "evidenceSource": "FALLBACK",
+      "affectedGroups": [
+        "atf-test-android",
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting"
+      ],
+      "changedInputs": [
+        "atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ResponsiveDisplayActions.java",
+        "atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ResponsiveSanityRun.java",
+        "atf-test-android/src/test/java/atf/android/e2e/display/support/ResponsiveDisplayActions.java",
+        "atf-test-android/src/test/java/atf/android/e2e/records/WhistRecordsE2eTest.java",
+        "atf-test-android/src/test/java/atf/android/e2e/release/ReleaseBidContext.java",
+        "atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java",
+        "config/atf-component-dependencies.json",
+        "config/atf-component-reader-seals.json",
+        "config/documentation-editions.json",
+        "docs/governance/ATF_TestChangeProposals.md",
+        "docs/testing/execution/ATF_CollectionExecution.md"
+      ],
+      "affectedInputs": [],
+      "alwaysEvaluatedRagChecks": [
+        "DOCUMENTATION_EDITIONS"
+      ],
+      "qualificationContext": {
+        "schemaVersion": 1,
+        "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+        "sourceSha256": "8707cea44be74fd55923a13bb25996ab7cd2b419716ec3dc6bc730e0bc10c4de",
+        "releaseSha256": "39f3b9c65095777ab7718a7a6c7a6e21a07f6edb617f70af3a11d3073ef4af23",
+        "catalogSha256": "74005855e15c727fd2aac3136102a794b5c2fbbf34cf69a9910196d0f6ebf587",
+        "identitySha256": "6df268b360232addac8909f8844757d3699827b7213f050f7dc8af59934ed9cb"
+      },
+      "dependencyEvidence": [
+        {
+          "path": "atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ResponsiveDisplayActions.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ResponsiveSanityRun.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-test-android/src/test/java/atf/android/e2e/display/support/ResponsiveDisplayActions.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-test-android/src/test/java/atf/android/e2e/records/WhistRecordsE2eTest.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-test-android/src/test/java/atf/android/e2e/release/ReleaseBidContext.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "config/atf-component-dependencies.json",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "config/atf-component-reader-seals.json",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        }
+      ],
+      "componentEvidenceOrigin": "24872678276c5afad23a7bc3805d23d27b035b8d9bacb4c5a90eb87e7eb0c0d7",
+      "tests": 19,
+      "reportSha256": "a2b81edcd7e3e6259b1019bf369bf320c4e90ac000afc0c6e45b57ba54f576b6",
+      "executionSha256": "1c87a375d6a3691762a6b3b4af3b6ae163339fa4f62444c966c836421ee6e5ca"
+    },
+    {
+      "group": "atf-test-android",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY",
+      "evidenceSource": "FALLBACK",
+      "affectedGroups": [
+        "atf-tests-documentation"
+      ],
+      "changedInputs": [
+        "config/documentation-editions.json",
+        "docs/testing/execution/ATF_CollectionExecution.md"
+      ],
+      "affectedInputs": [],
+      "alwaysEvaluatedRagChecks": [
+        "DOCUMENTATION_EDITIONS"
+      ],
+      "qualificationContext": {
+        "schemaVersion": 1,
+        "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+        "sourceSha256": "9c34bda3804cc37c2a360a2f5d3c2c92cb914cb58a3f9fd4caa692b6c630e43d",
+        "releaseSha256": "39f3b9c65095777ab7718a7a6c7a6e21a07f6edb617f70af3a11d3073ef4af23",
+        "catalogSha256": "74005855e15c727fd2aac3136102a794b5c2fbbf34cf69a9910196d0f6ebf587",
+        "identitySha256": "e482dec8ee2964e069a0330eaf2deee4dcd41896467197d3674111e79862219a"
+      },
+      "componentEvidenceOrigin": "272051e8489510f5f5e1d230e87026dc0e22770214b26f7d4549c1e3bf80c5c6",
+      "tests": 326,
+      "reportSha256": "5aeca7a00596e6942260eb0a7df463feee14b126f49513f37c6d65f78b65eefc",
+      "executionSha256": "377d3f98eb51196be4fb318dd921d403ced87c72dbfa4b41b010654020534c15"
+    },
+    {
+      "group": "release-tools",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY",
+      "evidenceSource": "FALLBACK",
+      "affectedGroups": [
+        "atf-test-android",
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting"
+      ],
+      "changedInputs": [
+        "atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ResponsiveDisplayActions.java",
+        "atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ResponsiveSanityRun.java",
+        "atf-test-android/src/test/java/atf/android/e2e/display/support/ResponsiveDisplayActions.java",
+        "atf-test-android/src/test/java/atf/android/e2e/records/WhistRecordsE2eTest.java",
+        "atf-test-android/src/test/java/atf/android/e2e/release/ReleaseBidContext.java",
+        "atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java",
+        "config/atf-component-dependencies.json",
+        "config/atf-component-reader-seals.json",
+        "config/documentation-editions.json",
+        "docs/governance/ATF_TestChangeProposals.md",
+        "docs/testing/execution/ATF_CollectionExecution.md"
+      ],
+      "affectedInputs": [],
+      "alwaysEvaluatedRagChecks": [
+        "DOCUMENTATION_EDITIONS"
+      ],
+      "qualificationContext": {
+        "schemaVersion": 1,
+        "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+        "sourceSha256": "8707cea44be74fd55923a13bb25996ab7cd2b419716ec3dc6bc730e0bc10c4de",
+        "releaseSha256": "39f3b9c65095777ab7718a7a6c7a6e21a07f6edb617f70af3a11d3073ef4af23",
+        "catalogSha256": "74005855e15c727fd2aac3136102a794b5c2fbbf34cf69a9910196d0f6ebf587",
+        "identitySha256": "6df268b360232addac8909f8844757d3699827b7213f050f7dc8af59934ed9cb"
+      },
+      "dependencyEvidence": [
+        {
+          "path": "atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ResponsiveDisplayActions.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ResponsiveSanityRun.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-test-android/src/test/java/atf/android/e2e/display/support/ResponsiveDisplayActions.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-test-android/src/test/java/atf/android/e2e/records/WhistRecordsE2eTest.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-test-android/src/test/java/atf/android/e2e/release/ReleaseBidContext.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "config/atf-component-dependencies.json",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "config/atf-component-reader-seals.json",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        }
+      ],
+      "componentEvidenceOrigin": "2f52585df02a6b0a0cd330536e497a9900fe0ee15756b4dd509bffdfda8ecd17",
+      "tests": 24,
+      "reportSha256": "e52b4aaf9a683e2b60ef12e07b10fbac215d00fa3f87cf251fdd29d3bfffaa9f",
+      "executionSha256": "7c5706a8f85022efd50d5ad15d3298e152c5cbc7e6ddae6a4df9c2e2d423e686"
+    },
+    {
+      "group": "atf-tests",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY",
+      "evidenceSource": "FALLBACK",
+      "affectedGroups": [
+        "atf-tests-documentation"
+      ],
+      "changedInputs": [
+        "config/documentation-editions.json",
+        "docs/testing/execution/ATF_CollectionExecution.md"
+      ],
+      "affectedInputs": [],
+      "alwaysEvaluatedRagChecks": [
+        "DOCUMENTATION_EDITIONS"
+      ],
+      "qualificationContext": {
+        "schemaVersion": 1,
+        "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+        "sourceSha256": "9c34bda3804cc37c2a360a2f5d3c2c92cb914cb58a3f9fd4caa692b6c630e43d",
+        "releaseSha256": "39f3b9c65095777ab7718a7a6c7a6e21a07f6edb617f70af3a11d3073ef4af23",
+        "catalogSha256": "74005855e15c727fd2aac3136102a794b5c2fbbf34cf69a9910196d0f6ebf587",
+        "identitySha256": "e482dec8ee2964e069a0330eaf2deee4dcd41896467197d3674111e79862219a"
+      },
+      "componentEvidenceOrigin": "272051e8489510f5f5e1d230e87026dc0e22770214b26f7d4549c1e3bf80c5c6",
+      "tests": 158,
+      "reportSha256": "1ac85b4029b3e64d2e5b1d78e549fcada680ce68247efa26a375b93db18c7fa6",
+      "executionSha256": "d1ce3405b5dc13eeacd50a28bb97ba0d224b2c02ada1cf19b13db68b62c335bc"
+    },
+    {
+      "group": "atf-tests-documentation",
+      "decision": "MATCH",
+      "reason": "IDENTICAL_INPUTS",
+      "affectedGroups": [],
+      "changedInputs": [],
+      "affectedInputs": [],
+      "alwaysEvaluatedRagChecks": [],
+      "qualificationContext": {
+        "schemaVersion": 1,
+        "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+        "sourceSha256": "ffae231d3f0089d68713fb6253042a8ae8b42b1f013f808e7da4321799705d26",
+        "releaseSha256": "1605b0920518444d3791e6768d70583ddaf3361dd358d646e5a28d5028662bc7",
+        "catalogSha256": "74005855e15c727fd2aac3136102a794b5c2fbbf34cf69a9910196d0f6ebf587",
+        "identitySha256": "23ac8204b34c3a9ff157e7690db4d6989b5c9c0c53043b3ae9ed81c14d031189"
+      },
+      "componentEvidenceOrigin": "514ecbe4e63144c8e9b8794fb68557d632ac493913f23d5f88c6cbaa7c2e675b",
+      "tests": 215,
+      "reportSha256": "aecbf653dbe8494ba067c32edc893b58e1d06b522e14f1d21fd4af879ec6b415",
+      "executionSha256": "1777cfbcb64864aa45c5c75bc7dc0b6b68f541ced144c54db4fb7bbfee160573"
+    },
+    {
+      "group": "atf-tests-provenance",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY",
+      "evidenceSource": "FALLBACK",
+      "affectedGroups": [
+        "atf-tests-documentation"
+      ],
+      "changedInputs": [
+        "config/documentation-editions.json",
+        "docs/testing/execution/ATF_CollectionExecution.md"
+      ],
+      "affectedInputs": [],
+      "alwaysEvaluatedRagChecks": [
+        "DOCUMENTATION_EDITIONS"
+      ],
+      "qualificationContext": {
+        "schemaVersion": 1,
+        "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+        "sourceSha256": "9c34bda3804cc37c2a360a2f5d3c2c92cb914cb58a3f9fd4caa692b6c630e43d",
+        "releaseSha256": "39f3b9c65095777ab7718a7a6c7a6e21a07f6edb617f70af3a11d3073ef4af23",
+        "catalogSha256": "74005855e15c727fd2aac3136102a794b5c2fbbf34cf69a9910196d0f6ebf587",
+        "identitySha256": "e482dec8ee2964e069a0330eaf2deee4dcd41896467197d3674111e79862219a"
+      },
+      "componentEvidenceOrigin": "272051e8489510f5f5e1d230e87026dc0e22770214b26f7d4549c1e3bf80c5c6",
+      "tests": 127,
+      "reportSha256": "8ff4f9e625ba2e011ea48402a70f81d17ef3b8ff575fee951ca0bfc56706917d",
+      "executionSha256": "22c3bd1f2a55cabe1cac52990a955dab582afee9c8cc534ce93240acd33a70f2"
+    },
+    {
+      "group": "atf-tests-android",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY",
+      "evidenceSource": "FALLBACK",
+      "affectedGroups": [
+        "atf-tests-documentation"
+      ],
+      "changedInputs": [
+        "config/documentation-editions.json",
+        "docs/testing/execution/ATF_CollectionExecution.md"
+      ],
+      "affectedInputs": [],
+      "alwaysEvaluatedRagChecks": [
+        "DOCUMENTATION_EDITIONS"
+      ],
+      "qualificationContext": {
+        "schemaVersion": 1,
+        "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+        "sourceSha256": "9c34bda3804cc37c2a360a2f5d3c2c92cb914cb58a3f9fd4caa692b6c630e43d",
+        "releaseSha256": "39f3b9c65095777ab7718a7a6c7a6e21a07f6edb617f70af3a11d3073ef4af23",
+        "catalogSha256": "74005855e15c727fd2aac3136102a794b5c2fbbf34cf69a9910196d0f6ebf587",
+        "identitySha256": "e482dec8ee2964e069a0330eaf2deee4dcd41896467197d3674111e79862219a"
+      },
+      "componentEvidenceOrigin": "272051e8489510f5f5e1d230e87026dc0e22770214b26f7d4549c1e3bf80c5c6",
+      "tests": 55,
+      "reportSha256": "011c2f8dbc3ee68f878f992fcd881b921272adf9d2b723e72c0a60db5b7dcf3a",
+      "executionSha256": "347a76a7797aa6ae6c0f4fe5defec73252aed19239c03ff9cb0f30521ff7d465"
+    },
+    {
+      "group": "atf-tests-github",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY",
+      "evidenceSource": "FALLBACK",
+      "affectedGroups": [
+        "atf-tests-documentation"
+      ],
+      "changedInputs": [
+        "config/documentation-editions.json",
+        "docs/testing/execution/ATF_CollectionExecution.md"
+      ],
+      "affectedInputs": [],
+      "alwaysEvaluatedRagChecks": [
+        "DOCUMENTATION_EDITIONS"
+      ],
+      "qualificationContext": {
+        "schemaVersion": 1,
+        "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+        "sourceSha256": "9c34bda3804cc37c2a360a2f5d3c2c92cb914cb58a3f9fd4caa692b6c630e43d",
+        "releaseSha256": "39f3b9c65095777ab7718a7a6c7a6e21a07f6edb617f70af3a11d3073ef4af23",
+        "catalogSha256": "74005855e15c727fd2aac3136102a794b5c2fbbf34cf69a9910196d0f6ebf587",
+        "identitySha256": "e482dec8ee2964e069a0330eaf2deee4dcd41896467197d3674111e79862219a"
+      },
+      "componentEvidenceOrigin": "272051e8489510f5f5e1d230e87026dc0e22770214b26f7d4549c1e3bf80c5c6",
+      "tests": 37,
+      "reportSha256": "ac6749aeb7ec7518d68fe4b5ea1480c27b76006116972865df374d4a2f1b8b32",
+      "executionSha256": "7063203743e6b6552749385454bc5a4ec212cacd3eee0cfab1ef950ae5e4d4ab"
+    },
+    {
+      "group": "atf-tests-orchestration",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY",
+      "evidenceSource": "FALLBACK",
+      "affectedGroups": [
+        "atf-tests-documentation"
+      ],
+      "changedInputs": [
+        "config/documentation-editions.json",
+        "docs/testing/execution/ATF_CollectionExecution.md"
+      ],
+      "affectedInputs": [],
+      "alwaysEvaluatedRagChecks": [
+        "DOCUMENTATION_EDITIONS"
+      ],
+      "qualificationContext": {
+        "schemaVersion": 1,
+        "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+        "sourceSha256": "9c34bda3804cc37c2a360a2f5d3c2c92cb914cb58a3f9fd4caa692b6c630e43d",
+        "releaseSha256": "39f3b9c65095777ab7718a7a6c7a6e21a07f6edb617f70af3a11d3073ef4af23",
+        "catalogSha256": "74005855e15c727fd2aac3136102a794b5c2fbbf34cf69a9910196d0f6ebf587",
+        "identitySha256": "e482dec8ee2964e069a0330eaf2deee4dcd41896467197d3674111e79862219a"
+      },
+      "componentEvidenceOrigin": "272051e8489510f5f5e1d230e87026dc0e22770214b26f7d4549c1e3bf80c5c6",
+      "tests": 157,
+      "reportSha256": "51fb313c94bc133dd46d049e1eb629b2b69a56080b44518a3ab09d7e2d7d2393",
+      "executionSha256": "80faaad2af1e9dc2ca3f2683f162712ad99b0f356c97c09b838c0261be77f43d"
+    },
+    {
+      "group": "atf-tests-reporting",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY",
+      "evidenceSource": "FALLBACK",
+      "affectedGroups": [
+        "atf-tests-documentation"
+      ],
+      "changedInputs": [
+        "config/documentation-editions.json",
+        "docs/testing/execution/ATF_CollectionExecution.md"
+      ],
+      "affectedInputs": [],
+      "alwaysEvaluatedRagChecks": [
+        "DOCUMENTATION_EDITIONS"
+      ],
+      "qualificationContext": {
+        "schemaVersion": 1,
+        "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+        "sourceSha256": "9c34bda3804cc37c2a360a2f5d3c2c92cb914cb58a3f9fd4caa692b6c630e43d",
+        "releaseSha256": "39f3b9c65095777ab7718a7a6c7a6e21a07f6edb617f70af3a11d3073ef4af23",
+        "catalogSha256": "74005855e15c727fd2aac3136102a794b5c2fbbf34cf69a9910196d0f6ebf587",
+        "identitySha256": "e482dec8ee2964e069a0330eaf2deee4dcd41896467197d3674111e79862219a"
+      },
+      "componentEvidenceOrigin": "272051e8489510f5f5e1d230e87026dc0e22770214b26f7d4549c1e3bf80c5c6",
+      "tests": 26,
+      "reportSha256": "186b338ee3e77d7ff4ebf7b156c562b475f5a1eea906270fab9dbb7359db1814",
+      "executionSha256": "e8e62c63d3de00508764d9a692ef417a4d81118ab43f6eee63a0bb696e538910"
+    },
+    {
+      "group": "whist-lab-app-achievements",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY",
+      "evidenceSource": "FALLBACK",
+      "affectedGroups": [
+        "atf-test-android",
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting"
+      ],
+      "changedInputs": [
+        "atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ResponsiveDisplayActions.java",
+        "atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ResponsiveSanityRun.java",
+        "atf-test-android/src/test/java/atf/android/e2e/display/support/ResponsiveDisplayActions.java",
+        "atf-test-android/src/test/java/atf/android/e2e/records/WhistRecordsE2eTest.java",
+        "atf-test-android/src/test/java/atf/android/e2e/release/ReleaseBidContext.java",
+        "atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java",
+        "config/atf-component-dependencies.json",
+        "config/atf-component-reader-seals.json",
+        "config/documentation-editions.json",
+        "docs/governance/ATF_TestChangeProposals.md",
+        "docs/testing/execution/ATF_CollectionExecution.md"
+      ],
+      "affectedInputs": [],
+      "alwaysEvaluatedRagChecks": [
+        "DOCUMENTATION_EDITIONS"
+      ],
+      "qualificationContext": {
+        "schemaVersion": 1,
+        "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+        "sourceSha256": "8707cea44be74fd55923a13bb25996ab7cd2b419716ec3dc6bc730e0bc10c4de",
+        "releaseSha256": "39f3b9c65095777ab7718a7a6c7a6e21a07f6edb617f70af3a11d3073ef4af23",
+        "catalogSha256": "74005855e15c727fd2aac3136102a794b5c2fbbf34cf69a9910196d0f6ebf587",
+        "identitySha256": "6df268b360232addac8909f8844757d3699827b7213f050f7dc8af59934ed9cb"
+      },
+      "dependencyEvidence": [
+        {
+          "path": "atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ResponsiveDisplayActions.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ResponsiveSanityRun.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-test-android/src/test/java/atf/android/e2e/display/support/ResponsiveDisplayActions.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-test-android/src/test/java/atf/android/e2e/records/WhistRecordsE2eTest.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-test-android/src/test/java/atf/android/e2e/release/ReleaseBidContext.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "config/atf-component-dependencies.json",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "config/atf-component-reader-seals.json",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        }
+      ],
+      "componentEvidenceOrigin": "c1d5362445592d02daa6e0939c4e4dba7f9c9557a4d0c57b91fb638f5ed8260d",
+      "tests": 28,
+      "reportSha256": "51066d99097d7e6f23c868013d4c3f33f1e39c0245bf3f902616ed9fb98c17e7",
+      "executionSha256": "41d79a8f7011a673b4cce8b00c0e4434b07e5a8666e16bb394eeda6bbdf79c6b"
+    },
+    {
+      "group": "whist-lab-app-bidding",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY",
+      "evidenceSource": "FALLBACK",
+      "affectedGroups": [
+        "atf-test-android",
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting"
+      ],
+      "changedInputs": [
+        "atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ResponsiveDisplayActions.java",
+        "atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ResponsiveSanityRun.java",
+        "atf-test-android/src/test/java/atf/android/e2e/display/support/ResponsiveDisplayActions.java",
+        "atf-test-android/src/test/java/atf/android/e2e/records/WhistRecordsE2eTest.java",
+        "atf-test-android/src/test/java/atf/android/e2e/release/ReleaseBidContext.java",
+        "atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java",
+        "config/atf-component-dependencies.json",
+        "config/atf-component-reader-seals.json",
+        "config/documentation-editions.json",
+        "docs/feedback/ATF_Platform.md",
+        "docs/feedback/README.md",
+        "docs/governance/ATF_TestChangeProposals.md",
+        "docs/platform/ATF_BrowserPresentation.md",
+        "docs/testing/execution/ATF_CollectionExecution.md",
+        "docs/testing/reporting/ATF_Display.md"
+      ],
+      "affectedInputs": [],
+      "alwaysEvaluatedRagChecks": [
+        "DOCUMENTATION_EDITIONS"
+      ],
+      "qualificationContext": {
+        "schemaVersion": 1,
+        "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+        "sourceSha256": "2895ac33c4ace7ff9b7ce9d6afe361d0bae1be82a3ec7e731279eb0969f4a74b",
+        "releaseSha256": "3a416b4912f7662a69ff2ced33c494041fb72ac6d18735e31b497edc6d429647",
+        "catalogSha256": "74005855e15c727fd2aac3136102a794b5c2fbbf34cf69a9910196d0f6ebf587",
+        "identitySha256": "9bf63c38728477cfd23efbedc1ba62b4b2cf8b9ac5135b4928eadfbd75fa6f8c"
+      },
+      "dependencyEvidence": [
+        {
+          "path": "atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ResponsiveDisplayActions.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ResponsiveSanityRun.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-test-android/src/test/java/atf/android/e2e/display/support/ResponsiveDisplayActions.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-test-android/src/test/java/atf/android/e2e/records/WhistRecordsE2eTest.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-test-android/src/test/java/atf/android/e2e/release/ReleaseBidContext.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "config/atf-component-dependencies.json",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "config/atf-component-reader-seals.json",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        }
+      ],
+      "componentEvidenceOrigin": "8d01f89caff0bc1bf5f8d6d92c40239c3f283cd31e74aed0750392996d934435",
+      "tests": 255,
+      "reportSha256": "e44d49b45145ca91eec5d1bd8304d598fd0f0131275e582df96fc25036b4960e",
+      "executionSha256": "34963c1735bb8bcff29930af89471f51b905438c0c737b5fd10f0a67acc92d3d"
+    },
+    {
+      "group": "whist-lab-app-commands",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY",
+      "evidenceSource": "FALLBACK",
+      "affectedGroups": [
+        "atf-test-android",
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting"
+      ],
+      "changedInputs": [
+        "atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ResponsiveDisplayActions.java",
+        "atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ResponsiveSanityRun.java",
+        "atf-test-android/src/test/java/atf/android/e2e/display/support/ResponsiveDisplayActions.java",
+        "atf-test-android/src/test/java/atf/android/e2e/records/WhistRecordsE2eTest.java",
+        "atf-test-android/src/test/java/atf/android/e2e/release/ReleaseBidContext.java",
+        "atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java",
+        "config/atf-component-dependencies.json",
+        "config/atf-component-reader-seals.json",
+        "config/documentation-editions.json",
+        "docs/governance/ATF_TestChangeProposals.md",
+        "docs/testing/execution/ATF_CollectionExecution.md"
+      ],
+      "affectedInputs": [],
+      "alwaysEvaluatedRagChecks": [
+        "DOCUMENTATION_EDITIONS"
+      ],
+      "qualificationContext": {
+        "schemaVersion": 1,
+        "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+        "sourceSha256": "8707cea44be74fd55923a13bb25996ab7cd2b419716ec3dc6bc730e0bc10c4de",
+        "releaseSha256": "39f3b9c65095777ab7718a7a6c7a6e21a07f6edb617f70af3a11d3073ef4af23",
+        "catalogSha256": "74005855e15c727fd2aac3136102a794b5c2fbbf34cf69a9910196d0f6ebf587",
+        "identitySha256": "6df268b360232addac8909f8844757d3699827b7213f050f7dc8af59934ed9cb"
+      },
+      "dependencyEvidence": [
+        {
+          "path": "atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ResponsiveDisplayActions.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ResponsiveSanityRun.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-test-android/src/test/java/atf/android/e2e/display/support/ResponsiveDisplayActions.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-test-android/src/test/java/atf/android/e2e/records/WhistRecordsE2eTest.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-test-android/src/test/java/atf/android/e2e/release/ReleaseBidContext.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "config/atf-component-dependencies.json",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "config/atf-component-reader-seals.json",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        }
+      ],
+      "componentEvidenceOrigin": "c1d5362445592d02daa6e0939c4e4dba7f9c9557a4d0c57b91fb638f5ed8260d",
+      "tests": 128,
+      "reportSha256": "b5f9eadb4b764862290f6d04fb8ca7cf2811f23b89f2c0e2b4346351334164c1",
+      "executionSha256": "807965993b4c0d8a00f9a4df89a1f3596a2738eb47bcd6c203cd4b872f1642b1"
+    },
+    {
+      "group": "whist-lab-app-display",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY",
+      "evidenceSource": "FALLBACK",
+      "affectedGroups": [
+        "atf-test-android",
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting"
+      ],
+      "changedInputs": [
+        "atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ResponsiveDisplayActions.java",
+        "atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ResponsiveSanityRun.java",
+        "atf-test-android/src/test/java/atf/android/e2e/display/support/ResponsiveDisplayActions.java",
+        "atf-test-android/src/test/java/atf/android/e2e/records/WhistRecordsE2eTest.java",
+        "atf-test-android/src/test/java/atf/android/e2e/release/ReleaseBidContext.java",
+        "atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java",
+        "config/atf-component-dependencies.json",
+        "config/atf-component-reader-seals.json",
+        "config/documentation-editions.json",
+        "docs/feedback/ATF_Platform.md",
+        "docs/feedback/README.md",
+        "docs/governance/ATF_TestChangeProposals.md",
+        "docs/platform/ATF_BrowserPresentation.md",
+        "docs/testing/execution/ATF_CollectionExecution.md",
+        "docs/testing/reporting/ATF_Display.md"
+      ],
+      "affectedInputs": [],
+      "alwaysEvaluatedRagChecks": [
+        "DOCUMENTATION_EDITIONS"
+      ],
+      "qualificationContext": {
+        "schemaVersion": 1,
+        "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+        "sourceSha256": "2895ac33c4ace7ff9b7ce9d6afe361d0bae1be82a3ec7e731279eb0969f4a74b",
+        "releaseSha256": "3a416b4912f7662a69ff2ced33c494041fb72ac6d18735e31b497edc6d429647",
+        "catalogSha256": "74005855e15c727fd2aac3136102a794b5c2fbbf34cf69a9910196d0f6ebf587",
+        "identitySha256": "9bf63c38728477cfd23efbedc1ba62b4b2cf8b9ac5135b4928eadfbd75fa6f8c"
+      },
+      "dependencyEvidence": [
+        {
+          "path": "atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ResponsiveDisplayActions.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ResponsiveSanityRun.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-test-android/src/test/java/atf/android/e2e/display/support/ResponsiveDisplayActions.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-test-android/src/test/java/atf/android/e2e/records/WhistRecordsE2eTest.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-test-android/src/test/java/atf/android/e2e/release/ReleaseBidContext.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "config/atf-component-dependencies.json",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "config/atf-component-reader-seals.json",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        }
+      ],
+      "componentEvidenceOrigin": "8d01f89caff0bc1bf5f8d6d92c40239c3f283cd31e74aed0750392996d934435",
+      "tests": 87,
+      "reportSha256": "f6d4dcafb1aae4f187244076ef559f028a037feebfc0b3c19fdf838914b2a6d6",
+      "executionSha256": "8fc4f4a5627fd63ac0ec30cf42aa7207cc3b50b601ed6b8b4c66ff6e63224800"
+    },
+    {
+      "group": "whist-lab-app-history",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY",
+      "evidenceSource": "FALLBACK",
+      "affectedGroups": [
+        "atf-test-android",
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting"
+      ],
+      "changedInputs": [
+        "atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ResponsiveDisplayActions.java",
+        "atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ResponsiveSanityRun.java",
+        "atf-test-android/src/test/java/atf/android/e2e/display/support/ResponsiveDisplayActions.java",
+        "atf-test-android/src/test/java/atf/android/e2e/records/WhistRecordsE2eTest.java",
+        "atf-test-android/src/test/java/atf/android/e2e/release/ReleaseBidContext.java",
+        "atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java",
+        "config/atf-component-dependencies.json",
+        "config/atf-component-reader-seals.json",
+        "config/documentation-editions.json",
+        "docs/governance/ATF_TestChangeProposals.md",
+        "docs/testing/execution/ATF_CollectionExecution.md"
+      ],
+      "affectedInputs": [],
+      "alwaysEvaluatedRagChecks": [
+        "DOCUMENTATION_EDITIONS"
+      ],
+      "qualificationContext": {
+        "schemaVersion": 1,
+        "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+        "sourceSha256": "8707cea44be74fd55923a13bb25996ab7cd2b419716ec3dc6bc730e0bc10c4de",
+        "releaseSha256": "39f3b9c65095777ab7718a7a6c7a6e21a07f6edb617f70af3a11d3073ef4af23",
+        "catalogSha256": "74005855e15c727fd2aac3136102a794b5c2fbbf34cf69a9910196d0f6ebf587",
+        "identitySha256": "6df268b360232addac8909f8844757d3699827b7213f050f7dc8af59934ed9cb"
+      },
+      "dependencyEvidence": [
+        {
+          "path": "atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ResponsiveDisplayActions.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ResponsiveSanityRun.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-test-android/src/test/java/atf/android/e2e/display/support/ResponsiveDisplayActions.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-test-android/src/test/java/atf/android/e2e/records/WhistRecordsE2eTest.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-test-android/src/test/java/atf/android/e2e/release/ReleaseBidContext.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "config/atf-component-dependencies.json",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "config/atf-component-reader-seals.json",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        }
+      ],
+      "componentEvidenceOrigin": "c1d5362445592d02daa6e0939c4e4dba7f9c9557a4d0c57b91fb638f5ed8260d",
+      "tests": 71,
+      "reportSha256": "28a2d7d8883c988bd8a3dafc30ec7936fefbb41d164de1deb39b137d36b16753",
+      "executionSha256": "9d8f76a98d5e688dabca717b4c7fbb162314dac408ce5a49bdbf5ff976a1ac24"
+    },
+    {
+      "group": "whist-lab-app-atf-card-table-ui",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY",
+      "evidenceSource": "FALLBACK",
+      "affectedGroups": [
+        "atf-test-android",
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting"
+      ],
+      "changedInputs": [
+        "atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ResponsiveDisplayActions.java",
+        "atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ResponsiveSanityRun.java",
+        "atf-test-android/src/test/java/atf/android/e2e/display/support/ResponsiveDisplayActions.java",
+        "atf-test-android/src/test/java/atf/android/e2e/records/WhistRecordsE2eTest.java",
+        "atf-test-android/src/test/java/atf/android/e2e/release/ReleaseBidContext.java",
+        "atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java",
+        "config/atf-component-dependencies.json",
+        "config/atf-component-reader-seals.json",
+        "config/documentation-editions.json",
+        "docs/governance/ATF_TestChangeProposals.md",
+        "docs/testing/execution/ATF_CollectionExecution.md"
+      ],
+      "affectedInputs": [],
+      "alwaysEvaluatedRagChecks": [
+        "DOCUMENTATION_EDITIONS"
+      ],
+      "qualificationContext": {
+        "schemaVersion": 1,
+        "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+        "sourceSha256": "8707cea44be74fd55923a13bb25996ab7cd2b419716ec3dc6bc730e0bc10c4de",
+        "releaseSha256": "39f3b9c65095777ab7718a7a6c7a6e21a07f6edb617f70af3a11d3073ef4af23",
+        "catalogSha256": "74005855e15c727fd2aac3136102a794b5c2fbbf34cf69a9910196d0f6ebf587",
+        "identitySha256": "6df268b360232addac8909f8844757d3699827b7213f050f7dc8af59934ed9cb"
+      },
+      "dependencyEvidence": [
+        {
+          "path": "atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ResponsiveDisplayActions.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ResponsiveSanityRun.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-test-android/src/test/java/atf/android/e2e/display/support/ResponsiveDisplayActions.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-test-android/src/test/java/atf/android/e2e/records/WhistRecordsE2eTest.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-test-android/src/test/java/atf/android/e2e/release/ReleaseBidContext.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "config/atf-component-dependencies.json",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "config/atf-component-reader-seals.json",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        }
+      ],
+      "componentEvidenceOrigin": "c1d5362445592d02daa6e0939c4e4dba7f9c9557a4d0c57b91fb638f5ed8260d",
+      "tests": 10,
+      "reportSha256": "3b904f6f71a4fa99186941c1166c0efbe32da7aba4bf343cb620d2e450f1ab28",
+      "executionSha256": "0d77c60962cb5b1146f80216ad8dfff83c9641c79a1eaa1342f9790bad5ba184"
+    },
+    {
+      "group": "whist-lab-app-card-table-core",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY",
+      "evidenceSource": "FALLBACK",
+      "affectedGroups": [
+        "atf-test-android",
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting"
+      ],
+      "changedInputs": [
+        "atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ResponsiveDisplayActions.java",
+        "atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ResponsiveSanityRun.java",
+        "atf-test-android/src/test/java/atf/android/e2e/display/support/ResponsiveDisplayActions.java",
+        "atf-test-android/src/test/java/atf/android/e2e/records/WhistRecordsE2eTest.java",
+        "atf-test-android/src/test/java/atf/android/e2e/release/ReleaseBidContext.java",
+        "atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java",
+        "config/atf-component-dependencies.json",
+        "config/atf-component-reader-seals.json",
+        "config/documentation-editions.json",
+        "docs/feedback/ATF_Platform.md",
+        "docs/feedback/README.md",
+        "docs/governance/ATF_TestChangeProposals.md",
+        "docs/platform/ATF_BrowserPresentation.md",
+        "docs/testing/execution/ATF_CollectionExecution.md",
+        "docs/testing/reporting/ATF_Display.md"
+      ],
+      "affectedInputs": [],
+      "alwaysEvaluatedRagChecks": [
+        "DOCUMENTATION_EDITIONS"
+      ],
+      "qualificationContext": {
+        "schemaVersion": 1,
+        "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+        "sourceSha256": "2895ac33c4ace7ff9b7ce9d6afe361d0bae1be82a3ec7e731279eb0969f4a74b",
+        "releaseSha256": "3a416b4912f7662a69ff2ced33c494041fb72ac6d18735e31b497edc6d429647",
+        "catalogSha256": "74005855e15c727fd2aac3136102a794b5c2fbbf34cf69a9910196d0f6ebf587",
+        "identitySha256": "9bf63c38728477cfd23efbedc1ba62b4b2cf8b9ac5135b4928eadfbd75fa6f8c"
+      },
+      "dependencyEvidence": [
+        {
+          "path": "atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ResponsiveDisplayActions.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ResponsiveSanityRun.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-test-android/src/test/java/atf/android/e2e/display/support/ResponsiveDisplayActions.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-test-android/src/test/java/atf/android/e2e/records/WhistRecordsE2eTest.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-test-android/src/test/java/atf/android/e2e/release/ReleaseBidContext.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "config/atf-component-dependencies.json",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "config/atf-component-reader-seals.json",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        }
+      ],
+      "componentEvidenceOrigin": "8d01f89caff0bc1bf5f8d6d92c40239c3f283cd31e74aed0750392996d934435",
+      "tests": 44,
+      "reportSha256": "9e5e246632d166b917c5d8edfab95eaa17c785d572e1c61a93f72438facec913",
+      "executionSha256": "3ddc688a44eec1299c51a10a9417ca6bcbdb816f5679a732685d3e4586453ecb"
+    },
+    {
+      "group": "whist-lab-app-rules",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY",
+      "evidenceSource": "FALLBACK",
+      "affectedGroups": [
+        "atf-test-android",
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting"
+      ],
+      "changedInputs": [
+        "atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ResponsiveDisplayActions.java",
+        "atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ResponsiveSanityRun.java",
+        "atf-test-android/src/test/java/atf/android/e2e/display/support/ResponsiveDisplayActions.java",
+        "atf-test-android/src/test/java/atf/android/e2e/records/WhistRecordsE2eTest.java",
+        "atf-test-android/src/test/java/atf/android/e2e/release/ReleaseBidContext.java",
+        "atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java",
+        "config/atf-component-dependencies.json",
+        "config/atf-component-reader-seals.json",
+        "config/documentation-editions.json",
+        "docs/governance/ATF_TestChangeProposals.md",
+        "docs/testing/execution/ATF_CollectionExecution.md"
+      ],
+      "affectedInputs": [],
+      "alwaysEvaluatedRagChecks": [
+        "DOCUMENTATION_EDITIONS"
+      ],
+      "qualificationContext": {
+        "schemaVersion": 1,
+        "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+        "sourceSha256": "8707cea44be74fd55923a13bb25996ab7cd2b419716ec3dc6bc730e0bc10c4de",
+        "releaseSha256": "39f3b9c65095777ab7718a7a6c7a6e21a07f6edb617f70af3a11d3073ef4af23",
+        "catalogSha256": "74005855e15c727fd2aac3136102a794b5c2fbbf34cf69a9910196d0f6ebf587",
+        "identitySha256": "6df268b360232addac8909f8844757d3699827b7213f050f7dc8af59934ed9cb"
+      },
+      "dependencyEvidence": [
+        {
+          "path": "atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ResponsiveDisplayActions.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ResponsiveSanityRun.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-test-android/src/test/java/atf/android/e2e/display/support/ResponsiveDisplayActions.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-test-android/src/test/java/atf/android/e2e/records/WhistRecordsE2eTest.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-test-android/src/test/java/atf/android/e2e/release/ReleaseBidContext.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "config/atf-component-dependencies.json",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "config/atf-component-reader-seals.json",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        }
+      ],
+      "componentEvidenceOrigin": "c1d5362445592d02daa6e0939c4e4dba7f9c9557a4d0c57b91fb638f5ed8260d",
+      "tests": 40,
+      "reportSha256": "c6da2138c9be82ed41bfb779b1e83817e6e618a81e082af568dfb0ec02f3114d",
+      "executionSha256": "360b495f55da256adb97e8be87a1d0e1bb090b71b3f6bce9a8d2d51a842e6dc9"
+    },
+    {
+      "group": "whist-lab-app-ai",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY",
+      "evidenceSource": "FALLBACK",
+      "affectedGroups": [
+        "atf-test-android",
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting"
+      ],
+      "changedInputs": [
+        "atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ResponsiveDisplayActions.java",
+        "atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ResponsiveSanityRun.java",
+        "atf-test-android/src/test/java/atf/android/e2e/display/support/ResponsiveDisplayActions.java",
+        "atf-test-android/src/test/java/atf/android/e2e/records/WhistRecordsE2eTest.java",
+        "atf-test-android/src/test/java/atf/android/e2e/release/ReleaseBidContext.java",
+        "atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java",
+        "config/atf-component-dependencies.json",
+        "config/atf-component-reader-seals.json",
+        "config/documentation-editions.json",
+        "docs/governance/ATF_TestChangeProposals.md",
+        "docs/testing/execution/ATF_CollectionExecution.md"
+      ],
+      "affectedInputs": [],
+      "alwaysEvaluatedRagChecks": [
+        "DOCUMENTATION_EDITIONS"
+      ],
+      "qualificationContext": {
+        "schemaVersion": 1,
+        "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+        "sourceSha256": "8707cea44be74fd55923a13bb25996ab7cd2b419716ec3dc6bc730e0bc10c4de",
+        "releaseSha256": "39f3b9c65095777ab7718a7a6c7a6e21a07f6edb617f70af3a11d3073ef4af23",
+        "catalogSha256": "74005855e15c727fd2aac3136102a794b5c2fbbf34cf69a9910196d0f6ebf587",
+        "identitySha256": "6df268b360232addac8909f8844757d3699827b7213f050f7dc8af59934ed9cb"
+      },
+      "dependencyEvidence": [
+        {
+          "path": "atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ResponsiveDisplayActions.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ResponsiveSanityRun.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-test-android/src/test/java/atf/android/e2e/display/support/ResponsiveDisplayActions.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-test-android/src/test/java/atf/android/e2e/records/WhistRecordsE2eTest.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-test-android/src/test/java/atf/android/e2e/release/ReleaseBidContext.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "config/atf-component-dependencies.json",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "config/atf-component-reader-seals.json",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        }
+      ],
+      "componentEvidenceOrigin": "c1d5362445592d02daa6e0939c4e4dba7f9c9557a4d0c57b91fb638f5ed8260d",
+      "tests": 1,
+      "reportSha256": "aaf4dfb6ad19ecf90179c17ba45bd6b6ee694ef6d763d1a815b01eb50c6d8840",
+      "executionSha256": "fa7d2ebf5336eb5e19ad94cd67888a1bbc8c3d1efc41be52a00eff6f73cadec1"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "scope": "Canonical release selection on the versioned candidate source before evidence admission",
+  "releaseVersion": "0.38.0",
+  "versionCode": 95,
+  "kind": "USER_FLOW",
+  "versionCommits": {
+    "english": "1ceda870b7860512790fc0d17732931135b09499",
+    "romanian": "346ae546f814a7a0a07d5defbf32487233f2e412"
+  },
+  "snapshot": "C:/work/2/whist/w0380-g/source-admission",
+  "sourceInputs": {
+    "path": "C:/work/2/whist/w0380-g/source-inputs.json",
+    "bytes": 287604,
+    "sha256": "767114152a8ca25b989eff2061aebaf5aec0f45778c32c2557cb585dc84b7bf3"
+  },
+  "selection": {
+    "path": "C:/work/2/whist/w0380-g/release-selection-0.38.0.json",
+    "bytes": 88048,
+    "sha256": "88c77c1d138f0de430e84fe1b07abac1e7e7c2419cdc8dffa29a245a1900b830"
+  },
+  "sourceScope": {
+    "baselineVersion": "0.37.0",
+    "baselineCommit": "a1def6be07c618fe99ad5e3781bb56da5e083583",
+    "baselineFingerprint": "84194b7c94a6abc33770e029ec582623ae1138af9693c4f30cf1cc91f5c61930",
+    "candidateFingerprint": "7da307ebaa78cd6e875e4c70e213432e1e1e642e26798e357fb9658440029957"
+  },
+  "componentGroups": [
+    "atf-validation",
+    "atf-test-android",
+    "atf-tests",
+    "whist-lab-app-bidding",
+    "whist-lab-app-commands",
+    "whist-lab-app-display",
+    "whist-lab-app-history",
+    "whist-lab-app-achievements",
+    "whist-lab-app-atf-card-table-ui",
+    "whist-lab-app-ai",
+    "whist-lab-app-rules",
+    "whist-lab-app-card-table-core",
+    "release-tools",
+    "atf-tests-documentation",
+    "atf-tests-provenance",
+    "atf-tests-android",
+    "atf-tests-github",
+    "atf-tests-orchestration",
+    "atf-tests-reporting"
+  ],
+  "runComponentGroups": [
+    "atf-test-android",
+    "atf-tests",
+    "whist-lab-app-bidding",
+    "whist-lab-app-commands",
+    "whist-lab-app-display",
+    "whist-lab-app-history",
+    "whist-lab-app-achievements",
+    "whist-lab-app-atf-card-table-ui",
+    "whist-lab-app-ai",
+    "whist-lab-app-rules",
+    "whist-lab-app-card-table-core",
+    "atf-tests-documentation",
+    "atf-tests-provenance",
+    "atf-tests-android",
+    "atf-tests-github",
+    "atf-tests-orchestration",
+    "atf-tests-reporting"
+  ],
+  "requiredE2eGroups": [
+    "history-release-sanity",
+    "responsive-ui-sanity",
+    "signed-release-achievements",
+    "signed-release-auto-game",
+    "signed-release-bidding",
+    "signed-release-home-profile",
+    "signed-release-smoke"
+  ],
+  "physicalProbeProfile": {
+    "api": 28,
+    "displayProfile": "1080x1920@440",
+    "responsiveProfiles": "720x1280@360",
+    "fontScale": "default"
+  }
+}
