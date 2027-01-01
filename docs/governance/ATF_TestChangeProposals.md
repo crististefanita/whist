@@ -5590,6 +5590,7 @@ testChanges:
     reason: Verify capture admission directly and keep the real Extent scenarios and publication refusal in the component suite.
     proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfUnitSuite,AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
       - atf-tests/src/test/java/atf/tests/reporting/browser/BrowserExtentPublicationComponentTest.java
       - atf-ui-browser/src/test/java/ro/cardtable/testing/browser/reporting/BrowserEvidenceShape.java
       - atf-ui-browser/src/test/java/ro/cardtable/testing/browser/reporting/BrowserEvidenceShapeUnitTest.java
@@ -5603,6 +5604,7 @@ testChanges:
     reason: Verify capture admission directly and keep the real Extent scenarios and publication refusal in the component suite.
     proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfUnitSuite,AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
       - atf-tests/src/test/java/atf/tests/reporting/browser/BrowserExtentPublicationComponentTest.java
       - atf-ui-browser/src/test/java/ro/cardtable/testing/browser/reporting/BrowserEvidenceShape.java
       - atf-ui-browser/src/test/java/ro/cardtable/testing/browser/reporting/BrowserEvidenceShapeUnitTest.java

@@ -338,7 +338,7 @@
     "atf-tests/src/test/java/atf/tests/publishing/RuleComponentExtentReportTest.java": "0852bd29642ba594178bcedd6d1d62ef3c23105c41b24bf94eb1f44cf5c88503",
     "atf-tests/src/test/java/atf/tests/publishing/WhistAiTrainingExtentReportTest.java": "dcdbd1087acb21ac35f29d1045542f317693a25850a0c94e4b5d0317ad540a94",
     "atf-tests/src/test/java/atf/tests/publishing/WhistCorpusExtentReportTest.java": "0c770eb55c3bd7c2daef092d8405710f2bec6deb5faeb81f7a08f9b56cf7b9ad",
-    "atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java": "b48029a5410eb60d45b512bdfa5083cc15801e14f5ffeabb12cd8bff9b42f888",
+    "atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java": "5b5447dbdb23d7b4ceae347ab2305a68f44c65ef0fa39ffcac3d02437270829a",
     "atf-tests/src/test/java/atf/tests/reporting/GameReportAudit.java": "3727d14537984fe9d44a4282166ded6f308edfecdc434c4fd8618b77718ce0af",
     "atf-tests/src/test/java/atf/tests/reporting/GameReportComponentSuite.java": "70c21fea144e45d037fd6b2116d6403ee733288b0ba65c2394b4a48107fbe369",
     "atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java": "30844e47e7ad466de5f600c9f0b8580135f6d609f4616800c15c27a43544cb2a",
