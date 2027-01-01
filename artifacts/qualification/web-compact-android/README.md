@@ -155,7 +155,7 @@ Unit tests cover all 9–17 card counts at 240, 262, 280, 313, 353, 560 and 760 
 |---|---|
 | Unit JUnit | Geometry, readable rank bands, centering and both scroll endpoints across 441 dense hand combinations. |
 | Display components | Measured Android fallback and composed table layout. Chrome checks visible card identities and real horizontal wheel input in one desktop case. |
-| Android device | The 8/10-card APK–Chrome comparison verifies the hand gesture and fixed table anchors. The native first-view and 13-card gesture have a separate device proof. |
+| Android device | The 8/10-card APK–Chrome comparison verifies the hand gesture and fixed table anchors. Native first-view and horizontal hand proofs cover [13 cards at four seats](#thirteen-card-all-seats) and [17 cards at three seats](#seventeen-card-three-seat-android). |
 
 The Web suite passed 114/114 and the Android JVM checks passed 88/88. The app display and core component reports retain the exact remaining cases. [Extent comparison and raw evidence index](../hand-display-coverage.json)
 
@@ -180,3 +180,20 @@ The signed local 0.37.0 QA APK loaded four-seat Whist Descending on the same And
 - **Compact table.** The match keeps the same layout through bidding and play. Bid choices scroll beside the fixed confirmation button.
 - **Display.** Five isolated seat geometry checks moved to [portable JUnit](../../../whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/seat/PlayerSeatMetricsTest.java). Gradle passed 101/101 on the baseline, and 97/97 Display with 38/38 portable units on the candidate. Extent shrunk by 56,054 B.
 - **Baseline.** Earlier runs first required a vertical gesture and then revealed the hand before input. [Gesture baseline](../fan13-display-qualification.json) · [First-view hand baseline](../fan13-first-fold-qualification.json)
+
+<a id="seventeen-card-three-seat-android"></a>
+
+## Seventeen-card hand at three seats
+
+The signed local 0.37.0 APK started a normal three-seat Descending game on the same Android API 28 emulator at 720 × 1280 and 440 dpi.
+
+| Paired PNG and XML | Observation |
+|---|---|
+| Bidding | All three seats and the hand are visible. The hand viewport measures 289 px. |
+| First manual play turn | All three seats and the 319 px hand height appear before any hand or table scroll. |
+| Horizontal hand scroll | All 17 cards are reachable. The capture sequence verifies 7♠ → 9♦ → 7♠ with the first card index readable and the last card fully exposed. |
+| Return | The starting end is restored. The header, trump, visible table and the three seats stay fixed. |
+
+[Local qualification and PNG/XML index](../fan17-three-seat-qualification.json)
+
+Three played-card geometry checks moved to portable JUnit. The normal Gradle flow passed 97/97 on the baseline, then 94/94 Display and 41/41 portable units. Extent shrunk by 73,407 B.

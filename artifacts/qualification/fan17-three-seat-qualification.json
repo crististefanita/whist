@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "scope": "Local native first play at three seats and Display test ownership",
+  "signed": {
+    "path": "C:/work/2/whist/fan13-all-seats-proof/final-signing/local-qa-build.json",
+    "bytes": 809,
+    "sha256": "9f333ac522a4b670a6d6411da2bba434a41814b9f26494c0d57277a20cead116"
+  },
+  "sourceEquivalence": {
+    "path": "C:/work/2/whist/fan17-display-proof/source-equivalence.json",
+    "bytes": 725,
+    "sha256": "715394d5f7a5737e79f908879698b3673d777d0609c2dea23eb2ecda4a2a96c5"
+  },
+  "device": {
+    "api": 28,
+    "profile": "720x1280@440",
+    "sameBootAsPrior": true,
+    "firstFrameWithoutInput": true,
+    "handHeightPx": 319,
+    "visibleInitialIndices": [
+      "7♥",
+      "Q♥",
+      "2♣",
+      "3♣",
+      "4♣",
+      "7♣",
+      "J♣",
+      "Q♣",
+      "2♦"
+    ],
+    "seats": [
+      "Alex",
+      "Luca",
+      "You"
+    ],
+    "cardCount": 17,
+    "first": "7♠",
+    "last": "9♦",
+    "return": "7♠",
+    "lastFaceWidthPx": 173,
+    "captures": {
+      "untouched": {
+        "png": "physical-gestures/untouched.png",
+        "xml": "physical-gestures/untouched.xml",
+        "observation": "physical-gestures/untouched.json"
+      },
+      "first": {
+        "png": "physical-gestures/first-7.png",
+        "xml": "physical-gestures/first-7.xml",
+        "observation": "physical-gestures/first-7.json"
+      },
+      "last": {
+        "png": "physical-gestures/last-6.png",
+        "xml": "physical-gestures/last-6.xml",
+        "observation": "physical-gestures/last-6.json"
+      },
+      "return": {
+        "png": "physical-gestures/return-10.png",
+        "xml": "physical-gestures/return-10.xml",
+        "observation": "physical-gestures/return-10.json"
+      }
+    },
+    "originalsVerified": 107,
+    "bidding": {
+      "handHeightPx": 289,
+      "png": "physical-gestures/bidding.png",
+      "xml": "physical-gestures/bidding.xml",
+      "frame": {
+        "path": "C:/work/2/whist/fan17-all-seats-device-20270101/run-02/physical-gestures/bidding.json",
+        "bytes": 3261,
+        "sha256": "8c51849dbf5e5a0a9ede1c231b3cbcf474ed0c14eed6394e19a3241b6ad65a5f"
+      }
+    },
+    "restoration": "PASS",
+    "pixelComparison": {
+      "path": "C:/work/2/whist/fan17-all-seats-device-20270101/run-02/visual-stability.json",
+      "bytes": 1128,
+      "sha256": "3b06d2243c96fdbd2c39f9eda8a4cd77756898a3c7d80803938e03583d991a10"
+    },
+    "receipt": {
+      "path": "C:/work/2/whist/fan17-all-seats-device-20270101/run-02/fan17-all-seats-device-proof.json",
+      "bytes": 22345,
+      "sha256": "c0aa0db76e048027a615f4952b5f4b571e915facf35df663d070da68e529da41"
+    }
+  },
+  "display": {
+    "componentBefore": 97,
+    "componentAfter": 94,
+    "portableUnitBefore": 38,
+    "portableUnitAfter": 41,
+    "savedExtentBytes": 73407,
+    "comparison": {
+      "path": "C:/work/2/whist/fan17-display-proof/display-shift-comparison.json",
+      "bytes": 2457,
+      "sha256": "d286718cb65ed2a65ce6bc698f23d3b6cbef79699d19f7cb24adbbb2f99c6500"
+    }
+  }
+}
