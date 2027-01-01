@@ -5436,3 +5436,49 @@ testChanges:
       - whist-lab-app/app/src/test/java/ro/whistlab/app/table/TrickCardMetricsComponentTest.java
       - whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/table/PlayedCardMetricsTest.java
 ```
+
+## Compact six-seat second trick and Display units
+
+```yaml
+testChanges:
+  - id: WHIST-SIX-SECOND-TRICK-EN-LOCAL
+    status: ACTIVE
+    base: c6d5454279c499a3bb0621685aac556f0393012b
+    expires: 2027-01-31
+    reason: Verify the second compact six-seat trick and move isolated Display contracts to portable JUnit.
+    proof: 'gradlew.bat --offline :app:testDebugDisplayComponents :card-table-core:unitTest'
+    paths:
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - config/gradle-audit-collections.properties
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/table/TableViewportPolicyTest.java
+      - whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/table/TableGeometryTest.java
+  - id: WHIST-SIX-SECOND-TRICK-EN-RANGE
+    status: ACTIVE
+    base: 8eea49489634c5278ea07ca447424f5b52db2215
+    expires: 2027-01-31
+    reason: Verify the second compact six-seat trick and move isolated Display contracts to portable JUnit.
+    proof: 'gradlew.bat --offline :app:testDebugDisplayComponents :card-table-core:unitTest'
+    paths:
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/table/TableViewportPolicyTest.java
+  - id: WHIST-SIX-SECOND-TRICK-RO-LOCAL
+    status: ACTIVE
+    base: f6c15c77c9bbe8b84f293f650738e4eb8c65d6f4
+    expires: 2027-01-31
+    reason: Verify the second compact six-seat trick and move isolated Display contracts to portable JUnit.
+    proof: 'gradlew.bat --offline :app:testDebugDisplayComponents :card-table-core:unitTest'
+    paths:
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - config/gradle-audit-collections.properties
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/table/TableViewportPolicyTest.java
+      - whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/table/TableGeometryTest.java
+  - id: WHIST-SIX-SECOND-TRICK-RO-RANGE
+    status: ACTIVE
+    base: 2d65b53c73eba1b75bea66aa32444fed21d4fb9e
+    expires: 2027-01-31
+    reason: Verify the second compact six-seat trick and move isolated Display contracts to portable JUnit.
+    proof: 'gradlew.bat --offline :app:testDebugDisplayComponents :card-table-core:unitTest'
+    paths:
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/table/TableViewportPolicyTest.java
+```
