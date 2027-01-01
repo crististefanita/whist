@@ -1,0 +1,379 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "scope": "Local signed candidate and focused normal-flow Android verification",
+  "apk": {
+    "status": "PASS",
+    "scope": "Independent local audit of the canonical TEST-signed APK",
+    "packageId": "ro.whistlab.app",
+    "versionName": "0.38.0",
+    "versionCode": 95,
+    "apkPath": "C:/work/2/whist/w0380-rag/0.38.0/WhistLab-0.38.0.apk",
+    "apkBytes": 2273805,
+    "apkSha256": "6589b42cc0fd59bc8032a667f6358e46e1fa8a69c2da4751638e1ad31f893af2",
+    "certificateSha256": "b80c45a9b52ef0c83dcb929ba4aeb8775c836e5e6d587324d7ec725c079fb4c3",
+    "previousPublishedSha256": "1b27f0a2cbae07a70a889ca39b77a19de33ee307de72959a7287461a8d4a2e45",
+    "alignment": "PASS",
+    "build": {
+      "path": "C:/work/2/whist/w0380-rag/build-receipt.json",
+      "bytes": 931,
+      "sha256": "293f63a4bf18cbf63246f3f7514c329ab02e385282abd864a6034f597441d43b"
+    },
+    "independentAudit": {
+      "path": "C:/work/2/whist/apk0380-qualification-proof/apk-audit.json",
+      "bytes": 575,
+      "sha256": "4a1ecd7de3e5e3da1193bd62c30beed70cff29b8929e7ce771e87aa3fed816a0"
+    },
+    "sourceCommit": "65060060a5b597b01dc2f2635f905f5284c42f32",
+    "romanianSourceCommit": "7943189bc3c0c6fef159b47a7fb0104d53f1ba1f"
+  },
+  "android": {
+    "serial": "127.0.0.1:5555",
+    "api": 28,
+    "profile": "720x1280@440",
+    "fontScale": "default",
+    "bootId": "d00304f2-6bfe-4d88-a8e9-06a8b5192ae2",
+    "sameBootAsPrior": true,
+    "restoration": {
+      "whist": {
+        "status": "PASS",
+        "user": 10,
+        "leaseId": "f656479578424c9091779b994401a346",
+        "leaseReleased": true,
+        "scopedPackageRemoved": "ro.whistlab.app",
+        "isolatedTestUser": 10
+      },
+      "ohHell": {
+        "status": "PASS",
+        "user": 10,
+        "leaseId": "105ab6488db24f47bf0bca908fc824ba",
+        "leaseReleased": true,
+        "scopedPackageRemoved": "ro.whistlab.app",
+        "isolatedTestUser": 10
+      }
+    },
+    "originalsVerified": 197,
+    "receipt": {
+      "path": "C:/work/2/whist/apk0380-device/android-0380-compact.json",
+      "bytes": 36087,
+      "sha256": "91b701e8593aae1c37822691a5baba1ccbb751c126020305f40d4cb8a6cc96a6"
+    }
+  },
+  "whist": {
+    "players": 6,
+    "bidCount": 6,
+    "playedCards": [
+      "10♦",
+      "10♥",
+      "J♠"
+    ],
+    "winners": [
+      "Mara",
+      "Dora",
+      "Dora"
+    ],
+    "nextTrickCards": [
+      {
+        "player": "Dora",
+        "card": "4♦"
+      },
+      {
+        "player": "Mara",
+        "card": "Q♣"
+      },
+      {
+        "player": "Teo",
+        "card": "K♣"
+      }
+    ],
+    "handSizes": [
+      8,
+      7,
+      6,
+      5
+    ],
+    "wonTotals": [
+      0,
+      1,
+      2,
+      3,
+      3
+    ],
+    "captures": {
+      "bidding": {
+        "png": "physical-gestures/bidding.png",
+        "xml": "physical-gestures/bidding.xml",
+        "observation": {
+          "file": "physical-gestures/bidding.json",
+          "bytes": 5604,
+          "sha256": "a4b9249ea92dbde305a5a94d7ea9749ec4e9eef99ef14b47c65d43a89ff68f7e"
+        },
+        "synchronized": true,
+        "synchronization": "app-pixel-bracket"
+      },
+      "firstManual": {
+        "png": "physical-gestures/untouched-playing.png",
+        "xml": "physical-gestures/untouched-playing.xml",
+        "observation": {
+          "file": "physical-gestures/untouched-playing.json",
+          "bytes": 6919,
+          "sha256": "b77d1bada6695c2496177ecb2203e4e240b069cb54790ec041691aa435c6b9b4"
+        },
+        "synchronized": true,
+        "synchronization": "app-pixel-bracket"
+      },
+      "firstCollected": {
+        "png": "physical-gestures/trick-1-observation-02.png",
+        "xml": "physical-gestures/trick-1-observation-02.xml",
+        "observation": {
+          "file": "physical-gestures/trick-1-observation-02.json",
+          "bytes": 6112,
+          "sha256": "27a6393c8a4815ceead61870dbb272920df1befae70ed10041818e581a0b6dbb"
+        },
+        "synchronized": true,
+        "synchronization": "app-pixel-bracket"
+      },
+      "firstHandoffConfirmed": {
+        "png": "physical-gestures/trick-1-observation-03.png",
+        "xml": "physical-gestures/trick-1-observation-03.xml",
+        "observation": {
+          "file": "physical-gestures/trick-1-observation-03.json",
+          "bytes": 6112,
+          "sha256": "06cc4db73117170aecd3a514dfe8fdbc98f48e62787180a591a0f06afedd5fff"
+        },
+        "synchronized": true,
+        "synchronization": "app-pixel-bracket"
+      },
+      "secondCollected": {
+        "png": "physical-gestures/trick-2-observation-02.png",
+        "xml": "physical-gestures/trick-2-observation-02.xml",
+        "observation": {
+          "file": "physical-gestures/trick-2-observation-02.json",
+          "bytes": 6085,
+          "sha256": "1f6649b596c41dee3adfeb5d06924283eafb686adf2b441e83ce5d8cf30a63f0"
+        },
+        "synchronized": true,
+        "synchronization": "app-hierarchy-bracket"
+      },
+      "secondHandoffConfirmed": {
+        "png": "physical-gestures/trick-2-observation-03.png",
+        "xml": "physical-gestures/trick-2-observation-03.xml",
+        "observation": {
+          "file": "physical-gestures/trick-2-observation-03.json",
+          "bytes": 5862,
+          "sha256": "04c0b1fe8a36d47f5e7c861e8e3b717df516cd8f83f9e2001e43c923f9b75f64"
+        },
+        "synchronized": true,
+        "synchronization": "app-pixel-bracket"
+      },
+      "thirdCollected": {
+        "png": "physical-gestures/trick-3-observation-01.png",
+        "xml": "physical-gestures/trick-3-observation-01.xml",
+        "observation": {
+          "file": "physical-gestures/trick-3-observation-01.json",
+          "bytes": 6189,
+          "sha256": "f644a58f4261c7ff03a890609e078bd8e2ede2d48cd0145cfba8295351c998bc"
+        },
+        "synchronized": true,
+        "synchronization": "app-hierarchy-bracket"
+      },
+      "thirdHandoffConfirmed": {
+        "png": "physical-gestures/trick-3-observation-02.png",
+        "xml": "physical-gestures/trick-3-observation-02.xml",
+        "observation": {
+          "file": "physical-gestures/trick-3-observation-02.json",
+          "bytes": 5965,
+          "sha256": "424dfd7fa3217278368f74f7deb17b57de11c818770e59c2a67c6687b47d794d"
+        },
+        "synchronized": true,
+        "synchronization": "app-pixel-bracket"
+      }
+    },
+    "receipt": {
+      "path": "C:/work/2/whist/apk0380-device/run-02/whist-0380-compact.json",
+      "bytes": 32070,
+      "sha256": "0d1828868dab24c958a1903493f19ec6974375bd700373e16513cda69c00faca"
+    }
+  },
+  "ohHell": {
+    "reference": {
+      "players": 6,
+      "cards": 8,
+      "captures": {
+        "bidding": {
+          "png": "oh-hell/8/bidding.png",
+          "xml": "oh-hell/8/bidding.xml",
+          "observation": {
+            "file": "oh-hell/8/bidding.json",
+            "bytes": 4232,
+            "sha256": "e74a77ba7b8599b4347b5af8c76326947abf5e2c84862266d2eba9727bf16723"
+          },
+          "synchronized": true,
+          "synchronization": "app-hierarchy-bracket"
+        },
+        "untouched": {
+          "png": "oh-hell/8/untouched.png",
+          "xml": "oh-hell/8/untouched.xml",
+          "observation": {
+            "file": "oh-hell/8/untouched.json",
+            "bytes": 4774,
+            "sha256": "4bf6981ab901ee8835aafb4b1e20c2984c25249f32cf263d8c0ec56e60fdd12e"
+          },
+          "synchronized": true,
+          "synchronization": "app-hierarchy-bracket"
+        },
+        "first": {
+          "png": "oh-hell/8/untouched.png",
+          "xml": "oh-hell/8/untouched.xml",
+          "observation": {
+            "file": "oh-hell/8/untouched.json",
+            "bytes": 4774,
+            "sha256": "4bf6981ab901ee8835aafb4b1e20c2984c25249f32cf263d8c0ec56e60fdd12e"
+          },
+          "synchronized": true,
+          "synchronization": "app-hierarchy-bracket"
+        },
+        "end": {
+          "png": "oh-hell/8/untouched.png",
+          "xml": "oh-hell/8/untouched.xml",
+          "observation": {
+            "file": "oh-hell/8/untouched.json",
+            "bytes": 4774,
+            "sha256": "4bf6981ab901ee8835aafb4b1e20c2984c25249f32cf263d8c0ec56e60fdd12e"
+          },
+          "synchronized": true,
+          "synchronization": "app-hierarchy-bracket"
+        }
+      }
+    },
+    "sample": {
+      "players": 5,
+      "cards": 10,
+      "captures": {
+        "bidding": {
+          "png": "oh-hell/10/bidding.png",
+          "xml": "oh-hell/10/bidding.xml",
+          "observation": {
+            "file": "oh-hell/10/bidding.json",
+            "bytes": 4325,
+            "sha256": "89f66f1ca97895febe7d8b4e0bf5fe7ef0c83a97da5ff725f7e2256b45d27425"
+          },
+          "synchronized": true,
+          "synchronization": "app-pixel-bracket"
+        },
+        "untouched": {
+          "png": "oh-hell/10/untouched.png",
+          "xml": "oh-hell/10/untouched.xml",
+          "observation": {
+            "file": "oh-hell/10/untouched.json",
+            "bytes": 4433,
+            "sha256": "81cdc71fe04353b80c5e03b41eab637d10db2fc947c4a3d5296bb03e9d399dd5"
+          },
+          "synchronized": true,
+          "synchronization": "app-pixel-bracket"
+        },
+        "first": {
+          "png": "oh-hell/10/toward-first-2.png",
+          "xml": "oh-hell/10/toward-first-2.xml",
+          "observation": {
+            "file": "oh-hell/10/toward-first-2.json",
+            "bytes": 4673,
+            "sha256": "de3ea642699e5a71d35fc55a4b2caa8f0abbc8bacf4cdd66744222a37ecd909d"
+          },
+          "synchronized": true,
+          "synchronization": "app-hierarchy-bracket"
+        },
+        "end": {
+          "png": "oh-hell/10/toward-last-2.png",
+          "xml": "oh-hell/10/toward-last-2.xml",
+          "observation": {
+            "file": "oh-hell/10/toward-last-2.json",
+            "bytes": 4448,
+            "sha256": "0e61ddea407c6a96fd31e4a4553096f757ee1d74de8bde65a14db9b5fd51f02d"
+          },
+          "synchronized": true,
+          "synchronization": "app-hierarchy-bracket"
+        },
+        "returned": {
+          "png": "oh-hell/10/return-1.png",
+          "xml": "oh-hell/10/return-1.xml",
+          "observation": {
+            "file": "oh-hell/10/return-1.json",
+            "bytes": 4649,
+            "sha256": "91513da7c8ac0859077a43f3b7d9f72cd6f331de1532bf4aadaff53ac9897346"
+          },
+          "synchronized": true,
+          "synchronization": "app-hierarchy-bracket"
+        }
+      }
+    },
+    "pitch": 69,
+    "faceWidth": 173,
+    "handWidth": 664,
+    "tableFixed": true,
+    "biddingHandViewportHeight": 283,
+    "playingHandViewportHeight": 319,
+    "scrollCards": [
+      "3♠",
+      "5♦",
+      "3♠"
+    ],
+    "receipt": {
+      "path": "C:/work/2/whist/apk0380-device/run-03/oh-hell-0380-compact.json",
+      "bytes": 22260,
+      "sha256": "a3f391dcb3c1c46a53410baa0b6c6ace8a8ccd5fdb9e7d15bfe31f51d6982d10"
+    }
+  },
+  "rag": {
+    "verdict": "BLOCKED",
+    "blockedChecks": [
+      "QUALIFICATION_STATE",
+      "DOCUMENTATION_EDITIONS",
+      "COMPONENT_EXTENT",
+      "COMPONENT_SOURCE_BINDING",
+      "E2E_SCOPE"
+    ],
+    "advisory": {
+      "path": "C:/work/2/whist/w0380-rag/rag-verdict-local.json",
+      "bytes": 130040,
+      "sha256": "4f7b242cce6133d3a38261360cd3b3038f6c294eabeb502deab1d8d559a107bf"
+    },
+    "componentGroups": [
+      {
+        "name": "whist-lab-app-bidding",
+        "invocations": 255,
+        "sourceEvidence": "MATCH"
+      },
+      {
+        "name": "whist-lab-app-display",
+        "invocations": 87,
+        "sourceEvidence": "MATCH"
+      },
+      {
+        "name": "whist-lab-app-card-table-core",
+        "invocations": 44,
+        "sourceEvidence": "MATCH"
+      }
+    ],
+    "verification": {
+      "log": "C:/work/2/whist/w0380-rag/rag-verdict-local.log",
+      "receipt": {
+        "mayPromote": false,
+        "verdictSha256": "4f7b242cce6133d3a38261360cd3b3038f6c294eabeb502deab1d8d559a107bf",
+        "candidateManifestSha256": "14d28967a3e9604be1d648913cf0c71c0fe4e65af35c6ea2c45b864fc1ce4e04",
+        "humanReviewRequired": true,
+        "checks": 19,
+        "releaseVersion": "0.38.0",
+        "status": "PASS",
+        "maySign": false,
+        "mayPublish": false,
+        "verdict": "BLOCKED"
+      }
+    },
+    "selection": {
+      "path": "C:/work/2/whist/w0380-rag/release-selection-0.38.0.json",
+      "bytes": 82647,
+      "sha256": "873326695d1c192d7789a70913a627d070878dbef5ed672903471630c1411388"
+    }
+  }
+}

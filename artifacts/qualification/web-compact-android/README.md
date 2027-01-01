@@ -284,3 +284,19 @@ A transient PNG shows five deposits in the third trick. The paired checkpoints c
 [Local qualification and PNG/XML index](../fan8-six-third-trick-qualification.json)
 
 The table containment matrix moved to portable JUnit. The normal Gradle flow passed 88/88 on the baseline, then 87/87 Display and 50/50 portable units. Extent shrunk by 16,736 B.
+
+<a id="signed-0380-local-android"></a>
+
+## Signed local APK 0.38.0
+
+The exact signed candidate (version code 95, SHA-256 `6589b42cc0fd…`) ran normal Whist and Oh Hell on Android API 28 at 720 × 1280 and 440 dpi with default text size.
+
+| Flow | Evidence |
+|---|---|
+| Whist Descending · six seats | All six bids and the eight-card opening hand were visible. The hand went 8 → 7 → 6 → 5. The third collection credited one winner, and the total stayed at three when play returned to the human. |
+| Oh Hell · eight and ten cards | The eight-card reference had six seats and the ten-card run had five. The ten-card hand kept the face width and pitch of the eight-card reference. Hand-only scrolling followed 3♠ → 5♦ → 3♠, with the table and seats fixed. |
+| Oh Hell · ten-card bidding preview | The bid confirmation was reachable. The 283 px hand viewport clipped the card bottoms. The first manual turn opened the hand viewport to 319 px. |
+
+[Candidate receipt and indexed PNG/XML originals](../local-0380-qualification.json)
+
+RAG admitted 386 invocations from Bidding, Display and Card Table Core on the exact candidate inputs. The full advisory is BLOCKED. The published Oh Hell download and the native APK–Chrome comparison have their own acceptance criteria.
