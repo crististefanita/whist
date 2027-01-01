@@ -284,3 +284,19 @@ Un PNG intermediar arată cinci cărți depuse în a treia levată. Capturile pe
 [Calificarea locală și indexul PNG/XML](../fan8-six-third-trick-qualification.json)
 
 Matricea de încadrare a mesei a trecut la JUnit portabil. Gradle a validat referința 88/88, apoi 87/87 Display și 50/50 unitare. Extent a scăzut cu 16.736 B.
+
+<a id="signed-0380-local-android"></a>
+
+## APK-ul local semnat 0.38.0
+
+Candidatul semnat (cod 95, SHA-256 `6589b42cc0fd…`) a rulat prin fluxul normal Whist și Oh Hell pe Android API 28 la 720 × 1280 și 440 dpi, cu fontul implicit.
+
+| Flux | Dovezi |
+|---|---|
+| Whist Descending · șase locuri | Toate cele șase licitații și mâna inițială de opt cărți erau vizibile. Mâna a trecut 8 → 7 → 6 → 5. A treia colectare a creditat un singur câștigător, iar la revenirea turei manuale totalul a rămas trei. |
+| Oh Hell · opt și zece cărți | Referința cu opt cărți a avut șase locuri, iar proba cu zece a avut cinci. Mâna de zece a păstrat lățimea cărților și pasul de la opt. Derularea limitată la mână a urmat traseul 3♠ → 5♦ → 3♠, cu masa și locurile fixe. |
+| Oh Hell · licitație la zece cărți | Confirmarea a fost accesibilă. Fereastra mâinii, de 283 px, a tăiat partea de jos a cărților. La prima tură manuală, înălțimea a ajuns la 319 px. |
+
+[Recipisa candidatului și indexul originalelor PNG/XML](../local-0380-qualification.json)
+
+RAG a admis 386 de invocări din Bidding, Display și Card Table Core pe intrările exacte ale candidatului. Verdictul complet rămâne BLOCKED. Descărcarea Oh Hell publicată și comparația nativă APK–Chrome au propriile criterii de acceptanță.
