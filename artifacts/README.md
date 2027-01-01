@@ -9,11 +9,13 @@
 
 ## Current version
 
-[0.37.0 — Android release](0.37.0/README.md) is published. The APK and checksum passed download verification.
+[0.38.0 — Android release](0.38.0/README.md) is published. The APK and checksum passed download verification.
 
 ## Previous version
 
-[0.36.1 — Android release and evidence](0.36.1/README.md) is the immediately preceding published edition.
+[0.37.0 — Android release and evidence](0.37.0/README.md) is the immediately preceding published edition.
+
+[Archived 0.36.1 dossier](https://github.com/crististefanita/whist/blob/8eea49489634c5278ea07ca447424f5b52db2215/artifacts/0.36.1/README.md)
 
 [Archived 0.36.0 dossier](https://github.com/crististefanita/whist/blob/a956783f8874b5e174a1fdce5e360130b03ee3b8/artifacts/0.36.0/README.md)
 
@@ -29,8 +31,8 @@
 
 | Version | State | Dossier |
 |---|---|---|
-| 0.37.0 | Published, with APK and checksum verified | [APK and evidence](0.37.0/README.md) |
-| 0.36.1 | Previous published edition | [APK and evidence](0.36.1/README.md) |
+| 0.38.0 | Published, with APK and checksum verified | [APK and evidence](0.38.0/README.md) |
+| 0.37.0 | Previous published edition | [APK and evidence](0.37.0/README.md) |
 
 ## Publication and verification
 
@@ -40,10 +42,10 @@ Preparation, qualification and publication follow the [RAG process](../docs/test
 
 | What to verify | Evidence for the current Android release |
 |---|---|
-| Download and identity | [Signed APK and release notes](0.37.0/README.md) · [SHA-256](0.37.0/WhistLab-0.37.0.apk.sha256) · [Download receipt](0.37.0/reports/distribution-verification.json) · [Release manifest](0.37.0/release-validation.json) |
-| Component behavior | [Component collection table](0.37.0/reports/README.md#component-collections) records the route, invocation count and Extent report for each suite. |
-| Actual Android interaction | [Verified flows](0.37.0/reports/README.md#signed-android-flows) · [Qualification plan](0.37.0/reports/qualification-plan.json) |
-| What qualified the release | [Full audit index](0.37.0/reports/README.md) · [RAG plan](0.37.0/reports/qualification-plan.json) · [Source input manifest](0.37.0/reports/apk-inputs.json) |
+| Download and identity | [Signed APK and release notes](0.38.0/README.md) · [SHA-256](0.38.0/WhistLab-0.38.0.apk.sha256) · [Download receipt](0.38.0/reports/distribution-verification.json) · [Release manifest](0.38.0/release-validation.json) |
+| Component behavior | [Component collection table](0.38.0/reports/README.md#component-collections) records the route, invocation count and Extent report for each suite. |
+| Actual Android interaction | [Verified flows](0.38.0/reports/README.md#signed-android-flows) · [Qualification plan](0.38.0/reports/qualification-plan.json) |
+| What qualified the release | [Full audit index](0.38.0/reports/README.md) · [RAG plan](0.38.0/reports/qualification-plan.json) · [Source input manifest](0.38.0/reports/apk-inputs.json) |
 
 The [test strategy](../docs/testing/README.md) applies to every edition. This dossier records the signed build and its admitted evidence. Later source checks have their own execution receipts.
 

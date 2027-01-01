@@ -4,7 +4,7 @@
 
 Open priorities and closure criteria. [Current release dossier](../../artifacts/README.md)
 
-[Local Android 0.38.0 qualification and RAG verdict](../../artifacts/qualification/release-rag-0380.json)
+[Published Whist Lab 0.38.0 and qualification evidence](../../artifacts/0.38.0/README.md) · [Local qualification before publication](../../artifacts/qualification/release-rag-0380.json)
 
 ## Active registers
 
