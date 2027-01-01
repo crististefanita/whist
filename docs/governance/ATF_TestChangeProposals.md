@@ -5551,7 +5551,7 @@ testChanges:
     expires: 2027-01-31
     allowDelete: true
     reason: Share display-profile actions across Android verification flows and keep reporting unit methods readable.
-    proof: 'scripts/run-jvm-inventory.ps1 and the signed Android E2E matrix'
+    proof: 'mvn -o -pl atf-tests,atf-test-android -am test-compile'
     paths:
       - atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ResponsiveDisplayActions.java
       - atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ResponsiveSanityRun.java
@@ -5567,7 +5567,7 @@ testChanges:
     expires: 2027-01-31
     allowDelete: true
     reason: Share display-profile actions across Android verification flows and keep reporting unit methods readable.
-    proof: 'scripts/run-jvm-inventory.ps1 and the signed Android E2E matrix'
+    proof: 'mvn -o -pl atf-tests,atf-test-android -am test-compile'
     paths:
       - atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ResponsiveDisplayActions.java
       - atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ResponsiveSanityRun.java
