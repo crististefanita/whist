@@ -76,10 +76,12 @@ public final class TableLayoutMetrics {
         }
         var row = players == 6 ? TrickCardMetrics.compactSixSeatRowIfFits(tableWidthDp, fontScale, viewport)
                 : TrickCardMetrics.compactRowIfFits(players, tableWidthDp, fontScale, viewport);
-        var grid = BidGridMetrics.compactGrid(largest + 1, choiceWidth, fontScale);
-        int biddingHeight = Math.max(grid.heightDp(), BidGridMetrics.SUBMIT_TARGET_DP);
-        return row.map(trick -> new CenterReservation(biddingHeight,
-                Math.max(biddingHeight, trick.centerHeightDp()), false, trick, grid));
+        return row.map(trick -> {
+            var grid = BidGridMetrics.compactGrid(largest + 1, choiceWidth, trick.centerHeightDp(), fontScale);
+            int biddingHeight = Math.max(grid.heightDp(), BidGridMetrics.SUBMIT_TARGET_DP);
+            return new CenterReservation(biddingHeight,
+                    Math.max(biddingHeight, trick.centerHeightDp()), false, trick, grid);
+        });
     }
 
     static int inlineBidChoiceWidthDp(int tableWidthDp) {

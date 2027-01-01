@@ -84,6 +84,12 @@ final class SixPlayerBiddingCheck {
         var targets = FixedBidGridObservation.read(ui, bidding, boardBounds);
         boolean allBidsReachable = !targets.scrolls() && targets.bids().size() == expectedBids.size()
                 && new LinkedHashSet<>(targets.bids()).equals(expectedBids);
+        String selectedLast = FixedBidGridObservation.select(ui, bidding, expectedBids.getLast());
+        String selectedFirst = FixedBidGridObservation.select(ui, selectedLast, expectedBids.getFirst());
+        boolean gridAndConfirmationFixed = bidAnchors(ui, selectedLast).equals(anchors)
+                && bidAnchors(ui, selectedFirst).equals(anchors)
+                && FixedBidGridObservation.read(ui, selectedLast, boardBounds).equals(targets)
+                && FixedBidGridObservation.read(ui, selectedFirst, boardBounds).equals(targets);
         List<Bounds> choiceBounds = targets.bounds();
         int minimumBidWidth = choiceBounds.stream().mapToInt(bounds -> width(bounds)).min().orElse(0);
         int minimumBidHeight = choiceBounds.stream().mapToInt(bounds -> height(bounds)).min().orElse(0);
@@ -175,6 +181,7 @@ final class SixPlayerBiddingCheck {
         assertTrue(
                 allBidsReachable,
                 "Reached choices differ from the legal bid set " + expectedBids + "; actual=" + targets.bids());
+        assertTrue(gridAndConfirmationFixed, "The first and last bids must preserve the board and confirmation bounds");
         assertTrue(
                 choiceTargetsFit,
                 "Bid choices overlap or fall below the compact minimum: " + choiceBounds);
@@ -284,8 +291,13 @@ final class SixPlayerBiddingCheck {
                                 targets.bids().toString(),
                                 allBidsReachable),
                         new AtfAssertion(
+                                "Selecting the first and last bids preserves the grid and confirmation",
+                                "fixed board, hand, confirmation and every choice",
+                                "fixed=" + gridAndConfirmationFixed,
+                                gridAndConfirmationFixed),
+                        new AtfAssertion(
                                 "The numbered choices have independent compact hit targets",
-                                "20 dp minimum with no overlap",
+                                "17 dp minimum with no overlap",
                                 "minimum="
                                         + minimumBidWidth
                                         + "x"
