@@ -50,7 +50,7 @@ The [Maven suite catalog](../../../config/atf-test-suites.json) binds each prima
 <details>
 <summary><strong>Focused Extent comparisons and earlier qualifications</strong></summary>
 
-- The [published PNG conversion comparison](../../../artifacts/0.37.0/reports/diagnostics/reporting-shift-left.json) passed 28/28 before and 27/27 after moving conversion coverage to the unit suite. Component replay retains the exact inline PNG under its checkpoint title.
+- Component replay retains the exact inline PNG under its checkpoint title. [Conversion qualification](../../../artifacts/qualification/README.md#reporting-png-conversion)
 - The [Earlier native result inventory comparison](../../../artifacts/qualification/reporting-native-results-unit-shift.json) passed 29/29 at the published 0.36.1 baseline and 28/28 after moving one case. The primary unit suite passed 190/190. Both Extent originals restored offline byte for byte.
 
 | Extent output | Before (B) | After (B) | Change (B) |

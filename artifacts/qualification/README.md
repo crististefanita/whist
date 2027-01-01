@@ -14,6 +14,12 @@ These dossiers retain scoped Android, Web, game and RAG observations across vers
 | Release and reporting workflow | [Release recovery](whist-release-recovery/README.md) · [Report consumer recovery](report-consumer-recovery/README.md) |
 | Delivery checks | [Native APK distribution](../../docs/platform/ATF_AndroidDelivery.md#whist-distribution-native-evidence) · [Browser download audit](browser-download-audit/evidence/qualification.json) |
 
+<a id="reporting-png-conversion"></a>
+
+### PNG conversion qualification
+
+The comparison passed 28/28 before and 27/27 after moving PNG conversion coverage to the unit suite. [Published measurement](https://github.com/crististefanita/whist/blob/4be5ad30cc5111acce733fe3b33644b606aa38d5/artifacts/0.37.0/reports/diagnostics/reporting-shift-left.json)
+
 ## Historical paths
 
 - Active dossiers use `artifacts/qualification/<dossier>/`. An archived dossier is linked from its owning acceptance record at the commit that preserves its receipts and captures.
