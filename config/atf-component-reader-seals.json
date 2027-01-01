@@ -676,7 +676,7 @@
     "whist-lab-app/app/src/test/java/ro/whistlab/app/table/GameTableLayoutComponentTest.java": "68577c21d3eb11d3b71eaf8606bc1ef14658489762d37d663ce75f99ba8145b5",
     "whist-lab-app/app/src/test/java/ro/whistlab/app/table/GameTablePhaseGeometryComponentTest.java": "58666465e9a04853c6e0e36bf3381ce90212edf96c82b50c609cae68e02ed2a1",
     "whist-lab-app/app/src/test/java/ro/whistlab/app/table/TableSeatOrderComponentTest.java": "47fc9abd3843f9651b33e0998c264cbc5636effad0710834320e4548a9278e13",
-    "whist-lab-app/app/src/test/java/ro/whistlab/app/table/TableViewportPolicyTest.java": "6cb144c06b8c366629c139462ad23338f595f827d1ec75de275a84b2709649a1",
+    "whist-lab-app/app/src/test/java/ro/whistlab/app/table/TableViewportPolicyTest.java": "c98205ef06a08482042ba93306e90442df1cd6e3636210d0946d72f1e5ba372c",
     "whist-lab-app/app/src/test/java/ro/whistlab/app/table/TrickCardMetricsComponentTest.java": "5581d4e94f662478acf7a4216de2d2ce05e663d193d2098bf4bfd36ead8d311f",
     "whist-lab-app/app/src/test/java/ro/whistlab/app/table/TrumpIndicatorComponentTest.java": "70f2c5528848e2fe7591955ae2bb8053251e7a28272d38f722b6ac201efa1159",
     "whist-lab-app/app/src/test/java/ro/whistlab/app/table/content/WhistTableContentComponentTest.java": "9909a380127d90300b9bde9d0788f5524e6f6088e4760747afcf50eb86b299b6",

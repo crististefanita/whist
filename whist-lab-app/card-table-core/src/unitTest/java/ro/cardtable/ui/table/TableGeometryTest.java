@@ -12,6 +12,7 @@ import static org.junit.Assert.assertTrue;
 public final class TableGeometryTest {
     private record Center(int width, int height) { }
     private record Board(int width, List<Center> centers) { }
+    private record FourSeatBand(int tableWidthDp, int centerWidthDp, int centerHeightDp) { }
 
     @Test public void sixSeatsUseTheAvailableArcBesideAWideBiddingGrid() {
         int height = 1160;
@@ -23,6 +24,63 @@ public final class TableGeometryTest {
         assertTrue("The outer seat descends along the arc", leftShoulder.top() - north.top() >= height * 0.13);
         assertEquals("The outer seat keeps the requested gap above the bids",
                 gap, plan.center().top() - leftShoulder.bottom());
+    }
+
+    @Test public void bidZoneUsesTheLowerPartOfTheAvailableSafeBand() {
+        // Measured dimensions of the nine-choice bid area, including its confirmation target.
+        var bands = List.of(new FourSeatBand(280, 260, 148), new FourSeatBand(320, 260, 148),
+                new FourSeatBand(353, 260, 148), new FourSeatBand(560, 156, 198));
+        int gap = 3;
+        int seatHeight = 62;
+        for (var band : bands) {
+            int width = band.tableWidthDp();
+            int seatWidth = TableSizing.seatWidthDp(width, false);
+            int minimum = TableGeometry.minimumHeight(4, seatHeight, band.centerHeightDp(), gap);
+            for (int extra : new int[]{0, 40, 120}) {
+                var plan = TableGeometry.arrange(width, minimum + extra, 4, seatWidth, seatHeight,
+                        band.centerWidthDp(), band.centerHeightDp(), gap, false,
+                        TableGeometry.CenterAlignment.TOWARD_HUMAN);
+                int humanGap = plan.seats().get(0).top() - plan.center().bottom();
+                int upperGap = plan.seats().stream().skip(1)
+                        .filter(seat -> seat.bottom() <= plan.center().top())
+                        .mapToInt(seat -> plan.center().top() - seat.bottom())
+                        .min().orElseThrow();
+                String viewport = "At table width " + width + " dp with " + extra + " dp spare";
+
+                assertTrue(viewport + ": the bid band is closer to the human seat (" + humanGap
+                        + " dp below, " + upperGap + " dp above)", humanGap < upperGap);
+                assertTrue(viewport + ": the bid band stays clear of every seat",
+                        plan.seats().stream().noneMatch(plan.center()::overlaps));
+            }
+        }
+    }
+
+    @Test public void pixelRoundingKeepsTheFourSeatOpponentArcClearOfThePlayingBand() {
+        // Constrained playing bands at the same five logical table widths as Display.
+        var bands = List.of(new FourSeatBand(280, 98, 144), new FourSeatBand(313, 111, 144),
+                new FourSeatBand(353, 129, 144), new FourSeatBand(560, 308, 144),
+                new FourSeatBand(760, 320, 144));
+        for (var band : bands) {
+            int seatWidth = TableSizing.seatWidthDp(band.tableWidthDp(), false);
+            for (float density : new float[]{1, 1.5f, 2, 2.25f, 2.75f, 3.5f}) {
+                int height = Math.round(400 * density);
+                var plan = TableGeometry.arrange(Math.round(band.tableWidthDp() * density), height, 4,
+                        Math.round(seatWidth * density), Math.round(70 * density),
+                        Math.round(band.centerWidthDp() * density), Math.round(band.centerHeightDp() * density),
+                        Math.round(8 * density));
+                var left = plan.seats().get(1);
+                var right = plan.seats().get(3);
+                String viewport = "At table width " + band.tableWidthDp() + " dp and density " + density;
+
+                assertTrue(viewport + ": the left seat stays above the playing band",
+                        left.bottom() <= plan.center().top());
+                assertTrue(viewport + ": the right seat stays above the playing band",
+                        right.bottom() <= plan.center().top());
+                assertEquals(viewport + ": both side seats align", left.top(), right.top());
+                assertEquals(viewport + ": the human seat stays at the bottom",
+                        height, plan.seats().get(0).bottom());
+            }
+        }
     }
 
     @Test public void undersizedRegionsFailInsteadOfInventingAValidLayout() {
