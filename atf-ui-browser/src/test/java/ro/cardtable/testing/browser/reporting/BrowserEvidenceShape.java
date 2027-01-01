@@ -3,13 +3,18 @@ package ro.cardtable.testing.browser.reporting;
 import atf.reporting.contract.AtfAssertion;
 import atf.reporting.contract.AtfGherkinKeyword;
 import atf.reporting.contract.AtfReportStatus;
+import atf.reporting.model.ReportScreenshot;
 import atf.reporting.ui.model.AtfUiEvidenceSource;
 import com.fasterxml.jackson.databind.JsonNode;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Base64;
 import java.util.List;
 import java.util.Set;
 
-/** Validates recorded ownership, capture inventories and step evidence without I/O. */
+/** Admits recorded owners, capture files and step evidence before rendering. */
 final class BrowserEvidenceShape {
     record CheckedStep(List<AtfAssertion> assertions, AtfReportStatus outcome) { }
 
@@ -30,6 +35,18 @@ final class BrowserEvidenceShape {
         if (test.has("images") && !images.isArray())
             throw new IllegalArgumentException("Captured images must be an array");
         return images;
+    }
+
+    static List<ReportScreenshot> captures(JsonNode test, Path directory) throws IOException {
+        var captures = new ArrayList<ReportScreenshot>();
+        for (var image : images(test)) {
+            Path png = directory.resolve(image.required("file").asText()).toRealPath();
+            if (!png.getParent().equals(directory)) throw new IllegalArgumentException("Image escaped evidence root");
+            String payload = Base64.getEncoder().encodeToString(Files.readAllBytes(png));
+            if (!ReportScreenshot.hasPngSignature(payload)) throw new IllegalArgumentException("Invalid PNG: " + png.getFileName());
+            captures.add(new ReportScreenshot(image.required("title").asText(), payload));
+        }
+        return List.copyOf(captures);
     }
 
     static JsonNode steps(JsonNode test) {
