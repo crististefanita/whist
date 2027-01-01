@@ -59,7 +59,7 @@ flowchart LR
 | Achievements | Qualified / Qualified |
 | Setup | Qualified / Qualified |
 | Rules and schedule | Qualified / Qualified |
-| Table handoff · 3 seats | Blocked / Blocked ([published APK and Chrome](#compact-three-seat-0370)) |
+| Table handoff · 3 seats | Qualified / Qualified ([signed 0.38.0 and Chrome](#compact-three-seat-0380)) |
 | Table handoff · 4 seats | Qualified / Qualified |
 | Table handoff · 5 seats | Qualified / Qualified ([candidate APK](#compact-five-fresh)) |
 | Table handoff · 6 seats | Qualified / Qualified |
@@ -129,6 +129,21 @@ The [paired receipt](evidence/signed-0370-three-seat.json) identifies 77 origina
 - **Visibility.** The first viewport shows part of the fan in EN and places the faces below the fold in RO. Exposing the full fan clips the upper seats.
 
 Chrome 101 displayed the 17-card hand with a horizontal range. The probe stopped at its scroll command before submitting the bid. The paired verdict remains open. [Local QA receipt and 99 verified originals](evidence/0370-local-qa.json)
+
+<a id="compact-three-seat-0380"></a>
+
+## Compact three-seat handoff · signed 0.38.0 and Chrome
+
+Both clients used the same Android API 28 boot at 720 × 1280, 360 dpi and default text size. The qualifying captures used separate disposable Android users. Chrome served the browser bundle built from the signed APK’s source commit. The Down & Up deal has three seats, 17 cards per seat and seed 370012.
+
+| Language | Published APK | Chrome |
+|---|---|---|
+| EN | Qualified | Qualified |
+| RO | Qualified | Qualified |
+
+Both clients accepted bid 6 and the legal 3♠. The hand went from 17 to 16 cards as J♠ and Q♠ completed the trick. Seat 2 collected it and led K♠, then the turn returned to seat 0.
+
+The [pair receipt](evidence/signed-0380-three-seat.json) binds the signed APK and browser source to 148 originals by SHA-256, including the synchronized PNG/XML and game-state observations. It records restoration of the Android profile.
 
 <a id="oh-hell-private-hand"></a>
 
