@@ -68,6 +68,7 @@ Extinde [probele de istoric păstrate](../game/ATF_ScoreHistory.md#verificarea-m
 
 - APK-ul semnat 0.38.0 și Chrome au confirmat predarea turei la trei locuri în EN și RO pe același Android compact, cu font implicit. [Dovada pereche pe Android](../../artifacts/qualification/web-compact-android/README.md#compact-three-seat-0380)
 - Pe desktop, Cancel în editorul de nume EN și Închide în Clasamente RO revin la meniul principal funcțional și redau focusul controlului inițial. [Referința închiderii pe desktop](../../artifacts/qualification/web-reader-paging/README.md#desktop-dismissal)
+- APK-ul semnat 0.38.0 și Chrome au închis prin atingere editorul de nume EN și clasamentele RO, apoi le-au redeschis din meniul principal funcțional. [Dovada pereche a închiderii în Android](../../artifacts/qualification/web-reader-paging/README.md#android-dismissal-0380)
 - Referința desktop pe profil normal urmărește cartea de atu, mâna cu pachetul complet fără atu și următoarea carte întoarsă. [Trecerea între stările de atu pe desktop](../../artifacts/qualification/whist-web-acceptance/README.md#desktop-trump-handoff)
 - Proba de contrast pe desktop, la profil normal, lasă deschise conturul comenzilor active de paginare din Realizări, rezumatul scorului și anteturile coloanelor. [Măsurători în EN și RO](../../artifacts/qualification/whist-web-acceptance/README.md#desktop-normal-contrast)
 - APK-ul candidat păstrează antetul, detaliile mâinii și atuul vizibile înainte și după depunerea cărții la cinci și șase locuri, în EN și RO. [Calificarea pereche a antetului](../../artifacts/qualification/web-compact-android/README.md#compact-header-fix)
@@ -79,7 +80,7 @@ Extinde [probele de istoric păstrate](../game/ATF_ScoreHistory.md#verificarea-m
 | Suprafață | Verificare rămasă |
 |---|---|
 | Geometrie și text | Compară limitele vizibile, intervalele de derulare, spațiul rezervat titlului și chenarelor, tipografia opțiunilor și valorile scorului pe profilurile normal și compact, cu dimensiunea implicită a textului. Păstrează o referință desktop pentru acele suprafețe. [Dovada desktop a scorului](../../artifacts/qualification/whist-web-acceptance/README.md#desktop-enlarged-score-roles) |
-| Paginare și desenare | Verifică pe compact închiderea editorului numelui (EN) și a clasamentelor (RO), contururile și contrastul. La trecerile dintre jucători rămase compară antetele, atuul, rândurile jucătorilor, etichetele randate, poziția de derulare și fețele cărților depuse. |
+| Paginare și desenare | Verifică contururile și contrastul. La trecerile dintre jucători rămase compară antetele, atuul, rândurile jucătorilor, etichetele randate, poziția de derulare și fețele cărților depuse. |
 | Dovezi pereche | Leagă în Extent capturile originale de viewport, densitate și identitățile APK-ului, browserului Chrome și artefactului testului. O comparație lipsă sau o eroare de widget păstrează acceptanța deschisă. |
 
 [Indexul părinte](README.md).

@@ -53,9 +53,9 @@ flowchart LR
 
 | Widget | EN / RO |
 |---|---|
-| Numele jucătorului | Deschis / Calificat |
+| Numele jucătorului | Calificat / Calificat ([APK și Chrome EN](../web-reader-paging/README.md#android-dismissal-0380)) |
 | Reguli de joc | Calificat / Calificat |
-| Clasamente | Calificat / Deschis |
+| Clasamente | Calificat / Calificat ([APK și Chrome RO](../web-reader-paging/README.md#android-dismissal-0380)) |
 | Realizări | Calificat / Calificat |
 | Setări joc | Calificat / Calificat |
 | Reguli și program | Calificat / Calificat |

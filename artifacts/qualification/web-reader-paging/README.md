@@ -32,3 +32,20 @@ Lansatorul JVM a rulat în Edge la 1920 × 1080, DPR 1 și text la 100%.
 Cancel, Închide și Escape au redat focusul controlului care a deschis cititorul. Joc nou a deschis apoi configurarea, iar Înapoi a revenit la meniul principal.
 
 [Recipisa închiderii pe desktop](evidence/desktop-reader-dismissal.json) · [Verificările rămase pe Android compact](../../../docs/feedback/ATF_Platform.md#web-16-suprafața-de-joc-responsivă-și-tipografia-meniurilor)
+
+<a id="android-dismissal-0380"></a>
+
+## Închiderea editorului de nume și a clasamentelor pe Android
+
+APK-ul semnat și Chrome au rulat cu același utilizator temporar pe Android API 28 la 720 × 1280, 360 dpi și font implicit. Chrome a încărcat pachetul Web construit din commitul sursă al APK-ului.
+
+| Acțiune | APK semnat 0.38.0 | Chrome |
+|---|---|---|
+| Editor de nume EN | Calificat | Calificat |
+| Clasamente RO | Calificat | Calificat |
+
+- Close în APK și Cancel în Chrome au abandonat editarea numelui. La redeschidere a apărut valoarea inițială.
+- La redeschidere au apărut aceleași 5 rânduri vizibile în APK și aceleași 10 intrări în lista Chrome.
+- Joc nou și Înapoi au confirmat că meniul principal a rămas funcțional în ambele limbi și aplicații.
+- Chrome a redat focusul comenzii care a deschis fiecare dialog.
+- [Recipisa pereche](evidence/signed-0380-android-dismissal.json) leagă 60 de fișiere originale prin SHA-256, inclusiv 16 perechi PNG/XML sincronizate, și consemnează restaurarea profilului Android.
