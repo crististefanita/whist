@@ -50,6 +50,7 @@ public final class GameTablePanel extends LinearLayout {
     private final GameSession.Snapshot state;
     private final WhistUiText copy;
     private final ViewGroup tableBoard;
+    private final boolean compactSixSeatLayout;
     private final View privateHand;
     private final boolean bidding;
     private final WhistTableContent.Turn turn;
@@ -170,7 +171,12 @@ public final class GameTablePanel extends LinearLayout {
         setClipChildren(false);
         setContentDescription(copy.tableAccessibility(state.players().size()));
 
-        tableBoard = buildRoundTable(frame.boardWidthDp());
+        int players = state.players().size();
+        float fontScale = getResources().getConfiguration().fontScale;
+        var compactMatch = TableLayoutMetrics.compactMatchReservation(state.mode(), players,
+                frame.boardWidthDp(), fontScale, viewport);
+        compactSixSeatLayout = players == 6 && compactMatch.isPresent();
+        tableBoard = buildRoundTable(frame.boardWidthDp(), fontScale, compactMatch);
         LayoutParams boardParams = new LayoutParams(dp(frame.boardWidthDp()),
                 ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         boardParams.gravity = Gravity.CENTER_HORIZONTAL;
@@ -203,20 +209,22 @@ public final class GameTablePanel extends LinearLayout {
         return privateHand.canScrollHorizontally(-1) || privateHand.canScrollHorizontally(1);
     }
 
-    /** Top of the highest seat, including its reserved turn badge. */
-    public int firstSeatTop() {
-        int top = tableBoard.getChildAt(0).getTop();
-        for (int seat = 1; seat < state.players().size(); seat++) {
-            top = Math.min(top, tableBoard.getChildAt(seat).getTop());
+    public boolean usesCompactSixSeatLayout() { return compactSixSeatLayout; }
+
+    /** Top of the highest seat region, or its currently rendered content when requested. */
+    public int firstSeatTop(boolean visibleContent) {
+        int top = Integer.MAX_VALUE;
+        for (int seat = 0; seat < state.players().size(); seat++) {
+            PlayerSeatView view = (PlayerSeatView) tableBoard.getChildAt(seat);
+            int contentTop = visibleContent ? view.visibleContentTop() : 0;
+            top = Math.min(top, view.getTop() + contentTop);
         }
         return tableBoard.getTop() + top;
     }
 
-    private ViewGroup buildRoundTable(int tableWidthDp) {
-        float fontScale = getResources().getConfiguration().fontScale;
+    private ViewGroup buildRoundTable(int tableWidthDp, float fontScale,
+            java.util.Optional<TableLayoutMetrics.CenterReservation> compactMatch) {
         int players = state.players().size();
-        var compactMatch = TableLayoutMetrics.compactMatchReservation(
-                state.mode(), players, tableWidthDp, fontScale, viewport);
         var reservation = compactMatch.orElseGet(
                 () -> TableLayoutMetrics.matchCenterReservation(state.mode(), players, tableWidthDp, fontScale, viewport));
         var trickLayout = reservation.trickLayout();

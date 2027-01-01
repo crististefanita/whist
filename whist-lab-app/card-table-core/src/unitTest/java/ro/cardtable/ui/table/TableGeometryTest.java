@@ -6,11 +6,33 @@ import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 
 public final class TableGeometryTest {
     private record Center(int width, int height) { }
     private record Board(int width, List<Center> centers) { }
+
+    @Test public void sixSeatsUseTheAvailableArcBesideAWideBiddingGrid() {
+        int height = 1160;
+        int gap = 22;
+        var plan = TableGeometry.arrange(971, height, 6, 281, 196, 720, 408, gap);
+        var leftShoulder = plan.seats().get(2);
+        var north = plan.seats().get(3);
+
+        assertTrue("The outer seat descends along the arc", leftShoulder.top() - north.top() >= height * 0.13);
+        assertEquals("The outer seat keeps the requested gap above the bids",
+                gap, plan.center().top() - leftShoulder.bottom());
+    }
+
+    @Test public void undersizedRegionsFailInsteadOfInventingAValidLayout() {
+        assertThrows("Insufficient board height", IllegalArgumentException.class,
+                () -> TableGeometry.arrange(353, 100, 4, 102, 70, 260, 148, 8));
+        assertThrows("Insufficient width for the seat regions", IllegalArgumentException.class,
+                () -> TableGeometry.arrange(200, 400, 4, 102, 70, 160, 148, 8));
+        assertThrows("Unsupported seat count", IllegalArgumentException.class,
+                () -> TableGeometry.arrange(353, 400, 7, 102, 70, 160, 148, 8));
+    }
 
     @Test public void measuredTableRegionsFitWithoutCoveringOneAnother() {
         int layouts = 0;

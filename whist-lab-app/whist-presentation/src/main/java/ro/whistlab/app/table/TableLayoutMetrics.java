@@ -56,15 +56,19 @@ public final class TableLayoutMetrics {
         return new CenterReservation(biddingHeight, Math.max(biddingHeight, trick.centerHeightDp()), useBidStrip, trick);
     }
 
-    /** Keeps one compact band throughout a dense match, with full-size touch targets and cards. */
+    /** Keeps one compact band throughout a dense match while retaining full-size bid targets. */
     static Optional<CenterReservation> compactMatchReservation(GameMode mode, int players, int tableWidthDp,
             float fontScale, ro.cardtable.ui.table.TableViewportPolicy viewport) {
-        if (!viewport.isCompact() || largestHand(mode, players) <= 8
-                || inlineBidStripWidthDp(tableWidthDp) < BidGridMetrics.CHOICE_TARGET_DP + 4) {
+        if (!viewport.isCompact() || inlineBidStripWidthDp(tableWidthDp) < BidGridMetrics.CHOICE_TARGET_DP + 4) {
             return Optional.empty();
         }
-        return TrickCardMetrics.compactRowIfFits(players, tableWidthDp, fontScale, viewport)
-                .map(trick -> new CenterReservation(BidGridMetrics.CHOICE_ROW_DP,
+        int largest = largestHand(mode, players);
+        if (largest < 8 || (largest == 8 && players != 6)) {
+            return Optional.empty();
+        }
+        var row = players == 6 ? TrickCardMetrics.compactSixSeatRowIfFits(tableWidthDp, fontScale, viewport)
+                : TrickCardMetrics.compactRowIfFits(players, tableWidthDp, fontScale, viewport);
+        return row.map(trick -> new CenterReservation(BidGridMetrics.CHOICE_ROW_DP,
                         Math.max(BidGridMetrics.CHOICE_ROW_DP, trick.centerHeightDp()), true, trick));
     }
 

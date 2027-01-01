@@ -14,6 +14,7 @@ final class TrickCardMetrics {
     static final int MAX_CARD_WIDTH_DP = ro.cardtable.ui.table.PlayedCardMetrics.MAX_CARD_WIDTH_DP;
     static final int PLAYER_LABEL_HEIGHT_DP = ro.cardtable.ui.table.PlayedCardMetrics.PLAYER_LABEL_HEIGHT_DP;
     static final int ITEM_VERTICAL_PADDING_DP = ro.cardtable.ui.table.PlayedCardMetrics.ITEM_VERTICAL_PADDING_DP;
+    private static final int MIN_SIX_SEAT_CARD_HEIGHT_DP = 55;
 
     record Slot(int seat, int row, int leftDp) { }
 
@@ -89,8 +90,26 @@ final class TrickCardMetrics {
         return Optional.of(singleRow(standard, players, tableWidthDp));
     }
 
+    /** Allocates six proportional, non-overlapping display faces when the standard faces are too wide. */
+    static Optional<Layout> compactSixSeatRowIfFits(int tableWidthDp, float fontScale,
+            ro.cardtable.ui.table.TableViewportPolicy viewport) {
+        var standard = forTable(6, tableWidthDp, fontScale, viewport);
+        int availableWidth = tableWidthDp / 6 - viewport.regionGapDp();
+        int cardHeight = standard.cardHeightDp();
+        while (cardHeight >= MIN_SIX_SEAT_CARD_HEIGHT_DP
+                && CardFaceMetrics.atHeight(cardHeight).widthDp() > availableWidth) {
+            cardHeight--;
+        }
+        return cardHeight >= MIN_SIX_SEAT_CARD_HEIGHT_DP
+                ? Optional.of(singleRow(standard, 6, tableWidthDp, cardHeight)) : Optional.empty();
+    }
+
     private static Layout singleRow(Layout standard, int players, int tableWidthDp) {
-        int cardWidth = standard.cardWidthDp();
+        return singleRow(standard, players, tableWidthDp, standard.cardHeightDp());
+    }
+
+    private static Layout singleRow(Layout standard, int players, int tableWidthDp, int cardHeight) {
+        int cardWidth = CardFaceMetrics.atHeight(cardHeight).widthDp();
         int middle = players / 2;
         List<Slot> slots = new ArrayList<>();
         for (int seat = 0; seat < players; seat++) {
@@ -98,8 +117,9 @@ final class TrickCardMetrics {
             double center = tableWidthDp * (column + 0.5) / players;
             slots.add(new Slot(seat, 0, (int) Math.round(center - cardWidth / 2.0)));
         }
-        return new Layout(players, 1, cardWidth, standard.cardHeightDp(), standard.playerLabelHeightDp(),
+        int cellHeight = cardHeight + standard.playerLabelHeightDp() + standard.itemVerticalPaddingDp();
+        return new Layout(players, 1, cardWidth, cardHeight, standard.playerLabelHeightDp(),
                 standard.itemVerticalPaddingDp(), standard.centerWidthDp(), standard.safeCenterWidthDp(),
-                standard.cellHeightDp(), standard.cellHeightDp(), standard.cellHeightDp(), slots);
+                cellHeight, cellHeight, cellHeight, slots);
     }
 }

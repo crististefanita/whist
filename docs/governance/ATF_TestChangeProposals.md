@@ -5332,3 +5332,35 @@ testChanges:
       - whist-lab-app/app/src/test/java/ro/whistlab/app/table/GameTablePhaseGeometryComponentTest.java
       - whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/hand/HandLayoutMetricsTest.java
 ```
+
+## Mâna la șase locuri pe compact și verificările Display la unitar
+
+```yaml
+testChanges:
+  - id: WHIST-COMPACT-SIX-EN-LOCAL
+    status: ACTIVE
+    base: b4f7caf2df0c77fd1713cefd91a7f5eae8f6007f
+    expires: 2027-01-31
+    reason: Exercise the compact first view at six seats and verify isolated table geometry in portable JUnit.
+    proof: 'gradlew.bat --offline :app:testDebugDisplayComponents :card-table-core:unitTest'
+    paths:
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - config/gradle-audit-collections.properties
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/table/GameTableLayoutComponentTest.java
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/table/GameTablePhaseGeometryComponentTest.java
+      - whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/table/TableGeometryTest.java
+  - id: WHIST-COMPACT-SIX-RO-LOCAL
+    status: ACTIVE
+    base: be1b8b0470e0090966a02237af3d4aa9872a975b
+    expires: 2027-01-31
+    reason: Exercise the compact first view at six seats and verify isolated table geometry in portable JUnit.
+    proof: 'gradlew.bat --offline :app:testDebugDisplayComponents :card-table-core:unitTest'
+    paths:
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - config/gradle-audit-collections.properties
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/table/GameTableLayoutComponentTest.java
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/table/GameTablePhaseGeometryComponentTest.java
+      - whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/table/TableGeometryTest.java
+```

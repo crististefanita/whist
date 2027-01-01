@@ -58,6 +58,11 @@ public class PlayerSeatView extends ViewGroup {
         return measured.getMeasuredHeight();
     }
 
+    /** Top of the rendered action badge or player frame, relative to this seat. */
+    public int visibleContentTop() {
+        return action.getVisibility() == VISIBLE ? action.getTop() : frame.getTop();
+    }
+
     private static TextView actionView(Context context, String label) {
         TextView action = new TextView(context);
         action.setText(label);

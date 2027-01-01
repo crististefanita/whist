@@ -177,14 +177,16 @@ public final class GameScreen {
         observer.addOnPreDrawListener(new ViewTreeObserver.OnPreDrawListener() {
             @Override public boolean onPreDraw() {
                 if (tableViewport == viewport && currentTable == table) {
-                    boolean prioritizeHand = firstCompactPlay && table.privateHandCanScrollHorizontally();
-                    if (!initialHandRevealed || prioritizeHand) {
+                    boolean revealBesideSeats = firstCompactPlay && table.usesCompactSixSeatLayout();
+                    boolean prioritizeHand = firstCompactPlay && !revealBesideSeats
+                            && table.privateHandCanScrollHorizontally();
+                    if (!initialHandRevealed || prioritizeHand || revealBesideSeats) {
                         int visibleHeight = viewport.getHeight() - viewport.getPaddingTop() - viewport.getPaddingBottom();
                         int handBottom = table.getTop() + table.privateHandBottom();
                         int scrollY = viewport.getScrollY();
                         int offset = page.compact()
                                 ? initialCompactHandOffset(scrollY, visibleHeight, handBottom,
-                                        table.getTop() + table.firstSeatTop(), prioritizeHand)
+                                        table.getTop() + table.firstSeatTop(revealBesideSeats), prioritizeHand)
                                 : initialManualHandOffset(scrollY, visibleHeight, handBottom);
                         viewport.scrollTo(0, offset);
                         initialHandRevealed = true;
