@@ -44,6 +44,18 @@ Extinde [probele de istoric păstrate](../game/ATF_ScoreHistory.md#verificarea-m
 
 [Contractul bibliotecii](../../whist-lab-app/atf-card-table-ui/README.md) · [Matricea afișajului](../testing/components/ATF_DisplayComponents.md) · [Calificarea pachetului Web](../../atf-ui-browser/README.md#package-for-adapters)
 
+<a id="compact-bidding-controls"></a>
+
+### UI-02 Comenzile de licitație pe Android compact
+
+**P1 · 95/100.** Revino la grila fixă de licitație pe profiluri Android compacte uzuale, cu font implicit.
+
+- APK-ul 0.38.0 așază confirmarea lângă opțiuni și poate păstra banda derulabilă pentru cea mai mare mână din program.
+- Folosește dimensiunile grilei compacte anterioare ca reper. Verifică prin atingere toate opțiunile legale și confirmarea.
+- Derulează mâna orizontal în ambele direcții. Verifică dacă opțiunile, confirmarea, locurile și masa rămân fixe.
+
+[Așezarea comenzilor native](../../whist-lab-app/app/src/main/java/ro/whistlab/app/table/GameTablePanel.java) · [Zona de licitație Web](../../atf-ui-browser/src/main/web/bid-viewport.mjs) · [Dovada atingerii și a derulării mâinii](../../artifacts/qualification/web-compact-android/README.md#signed-0380-oh-hell-bidding-fixed)
+
 <a id="web-adapter-qualification"></a>
 
 ## Calificarea adaptorului Web
