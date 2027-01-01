@@ -76,7 +76,7 @@ The [Maven suite catalog](../../../config/atf-test-suites.json) binds each prima
 | Compact template | 22 617 | 21 291 |
 | Compact store | 2 542 447 | 2 539 274 |
 
-- Unit tests own the [capture budget and step ownership](../../../atf-ui-browser/src/test/java/ro/cardtable/testing/browser/reporting/BrowserFlowBudgetUnitTest.java) and [verdict consistency](../../../atf-ui-browser/src/test/java/ro/cardtable/testing/browser/reporting/BrowserEvidenceShapeUnitTest.java). The [Reporting component](../../../atf-tests/src/test/java/atf/tests/reporting/browser/BrowserExtentPublicationComponentTest.java) puts two scenarios in one real report. Each keeps its own original PNGs, action order and assertions. Separate file-based probes still verify refusal before HTML is written.
+- Unit tests own the [capture budget and step ownership](../../../atf-ui-browser/src/test/java/ro/cardtable/testing/browser/reporting/BrowserFlowBudgetUnitTest.java) and [verdict consistency](../../../atf-ui-browser/src/test/java/ro/cardtable/testing/browser/reporting/BrowserEvidenceShapeUnitTest.java). The [Reporting component](../../../atf-tests/src/test/java/atf/tests/reporting/browser/BrowserExtentPublicationComponentTest.java) puts two scenarios in one real report. Each keeps its own original PNGs, action order and assertions. The publisher also verifies that an external capture leaves no partial HTML.
 - The [Browser scenario ownership comparison](../../../artifacts/qualification/reporting-browser-evidence-owner-shift.json) passed 30/30 before and 29/29 after. The rerun of the heap case used the same inputs and kept the original timeout evidence. Controlled replay kept the common captures and used the joint report capture. Both HTML reports were restored offline byte for byte.
 
 | Extent output | Before (B) | After (B) |
@@ -103,7 +103,7 @@ The [Maven suite catalog](../../../config/atf-test-suites.json) binds each prima
 | Compact template | 22 866 | 22 312 |
 | Compact store | 2 551 536 | 2 546 740 |
 
-- The [browser evidence unit tests](../../../atf-ui-browser/src/test/java/ro/cardtable/testing/browser/reporting/BrowserEvidenceShapeUnitTest.java) reject malformed image inventories. The [Reporting component](../../../atf-tests/src/test/java/atf/tests/reporting/browser/BrowserExtentPublicationComponentTest.java) uses real files to refuse missing PNGs, files outside the evidence directory and invalid PNGs before writing HTML.
+- The [capture admission unit tests](../../../atf-ui-browser/src/test/java/ro/cardtable/testing/browser/reporting/BrowserEvidenceShapeUnitTest.java) preserve the title and exact PNG bytes and reject missing, external and invalid captures. The [browser publisher component](../../../atf-tests/src/test/java/atf/tests/reporting/browser/BrowserExtentPublicationComponentTest.java) verifies ordered captures in Extent and confirms that an external capture leaves no partial HTML.
 - The [Browser capture preflight comparison](../../../artifacts/qualification/reporting-browser-capture-preflight-shift.json) passed 35/35 before and 34/34 after. The controlled replay kept the unchanged captures and replaced two publication-refusal invocations with one combined preflight. Both HTML reports were restored offline byte for byte.
 
 | Extent output | Before (B) | After (B) |
@@ -192,6 +192,15 @@ The [standalone report intake qualification](../../../artifacts/qualification/re
 The [FULL overflow qualification](../../../artifacts/qualification/reporting-full-overflow-unit-shift.json) passed 50/50 on the reference and 49/49 after the move. Unit tests check the exact required-value boundary after optional overflow. The component retains incomplete HTML and the original failed comparison.
 
 </details>
+
+#### Browser capture admission
+
+The [capture admission comparison](../../../artifacts/qualification/reporting-browser-capture-admission-shift.json) records 26/26 component cases in the published reference and 25/25 after moving the capture rules into unit tests. Both Extent HTML reports were restored offline byte for byte.
+
+| Reporting owner | Before (B) | After (B) |
+|---|---:|---:|
+| Extent HTML | 3 119 665 | 3 104 842 |
+| Compact store for this owner | 2 535 237 | 2 535 648 |
 
 ### Executable dependency selection
 

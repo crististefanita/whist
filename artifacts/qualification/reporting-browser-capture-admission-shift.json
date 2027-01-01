@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "kind": "ATF_REPORTING_SHIFT_LEFT_MEASUREMENT",
+  "status": "PASS",
+  "comparison": "PUBLISHED_0.38.0_OWNER_VS_FRESH_CANDIDATE",
+  "scope": "One real atf-tests-reporting Extent owner before and after the shift. Compact figures use the release pack/restore functions on each single owner in isolation.",
+  "removedComponentInvocation": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfReportingComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.reporting.browser.BrowserExtentPublicationComponentTest]/[method:capturePreflightRejectsMissingExternalAndInvalidImages(atf.android.evidence.component.ComponentInputs)]",
+  "before": {
+    "provenance": {
+      "path": "w0380-c/components-affected/source-provenance.json",
+      "sha256": "272051e8489510f5f5e1d230e87026dc0e22770214b26f7d4549c1e3bf80c5c6"
+    },
+    "admission": {
+      "path": "w0380-c/components-affected/test-change-admission.json",
+      "sha256": "daffe5391b81870280b3d28eb738b6b1bc8dfbcb2e8367e3c7b6f0a05faf7e75",
+      "base": "f344b3a1282000134f9c634714677ecd28c79d67",
+      "protectedPaths": 0
+    },
+    "execution": {
+      "path": "w0380-c/components-affected/atf-tests-reporting/execution.json",
+      "sha256": "e8e62c63d3de00508764d9a692ef417a4d81118ab43f6eee63a0bb696e538910",
+      "junitIdentitySha256": "79e8db27695417c8c76c842bca432baa67d13da5506fe41f5c56b9457a8152b0",
+      "passed": 26
+    },
+    "extent": {
+      "path": "w0380-c/components-affected/atf-tests-reporting/component-report.html",
+      "bytes": 3119665,
+      "sha256": "186b338ee3e77d7ff4ebf7b156c562b475f5a1eea906270fab9dbb7359db1814"
+    },
+    "compact": {
+      "templateBytes": 20085,
+      "templateSha256": "c56e952bb1c259082234206d6bdf83f3019fdb72fdda39e1f50f1c718497c976",
+      "encoding": "br",
+      "poolBytes": 2484919,
+      "physicalReportBytes": 2535237,
+      "restoredSha256": "186b338ee3e77d7ff4ebf7b156c562b475f5a1eea906270fab9dbb7359db1814"
+    },
+    "publishedRelease": {
+      "version": "0.38.0",
+      "sourceCommit": "1ceda870b7860512790fc0d17732931135b09499",
+      "manifest": "artifacts/0.38.0/release-validation.json",
+      "sha256": "cfc17ce0448ca546b6805f47e2f447bb87e3f5a32b7875b4b4652074e24785e2"
+    }
+  },
+  "after": {
+    "revision": "8179d69d37b00caa18ed61dda4849c1c2e367dae",
+    "provenance": {
+      "path": "w16-report-shift/candidate-recovered/source-provenance.json",
+      "sha256": "81316a53eb757c147f7e9b2212b24876a5e0a4bec22faad36bc9290ac57d2552"
+    },
+    "admission": {
+      "path": "w16-report-shift/candidate-recovered/test-change-admission.json",
+      "sha256": "7632aa0d17f28b20638341bb2c38e87ebc9f636dc5b10406cf6dfe2ae3120849",
+      "base": "8e1eee4d00f8b87b028c0f228a27808ac40a8bbc",
+      "protectedPaths": 7
+    },
+    "execution": {
+      "path": "w16-report-shift/candidate-recovered/atf-tests-reporting/execution.json",
+      "sha256": "3cd47d0c14073a02698c97b929ffffeee1156b68f433e5aa73b761a05ef58412",
+      "junitIdentitySha256": "bb802fd81b4ece1d60cd46c0b440b8b1649cbc3ca7e872919b825e73b7ccc1af",
+      "passed": 25
+    },
+    "extent": {
+      "path": "w16-report-shift/candidate-recovered/atf-tests-reporting/component-report.html",
+      "bytes": 3104842,
+      "sha256": "3672f78fe6d16491290b187b873e06be56c859ef81f102d007e63fa7c2fd9ce1"
+    },
+    "compact": {
+      "templateBytes": 20312,
+      "templateSha256": "fdd9b3c732e5818ea092e3a2d0c95b0b82ebec13113472d5d18a9a19cd748ebc",
+      "encoding": "br",
+      "poolBytes": 2485967,
+      "physicalReportBytes": 2535648,
+      "restoredSha256": "3672f78fe6d16491290b187b873e06be56c859ef81f102d007e63fa7c2fd9ce1"
+    }
+  },
+  "saved": {
+    "invocations": 1,
+    "extentBytes": 14823,
+    "compactTemplateBytes": -227,
+    "compactPhysicalReportBytes": -411
+  },
+  "originals": {
+    "workspace": "C:/work/2/whist",
+    "baseline": "w0380-c/components-affected",
+    "candidate": "w16-report-shift/candidate-recovered"
+  }
+}
