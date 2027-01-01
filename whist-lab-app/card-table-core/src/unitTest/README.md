@@ -11,7 +11,7 @@ Rulați `:card-table-core:unitTest` pentru a verifica deciziile portabile izolat
 - [Geometria regiunilor mesei](java/ro/cardtable/ui/table/TableGeometryTest.java) verifică 2.376 de aranjamente distincte, încadrarea, suprapunerile și poziția locului jucătorului. Display păstrează probele care compun masa cu licitația și tranzițiile între faze. Acoperă și arcul de șase locuri lângă o grilă lată de licitare și respingerea unei zone insuficiente pentru masă.
 - [Încadrarea textului pentru atu](java/ro/cardtable/ui/table/TrumpTileTextFitTest.java) verifică spațiul pentru două rânduri, încadrarea valorilor și validarea măsurătorilor. Display păstrează probele pentru cartea redată și adaptoarele de joc.
 - [Măsurarea locurilor](java/ro/cardtable/ui/seat/PlayerSeatMetricsTest.java) verifică poziția indicatoarelor pe mai multe rânduri, recalcularea dimensiunilor, spațiul rezervat și alinierea. Display păstrează verificările etichetelor localizate și ale schimbărilor de fază.
-- [Geometria cărților jucate](java/ro/cardtable/ui/table/PlayedCardMetricsTest.java) verifică proporțiile, ferestrele joase și dimensiunile respinse. Display păstrează probele care compun levata și locurile.
+- [Geometria cărților jucate](java/ro/cardtable/ui/table/PlayedCardMetricsTest.java) verifică proporțiile, ferestrele joase, dimensiunile respinse și pozițiile standard ale cărților jucate la trei până la șase locuri. Display păstrează probele care compun levata și locurile.
 - Componentele compară profilurile măsurate de aranjare și verifică în Extent comportamentul adaptoarelor de joc.
 - Acceptanța pe platformă observă interfața redată.
 

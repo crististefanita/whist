@@ -231,3 +231,19 @@ APK-ul QA 0.37.0 semnat local a pornit un joc normal Descending la șase locuri 
 
 - **Masa compactă.** Cărțile jucate folosesc un singur rând, cu fețele redimensionate proporțional. Cărțile din mână și butonul de confirmare își păstrează dimensiunea.
 - **Display.** Două verificări numerice ale geometriei mesei au trecut la JUnit portabil. Gradle a validat referința 93/93, apoi 92/92 Display și 45/45 unitare. Extent a scăzut cu 9.342 B.
+
+<a id="compact-six-seat-first-trick"></a>
+
+### Licitația și prima levată
+
+Capturile pereche PNG și XML urmăresc licitația și prima levată în jocul normal Descending, pe același APK și profil Android.
+
+| Moment | Observație |
+|---|---|
+| Licitație | Jucătorul a confirmat valoarea 1. Prima captură din joc consemnează toate cele șase licitații. |
+| Prima tură manuală | Toate cele șase locuri și cele opt cărți erau vizibile. Jucătorul a depus legal 9♦. |
+| Prima levată strânsă | Mâna a rămas cu șapte cărți, iar Radu a primit singura levată. O a doua captură după colectare a confirmat același total. |
+
+[Calificarea locală și indexul PNG/XML](../fan8-six-first-trick-qualification.json)
+
+Două verificări ale pozițiilor standard ale cărților jucate au trecut la JUnit portabil. Gradle a validat referința 92/92, apoi 90/90 Display și 47/47 unitare. Extent a scăzut cu 54.515 B.
