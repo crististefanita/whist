@@ -4,6 +4,8 @@
 
 Priorități deschise și criterii de închidere. [Dosarul versiunii curente](../../artifacts/README.md)
 
+[Calificarea locală Android 0.38.0 și verdictul RAG](../../artifacts/qualification/release-rag-0380.json)
+
 ## Registre active
 
 | Arie | Responsabilitate și criterii |

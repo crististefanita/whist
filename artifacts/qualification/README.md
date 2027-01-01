@@ -11,7 +11,7 @@ Dosarele păstrează observații punctuale despre Android, Web, joc și RAG, de-
 | Interacțiune Android | [Istoricul punctajului](android-full-history-resume/README.md) · [Colectarea levatei](collection-interruption/README.md) · [Recuperarea stocării](android-storage-recovery/README.md) |
 | Reguli și strategie Whist | [Regresia motorului](whist-engine-regression/README.md) · [Calibrarea nivelului Greu](hard-four-card-calibration/README.md) |
 | Web și prezentare comună | [Acceptanța Whist Web](whist-web-acceptance/README.md) · [Istoricul scorului pe APK și Chrome](../../docs/game/ATF_ScoreHistory.md#score-history-verification) · [Consumatorii bibliotecii mesei](card-table-consumer-adoption/README.md) |
-| Fluxul de publicare și raportare | [Recuperarea publicării](whist-release-recovery/README.md) · [Recuperarea consumatorului de rapoarte](report-consumer-recovery/README.md) |
+| Fluxul de publicare și raportare | [Recuperarea publicării](whist-release-recovery/README.md) · [Recuperarea consumatorului de rapoarte](report-consumer-recovery/README.md) · [Calificarea locală Android 0.38.0 și verdictul RAG](release-rag-0380.json) |
 | Verificări de distribuție | [Distribuția nativă a APK-ului](../../docs/platform/ATF_AndroidDelivery.md#whist-distribution-native-evidence) · [Auditul descărcării în browser](browser-download-audit/evidence/qualification.json) |
 
 <a id="reporting-png-conversion"></a>
