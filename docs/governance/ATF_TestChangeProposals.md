@@ -5406,3 +5406,33 @@ testChanges:
       - atf-test-android/src/test/java/atf/android/e2e/gameplay/presentation/SixPlayerBiddingCheck.java
       - atf-test-android/src/test/java/atf/android/e2e/gameplay/presentation/SixPlayerTableScenario.java
 ```
+
+## Compact six-seat first trick and Display units
+
+```yaml
+testChanges:
+  - id: WHIST-SIX-FIRST-TRICK-EN-LOCAL
+    status: ACTIVE
+    base: 0f2f920901c39f60d4699106bb3a372c0592e5b5
+    expires: 2027-01-31
+    reason: Verify the compact first-trick flow and keep deterministic played-card slot geometry in portable JUnit.
+    proof: 'gradlew.bat --offline :app:testDebugDisplayComponents :card-table-core:unitTest'
+    paths:
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - config/gradle-audit-collections.properties
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/table/TrickCardMetricsComponentTest.java
+      - whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/table/PlayedCardMetricsTest.java
+  - id: WHIST-SIX-FIRST-TRICK-RO-LOCAL
+    status: ACTIVE
+    base: b6ddb9f23547a8d47a3737df6c449ba6be2c7ee7
+    expires: 2027-01-31
+    reason: Verify the compact first-trick flow and keep deterministic played-card slot geometry in portable JUnit.
+    proof: 'gradlew.bat --offline :app:testDebugDisplayComponents :card-table-core:unitTest'
+    paths:
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - config/gradle-audit-collections.properties
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/table/TrickCardMetricsComponentTest.java
+      - whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/table/PlayedCardMetricsTest.java
+```

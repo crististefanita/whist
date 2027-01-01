@@ -76,44 +76,4 @@ public final class TrickCardMetricsComponentTest extends atf.gradle.audit.Gradle
         assertEquals("The original matrix population remains complete", 3780L, matrixChecks.checkedPairs());
         matrixChecks.publish();
     }
-
-    @Test public void fourPlayersFormAStableCrossAroundTheHumanBottomSeat() {
-        for (int width : new int[]{240, 280, 313, 353, 560}) {
-            TrickCardMetrics.Layout layout = TrickCardMetrics.forTable(4, width);
-            TrickCardMetrics.Slot you = layout.slotForSeat(0);
-            TrickCardMetrics.Slot left = layout.slotForSeat(1);
-            TrickCardMetrics.Slot north = layout.slotForSeat(2);
-            TrickCardMetrics.Slot right = layout.slotForSeat(3);
-
-            atf.gradle.audit.GradleInputs.fixture("Fixture before first assertion", "layout", layout, "left", left, "north", north, "right", right, "width", width, "you", you);
-            assertEquals("you.row() must equal 2", 2, you.row());
-            assertEquals("left.row() must equal 1", 1, left.row());
-            assertEquals("north.row() must equal 0", 0, north.row());
-            assertEquals("right.row() must equal 1", 1, right.row());
-            assertTrue("left.leftDp() < right.leftDp() must hold", left.leftDp() < right.leftDp());
-            assertEquals((width - layout.cardWidthDp()) / 2, you.leftDp(), 1);
-            assertEquals((width - layout.cardWidthDp()) / 2, north.leftDp(), 1);
-        }
-    }
-
-    @Test public void outerSeatsRemainMappedToTheirSideOfTheTrickForThreeFiveAndSixPlayers() {
-        var three = TrickCardMetrics.forTable(3, 353);
-
-        atf.gradle.audit.GradleInputs.fixture("Fixture before first assertion", "three", three);
-        assertTrue("three.slotForSeat(1).leftDp() < three.slotForSeat(2).leftDp() must hold", three.slotForSeat(1).leftDp() < three.slotForSeat(2).leftDp());
-        assertEquals("three.slotForSeat(1).row() must equal 0", 0, three.slotForSeat(1).row());
-        assertEquals("three.slotForSeat(2).row() must equal 0", 0, three.slotForSeat(2).row());
-
-        var five = TrickCardMetrics.forTable(5, 353);
-        assertTrue("five.slotForSeat(2).leftDp() < five.slotForSeat(3).leftDp() must hold", five.slotForSeat(2).leftDp() < five.slotForSeat(3).leftDp());
-        assertTrue("five.slotForSeat(1).leftDp() < five.slotForSeat(0).leftDp() must hold", five.slotForSeat(1).leftDp() < five.slotForSeat(0).leftDp());
-        assertTrue("five.slotForSeat(0).leftDp() < five.slotForSeat(4).leftDp() must hold", five.slotForSeat(0).leftDp() < five.slotForSeat(4).leftDp());
-        assertEquals("five.slotForSeat(0).row() must equal 1", 1, five.slotForSeat(0).row());
-
-        var six = TrickCardMetrics.forTable(6, 353);
-        assertTrue("six.slotForSeat(2).leftDp() < six.slotForSeat(3).leftDp() must hold", six.slotForSeat(2).leftDp() < six.slotForSeat(3).leftDp());
-        assertTrue("six.slotForSeat(3).leftDp() < six.slotForSeat(4).leftDp() must hold", six.slotForSeat(3).leftDp() < six.slotForSeat(4).leftDp());
-        assertTrue("six.slotForSeat(1).leftDp() < six.slotForSeat(0).leftDp() must hold", six.slotForSeat(1).leftDp() < six.slotForSeat(0).leftDp());
-        assertTrue("six.slotForSeat(0).leftDp() < six.slotForSeat(5).leftDp() must hold", six.slotForSeat(0).leftDp() < six.slotForSeat(5).leftDp());
-    }
 }
