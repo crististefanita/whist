@@ -20,7 +20,6 @@ public final class GameTablePhaseGeometryComponentTest extends atf.gradle.audit.
         int widthPx = 720;
         int heightPx = 1280;
         float density = 2.75f;
-        var viewport = new TableViewportPolicy((int) (heightPx / density));
         var frame = TableLayoutMetrics.horizontalFrame((int) (widthPx / density));
         int boardWidth = frame.boardWidthDp();
         int mountedWidthPx = Math.round(boardWidth * density)
@@ -33,29 +32,24 @@ public final class GameTablePhaseGeometryComponentTest extends atf.gradle.audit.
         assertEquals("A regular window keeps its existing gutters", new TableLayoutMetrics.HorizontalFrame(12, 8, 320),
                 TableLayoutMetrics.horizontalFrame(360));
 
-        var reservation = TableLayoutMetrics.matchCenterReservation(GameMode.DOWN_AND_UP, 3, boardWidth, 1f, viewport);
-        assertTrue("The 17-card schedule retains the compact bid strip", reservation.useBidStrip());
-        assertEquals("The compact trick keeps three fixed slots", 3, reservation.playedCards().slots().size());
-        int seatWidth = ro.cardtable.ui.table.TableSizing.seatWidthDp(boardWidth, true);
-        int seatHeight = 64;
-        int gap = viewport.regionGapDp();
-        int centerHeight = reservation.reservedHeightDp();
-        int minHeight = TableGeometry.minimumHeight(3, seatHeight, centerHeight, gap);
-        var bidding = TableGeometry.arrangeDisplay(boardWidth, minHeight, 3, seatWidth, seatHeight,
-                reservation.center(boardWidth, 1f, true, 18).width(), centerHeight, gap, true,
-                TableGeometry.CenterAlignment.TOWARD_HUMAN, TableLayoutMetrics.humanHandClearanceDp());
-        var playing = TableGeometry.arrangeDisplay(boardWidth, minHeight, 3, seatWidth, seatHeight,
-                reservation.center(boardWidth, 1f, false, 0).width(), centerHeight, gap, true,
-                TableGeometry.CenterAlignment.BALANCED, TableLayoutMetrics.humanHandClearanceDp());
-        assertEquals("Bidding and play keep all three anchors at the mounted board width", bidding.seats(), playing.seats());
+        assertDenseCompactFirstView(3, 17, density, boardWidth, new TableViewportPolicy((int) (heightPx / density)));
     }
 
     @Test public void compactDenseFourSeatHandKeepsAllFramesAndABidTargetInTheFirstViewport() {
-        int players = 4;
-        int cards = 13;
         float density = 2.75f;
         int tableWidth = TableLayoutMetrics.horizontalFrame((int) (720 / density)).boardWidthDp();
         var viewport = new TableViewportPolicy((int) (1280 / density));
+        assertDenseCompactFirstView(4, 13, density, tableWidth, viewport);
+        assertTrue("Dense compaction falls back before six public slots would overlap",
+                TrickCardMetrics.compactRowIfFits(6, tableWidth, 1f, viewport).isEmpty());
+        assertTrue("A normal eight-card match keeps its original composition",
+                TableLayoutMetrics.compactMatchReservation(GameMode.ROMANIAN_WHIST, 4, tableWidth, 1f, viewport).isEmpty());
+    }
+
+    private static void assertDenseCompactFirstView(int players, int cards, float density, int tableWidth,
+            TableViewportPolicy viewport) {
+        assertEquals("Descending begins with the requested maximum deal",
+                cards, GameRules.handSizes(GameMode.DESCENDING, players).getFirst().intValue());
         var reservation = TableLayoutMetrics.compactMatchReservation(GameMode.DESCENDING, players, tableWidth, 1f, viewport)
                 .orElseThrow();
         var trick = reservation.playedCards();
@@ -67,7 +61,7 @@ public final class GameTablePhaseGeometryComponentTest extends atf.gradle.audit.
         int naturalSeatHeight = 118;
         int badgeHeight = 33;
         var seat = ro.cardtable.ui.seat.PlayerSeatMetrics.arrange(naturalSeatHeight, badgeHeight,
-                boardGap, 0, false);
+                Math.round(density), 0, false);
         int centerHeight = GameBoardLayout.renderedCenterHeightPx(reservation, density);
         int boardHeight = Math.max(visibleBoardHeight, TableGeometry.minimumHeight(players,
                 seat.heightPx(), centerHeight, boardGap));
@@ -84,11 +78,12 @@ public final class GameTablePhaseGeometryComponentTest extends atf.gradle.audit.
         int bidStripWidth = TableLayoutMetrics.inlineBidStripWidthDp(tableWidth);
 
         atf.gradle.audit.GradleInputs.fixture("Dense native table at 720 by 1280 and density 440",
-                "viewportPx", playableHeight, "frameHeightPx", naturalSeatHeight, "badgeHeightPx", badgeHeight,
+                "players", players, "cards", cards, "viewportPx", playableHeight,
+                "frameHeightPx", naturalSeatHeight, "badgeHeightPx", badgeHeight,
                 "handHeightPx", handHeight, "boardWidthPx", boardWidth, "boardHeightPx", boardHeight,
                 "initialOffsetPx", offset, "bidStripWidthDp", bidStripWidth, "playing", playing);
-        assertEquals("Bidding and play keep all four seat regions at the same board positions", bids.seats(), playing.seats());
-        assertTrue("Every full seat frame fits above the complete 13-card hand after initial positioning",
+        assertEquals("Bidding and play keep every seat region at the same board position", bids.seats(), playing.seats());
+        assertTrue("Every full seat frame fits above the complete hand after initial positioning",
                 playing.seats().size() == players && playing.seats().stream()
                         .allMatch(rect -> rect.top() + seat.frameTopPx() >= offset && rect.bottom() <= offset + visibleBoardHeight));
         assertEquals("The private hand keeps the full 319 px face and lift area", 319, handHeight);
@@ -98,12 +93,9 @@ public final class GameTablePhaseGeometryComponentTest extends atf.gradle.audit.
                         && (cards + 1) * (BidGridMetrics.CHOICE_TARGET_DP + 4) > bidStripWidth
                         && reservation.biddingHeightDp() >= BidGridMetrics.SUBMIT_TARGET_DP);
         assertEquals("Every full-size public face fits in the same row", 1, trick.rows());
+        assertEquals("The public row has one slot per player", players, trick.slots().size());
         assertEquals("The short-window public card face keeps its normal height",
                 viewport.playedCardFaceHeightDp(), trick.cardHeightDp());
-        assertTrue("Dense compaction falls back before six public slots would overlap",
-                TrickCardMetrics.compactRowIfFits(6, tableWidth, 1f, viewport).isEmpty());
-        assertTrue("A normal eight-card match keeps its original composition",
-                TableLayoutMetrics.compactMatchReservation(GameMode.ROMANIAN_WHIST, players, tableWidth, 1f, viewport).isEmpty());
     }
 
     @Test public void fourCardTableKeepsTheHumanHandClearanceAcrossViewportAndDensityChanges() {

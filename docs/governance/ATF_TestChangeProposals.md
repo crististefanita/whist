@@ -5248,3 +5248,53 @@ testChanges:
       - whist-lab-app/app/src/test/java/ro/whistlab/app/table/NativePhaseAdapter.java
       - whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/seat/PlayerSeatMetricsTest.java
 ```
+
+## Mâna la trei locuri pe compact și unitarele cărților jucate
+
+```yaml
+testChanges:
+  - id: WHIST-COMPACT-SEVENTEEN-EN-LOCAL
+    status: ACTIVE
+    base: a576f7bc15b652ee7fdffad17d76cddba3169125
+    expires: 2027-01-31
+    reason: Exercise three-seat compact geometry and verify deterministic played-card metrics in portable JUnit.
+    proof: 'gradlew.bat --offline :app:testDebugDisplayComponents :card-table-core:unitTest'
+    paths:
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - config/gradle-audit-collections.properties
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/table/GameTablePhaseGeometryComponentTest.java
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/table/TrickCardMetricsComponentTest.java
+      - whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/table/PlayedCardMetricsTest.java
+  - id: WHIST-COMPACT-SEVENTEEN-EN-RANGE
+    status: ACTIVE
+    base: 8eea49489634c5278ea07ca447424f5b52db2215
+    expires: 2027-01-31
+    reason: Exercise three-seat compact geometry and verify deterministic played-card metrics in portable JUnit.
+    proof: 'gradlew.bat --offline :app:testDebugDisplayComponents :card-table-core:unitTest'
+    paths:
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/table/TrickCardMetricsComponentTest.java
+      - whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/table/PlayedCardMetricsTest.java
+  - id: WHIST-COMPACT-SEVENTEEN-RO-LOCAL
+    status: ACTIVE
+    base: a973fccc218d3aa60c48a25f58489daf2851103e
+    expires: 2027-01-31
+    reason: Exercise three-seat compact geometry and verify deterministic played-card metrics in portable JUnit.
+    proof: 'gradlew.bat --offline :app:testDebugDisplayComponents :card-table-core:unitTest'
+    paths:
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - config/gradle-audit-collections.properties
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/table/GameTablePhaseGeometryComponentTest.java
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/table/TrickCardMetricsComponentTest.java
+      - whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/table/PlayedCardMetricsTest.java
+  - id: WHIST-COMPACT-SEVENTEEN-RO-RANGE
+    status: ACTIVE
+    base: 2d65b53c73eba1b75bea66aa32444fed21d4fb9e
+    expires: 2027-01-31
+    reason: Exercise three-seat compact geometry and verify deterministic played-card metrics in portable JUnit.
+    proof: 'gradlew.bat --offline :app:testDebugDisplayComponents :card-table-core:unitTest'
+    paths:
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/table/TrickCardMetricsComponentTest.java
+      - whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/table/PlayedCardMetricsTest.java
+```

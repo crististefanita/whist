@@ -6,37 +6,11 @@ import atf.gradle.audit.matrix.ExhaustiveMatrixChecks;
 
 import static atf.gradle.audit.assertions.GradleAssertions.assertEquals;
 import static atf.gradle.audit.assertions.GradleAssertions.assertFalse;
-import static atf.gradle.audit.assertions.GradleAssertions.assertThrows;
 import static atf.gradle.audit.assertions.GradleAssertions.assertTrue;
 
 import org.junit.Test;
 
 public final class TrickCardMetricsComponentTest extends atf.gradle.audit.GradleAuditedTest {
-    @Test public void threeToSixPlayersKeepTheSamePortraitFacesIncludingTheFivePlayerRegression() {
-        var matrixChecks = new ExhaustiveMatrixChecks();
-        atf.gradle.audit.GradleInputs.fixture("Exhaustive matrix scope", "scenario", "threeToSixPlayersKeepTheSamePortraitFacesIncludingTheFivePlayerRegression", "expected pairs", 1537);
-        for (int width : new int[]{240, 280, 313, 353, 560, 760}) {
-            for (int height : new int[]{569, 600, 760, 818}) {
-                for (float scale : new float[]{1f, 1.3f, 1.5f, 2f}) {
-                    var viewport = new TableViewportPolicy(height, scale);
-                    var reference = TrickCardMetrics.forTable(4, width, scale, viewport);
-                    for (int players = 3; players <= 6; players++) {
-                        var layout = TrickCardMetrics.forTable(players, width, scale, viewport);
-
-                        matrixChecks.at(CapturedValue.text(new Object[]{"Fixture before first assertion", "height", height, "layout", layout, "players", players, "reference", reference, "scale", scale, "viewport", viewport, "width", width}));
-                        matrixChecks.equal("Changing seats cannot resize the played faces", reference.cardWidthDp(), layout.cardWidthDp());
-                        matrixChecks.equal("layout.cardHeightDp() must equal reference.cardHeightDp()", reference.cardHeightDp(), layout.cardHeightDp());
-                        matrixChecks.equal("Played faces remain portrait, including at five seats", true, layout.cardWidthDp() * 4 <= layout.cardHeightDp() * 3);
-                        matrixChecks.equal("layout.cardWidthDp() must equal Math.round(layout.cardHeightDp() * 5.0F / 7)", Math.round(layout.cardHeightDp()*5f/7), layout.cardWidthDp());
-                    }
-                }
-            }
-        }
-        matrixChecks.equal("TrickCardMetrics.forTable(5, 353).cardWidthDp() must equal 50", 50, TrickCardMetrics.forTable(5, 353).cardWidthDp());
-        assertEquals("The original matrix population remains complete", 1537L, matrixChecks.checkedPairs());
-        matrixChecks.publish();
-    }
-
     @Test public void shorterCardFacesKeepSeatAnchorsAndAvoidSeatsAcrossWidthsAndTextScales() {
         var matrixChecks = new ExhaustiveMatrixChecks();
         atf.gradle.audit.GradleInputs.fixture("Exhaustive matrix scope", "scenario", "shorterCardFacesKeepSeatAnchorsAndAvoidSeatsAcrossWidthsAndTextScales", "expected pairs", 3780);
@@ -141,38 +115,5 @@ public final class TrickCardMetricsComponentTest extends atf.gradle.audit.Gradle
         assertTrue("six.slotForSeat(3).leftDp() < six.slotForSeat(4).leftDp() must hold", six.slotForSeat(3).leftDp() < six.slotForSeat(4).leftDp());
         assertTrue("six.slotForSeat(1).leftDp() < six.slotForSeat(0).leftDp() must hold", six.slotForSeat(1).leftDp() < six.slotForSeat(0).leftDp());
         assertTrue("six.slotForSeat(0).leftDp() < six.slotForSeat(5).leftDp() must hold", six.slotForSeat(0).leftDp() < six.slotForSeat(5).leftDp());
-    }
-
-    @Test public void rejectsUnsupportedPlayerCountsInvalidFontScalesAndNarrowTables() {
-
-        atf.gradle.audit.GradleInputs.fixture("Fixture before first assertion", "declared constant 1", 2, "declared constant 2", 353, "declared constant 3", 7, "declared constant 4", 4, "declared constant 5", 0, "declared constant 6", 239, "declared constant 7", 1f, "declared constant 8", 71, "declared constant 9", 63);
-        assertThrows("The operation rejects its input with IllegalArgumentException.class", IllegalArgumentException.class, () -> TrickCardMetrics.forTable(2, 353));
-        assertThrows("The operation rejects its input with IllegalArgumentException.class", IllegalArgumentException.class, () -> TrickCardMetrics.forTable(7, 353));
-        assertThrows("The operation rejects its input with IllegalArgumentException.class", IllegalArgumentException.class, () -> TrickCardMetrics.forTable(4, 353, 0));
-        assertThrows("The operation rejects its input with IllegalArgumentException.class", IllegalArgumentException.class, () -> TrickCardMetrics.forTable(4, 353, Float.NaN));
-        assertThrows("The operation rejects its input with IllegalArgumentException.class", IllegalArgumentException.class, () -> TrickCardMetrics.forTable(4, 353, Float.POSITIVE_INFINITY));
-        assertThrows("The operation rejects its input with IllegalArgumentException.class", IllegalArgumentException.class, () -> TrickCardMetrics.forTable(4, 239));
-        assertThrows("The operation rejects its input with IllegalArgumentException.class", IllegalArgumentException.class, () -> TrickCardMetrics.forTable(4, 353, 1f, 71));
-        assertThrows("The operation rejects its input with IllegalArgumentException.class", IllegalArgumentException.class, () -> TrickCardMetrics.forTable(4, 353, 1f, 63));
-    }
-
-    @Test public void shortWindowsScaleBothDimensionsWithoutLosingSeatSlots() {
-        for (int players : new int[]{3, 4, 5, 6}) {
-            var layout = TrickCardMetrics.forTable(players, 320, 1f, 64, 2);
-            var tall = TrickCardMetrics.forTable(players, 320, 1f, 70, 2);
-
-            atf.gradle.audit.GradleInputs.fixture("Fixture before first assertion", "layout", layout, "players", players, "tall", tall);
-            assertEquals("layout.cardHeightDp() must equal 64", 64, layout.cardHeightDp());
-            assertEquals("layout.itemVerticalPaddingDp() must equal 2", 2, layout.itemVerticalPaddingDp());
-            assertEquals("layout.cardWidthDp() must equal 46", 46, layout.cardWidthDp());
-            assertEquals("tall.cardWidthDp() must equal 50", 50, tall.cardWidthDp());
-            for (int seat=0;seat<players;seat++) {
-                assertEquals("layout.slotForSeat(seat).row() must equal tall.slotForSeat(seat).row()", tall.slotForSeat(seat).row(), layout.slotForSeat(seat).row());
-                assertEquals(tall.slotForSeat(seat).leftDp()+tall.cardWidthDp()/2.0,
-                        layout.slotForSeat(seat).leftDp()+layout.cardWidthDp()/2.0,1);
-            }
-            assertEquals("layout.centerHeightDp() must equal layout.rows() * (layout.cardHeightDp() + layout.playerLabelHeightDp() + layout.itemVerticalPaddingDp())", layout.rows() * (layout.cardHeightDp() + layout.playerLabelHeightDp()
-                            + layout.itemVerticalPaddingDp()), layout.centerHeightDp());
-        }
     }
 }
