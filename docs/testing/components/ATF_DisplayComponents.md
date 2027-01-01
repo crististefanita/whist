@@ -206,7 +206,7 @@ Selecțiile Gradle ale aplicației, motorului și bibliotecii grafice folosesc [
 - Detașarea mesei curente elimină ambii ascultători ai colectării și suspendă intervalul vizibil. Masa nouă reia intervalul la prima desenare, iar apelurile întârziate ale mesei vechi nu o afectează. [Dovezile colectării pe Android](../../../artifacts/qualification/collection-interruption/README.md)
 - [`missingDuplicateClippedAndDisposedWhistBindingsAreRejected`](../../../atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/nativeproof/WhistBindingComponentTest.java) folosește View-uri Android controlate și verifică refuzul `STALE_RENDER_OWNER` când proprietarul este invalidat în timpul capturii. Capturile ulterioare se opresc înainte de citirea View-urilor. [Acceptanța pe dispozitiv](../reporting/ATF_Display.md) verifică separat randarea reală. [Rulare directă a ambelor cazuri controlate](../../../atf-ui-browser/tests/whist-native-bindings.test.mjs).
 
-Fluxul normal pe Android compact consemnează confirmarea licitației, depunerea legală și numărul de levate ale câștigătorului după colectare. [Prima levată la șase locuri pe Android compact](../../../artifacts/qualification/web-compact-android/README.md#compact-six-seat-first-trick)
+Calificarea pe Android compact urmărește două depuneri legale la șase locuri. Capturile după colectare arată totalul fiecărui câștigător și revenirea la tura manuală. [Două levate și predarea turei pe Android compact](../../../artifacts/qualification/web-compact-android/README.md#compact-six-seat-second-trick)
 
 ```mermaid
 flowchart LR

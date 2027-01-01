@@ -247,3 +247,21 @@ Capturile pereche PNG și XML urmăresc licitația și prima levată în jocul n
 [Calificarea locală și indexul PNG/XML](../fan8-six-first-trick-qualification.json)
 
 Două verificări ale pozițiilor standard ale cărților jucate au trecut la JUnit portabil. Gradle a validat referința 92/92, apoi 90/90 Display și 47/47 unitare. Extent a scăzut cu 54.515 B.
+
+<a id="compact-six-seat-second-trick"></a>
+
+### A doua levată și predarea turei
+
+Proba urmărește două levate dintr-un joc normal pe același profil compact, cu text la dimensiunea implicită. Toate cele șase locuri rămân fixe până la revenirea turei manuale.
+
+| Moment | Acțiune | Cărți în mână | Levate atribuite |
+|---|---|---:|---|
+| Prima tură manuală | Toate cele șase licitații înregistrate | 8 | 0 |
+| Prima colectare și predarea turei | 7♦ | 7 | Vlad a primit prima levată |
+| A doua colectare și predarea turei | J♠ | 6 | Toma a luat levata și a deschis următoarea cu A♥. Totalul a rămas 2. |
+
+PNG-urile suplimentare arată întâi cele șase cărți depuse, apoi cartea cu care câștigătorul a deschis levata următoare. Capturile pereche confirmă revenirea la tura manuală.
+
+[Calificarea locală și indexul PNG/XML](../fan8-six-second-trick-qualification.json)
+
+Banda de licitare și rotunjirea arcului advers au trecut la JUnit portabil. Gradle a validat referința 90/90, apoi 88/88 Display și 49/49 unitare. Extent a scăzut cu 188.904 B.
