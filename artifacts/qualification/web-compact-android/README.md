@@ -247,3 +247,21 @@ Paired PNG and XML follow the bid and first trick in a normal Descending game on
 [Local qualification and PNG/XML index](../fan8-six-first-trick-qualification.json)
 
 Two standard played-card slot cases moved to portable JUnit. The normal Gradle flow passed 92/92 on the baseline, then 90/90 Display and 47/47 portable units. Extent shrunk by 54,515 B.
+
+<a id="compact-six-seat-second-trick"></a>
+
+### Second trick and turn handoff
+
+A normal game at the same compact profile and default text size follows two tricks through the next manual turn. All six seats stayed in place throughout.
+
+| Checkpoint | Action | Hand | Tricks credited |
+|---|---|---:|---|
+| First manual turn | All six bids recorded | 8 | 0 |
+| First collection and handoff | 7♦ | 7 | Vlad received the first trick |
+| Second collection and handoff | J♠ | 6 | Toma took the second trick and led A♥. The settled total stayed at 2. |
+
+The supplementary PNGs show the six cards of the second trick, then the winner’s opening card with the previous cards gone. The paired checkpoints confirm the return to manual play.
+
+[Local qualification and PNG/XML index](../fan8-six-second-trick-qualification.json)
+
+The bid band and rounded opponent arc moved to portable JUnit. The normal Gradle flow passed 90/90 on the baseline, then 88/88 Display and 49/49 portable units. Extent shrunk by 188,904 B.
