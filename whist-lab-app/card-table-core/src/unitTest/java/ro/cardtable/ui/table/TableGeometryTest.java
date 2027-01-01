@@ -3,6 +3,7 @@ package ro.cardtable.ui.table;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.Test;
+import ro.cardtable.ui.seat.PlayerSeatMetrics;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -110,6 +111,59 @@ public final class TableGeometryTest {
             }
         }
         assertEquals("Every measured board, center and seat combination", 2376, layouts);
+    }
+
+    @Test public void tallerFramesAndLowerCompositionKeepEveryRegionInsideTheBoard() {
+        int checks = 0;
+        int layouts = 0;
+        int gap = 8;
+        for (int width : new int[]{280, 313, 353, 560, 760}) {
+            int seatWidth = TableSizing.seatWidthDp(width, false);
+            for (int players = 3; players <= 6; players++) {
+                var trick = PlayedCardMetrics.forTable(players, width);
+                for (int naturalHeight : new int[]{48, 62, 82, 110, 156}) {
+                    var seat = PlayerSeatMetrics.arrange(naturalHeight, 12, 3);
+                    String frame = "At width " + width + ", players=" + players + ", naturalHeight=" + naturalHeight;
+                    assertEquals(frame + ": frame height keeps the 25 percent reserve",
+                            (int) Math.ceil(naturalHeight * 1.25), seat.frameHeightPx());
+                    checks++;
+
+                    int minimum = TableGeometry.minimumHeight(players, seat.heightPx(), trick.centerHeightDp(), gap);
+                    for (int extra : new int[]{0, 80, 240}) {
+                        int height = minimum + extra;
+                        var plan = TableGeometry.arrangeDisplay(width, height, players, seatWidth, seat.heightPx(),
+                                trick.safeCenterWidthDp(), trick.centerHeightDp(), gap, true,
+                                TableGeometry.CenterAlignment.BALANCED);
+                        int inset = Math.min(Math.round(height * 0.05f), extra);
+                        checks += assertDisplayContainment(plan, height, inset, frame + ", extra=" + extra);
+                        layouts++;
+                    }
+                }
+            }
+        }
+        assertEquals("Every original display layout", 300, layouts);
+        assertEquals("The independently enumerated containment population is complete", 6250, checks);
+    }
+
+    private static int assertDisplayContainment(TableGeometry.Plan plan, int height, int inset, String context) {
+        assertTrue(context + ": the top inset covers the required reserve", TableSizing.topInsetPx(height) >= inset);
+        assertEquals(context + ": the human frame ends above the hand region", height, plan.seats().getFirst().bottom());
+
+        int checks = 2;
+        var regions = new ArrayList<>(plan.seats());
+        regions.add(plan.center());
+        for (int first = 0; first < regions.size(); first++) {
+            var region = regions.get(first);
+            assertTrue(context + ": region " + first + " stays inside the board",
+                    region.top() >= inset && region.bottom() <= height);
+            checks++;
+            for (int second = first + 1; second < regions.size(); second++) {
+                assertFalse(context + ": regions " + first + " and " + second + " overlap",
+                        region.overlaps(regions.get(second)));
+                checks++;
+            }
+        }
+        return checks;
     }
 
     private static List<Board> measuredBoards() {

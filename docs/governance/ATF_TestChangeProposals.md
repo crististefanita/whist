@@ -5482,3 +5482,33 @@ testChanges:
     paths:
       - whist-lab-app/app/src/test/java/ro/whistlab/app/table/TableViewportPolicyTest.java
 ```
+
+## A treia levată la șase locuri și verificările Display la unitar
+
+```yaml
+testChanges:
+  - id: WHIST-SIX-THIRD-TRICK-EN-LOCAL
+    status: ACTIVE
+    base: 8e1f86a1154927321884aeeb66abd3d2a90a7520
+    expires: 2027-01-31
+    reason: Verify the third compact six-seat trick and move isolated Display contracts to portable JUnit.
+    proof: 'gradlew.bat --offline :app:testDebugDisplayComponents :card-table-core:unitTest'
+    paths:
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - config/gradle-audit-collections.properties
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/table/TableViewportPolicyTest.java
+      - whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/table/TableGeometryTest.java
+  - id: WHIST-SIX-THIRD-TRICK-RO-LOCAL
+    status: ACTIVE
+    base: 37ad791eae946f51ee5d8a413014694c0fcddc6c
+    expires: 2027-01-31
+    reason: Verify the third compact six-seat trick and move isolated Display contracts to portable JUnit.
+    proof: 'gradlew.bat --offline :app:testDebugDisplayComponents :card-table-core:unitTest'
+    paths:
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - config/gradle-audit-collections.properties
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/table/TableViewportPolicyTest.java
+      - whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/table/TableGeometryTest.java
+```
