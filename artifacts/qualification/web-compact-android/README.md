@@ -59,7 +59,7 @@ flowchart LR
 | Realizări | Calificat / Calificat |
 | Setări joc | Calificat / Calificat |
 | Reguli și program | Calificat / Calificat |
-| Predarea turei · 3 locuri | Blocat / Blocat ([APK publicat și Chrome](#compact-three-seat-0370)) |
+| Predarea turei · 3 locuri | Calificat / Calificat ([APK semnat 0.38.0 și Chrome](#compact-three-seat-0380)) |
 | Trecere la AI · 4 locuri | Calificat / Calificat |
 | Trecere la AI · 5 locuri | Calificat / Calificat ([APK candidat](#compact-five-fresh)) |
 | Trecere la AI · 6 locuri | Calificat / Calificat |
@@ -129,6 +129,21 @@ APK-ul publicat 0.37.0 și Chrome 101 au folosit același dispozitiv Android API
 - **Vizibilitate.** În EN, prima zonă vizibilă arată doar o parte din evantai. În RO, fețele cărților sunt sub marginea acestei zone. Derularea până la întreaga mână taie locurile de sus.
 
 Chrome 101 a afișat mâna cu 17 cărți și interval de derulare orizontală. Proba s-a oprit la comanda de derulare înainte de trimiterea licitației. Calificarea pereche rămâne deschisă. [Recipisa QA locală și 99 de originale verificate](evidence/0370-local-qa.json)
+
+<a id="compact-three-seat-0380"></a>
+
+## Predarea turei la trei locuri · APK semnat 0.38.0 și Chrome
+
+Ambele aplicații au rulat pe același Android API 28, fără repornire, la 720 × 1280, 360 dpi și font implicit. Capturile de calificare au folosit utilizatori Android temporari separați. Chrome a rulat pachetul Web construit din commitul sursă al APK-ului semnat. Distribuția „Jos și sus” are trei locuri, 17 cărți pe loc și seed 370012.
+
+| Limbă | APK publicat | Chrome |
+|---|---|---|
+| EN | Calificat | Calificat |
+| RO | Calificat | Calificat |
+
+Ambele aplicații au acceptat licitația 6 și cartea legală 3♠. Mâna a trecut de la 17 la 16 cărți, iar J♠ și Q♠ au completat levata. Locul 2 a colectat levata și a deschis cu K♠, apoi tura a revenit locului 0.
+
+[Recipisa pereche](evidence/signed-0380-three-seat.json) leagă APK-ul semnat și sursa Web de 148 fișiere originale prin SHA-256, inclusiv perechile PNG/XML sincronizate și observațiile stării de joc. Recipisa confirmă restaurarea profilului Android.
 
 <a id="oh-hell-private-hand"></a>
 

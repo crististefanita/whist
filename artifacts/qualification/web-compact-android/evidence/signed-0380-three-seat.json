@@ -1,0 +1,1085 @@
+{
+  "schemaVersion": 1,
+  "id": "WEB-16-0.38.0-three-seat",
+  "status": "PASS",
+  "scope": "First legal play, collection and next lead in the same three-seat Whist deal in EN and RO. Signed 0.38.0 TEST APK and stock Chrome on the same Android emulator and boot at ordinary compact density and with default font. Each client used a disposable Android user. Chrome used the release source browser test bundle.",
+  "originals": "web16-0380-three-seat",
+  "successfulRuns": {
+    "publishedApk": "run-03",
+    "stockChrome": "run-02"
+  },
+  "apk": {
+    "version": "0.38.0",
+    "versionCode": 95,
+    "sourceCommit": "1ceda870b7860512790fc0d17732931135b09499",
+    "sourceFingerprint": "7da307ebaa78cd6e875e4c70e213432e1e1e642e26798e357fb9658440029957",
+    "apkSha256": "542e905f529a2f90fa538faf204a789c93ccc630501d6120408040d8524fa799",
+    "manifestSha256": "cfc17ce0448ca546b6805f47e2f447bb87e3f5a32b7875b4b4652074e24785e2",
+    "certificateSha256": "b80c45a9b52ef0c83dcb929ba4aeb8775c836e5e6d587324d7ec725c079fb4c3",
+    "publishedDownload": "https://github.com/crististefanita/whist/releases/download/v0.38.0/WhistLab-0.38.0.apk",
+    "installedIdentity": "run-03/device/data-isolation-ready.json"
+  },
+  "browser": {
+    "version": "Chrome/101.0.4951.61",
+    "sourceCommit": "1ceda870b7860512790fc0d17732931135b09499",
+    "originalRequestedOrigin": "http://127.0.0.1:18816",
+    "jsonJarSha256": "e89df61466f0807f8a86db0e8805a837e59462c8ca47c67786e432133c490aca",
+    "catalogueSha256": "cdb4095368822a0d0708abe1c8c06ed81914793e32d8adab3ee84e300f07390c",
+    "servedAssets": "run-02/chrome/served-assets.json",
+    "proof": "run-02/chrome/chrome-runtime.json"
+  },
+  "libraries": [
+    {
+      "coordinate": "org.json:json:20240205",
+      "sha256": "e89df61466f0807f8a86db0e8805a837e59462c8ca47c67786e432133c490aca",
+      "cacheRelativePath": "maven-repository/org/json/json/20240205/json-20240205.jar"
+    }
+  ],
+  "device": {
+    "serial": "127.0.0.1:5555",
+    "bootId": "d00304f2-6bfe-4d88-a8e9-06a8b5192ae2",
+    "api": 28,
+    "profile": "720x1280@360",
+    "effectiveWidthDp": 320,
+    "fontScale": 1,
+    "clientUsers": {
+      "publishedApk": 24,
+      "stockChrome": 23
+    },
+    "restoredUser": 10,
+    "restoredUsers": [
+      0,
+      10
+    ],
+    "restoredDensityDpi": 440,
+    "leaseReleased": true,
+    "environmentRestored": true,
+    "restoredReceipts": {
+      "publishedApk": "run-03/restored-device.json",
+      "stockChrome": "run-02/restored-device.json"
+    },
+    "releasedReceipts": {
+      "publishedApk": "run-03/device-lease-released.json",
+      "stockChrome": "run-02/device-lease-released.json"
+    }
+  },
+  "deal": {
+    "seed": 370012,
+    "mode": "DOWN_AND_UP",
+    "difficulty": "NORMAL",
+    "seatCount": 3,
+    "cards": 17,
+    "expectedBid": 6,
+    "expectedPlay": "3♠",
+    "expectedSequence": [
+      {
+        "seat": 0,
+        "face": "3♠"
+      },
+      {
+        "seat": 1,
+        "face": "J♠"
+      },
+      {
+        "seat": 2,
+        "face": "Q♠"
+      },
+      {
+        "seat": 2,
+        "face": "K♠"
+      }
+    ],
+    "beforeSha256": "20c72cee2bde64202baa675356de93aea3318ba5b064755a9b535443fbf20925"
+  },
+  "languages": {
+    "en": {
+      "publishedApk": {
+        "status": "PASS",
+        "handoff": "PASS",
+        "captures": {
+          "reveal": {
+            "receipt": "run-03/native-verified/en/reveal.json",
+            "png": "run-03/native-verified/en/reveal.png",
+            "xml": "run-03/native-verified/en/reveal.xml"
+          },
+          "before-card": {
+            "receipt": "run-03/native-verified/en/before-card.json",
+            "png": "run-03/native-verified/en/before-card.png",
+            "xml": "run-03/native-verified/en/before-card.xml"
+          },
+          "after-card": {
+            "receipt": "run-03/native-verified/en/after-card.json",
+            "png": "run-03/native-verified/en/after-card.png",
+            "xml": "run-03/native-verified/en/after-card.xml"
+          }
+        },
+        "bid": 6,
+        "firstLegalPlay": {
+          "seat": 0,
+          "face": "3♠"
+        },
+        "handCards": [
+          17,
+          16
+        ],
+        "sequence": [
+          {
+            "face": "3♠",
+            "seat": 0
+          },
+          {
+            "face": "J♠",
+            "seat": 1
+          },
+          {
+            "face": "Q♠",
+            "seat": 2
+          },
+          {
+            "face": "K♠",
+            "seat": 2
+          }
+        ],
+        "nextLead": {
+          "seat": 2,
+          "face": "K♠"
+        },
+        "finalDecisionSeat": 0,
+        "gameplayReceipt": "run-03/native-verified/en/read-checkpoint.json",
+        "collectionSeat": 2
+      },
+      "stockChrome": {
+        "status": "PASS",
+        "handoff": "PASS",
+        "captures": {
+          "reveal": {
+            "receipt": "run-02/chrome/en/reveal.json",
+            "png": "run-02/chrome/en/reveal.png",
+            "xml": "run-02/chrome/en/reveal.xml"
+          },
+          "before-card": {
+            "receipt": "run-02/chrome/en/before-card.json",
+            "png": "run-02/chrome/en/before-card.png",
+            "xml": "run-02/chrome/en/before-card.xml"
+          },
+          "after-card": {
+            "receipt": "run-02/chrome/en/after-card.json",
+            "png": "run-02/chrome/en/after-card.png",
+            "xml": "run-02/chrome/en/after-card.xml"
+          }
+        },
+        "bid": 6,
+        "firstLegalPlay": {
+          "seat": 0,
+          "face": "3♠"
+        },
+        "handCards": [
+          17,
+          16
+        ],
+        "sequence": [
+          {
+            "seat": 0,
+            "face": "3♠",
+            "collection": false
+          },
+          {
+            "seat": 1,
+            "face": "J♠",
+            "collection": false
+          },
+          {
+            "seat": 2,
+            "face": "Q♠",
+            "collection": true
+          },
+          {
+            "seat": 2,
+            "face": "K♠",
+            "collection": false
+          }
+        ],
+        "nextLead": {
+          "face": "K♠",
+          "seat": 2
+        },
+        "finalDecisionSeat": 0,
+        "gameplayReceipt": "run-02/chrome/en/engine-receipt.json",
+        "collectionSeat": 2
+      }
+    },
+    "ro": {
+      "publishedApk": {
+        "status": "PASS",
+        "handoff": "PASS",
+        "captures": {
+          "reveal": {
+            "receipt": "run-03/native-verified/ro/reveal.json",
+            "png": "run-03/native-verified/ro/reveal.png",
+            "xml": "run-03/native-verified/ro/reveal.xml"
+          },
+          "before-card": {
+            "receipt": "run-03/native-verified/ro/before-card.json",
+            "png": "run-03/native-verified/ro/before-card.png",
+            "xml": "run-03/native-verified/ro/before-card.xml"
+          },
+          "after-card": {
+            "receipt": "run-03/native-verified/ro/after-card.json",
+            "png": "run-03/native-verified/ro/after-card.png",
+            "xml": "run-03/native-verified/ro/after-card.xml"
+          }
+        },
+        "bid": 6,
+        "firstLegalPlay": {
+          "seat": 0,
+          "face": "3♠"
+        },
+        "handCards": [
+          17,
+          16
+        ],
+        "sequence": [
+          {
+            "face": "3♠",
+            "seat": 0
+          },
+          {
+            "face": "J♠",
+            "seat": 1
+          },
+          {
+            "face": "Q♠",
+            "seat": 2
+          },
+          {
+            "face": "K♠",
+            "seat": 2
+          }
+        ],
+        "nextLead": {
+          "seat": 2,
+          "face": "K♠"
+        },
+        "finalDecisionSeat": 0,
+        "gameplayReceipt": "run-03/native-verified/ro/read-checkpoint.json",
+        "collectionSeat": 2
+      },
+      "stockChrome": {
+        "status": "PASS",
+        "handoff": "PASS",
+        "captures": {
+          "reveal": {
+            "receipt": "run-02/chrome/ro/reveal.json",
+            "png": "run-02/chrome/ro/reveal.png",
+            "xml": "run-02/chrome/ro/reveal.xml"
+          },
+          "before-card": {
+            "receipt": "run-02/chrome/ro/before-card.json",
+            "png": "run-02/chrome/ro/before-card.png",
+            "xml": "run-02/chrome/ro/before-card.xml"
+          },
+          "after-card": {
+            "receipt": "run-02/chrome/ro/after-card.json",
+            "png": "run-02/chrome/ro/after-card.png",
+            "xml": "run-02/chrome/ro/after-card.xml"
+          }
+        },
+        "bid": 6,
+        "firstLegalPlay": {
+          "seat": 0,
+          "face": "3♠"
+        },
+        "handCards": [
+          17,
+          16
+        ],
+        "sequence": [
+          {
+            "seat": 0,
+            "face": "3♠",
+            "collection": false
+          },
+          {
+            "seat": 1,
+            "face": "J♠",
+            "collection": false
+          },
+          {
+            "seat": 2,
+            "face": "Q♠",
+            "collection": true
+          },
+          {
+            "seat": 2,
+            "face": "K♠",
+            "collection": false
+          }
+        ],
+        "nextLead": {
+          "face": "K♠",
+          "seat": 2
+        },
+        "finalDecisionSeat": 0,
+        "gameplayReceipt": "run-02/chrome/ro/engine-receipt.json",
+        "collectionSeat": 2
+      }
+    }
+  },
+  "diagnostic": {
+    "profileProbe": {
+      "receipt": "run-01-receipt.json",
+      "reason": "API 28 reverted its per-user density on user switch before either touch probe. Original user, density and lease restored."
+    },
+    "firstNativeObserver": {
+      "en": "run-02/native/en/last-native-window.xml",
+      "ro": "run-02/native/ro/last-native-window.xml",
+      "reason": "The gameplay reached the recorded post-collection state. The original observer waited for a legal card in the visible horizontal hand segment and was unable to admit the stable post-play capture."
+    },
+    "nativeObserverRecheck": {
+      "receipt": "run-02/pair-execution.json",
+      "reason": "The interim native observer replay timed out after its first reveal. The two independent Chrome results had already completed."
+    }
+  },
+  "files": [
+    {
+      "path": "run-01-receipt.json",
+      "bytes": 7241,
+      "sha256": "23fa0fc73e763749de72505d5dc3ca4fad0f87633193132c0f365419c08a1a42"
+    },
+    {
+      "path": "run-02/apk-signature.txt",
+      "bytes": 972,
+      "sha256": "03131ea329b33f2cb4202a31b8546d18bd8383a904f25daff72cea5040b55291"
+    },
+    {
+      "path": "run-02/browser-source.json",
+      "bytes": 1131,
+      "sha256": "08b5dc1091a13a64f2f04e698869f447312642c6c4685e731fde57c75f858927"
+    },
+    {
+      "path": "run-02/candidate-inputs.json",
+      "bytes": 833,
+      "sha256": "e036afd19a4e5167b808df84d4d9fee54a08b0f5cfb522d611c4cc78279f3fed"
+    },
+    {
+      "path": "run-02/chrome-prerequisite.json",
+      "bytes": 189,
+      "sha256": "055d67555d7e191212aa2578bffac02bf47f6fba24822a61e6c792c5abe7c540"
+    },
+    {
+      "path": "run-02/chrome-prerequisite.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "run-02/chrome.log",
+      "bytes": 83,
+      "sha256": "ec568a2ce05acafe80a16ecb02c4994b6c8cc300868daadedf810139da6c47a3"
+    },
+    {
+      "path": "run-02/chrome/chrome-observation.json",
+      "bytes": 66064,
+      "sha256": "69a93a1c6b7ac74af00ba89ba2a93982a20752d6bd4d8ae8a4eadf6e23678d59"
+    },
+    {
+      "path": "run-02/chrome/chrome-runtime.json",
+      "bytes": 431,
+      "sha256": "fa4be198e052e871de582f331131d2e819198c5fe2053ba5b2d6b75defca3f55"
+    },
+    {
+      "path": "run-02/chrome/en/after-card.json",
+      "bytes": 7706,
+      "sha256": "aa75c7295c50e3307fb30090dc4695aeaf51b7a32fbcec2a9426a16c8a2672c0"
+    },
+    {
+      "path": "run-02/chrome/en/after-card.png",
+      "bytes": 243550,
+      "sha256": "9aa68a8a82cb624146d00d23707a3e0bf6a3db4f71483b70a89ef2d927786223"
+    },
+    {
+      "path": "run-02/chrome/en/after-card.xml",
+      "bytes": 10168,
+      "sha256": "ab52e572a400116f82b4fcd85914d2edfe5cf00825e57818aef5cffe2b9c80d8"
+    },
+    {
+      "path": "run-02/chrome/en/before-card.json",
+      "bytes": 7694,
+      "sha256": "161aaf69003aabe0e5fe65f93790b19c77b5f9efaa8e61b819814a750fb7e8d7"
+    },
+    {
+      "path": "run-02/chrome/en/before-card.png",
+      "bytes": 235813,
+      "sha256": "7a122b6282033aea55c439150f366ae54cdb1faae80cb51c036d987088305fb0"
+    },
+    {
+      "path": "run-02/chrome/en/before-card.xml",
+      "bytes": 10183,
+      "sha256": "26388ed9607f583081b578ef833d0470a9eb00c801f7c9abdb6d0364208949bb"
+    },
+    {
+      "path": "run-02/chrome/en/confirmation-hit-map.json",
+      "bytes": 1315,
+      "sha256": "6a7d7cb8df35ae91572b8709ab3e3879b61a0a5ae46bf38af579d2c8c8b51664"
+    },
+    {
+      "path": "run-02/chrome/en/engine-receipt.json",
+      "bytes": 132077,
+      "sha256": "44be41690ce5fca626ccb8d77a9e9464c195c35d61a9dc5b1b91551233e3d017"
+    },
+    {
+      "path": "run-02/chrome/en/result.json",
+      "bytes": 28492,
+      "sha256": "0695043e54a01adc56140fb129b83114f2251f77eb6139340fb834384743cc05"
+    },
+    {
+      "path": "run-02/chrome/en/reveal.json",
+      "bytes": 7881,
+      "sha256": "e55a7ed8adfb4ab788fe96ca2c9805e9375728d36ef26eb75631e0430e718dc3"
+    },
+    {
+      "path": "run-02/chrome/en/reveal.png",
+      "bytes": 260627,
+      "sha256": "a48a557cae9d1b42f195d5b83b2f81753038d096b270c0127b2cff373fe3ca56"
+    },
+    {
+      "path": "run-02/chrome/en/reveal.xml",
+      "bytes": 12068,
+      "sha256": "abb7b388f7e27b9deb07bf9993166de58402017f4bb975321f236ba2451d0f77"
+    },
+    {
+      "path": "run-02/chrome/ro/after-card.json",
+      "bytes": 7879,
+      "sha256": "40a8839293a9fc376a1b4dac6c65a5ccc4b4edebda2d768dd475c63bb1921509"
+    },
+    {
+      "path": "run-02/chrome/ro/after-card.png",
+      "bytes": 259061,
+      "sha256": "7c809d7783c04f8384c113bc56db30df2a91d947634b00aec03da27cd48671c1"
+    },
+    {
+      "path": "run-02/chrome/ro/after-card.xml",
+      "bytes": 10378,
+      "sha256": "e444c1117130724cbe0c1400503dcce17c57fc7d89bf6394370050a7306e39ea"
+    },
+    {
+      "path": "run-02/chrome/ro/before-card.json",
+      "bytes": 7765,
+      "sha256": "26ad7e583915eb5bb6e0e3e953e6daf5f860323fb494a082b2188dbb5881ef01"
+    },
+    {
+      "path": "run-02/chrome/ro/before-card.png",
+      "bytes": 249210,
+      "sha256": "7a3b7023f5bb3fa48080c62868bd4c6d89707aa5f85b01d4969207906f52fe59"
+    },
+    {
+      "path": "run-02/chrome/ro/before-card.xml",
+      "bytes": 10292,
+      "sha256": "f97b0191fd02ba113f9274e3901ff84dfc1853ef8ef24447a358ad79bce2a80d"
+    },
+    {
+      "path": "run-02/chrome/ro/confirmation-hit-map.json",
+      "bytes": 1315,
+      "sha256": "6a7d7cb8df35ae91572b8709ab3e3879b61a0a5ae46bf38af579d2c8c8b51664"
+    },
+    {
+      "path": "run-02/chrome/ro/engine-receipt.json",
+      "bytes": 137002,
+      "sha256": "42c8c736561c4a3387f174ba83951b461e7889cde2c1d85316be5884fad2ce2f"
+    },
+    {
+      "path": "run-02/chrome/ro/result.json",
+      "bytes": 28756,
+      "sha256": "525c05f4f338351f9b1c4f408f068a9035eea606a6e6d101f3d9954fbf147c9f"
+    },
+    {
+      "path": "run-02/chrome/ro/reveal.json",
+      "bytes": 7901,
+      "sha256": "5c12b1f297f939372da67ec060aab82877bf559febd87a5073d7d3bb9fe5cfff"
+    },
+    {
+      "path": "run-02/chrome/ro/reveal.png",
+      "bytes": 272559,
+      "sha256": "e8d711a2ff04949e8bc767403ecac9008c22432d9912b7d5a1c65332fc62991c"
+    },
+    {
+      "path": "run-02/chrome/ro/reveal.xml",
+      "bytes": 12127,
+      "sha256": "840343ebac6cf5869b371d8a396e258e5f8e9d77efbed1d86bf12fca96e664e3"
+    },
+    {
+      "path": "run-02/chrome/runtime-errors.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "run-02/chrome/served-assets.json",
+      "bytes": 2302,
+      "sha256": "a2d73cfd8e9ff340ab1d1d90a6e1dfb9004347fee422b05fb331b32570423964"
+    },
+    {
+      "path": "run-02/ChromeHandoff-Probe.mjs",
+      "bytes": 24008,
+      "sha256": "fa61823d13bbcf9a0f2a58abbfe522818f4409fd76348c5183acb598fa53f364"
+    },
+    {
+      "path": "run-02/device-lease-released.json",
+      "bytes": 126,
+      "sha256": "2df303feddf5cea14de6233dee5421f3260b9fe20c459ee496b75ad7f2a54e0c"
+    },
+    {
+      "path": "run-02/device-parameters.json",
+      "bytes": 731,
+      "sha256": "6533b902a3ee85ed3a8577b02eb2d157ebb2169f9d93495ddf0f7b0eb64c4253"
+    },
+    {
+      "path": "run-02/device-ready.json",
+      "bytes": 1677,
+      "sha256": "f338a276bb3be96f81b63c8de22a72d3a6286717fc05078791e893fcfd971fcb"
+    },
+    {
+      "path": "run-02/device/android-preflight.json",
+      "bytes": 395,
+      "sha256": "96068eeeb19a5a294a27870dc8dd68057dbf97f0b0886bf8a2e79f7f2e0bca67"
+    },
+    {
+      "path": "run-02/device/data-isolation-cleanup.json",
+      "bytes": 549,
+      "sha256": "a6f4c2075f674802435845817df5b75491fc6d31828f7659f840bc51f1acce63"
+    },
+    {
+      "path": "run-02/device/data-isolation-ready.json",
+      "bytes": 1745,
+      "sha256": "ef17057c735507608c7dc91022788aa7c9a22f0086ac38ef225d7abd2f49c2f0"
+    },
+    {
+      "path": "run-02/device/device-lease.json",
+      "bytes": 104,
+      "sha256": "bfb120c10df49c3518687de7ba128fdae8241376ed8875b8370769924975eac2"
+    },
+    {
+      "path": "run-02/device/ownership.json",
+      "bytes": 518,
+      "sha256": "b249f909819f25e23a85cfea76a5878ab62cd1ef6435d31a652f317fd09a341c"
+    },
+    {
+      "path": "run-02/device/setup-release.json",
+      "bytes": 642,
+      "sha256": "2ab2d5da32aa363d107c4f893cabc82a97aaebe3768162f621030a0e4a1ba79e"
+    },
+    {
+      "path": "run-02/finish-device.log",
+      "bytes": 70,
+      "sha256": "df167e4c3d2ceb628f458ead0b72ea29b2f5df60c1cc8240e5bf6bf719bf2bd3"
+    },
+    {
+      "path": "run-02/initial-bidding.json",
+      "bytes": 2327,
+      "sha256": "540def15f39cd1789b0aaf81aae056342a4211e3683f8422f5a777edec85f803"
+    },
+    {
+      "path": "run-02/initial-device.json",
+      "bytes": 623,
+      "sha256": "5f7c889ce9eebf2ffd1d13b64775c56e6160fa0630228776f49a900ff870a1b2"
+    },
+    {
+      "path": "run-02/native-verified.log",
+      "bytes": 163,
+      "sha256": "55dc3a015f2bd3c5338340b92566c633c4a45c7b91fd53dda3fb931ae97d66fd"
+    },
+    {
+      "path": "run-02/native-verified/en/last-native-window.xml",
+      "bytes": 12481,
+      "sha256": "feb5e3fc8378aef4f7ec28d472476ec8be7ebcc49567c742a35745ae933c36d3"
+    },
+    {
+      "path": "run-02/native-verified/en/reveal.json",
+      "bytes": 4278,
+      "sha256": "ea35b73125449f9f1a143bd44b0a1eff08629ac9f2a8cbd953a4bae85cd41c4a"
+    },
+    {
+      "path": "run-02/native-verified/en/reveal.png",
+      "bytes": 234965,
+      "sha256": "7ff0275eb8e0fe9cde348f3bf0387f3892c23227db45027466ca8a3344e4e074"
+    },
+    {
+      "path": "run-02/native-verified/en/reveal.xml",
+      "bytes": 13967,
+      "sha256": "66d147ade7f8bb50a5da45b541c7f54ad584aa24d763f79812c8ee092aa5a7a5"
+    },
+    {
+      "path": "run-02/native-verified/en/seed-checkpoint.json",
+      "bytes": 2327,
+      "sha256": "540def15f39cd1789b0aaf81aae056342a4211e3683f8422f5a777edec85f803"
+    },
+    {
+      "path": "run-02/native-verified/en/seed-instrumentation.txt",
+      "bytes": 3203,
+      "sha256": "b3d09274cd16c69c0bdff451a88a2a9be7e9cb89e735e789c1b363034c0129ea"
+    },
+    {
+      "path": "run-02/native-verified/probe-identity.json",
+      "bytes": 196,
+      "sha256": "2136d2b1cd5f9392a2054107362d69b285312148432d026f73279ca17cea6707"
+    },
+    {
+      "path": "run-02/native.log",
+      "bytes": 1272,
+      "sha256": "ff5df39f460f137f816a19f36d10cc0424884e9db635c3dd871aa5dd8c6cdcde"
+    },
+    {
+      "path": "run-02/native/en/before-card.json",
+      "bytes": 4318,
+      "sha256": "55be8fb9595a3104e7f2fbabb837279cecb57907d0b000af71671f9eef201af4"
+    },
+    {
+      "path": "run-02/native/en/before-card.png",
+      "bytes": 222901,
+      "sha256": "a4d12a655d92d10d4c47b7b2f13b7650e17228533a9658d40c469bd225dd66fc"
+    },
+    {
+      "path": "run-02/native/en/before-card.xml",
+      "bytes": 12481,
+      "sha256": "feb5e3fc8378aef4f7ec28d472476ec8be7ebcc49567c742a35745ae933c36d3"
+    },
+    {
+      "path": "run-02/native/en/last-native-window.png",
+      "bytes": 229568,
+      "sha256": "9669c7e8c4e86f65208ce37dbcf422aeefc43a072e262acfed0d73f207b87133"
+    },
+    {
+      "path": "run-02/native/en/last-native-window.xml",
+      "bytes": 13224,
+      "sha256": "1f86ec50aa92ea9a35ad331b161b10536cb992581496af266990f647cfc2d9c9"
+    },
+    {
+      "path": "run-02/native/en/result.json",
+      "bytes": 813,
+      "sha256": "4fd852f24f6012c45a2ed60197f7c382545291f1de488e6f42570b14c6eb6450"
+    },
+    {
+      "path": "run-02/native/en/reveal.json",
+      "bytes": 4328,
+      "sha256": "7a53022e9a82902ef7cbc3f145f93ef09a5a6dd383a0fbc2e3fe817467be48e4"
+    },
+    {
+      "path": "run-02/native/en/reveal.png",
+      "bytes": 235318,
+      "sha256": "d0ac6f420778d10b496e7a1e83e7e2e157521f3bc26a6fec7f602a2717ef6cf6"
+    },
+    {
+      "path": "run-02/native/en/reveal.xml",
+      "bytes": 13967,
+      "sha256": "66d147ade7f8bb50a5da45b541c7f54ad584aa24d763f79812c8ee092aa5a7a5"
+    },
+    {
+      "path": "run-02/native/en/seed-checkpoint.json",
+      "bytes": 2327,
+      "sha256": "540def15f39cd1789b0aaf81aae056342a4211e3683f8422f5a777edec85f803"
+    },
+    {
+      "path": "run-02/native/en/seed-instrumentation.txt",
+      "bytes": 3203,
+      "sha256": "b3d09274cd16c69c0bdff451a88a2a9be7e9cb89e735e789c1b363034c0129ea"
+    },
+    {
+      "path": "run-02/native/native-observation.json",
+      "bytes": 1889,
+      "sha256": "03a66f626670bfae968c9161fd8a04f6e4e8d19790c8a9ccaf534befc4d4e70f"
+    },
+    {
+      "path": "run-02/native/probe-identity.json",
+      "bytes": 196,
+      "sha256": "2136d2b1cd5f9392a2054107362d69b285312148432d026f73279ca17cea6707"
+    },
+    {
+      "path": "run-02/native/ro/before-card.json",
+      "bytes": 4392,
+      "sha256": "dee10d06a521cefa291b639be996c0a868003c91370065c350679134f8e108b1"
+    },
+    {
+      "path": "run-02/native/ro/before-card.png",
+      "bytes": 239683,
+      "sha256": "d1b58d74a3746b871e932f51af3b3ce1e42bd42f5199890942062b418aa4914e"
+    },
+    {
+      "path": "run-02/native/ro/before-card.xml",
+      "bytes": 12598,
+      "sha256": "e9a04ec60d6210c40f29fc5b038916f69c2137a31a3248ffde84a085ceb778d2"
+    },
+    {
+      "path": "run-02/native/ro/last-native-window.png",
+      "bytes": 246390,
+      "sha256": "6e3e4a0b2d64f25be6b16a51cb06251d6ba6746514d31ba3a96ce1988a5e9665"
+    },
+    {
+      "path": "run-02/native/ro/last-native-window.xml",
+      "bytes": 13430,
+      "sha256": "e5bd7234d449c4492429edc37566fea381c5b97c6e50be76c0180913b0071536"
+    },
+    {
+      "path": "run-02/native/ro/result.json",
+      "bytes": 919,
+      "sha256": "6dfcdf4956b2670b6839577d1ad0e0d7920b9a5da2a9c3d692d28190a20dfed2"
+    },
+    {
+      "path": "run-02/native/ro/reveal.json",
+      "bytes": 4398,
+      "sha256": "a8d2acc4bbbb052e5b0e21b482c572ec164d8fea3b906d65da6d4033790cefff"
+    },
+    {
+      "path": "run-02/native/ro/reveal.png",
+      "bytes": 249370,
+      "sha256": "ef7409a0b76bbfcf866acff10dec061e2dca3afedc27c63cd9f65c8372162bd9"
+    },
+    {
+      "path": "run-02/native/ro/reveal.xml",
+      "bytes": 14082,
+      "sha256": "67d5286e093bd21c181933cb7ca4129e4aa24a9819309d375c8a1ca4aff063ea"
+    },
+    {
+      "path": "run-02/native/ro/seed-checkpoint.json",
+      "bytes": 2327,
+      "sha256": "540def15f39cd1789b0aaf81aae056342a4211e3683f8422f5a777edec85f803"
+    },
+    {
+      "path": "run-02/native/ro/seed-instrumentation.txt",
+      "bytes": 3203,
+      "sha256": "b3d09274cd16c69c0bdff451a88a2a9be7e9cb89e735e789c1b363034c0129ea"
+    },
+    {
+      "path": "run-02/NativeHandoff.mjs",
+      "bytes": 13892,
+      "sha256": "5944ed1b8fd56d0562547548faf627402f545e25dcb484d46e369597812762e5"
+    },
+    {
+      "path": "run-02/pair-execution.json",
+      "bytes": 86,
+      "sha256": "49ddb7a8bbd763834eb2a628a4bc5409aa0dd21f4c6cb3c1b0f5f2a0caa9d89a"
+    },
+    {
+      "path": "run-02/prepare-device.log",
+      "bytes": 1776,
+      "sha256": "dfa3cd9437a3c01fedb0bd0b759c5e3dc0fff39126638feaddd116f15947115f"
+    },
+    {
+      "path": "run-02/prepared-manifest.json",
+      "bytes": 39354,
+      "sha256": "cfc17ce0448ca546b6805f47e2f447bb87e3f5a32b7875b4b4652074e24785e2"
+    },
+    {
+      "path": "run-02/probe-signature.txt",
+      "bytes": 311,
+      "sha256": "bfa95b20b777f63c67a09b9c263111eeab33a05ddfe42364959d0390641a76ab"
+    },
+    {
+      "path": "run-02/restored-device.json",
+      "bytes": 612,
+      "sha256": "cf831621933e6988506da43b5e8ce469b4d19de8011f5822cbfcfb8b1bb8acea"
+    },
+    {
+      "path": "run-02/source-3-oracle.json",
+      "bytes": 11530,
+      "sha256": "5b0534e92c21c68f08a07adec647204a9d51cb7613629411a8cc84143ba5ad55"
+    },
+    {
+      "path": "run-02/source-3-playing.json",
+      "bytes": 2294,
+      "sha256": "20c72cee2bde64202baa675356de93aea3318ba5b064755a9b535443fbf20925"
+    },
+    {
+      "path": "run-03/apk-signature.txt",
+      "bytes": 972,
+      "sha256": "03131ea329b33f2cb4202a31b8546d18bd8383a904f25daff72cea5040b55291"
+    },
+    {
+      "path": "run-03/candidate-inputs.json",
+      "bytes": 833,
+      "sha256": "e036afd19a4e5167b808df84d4d9fee54a08b0f5cfb522d611c4cc78279f3fed"
+    },
+    {
+      "path": "run-03/device-lease-released.json",
+      "bytes": 126,
+      "sha256": "36b17b61b9426a267f32cb259b33bfc9fb37af1bf5884023981de4c79322e0f4"
+    },
+    {
+      "path": "run-03/device-parameters.json",
+      "bytes": 731,
+      "sha256": "2cdea0ab0b95971390cf30f9d5a78fa27f9001153169d73f9c179727113e8a5d"
+    },
+    {
+      "path": "run-03/device-ready.json",
+      "bytes": 1677,
+      "sha256": "006de14a9266b3eb391bad2f2b90ddd0a8c4b9e512ea75f4d8abf23b4d9dcc70"
+    },
+    {
+      "path": "run-03/device/android-preflight.json",
+      "bytes": 395,
+      "sha256": "114627cae053574c7e866f796a2fc7eec31dd0eb826be4a651689b609a69cfa5"
+    },
+    {
+      "path": "run-03/device/data-isolation-cleanup.json",
+      "bytes": 549,
+      "sha256": "0ec6bf79ea6cffccc4711e11506c5bc977b10e2ddf987a4029c9ea5b9076e666"
+    },
+    {
+      "path": "run-03/device/data-isolation-ready.json",
+      "bytes": 1744,
+      "sha256": "d1787ac4b756bc714d52cf18bbd06441a5967eb63e4399064024ca43de5c6b65"
+    },
+    {
+      "path": "run-03/device/device-lease.json",
+      "bytes": 104,
+      "sha256": "7feca3469ddac2f8f126c2fbb2ab37f88cc152ed9513ae6bcfc938653293bb36"
+    },
+    {
+      "path": "run-03/device/ownership.json",
+      "bytes": 518,
+      "sha256": "eaf8dcf6de6fdc8082e855fff62938eedf456b5e2fdb460b88645385b259952f"
+    },
+    {
+      "path": "run-03/device/setup-release.json",
+      "bytes": 642,
+      "sha256": "ba6e37c8bd793ffc7ba759f173fbea46b4376e616514771dfce2ed47d4f99cc0"
+    },
+    {
+      "path": "run-03/diagnostic-foreground.png",
+      "bytes": 229180,
+      "sha256": "a7857b0cd15ef91b884871643823a1d32d0633cbbd1fc50c662d86d56900e032"
+    },
+    {
+      "path": "run-03/finish-device.log",
+      "bytes": 70,
+      "sha256": "cc5196178a702e49f316777cbcc62bc7c635cd00a73cc4d0f7c531de3ef54be4"
+    },
+    {
+      "path": "run-03/Finish-MenuAndroid.ps1",
+      "bytes": 3103,
+      "sha256": "b8bb5f068a42da85b594d1df821b9f0746db7cf83c1a296ab9f3d3da230787b3"
+    },
+    {
+      "path": "run-03/initial-bidding.json",
+      "bytes": 2327,
+      "sha256": "540def15f39cd1789b0aaf81aae056342a4211e3683f8422f5a777edec85f803"
+    },
+    {
+      "path": "run-03/initial-device.json",
+      "bytes": 623,
+      "sha256": "01f1c719e9fe9e1cbe2c3d87c5080486fd220d866f86de7c1f1f12cffb3ab6be"
+    },
+    {
+      "path": "run-03/native-verified.log",
+      "bytes": 28,
+      "sha256": "61278db6743e7f02c2cf11491b5ce6718a66bcedf2849b4c4a975bbe0c528700"
+    },
+    {
+      "path": "run-03/native-verified/en/after-card.json",
+      "bytes": 4409,
+      "sha256": "0bcdc7f61af3da03da8485141b48090b5772ac6e8f00eac53dc353c5d5045dfa"
+    },
+    {
+      "path": "run-03/native-verified/en/after-card.png",
+      "bytes": 229180,
+      "sha256": "a7857b0cd15ef91b884871643823a1d32d0633cbbd1fc50c662d86d56900e032"
+    },
+    {
+      "path": "run-03/native-verified/en/after-card.xml",
+      "bytes": 13224,
+      "sha256": "1f86ec50aa92ea9a35ad331b161b10536cb992581496af266990f647cfc2d9c9"
+    },
+    {
+      "path": "run-03/native-verified/en/before-card.json",
+      "bytes": 4268,
+      "sha256": "c83d5c345a6abe626e96f0178724089afdef95db991d8c3ebedc27990602527b"
+    },
+    {
+      "path": "run-03/native-verified/en/before-card.png",
+      "bytes": 224740,
+      "sha256": "a38117fd15499cad66ccee9048797ac527438b47fb26304575a2ef724da35760"
+    },
+    {
+      "path": "run-03/native-verified/en/before-card.xml",
+      "bytes": 12481,
+      "sha256": "feb5e3fc8378aef4f7ec28d472476ec8be7ebcc49567c742a35745ae933c36d3"
+    },
+    {
+      "path": "run-03/native-verified/en/read-checkpoint.json",
+      "bytes": 2389,
+      "sha256": "3ae44ba93f2e6efad51dc2631d32ffc99ddf80921176b7a8d75bcbf01218bbfc"
+    },
+    {
+      "path": "run-03/native-verified/en/read-instrumentation.txt",
+      "bytes": 3287,
+      "sha256": "9303b361b2994346b5b3ab66dfc29fc126a3a817e3008de024f2f4dee61c2b4a"
+    },
+    {
+      "path": "run-03/native-verified/en/result.json",
+      "bytes": 16072,
+      "sha256": "59ba42033a37b3964513ed1af9d32cd182854c358fff999641117004b364dc1b"
+    },
+    {
+      "path": "run-03/native-verified/en/reveal.json",
+      "bytes": 4278,
+      "sha256": "76a4aea4cc8f2c1e12022f975e9410e044295987513656027e64089764f0f6d6"
+    },
+    {
+      "path": "run-03/native-verified/en/reveal.png",
+      "bytes": 235225,
+      "sha256": "e00b3c5a8c1bec3856a301ced4f2480e8f8c5d628f0752231752a4dcb7d43d35"
+    },
+    {
+      "path": "run-03/native-verified/en/reveal.xml",
+      "bytes": 13967,
+      "sha256": "66d147ade7f8bb50a5da45b541c7f54ad584aa24d763f79812c8ee092aa5a7a5"
+    },
+    {
+      "path": "run-03/native-verified/en/seed-checkpoint.json",
+      "bytes": 2327,
+      "sha256": "540def15f39cd1789b0aaf81aae056342a4211e3683f8422f5a777edec85f803"
+    },
+    {
+      "path": "run-03/native-verified/en/seed-instrumentation.txt",
+      "bytes": 3203,
+      "sha256": "b3d09274cd16c69c0bdff451a88a2a9be7e9cb89e735e789c1b363034c0129ea"
+    },
+    {
+      "path": "run-03/native-verified/native-observation.json",
+      "bytes": 37599,
+      "sha256": "419780656c9363ff7594408e30dde8a928f4cf48b4a92c32073746f43825c83d"
+    },
+    {
+      "path": "run-03/native-verified/probe-identity.json",
+      "bytes": 196,
+      "sha256": "1df27059f9f124249a2f54acea42ea930c3106935d049b5a9a6a1387e43de960"
+    },
+    {
+      "path": "run-03/native-verified/ro/after-card.json",
+      "bytes": 4483,
+      "sha256": "8a598c6cc9d3199d6cb1bd3325b3c448c7eb43f52a66f7310124b383960d4304"
+    },
+    {
+      "path": "run-03/native-verified/ro/after-card.png",
+      "bytes": 245314,
+      "sha256": "4b824a48d7d23d9f8fc1b27a0015bc10dd8dab72b5c9e1ea5fec8ecd4595ae74"
+    },
+    {
+      "path": "run-03/native-verified/ro/after-card.xml",
+      "bytes": 13430,
+      "sha256": "e5bd7234d449c4492429edc37566fea381c5b97c6e50be76c0180913b0071536"
+    },
+    {
+      "path": "run-03/native-verified/ro/before-card.json",
+      "bytes": 4342,
+      "sha256": "e014f37b58cf8b9a33677a7faff43735b80adf4698ac444ea8505503fe92330a"
+    },
+    {
+      "path": "run-03/native-verified/ro/before-card.png",
+      "bytes": 239596,
+      "sha256": "5327f0beeee4ca56ff44ee6af42cbc953841861a4c163f12a3007a1566c1d49d"
+    },
+    {
+      "path": "run-03/native-verified/ro/before-card.xml",
+      "bytes": 12598,
+      "sha256": "e9a04ec60d6210c40f29fc5b038916f69c2137a31a3248ffde84a085ceb778d2"
+    },
+    {
+      "path": "run-03/native-verified/ro/read-checkpoint.json",
+      "bytes": 2389,
+      "sha256": "3ae44ba93f2e6efad51dc2631d32ffc99ddf80921176b7a8d75bcbf01218bbfc"
+    },
+    {
+      "path": "run-03/native-verified/ro/read-instrumentation.txt",
+      "bytes": 3287,
+      "sha256": "9303b361b2994346b5b3ab66dfc29fc126a3a817e3008de024f2f4dee61c2b4a"
+    },
+    {
+      "path": "run-03/native-verified/ro/result.json",
+      "bytes": 16290,
+      "sha256": "682b9e9e74873089b652d3cf300af3da1c7b943feec6a2ab49b98c5fc7762099"
+    },
+    {
+      "path": "run-03/native-verified/ro/reveal.json",
+      "bytes": 4348,
+      "sha256": "02adfef90bd14f0d58247bf3ebb67a5f51a0241b77c00d5a8901fa4ba2f4cf7b"
+    },
+    {
+      "path": "run-03/native-verified/ro/reveal.png",
+      "bytes": 247714,
+      "sha256": "4d390a9f8b8541ed6d0016a48f95375b68239824365c44ef4fd8118b743076b7"
+    },
+    {
+      "path": "run-03/native-verified/ro/reveal.xml",
+      "bytes": 14082,
+      "sha256": "67d5286e093bd21c181933cb7ca4129e4aa24a9819309d375c8a1ca4aff063ea"
+    },
+    {
+      "path": "run-03/native-verified/ro/seed-checkpoint.json",
+      "bytes": 2327,
+      "sha256": "540def15f39cd1789b0aaf81aae056342a4211e3683f8422f5a777edec85f803"
+    },
+    {
+      "path": "run-03/native-verified/ro/seed-instrumentation.txt",
+      "bytes": 3203,
+      "sha256": "b3d09274cd16c69c0bdff451a88a2a9be7e9cb89e735e789c1b363034c0129ea"
+    },
+    {
+      "path": "run-03/NativeRecheck.mjs",
+      "bytes": 14599,
+      "sha256": "a457ff6239196f3f7424d32366de67087094964e311c9bdaeaf97562ff0a2acb"
+    },
+    {
+      "path": "run-03/pair-execution.json",
+      "bytes": 47,
+      "sha256": "4cd947fa0c0863a7511bd7ae2cd3e34969ca32bf677f021bbe699bbe5228f6de"
+    },
+    {
+      "path": "run-03/prepare-device.log",
+      "bytes": 1776,
+      "sha256": "6e9f649250ccab296757dab82e28ef23e64a43ee35ce6bcc5d015150619c20d5"
+    },
+    {
+      "path": "run-03/Prepare-MenuAndroid.ps1",
+      "bytes": 6380,
+      "sha256": "e30e90369c1f90ff5f16368f79c5565b21137b18b72778a65dc2aaffd92270e7"
+    },
+    {
+      "path": "run-03/prepared-manifest.json",
+      "bytes": 39354,
+      "sha256": "cfc17ce0448ca546b6805f47e2f447bb87e3f5a32b7875b4b4652074e24785e2"
+    },
+    {
+      "path": "run-03/probe-signature.txt",
+      "bytes": 311,
+      "sha256": "bfa95b20b777f63c67a09b9c263111eeab33a05ddfe42364959d0390641a76ab"
+    },
+    {
+      "path": "run-03/restored-device.json",
+      "bytes": 612,
+      "sha256": "58fb899beb058cefdcf4f69fb8327155530f5c4fa1bf4f15ca942fa345bed7b5"
+    },
+    {
+      "path": "run-03/source-3-oracle.json",
+      "bytes": 11530,
+      "sha256": "5b0534e92c21c68f08a07adec647204a9d51cb7613629411a8cc84143ba5ad55"
+    },
+    {
+      "path": "run-03/source-3-playing.json",
+      "bytes": 2294,
+      "sha256": "20c72cee2bde64202baa675356de93aea3318ba5b064755a9b535443fbf20925"
+    },
+    {
+      "path": "Run-NativeHandoff.ps1",
+      "bytes": 1837,
+      "sha256": "01162f0822c0b03be66fdc0744b81186f5ec107d3c191cf6ac3fa67cfd189a01"
+    },
+    {
+      "path": "Run-ThreeSeatPair.ps1",
+      "bytes": 2467,
+      "sha256": "0c4e8435e4c4f7f7fa65bba88f2c9d3571b94d6ea5cb26314b7fb0309a5aa7a2"
+    },
+    {
+      "path": "Seal-Web160380.mjs",
+      "bytes": 10408,
+      "sha256": "0e5a7a351a49ef26ee5fe5626907bbfbdc9d7f5e75da5d48a3e267516b7c465e"
+    }
+  ]
+}
