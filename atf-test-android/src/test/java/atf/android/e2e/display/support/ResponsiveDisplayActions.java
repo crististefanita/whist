@@ -1,4 +1,4 @@
-package atf.android.e2e.display.flow.responsive;
+package atf.android.e2e.display.support;
 
 import static atf.android.e2e.display.support.DisplayActions.runDisplayAction;
 

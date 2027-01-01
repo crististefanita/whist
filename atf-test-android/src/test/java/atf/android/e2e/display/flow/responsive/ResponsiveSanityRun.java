@@ -1,7 +1,7 @@
 package atf.android.e2e.display.flow.responsive;
 
-import static atf.android.e2e.display.flow.responsive.ResponsiveDisplayActions.applyProfile;
-import static atf.android.e2e.display.flow.responsive.ResponsiveDisplayActions.restoreDisplay;
+import static atf.android.e2e.display.support.ResponsiveDisplayActions.applyProfile;
+import static atf.android.e2e.display.support.ResponsiveDisplayActions.restoreDisplay;
 import static atf.android.e2e.display.flow.responsive.ResponsiveGameFlow.inspectPlayedCard;
 import static atf.android.e2e.display.flow.responsive.ResponsiveGameFlow.playShortGame;
 import static atf.android.e2e.display.flow.responsive.ResponsiveMenuChecks.inspectHardAiBid;

@@ -5540,3 +5540,41 @@ testChanges:
       - config/gradle-audit-collections.properties
       - whist-lab-app/app/src/test/java/ro/whistlab/app/screens/AutoGameHeaderComponentTest.java
 ```
+
+## Responsabilitățile verificării versiunii Android
+
+```yaml
+testChanges:
+  - id: WHIST-ANDROID-VERIFICATION-COHESION-EN
+    status: ACTIVE
+    base: b6c01050ffc93b363d6268bb7e9be12c31b8763f
+    expires: 2027-01-31
+    allowDelete: true
+    reason: Share display-profile actions across Android verification flows and keep reporting unit methods readable.
+    proof: 'scripts/run-jvm-inventory.ps1 and the signed Android E2E matrix'
+    paths:
+      - atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ResponsiveDisplayActions.java
+      - atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ResponsiveSanityRun.java
+      - atf-test-android/src/test/java/atf/android/e2e/display/support/ResponsiveDisplayActions.java
+      - atf-test-android/src/test/java/atf/android/e2e/records/WhistRecordsE2eTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/release/ReleaseBidContext.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+  - id: WHIST-ANDROID-VERIFICATION-COHESION-RO
+    status: ACTIVE
+    base: d89fb6468176c99b37b2b69fbb4931f6fabffbfa
+    expires: 2027-01-31
+    allowDelete: true
+    reason: Share display-profile actions across Android verification flows and keep reporting unit methods readable.
+    proof: 'scripts/run-jvm-inventory.ps1 and the signed Android E2E matrix'
+    paths:
+      - atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ResponsiveDisplayActions.java
+      - atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ResponsiveSanityRun.java
+      - atf-test-android/src/test/java/atf/android/e2e/display/support/ResponsiveDisplayActions.java
+      - atf-test-android/src/test/java/atf/android/e2e/records/WhistRecordsE2eTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/release/ReleaseBidContext.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+```
