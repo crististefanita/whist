@@ -40,7 +40,7 @@ public final class GameTablePhaseGeometryComponentTest extends atf.gradle.audit.
         int tableWidth = TableLayoutMetrics.horizontalFrame((int) (720 / density)).boardWidthDp();
         var viewport = new TableViewportPolicy((int) (1280 / density));
         assertDenseCompactFirstView(4, 13, density, tableWidth, viewport);
-        assertTrue("Dense compaction falls back before six public slots would overlap",
+        assertTrue("Six standard public faces cannot fit without overlap at this width",
                 TrickCardMetrics.compactRowIfFits(6, tableWidth, 1f, viewport).isEmpty());
         assertTrue("A normal eight-card match keeps its original composition",
                 TableLayoutMetrics.compactMatchReservation(GameMode.ROMANIAN_WHIST, 4, tableWidth, 1f, viewport).isEmpty());
@@ -53,8 +53,20 @@ public final class GameTablePhaseGeometryComponentTest extends atf.gradle.audit.
         assertDenseCompactFirstView(5, 10, density, tableWidth, viewport);
     }
 
+    @Test public void compactSixSeatEightCardHandFitsWithoutHidingSeatFramesOrBidConfirm() {
+        float density = 2.75f;
+        int tableWidth = TableLayoutMetrics.horizontalFrame((int) (720 / density)).boardWidthDp();
+        var viewport = new TableViewportPolicy((int) (1280 / density));
+        assertDenseCompactFirstView(6, 8, density, tableWidth, viewport, 55);
+    }
+
     private static void assertDenseCompactFirstView(int players, int cards, float density, int tableWidth,
             TableViewportPolicy viewport) {
+        assertDenseCompactFirstView(players, cards, density, tableWidth, viewport, viewport.playedCardFaceHeightDp());
+    }
+
+    private static void assertDenseCompactFirstView(int players, int cards, float density, int tableWidth,
+            TableViewportPolicy viewport, int publicFaceHeight) {
         assertEquals("Descending begins with the requested maximum deal",
                 cards, GameRules.handSizes(GameMode.DESCENDING, players).getFirst().intValue());
         var reservation = TableLayoutMetrics.compactMatchReservation(GameMode.DESCENDING, players, tableWidth, 1f, viewport)
@@ -107,8 +119,9 @@ public final class GameTablePhaseGeometryComponentTest extends atf.gradle.audit.
                 leftEdges[0] >= 0 && leftEdges[leftEdges.length - 1] + trick.cardWidthDp() <= tableWidth
                         && java.util.stream.IntStream.range(1, leftEdges.length).allMatch(index ->
                                 leftEdges[index] - leftEdges[index - 1] >= trick.cardWidthDp() + viewport.regionGapDp()));
-        assertEquals("The short-window public card face keeps its normal height",
-                viewport.playedCardFaceHeightDp(), trick.cardHeightDp());
+        assertEquals("The public card face uses the intended height", publicFaceHeight, trick.cardHeightDp());
+        assertEquals("The public face preserves the portrait ratio",
+                ro.cardtable.ui.cards.CardFaceMetrics.atHeight(publicFaceHeight).widthDp(), trick.cardWidthDp());
     }
 
     @Test public void fourCardTableKeepsTheHumanHandClearanceAcrossViewportAndDensityChanges() {

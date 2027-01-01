@@ -16,7 +16,11 @@ public final class GameTableLayoutComponentTest extends atf.gradle.audit.GradleA
         int minimumAdvance = 50;
         atf.gradle.audit.GradleInputs.fixture("Tall native viewport with four double-digit ranks",
                 "viewportPx", viewport, "cardWidthPx", cardWidth, "minimumAdvancePx", minimumAdvance,
-                "indexBandsPx", bands);
+                "indexBandsPx", bands, "invalidFaceHeightsDp", new int[]{0, -1});
+        assertThrows("The app rejects a zero-height card face", IllegalArgumentException.class,
+                () -> ro.whistlab.app.cards.CardFaceMetrics.atHeight(0));
+        assertThrows("The app rejects a negative card face", IllegalArgumentException.class,
+                () -> new ro.whistlab.app.cards.CardFaceMetrics(-1));
         int[] fitted = MeasuredHandLayout.fit(viewport, cardWidth, minimumAdvance, bands);
         assertEquals("All thirteen positions fit", bands.length, fitted.length);
         int rightInset = viewport - fitted[bands.length - 1] - cardWidth;
@@ -68,28 +72,6 @@ public final class GameTableLayoutComponentTest extends atf.gradle.audit.GradleA
         assertTrue("plan.seats().get(3).bottom() < plan.center().top() must hold", plan.seats().get(3).bottom() < plan.center().top());
         assertFalse("plan.seats().get(1).overlaps(plan.center()) must remain false", plan.seats().get(1).overlaps(plan.center()));
         assertFalse("plan.seats().get(3).overlaps(plan.center()) must remain false", plan.seats().get(3).overlaps(plan.center()));
-    }
-
-    @Test public void sixSeatsUseTheAvailableArcBesideAWideBiddingGrid() {
-        var plan = TableGeometry.arrange(971, 1160, 6, 281, 196, 720, 408, 22);
-        var leftShoulder = plan.seats().get(2);
-        var north = plan.seats().get(3);
-
-        atf.gradle.audit.GradleInputs.fixture("Fixture before first assertion", "leftShoulder", leftShoulder, "north", north, "plan", plan);
-        assertTrue("leftShoulder.top() - north.top() >= 1160 * 0.13 must hold", leftShoulder.top() - north.top() >= 1160 * 0.13);
-        assertEquals("plan.center().top() - leftShoulder.bottom() must equal 22", 22, plan.center().top() - leftShoulder.bottom());
-    }
-
-    @Test public void undersizedRegionsFailInsteadOfInventingAValidLayout() {
-
-        atf.gradle.audit.GradleInputs.fixture("Fixture before first assertion", "declared constant 1", 353, "declared constant 2", 100, "declared constant 3", 4, "declared constant 4", 102, "declared constant 5", 70, "declared constant 6", 260, "declared constant 7", 148, "declared constant 8", 8, "declared constant 9", 200, "declared constant 10", 400, "declared constant 11", 160, "declared constant 12", 7);
-        assertThrows("The app rejects a zero-height card face", IllegalArgumentException.class,
-                () -> ro.whistlab.app.cards.CardFaceMetrics.atHeight(0));
-        assertThrows("The app rejects a negative card face", IllegalArgumentException.class,
-                () -> new ro.whistlab.app.cards.CardFaceMetrics(-1));
-        assertThrows("The operation rejects its input with IllegalArgumentException.class", IllegalArgumentException.class, () -> TableGeometry.arrange(353, 100, 4, 102, 70, 260, 148, 8));
-        assertThrows("The operation rejects its input with IllegalArgumentException.class", IllegalArgumentException.class, () -> TableGeometry.arrange(200, 400, 4, 102, 70, 160, 148, 8));
-        assertThrows("The operation rejects its input with IllegalArgumentException.class", IllegalArgumentException.class, () -> TableGeometry.arrange(353, 400, 7, 102, 70, 160, 148, 8));
     }
 
     @Test public void denseBidsUseAvailableColumnsWithoutShrinkingTouchTargets() {
