@@ -7,7 +7,7 @@ Run `:card-table-core:unitTest` to check isolated portable presentation decision
 ## Verification boundary
 
 - Units cover snapshot normalization, immutable ownership and exact width thresholds for headers and seat labels. JUnit retains their verdicts.
-- The [dense hand matrix](java/ro/cardtable/ui/hand/HandLayoutMetricsTest.java) covers 9–17 cards across seven logical widths and seven pixel densities. It checks eight-card spacing, readable indices and access to both full end cards. [Hand geometry](java/ro/cardtable/ui/hand/HandGeometryTest.java) owns rounding and lift clearance.
+- The [dense hand matrix](java/ro/cardtable/ui/hand/HandLayoutMetricsTest.java) covers 9–17 cards across seven logical widths and seven pixel densities. It checks eight-card spacing, portrait height, viewport fit, readable indices and access to both full end cards. [Hand geometry](java/ro/cardtable/ui/hand/HandGeometryTest.java) owns rounding and lift clearance.
 - [Table region geometry](java/ro/cardtable/ui/table/TableGeometryTest.java) checks 2,376 distinct arrangements, the bounds of each region, overlaps and the human seat anchor. Display retains the composed bidding and phase checks.
 - [Trump text fit](java/ro/cardtable/ui/table/TrumpTileTextFitTest.java) checks the two-line frame, text fitting and measurement validation. Display keeps the rendered card and game adapter checks.
 - [Seat measurements](java/ro/cardtable/ui/seat/PlayerSeatMetricsTest.java) check multiline action placement, fresh measurements, frame reservation and equalized seat slots. Display keeps the localized seat labels and rendered phase changes.

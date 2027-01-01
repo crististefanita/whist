@@ -155,7 +155,7 @@ Unit tests cover all 9–17 card counts at 240, 262, 280, 313, 353, 560 and 760 
 |---|---|
 | Unit JUnit | Geometry, readable rank bands, centering and both scroll endpoints across 441 dense hand combinations. |
 | Display components | Measured Android fallback and composed table layout. Chrome checks visible card identities and real horizontal wheel input in one desktop case. |
-| Android device | The 8/10-card APK–Chrome comparison verifies the hand gesture and fixed table anchors. Native first-view and horizontal hand proofs cover [13 cards at four seats](#thirteen-card-all-seats) and [17 cards at three seats](#seventeen-card-three-seat-android). |
+| Android device | The 8/10-card APK–Chrome comparison verifies the hand gesture and fixed table anchors. Native first-view and horizontal hand proofs cover [13 cards at four seats](#thirteen-card-all-seats), [17 cards at three seats](#seventeen-card-three-seat-android) and [10 cards at five seats](#ten-card-five-seat-android). |
 
 The Web suite passed 114/114 and the Android JVM checks passed 88/88. The app display and core component reports retain the exact remaining cases. [Extent comparison and raw evidence index](../hand-display-coverage.json)
 
@@ -197,3 +197,20 @@ The signed local 0.37.0 APK started a normal three-seat Descending game on the s
 [Local qualification and PNG/XML index](../fan17-three-seat-qualification.json)
 
 Three played-card geometry checks moved to portable JUnit. The normal Gradle flow passed 97/97 on the baseline, then 94/94 Display and 41/41 portable units. Extent shrunk by 73,407 B.
+
+<a id="ten-card-five-seat-android"></a>
+
+## Ten-card hand at five seats
+
+The signed local 0.37.0 APK started a normal five-seat Descending game on the same Android API 28 emulator at 720 × 1280 and 440 dpi.
+
+| Paired PNG and XML | Observation |
+|---|---|
+| Bidding | All five seats are visible. The hand viewport measures 283 px. |
+| First manual play turn | All five seats and the 319 px hand height appear before any hand or table scroll. |
+| Horizontal hand scroll | All ten cards are reachable. The captures follow 2♠ → 9♦ → 2♠, with the last card fully exposed at 173 px. |
+| Return | The original left-edge view is restored. The header, trump, visible table and the seats stay fixed. |
+
+[Local qualification and PNG/XML index](../fan10-five-seat-qualification.json)
+
+Two private-hand dimension checks moved to portable JUnit. The normal Gradle flow passed 94/94 on the baseline, then 93/93 Display and 43/43 portable units. Extent shrunk by 16,057 B.
