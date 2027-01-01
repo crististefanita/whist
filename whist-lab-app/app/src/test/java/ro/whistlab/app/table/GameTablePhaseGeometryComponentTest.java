@@ -94,22 +94,23 @@ public final class GameTablePhaseGeometryComponentTest extends atf.gradle.audit.
                 centerHeight, boardGap, true, TableGeometry.CenterAlignment.BALANCED,
                 Math.round(TableLayoutMetrics.humanHandClearanceDp() * density));
         int offset = boardHeight - visibleBoardHeight;
-        int bidStripWidth = TableLayoutMetrics.inlineBidStripWidthDp(tableWidth);
+        var grid = reservation.compactBidGrid();
+        int choiceWidth = TableLayoutMetrics.inlineBidChoiceWidthDp(tableWidth);
 
         atf.gradle.audit.GradleInputs.fixture("Dense native table at 720 by 1280 and density 440",
                 "players", players, "cards", cards, "viewportPx", playableHeight,
                 "frameHeightPx", naturalSeatHeight, "badgeHeightPx", badgeHeight,
                 "handHeightPx", handHeight, "boardWidthPx", boardWidth, "boardHeightPx", boardHeight,
-                "initialOffsetPx", offset, "bidStripWidthDp", bidStripWidth, "playing", playing);
+                "initialOffsetPx", offset, "choiceWidthDp", choiceWidth, "bid grid", grid, "playing", playing);
         assertEquals("Bidding and play keep every seat region at the same board position", bids.seats(), playing.seats());
         assertTrue("Every full seat frame fits above the complete hand after initial positioning",
                 playing.seats().size() == players && playing.seats().stream()
                         .allMatch(rect -> rect.top() + seat.frameTopPx() >= offset && rect.bottom() <= offset + visibleBoardHeight));
         assertEquals("The private hand keeps the full 319 px face and lift area", 319, handHeight);
-        assertTrue("A large bid range uses a scrollable strip with a separate full-sized submit target",
-                reservation.useBidStrip() && bidStripWidth >= BidGridMetrics.CHOICE_TARGET_DP + 4
-                        && tableWidth - bidStripWidth >= BidGridMetrics.SUBMIT_WIDTH_DP
-                        && (cards + 1) * (BidGridMetrics.CHOICE_TARGET_DP + 4) > bidStripWidth
+        assertTrue("Every scheduled bid fits the fixed grid beside its full-sized confirmation",
+                !reservation.useBidStrip() && grid != null && grid.rows() * grid.columns() >= cards + 1
+                        && grid.columns() * (grid.choiceWidthDp() + BidGridMetrics.COMPACT_GRID_GAP_DP) <= choiceWidth
+                        && tableWidth - choiceWidth >= BidGridMetrics.SUBMIT_WIDTH_DP
                         && reservation.biddingHeightDp() >= BidGridMetrics.SUBMIT_TARGET_DP);
         assertEquals("Every full-size public face fits in the same row", 1, trick.rows());
         assertEquals("The public row has one slot per player", players, trick.slots().size());
@@ -358,8 +359,8 @@ public final class GameTablePhaseGeometryComponentTest extends atf.gradle.audit.
         int boardWidthDp = 280;
         int contentBelowHeaderPx = 1167 - 288;
         var viewport = new TableViewportPolicy(494);
-        var reservation = TableLayoutMetrics.matchCenterReservation(GameMode.DOWN_AND_UP,
-                3, boardWidthDp, 1f, viewport);
+        var reservation = TableLayoutMetrics.compactMatchReservation(GameMode.DOWN_AND_UP,
+                3, boardWidthDp, 1f, viewport).orElseThrow();
         int seatHeightPx = 167;
         int seatWidthPx = 158;
         int boardWidthPx = Math.round(boardWidthDp * density);
@@ -392,16 +393,23 @@ public final class GameTablePhaseGeometryComponentTest extends atf.gradle.audit.
         assertTrue("The public cards follow left, human, right seat order with space between them",
                 trick.slotForSeat(1).leftDp() + trick.cardWidthDp() <= trick.slotForSeat(0).leftDp() &&
                 trick.slotForSeat(0).leftDp() + trick.cardWidthDp() <= trick.slotForSeat(2).leftDp());
-        assertTrue("The scheduled match uses a horizontal choice strip", reservation.useBidStrip());
-        assertEquals("Each bid choice retains its touch target", 48, BidGridMetrics.CHOICE_TARGET_DP);
+        var grid = reservation.compactBidGrid();
+        assertTrue("All eighteen bid choices fit in a fixed grid",
+                !reservation.useBidStrip() && grid.rows() * grid.columns() >= 18
+                        && grid.columns() * (grid.choiceWidthDp() + BidGridMetrics.COMPACT_GRID_GAP_DP)
+                                <= TableLayoutMetrics.inlineBidChoiceWidthDp(boardWidthDp));
+        assertTrue("The separate confirmation retains its original touch bounds",
+                reservation.biddingHeightDp() >= BidGridMetrics.SUBMIT_TARGET_DP
+                        && TableLayoutMetrics.INLINE_BID_GAP_DP + BidGridMetrics.SUBMIT_WIDTH_DP
+                                + TableLayoutMetrics.inlineBidChoiceWidthDp(boardWidthDp) == boardWidthDp);
     }
 
-    @Test public void threePlayerScheduleAcceptsSeventeenCardsAndRejectsEighteen() {
+    @Test public void portableThreePlayerLayoutAcceptsSeventeenCardsAndRejectsEighteen() {
         var viewport = new TableViewportPolicy(569);
         var largest = TableLayoutMetrics.centerReservation(3, 17, 353, 1f, viewport);
         atf.gradle.audit.GradleInputs.fixture("Three-player legal maximum hand", "cards", 17,
                 "bid strip", BidGridMetrics.actionLayout(18, 353, 1f, true), "reservation", largest);
-        assertTrue("A compact table scrolls the choices for the maximum deal", largest.useBidStrip());
+        assertTrue("The portable browser table keeps its existing maximum-deal strip", largest.useBidStrip());
         assertEquals("The maximum legal three-player hand reserves the measured strip",
                 BidGridMetrics.CHOICE_ROW_DP + BidGridMetrics.SUBMIT_TARGET_DP, largest.biddingHeightDp());
         assertFalse("A tall viewport keeps the grid", TableLayoutMetrics

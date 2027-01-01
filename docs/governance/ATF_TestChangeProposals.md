@@ -5642,3 +5642,35 @@ testChanges:
       - config/atf-component-dependencies.json
       - config/atf-component-reader-seals.json
 ```
+
+## Grila fixă de licitație pe Android
+
+```yaml
+testChanges:
+  - id: UI-02-COMPACT-BID-GRID-EN
+    status: ACTIVE
+    base: 8190cbcd5fc246dea6d08b5c6b0b60e9121858c5
+    expires: 2027-01-31
+    reason: Verificăm toate opțiunile din grila compactă fixă și păstrăm derularea orizontală în zona cărților.
+    proof: 'gradlew.bat --offline --no-daemon :app:testDebugUnitTest -Pwhist.displayComponents=true --tests ro.whistlab.app.table.GameTablePhaseGeometryComponentTest'
+    paths:
+      - atf-test-android/src/test/java/atf/android/e2e/gameplay/presentation/FixedBidGridObservation.java
+      - atf-test-android/src/test/java/atf/android/e2e/gameplay/presentation/SixPlayerBiddingCheck.java
+      - atf-test-android/src/test/java/atf/android/e2e/gameplay/presentation/ThirteenCardBiddingCheck.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/table/GameTablePhaseGeometryComponentTest.java
+  - id: UI-02-COMPACT-BID-GRID-RO
+    status: ACTIVE
+    base: 3f3605e1fff879b3ed89533027d3041c0a37d113
+    expires: 2027-01-31
+    reason: Verificăm toate opțiunile din grila compactă fixă și păstrăm derularea orizontală în zona cărților.
+    proof: 'gradlew.bat --offline --no-daemon :app:testDebugUnitTest -Pwhist.displayComponents=true --tests ro.whistlab.app.table.GameTablePhaseGeometryComponentTest'
+    paths:
+      - atf-test-android/src/test/java/atf/android/e2e/gameplay/presentation/FixedBidGridObservation.java
+      - atf-test-android/src/test/java/atf/android/e2e/gameplay/presentation/SixPlayerBiddingCheck.java
+      - atf-test-android/src/test/java/atf/android/e2e/gameplay/presentation/ThirteenCardBiddingCheck.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/table/GameTablePhaseGeometryComponentTest.java
+```

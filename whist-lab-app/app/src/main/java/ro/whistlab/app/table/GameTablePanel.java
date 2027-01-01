@@ -24,7 +24,6 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
 import android.widget.Button;
 import android.widget.TextView;
@@ -246,17 +245,30 @@ public final class GameTablePanel extends LinearLayout {
         for (GameSession.PlayerSnapshot player : state.players()) {
             board.addView(buildSeat(player, stableBadgeHeightPx, compactDense));
         }
-        View center = bidding ? buildBiddingCenter(tableWidthDp, reservation.useBidStrip(), compactDense)
+        View center = bidding ? buildBiddingCenter(tableWidthDp, reservation.compactBidGrid())
                 : buildCurrentTrick(trickLayout);
         board.addView(center);
         return board;
     }
 
-    private View buildBiddingCenter(int tableWidthDp, boolean useStrip, boolean inlineSubmit) {
+    private View buildBiddingCenter(int tableWidthDp, BidGridMetrics.CompactGrid compactGrid) {
+        boolean inlineSubmit = compactGrid != null;
         LinearLayout center = new LinearLayout(context);
         center.setOrientation(inlineSubmit ? HORIZONTAL : VERTICAL);
         center.setGravity(Gravity.CENTER);
-        int columns = useStrip ? bidOptions.size() : BidGridMetrics.columnCount(bidOptions.size(), tableWidthDp);
+        LinearLayout choices = new LinearLayout(context);
+        choices.setOrientation(VERTICAL);
+        int columns = inlineSubmit ? compactGrid.columns() : BidGridMetrics.columnCount(bidOptions.size(), tableWidthDp);
+        int margin = dp(inlineSubmit ? BidGridMetrics.COMPACT_GRID_GAP_DP / 2 : 2);
+        int choiceWidth = dp(BidGridMetrics.CHOICE_TARGET_DP);
+        int choiceHeight = choiceWidth;
+        if (inlineSubmit) {
+            int laneWidth = dp(tableWidthDp) - dp(BidGridMetrics.SUBMIT_WIDTH_DP)
+                    - dp(TableLayoutMetrics.INLINE_BID_GAP_DP);
+            choiceWidth = Math.min(dp(compactGrid.choiceWidthDp()), laneWidth / columns - 2 * margin);
+            choiceHeight = dp(compactGrid.choiceHeightDp());
+        }
+        int rowHeight = dp(inlineSubmit ? compactGrid.rowHeightDp() : BidGridMetrics.CHOICE_ROW_DP);
 
         center.setContentDescription(copy.bidSelector());
 
@@ -271,46 +283,33 @@ public final class GameTablePanel extends LinearLayout {
                 choice.setAllCaps(false);
                 choice.setText(Integer.toString(bid));
                 choice.setTextSize(13);
+                if (inlineSubmit) choice.setIncludeFontPadding(false);
                 choice.setPadding(0, 0, 0, 0);
                 choice.setMinimumWidth(0);
-                choice.setMinHeight(dp(BidGridMetrics.CHOICE_TARGET_DP));
+                choice.setMinHeight(choiceHeight);
                 choice.setStateListAnimator(null);
                 choice.setTag("bid-choice:" + bid);
                 choice.setSelected(bid == selectedBid);
                 choice.setEnabled(turn.manual());
                 choice.setAlpha(turn.manual() ? 1f : 0.5f);
                 choice.setFocusable(true);
-                styleBidChoice(choice, bid == selectedBid);
                 choice.setOnClickListener(ignored -> selectBid(bid));
                 bidChoiceButtons.add(choice);
 
-                int target = dp(BidGridMetrics.CHOICE_TARGET_DP);
-                LayoutParams params = new LayoutParams(target, target);
-                params.setMargins(dp(2), dp(1), dp(2), dp(1));
+                LayoutParams params = new LayoutParams(choiceWidth, choiceHeight);
+                int verticalMargin = inlineSubmit ? 0 : dp(1);
+                params.setMargins(margin, verticalMargin, margin, verticalMargin);
                 row.addView(choice, params);
+                styleBidChoice(choice, bid == selectedBid);
             }
-            int rowHeight = dp(BidGridMetrics.CHOICE_ROW_DP);
-            LayoutParams rowParams = inlineSubmit ? new LayoutParams(0, rowHeight, 1f)
-                    : new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, rowHeight);
-            center.addView(useStrip ? scrollableBidRow(row) : row, rowParams);
+            choices.addView(row, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, rowHeight));
         }
+        center.addView(choices, inlineSubmit ? new LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+                : new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         LayoutParams submit = new LayoutParams(dp(BidGridMetrics.SUBMIT_WIDTH_DP), dp(BidGridMetrics.SUBMIT_TARGET_DP));
         if (inlineSubmit) submit.leftMargin = dp(TableLayoutMetrics.INLINE_BID_GAP_DP);
         center.addView(buildBidSubmission(), submit);
         return center;
-    }
-
-    private HorizontalScrollView scrollableBidRow(LinearLayout row) {
-        HorizontalScrollView strip = new HorizontalScrollView(context);
-        strip.setFillViewport(true);
-        strip.addView(row, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
-                ViewGroup.LayoutParams.MATCH_PARENT));
-        int initialIndex = bidOptions.indexOf(selectedBid);
-        if (initialIndex >= 0) {
-            View initial = row.getChildAt(initialIndex);
-            strip.post(() -> strip.scrollTo(initial.getLeft() - (strip.getWidth() - initial.getWidth()) / 2, 0));
-        }
-        return strip;
     }
 
     private View buildBidSubmission() {
@@ -365,8 +364,20 @@ public final class GameTablePanel extends LinearLayout {
         shape.setCornerRadius(dp(9));
         shape.setStroke(dp(selected ? 2 : 1), selected ? Color.rgb(105, 83, 45)
                 : Color.rgb(190, 207, 191));
-        int inset = dp(BidGridMetrics.CHOICE_FACE_INSET_DP);
-        choice.setBackground(new InsetDrawable(shape, inset, inset, inset, inset));
+        var params = choice.getLayoutParams();
+        int fullTarget = dp(BidGridMetrics.CHOICE_TARGET_DP);
+        int insetX = dp(BidGridMetrics.CHOICE_FACE_INSET_DP);
+        int insetY = insetX;
+        boolean compactFace = params.width < fullTarget || params.height < fullTarget;
+        if (compactFace) {
+            var paint = choice.getPaint();
+            int labelWidth = (int) Math.ceil(paint.measureText(choice.getText().toString()));
+            int labelHeight = paint.getFontMetricsInt().descent - paint.getFontMetricsInt().ascent;
+            insetX = Math.max(0, Math.min(dp(2), (params.width - labelWidth) / 2));
+            insetY = Math.max(0, Math.min(dp(2), (params.height - labelHeight) / 2));
+        }
+        choice.setBackground(new InsetDrawable(shape, insetX, insetY, insetX, insetY));
+        if (compactFace) choice.setPadding(0, 0, 0, 0);
         choice.setElevation(dp(selected ? 1 : 0));
         int bid = Integer.parseInt(String.valueOf(choice.getTag()).substring("bid-choice:".length()));
         choice.setContentDescription(copy.bidChoiceDescription(bid, selected));

@@ -16,15 +16,22 @@ public final class TableLayoutMetrics {
     public record HorizontalFrame(int pageGutterDp, int panelGutterDp, int boardWidthDp) { }
 
     public record CenterReservation(int biddingHeightDp, int reservedHeightDp, boolean useBidStrip,
-                             TrickCardMetrics.Layout trickLayout) {
+            TrickCardMetrics.Layout trickLayout, BidGridMetrics.CompactGrid compactBidGrid) {
+        CenterReservation(int biddingHeightDp, int reservedHeightDp, boolean useBidStrip,
+                TrickCardMetrics.Layout trickLayout) {
+            this(biddingHeightDp, reservedHeightDp, useBidStrip, trickLayout, null);
+        }
         int playingHeightDp() { return trickLayout.centerHeightDp(); }
 
         public ro.cardtable.ui.table.PlayedCardMetrics.Layout playedCards() { return trickLayout.shared(); }
 
         public ro.cardtable.ui.table.TableGeometry.CenterSpec center(int tableWidthDp, float fontScale,
                 boolean bidding, int bidOptions) {
-            int width = bidding ? BidGridMetrics.actionLayout(bidOptions, tableWidthDp, fontScale, useBidStrip)
-                    .centerWidthDp() : trickLayout.safeCenterWidthDp();
+            int width = trickLayout.safeCenterWidthDp();
+            if (bidding) {
+                width = compactBidGrid != null ? tableWidthDp
+                        : BidGridMetrics.actionLayout(bidOptions, tableWidthDp, fontScale, useBidStrip).centerWidthDp();
+            }
             var alignment = bidding ? ro.cardtable.ui.table.TableGeometry.CenterAlignment.TOWARD_HUMAN
                     : ro.cardtable.ui.table.TableGeometry.CenterAlignment.BALANCED;
             return new ro.cardtable.ui.table.TableGeometry.CenterSpec(width, reservedHeightDp, !bidding, alignment);
@@ -56,10 +63,11 @@ public final class TableLayoutMetrics {
         return new CenterReservation(biddingHeight, Math.max(biddingHeight, trick.centerHeightDp()), useBidStrip, trick);
     }
 
-    /** Keeps one compact band throughout a dense match while retaining full-size bid targets. */
+    /** Keeps the Android board band stable across a compact match and all of its bid grids. */
     static Optional<CenterReservation> compactMatchReservation(GameMode mode, int players, int tableWidthDp,
             float fontScale, ro.cardtable.ui.table.TableViewportPolicy viewport) {
-        if (!viewport.isCompact() || inlineBidStripWidthDp(tableWidthDp) < BidGridMetrics.CHOICE_TARGET_DP + 4) {
+        int choiceWidth = inlineBidChoiceWidthDp(tableWidthDp);
+        if (!viewport.isCompact() || choiceWidth < BidGridMetrics.CHOICE_TARGET_DP) {
             return Optional.empty();
         }
         int largest = largestHand(mode, players);
@@ -68,11 +76,13 @@ public final class TableLayoutMetrics {
         }
         var row = players == 6 ? TrickCardMetrics.compactSixSeatRowIfFits(tableWidthDp, fontScale, viewport)
                 : TrickCardMetrics.compactRowIfFits(players, tableWidthDp, fontScale, viewport);
-        return row.map(trick -> new CenterReservation(BidGridMetrics.CHOICE_ROW_DP,
-                        Math.max(BidGridMetrics.CHOICE_ROW_DP, trick.centerHeightDp()), true, trick));
+        var grid = BidGridMetrics.compactGrid(largest + 1, choiceWidth, fontScale);
+        int biddingHeight = Math.max(grid.heightDp(), BidGridMetrics.SUBMIT_TARGET_DP);
+        return row.map(trick -> new CenterReservation(biddingHeight,
+                Math.max(biddingHeight, trick.centerHeightDp()), false, trick, grid));
     }
 
-    static int inlineBidStripWidthDp(int tableWidthDp) {
+    static int inlineBidChoiceWidthDp(int tableWidthDp) {
         return tableWidthDp - BidGridMetrics.SUBMIT_WIDTH_DP - INLINE_BID_GAP_DP;
     }
 
