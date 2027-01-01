@@ -5612,3 +5612,33 @@ testChanges:
       - config/atf-component-dependencies.json
       - config/atf-component-reader-seals.json
 ```
+
+## Report publication refusals
+
+```yaml
+testChanges:
+  - id: REPORT-PUBLICATION-REFUSAL-UNIT-EN
+    status: ACTIVE
+    base: 5c9abbcd428ab3e3c9c660063acafd7bf5866070
+    expires: 2027-01-31
+    reason: Check controlled publication failures at unit level and retain staged rejection and promotion in Extent.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfUnitSuite,AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/acceptance/ComponentPublicationComponentTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/acceptance/ComponentPublicationRefusalUnitTest.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+  - id: REPORT-PUBLICATION-REFUSAL-UNIT-RO
+    status: ACTIVE
+    base: ecf7beff73aef1385023c10a67ce7b7cb6cbfd20
+    expires: 2027-01-31
+    reason: Check controlled publication failures at unit level and retain staged rejection and promotion in Extent.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfUnitSuite,AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/acceptance/ComponentPublicationComponentTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/acceptance/ComponentPublicationRefusalUnitTest.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+```
