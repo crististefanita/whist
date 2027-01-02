@@ -54,6 +54,8 @@ Extend the [retained history samples](../game/ATF_ScoreHistory.md#verification-o
 - Use the earlier compact grid as the size reference. Check every legal choice and the confirmation control by touch.
 - Scroll the hand horizontally in both directions. Verify that bid controls, seats and the table stay fixed.
 
+- Local compact Android QA passed for 6 seats / 8 cards. The index tracks the remaining acceptance. [Fixed grid evidence](../../artifacts/qualification/web-compact-android/README.md#native-fixed-compact-bid-grid)
+
 [Native bid layout](../../whist-lab-app/app/src/main/java/ro/whistlab/app/table/GameTablePanel.java) · [Web bid viewport](../../atf-ui-browser/src/main/web/bid-viewport.mjs) · [Touch and hand evidence](../../artifacts/qualification/web-compact-android/README.md#signed-0380-oh-hell-bidding-fixed)
 
 <a id="web-adapter-qualification"></a>

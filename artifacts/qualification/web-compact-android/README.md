@@ -146,6 +146,22 @@ Both clients used the same Android API 28 boot at 720 × 1280, 360 dpi and defau
 - **Hand viewport.** After collection, the APK hand was scrolled past the playable spades. Chrome kept them in view.
 - **Evidence.** The [pair receipt](evidence/signed-0380-three-seat.json) identifies 148 originals by SHA-256, including 12 synchronized PNG/XML pairs. It records both clients’ source and restoration of the Android profile.
 
+<a id="native-fixed-compact-bid-grid"></a>
+
+## Fixed bidding grid on compact Android
+
+The local debug APK ran on Android API 28 with a 720 × 1280 logical viewport, 360 dpi and default text size.
+
+| Seats | Cards | Fixed grid | Confirmed bid |
+|---:|---:|---|---:|
+| 6 | 8 | 5 + 4 | 8 |
+
+- All legal choices were visible at first view, with Place bid centered below the fixed grid.
+- The hand stayed still when all cards already fit.
+- Device evidence remains open for 5 seats / 10 cards and 3 seats / 17 cards after an Android framework restart interrupted the probe.
+- The [QA receipt](evidence/fixed-bid-grid-qa.json) binds 7 synchronized PNG/XML pairs to the debug build and records restoration of the Android profile.
+- [Gradle and Extent receipt](evidence/fixed-bid-grid-display.json) records 13 passing Display tests.
+
 <a id="oh-hell-private-hand"></a>
 
 ## Private hand scrolling in Oh Hell

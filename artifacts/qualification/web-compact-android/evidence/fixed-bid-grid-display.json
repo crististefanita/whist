@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "kind": "ANDROID_FIXED_BID_GRID_DISPLAY",
+  "status": "PASS",
+  "sourceCommit": "f86750673fa166ff6cc3e5ec62378eb288d22b3d",
+  "gradleCommand": "gradlew.bat --offline --no-daemon --max-workers=2 :app:assembleDebug :app:testDebugDisplayComponents --tests ro.whistlab.app.table.GameTablePhaseGeometryComponentTest",
+  "cases": {
+    "passed": 13,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "gradle": {
+    "path": "gradle-final-f867506.log",
+    "bytes": 17904,
+    "sha256": "08bb382fba26a878c49ac0840a94d800c5edea529b17f0cd4ce2241257215085"
+  },
+  "junit": {
+    "path": "display-f867506-junit.xml",
+    "bytes": 2528,
+    "sha256": "f12096e9351cb94e2e6c48064b79c0a5b404c14448b2c18139077bec3ac06202"
+  },
+  "extent": {
+    "path": "display-f867506-extent.html",
+    "bytes": 2809706,
+    "sha256": "b6fef9c68a16e6b760362ce8a26aa3a88648979b894f81c018c169f210c42efe"
+  },
+  "debugApk": {
+    "path": "debug-apk-f867506.apk",
+    "bytes": 2339292,
+    "sha256": "deec83a17a5ef834c8aaa1ea1f023952bee0f63253618cc915fc09dee8bd9edd"
+  },
+  "certificateSha256": "b80c45a9b52ef0c83dcb929ba4aeb8775c836e5e6d587324d7ec725c079fb4c3",
+  "rawEvidence": "C:/work/2/whist/w16d-bid-proof",
+  "androidWitnessCompile": {
+    "path": "maven-witness-f8eea3f.log",
+    "bytes": 5519,
+    "sha256": "8214aadcd8900b55ab1b247f7c594d6f81157f6675b6c6f88d01e2c5067d979b",
+    "status": "PASS",
+    "sourceCommit": "f8eea3f96b1a68894c25eec8267fce6d27f5ad10",
+    "changedPathsSincePackage": [
+      "atf-test-android/src/test/java/atf/android/e2e/gameplay/presentation/SixPlayerBiddingCheck.java"
+    ],
+    "compiledTestSources": 210,
+    "command": "mvn.cmd -o -B -ntp -Dmaven.repo.local=C:/work/2/whist/w16d-bid-proof/maven-repository -Dmaven.repo.local.tail=C:/work/3/whist-jars/maven-repository -pl atf-test-android -am test-compile"
+  }
+}

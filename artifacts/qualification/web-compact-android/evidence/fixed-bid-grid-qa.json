@@ -1,0 +1,468 @@
+{
+  "schemaVersion": 1,
+  "id": "UI-02-fixed-bid-grid-android-compact",
+  "status": "PARTIAL",
+  "scope": "LOCAL_DEBUG_ONLY",
+  "originals": "w16d-bid-qa-below",
+  "candidate": {
+    "packageName": "ro.whistlab.app",
+    "sourceCommit": "f86750673fa166ff6cc3e5ec62378eb288d22b3d",
+    "apkSha256": "deec83a17a5ef834c8aaa1ea1f023952bee0f63253618cc915fc09dee8bd9edd",
+    "certificateSha256": "b80c45a9b52ef0c83dcb929ba4aeb8775c836e5e6d587324d7ec725c079fb4c3"
+  },
+  "device": {
+    "serial": "127.0.0.1:5555",
+    "serverSocket": "tcp:192.168.56.1:5038",
+    "api": 28,
+    "profile": "720x1280@360",
+    "fontScale": 1,
+    "restoredUser": 10,
+    "leases": [
+      {
+        "leaseId": "422c414d55834fb1b99775ccd8c02c57",
+        "bootId": "d00304f2-6bfe-4d88-a8e9-06a8b5192ae2",
+        "systemServerPid": "25486",
+        "testUser": 28,
+        "restoredUser": 10,
+        "runnerStatus": "OPEN",
+        "execution": "run-01/execution.json",
+        "restoration": "run-01/restored-device.json",
+        "cleanup": "run-01/device/data-isolation-cleanup.json",
+        "startedUtc": "2027-01-02T07:23:39.7599028Z",
+        "restoredUtc": "2027-01-02T07:30:07.0040786Z",
+        "leaseRelease": "run-01/device-lease-released.json",
+        "admittedHands": [
+          8
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "status": "PASS",
+      "players": 6,
+      "handSize": 8,
+      "locale": "EN",
+      "options": 9,
+      "rows": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          5,
+          6,
+          7,
+          8
+        ]
+      ],
+      "hitBoxesDp": [
+        {
+          "value": 0,
+          "width": 30.22222222222222,
+          "height": 26.22222222222222
+        },
+        {
+          "value": 1,
+          "width": 30.22222222222222,
+          "height": 26.22222222222222
+        },
+        {
+          "value": 2,
+          "width": 30.22222222222222,
+          "height": 26.22222222222222
+        },
+        {
+          "value": 3,
+          "width": 30.22222222222222,
+          "height": 26.22222222222222
+        },
+        {
+          "value": 4,
+          "width": 30.22222222222222,
+          "height": 26.22222222222222
+        },
+        {
+          "value": 5,
+          "width": 30.22222222222222,
+          "height": 26.22222222222222
+        },
+        {
+          "value": 6,
+          "width": 30.22222222222222,
+          "height": 26.22222222222222
+        },
+        {
+          "value": 7,
+          "width": 30.22222222222222,
+          "height": 26.22222222222222
+        },
+        {
+          "value": 8,
+          "width": 30.22222222222222,
+          "height": 26.22222222222222
+        }
+      ],
+      "confirmBoxDp": {
+        "width": 119.11111111111111,
+        "height": 48
+      },
+      "confirmationPlacement": {
+        "gridBounds": [
+          182,
+          464,
+          538,
+          586
+        ],
+        "gapPixels": 2,
+        "centerOffsetPixels": 0
+      },
+      "handScrollable": false,
+      "selectedAndConfirmed": 8,
+      "gestures": [
+        {
+          "action": "tap",
+          "label": "New game",
+          "bounds": [
+            50,
+            432,
+            670,
+            540
+          ]
+        },
+        {
+          "action": "tap",
+          "label": "player count",
+          "bounds": [
+            332,
+            324,
+            670,
+            432
+          ]
+        },
+        {
+          "action": "tap",
+          "label": "6",
+          "bounds": [
+            359,
+            648,
+            593,
+            756
+          ]
+        },
+        {
+          "action": "tap",
+          "label": "game type",
+          "bounds": [
+            50,
+            441,
+            670,
+            549
+          ]
+        },
+        {
+          "action": "tap",
+          "label": "Descending",
+          "bounds": [
+            77,
+            549,
+            593,
+            657
+          ]
+        },
+        {
+          "action": "tap",
+          "label": "Start game",
+          "bounds": [
+            50,
+            801,
+            670,
+            909
+          ]
+        },
+        {
+          "action": "swipe",
+          "label": "Swipe across the fixed bid grid",
+          "direction": "end",
+          "coordinates": [
+            501,
+            525,
+            219,
+            525
+          ]
+        },
+        {
+          "action": "swipe",
+          "label": "Swipe a hand that already fits",
+          "direction": "end",
+          "coordinates": [
+            638,
+            1037,
+            82,
+            1037
+          ]
+        },
+        {
+          "action": "tap",
+          "label": "Select bid 0",
+          "bounds": [
+            182,
+            464,
+            250,
+            523
+          ]
+        },
+        {
+          "action": "tap",
+          "label": "Select bid 5",
+          "bounds": [
+            218,
+            527,
+            286,
+            586
+          ]
+        },
+        {
+          "action": "tap",
+          "label": "Select bid 8",
+          "bounds": [
+            434,
+            527,
+            502,
+            586
+          ]
+        },
+        {
+          "action": "tap",
+          "label": "Place bid 8",
+          "bounds": [
+            226,
+            588,
+            494,
+            696
+          ]
+        }
+      ],
+      "frames": [
+        {
+          "name": "bidding-initial",
+          "png": "run-01/cases/8-cards/bidding-initial.png",
+          "xml": "run-01/cases/8-cards/bidding-initial.xml"
+        },
+        {
+          "name": "after-bid-grid-swipe",
+          "png": "run-01/cases/8-cards/after-bid-grid-swipe.png",
+          "xml": "run-01/cases/8-cards/after-bid-grid-swipe.xml"
+        },
+        {
+          "name": "hand-already-fits",
+          "png": "run-01/cases/8-cards/hand-already-fits.png",
+          "xml": "run-01/cases/8-cards/hand-already-fits.xml"
+        },
+        {
+          "name": "selected-0",
+          "png": "run-01/cases/8-cards/selected-0.png",
+          "xml": "run-01/cases/8-cards/selected-0.xml"
+        },
+        {
+          "name": "selected-5",
+          "png": "run-01/cases/8-cards/selected-5.png",
+          "xml": "run-01/cases/8-cards/selected-5.xml"
+        },
+        {
+          "name": "selected-8",
+          "png": "run-01/cases/8-cards/selected-8.png",
+          "xml": "run-01/cases/8-cards/selected-8.xml"
+        },
+        {
+          "name": "accepted-bid",
+          "png": "run-01/cases/8-cards/accepted-bid.png",
+          "xml": "run-01/cases/8-cards/accepted-bid.xml"
+        }
+      ],
+      "result": "run-01/cases/8-cards/result.json",
+      "testUser": 28,
+      "leaseId": "422c414d55834fb1b99775ccd8c02c57"
+    }
+  ],
+  "unverified": [
+    {
+      "players": 5,
+      "handSize": 10
+    },
+    {
+      "players": 3,
+      "handSize": 17
+    }
+  ],
+  "files": [
+    {
+      "path": "run-01/BidGridPlacement.mjs",
+      "bytes": 1076,
+      "sha256": "bff73274bc0585ce1a47d404836f04041d4f746407fdcdfc299e903f6290091e"
+    },
+    {
+      "path": "run-01/candidate-inputs.json",
+      "bytes": 417,
+      "sha256": "4a781f9c1a81c187778260115ad3f56201540dec664aeab1030c547c58a16350"
+    },
+    {
+      "path": "run-01/cases/8-cards/accepted-bid.png",
+      "bytes": 260337,
+      "sha256": "28b7cb5e281aac89b013c1dcaacd0df89e3bde008f1ed9a8fc1e99563bfafeb3"
+    },
+    {
+      "path": "run-01/cases/8-cards/accepted-bid.xml",
+      "bytes": 12189,
+      "sha256": "f111ebf0394282e36969aa13cfac406e884451f4d6346e89dcab2a1f6e1a8216"
+    },
+    {
+      "path": "run-01/cases/8-cards/after-bid-grid-swipe.png",
+      "bytes": 294205,
+      "sha256": "47572c8f27260ba5666ba51cccb65fd98b42d7b82d943a6e9426fb33e9a8c915"
+    },
+    {
+      "path": "run-01/cases/8-cards/after-bid-grid-swipe.xml",
+      "bytes": 15314,
+      "sha256": "24620a3c782db1be4bc8d89a340cf91735579cb018874792fa4f519729d30bf4"
+    },
+    {
+      "path": "run-01/cases/8-cards/bidding-initial.png",
+      "bytes": 294108,
+      "sha256": "4b14664099364cf413a066d0b11d3e16790566a2e6281b9969a91b8e5e0ffe33"
+    },
+    {
+      "path": "run-01/cases/8-cards/bidding-initial.xml",
+      "bytes": 15314,
+      "sha256": "24620a3c782db1be4bc8d89a340cf91735579cb018874792fa4f519729d30bf4"
+    },
+    {
+      "path": "run-01/cases/8-cards/hand-already-fits.png",
+      "bytes": 294205,
+      "sha256": "47572c8f27260ba5666ba51cccb65fd98b42d7b82d943a6e9426fb33e9a8c915"
+    },
+    {
+      "path": "run-01/cases/8-cards/hand-already-fits.xml",
+      "bytes": 15314,
+      "sha256": "24620a3c782db1be4bc8d89a340cf91735579cb018874792fa4f519729d30bf4"
+    },
+    {
+      "path": "run-01/cases/8-cards/result.json",
+      "bytes": 33937,
+      "sha256": "23dcdf70a39d1e025aec9562df03271f26cb94d2b5f4bcc060698f9297877252"
+    },
+    {
+      "path": "run-01/cases/8-cards/selected-0.png",
+      "bytes": 294220,
+      "sha256": "9cb2812d53062e541b3296e56b828d6ffc283dd4ca01f2a3719419059fe52ab9"
+    },
+    {
+      "path": "run-01/cases/8-cards/selected-0.xml",
+      "bytes": 15314,
+      "sha256": "bb734473a6e0bbacea17d62faf1d59ef6c6c64191f8223240e0841cd068f3fd9"
+    },
+    {
+      "path": "run-01/cases/8-cards/selected-5.png",
+      "bytes": 294110,
+      "sha256": "2c97c2a66267646e4dda2a55c73049dd7d2e76bdcf2cac0a23e4856da0fa01af"
+    },
+    {
+      "path": "run-01/cases/8-cards/selected-5.xml",
+      "bytes": 15314,
+      "sha256": "0af7047694d4d0419c7283ff74c321b3270057016147514a2a0cfc5d3310c39c"
+    },
+    {
+      "path": "run-01/cases/8-cards/selected-8.png",
+      "bytes": 292788,
+      "sha256": "65657d59532fbcd41052cb0f2982450eb2126cb09f34230e094a86542c5b9740"
+    },
+    {
+      "path": "run-01/cases/8-cards/selected-8.xml",
+      "bytes": 15314,
+      "sha256": "99f045e84bc35bbda30206b93ebc5ed14291499454bbf043ce963d327ebba39e"
+    },
+    {
+      "path": "run-01/device-lease-released.json",
+      "bytes": 126,
+      "sha256": "3195dacc3f050dd8700d9e0ae618f27ced1a56df0a7131828f65e7f4981d561a"
+    },
+    {
+      "path": "run-01/device-parameters.json",
+      "bytes": 721,
+      "sha256": "e42631fc4500fcea45d8198933d9c616993814b551eaaa3ebcbe4f122226bcfe"
+    },
+    {
+      "path": "run-01/device-ready.json",
+      "bytes": 429,
+      "sha256": "e5861c565cae90fdd259868e04d7b14a47de0d0d8ccc19a37f525b74e9a8488c"
+    },
+    {
+      "path": "run-01/device/data-isolation-cleanup.json",
+      "bytes": 549,
+      "sha256": "3422d4b6ac2edca32d6a252ac148bdcf18fb5b223f307ee1fe6560fa36c1de27"
+    },
+    {
+      "path": "run-01/device/data-isolation-ready.json",
+      "bytes": 1745,
+      "sha256": "16c7f18ba2e11a788715ae31cc24f028b0111d4dfa3f8d7a672f888a2cf3c1e2"
+    },
+    {
+      "path": "run-01/device/ownership.json",
+      "bytes": 514,
+      "sha256": "fe9349c78d1ed86852d4322ecf1d4a9e52af786616cb7056b80decaa518002e1"
+    },
+    {
+      "path": "run-01/early-signed-identity.json",
+      "bytes": 399,
+      "sha256": "602917d56fc54fd1f74e98c0f1045672ef51487882dbadff6f62eb17e3f11fe5"
+    },
+    {
+      "path": "run-01/execution.json",
+      "bytes": 97,
+      "sha256": "08066dec9e7b633ab9a982332445830195c8f1a33cd4d488113f33c6327c135c"
+    },
+    {
+      "path": "run-01/fixed-bidding-verdict.json",
+      "bytes": 41894,
+      "sha256": "c7018fc5db3b1168d0efcdbb0056cafd63f7e58900dd439f0c6a6aa6567159a5"
+    },
+    {
+      "path": "run-01/initial-device.json",
+      "bytes": 623,
+      "sha256": "b386857693e8f9e12e1fce9695da2876b9f4a359acdd2277f560e117e94c6cd5"
+    },
+    {
+      "path": "run-01/MenuDevice.mjs",
+      "bytes": 5607,
+      "sha256": "afbb3eec3564ce97b6d19af070ccc409c584131fdcb8caa161a9d22a5ea4fe64"
+    },
+    {
+      "path": "run-01/Observe-FixedBidGrid.mjs",
+      "bytes": 13643,
+      "sha256": "c3302021ade6971a2fcf5ef1c4a72ae19d1d5147106e64ed095cf0c255c11e8d"
+    },
+    {
+      "path": "run-01/probe.log",
+      "bytes": 719,
+      "sha256": "23241757388db5b46ffe44e244d18a6a52821b13b5858f31a5aefe2a938b49e1"
+    },
+    {
+      "path": "run-01/restored-device.json",
+      "bytes": 773,
+      "sha256": "b1c835580fcbec6717ceb7ffbd71a8f47eead5b1a51b237ba4892ffaabf925c5"
+    },
+    {
+      "path": "run-01/verified-badging.txt",
+      "bytes": 897,
+      "sha256": "ae11d7a229dcdf8cf36f6d9ff9d716e0962e41a46b0f2130ec90322721d714dc"
+    },
+    {
+      "path": "run-01/verified-signing.txt",
+      "bytes": 972,
+      "sha256": "03131ea329b33f2cb4202a31b8546d18bd8383a904f25daff72cea5040b55291"
+    }
+  ]
+}
