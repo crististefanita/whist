@@ -108,7 +108,7 @@ APK-ul candidat și Chrome au folosit aceeași stare de joc Coborâre și urcare
 - [Recipisa pereche](evidence/signed-0361-compact-home.json) identifică APK-urile, Chrome, sursa Web și JAR-ul din cache. SHA-256 leagă fiecare pereche PNG și XML originală din dosarul de probe `web16-0361-menu`.
 - PNG-urile fizice au 1080 × 1920. Măsurătorile folosesc profilul logic Android 720 × 1280 și viewportul CSS separat al Chrome.
 
-[APK-ul semnat 0.37.0 și Chrome](../../0.37.0/reports/diagnostics/web16-compact-home.json) au trecut proba aceluiași meniu compact în EN și RO. Verificările de joc compact și de contrast rămân în registrul WEB-16. [Testele unitare pentru alegerea aspectului](../../../whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/menu/HomeMenuLayoutTest.java)
+[APK-ul semnat 0.37.0 și Chrome](https://github.com/crististefanita/whist/blob/a7841dfab8db8acc90aef846809abe2a51c52516/artifacts/0.37.0/reports/diagnostics/web16-compact-home.json) au trecut proba aceluiași meniu compact în EN și RO. Verificările de joc compact și de contrast rămân în registrul WEB-16. [Testele unitare pentru alegerea aspectului](../../../whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/menu/HomeMenuLayoutTest.java)
 
 <a id="compact-three-seat-0370"></a>
 

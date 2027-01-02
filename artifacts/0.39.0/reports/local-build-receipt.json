@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "versionName": "0.39.0",
+  "versionCode": 96,
+  "packageName": "ro.whistlab.app",
+  "apk": "C:/work/2/whist/u39f/0.39.0/WhistLab-0.39.0.apk",
+  "apkSha256": "0d257de209b3c4e2ea87b5b993886f26128a407bd4b143631f188a5fdee50463",
+  "bytes": 2277213,
+  "certificateSha256": "b80c45a9b52ef0c83dcb929ba4aeb8775c836e5e6d587324d7ec725c079fb4c3",
+  "certificateContinuity": "PASS",
+  "alignment": "PASS",
+  "source": "C:/work/2/whist/u39f/source",
+  "sourceCommit": "0b1f4effdbe20361648fb53ca23a8d178693f063",
+  "romanianSourceCommit": "fc1e000cd10daa542f2e1c3ddf541daa007d3dbb",
+  "sourceInputs": "C:/work/2/whist/u39f/source-inputs.json",
+  "sourceInputsSha256": "338ac4e6e2809d8256b6dd1ea120cc1d12f2d32e7e2c597b5b7cc4f1a708742e",
+  "sharedMavenRepository": "C:/work/3/whist-jars/maven-repository",
+  "originalSignedSource": "f5ed1fbd95e7196ad730184a2b8ea221ea98db09",
+  "originalApkSha256": "5f0c751d9a69f9911ed5e38b01822d1c854bac3a72340fc65e6e4e80a2dbb893",
+  "originalBuildReceiptSha256": "85e55e2d597917e1ef6275fa65f59665fde371230291d3714cc434f01b4aa9dd",
+  "reproducedApk": "DIFFERENT_REQUALIFY"
+}

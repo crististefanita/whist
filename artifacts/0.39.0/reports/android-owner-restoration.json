@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "id": "ANDROID_STOCK_OWNER_RESTORATION",
+  "status": "PASS",
+  "apkSha256": "0d257de209b3c4e2ea87b5b993886f26128a407bd4b143631f188a5fdee50463",
+  "run": "stock-e2e-profile-20270102-140632741",
+  "serial": "127.0.0.1:5555",
+  "profile": {
+    "user": "10",
+    "users": [
+      "0",
+      "10"
+    ],
+    "bootId": "725fcd30-503e-4f6f-bea9-7c00db5dbfb3",
+    "systemServerPid": "29126",
+    "size": "Physical size: 1080x1920\r\nOverride size: 720x1280",
+    "density": "Physical density: 440",
+    "font": "null",
+    "registrations": [
+      {
+        "user": "0",
+        "package": ""
+      },
+      {
+        "user": "10",
+        "package": ""
+      }
+    ]
+  },
+  "leaseReleased": true,
+  "reports": [
+    {
+      "group": "responsive-ui-sanity",
+      "report": "reports/e2e/responsive-ui-sanity/report.html",
+      "sha256": "25185b18175a396e1c3ae625526615f321250ccd44c586adada472f6ab18ae52"
+    },
+    {
+      "group": "signed-release-auto-game",
+      "report": "reports/e2e/signed-release-auto-game/report.html",
+      "sha256": "56e11763ebeb7305065aa8f1e4623b17e6fea2328144272e9e90abd9abf7d107"
+    },
+    {
+      "group": "signed-release-bidding",
+      "report": "reports/e2e/signed-release-bidding/report.html",
+      "sha256": "7c44414f46cbffc9d5849cf007cb844cebbb354ddc14dafd36b53903e2d6b757"
+    }
+  ],
+  "originalReceipts": [
+    {
+      "path": "original-owner-profile.json",
+      "sha256": "f5bd2de567840ad5bbdcf1412d74ccc4a992a67976c3cbf98cbba05b2aad75dc"
+    },
+    {
+      "path": "owner-restored.json",
+      "sha256": "0d0d9b0c7c9f42b5409793cda7ffa48e7b169157e31e2896323bdb8b32a76a68"
+    },
+    {
+      "path": "canonical-release.json",
+      "sha256": "4ae90d8f66cb040c09a1d26f3c499e6eb2930546e5eea3694cc4e1b58e4fbc1a"
+    },
+    {
+      "path": "stock-android-lease.json",
+      "sha256": "d4d6c98cac9f091281b8df7f794024fa62687f3ea5765332acd245ed82b683c6"
+    },
+    {
+      "path": "execution.json",
+      "sha256": "ed7fe25b289ef06e574c218ffe81f88c0bb69488d5ca6b7b87f1635531c8aa56"
+    }
+  ]
+}

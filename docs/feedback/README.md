@@ -4,7 +4,7 @@
 
 Priorități deschise și criterii de închidere. [Dosarul versiunii curente](../../artifacts/README.md)
 
-[Whist Lab 0.38.0 publicat și dovezile calificării](../../artifacts/0.38.0/README.md) · [Calificarea locală înainte de publicare](../../artifacts/qualification/release-rag-0380.json)
+[Whist Lab 0.39.0 publicat și dovezile calificării](../../artifacts/0.39.0/README.md) · [Verdict RAG înainte de publicare](../../artifacts/0.39.0/reports/diagnostics/rag/pre-publication.json)
 
 ## Registre active
 

@@ -1,0 +1,63 @@
+{
+  "status": "PASS",
+  "version": "0.39.0",
+  "versionCode": 96,
+  "metadata": [
+    {
+      "edition": "en",
+      "base": "3920e4b17219b15670deff3458907dc30c946c1c",
+      "sourceCommit": "f5ed1fbd95e7196ad730184a2b8ea221ea98db09",
+      "reviewedCommit": "3ec8b0a0a7a622ef1d5bb882a8a92745d6752529",
+      "gradleSha256": "9259415d4bd3fb56a712676508c21d7aabbcfe431311d3486ff012c4b91662dd",
+      "path": "whist-lab-app/app/build.gradle",
+      "receipt": "C:\\work\\2\\whist\\ui02-rag-0390\\version-admission-en.json",
+      "receiptSha256": "fe4df0940e9bd6b3405c9119a2ed731f929cc87a8a788fb4d1a291fb90ab8c72"
+    },
+    {
+      "edition": "ro",
+      "base": "4fcbadc06e3f664fbdee8352b4e3ce1ff3a81f80",
+      "sourceCommit": "31a34778dbaac07c68b1cac7396a10865fc0a485",
+      "reviewedCommit": "213381c37dd554107760c0e8448f880e5386a43f",
+      "gradleSha256": "9259415d4bd3fb56a712676508c21d7aabbcfe431311d3486ff012c4b91662dd",
+      "path": "whist-lab-app/app/build.gradle",
+      "receipt": "C:\\work\\2\\whist\\ui02-rag-0390\\version-admission-ro.json",
+      "receiptSha256": "dea50e87ade6ab859457c80d1a28292dcd2716b85ae20b3c1667d5ae943dacc0"
+    }
+  ],
+  "correction": [
+    {
+      "edition": "en",
+      "sourceCommit": "0b1f4effdbe20361648fb53ca23a8d178693f063",
+      "base": "f5ed1fbd95e7196ad730184a2b8ea221ea98db09",
+      "reviewedCommit": "50dff1edb8be986b11a8a3c4a6fab9e72e15a4bd",
+      "paths": [
+        "atf-test-android/src/test/java/atf/android/e2e/display/support/FixedBidGridObservation.java",
+        "atf-test-android/src/test/java/atf/android/e2e/gameplay/presentation/FixedBidGridObservation.java",
+        "atf-test-android/src/test/java/atf/android/e2e/gameplay/presentation/SixPlayerBiddingCheck.java",
+        "atf-test-android/src/test/java/atf/android/e2e/gameplay/presentation/ThirteenCardBiddingCheck.java",
+        "config/atf-component-dependencies.json",
+        "config/atf-component-reader-seals.json",
+        "whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/table/TableLayoutMetrics.java"
+      ],
+      "receipt": "C:\\work\\2\\whist\\u39f\\corrective-admission-en.json",
+      "receiptSha256": "8eb824f468dfe790d2286743a8b34b43969dd3e9b6134aebe7a2d274ae504dd5"
+    },
+    {
+      "edition": "ro",
+      "sourceCommit": "fc1e000cd10daa542f2e1c3ddf541daa007d3dbb",
+      "base": "31a34778dbaac07c68b1cac7396a10865fc0a485",
+      "reviewedCommit": "a57de531a8b29bd15a1d2bfe214471f9793d438a",
+      "paths": [
+        "atf-test-android/src/test/java/atf/android/e2e/display/support/FixedBidGridObservation.java",
+        "atf-test-android/src/test/java/atf/android/e2e/gameplay/presentation/FixedBidGridObservation.java",
+        "atf-test-android/src/test/java/atf/android/e2e/gameplay/presentation/SixPlayerBiddingCheck.java",
+        "atf-test-android/src/test/java/atf/android/e2e/gameplay/presentation/ThirteenCardBiddingCheck.java",
+        "config/atf-component-dependencies.json",
+        "config/atf-component-reader-seals.json",
+        "whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/table/TableLayoutMetrics.java"
+      ],
+      "receipt": "C:\\work\\2\\whist\\u39f\\corrective-admission-ro.json",
+      "receiptSha256": "7a61c6643cf8cc3d9219e249f39b330642fccaa1eea13bf1beeda3509b93cb3d"
+    }
+  ]
+}
