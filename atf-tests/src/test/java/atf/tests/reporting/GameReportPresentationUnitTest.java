@@ -182,6 +182,26 @@ class GameReportPresentationUnitTest {
         assertSame(refusal, presentation.refusal);
     }
 
+    @Test void standaloneFullRetainsBothOriginalOptionalObservations() {
+        var observations = new ArrayList<ReportObservation>();
+        var presentation = new GameReportPresentation(new GameReportPolicy(
+                EvidencePolicy.DetailLevel.FULL, 2, 20, 512, 10, 4096));
+        String small = "SMALL-OPTIONAL";
+        String large = "LARGE-OPTIONAL-" + "x".repeat(100);
+
+        try (var phase = new GameReportPhase(new RecordingPhase(observations, new ArrayList<>()), presentation)) {
+            GameReportPhase.optional(phase, observation(small));
+            GameReportPhase.optional(phase, observation(large));
+            phase.complete(AtfReportStatus.INFO);
+        }
+
+        assertEquals(3, observations.size());
+        assertEquals(List.of(small, large), observations.subList(0, 2).stream()
+                .map(item -> item.fields().getFirst().value()).toList());
+        assertEquals(List.of("2 / 2 / 0", "129 / 129 / 0"), observations.getLast().fields().stream()
+                .limit(2).map(ReportField::value).toList());
+    }
+
     @Test void fullRequiredJsonHasItsOwnBoundaryAfterOptionalOverflow() {
         var presentation = new GameReportPresentation(new GameReportPolicy(
                 EvidencePolicy.DetailLevel.FULL, 2, 2, 256, 1, 8));
