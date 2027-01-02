@@ -5660,6 +5660,7 @@ testChanges:
       - config/atf-component-dependencies.json
       - config/atf-component-reader-seals.json
       - whist-lab-app/app/src/test/java/ro/whistlab/app/table/GameTablePhaseGeometryComponentTest.java
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/table/NativePhaseAdapter.java
   - id: UI-02-COMPACT-BID-GRID-RO
     status: ACTIVE
     base: 3f3605e1fff879b3ed89533027d3041c0a37d113
@@ -5673,4 +5674,5 @@ testChanges:
       - config/atf-component-dependencies.json
       - config/atf-component-reader-seals.json
       - whist-lab-app/app/src/test/java/ro/whistlab/app/table/GameTablePhaseGeometryComponentTest.java
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/table/NativePhaseAdapter.java
 ```

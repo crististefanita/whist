@@ -29,7 +29,8 @@ final class GameBoardLayout extends ro.cardtable.ui.table.android.BoardLayout {
         if (grid != null) {
             int choices = grid.rows() * Math.round(grid.rowHeightDp() * density);
             int submit = Math.round(BidGridMetrics.SUBMIT_TARGET_DP * density);
-            return Math.max(playing, Math.max(choices, submit));
+            int bidding = grid.submitBelow() ? choices + submit : Math.max(choices, submit);
+            return Math.max(playing, bidding);
         }
         int bidRows = (reservation.biddingHeightDp() - BidGridMetrics.SUBMIT_TARGET_DP)
                 / BidGridMetrics.CHOICE_ROW_DP;

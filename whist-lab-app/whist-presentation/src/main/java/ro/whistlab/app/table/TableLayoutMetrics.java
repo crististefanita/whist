@@ -12,6 +12,7 @@ public final class TableLayoutMetrics {
     private static final int PANEL_GUTTER_DP = 8;
     private static final int MAX_BOARD_WIDTH_DP = 760;
     static final int INLINE_BID_GAP_DP = 4;
+    private static final int MIN_STACKED_BID_WINDOW_HEIGHT_DP = 480;
 
     public record HorizontalFrame(int pageGutterDp, int panelGutterDp, int boardWidthDp) { }
 
@@ -65,7 +66,7 @@ public final class TableLayoutMetrics {
 
     /** Keeps the Android board band stable across a compact match and all of its bid grids. */
     static Optional<CenterReservation> compactMatchReservation(GameMode mode, int players, int tableWidthDp,
-            float fontScale, ro.cardtable.ui.table.TableViewportPolicy viewport) {
+            int windowHeightDp, float fontScale, ro.cardtable.ui.table.TableViewportPolicy viewport) {
         int choiceWidth = inlineBidChoiceWidthDp(tableWidthDp);
         if (!viewport.isCompact() || choiceWidth < BidGridMetrics.CHOICE_TARGET_DP) {
             return Optional.empty();
@@ -76,9 +77,14 @@ public final class TableLayoutMetrics {
         }
         var row = players == 6 ? TrickCardMetrics.compactSixSeatRowIfFits(tableWidthDp, fontScale, viewport)
                 : TrickCardMetrics.compactRowIfFits(players, tableWidthDp, fontScale, viewport);
+        // Keep short windows inline so the header, seats and hand retain their visible space.
+        boolean roomBelow = windowHeightDp >= MIN_STACKED_BID_WINDOW_HEIGHT_DP * Math.max(1f, fontScale);
+        var stacked = roomBelow ? BidGridMetrics.stackedGrid(largest + 1, tableWidthDp, fontScale)
+                : Optional.<BidGridMetrics.CompactGrid>empty();
         return row.map(trick -> {
-            var grid = BidGridMetrics.compactGrid(largest + 1, choiceWidth, trick.centerHeightDp(), fontScale);
-            int biddingHeight = Math.max(grid.heightDp(), BidGridMetrics.SUBMIT_TARGET_DP);
+            var grid = stacked.orElseGet(() -> BidGridMetrics.compactGrid(
+                    largest + 1, choiceWidth, trick.centerHeightDp(), fontScale));
+            int biddingHeight = grid.heightDp();
             return new CenterReservation(biddingHeight,
                     Math.max(biddingHeight, trick.centerHeightDp()), false, trick, grid);
         });

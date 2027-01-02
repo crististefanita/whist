@@ -18,7 +18,7 @@ public final class NativePhaseAdapter implements TablePhaseContract.Adapter {
         var viewport = new TableViewportPolicy(fixture.viewport(), fixture.font());
         Optional<TableLayoutMetrics.CenterReservation> compact = denseAndroidMatch
                 ? TableLayoutMetrics.compactMatchReservation(fixture.mode(), fixture.players(),
-                        fixture.width(), fixture.font(), viewport) : Optional.empty();
+                        fixture.width(), fixture.viewport(), fixture.font(), viewport) : Optional.empty();
         var reservation = compact.orElseGet(() -> TableLayoutMetrics.matchCenterReservation(
                 fixture.mode(), fixture.players(), fixture.width(), fixture.font(), viewport));
         boolean bidding = state.phase() == TablePhaseContract.Phase.BIDDING;

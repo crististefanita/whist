@@ -1,5 +1,7 @@
 package ro.whistlab.app.bidding;
 
+import java.util.Optional;
+
 /** Pure layout policy for selectable bids and the controls that submit them. */
 public final class BidGridMetrics {
     public static final int COMPACT_COLUMNS = 3;
@@ -16,15 +18,23 @@ public final class BidGridMetrics {
     public static final int COMPACT_GRID_GAP_DP = 2;
     private static final int MIN_COMPACT_CHOICE_DP = 17;
     private static final int PREFERRED_COMPACT_CHOICE_DP = 28;
+    private static final int STACKED_CHOICE_HEIGHT_DP = 26;
+    private static final int MIN_STACKED_CHOICE_WIDTH_DP = 24;
+    private static final int MAX_STACKED_CHOICE_WIDTH_DP = 30;
     public static final int DENSE_MIN_WIDTH_DP = DENSE_COLUMNS * (CHOICE_TARGET_DP + 4);
     public static final int DENSE_MAX_WIDTH_DP = 400;
 
     public record ActionLayout(int centerWidthDp, int centerHeightDp) { }
     public record SubmitInsets(int horizontalPx, int verticalPx) { }
 
-    public record CompactGrid(int columns, int rows, int choiceWidthDp, int choiceHeightDp) {
+    public record CompactGrid(int columns, int rows, int choiceWidthDp, int choiceHeightDp,
+            boolean submitBelow) {
         public int rowHeightDp() { return choiceHeightDp + COMPACT_GRID_GAP_DP; }
-        public int heightDp() { return rows * rowHeightDp(); }
+
+        public int heightDp() {
+            int choicesHeight = rows * rowHeightDp();
+            return submitBelow ? choicesHeight + SUBMIT_TARGET_DP : Math.max(choicesHeight, SUBMIT_TARGET_DP);
+        }
     }
 
     private BidGridMetrics() { }
@@ -50,13 +60,23 @@ public final class BidGridMetrics {
                 : COMPACT_COLUMNS;
     }
 
+    /** Uses two centered rows when the full table admits comfortably spaced numeric choices. */
+    public static Optional<CompactGrid> stackedGrid(int optionCount, int widthDp, float fontScale) {
+        requireCompactSpace(optionCount, widthDp, fontScale);
+        int columns = (optionCount + 1) / 2;
+        int width = Math.min(MAX_STACKED_CHOICE_WIDTH_DP, widthDp / columns - COMPACT_GRID_GAP_DP);
+        int minimumWidth = Math.max(MIN_STACKED_CHOICE_WIDTH_DP, minimumChoiceWidth(fontScale));
+        if (width < minimumWidth) return Optional.empty();
+        int rows = (optionCount + columns - 1) / columns;
+        int height = Math.max(STACKED_CHOICE_HEIGHT_DP, (int) Math.ceil(17 * fontScale));
+        return Optional.of(new CompactGrid(columns, rows, width, height, true));
+    }
+
     /** Fixed Android grid beside the confirmation, sized for the largest hand of the match. */
     public static CompactGrid compactGrid(int optionCount, int widthDp, int preferredHeightDp, float fontScale) {
-        if (optionCount < 1 || widthDp <= COMPACT_GRID_GAP_DP || preferredHeightDp < 1
-                || !Float.isFinite(fontScale) || fontScale <= 0) {
-            throw new IllegalArgumentException("Compact bid choices need a valid size and font scale");
-        }
-        int minimumChoiceWidth = Math.max(MIN_COMPACT_CHOICE_DP, 2 + (int) Math.ceil(15 * fontScale));
+        requireCompactSpace(optionCount, widthDp, fontScale);
+        if (preferredHeightDp < 1) throw new IllegalArgumentException("Bid rows need a positive height");
+        int minimumChoiceWidth = minimumChoiceWidth(fontScale);
         int preferredChoiceWidth = Math.max(PREFERRED_COMPACT_CHOICE_DP, minimumChoiceWidth);
         int maxColumns = Math.max(1, widthDp / (minimumChoiceWidth + COMPACT_GRID_GAP_DP));
         int preferredColumns = widthDp / (preferredChoiceWidth + COMPACT_GRID_GAP_DP);
@@ -68,7 +88,17 @@ public final class BidGridMetrics {
         int preferredChoiceHeight = rows <= 2 ? 26 : 20;
         int height = Math.max((int) Math.ceil(17 * fontScale),
                 Math.min(preferredChoiceHeight, preferredHeightDp / rows - COMPACT_GRID_GAP_DP));
-        return new CompactGrid(columns, rows, width, height);
+        return new CompactGrid(columns, rows, width, height, false);
+    }
+
+    private static int minimumChoiceWidth(float fontScale) {
+        return Math.max(MIN_COMPACT_CHOICE_DP, 2 + (int) Math.ceil(15 * fontScale));
+    }
+
+    private static void requireCompactSpace(int optionCount, int widthDp, float fontScale) {
+        if (optionCount < 1 || widthDp <= COMPACT_GRID_GAP_DP || !Float.isFinite(fontScale) || fontScale <= 0) {
+            throw new IllegalArgumentException("Compact bid choices need a valid size and font scale");
+        }
     }
 
     /** Keeps bid choices and submission inside the center band; hand automation belongs in the header. */
