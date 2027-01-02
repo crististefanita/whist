@@ -168,12 +168,16 @@ final class SixPlayerBiddingCheck {
                         .count();
         boolean inlineConfirmation = !choiceBounds.isEmpty()
                 && choiceBounds.stream().allMatch(choice -> choice.right() <= submitBounds.left());
+        boolean centeredConfirmationBelow = !choiceBounds.isEmpty()
+                && choiceBounds.stream().allMatch(choice -> choice.bottom() <= submitBounds.top())
+                && Math.abs(centerX(submitBounds) - tableCenterX) <= 1;
+        boolean confirmationFits = actionAnchoredAboveHand && (inlineConfirmation || centeredConfirmationBelow);
         int bidTop = biddingControlBounds.stream().mapToInt(Bounds::top).min().orElseThrow();
         int bidBottom = biddingControlBounds.stream().mapToInt(Bounds::bottom).max().orElseThrow();
-        boolean seatLayoutMatches = inlineConfirmation
-                ? compactSeatRows(anchors, bidTop, bidBottom, humanSeat)
-                : seatBounds.size() == 6 && humanSeatIsSouth
-                        && northSeats == 1 && upperFlankSeats == 2 && lowerFlankSeats == 2;
+        boolean compactRows = compactSeatRows(anchors, bidTop, bidBottom, humanSeat);
+        boolean roomyOval = seatBounds.size() == 6 && humanSeatIsSouth
+                && northSeats == 1 && upperFlankSeats == 2 && lowerFlankSeats == 2;
+        boolean seatLayoutMatches = compactRows || (!inlineConfirmation && roomyOval);
         assertTrue(
                 oneRow,
                 "Expected all eight hand cards on one row; visible bottom-row cards="
@@ -190,8 +194,8 @@ final class SixPlayerBiddingCheck {
                 "Place bid should stay compact (119 dp wide) with a 48 dp touch height: "
                         + submitBidSize);
         assertTrue(
-                actionAnchoredAboveHand,
-                "Place bid should sit inside the table above the fixed hand row: submit="
+                confirmationFits,
+                "Place bid should sit beside or centered below the grid and above the fixed hand row: submit="
                         + submitBounds
                         + "; hand="
                         + handBounds);
@@ -202,8 +206,7 @@ final class SixPlayerBiddingCheck {
                         + "; descriptions="
                         + ui.descriptions(bidding));
         assertTrue(seatLayoutMatches,
-                "Six player seats must fit the " + (inlineConfirmation ? "compact two-row layout" : "roomy oval")
-                        + ": " + seatPositions);
+                "Six player seats must fit the compact two-row layout or roomy oval: " + seatPositions);
         assertTrue(
                 biddingControlsAvoidSeats,
                 "Bidding controls overlap a player seat: controls="
@@ -312,10 +315,11 @@ final class SixPlayerBiddingCheck {
                                 submitBidSize.toString() + " px at density " + densityScale,
                                 submitBidIsDiscreetAndAccessible),
                         new AtfAssertion(
-                                "Place bid remains inside the table above the hand",
-                                "submit bottom < hand top",
-                                submitBounds.bottom() + " < " + handBounds.top(),
-                                actionAnchoredAboveHand),
+                                "Place bid fits beside or centered below the grid and above the hand",
+                                "inline or centered below, with the submit bottom above the hand",
+                                "inline=" + inlineConfirmation + "; centered below=" + centeredConfirmationBelow
+                                        + "; submit bottom=" + submitBounds.bottom() + "; hand top=" + handBounds.top(),
+                                confirmationFits),
                         new AtfAssertion(
                                 "Variant identity and trump remain visible in the header",
                                 "Whist · Oh Hell; turned card rank and suit",
