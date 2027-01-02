@@ -1,0 +1,76 @@
+{
+  "status": "PASS",
+  "scope": "SIGNED_RAG_CANDIDATE",
+  "candidate": {
+    "packageName": "ro.whistlab.app",
+    "sourceCommit": "f5ed1fbd95e7196ad730184a2b8ea221ea98db09",
+    "apkSha256": "5f0c751d9a69f9911ed5e38b01822d1c854bac3a72340fc65e6e4e80a2dbb893",
+    "certificateSha256": "b80c45a9b52ef0c83dcb929ba4aeb8775c836e5e6d587324d7ec725c079fb4c3",
+    "versionName": "0.39.0",
+    "versionCode": 96,
+    "approvedBuildReceiptSha256": "85e55e2d597917e1ef6275fa65f59665fde371230291d3714cc434f01b4aa9dd"
+  },
+  "originals": "C:/work/2/whist/ui02-signed-bid-qa",
+  "sourceReceipt": "ui02-signed-qa.json",
+  "sourceReceiptSha256": "a4a8e08ea0f0918c0058ac43bdf1386c69a7058ef4a7693d99229a070a90479f",
+  "profile": "720x1280@360",
+  "api": 28,
+  "fontScale": 1,
+  "serial": "127.0.0.1:5555",
+  "cases": [
+    {
+      "players": 5,
+      "handSize": 10,
+      "rows": [
+        6,
+        5
+      ],
+      "confirmed": 10,
+      "pngXmlPairs": 12,
+      "confirmation": {
+        "gridBounds": [
+          146,
+          464,
+          574,
+          586
+        ],
+        "gapPixels": 2,
+        "centerOffsetPixels": 0
+      },
+      "receipt": {
+        "path": "5-seats-10-cards-after-reboot/fixed-bid-grid-qa.json",
+        "bytes": 16109,
+        "sha256": "8e6a1605ffbfa84fb9d6a93cc1a4da9285f05ef13046538dee476e3003082707"
+      },
+      "caseResult": "5-seats-10-cards-after-reboot/cases/10-cards/result.json"
+    },
+    {
+      "players": 3,
+      "handSize": 17,
+      "rows": [
+        9,
+        9
+      ],
+      "confirmed": 17,
+      "pngXmlPairs": 17,
+      "confirmation": {
+        "gridBounds": [
+          51,
+          464,
+          668,
+          586
+        ],
+        "gapPixels": 2,
+        "centerOffsetPixels": 0
+      },
+      "receipt": {
+        "path": "3-seats-17-cards-retry-01/fixed-bid-grid-qa.json",
+        "bytes": 21542,
+        "sha256": "bbe26c30b54ae996a7e9ae10e0ae028f51d29e88b4cb2d9a70081509a978f46f"
+      },
+      "caseResult": "3-seats-17-cards-retry-01/cases/17-cards/result.json"
+    }
+  ],
+  "unverified": [],
+  "verifiedFiles": 103
+}

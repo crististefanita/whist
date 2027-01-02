@@ -158,9 +158,24 @@ APK-ul local de probă a rulat pe Android API 28 cu fereastra logică de 720 × 
 
 - Toate opțiunile legale au fost vizibile din prima, cu confirmarea centrată sub grila fixă.
 - Mâna a rămas fixă atunci când toate cărțile încăpeau deja.
-- După repornirea serviciilor Android în timpul probei, acceptanța pe dispozitiv rămâne deschisă pentru 5 locuri / 10 cărți și 3 locuri / 17 cărți.
+- Repornirea serviciilor Android a întrerupt celelalte probe pe APK-ul local. [Probe pe APK-ul semnat](#signed-0390-fixed-compact-bid-grid)
 - [Recipisa QA](evidence/fixed-bid-grid-qa.json) leagă 7 perechi PNG/XML sincronizate de APK-ul local și consemnează restaurarea profilului Android.
 - [Recipisa Gradle și Extent](evidence/fixed-bid-grid-display.json) consemnează 13 teste Display trecute.
+
+<a id="signed-0390-fixed-compact-bid-grid"></a>
+
+## Grila fixă de licitație pe APK-ul semnat 0.39.0
+
+APK-ul semnat a rulat pe același emulator Android API 28, la 720 × 1280, 360 dpi și font implicit.
+
+| Locuri | Cărți | Opțiuni fixe pe rând | Licitație confirmată | Perechi PNG/XML |
+|---:|---:|---|---:|---:|
+| 5 | 10 | 6 + 5 | 10 | 12 |
+| 3 | 17 | 9 + 9 | 17 | 17 |
+
+- Toate opțiunile legale au fost vizibile din prima. Confirmarea a rămas centrată sub grilă, iar locurile au rămas fixe când mâna a derulat în ambele direcții.
+- [Recipisa APK-ului semnat](evidence/signed-0390-fixed-bid-grid.json) leagă 29 perechi PNG/XML sincronizate de APK și de restaurarea profilurilor Android.
+- [Așezarea comenzilor native](../../../whist-lab-app/app/src/main/java/ro/whistlab/app/table/GameTablePanel.java)
 
 <a id="oh-hell-private-hand"></a>
 

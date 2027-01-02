@@ -21,7 +21,7 @@ Tabelul ordonează criteriile de acceptanță după scor. Criteriile iOS sunt am
 
 | ID | Prioritate | Scor | Criteriu de închidere |
 |---|---:|---:|---|
-| UI-02 | P1 | 95 | Încheie acceptanța pe dispozitiv pentru 5 locuri / 10 cărți și 3 locuri / 17 cărți. Califică grila fixă pe următorul APK semnat, cu font implicit. Verifică toate opțiunile, confirmarea centrată sub grilă și derularea orizontală limitată la mână. [Registru](ATF_Platform.md#compact-bidding-controls) |
+| UI-02 | P1 | 95 | Încheie calificarea RAG a APK-ului semnat 0.39.0. [Registru](ATF_Platform.md#compact-bidding-controls) |
 | WEB-07 | P1 | 92 | Compară setările, Realizările, „Joacă din nou” și redeschiderea în EN și RO, cu fontul implicit, în APK și Chrome pe același dispozitiv Android. [Registru și dovezi desktop](ATF_Platform.md#calificarea-pe-același-dispozitiv) |
 | WEB-16 | P1 | 90 | Verifică contrastul conturului activ de paginare din Realizări, al rezumatului scorului și al anteturilor de coloană. [Registru și dovezi pereche](ATF_Platform.md#web-16-suprafața-de-joc-responsivă-și-tipografia-meniurilor) |
 | AND-03 | P1 | 89 | Califică navigarea sistemului API 37, reluarea și memoria pe un dispozitiv identificat. [Registru](ATF_Platform.md#acceptanță-nativă-android-17) |

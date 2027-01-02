@@ -48,15 +48,9 @@ Extinde [probele de istoric păstrate](../game/ATF_ScoreHistory.md#verificarea-m
 
 ### UI-02 Comenzile de licitație pe Android compact
 
-**P1 · 95/100.** Revino la grila fixă de licitație pe profiluri Android compacte uzuale, cu font implicit.
+APK-ul semnat a trecut proba la 5 locuri / 10 cărți și 3 locuri / 17 cărți. [Dovezi pe dispozitiv](../../artifacts/qualification/web-compact-android/README.md#signed-0390-fixed-compact-bid-grid)
 
-- APK-ul 0.38.0 așază confirmarea lângă opțiuni și poate păstra banda derulabilă pentru cea mai mare mână din program.
-- Folosește dimensiunile grilei compacte anterioare ca reper. Verifică prin atingere toate opțiunile legale și confirmarea.
-- Derulează mâna orizontal în ambele direcții. Verifică dacă opțiunile, confirmarea, locurile și masa rămân fixe.
-
-- Proba locală pe Android compact a trecut pentru 6 locuri / 8 cărți. Criteriile rămase sunt în index. [Dovada grilei fixe](../../artifacts/qualification/web-compact-android/README.md#native-fixed-compact-bid-grid)
-
-[Așezarea comenzilor native](../../whist-lab-app/app/src/main/java/ro/whistlab/app/table/GameTablePanel.java) · [Zona de licitație Web](../../atf-ui-browser/src/main/web/bid-viewport.mjs) · [Dovada atingerii și a derulării mâinii](../../artifacts/qualification/web-compact-android/README.md#signed-0380-oh-hell-bidding-fixed)
+**P1 · 95/100.** Încheie calificarea RAG pentru APK-ul 0.39.0.
 
 <a id="web-adapter-qualification"></a>
 
