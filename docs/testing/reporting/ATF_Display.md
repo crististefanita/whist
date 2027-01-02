@@ -133,7 +133,7 @@ flowchart LR
 | Header typography | Title 14 sp, progress 11 sp, both bid summary lines 11.7 sp (+30% from 9 sp). Measure wrapped lines after font scaling. [Typography](../../../whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/theme/GameHeaderTypography.java) · [Component](../../../whist-lab-app/app/src/test/java/ro/whistlab/app/theme/GameHeaderTypographyComponentTest.java) |
 | AutoGame and progress | Keep the toggle at the top right beside the title when it fits. The title uses up to two lines and keeps its full accessible name. The toggle can move to the next row; trump and progress stay below. Keep the bid count and total on separate lines. [Shared header](../../../whist-lab-app/atf-card-table-ui/README.md#table-header) |
 | Trump | Use the active seat's fill and outline. Reserve 57 dp width and at least 48 dp height, with the same measured title and value regions for card, suit and no-trump text. Keep the full identity accessible. |
-| Bid submit | Keep the label at 13 sp and the target at 119×48 dp. The standard outline is 15% smaller on both axes with pixel rounding. Increased text can expand the outline. |
+| Bid submit | Keep the label at 13 sp and the target at 119×48 dp. In the compact stacked layout, center the confirmation below the grid. The standard outline is 15% smaller on both axes with pixel rounding and can expand for larger text. |
 | Score history | Prefer 29.7 dp for cards and 18.9/23.4 dp for bids/totals. Use 2.1 dp separators, 30% thinner than 3 dp, rounded once. Let columns expand before scrolling; keep figures legible. The diagonal line crosses only the missed bid, including zero. [Score history contract](../../game/ATF_ScoreHistory.md) |
 
 ### Reading the evidence
