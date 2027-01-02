@@ -1,0 +1,83 @@
+{
+  "status": "PASS",
+  "scope": "SIGNED_RAG_CANDIDATE",
+  "candidate": {
+    "packageName": "ro.whistlab.app",
+    "sourceCommit": "0b1f4effdbe20361648fb53ca23a8d178693f063",
+    "apkSha256": "0d257de209b3c4e2ea87b5b993886f26128a407bd4b143631f188a5fdee50463",
+    "certificateSha256": "b80c45a9b52ef0c83dcb929ba4aeb8775c836e5e6d587324d7ec725c079fb4c3",
+    "versionName": "0.39.0",
+    "versionCode": 96,
+    "approvedBuildReceiptSha256": "32fb0ad73411a6d5cf158970539639ef4a7a4bedc0f229d171ba3929720a513e"
+  },
+  "originals": "C:/work/2/whist/u39f/signed-device",
+  "sourceReceipt": "ui02-signed-qa.json",
+  "sourceReceiptSha256": "02469b539e3306852a85e01688aa28ec821b9d1ee51f72d34ed0d923b9939275",
+  "profile": "720x1280@360",
+  "api": 28,
+  "fontScale": 1,
+  "serial": "127.0.0.1:5555",
+  "cases": [
+    {
+      "players": 5,
+      "handSize": 10,
+      "rows": [
+        6,
+        5
+      ],
+      "confirmed": 10,
+      "pngXmlPairs": 12,
+      "confirmation": {
+        "gridBounds": [
+          146,
+          464,
+          574,
+          586
+        ],
+        "gapPixels": 2,
+        "centerOffsetPixels": 0
+      },
+      "receipt": {
+        "path": "5-seats-10-cards/fixed-bid-grid-qa.json",
+        "bytes": 16096,
+        "sha256": "28cef122316a860b9adf2d39c998e9092b370c82ee89e6112633953730a71dd7"
+      },
+      "caseResult": "5-seats-10-cards/cases/10-cards/result.json"
+    },
+    {
+      "players": 3,
+      "handSize": 17,
+      "rows": [
+        9,
+        9
+      ],
+      "confirmed": 17,
+      "pngXmlPairs": 17,
+      "confirmation": {
+        "gridBounds": [
+          51,
+          464,
+          668,
+          586
+        ],
+        "gapPixels": 2,
+        "centerOffsetPixels": 0
+      },
+      "receipt": {
+        "path": "3-seats-17-cards/fixed-bid-grid-qa.json",
+        "bytes": 20769,
+        "sha256": "684ff8e06e4e205c552280d6dabc93b10eb9acea49b458ff3a9e1e563d3e7e3e"
+      },
+      "caseResult": "3-seats-17-cards/cases/17-cards/result.json"
+    }
+  ],
+  "unverified": [],
+  "verifiedFiles": 100,
+  "correctedCandidate": {
+    "sourceCommit": "0b1f4effdbe20361648fb53ca23a8d178693f063",
+    "apkSha256": "0d257de209b3c4e2ea87b5b993886f26128a407bd4b143631f188a5fdee50463",
+    "buildReceiptSha256": "32fb0ad73411a6d5cf158970539639ef4a7a4bedc0f229d171ba3929720a513e",
+    "binaryRelation": "DIFFERENT_REQUALIFY",
+    "manualReceiptSha256": "fbe04e96c06eccf08322fc27bec7804f4793910fc601983190198f747cd3f1c5"
+  }
+}

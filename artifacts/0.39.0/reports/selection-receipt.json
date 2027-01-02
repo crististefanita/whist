@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "scope": "Canonical release selection on the pinned signed source",
+  "releaseVersion": "0.39.0",
+  "versionCode": 96,
+  "kind": "USER_FLOW",
+  "versionCommits": {
+    "english": "0b1f4effdbe20361648fb53ca23a8d178693f063",
+    "romanian": "fc1e000cd10daa542f2e1c3ddf541daa007d3dbb"
+  },
+  "snapshot": "C:/work/2/whist/u39f/source-admission",
+  "sourceInputs": {
+    "path": "C:/work/2/whist/u39f/source-inputs.json",
+    "bytes": 287966,
+    "sha256": "338ac4e6e2809d8256b6dd1ea120cc1d12f2d32e7e2c597b5b7cc4f1a708742e"
+  },
+  "selection": {
+    "path": "C:/work/2/whist/u39f/release-selection-0.39.0.json",
+    "bytes": 37023,
+    "sha256": "2dc7f91b410b06be2d4e07094182aa17728854e85f33c2a8ac30e6654de10aa3"
+  },
+  "sourceScope": {
+    "baselineVersion": "0.38.0",
+    "baselineCommit": "1ceda870b7860512790fc0d17732931135b09499",
+    "baselineFingerprint": "7da307ebaa78cd6e875e4c70e213432e1e1e642e26798e357fb9658440029957",
+    "candidateFingerprint": "2c56754b572b045b0c67951c29cbf43b35763733d92051cc355129187012eae0"
+  },
+  "componentGroups": [
+    "atf-validation",
+    "atf-test-android",
+    "atf-tests",
+    "whist-lab-app-bidding",
+    "whist-lab-app-commands",
+    "whist-lab-app-display",
+    "whist-lab-app-history",
+    "whist-lab-app-achievements",
+    "whist-lab-app-atf-card-table-ui",
+    "whist-lab-app-ai",
+    "whist-lab-app-rules",
+    "whist-lab-app-card-table-core",
+    "release-tools",
+    "atf-tests-documentation",
+    "atf-tests-provenance",
+    "atf-tests-android",
+    "atf-tests-github",
+    "atf-tests-orchestration",
+    "atf-tests-reporting"
+  ],
+  "runComponentGroups": [
+    "atf-test-android",
+    "atf-tests",
+    "whist-lab-app-bidding",
+    "whist-lab-app-display",
+    "atf-tests-documentation",
+    "atf-tests-provenance",
+    "atf-tests-android",
+    "atf-tests-github",
+    "atf-tests-orchestration",
+    "atf-tests-reporting"
+  ],
+  "requiredE2eGroups": [
+    "responsive-ui-sanity",
+    "signed-release-auto-game",
+    "signed-release-bidding"
+  ],
+  "physicalProbeProfile": {
+    "api": 28,
+    "displayProfile": "1080x1920@440",
+    "responsiveProfiles": "720x1280@360",
+    "fontScale": "default"
+  }
+}
