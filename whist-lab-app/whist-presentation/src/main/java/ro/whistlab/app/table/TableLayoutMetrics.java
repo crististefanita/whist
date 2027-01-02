@@ -22,6 +22,7 @@ public final class TableLayoutMetrics {
                 TrickCardMetrics.Layout trickLayout) {
             this(biddingHeightDp, reservedHeightDp, useBidStrip, trickLayout, null);
         }
+
         int playingHeightDp() { return trickLayout.centerHeightDp(); }
 
         public ro.cardtable.ui.table.PlayedCardMetrics.Layout playedCards() { return trickLayout.shared(); }
