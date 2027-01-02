@@ -48,15 +48,9 @@ Extend the [retained history samples](../game/ATF_ScoreHistory.md#verification-o
 
 ### UI-02 Compact bidding controls
 
-**P1 · 95/100.** Restore a fixed bid grid on representative compact Android layouts at the default text size.
+The signed APK passed 5 seats / 10 cards and 3 seats / 17 cards. [Device evidence](../../artifacts/qualification/web-compact-android/README.md#signed-0390-fixed-compact-bid-grid)
 
-- APK 0.38.0 places the confirmation button beside the bid options and can keep the scrollable band for the largest hand on the schedule.
-- Use the earlier compact grid as the size reference. Check every legal choice and the confirmation control by touch.
-- Scroll the hand horizontally in both directions. Verify that bid controls, seats and the table stay fixed.
-
-- Local compact Android QA passed for 6 seats / 8 cards. The index tracks the remaining acceptance. [Fixed grid evidence](../../artifacts/qualification/web-compact-android/README.md#native-fixed-compact-bid-grid)
-
-[Native bid layout](../../whist-lab-app/app/src/main/java/ro/whistlab/app/table/GameTablePanel.java) · [Web bid viewport](../../atf-ui-browser/src/main/web/bid-viewport.mjs) · [Touch and hand evidence](../../artifacts/qualification/web-compact-android/README.md#signed-0380-oh-hell-bidding-fixed)
+**P1 · 95/100.** Finish RAG qualification for APK 0.39.0.
 
 <a id="web-adapter-qualification"></a>
 

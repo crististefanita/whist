@@ -158,9 +158,24 @@ The local debug APK ran on Android API 28 with a 720 × 1280 logical viewport, 3
 
 - All legal choices were visible at first view, with Place bid centered below the fixed grid.
 - The hand stayed still when all cards already fit.
-- Device evidence remains open for 5 seats / 10 cards and 3 seats / 17 cards after an Android framework restart interrupted the probe.
+- The Android framework restart interrupted the other debug cases. [Signed follow-up](#signed-0390-fixed-compact-bid-grid)
 - The [QA receipt](evidence/fixed-bid-grid-qa.json) binds 7 synchronized PNG/XML pairs to the debug build and records restoration of the Android profile.
 - [Gradle and Extent receipt](evidence/fixed-bid-grid-display.json) records 13 passing Display tests.
+
+<a id="signed-0390-fixed-compact-bid-grid"></a>
+
+## Fixed bidding grid on signed APK 0.39.0
+
+The signed candidate ran on the same Android API 28 emulator at 720 × 1280, 360 dpi and default text size.
+
+| Seats | Cards | Fixed choices by row | Confirmed bid | PNG/XML pairs |
+|---:|---:|---|---:|---:|
+| 5 | 10 | 6 + 5 | 10 | 12 |
+| 3 | 17 | 9 + 9 | 17 | 17 |
+
+- All legal choices were visible at first view. Place bid stayed centered below the grid while the hand scrolled in either direction. The seats stayed fixed.
+- The [signed receipt](evidence/signed-0390-fixed-bid-grid.json) links 29 synchronized PNG/XML pairs to the APK and the restored device sessions.
+- [Native bidding layout](../../../whist-lab-app/app/src/main/java/ro/whistlab/app/table/GameTablePanel.java)
 
 <a id="oh-hell-private-hand"></a>
 
