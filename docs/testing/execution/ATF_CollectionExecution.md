@@ -213,6 +213,17 @@ Runnerul colecțiilor deține pregătirea izolată a surselor, admiterea depende
 
 Ambele rapoarte HTML Extent au fost restaurate offline octet cu octet.
 
+#### Prezentarea FULL cu un singur proprietar
+
+[Comparația de raportare](../../../artifacts/qualification/reporting-full-single-owner-unit-shift.json) consemnează 24/24 de probe de componentă înainte și 23/23 după mutare. Poarta unitară a trecut 98 de cazuri. Suita păstrează FULL cu doi proprietari în Extent și AUTO și SUMMARY în HTML autonom.
+
+| Colecția de raportare | Înainte (B) | După (B) |
+|---|---:|---:|
+| HTML Extent | 3 070 063 | 3 054 819 |
+| Stocare compactă | 2 528 399 | 2 527 074 |
+
+Ambele rapoarte au fost restaurate offline octet cu octet.
+
 ### Selecția după dependențe executabile
 
 Graful candidatului selectează responsabilii care rulează și identifică dovezile originale care pot fi reutilizate.
