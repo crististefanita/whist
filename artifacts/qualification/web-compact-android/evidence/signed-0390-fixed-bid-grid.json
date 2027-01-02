@@ -79,5 +79,11 @@
     "buildReceiptSha256": "32fb0ad73411a6d5cf158970539639ef4a7a4bedc0f229d171ba3929720a513e",
     "binaryRelation": "DIFFERENT_REQUALIFY",
     "manualReceiptSha256": "fbe04e96c06eccf08322fc27bec7804f4793910fc601983190198f747cd3f1c5"
+  },
+  "rag": {
+    "verdict": "READY_FOR_HUMAN_REVIEW",
+    "sha256": "9eaeafe3a5817582f9188b3ce75bb1e1eb49a30c08c987f2b044e7f2e9dab30b",
+    "manifestSha256": "3b41c009ec820cceea7b9c46eb85c74c8ecffeb1ca5cc3ed4ba67f6c304ddb0f",
+    "blockedChecks": []
   }
 }

@@ -44,14 +44,6 @@ Extinde [probele de istoric păstrate](../game/ATF_ScoreHistory.md#verificarea-m
 
 [Contractul bibliotecii](../../whist-lab-app/atf-card-table-ui/README.md) · [Matricea afișajului](../testing/components/ATF_DisplayComponents.md) · [Calificarea pachetului Web](../../atf-ui-browser/README.md#package-for-adapters)
 
-<a id="compact-bidding-controls"></a>
-
-### UI-02 Comenzile de licitație pe Android compact
-
-APK-ul semnat a trecut proba la 5 locuri / 10 cărți și 3 locuri / 17 cărți. [Dovezi pe dispozitiv](../../artifacts/qualification/web-compact-android/README.md#signed-0390-fixed-compact-bid-grid)
-
-**P1 · 95/100.** Încheie calificarea RAG pentru APK-ul 0.39.0.
-
 <a id="web-adapter-qualification"></a>
 
 ## Calificarea adaptorului Web

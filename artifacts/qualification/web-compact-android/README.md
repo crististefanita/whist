@@ -177,6 +177,7 @@ APK-ul semnat cu SHA-256 `0d257de209b3…` a rulat pe același emulator Android 
 - [Recipisa APK-ului semnat](evidence/signed-0390-fixed-bid-grid.json) leagă 29 perechi PNG/XML sincronizate de APK și de restaurarea profilurilor Android.
 - [Așezarea comenzilor native](../../../whist-lab-app/app/src/main/java/ro/whistlab/app/table/GameTablePanel.java)
 - [Verificarea surselor JVM](evidence/ui02-source-governance.json) a trecut după mutarea observatorului grilei lângă suportul Display.
+- Verdict RAG pentru candidat `READY_FOR_HUMAN_REVIEW`.
 
 <a id="oh-hell-private-hand"></a>
 
