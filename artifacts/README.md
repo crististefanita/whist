@@ -42,14 +42,14 @@ Pregătirea, calificarea și publicarea urmează [procesul RAG](../docs/testing/
 
 | Ce verifici | Dovezi pentru release-ul Android curent |
 |---|---|
-| Descărcare și identitate | [APK semnat și note de release](0.38.0/README.md) · [SHA-256](0.38.0/WhistLab-0.38.0.apk.sha256) · [Recipisa descărcării](0.38.0/reports/distribution-verification.json) · [Manifestul release-ului](0.38.0/release-validation.json) |
-| Comportamentul componentelor | [Tabelul colecțiilor de componente](0.38.0/reports/README.ro.md#component-collections) arată decizia, numărul de invocări și raportul Extent al fiecărei suite. |
-| Interacțiunea reală pe Android | [Fluxurile verificate](0.38.0/reports/README.ro.md#signed-android-flows) · [Planul de calificare](0.38.0/reports/qualification-plan.json) |
+| Descărcare și identitate | [APK semnat și note de release](0.38.0/README.md) · [SHA-256](0.38.0/WhistLab-0.38.0.apk.sha256) · [TEST · descărcare autentificată verificată](0.38.0/reports/distribution-verification.json) · [Manifestul release-ului](0.38.0/release-validation.json) |
+| Comportamentul componentelor | [Tabelul colecțiilor de componente](0.38.0/reports/README.ro.md#colecții-de-componente) arată decizia, numărul de invocări și raportul Extent al fiecărei suite. |
+| Interacțiunea reală pe Android | [Fluxurile verificate](0.38.0/reports/README.ro.md#fluxuri-android-pe-apk-ul-semnat) · [APK–Chrome compact](qualification/web-compact-android/README.md#compact-three-seat-0380) |
 | Ce a calificat release-ul | [Indexul complet al auditului](0.38.0/reports/README.ro.md) · [Planul RAG](0.38.0/reports/qualification-plan.json) · [Manifestul intrărilor sursă](0.38.0/reports/apk-inputs.json) |
 
 [Strategia de testare](../docs/testing/README.md) se aplică fiecărei ediții. Acest dosar păstrează build-ul semnat și dovezile admise pentru el. Verificările ulterioare pe sursă au propriile recipise de execuție.
 
-[Auditul offline al unei versiuni păstrate](../docs/platform/ATF_ReleaseRetention.md#offline-retained-release-audit) verifică dosarul arhivat și găsește selectorul și raportul original al unui flux Android indicat.
+[Auditul offline pe `origin/main`](../docs/platform/ATF_ReleaseRetention.md#offline-retained-release-audit) verifică dosarul păstrat comun celor două ediții și deschide selectorul și raportul Android original.
 
 Depozitul compact partajează resursele temei între șabloanele componentelor și restaurează HTML-ul original octet cu octet. Dosarele noi păstrează dovezile de invocare sub `reports/component/`, într-un depozit comun. Dosarele istorice păstrează arhivele `invocation-originals.tar.gz` și `invocation-inherited.tar.gz` declarate în manifeste. [Stocare și recuperare](../docs/platform/ATF_ReleaseRetention.md#compact-published-evidence) · [Măsurarea spațiului pentru 0.36.0](qualification/component-report-storage-0360.json)
 

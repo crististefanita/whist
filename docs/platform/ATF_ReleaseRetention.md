@@ -182,10 +182,10 @@ Poarta de release refuză căile din directoare `attempts/` în dosarele noi. Ed
 Rulează [auditul versiunii păstrate](../../atf-tests/tools/audit-retained-release.mjs) dintr-un checkout Git care are referința publicată și tagul local al versiunii. Verificarea citește identitatea sursei din tag și verifică fiecare fișier declarat direct din arborele Git păstrat.
 
 ```powershell
-node atf-tests/tools/audit-retained-release.mjs --repo . --flow signed-release-smoke
+node atf-tests/tools/audit-retained-release.mjs --repo . --ref origin/main --flow signed-release-bidding
 ```
 
-- Referința implicită este `origin/main`, iar ediția implicită este intrarea curentă din catalog. Folosește `--ref` pentru a fixa un catalog istoric și `--version` pentru a selecta o ediție din acel catalog.
+- `origin/main` deține dovada APK-ului comun. Auditul cere ca tagul calificat să apară în istoricul referinței selectate. Alege o ediție păstrată cu `--version` și verifică documentația tradusă prin [contractul edițiilor](../../config/README.md).
 - Cu `--flow`, rezultatul leagă selectorul nativ, commitul execuției originale, profilul de afișaj, recipisa și raportul Extent. Verificarea validează izolarea datelor și proveniența consemnate când dosarul le păstrează.
 - `RETAINED_EVIDENCE_ONLY` reprezintă auditul octeților păstrați. Pentru o execuție Android nouă, folosește ID-ul fluxului cu [lansatorul pentru APK-ul semnat](../../scripts/run-whist-signed-e2e.ps1), conform [contractului de execuție a calificării](../testing/execution/ATF_QualificationExecution.md).
 
