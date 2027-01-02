@@ -146,6 +146,22 @@ Proba a rulat pe același Android API 28, fără repornire, la 720 × 1280, 360 
 - **Zona vizibilă a mâinii.** După colectare, mâna din APK a rămas derulată dincolo de cărțile legale de pică. În Chrome acestea erau vizibile.
 - **Dovezi.** [Recipisa pereche](evidence/signed-0380-three-seat.json) identifică 148 de fișiere originale prin SHA-256, inclusiv 12 perechi PNG/XML sincronizate. Recipisa consemnează sursa celor două aplicații și restaurarea profilului Android.
 
+<a id="native-fixed-compact-bid-grid"></a>
+
+## Grila fixă de licitație pe Android compact
+
+APK-ul local de probă a rulat pe Android API 28 cu fereastra logică de 720 × 1280, 360 dpi și font implicit.
+
+| Locuri | Cărți | Grilă fixă | Licitație confirmată |
+|---:|---:|---|---:|
+| 6 | 8 | 5 + 4 | 8 |
+
+- Toate opțiunile legale au fost vizibile din prima, cu confirmarea centrată sub grila fixă.
+- Mâna a rămas fixă atunci când toate cărțile încăpeau deja.
+- După repornirea serviciilor Android în timpul probei, acceptanța pe dispozitiv rămâne deschisă pentru 5 locuri / 10 cărți și 3 locuri / 17 cărți.
+- [Recipisa QA](evidence/fixed-bid-grid-qa.json) leagă 7 perechi PNG/XML sincronizate de APK-ul local și consemnează restaurarea profilului Android.
+- [Recipisa Gradle și Extent](evidence/fixed-bid-grid-display.json) consemnează 13 teste Display trecute.
+
 <a id="oh-hell-private-hand"></a>
 
 ## Derularea mâinii în Oh Hell

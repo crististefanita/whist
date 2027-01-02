@@ -54,6 +54,8 @@ Extinde [probele de istoric păstrate](../game/ATF_ScoreHistory.md#verificarea-m
 - Folosește dimensiunile grilei compacte anterioare ca reper. Verifică prin atingere toate opțiunile legale și confirmarea.
 - Derulează mâna orizontal în ambele direcții. Verifică dacă opțiunile, confirmarea, locurile și masa rămân fixe.
 
+- Proba locală pe Android compact a trecut pentru 6 locuri / 8 cărți. Criteriile rămase sunt în index. [Dovada grilei fixe](../../artifacts/qualification/web-compact-android/README.md#native-fixed-compact-bid-grid)
+
 [Așezarea comenzilor native](../../whist-lab-app/app/src/main/java/ro/whistlab/app/table/GameTablePanel.java) · [Zona de licitație Web](../../atf-ui-browser/src/main/web/bid-viewport.mjs) · [Dovada atingerii și a derulării mâinii](../../artifacts/qualification/web-compact-android/README.md#signed-0380-oh-hell-bidding-fixed)
 
 <a id="web-adapter-qualification"></a>
