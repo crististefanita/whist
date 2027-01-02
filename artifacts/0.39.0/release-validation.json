@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "publication": {
-    "state": "QUALIFIED",
+    "state": "PUBLISHED",
     "channel": "TEST",
     "repository": "crististefanita/whist",
     "accessMode": "AUTHENTICATED",
     "targetUrl": "https://github.com/crististefanita/whist/releases/download/v0.39.0/WhistLab-0.39.0.apk",
-    "evidenceUrlTemplate": "https://github.com/crististefanita/whist/blob/{evidenceCommit}/artifacts/0.39.0/reports/README.md"
+    "evidenceUrl": "https://github.com/crististefanita/whist/blob/11db434c6d7249931b3b0ac7d7282908fd55431c/artifacts/0.39.0/reports/README.md"
   },
   "release": {
     "applicationId": "ro.whistlab.app",
@@ -252,6 +252,10 @@
           "signing": {
             "status": "PASS",
             "receipt": "reports/signing-compatibility.json"
+          },
+          "distributionDownload": {
+            "status": "PASS",
+            "receipt": "reports/distribution-verification.json"
           }
         }
       }
@@ -278,8 +282,8 @@
     "files": [
       {
         "path": "README.md",
-        "bytes": 189,
-        "sha256": "69cee0018fa80b06fff957bab789b8b3153dfa50f9d7100340eaac90b82b2f26"
+        "bytes": 563,
+        "sha256": "53fc1c31530afc6617d02bdff6d1b8e195a1eee2a76d0d2a3f50edb90a557fb5"
       },
       {
         "path": "WhistLab-0.39.0.apk",
@@ -290,6 +294,21 @@
         "path": "WhistLab-0.39.0.apk.sha256",
         "bytes": 86,
         "sha256": "645493b5f474305521bfd30fb9981a7c033669f35e56f75a31196e86f39d3d2d"
+      },
+      {
+        "path": "github-release.json",
+        "bytes": 873,
+        "sha256": "c5eaf5656b6982a2ff0237d7d63c2b288b645d32369798b2bdd78fb1b7c1b588"
+      },
+      {
+        "path": "release-notes.md",
+        "bytes": 824,
+        "sha256": "880ae5e304b94790113192405a26bace49ea83624cf9bb87682cd332cc42b71d"
+      },
+      {
+        "path": "release-presentation.json",
+        "bytes": 537,
+        "sha256": "74c9fdf96a291a78a6452264a4be1cf61e1596c9dee2f2dfc81611bae1309a26"
       },
       {
         "path": "reports/README.md",
@@ -640,6 +659,16 @@
         "path": "reports/component/whist-lab-app-rules/execution.json",
         "bytes": 397,
         "sha256": "360b495f55da256adb97e8be87a1d0e1bb090b71b3f6bce9a8d2d51a842e6dc9"
+      },
+      {
+        "path": "reports/diagnostics/rag/pre-publication.json",
+        "bytes": 179988,
+        "sha256": "40aca88be13cef6d360c250d282a3c798ba2a09f7e8956b5c15b6d732b031c86"
+      },
+      {
+        "path": "reports/distribution-verification.json",
+        "bytes": 709,
+        "sha256": "c7918c4749c8980cfdd99a17dcdc96feacace39ce994caba8f55add67d0a137d"
       },
       {
         "path": "reports/e2e/isolation/2657433d211a4637b38e6ac5e34e832f/data-isolation-cleanup.json",

@@ -75,7 +75,7 @@ Extend the [retained history samples](../game/ATF_ScoreHistory.md#verification-o
 - At five seats, fresh APK and Chrome captures in EN and RO use the same compact Android session and legal checkpoint. [Five-seat qualification](../../artifacts/qualification/web-compact-android/README.md#compact-five-fresh)
 - Earlier signed 0.36.0 retries stopped in Android framework services before the compact gameplay captures. [Signed retry receipt](../../artifacts/qualification/web-compact-android/evidence/signed-0360-compact-retry.json) · [Health after restart](../../artifacts/qualification/web-compact-android/evidence/signed-0360-post-restart-health.json) · [Latest health receipt](../../artifacts/qualification/web-compact-android/evidence/signed-0360-latest-health.json)
 - [Signed 0.36.1 baseline and local repair](../../artifacts/qualification/web-compact-android/README.md#compact-home-0361) retain the original compact captures.
-- Signed 0.37.0 and Chrome showed all six home actions and the dedication at 720 × 1280 and 440 dpi in EN and RO. Touch opened the rules reader in both clients. [Same-device qualification](../../artifacts/0.37.0/reports/diagnostics/web16-compact-home.json)
+- Signed 0.37.0 and Chrome showed all six home actions and the dedication at 720 × 1280 and 440 dpi in EN and RO. Touch opened the rules reader in both clients. [Same-device qualification](https://github.com/crististefanita/whist/blob/a7841dfab8db8acc90aef846809abe2a51c52516/artifacts/0.37.0/reports/diagnostics/web16-compact-home.json)
 
 | Surface | Open check |
 |---|---|

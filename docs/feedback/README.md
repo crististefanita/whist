@@ -4,7 +4,7 @@
 
 Open priorities and closure criteria. [Current release dossier](../../artifacts/README.md)
 
-[Published Whist Lab 0.38.0 and qualification evidence](../../artifacts/0.38.0/README.md) · [Local qualification before publication](../../artifacts/qualification/release-rag-0380.json)
+[Published Whist Lab 0.39.0 and qualification evidence](../../artifacts/0.39.0/README.md) · [Pre-publication RAG verdict](../../artifacts/0.39.0/reports/diagnostics/rag/pre-publication.json)
 
 ## Active registers
 
