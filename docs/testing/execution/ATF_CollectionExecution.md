@@ -213,6 +213,17 @@ The [publication refusal comparison](../../../artifacts/qualification/reporting-
 
 Both Extent HTML reports were restored offline byte for byte.
 
+#### Single-owner FULL presentation
+
+The [reporting comparison](../../../artifacts/qualification/reporting-full-single-owner-unit-shift.json) records 24/24 component cases before and 23/23 after the move. The unit gate passed 98 cases. The suite retains two-owner FULL in Extent and AUTO and SUMMARY in standalone HTML.
+
+| Reporting owner | Before (B) | After (B) |
+|---|---:|---:|
+| Extent HTML | 3 070 063 | 3 054 819 |
+| Compact store | 2 528 399 | 2 527 074 |
+
+Both reports were restored offline byte for byte.
+
 ### Executable dependency selection
 
 The candidate graph selects owners to run and identifies original evidence that can be admitted for reuse.

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "id": "reporting-full-single-owner-unit-shift",
+  "status": "PASS",
+  "scope": "One canonical reporting component owner per side, with exact compact restoration",
+  "before": {
+    "revision": "3920e4b17219b15670deff3458907dc30c946c1c",
+    "run": "C:\\work\\2\\whist\\rpt-policy-3920-proof\\baseline-resumed",
+    "tests": 24,
+    "units": 97,
+    "sourceFingerprint": "c7cb29fdd895f03ab1558a9c803b93a5170fbd51a6e1f1b10b3ae8a8c89f5744",
+    "releaseFingerprint": "9ab4522075bfa55deab48c9c44cd4e68413112f19c4bd858000c7f1d18873fe8",
+    "extentBytes": 3070063,
+    "extentSha256": "df12ef4049fa8e731ab61b6179dc34d5cc165827e322c8dbb59a3967ed56b487",
+    "compactBytes": 2528399,
+    "compactTemplateBytes": 19935,
+    "restoredSha256": "df12ef4049fa8e731ab61b6179dc34d5cc165827e322c8dbb59a3967ed56b487",
+    "executionSha256": "7e9e658ae14a13d55e75ccb56c27791358dc6b99f8114e962744173d0dbc0c05",
+    "checkpointSha256": "c4072ef744680193b1dd9ac76264abe4de08e9495706762cf4b6d9a5efabb072"
+  },
+  "after": {
+    "revision": "1d0ab627334fb15829dfafdfaa2aa4efde259848",
+    "run": "C:\\work\\2\\whist\\rpt-policy-3920-proof\\candidate-resumed",
+    "tests": 23,
+    "units": 98,
+    "sourceFingerprint": "849faec82e2ca194219c344324aaedb6e5c182d0152803311b88efdf1dd1aca3",
+    "releaseFingerprint": "9ab4522075bfa55deab48c9c44cd4e68413112f19c4bd858000c7f1d18873fe8",
+    "extentBytes": 3054819,
+    "extentSha256": "6afe0912679c1895ea232d4ef43a777f15c07fd376a2932b9619c42b38d51481",
+    "compactBytes": 2527074,
+    "compactTemplateBytes": 19920,
+    "restoredSha256": "6afe0912679c1895ea232d4ef43a777f15c07fd376a2932b9619c42b38d51481",
+    "executionSha256": "8007a45bfc864ea27c20ff163930a4e386a2cc8e603e53e2b30f036dcbea9182",
+    "checkpointSha256": "40e02b715df1156839ca2868b76a65d85bd2c649a9120b5846f241b041f3bfc0"
+  },
+  "removed": [
+    "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfReportingComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.reporting.GameReportPublicationContractTest]/[test-template:individualAndSuiteRetainEveryComparisonAndPng(atf.tests.learning.EvidencePolicy$DetailLevel, boolean, int)]/[test-template-invocation:#7]"
+  ],
+  "added": [],
+  "extentBytesSaved": 15244,
+  "compactBytesSaved": 1325,
+  "originals": {
+    "root": "C:/work/2/whist/rpt-policy-3920-proof",
+    "comparison": "measurement/comparison.json",
+    "comparisonSha256": "2f4f4deed874323b00676dc157c1b938aead56173067efd293f57a6d38cda839",
+    "focused": "focus/gate-reconciliation.json",
+    "focusedSha256": "cce942beb72a68fa3dcbda413cdf7fb2ff486ed1b92103b3c62fc3fd90145749"
+  }
+}
