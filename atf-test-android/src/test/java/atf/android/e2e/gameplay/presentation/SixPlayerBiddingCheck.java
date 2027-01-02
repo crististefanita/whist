@@ -9,6 +9,7 @@ import static atf.android.e2e.display.support.ScreenGeometry.width;
 import static atf.android.e2e.support.flow.UiFlowCheckpoint.checkpoint;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import atf.android.AdbClient;
+import atf.android.e2e.display.support.FixedBidGridObservation;
 import atf.android.e2e.driver.AndroidUiDriver;
 import atf.android.e2e.driver.AndroidUiDriver.Bounds;
 import atf.android.e2e.support.AndroidUiFlowTrace;
