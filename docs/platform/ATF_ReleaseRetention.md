@@ -182,10 +182,10 @@ The release gate refuses paths under an `attempts/` directory in new dossiers. K
 Run the [retained release audit](../../atf-tests/tools/audit-retained-release.mjs) from a Git checkout with the published ref and local release tag available. It reads the tagged source identity and verifies every declared file directly from the retained Git tree.
 
 ```powershell
-node atf-tests/tools/audit-retained-release.mjs --repo . --flow signed-release-smoke
+node atf-tests/tools/audit-retained-release.mjs --repo . --ref origin/main --flow signed-release-bidding
 ```
 
-- The default ref is `origin/main` and the default edition is its current catalog entry. Use `--ref` to pin a historical catalog and `--version` to select an edition in that catalog.
+- `origin/main` owns the shared APK evidence. The audit requires the qualified tag to be in the history of the selected ref. Use `--version` to select a retained edition and the [edition contract](../../config/README.md) to review localized documentation.
 - With `--flow`, the result binds the native selector, original execution commit, display profile, execution receipt and Extent report. The same check verifies the recorded data isolation and provenance when the dossier retains them.
 - `RETAINED_EVIDENCE_ONLY` is the audit of the stored bytes. For a fresh Android execution, use the flow ID with the [signed runner](../../scripts/run-whist-signed-e2e.ps1) under the [qualification execution contract](../testing/execution/ATF_QualificationExecution.md).
 

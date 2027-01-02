@@ -42,14 +42,14 @@ Preparation, qualification and publication follow the [RAG process](../docs/test
 
 | What to verify | Evidence for the current Android release |
 |---|---|
-| Download and identity | [Signed APK and release notes](0.38.0/README.md) · [SHA-256](0.38.0/WhistLab-0.38.0.apk.sha256) · [Download receipt](0.38.0/reports/distribution-verification.json) · [Release manifest](0.38.0/release-validation.json) |
+| Download and identity | [Signed APK and release notes](0.38.0/README.md) · [SHA-256](0.38.0/WhistLab-0.38.0.apk.sha256) · [TEST · authenticated download verified](0.38.0/reports/distribution-verification.json) · [Release manifest](0.38.0/release-validation.json) |
 | Component behavior | [Component collection table](0.38.0/reports/README.md#component-collections) records the route, invocation count and Extent report for each suite. |
-| Actual Android interaction | [Verified flows](0.38.0/reports/README.md#signed-android-flows) · [Qualification plan](0.38.0/reports/qualification-plan.json) |
+| Actual Android interaction | [Verified flows](0.38.0/reports/README.md#signed-android-flows) · [APK–Chrome compact](qualification/web-compact-android/README.md#compact-three-seat-0380) |
 | What qualified the release | [Full audit index](0.38.0/reports/README.md) · [RAG plan](0.38.0/reports/qualification-plan.json) · [Source input manifest](0.38.0/reports/apk-inputs.json) |
 
 The [test strategy](../docs/testing/README.md) applies to every edition. This dossier records the signed build and its admitted evidence. Later source checks have their own execution receipts.
 
-[Offline audit of a retained release](../docs/platform/ATF_ReleaseRetention.md#offline-retained-release-audit) verifies the archived dossier and resolves a named Android flow to its original selector and report.
+[Offline audit on `origin/main`](../docs/platform/ATF_ReleaseRetention.md#offline-retained-release-audit) verifies the retained dossier shared by both editions and opens the original Android selector and report.
 
 The compact store shares theme assets across component templates and restores the original HTML byte for byte. New dossiers keep invocation evidence under `reports/component/` in a shared body store. Historical dossiers retain the `invocation-originals.tar.gz` and `invocation-inherited.tar.gz` named by their manifests. [Storage and recovery](../docs/platform/ATF_ReleaseRetention.md#compact-published-evidence) · [Storage measurement for 0.36.0](qualification/component-report-storage-0360.json)
 
