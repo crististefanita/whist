@@ -5704,3 +5704,37 @@ testChanges:
       - atf-tests/src/test/java/atf/tests/reporting/GameReportPublicationContractTest.java
       - config/atf-component-reader-seals.json
 ```
+
+## Keep fixed bid observations with display support
+
+```yaml
+testChanges:
+  - id: UI02-BID-DISPLAY-COHESION-EN
+    status: ACTIVE
+    base: 0a22a0067f2cc013942b077adf62c29f2aae2e5a
+    expires: 2027-01-31
+    allowDelete: true
+    reason: Keep shared bid-grid geometry observations with the display support contracts.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfSourceQualityGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-test-android/src/test/java/atf/android/e2e/display/support/FixedBidGridObservation.java
+      - atf-test-android/src/test/java/atf/android/e2e/gameplay/presentation/FixedBidGridObservation.java
+      - atf-test-android/src/test/java/atf/android/e2e/gameplay/presentation/SixPlayerBiddingCheck.java
+      - atf-test-android/src/test/java/atf/android/e2e/gameplay/presentation/ThirteenCardBiddingCheck.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+  - id: UI02-BID-DISPLAY-COHESION-RO
+    status: ACTIVE
+    base: 7250e3e11b1c1413ab54eb0816c3d3e8fdf626db
+    expires: 2027-01-31
+    allowDelete: true
+    reason: Keep shared bid-grid geometry observations with the display support contracts.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfSourceQualityGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-test-android/src/test/java/atf/android/e2e/display/support/FixedBidGridObservation.java
+      - atf-test-android/src/test/java/atf/android/e2e/gameplay/presentation/FixedBidGridObservation.java
+      - atf-test-android/src/test/java/atf/android/e2e/gameplay/presentation/SixPlayerBiddingCheck.java
+      - atf-test-android/src/test/java/atf/android/e2e/gameplay/presentation/ThirteenCardBiddingCheck.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+```
