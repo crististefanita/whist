@@ -176,6 +176,7 @@ The signed candidate ran on the same Android API 28 emulator at 720 × 1280, 360
 - All legal choices were visible at first view. Place bid stayed centered below the grid while the hand scrolled in either direction. The seats stayed fixed.
 - The [signed receipt](evidence/signed-0390-fixed-bid-grid.json) links 29 synchronized PNG/XML pairs to the APK and the restored device sessions.
 - [Native bidding layout](../../../whist-lab-app/app/src/main/java/ro/whistlab/app/table/GameTablePanel.java)
+- The [JVM source check](evidence/ui02-source-governance.json) passed after moving the shared bid-grid observer to display support.
 
 <a id="oh-hell-private-hand"></a>
 

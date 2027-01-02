@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "UI-02-source-governance",
+  "status": "PASS",
+  "observerRelocation": "aaf26b9379bc0eb008f7bda56e32ac5a0653be6d",
+  "tableFormatting": "2a171572c49d3fac10459fe9a396c9c64ac80424",
+  "verification": {
+    "status": "PASS",
+    "sourceCommit": "2a171572c49d3fac10459fe9a396c9c64ac80424",
+    "selector": "sourcesRespectPackagePathsImportsAndProductionBoundaries",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "mavenCache": "C:/work/3/whist-jars/maven-repository",
+    "androidObserverCompiled": true,
+    "junitSha256": "70a063af06f57babcb06df78c3e72fb69b1bdb12d6e662d9e8ba87a41479a727",
+    "mavenLogSha256": "c1d9c0241e13a756078a368a9d79a746714a835cdad722759bc39456921032c5"
+  },
+  "inventory": {
+    "path": "spacing-after.jvm-inventory.json",
+    "sha256": "be5b83df84fa53bdbf90810fb02b6a5a7a67d10ad4d1a9aaef859c8eaaafbb4d"
+  },
+  "originals": "C:/work/2/whist/ui02-cohesion-proof"
+}
