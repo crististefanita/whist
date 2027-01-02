@@ -5676,3 +5676,31 @@ testChanges:
       - whist-lab-app/app/src/test/java/ro/whistlab/app/table/GameTablePhaseGeometryComponentTest.java
       - whist-lab-app/app/src/test/java/ro/whistlab/app/table/NativePhaseAdapter.java
 ```
+
+## Raportarea FULL la nivelul prezentării
+
+```yaml
+testChanges:
+  - id: REPORT-FULL-SINGLE-OWNER-UNIT-EN
+    status: ACTIVE
+    base: 3920e4b17219b15670deff3458907dc30c946c1c
+    expires: 2027-01-31
+    reason: Verificăm unitar contabilizarea FULL pentru un proprietar. Păstrăm probele de publicare în Extent și HTML autonom.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=GameReportPresentationUnitTest,GameReportPublicationContractTest,GameEvidenceBodiesContractTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameReportPublicationContractTest.java
+      - config/atf-component-reader-seals.json
+  - id: REPORT-FULL-SINGLE-OWNER-UNIT-RO
+    status: ACTIVE
+    base: 4fcbadc06e3f664fbdee8352b4e3ce1ff3a81f80
+    expires: 2027-01-31
+    reason: Verificăm unitar contabilizarea FULL pentru un proprietar. Păstrăm probele de publicare în Extent și HTML autonom.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=GameReportPresentationUnitTest,GameReportPublicationContractTest,GameEvidenceBodiesContractTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameReportPresentationUnitTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameReportPublicationContractTest.java
+      - config/atf-component-reader-seals.json
+```

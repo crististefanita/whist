@@ -47,7 +47,7 @@ class GameEvidenceBodiesContractTest {
                 entry(ReportTextValueMatcherTest.class, 3L),
                 entry(GameReportTextAuditContractTest.class, 3L),
                 entry(EvidenceSelectionPolicyUnitTest.class, 15L),
-                entry(GameReportPresentationUnitTest.class, 10L),
+                entry(GameReportPresentationUnitTest.class, 11L),
                 entry(DetachedReviewUnitTest.class, 1L),
                 entry(StandaloneReportReferencesUnitTest.class, 7L),
                 entry(InlineComparisonValuesUnitTest.class, 2L),

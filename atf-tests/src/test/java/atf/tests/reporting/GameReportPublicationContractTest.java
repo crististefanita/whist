@@ -37,16 +37,15 @@ class GameReportPublicationContractTest {
     private static final String LAST_FIELD = "x".repeat(300) + "LAST-FIELD-TAIL";
     @TempDir Path folder;
     static Stream<Arguments> selections() {
-        // The two-owner AUTO fallback includes the first standalone scenario. Ordered assertion
-        // groups and full comparison values also have an independent unit witness.
+        // AUTO and SUMMARY exercise the fallback renderer. The Extent FULL row keeps both owners,
+        // and the reporting unit gate checks the standalone FULL optional presentation.
         return Stream.of(
                 Arguments.of(AUTO, true, 1),
                 Arguments.of(AUTO, true, 2),
                 Arguments.of(AUTO, false, 2),
                 Arguments.of(SUMMARY, true, 2),
                 Arguments.of(SUMMARY, false, 1),
-                Arguments.of(FULL, true, 2),
-                Arguments.of(FULL, false, 1));
+                Arguments.of(FULL, true, 2));
     }
 
     @ParameterizedTest @MethodSource("selections")
