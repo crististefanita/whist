@@ -176,6 +176,7 @@ APK-ul semnat a rulat pe același emulator Android API 28, la 720 × 1280, 360 d
 - Toate opțiunile legale au fost vizibile din prima. Confirmarea a rămas centrată sub grilă, iar locurile au rămas fixe când mâna a derulat în ambele direcții.
 - [Recipisa APK-ului semnat](evidence/signed-0390-fixed-bid-grid.json) leagă 29 perechi PNG/XML sincronizate de APK și de restaurarea profilurilor Android.
 - [Așezarea comenzilor native](../../../whist-lab-app/app/src/main/java/ro/whistlab/app/table/GameTablePanel.java)
+- [Verificarea surselor JVM](evidence/ui02-source-governance.json) a trecut după mutarea observatorului grilei lângă suportul Display.
 
 <a id="oh-hell-private-hand"></a>
 
