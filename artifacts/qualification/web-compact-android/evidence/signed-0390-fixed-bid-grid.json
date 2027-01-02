@@ -3,16 +3,16 @@
   "scope": "SIGNED_RAG_CANDIDATE",
   "candidate": {
     "packageName": "ro.whistlab.app",
-    "sourceCommit": "f5ed1fbd95e7196ad730184a2b8ea221ea98db09",
-    "apkSha256": "5f0c751d9a69f9911ed5e38b01822d1c854bac3a72340fc65e6e4e80a2dbb893",
+    "sourceCommit": "0b1f4effdbe20361648fb53ca23a8d178693f063",
+    "apkSha256": "0d257de209b3c4e2ea87b5b993886f26128a407bd4b143631f188a5fdee50463",
     "certificateSha256": "b80c45a9b52ef0c83dcb929ba4aeb8775c836e5e6d587324d7ec725c079fb4c3",
     "versionName": "0.39.0",
     "versionCode": 96,
-    "approvedBuildReceiptSha256": "85e55e2d597917e1ef6275fa65f59665fde371230291d3714cc434f01b4aa9dd"
+    "approvedBuildReceiptSha256": "32fb0ad73411a6d5cf158970539639ef4a7a4bedc0f229d171ba3929720a513e"
   },
-  "originals": "C:/work/2/whist/ui02-signed-bid-qa",
+  "originals": "C:/work/2/whist/u39f/signed-device",
   "sourceReceipt": "ui02-signed-qa.json",
-  "sourceReceiptSha256": "a4a8e08ea0f0918c0058ac43bdf1386c69a7058ef4a7693d99229a070a90479f",
+  "sourceReceiptSha256": "02469b539e3306852a85e01688aa28ec821b9d1ee51f72d34ed0d923b9939275",
   "profile": "720x1280@360",
   "api": 28,
   "fontScale": 1,
@@ -38,11 +38,11 @@
         "centerOffsetPixels": 0
       },
       "receipt": {
-        "path": "5-seats-10-cards-after-reboot/fixed-bid-grid-qa.json",
-        "bytes": 16109,
-        "sha256": "8e6a1605ffbfa84fb9d6a93cc1a4da9285f05ef13046538dee476e3003082707"
+        "path": "5-seats-10-cards/fixed-bid-grid-qa.json",
+        "bytes": 16096,
+        "sha256": "28cef122316a860b9adf2d39c998e9092b370c82ee89e6112633953730a71dd7"
       },
-      "caseResult": "5-seats-10-cards-after-reboot/cases/10-cards/result.json"
+      "caseResult": "5-seats-10-cards/cases/10-cards/result.json"
     },
     {
       "players": 3,
@@ -64,13 +64,20 @@
         "centerOffsetPixels": 0
       },
       "receipt": {
-        "path": "3-seats-17-cards-retry-01/fixed-bid-grid-qa.json",
-        "bytes": 21542,
-        "sha256": "bbe26c30b54ae996a7e9ae10e0ae028f51d29e88b4cb2d9a70081509a978f46f"
+        "path": "3-seats-17-cards/fixed-bid-grid-qa.json",
+        "bytes": 20769,
+        "sha256": "684ff8e06e4e205c552280d6dabc93b10eb9acea49b458ff3a9e1e563d3e7e3e"
       },
-      "caseResult": "3-seats-17-cards-retry-01/cases/17-cards/result.json"
+      "caseResult": "3-seats-17-cards/cases/17-cards/result.json"
     }
   ],
   "unverified": [],
-  "verifiedFiles": 103
+  "verifiedFiles": 100,
+  "correctedCandidate": {
+    "sourceCommit": "0b1f4effdbe20361648fb53ca23a8d178693f063",
+    "apkSha256": "0d257de209b3c4e2ea87b5b993886f26128a407bd4b143631f188a5fdee50463",
+    "buildReceiptSha256": "32fb0ad73411a6d5cf158970539639ef4a7a4bedc0f229d171ba3929720a513e",
+    "binaryRelation": "DIFFERENT_REQUALIFY",
+    "manualReceiptSha256": "fbe04e96c06eccf08322fc27bec7804f4793910fc601983190198f747cd3f1c5"
+  }
 }

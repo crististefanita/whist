@@ -166,7 +166,7 @@ The local debug APK ran on Android API 28 with a 720 × 1280 logical viewport, 3
 
 ## Fixed bidding grid on signed APK 0.39.0
 
-The signed candidate ran on the same Android API 28 emulator at 720 × 1280, 360 dpi and default text size.
+The signed candidate at SHA-256 `0d257de209b3…` ran on the same Android API 28 emulator at 720 × 1280, 360 dpi and default text size.
 
 | Seats | Cards | Fixed choices by row | Confirmed bid | PNG/XML pairs |
 |---:|---:|---|---:|---:|
