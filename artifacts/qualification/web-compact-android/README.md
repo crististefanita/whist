@@ -166,7 +166,7 @@ APK-ul local de probă a rulat pe Android API 28 cu fereastra logică de 720 × 
 
 ## Grila fixă de licitație pe APK-ul semnat 0.39.0
 
-APK-ul semnat a rulat pe același emulator Android API 28, la 720 × 1280, 360 dpi și font implicit.
+APK-ul semnat cu SHA-256 `0d257de209b3…` a rulat pe același emulator Android API 28, la 720 × 1280, 360 dpi și font implicit.
 
 | Locuri | Cărți | Opțiuni fixe pe rând | Licitație confirmată | Perechi PNG/XML |
 |---:|---:|---|---:|---:|
