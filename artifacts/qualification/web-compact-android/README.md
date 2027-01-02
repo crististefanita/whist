@@ -177,6 +177,7 @@ The signed candidate at SHA-256 `0d257de209b3…` ran on the same Android API 28
 - The [signed receipt](evidence/signed-0390-fixed-bid-grid.json) links 29 synchronized PNG/XML pairs to the APK and the restored device sessions.
 - [Native bidding layout](../../../whist-lab-app/app/src/main/java/ro/whistlab/app/table/GameTablePanel.java)
 - The [JVM source check](evidence/ui02-source-governance.json) passed after moving the shared bid-grid observer to display support.
+- Release RAG verdict `READY_FOR_HUMAN_REVIEW`.
 
 <a id="oh-hell-private-hand"></a>
 

@@ -44,14 +44,6 @@ Extend the [retained history samples](../game/ATF_ScoreHistory.md#verification-o
 
 [Library contract](../../whist-lab-app/atf-card-table-ui/README.md) · [Display matrix](../testing/components/ATF_DisplayComponents.md) · [Web package qualification](../../atf-ui-browser/README.md#package-for-adapters)
 
-<a id="compact-bidding-controls"></a>
-
-### UI-02 Compact bidding controls
-
-The signed APK passed 5 seats / 10 cards and 3 seats / 17 cards. [Device evidence](../../artifacts/qualification/web-compact-android/README.md#signed-0390-fixed-compact-bid-grid)
-
-**P1 · 95/100.** Finish RAG qualification for APK 0.39.0.
-
 <a id="web-adapter-qualification"></a>
 
 ## Qualification of the Web Adapter
