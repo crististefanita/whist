@@ -43,7 +43,7 @@ public final class GameTablePhaseGeometryComponentTest extends atf.gradle.audit.
         assertTrue("Six standard public faces cannot fit without overlap at this width",
                 TrickCardMetrics.compactRowIfFits(6, tableWidth, 1f, viewport).isEmpty());
         assertTrue("A normal eight-card match keeps its original composition",
-                TableLayoutMetrics.compactMatchReservation(GameMode.ROMANIAN_WHIST, 4, tableWidth, 1f, viewport).isEmpty());
+                TableLayoutMetrics.compactMatchReservation(GameMode.ROMANIAN_WHIST, 4, tableWidth, (int) (1280 / density), 1f, viewport).isEmpty());
     }
 
     @Test public void compactDenseFiveSeatHandKeepsAllFramesAndABidTargetInTheFirstViewport() {
@@ -51,7 +51,7 @@ public final class GameTablePhaseGeometryComponentTest extends atf.gradle.audit.
         int tableWidth = TableLayoutMetrics.horizontalFrame((int) (720 / density)).boardWidthDp();
         var viewport = new TableViewportPolicy((int) (1280 / density));
         assertDenseCompactFirstView(5, 10, density, tableWidth, viewport);
-        var grid = TableLayoutMetrics.compactMatchReservation(GameMode.DESCENDING, 5, tableWidth, 1f, viewport)
+        var grid = TableLayoutMetrics.compactMatchReservation(GameMode.DESCENDING, 5, tableWidth, (int) (1280 / density), 1f, viewport)
                 .orElseThrow().compactBidGrid();
         assertEquals("Eleven choices fit in two rows within the center band", 2, grid.rows());
     }
@@ -72,7 +72,7 @@ public final class GameTablePhaseGeometryComponentTest extends atf.gradle.audit.
             TableViewportPolicy viewport, int publicFaceHeight) {
         assertEquals("Descending begins with the requested maximum deal",
                 cards, GameRules.handSizes(GameMode.DESCENDING, players).getFirst().intValue());
-        var reservation = TableLayoutMetrics.compactMatchReservation(GameMode.DESCENDING, players, tableWidth, 1f, viewport)
+        var reservation = TableLayoutMetrics.compactMatchReservation(GameMode.DESCENDING, players, tableWidth, (int) (1280 / density), 1f, viewport)
                 .orElseThrow();
         var trick = reservation.playedCards();
         int playableHeight = 791;
@@ -111,7 +111,7 @@ public final class GameTablePhaseGeometryComponentTest extends atf.gradle.audit.
                         .allMatch(rect -> rect.top() + seat.frameTopPx() >= offset && rect.bottom() <= offset + visibleBoardHeight));
         assertEquals("The private hand keeps the full 319 px face and lift area", 319, handHeight);
         assertTrue("Every scheduled bid fits the fixed grid beside its full-sized confirmation",
-                !reservation.useBidStrip() && grid != null && grid.rows() * grid.columns() >= cards + 1
+                !reservation.useBidStrip() && grid != null && !grid.submitBelow() && grid.rows() * grid.columns() >= cards + 1
                         && grid.columns() * (grid.choiceWidthDp() + BidGridMetrics.COMPACT_GRID_GAP_DP) <= choiceWidth
                         && tableWidth - choiceWidth >= BidGridMetrics.SUBMIT_WIDTH_DP
                         && reservation.biddingHeightDp() >= BidGridMetrics.SUBMIT_TARGET_DP);
@@ -361,15 +361,16 @@ public final class GameTablePhaseGeometryComponentTest extends atf.gradle.audit.
         float density = 2.25f;
         int boardWidthDp = 280;
         int contentBelowHeaderPx = 1167 - 288;
-        var viewport = new TableViewportPolicy(494);
+        int windowHeightDp = 494;
+        var viewport = new TableViewportPolicy(windowHeightDp);
         var reservation = TableLayoutMetrics.compactMatchReservation(GameMode.DOWN_AND_UP,
-                3, boardWidthDp, 1f, viewport).orElseThrow();
+                3, boardWidthDp, windowHeightDp, 1f, viewport).orElseThrow();
         int seatHeightPx = 167;
         int seatWidthPx = 158;
         int boardWidthPx = Math.round(boardWidthDp * density);
         int gapPx = Math.round(viewport.regionGapDp() * density);
         int handPx = TableLayoutMetrics.privateHandHeightPx(density);
-        int reservePx = Math.round(reservation.reservedHeightDp() * density);
+        int reservePx = GameBoardLayout.renderedCenterHeightPx(reservation, density);
         int boardHeightPx = contentBelowHeaderPx - handPx;
         var oldTrick = TrickCardMetrics.forTable(3, boardWidthDp, 1f, viewport);
         int oldTrickPx = Math.round(oldTrick.cellHeightDp() * density)
@@ -397,14 +398,32 @@ public final class GameTablePhaseGeometryComponentTest extends atf.gradle.audit.
                 trick.slotForSeat(1).leftDp() + trick.cardWidthDp() <= trick.slotForSeat(0).leftDp() &&
                 trick.slotForSeat(0).leftDp() + trick.cardWidthDp() <= trick.slotForSeat(2).leftDp());
         var grid = reservation.compactBidGrid();
-        assertTrue("All eighteen bid choices fit in a fixed grid",
-                !reservation.useBidStrip() && grid.rows() * grid.columns() >= 18
-                        && grid.columns() * (grid.choiceWidthDp() + BidGridMetrics.COMPACT_GRID_GAP_DP)
-                                <= TableLayoutMetrics.inlineBidChoiceWidthDp(boardWidthDp));
-        assertTrue("The separate confirmation retains its original touch bounds",
-                reservation.biddingHeightDp() >= BidGridMetrics.SUBMIT_TARGET_DP
-                        && TableLayoutMetrics.INLINE_BID_GAP_DP + BidGridMetrics.SUBMIT_WIDTH_DP
-                                + TableLayoutMetrics.inlineBidChoiceWidthDp(boardWidthDp) == boardWidthDp);
+        assertEquals("All eighteen bid choices fit in two centered rows", 9, grid.columns());
+        for (int players : new int[]{3, 5, 6}) {
+            int cards = GameRules.handSizes(GameMode.DESCENDING, players).getFirst();
+            var compact = TableLayoutMetrics.compactMatchReservation(GameMode.DESCENDING, players,
+                    boardWidthDp, windowHeightDp, 1f, viewport).orElseThrow();
+            var choices = compact.compactBidGrid();
+            int choiceHeight = choices.rows() * Math.round(choices.rowHeightDp() * density);
+            int confirmHeight = Math.round(BidGridMetrics.SUBMIT_TARGET_DP * density);
+            int centerHeight = GameBoardLayout.renderedCenterHeightPx(compact, density);
+            atf.gradle.audit.GradleInputs.fixture("Stacked native bidding on the normal compact viewport",
+                    "players", players, "cards", cards, "grid", choices, "board height", boardHeightPx,
+                    "choices height", choiceHeight, "confirmation height", confirmHeight);
+            assertTrue("All legal bids fit on two fixed rows across the board",
+                    !compact.useBidStrip() && choices.rows() == 2 && choices.columns() * choices.rows() >= cards + 1
+                            && choices.columns() * (choices.choiceWidthDp() + BidGridMetrics.COMPACT_GRID_GAP_DP)
+                                    <= boardWidthDp);
+            assertTrue("The full confirmation is below the grid and included in the reserved band",
+                    choices.submitBelow() && choiceHeight + confirmHeight <= centerHeight);
+            assertTrue("Lower seats and the complete hand fit with the stacked controls",
+                    TableGeometry.minimumHeight(players, seatHeightPx, centerHeight, gapPx) <= boardHeightPx);
+            var plan = TableGeometry.arrangeDisplay(boardWidthPx, boardHeightPx, players, seatWidthPx, seatHeightPx,
+                    boardWidthPx, centerHeight, gapPx, true, TableGeometry.CenterAlignment.TOWARD_HUMAN, clearancePx);
+            assertTrue("The full bidding band stays between the seat regions and above the private hand",
+                    plan.seats().stream().noneMatch(plan.center()::overlaps)
+                            && plan.seats().stream().allMatch(seat -> seat.top() >= 0 && seat.bottom() <= boardHeightPx));
+        }
     }
 
     @Test public void portableThreePlayerLayoutAcceptsSeventeenCardsAndRejectsEighteen() {

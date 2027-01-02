@@ -146,8 +146,8 @@ public final class GameTablePanel extends LinearLayout {
             WhistTableContent.Turn turn, boolean collecting, TableLayoutMetrics.HorizontalFrame frame) {
         super(context);
         this.context = context;
-        this.viewport = new TableViewportPolicy(WindowContent.heightDp(context),
-                getResources().getConfiguration().fontScale);
+        int windowHeightDp = WindowContent.heightDp(context);
+        this.viewport = new TableViewportPolicy(windowHeightDp, getResources().getConfiguration().fontScale);
         this.state = state;
         this.copy = copy;
         this.bidding = bidding;
@@ -173,7 +173,7 @@ public final class GameTablePanel extends LinearLayout {
         int players = state.players().size();
         float fontScale = getResources().getConfiguration().fontScale;
         var compactMatch = TableLayoutMetrics.compactMatchReservation(state.mode(), players,
-                frame.boardWidthDp(), fontScale, viewport);
+                frame.boardWidthDp(), windowHeightDp, fontScale, viewport);
         compactSixSeatLayout = players == 6 && compactMatch.isPresent();
         tableBoard = buildRoundTable(frame.boardWidthDp(), fontScale, compactMatch);
         LayoutParams boardParams = new LayoutParams(dp(frame.boardWidthDp()),
@@ -252,23 +252,25 @@ public final class GameTablePanel extends LinearLayout {
     }
 
     private View buildBiddingCenter(int tableWidthDp, BidGridMetrics.CompactGrid compactGrid) {
-        boolean inlineSubmit = compactGrid != null;
+        boolean compact = compactGrid != null;
+        boolean inlineSubmit = compact && !compactGrid.submitBelow();
         LinearLayout center = new LinearLayout(context);
         center.setOrientation(inlineSubmit ? HORIZONTAL : VERTICAL);
         center.setGravity(Gravity.CENTER);
         LinearLayout choices = new LinearLayout(context);
         choices.setOrientation(VERTICAL);
-        int columns = inlineSubmit ? compactGrid.columns() : BidGridMetrics.columnCount(bidOptions.size(), tableWidthDp);
-        int margin = dp(inlineSubmit ? BidGridMetrics.COMPACT_GRID_GAP_DP / 2 : 2);
+        int columns = compact ? compactGrid.columns() : BidGridMetrics.columnCount(bidOptions.size(), tableWidthDp);
+        int margin = dp(compact ? BidGridMetrics.COMPACT_GRID_GAP_DP / 2 : 2);
         int choiceWidth = dp(BidGridMetrics.CHOICE_TARGET_DP);
         int choiceHeight = choiceWidth;
-        if (inlineSubmit) {
-            int laneWidth = dp(tableWidthDp) - dp(BidGridMetrics.SUBMIT_WIDTH_DP)
-                    - dp(TableLayoutMetrics.INLINE_BID_GAP_DP);
+        if (compact) {
+            int laneWidth = dp(tableWidthDp);
+            if (inlineSubmit) laneWidth -= dp(BidGridMetrics.SUBMIT_WIDTH_DP)
+                    + dp(TableLayoutMetrics.INLINE_BID_GAP_DP);
             choiceWidth = Math.min(dp(compactGrid.choiceWidthDp()), laneWidth / columns - 2 * margin);
             choiceHeight = dp(compactGrid.choiceHeightDp());
         }
-        int rowHeight = dp(inlineSubmit ? compactGrid.rowHeightDp() : BidGridMetrics.CHOICE_ROW_DP);
+        int rowHeight = dp(compact ? compactGrid.rowHeightDp() : BidGridMetrics.CHOICE_ROW_DP);
 
         center.setContentDescription(copy.bidSelector());
 
@@ -283,7 +285,7 @@ public final class GameTablePanel extends LinearLayout {
                 choice.setAllCaps(false);
                 choice.setText(Integer.toString(bid));
                 choice.setTextSize(13);
-                if (inlineSubmit) choice.setIncludeFontPadding(false);
+                if (compact) choice.setIncludeFontPadding(false);
                 choice.setPadding(0, 0, 0, 0);
                 choice.setMinimumWidth(0);
                 choice.setMinHeight(choiceHeight);
@@ -297,7 +299,7 @@ public final class GameTablePanel extends LinearLayout {
                 bidChoiceButtons.add(choice);
 
                 LayoutParams params = new LayoutParams(choiceWidth, choiceHeight);
-                int verticalMargin = inlineSubmit ? 0 : dp(1);
+                int verticalMargin = compact ? 0 : dp(1);
                 params.setMargins(margin, verticalMargin, margin, verticalMargin);
                 row.addView(choice, params);
                 styleBidChoice(choice, bid == selectedBid);
